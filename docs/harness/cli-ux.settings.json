@@ -1,0 +1,7 @@
+{
+  "permissions": {
+    "allow": [
+      "command(regex:^(Get-Content|Get-ChildItem|Test-Path|Select-String|rg|pwd|ls|cat|dir|type)(\\s|$))"
+    ]
+  }
+}

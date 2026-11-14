@@ -1,0 +1,26 @@
+{
+  "topicId": 7,
+  "engine": "summary-statistics-preview",
+  "baseline": [2, 3, 3, 4, 8],
+  "control": { "min": 8, "max": 80, "initial": 80 },
+  "tabs": [
+    { "id": "essence", "label": "Bản chất", "title": "Một ngoại lệ, hai câu chuyện", "instruction": "Dự đoán mean và median khi thay giá trị cuối. Sau đó quan sát các điểm dữ liệu.", "body": "Mean sử dụng mọi giá trị nên bị kéo về phía ngoại lệ. Median dựa vào thứ tự nên ít nhạy hơn. Hai chỉ số giúp bạn nhìn trung tâm theo hai cách.", "prompt": "Nếu số cuối tăng từ 8 lên 80, mean và median sẽ đổi thế nào?" },
+    { "id": "tooling", "label": "Công cụ", "title": "Chọn hàm đúng cho câu hỏi", "instruction": "Bạn cần độ lệch chuẩn mẫu. Chọn biểu thức NumPy phù hợp, rồi đối chiếu với bảng.", "body": "Với mẫu dữ liệu, ddof=1 dùng mẫu số N−1. np.std() mặc định dùng ddof=0, vì vậy cần chỉ rõ quy ước khi so sánh kết quả.", "prompt": "Biểu thức nào tính độ lệch chuẩn mẫu?" },
+    { "id": "pitfall", "label": "Bắt lỗi", "title": "Đừng để một con số kể hết câu chuyện", "instruction": "Quan sát mean, median và phân phối trước khi chọn nhận định.", "body": "Giá trị 80 có thể là một quan sát thật. Không tự động xóa nó hoặc kết luận toàn bộ dữ liệu lớn chỉ vì mean tăng.", "prompt": "Mean tăng mạnh sau khi thay 8 bằng 80. Kết luận nào hợp lý?" },
+    { "id": "practice", "label": "Thực hành", "title": "Tự tay thử, rồi giải thích", "instruction": "Thay đổi giá trị cuối và quan sát trung bình, trung vị.", "body": "Thử lần lượt 8, 40 và 80. So sánh mean, median và độ lệch chuẩn mẫu. Sau đó đặt giá trị cuối bằng 80 và tự kiểm tra lời giải.", "prompt": "Kết hợp phép tính với cách diễn giải để hiểu ảnh hưởng của ngoại lệ." }
+  ],
+  "tools": [
+    { "id": "mean", "label": "np.mean(data)" },
+    { "id": "sample-sd", "label": "np.std(data, ddof=1)" },
+    { "id": "population-sd", "label": "np.std(data, ddof=0)" }
+  ],
+  "correctToolId": "sample-sd",
+  "trap": { "question": "Giá trị cuối là 80. Nên diễn giải dữ liệu thế nào?", "options": [
+    { "id": "delete", "label": "Xóa ngay 80 vì ngoại lệ luôn là dữ liệu sai." },
+    { "id": "robust", "label": "Median ít nhạy với ngoại lệ; xem thêm phân phối và độ phân tán." },
+    { "id": "mean-only", "label": "Chỉ dùng mean vì mean luôn đại diện tốt nhất." }
+  ], "correctId": "robust" },
+  "explanation": "Với [2,3,3,4,80], tổng là 92 nên mean = 92/5 = 18.4. Phần tử giữa vẫn là 3 nên median = 3. Độ lệch chuẩn mẫu tăng từ khoảng 2.345 lên 34.443 (ddof=1). Điều này không có nghĩa median sẽ không bao giờ đổi: nếu thêm 80 vào dữ liệu ban đầu thay vì thay thế 8, N=6 và median=3.5.",
+  "sourceLabel": "Lộ trình Data Science — 100 mục chi tiết, chủ đề 07",
+  "convention": "Thay thế giá trị cuối, giữ N=5 · Độ lệch chuẩn mẫu: ddof=1"
+}

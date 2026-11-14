@@ -1,0 +1,38 @@
+{
+  "permissions": {
+    "allow": [
+      "command(Get-ChildItem -Force)",
+      "command(regex:Get-Content .*)",
+      "command(regex:Get-ChildItem .*)",
+      "command(regex:Test-Path .*)",
+      "command(regex:rg .*)",
+      "command(regex:npm view .*)",
+      "command(regex:npm install.*)",
+      "command(regex:npm ci.*)",
+      "command(regex:npm run .*)",
+      "command(npm --version)",
+      "command(regex:npm ls.*)",
+      "command(regex:npm.cmd view .*)",
+      "command(regex:npm.cmd install.*)",
+      "command(regex:npm.cmd ci.*)",
+      "command(regex:npm.cmd run .*)",
+      "command(npm.cmd --version)",
+      "command(regex:npm.cmd ls.*)",
+      "command(regex:npx .*)",
+      "command(regex:npx.cmd .*)",
+      "command(node --version)",
+      "command(node -v)",
+      "command(regex:node -e .*)",
+      "command(Remove-Item -Path vitest.config.ts)",
+      "read_url(nextjs.org)",
+      "read_url(react.dev)",
+      "read_url(tailwindcss.com)",
+      "read_url(ui.shadcn.com)",
+      "read_url(npmjs.com)",
+      "read_url(registry.npmjs.org)",
+      "command(npm test)",
+      "command(npm.cmd test)",
+      "command(git status --short)"
+    ]
+  }
+}

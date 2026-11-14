@@ -1,0 +1,121 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:ds100:lesson:1",
+  "title": "DS-100 authored lesson v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "id", "topicId", "scope", "status", "revision", "title", "objectives", "sourceRefs", "sources", "game", "challenges", "coverage", "passPolicy"],
+  "properties": {
+    "schemaVersion": {"const": 1},
+    "id": {"$ref": "#/$defs/id"},
+    "topicId": {"type": "integer", "minimum": 1, "maximum": 100},
+    "scope": {"enum": ["micro_lab", "topic"]},
+    "status": {"enum": ["planned", "draft", "review", "published"]},
+    "revision": {"type": "integer", "minimum": 1},
+    "title": {"$ref": "#/$defs/text"},
+    "objectives": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["id", "text"],
+        "properties": {"id": {"$ref": "#/$defs/id"}, "text": {"$ref": "#/$defs/text"}}
+      }
+    },
+    "sourceRefs": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"$ref": "#/$defs/sourceRef"}},
+    "sources": {"$ref": "#/$defs/ids"},
+    "game": {"oneOf": [
+      {"$ref": "#/$defs/matrix"}, {"$ref": "#/$defs/parameter"},
+      {"$ref": "#/$defs/pipeline"}, {"$ref": "#/$defs/code"}, {"$ref": "#/$defs/decision"}
+    ]},
+    "challenges": {"type": "array", "minItems": 4, "items": {"$ref": "#/$defs/challenge"}},
+    "coverage": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["section", "itemIndex", "competencyId", "challengeIds"],
+        "properties": {
+          "section": {"$ref": "#/$defs/section"}, "itemIndex": {"type": "integer", "minimum": 0},
+          "competencyId": {"$ref": "#/$defs/id"}, "challengeIds": {"$ref": "#/$defs/ids"}
+        }
+      }
+    },
+    "passPolicy": {
+      "type": "object", "additionalProperties": false, "required": ["requiredPillars"],
+      "properties": {"requiredPillars": {"type": "array", "minItems": 4, "maxItems": 4, "uniqueItems": true, "items": {"$ref": "#/$defs/pillar"}}}
+    }
+  },
+  "$defs": {
+    "id": {"type": "string", "minLength": 1, "maxLength": 120, "pattern": "^[a-zA-Z0-9_.-]+$"},
+    "text": {"type": "string", "minLength": 1, "maxLength": 8000},
+    "ids": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"$ref": "#/$defs/id"}},
+    "section": {"enum": ["objective", "coreConcepts", "commandsAndTools", "minimumPractices", "commonPitfalls", "doneCriteria"]},
+    "pillar": {"enum": ["essence", "tooling", "pitfall", "practice"]},
+    "sourceRef": {
+      "type": "object", "additionalProperties": false, "required": ["section", "itemIndex"],
+      "properties": {"section": {"$ref": "#/$defs/section"}, "itemIndex": {"type": "integer", "minimum": 0}}
+    },
+    "challenge": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "pillar", "required", "prompt", "variantSetId", "validator", "hints"],
+      "properties": {
+        "id": {"$ref": "#/$defs/id"}, "pillar": {"$ref": "#/$defs/pillar"}, "required": {"type": "boolean"},
+        "prompt": {"$ref": "#/$defs/text"}, "variantSetId": {"$ref": "#/$defs/id"},
+        "validator": {
+          "type": "object", "additionalProperties": false, "required": ["id", "version", "fixtureRef"],
+          "properties": {"id": {"$ref": "#/$defs/id"}, "version": {"type": "integer", "minimum": 1}, "fixtureRef": {"$ref": "#/$defs/id"}}
+        },
+        "hints": {"type": "array", "minItems": 3, "maxItems": 3, "items": {"$ref": "#/$defs/text"}}
+      }
+    },
+    "matrix": {
+      "type": "object", "additionalProperties": false,
+      "required": ["type", "datasetRef", "mode", "allowedOperations", "showShapes"],
+      "properties": {
+        "type": {"const": "MATRIX_SHAPER"}, "datasetRef": {"$ref": "#/$defs/id"},
+        "mode": {"enum": ["reshape", "reduce_axis", "mask", "broadcast", "join", "groupby"]},
+        "allowedOperations": {"$ref": "#/$defs/ids"}, "showShapes": {"type": "boolean"}
+      }
+    },
+    "slider": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "label", "min", "max", "step", "initial"],
+      "properties": {
+        "id": {"$ref": "#/$defs/id"}, "label": {"$ref": "#/$defs/text"},
+        "min": {"type": "number"}, "max": {"type": "number"},
+        "step": {"type": "number", "exclusiveMinimum": 0}, "initial": {"type": "number"}
+      }
+    },
+    "parameter": {
+      "type": "object", "additionalProperties": false,
+      "required": ["type", "datasetRef", "simulationId", "controls"],
+      "properties": {
+        "type": {"const": "PARAMETER_SIMULATOR"}, "datasetRef": {"$ref": "#/$defs/id"},
+        "simulationId": {"enum": ["summary_statistics", "threshold_cost", "sampling", "regression", "learning_curve", "ab_test"]},
+        "controls": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/slider"}}
+      }
+    },
+    "pipeline": {
+      "type": "object", "additionalProperties": false,
+      "required": ["type", "scenarioRef", "paletteNodeTypes", "maxNodes"],
+      "properties": {
+        "type": {"const": "PIPELINE_ARCHITECT"}, "scenarioRef": {"$ref": "#/$defs/id"},
+        "paletteNodeTypes": {"$ref": "#/$defs/ids"}, "maxNodes": {"type": "integer", "minimum": 2, "maximum": 100}
+      }
+    },
+    "code": {
+      "type": "object", "additionalProperties": false,
+      "required": ["type", "language", "mode", "starterRef", "allowedCommandIds"],
+      "properties": {
+        "type": {"const": "CODE_REFACTOR_LAB"}, "language": {"enum": ["python", "sql", "shell"]},
+        "mode": {"enum": ["structured", "runtime"]}, "starterRef": {"$ref": "#/$defs/id"}, "allowedCommandIds": {"$ref": "#/$defs/ids"}
+      }
+    },
+    "decision": {
+      "type": "object", "additionalProperties": false,
+      "required": ["type", "scenarioRef", "objectiveMetricIds", "allowMultipleSolutions"],
+      "properties": {
+        "type": {"const": "DECISION_SCENARIO"}, "scenarioRef": {"$ref": "#/$defs/id"},
+        "objectiveMetricIds": {"$ref": "#/$defs/ids"}, "allowMultipleSolutions": {"type": "boolean"}
+      }
+    }
+  }
+}

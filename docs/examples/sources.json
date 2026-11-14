@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "sources": [
+    {
+      "id": "user.curriculum",
+      "title": "Lộ trình Data Science 100 mục chi tiết",
+      "publisher": "Tài liệu do người dùng cung cấp",
+      "url": "https://docs.google.com/document/d/1nEHxKnNS0fbf1A0Sma_sXUSFO79NWqAz/edit",
+      "localFile": "Lo_trinh_Data_Science_100_muc_chi_tiet.docx",
+      "retrievedOn": "2026-11-14",
+      "purpose": "Phạm vi, mức ưu tiên và sáu phần từng topic",
+      "licenseStatus": "user_supplied_project_source_not_public_redistribution_grant"
+    },
+    {
+      "id": "numpy.mean",
+      "title": "NumPy — numpy.mean",
+      "publisher": "NumPy",
+      "url": "https://numpy.org/doc/stable/reference/generated/numpy.mean.html",
+      "retrievedOn": "2026-11-14",
+      "purpose": "Đối chiếu mean và axis; không phải nguồn duy nhất cho toàn NumPy",
+      "licenseStatus": "reference_link_only_no_copied_assets"
+    },
+    {
+      "id": "user.synthetic",
+      "title": "Synthetic matrix fixtures DS-100",
+      "publisher": "DS-100 project",
+      "url": null,
+      "retrievedOn": "2026-11-14",
+      "purpose": "Dữ liệu số nhỏ được tạo cho ví dụ contract",
+      "licenseStatus": "project_authored_license_to_be_set_before_public_release"
+    }
+  ]
+}

@@ -1,0 +1,3991 @@
+{
+  "schemaVersion": 1,
+  "sourceFile": "Lo_trinh_Data_Science_100_muc_chi_tiet.docx",
+  "sourceSha256": "9bfd93ee0acaababdabed3d448b56abf032b55858b7a83b627a581d9b6d2074a",
+  "extractedOn": "2026-11-14",
+  "blocks": [
+    {
+      "id": "KHOI_I",
+      "title": "KHỐI I - NỀN TẢNG DỮ LIỆU VÀ THỐNG KÊ"
+    },
+    {
+      "id": "KHOI_II",
+      "title": "KHỐI II - FEATURE ENGINEERING VÀ MACHINE LEARNING"
+    },
+    {
+      "id": "KHOI_III",
+      "title": "KHỐI III - ENGINEERING VÀ MLOPS CƠ BẢN"
+    },
+    {
+      "id": "KHOI_IV",
+      "title": "KHỐI IV - TOÁN, THỐNG KÊ VÀ RISK NÂNG CAO"
+    },
+    {
+      "id": "KHOI_V",
+      "title": "KHỐI V - BUSINESS VÀ SPECIALIZED DATA SCIENCE"
+    },
+    {
+      "id": "KHOI_VI",
+      "title": "KHỐI VI - DATA ENGINEERING VÀ SOFTWARE PRACTICE"
+    },
+    {
+      "id": "KHOI_VII",
+      "title": "KHỐI VII - MODEL DIAGNOSTICS NÂNG CAO"
+    },
+    {
+      "id": "KHOI_VIII",
+      "title": "KHỐI VIII - LLM, EMBEDDINGS VÀ RAG"
+    },
+    {
+      "id": "KHOI_IX",
+      "title": "KHỐI IX - COMMUNICATION, EXPERIMENT VÀ SYSTEM DESIGN"
+    }
+  ],
+  "topics": [
+    {
+      "id": 1,
+      "code": "01",
+      "title": "Python thực chiến",
+      "blockId": "KHOI_I",
+      "priority": "Bắt buộc",
+      "sourceAnchor": {
+        "paragraph": 141
+      },
+      "sections": {
+        "objective": [
+          "Viết được script xử lý dữ liệu có cấu trúc, không phụ thuộc hoàn toàn vào notebook."
+        ],
+        "coreConcepts": [
+          "Kiểu dữ liệu: int, float, str, bool, None, list, tuple, set, dict",
+          "Indexing, slicing, list/dict comprehension",
+          "Điều kiện if/elif/else; vòng lặp for/while",
+          "Function: parameter, return, default argument, *args, **kwargs, scope",
+          "Module/package, import, __name__ == \"__main__\"",
+          "Exception handling và đọc traceback",
+          "File text/JSON, pathlib, môi trường ảo và quản lý dependency"
+        ],
+        "commandsAndTools": [
+          "type(), isinstance(), len()",
+          "range(), enumerate(), zip(), sorted()",
+          "str.lower(), strip(), replace(), split(), join()",
+          "list.append(), extend(), pop(); dict.get(), items(), update()",
+          "def, return, lambda, *args, **kwargs",
+          "try/except/else/finally",
+          "open(), json.load(), json.dump(), pathlib.Path",
+          "python -m venv .venv; pip install; pip freeze > requirements.txt"
+        ],
+        "minimumPractices": [
+          "Viết script đọc một file JSON, kiểm tra dữ liệu, chuyển thành cấu trúc Python và lưu kết quả.",
+          "Tách một notebook đơn giản thành các function: load_data(), clean_data(), summarize_data()."
+        ],
+        "commonPitfalls": [
+          "Nhét toàn bộ logic vào một cell hoặc một function quá dài.",
+          "Dùng except: pass làm mất lỗi.",
+          "Hard-code đường dẫn và secret vào code.",
+          "Không hiểu mutable/immutable dẫn đến sửa dữ liệu ngoài ý muốn."
+        ],
+        "doneCriteria": [
+          "Tự viết được script chạy từ terminal; biết tổ chức function/module; đọc được traceback; tạo được virtual environment và requirements.txt."
+        ]
+      }
+    },
+    {
+      "id": 2,
+      "code": "02",
+      "title": "NumPy",
+      "blockId": "KHOI_I",
+      "priority": "Bắt buộc",
+      "sourceAnchor": {
+        "paragraph": 173
+      },
+      "sections": {
+        "objective": [
+          "Hiểu và thao tác dữ liệu số dưới dạng mảng hiệu quả, làm nền cho ML và scientific computing."
+        ],
+        "coreConcepts": [
+          "ndarray, shape, ndim, size, dtype",
+          "Indexing/slicing và boolean masking",
+          "Vectorization và broadcasting",
+          "Reshape, transpose, concatenate/stack",
+          "Thống kê trên mảng và xử lý NaN",
+          "Random number generation có seed/reproducibility",
+          "Đại số tuyến tính cơ bản: dot product, matrix multiplication, norm, eig, SVD"
+        ],
+        "commandsAndTools": [
+          "np.array(), zeros(), ones(), full(), arange(), linspace()",
+          "arr.shape, ndim, size, dtype, reshape(), ravel(), T",
+          "np.where(), np.select(), np.unique(), np.sort(), np.argsort()",
+          "np.mean(), median(), std(), var(), quantile(), percentile(), sum()",
+          "np.isnan(), nanmean(), nanmedian()",
+          "np.random.default_rng(), rng.normal(), uniform(), integers(), choice()",
+          "np.concatenate(), vstack(), hstack(), stack()",
+          "np.dot(), A @ B, np.linalg.norm(), inv(), eig(), svd()"
+        ],
+        "minimumPractices": [
+          "Tạo ma trận điểm sinh viên, tính trung bình từng môn bằng vectorization.",
+          "Mô phỏng 10.000 quan sát từ Normal/Binomial và kiểm tra mean/std."
+        ],
+        "commonPitfalls": [
+          "Loop Python cho phép toán có thể vectorize.",
+          "Nhầm axis=0 và axis=1.",
+          "Broadcasting chạy được nhưng logic sai.",
+          "Dùng inverse ma trận một cách máy móc khi bài toán có cách ổn định hơn."
+        ],
+        "doneCriteria": [
+          "Đọc được shape của mảng, viết được boolean mask, vectorize phép tính, hiểu broadcasting và dùng được các phép linalg cơ bản."
+        ]
+      }
+    },
+    {
+      "id": 3,
+      "code": "03",
+      "title": "Pandas và Data Wrangling",
+      "blockId": "KHOI_I",
+      "priority": "Bắt buộc",
+      "sourceAnchor": {
+        "paragraph": 205
+      },
+      "sections": {
+        "objective": [
+          "Đọc, kiểm tra, biến đổi, ghép và tổng hợp dữ liệu tabular thành thạo."
+        ],
+        "coreConcepts": [
+          "Series và DataFrame; index và column",
+          "Đọc/ghi CSV, Excel, JSON, SQL, Parquet",
+          "Khám phá schema và chất lượng dữ liệu",
+          "Chọn cột/hàng với loc/iloc; filter nhiều điều kiện",
+          "Sort, dtype conversion, string và datetime operations",
+          "GroupBy: split-apply-combine, agg, transform",
+          "Merge/join và cardinality one-to-one/one-to-many/many-to-many",
+          "Concat, pivot, pivot_table, melt",
+          "Rolling, expanding, resample cho dữ liệu thời gian"
+        ],
+        "commandsAndTools": [
+          "pd.read_csv(), read_excel(), read_json(), read_sql(), read_parquet()",
+          "df.to_csv(), to_excel(), to_parquet()",
+          "df.head(), sample(), info(), describe(), shape, dtypes, nunique()",
+          "df.loc[], df.iloc[], isin(), between(), query()",
+          "sort_values(), astype(), pd.to_numeric(), pd.to_datetime()",
+          "groupby(), agg(), transform(), size(), count()",
+          "pd.merge(), df.merge(), pd.concat()",
+          "pivot(), pivot_table(), melt()",
+          "rolling(), expanding(), resample()"
+        ],
+        "minimumPractices": [
+          "Từ file bán hàng, tính doanh thu theo tháng, khách hàng và sản phẩm.",
+          "Ghép customer + order + product và kiểm tra row count trước/sau merge."
+        ],
+        "commonPitfalls": [
+          "Merge làm nhân số dòng nhưng không kiểm tra cardinality.",
+          "Lạm dụng apply() thay vì vectorized operation.",
+          "Nhầm count() với size() khi có NaN.",
+          "Reset/index không đúng làm mất khóa dữ liệu."
+        ],
+        "doneCriteria": [
+          "Có thể biến dữ liệu thô thành bảng phân tích hoàn chỉnh và giải thích được từng bước merge/groupby/reshape."
+        ]
+      }
+    },
+    {
+      "id": 4,
+      "code": "04",
+      "title": "Data Cleaning và EDA",
+      "blockId": "KHOI_I",
+      "priority": "Bắt buộc",
+      "sourceAnchor": {
+        "paragraph": 240
+      },
+      "sections": {
+        "objective": [
+          "Phát hiện vấn đề dữ liệu, hiểu phân phối và mối quan hệ trước khi modeling."
+        ],
+        "coreConcepts": [
+          "Data quality: schema, missing, duplicate, uniqueness, range, category, unit, business rule",
+          "Phân biệt duplicate kỹ thuật và nhiều giao dịch hợp lệ",
+          "Missing pattern và quyết định drop/impute/giữ missing indicator",
+          "Outlier: IQR, z-score, robust methods, domain rule",
+          "EDA đơn biến, hai biến, đa biến",
+          "Phân phối, skewness, kurtosis, segment analysis",
+          "Data leakage sơ bộ và bất thường theo thời gian"
+        ],
+        "commandsAndTools": [
+          "df.info(), describe(include=\"all\"), isna().sum(), duplicated().sum(), nunique()",
+          "value_counts(dropna=False), quantile()",
+          "scipy.stats.zscore()",
+          "sns.histplot(), boxplot(), countplot(), scatterplot(), heatmap(), pairplot()"
+        ],
+        "minimumPractices": [
+          "Viết một EDA report cho dataset thật với 10 phát hiện có bằng chứng.",
+          "Tạo bảng kiểm tra business rule và liệt kê số bản ghi vi phạm từng rule."
+        ],
+        "commonPitfalls": [
+          "Thấy outlier là xóa.",
+          "Chỉ xem biểu đồ tổng thể, không phân tích theo segment/time.",
+          "Dùng test set để ra quyết định feature/model.",
+          "Đánh đồng missing với lỗi dữ liệu."
+        ],
+        "doneCriteria": [
+          "Tự tạo được checklist chất lượng, tìm được vấn đề quan trọng và đề xuất cách xử lý có lý do nghiệp vụ/thống kê."
+        ]
+      }
+    },
+    {
+      "id": 5,
+      "code": "05",
+      "title": "Data Visualization",
+      "blockId": "KHOI_I",
+      "priority": "Bắt buộc",
+      "sourceAnchor": {
+        "paragraph": 268
+      },
+      "sections": {
+        "objective": [
+          "Chọn đúng biểu đồ và truyền đạt insight rõ, không gây hiểu nhầm."
+        ],
+        "coreConcepts": [
+          "Nguyên tắc mapping biến -> chart",
+          "Distribution, comparison, relationship, time trend, composition",
+          "Scale tuyến tính/log, axis, baseline, sorting",
+          "Color/annotation có mục đích; tránh clutter",
+          "Matplotlib object-oriented API",
+          "Seaborn statistical plots",
+          "Biểu đồ cho uncertainty và distribution chứ không chỉ mean"
+        ],
+        "commandsAndTools": [
+          "plt.subplots(), ax.plot(), scatter(), bar(), hist(), boxplot()",
+          "ax.set_title(), set_xlabel(), set_ylabel(), legend(), grid()",
+          "sns.histplot(), kdeplot(), boxplot(), violinplot(), countplot(), barplot(), scatterplot(), lineplot(), heatmap(), pairplot()"
+        ],
+        "minimumPractices": [
+          "Tạo 5 biểu đồ cho cùng dataset và giải thích vì sao mỗi chart phù hợp.",
+          "Viết một trang dashboard tĩnh kể câu chuyện từ overview -> driver -> segment -> recommendation."
+        ],
+        "commonPitfalls": [
+          "Cắt trục y gây phóng đại khác biệt.",
+          "Dùng pie chart quá nhiều category.",
+          "Chỉ trang trí mà không có thông điệp.",
+          "Dùng mean barplot khi distribution rất lệch mà không thể hiện uncertainty."
+        ],
+        "doneCriteria": [
+          "Nhìn câu hỏi phân tích và tự chọn được chart; mỗi chart có title, axis, unit và thông điệp rõ."
+        ]
+      }
+    },
+    {
+      "id": 6,
+      "code": "06",
+      "title": "SQL",
+      "blockId": "KHOI_I",
+      "priority": "Bắt buộc",
+      "sourceAnchor": {
+        "paragraph": 295
+      },
+      "sections": {
+        "objective": [
+          "Truy vấn dữ liệu nghiệp vụ từ database và xây bảng phân tích chính xác."
+        ],
+        "coreConcepts": [
+          "SELECT/FROM/WHERE; logic AND/OR/NOT",
+          "IN, BETWEEN, LIKE, NULL semantics",
+          "Aggregate và GROUP BY/HAVING",
+          "CASE WHEN và conditional aggregation",
+          "JOIN và cardinality",
+          "Subquery và CTE",
+          "Window functions và thứ tự xử lý SQL",
+          "Date/string functions tùy hệ quản trị",
+          "Query readability và kiểm tra duplicate sau join"
+        ],
+        "commandsAndTools": [
+          "SELECT, DISTINCT, WHERE, ORDER BY, LIMIT/TOP",
+          "COUNT(), SUM(), AVG(), MIN(), MAX()",
+          "GROUP BY, HAVING",
+          "CASE WHEN ... THEN ... ELSE ... END",
+          "INNER/LEFT/RIGHT/FULL JOIN",
+          "WITH ... AS (...)",
+          "ROW_NUMBER(), RANK(), DENSE_RANK(), LAG(), LEAD()",
+          "SUM() OVER(), AVG() OVER(), COUNT() OVER()",
+          "COALESCE(), NULLIF(), CAST(), CONVERT()"
+        ],
+        "minimumPractices": [
+          "Viết query tính doanh thu theo tháng, top khách hàng và tăng trưởng MoM.",
+          "Giải bài retention bằng CTE + window function.",
+          "Chứng minh một JOIN có/không làm tăng row count ngoài ý muốn."
+        ],
+        "commonPitfalls": [
+          "Dùng DISTINCT để che lỗi join.",
+          "Nhầm WHERE và HAVING.",
+          "COUNT(column) bỏ NULL nhưng tưởng là số row.",
+          "Không xác định grain của bảng trước khi aggregate."
+        ],
+        "doneCriteria": [
+          "Viết được query nhiều bảng có CTE/window; giải thích grain và row count; tự debug query sai logic."
+        ]
+      }
+    },
+    {
+      "id": 7,
+      "code": "07",
+      "title": "Thống kê mô tả",
+      "blockId": "KHOI_I",
+      "priority": "Bắt buộc",
+      "sourceAnchor": {
+        "paragraph": 331
+      },
+      "sections": {
+        "objective": [
+          "Tóm tắt đúng trung tâm, độ phân tán và hình dạng phân phối của dữ liệu."
+        ],
+        "coreConcepts": [
+          "Mean, median, mode",
+          "Variance, standard deviation, range, IQR",
+          "Quartile/percentile",
+          "Skewness và kurtosis",
+          "Robust statistics khi có outlier",
+          "Mối quan hệ giữa summary statistic và loại thang đo",
+          "Sample vs population statistic"
+        ],
+        "commandsAndTools": [
+          "Series.mean(), median(), mode(), var(), std(), quantile(), skew(), kurtosis()",
+          "np.mean(), median(), std(), var(), quantile(), percentile()",
+          "df.describe(include=\"all\")"
+        ],
+        "minimumPractices": [
+          "So sánh mean/median trước và sau khi thêm outlier.",
+          "Tạo bảng summary theo segment và giải thích sự khác nhau."
+        ],
+        "commonPitfalls": [
+          "Quy tắc 68-95-99.7 chỉ áp dụng gần Normal nhưng dùng cho mọi dữ liệu.",
+          "Dùng mean cho biến categorical/ordinal không phù hợp.",
+          "Kết luận chỉ từ một statistic mà bỏ distribution."
+        ],
+        "doneCriteria": [
+          "Biết chọn statistic phù hợp, giải thích ảnh hưởng outlier/skew và đọc đúng describe()."
+        ]
+      }
+    },
+    {
+      "id": 8,
+      "code": "08",
+      "title": "Xác suất",
+      "blockId": "KHOI_I",
+      "priority": "Bắt buộc",
+      "sourceAnchor": {
+        "paragraph": 357
+      },
+      "sections": {
+        "objective": [
+          "Hiểu ngôn ngữ xác suất làm nền cho thống kê, Bayes và ML."
+        ],
+        "coreConcepts": [
+          "Sample space, event, complement, union, intersection",
+          "Conditional probability P(A|B)",
+          "Independence",
+          "Law of total probability",
+          "Bayes theorem",
+          "Random variable: discrete/continuous",
+          "Expected value, variance",
+          "Probability mass/density/cumulative distribution"
+        ],
+        "commandsAndTools": [
+          "Quy ước P(A), P(A|B), P(A∩B), P(A∪B)",
+          "scipy.stats.*.pmf(), pdf(), cdf(), ppf()"
+        ],
+        "minimumPractices": [
+          "Giải bài test bệnh bằng Bayes theorem.",
+          "Mô phỏng coin/dice để đối chiếu probability lý thuyết và empirical."
+        ],
+        "commonPitfalls": [
+          "Nhầm P(A|B) với P(B|A).",
+          "Nhầm density với probability tại một điểm cho biến liên tục.",
+          "Đánh đồng independence với mutually exclusive."
+        ],
+        "doneCriteria": [
+          "Tính được conditional/Bayes cơ bản và giải thích được random variable, expectation, variance."
+        ]
+      }
+    },
+    {
+      "id": 9,
+      "code": "09",
+      "title": "Thống kê suy luận",
+      "blockId": "KHOI_I",
+      "priority": "Bắt buộc",
+      "sourceAnchor": {
+        "paragraph": 383
+      },
+      "sections": {
+        "objective": [
+          "Suy luận từ sample sang population và kiểm định giả thuyết đúng quy trình."
+        ],
+        "coreConcepts": [
+          "Population, sample, parameter, statistic",
+          "Sampling distribution và standard error",
+          "Central Limit Theorem",
+          "Confidence interval",
+          "H0/H1, significance level, test statistic, p-value",
+          "Type I/II error, statistical power, effect size",
+          "Assumption của parametric tests",
+          "Parametric vs non-parametric tests"
+        ],
+        "commandsAndTools": [
+          "scipy.stats.sem(), t.interval()",
+          "ttest_1samp(), ttest_ind(), ttest_rel()",
+          "chi2_contingency(), f_oneway()",
+          "mannwhitneyu(), wilcoxon(), kruskal()",
+          "shapiro(), levene()"
+        ],
+        "minimumPractices": [
+          "Thực hiện một hypothesis test end-to-end và viết kết luận không lạm dụng p-value.",
+          "So sánh parametric/non-parametric trên dữ liệu lệch."
+        ],
+        "commonPitfalls": [
+          "p-value không phải xác suất H0 đúng.",
+          "p<0.05 không đồng nghĩa effect quan trọng.",
+          "Test nhiều giả thuyết nhưng không điều chỉnh false positives.",
+          "Máy móc dùng normality test mà không xem sample size/plot."
+        ],
+        "doneCriteria": [
+          "Tự chọn được test phù hợp, kiểm tra assumption, báo p-value + CI + effect size và kết luận đúng ngữ cảnh."
+        ]
+      }
+    },
+    {
+      "id": 10,
+      "code": "10",
+      "title": "Correlation",
+      "blockId": "KHOI_I",
+      "priority": "Bắt buộc",
+      "sourceAnchor": {
+        "paragraph": 413
+      },
+      "sections": {
+        "objective": [
+          "Đo quan hệ giữa biến mà không nhầm tương quan với nhân quả."
+        ],
+        "coreConcepts": [
+          "Pearson: tuyến tính, numeric, nhạy outlier",
+          "Spearman/Kendall: rank, monotonic",
+          "Correlation matrix",
+          "Confounding, reverse causality, spurious correlation",
+          "Non-linear relationship có thể correlation thấp",
+          "Correlation với multicollinearity không hoàn toàn giống nhau"
+        ],
+        "commandsAndTools": [
+          "stats.pearsonr(), spearmanr(), kendalltau()",
+          "df.corr(method=\"pearson\"/\"spearman\")",
+          "sns.heatmap()"
+        ],
+        "minimumPractices": [
+          "Tạo 4 dạng quan hệ: tuyến tính, đơn điệu phi tuyến, parabolic, không quan hệ và so sánh Pearson/Spearman."
+        ],
+        "commonPitfalls": [
+          "Dùng ngưỡng |r|>0.7 như luật universal.",
+          "Correlation cao -> causal.",
+          "Không nhìn scatterplot trước khi tin coefficient."
+        ],
+        "doneCriteria": [
+          "Biết chọn Pearson/Spearman/Kendall, luôn xem plot, và diễn đạt “association” thay vì causal nếu chưa có thiết kế nhân quả."
+        ]
+      }
+    },
+    {
+      "id": 11,
+      "code": "11",
+      "title": "A/B Testing",
+      "blockId": "KHOI_I",
+      "priority": "Nên biết",
+      "sourceAnchor": {
+        "paragraph": 437
+      },
+      "sections": {
+        "objective": [
+          "Thiết kế và phân tích thí nghiệm sản phẩm/marketing có control và treatment."
+        ],
+        "coreConcepts": [
+          "Control/treatment, randomization, experimental unit",
+          "Primary metric, guardrail metric",
+          "Null/alternative hypothesis",
+          "Conversion/proportion tests",
+          "Sample size, power, minimum detectable effect",
+          "Statistical vs practical significance",
+          "Peeking, novelty effect, multiple testing"
+        ],
+        "commandsAndTools": [
+          "statsmodels.stats.proportion.proportions_ztest",
+          "scipy.stats.ttest_ind() cho continuous metric khi phù hợp",
+          "statsmodels.stats.power (khái niệm và công cụ liên quan)"
+        ],
+        "minimumPractices": [
+          "Phân tích A/B conversion với CI và lift.",
+          "Thiết kế experiment memo: hypothesis, unit, metric, MDE, duration, stopping rule."
+        ],
+        "commonPitfalls": [
+          "Dừng test khi p<0.05 giữa chừng mà không có sequential design.",
+          "Đổi metric chính sau khi xem kết quả.",
+          "Randomize theo user nhưng phân tích theo event độc lập."
+        ],
+        "doneCriteria": [
+          "Viết được experiment plan và report gồm effect, CI, p-value, business impact và caveat."
+        ]
+      }
+    },
+    {
+      "id": 12,
+      "code": "12",
+      "title": "Feature Engineering",
+      "blockId": "KHOI_II",
+      "priority": "Bắt buộc",
+      "sourceAnchor": {
+        "paragraph": 466
+      },
+      "sections": {
+        "objective": [
+          "Biến dữ liệu thô thành đặc trưng hữu ích mà không tạo leakage."
+        ],
+        "coreConcepts": [
+          "Imputation, encoding, scaling, transformations",
+          "Feature từ datetime: year/month/dayofweek/hour/elapsed",
+          "Numerical interactions: ratio, difference, sum, polynomial",
+          "Binning và domain features",
+          "Text length/count/simple lexical features",
+          "Missing indicator",
+          "Fit preprocessing chỉ trên training data"
+        ],
+        "commandsAndTools": [
+          "SimpleImputer, KNNImputer, OneHotEncoder, OrdinalEncoder",
+          "StandardScaler, MinMaxScaler, RobustScaler",
+          "np.log1p(), PowerTransformer(), PolynomialFeatures()",
+          "pd.cut(), pd.qcut(), .dt.year/.month/.dayofweek/.hour"
+        ],
+        "minimumPractices": [
+          "Tạo 10 features cho churn hoặc ecommerce và giải thích business meaning.",
+          "So sánh baseline trước/sau feature engineering bằng CV."
+        ],
+        "commonPitfalls": [
+          "Tạo feature bằng dữ liệu tương lai.",
+          "Target encoding trên toàn data.",
+          "Tạo hàng trăm feature không có giả thuyết/validation."
+        ],
+        "doneCriteria": [
+          "Feature có định nghĩa rõ, available at prediction time, được tạo trong pipeline và chứng minh giá trị bằng validation."
+        ]
+      }
+    },
+    {
+      "id": 13,
+      "code": "13",
+      "title": "Feature Selection",
+      "blockId": "KHOI_II",
+      "priority": "Nên biết",
+      "sourceAnchor": {
+        "paragraph": 493
+      },
+      "sections": {
+        "objective": [
+          "Giảm feature dư thừa/noise, tăng interpretability và có thể cải thiện generalization."
+        ],
+        "coreConcepts": [
+          "Filter methods: variance, correlation, univariate statistics, mutual information",
+          "Wrapper: RFE/RFECV",
+          "Embedded: L1/Lasso, tree importance",
+          "Selection phải nằm trong CV khi có learning from target",
+          "Stability và domain relevance"
+        ],
+        "commandsAndTools": [
+          "VarianceThreshold()",
+          "SelectKBest(), f_classif, f_regression, chi2, mutual_info_classif/regression",
+          "RFE(), RFECV()",
+          "SelectFromModel()"
+        ],
+        "minimumPractices": [
+          "So sánh full features vs top-k bằng cross-validation.",
+          "Kiểm tra stability của selected features qua nhiều folds/seeds."
+        ],
+        "commonPitfalls": [
+          "Select feature bằng toàn dataset trước CV.",
+          "Xóa feature chỉ vì pairwise correlation cao mà bỏ business meaning.",
+          "Tin hoàn toàn impurity-based feature importance."
+        ],
+        "doneCriteria": [
+          "Biết ít nhất 1 filter + 1 wrapper + 1 embedded method và đánh giá selection trong pipeline/CV."
+        ]
+      }
+    },
+    {
+      "id": 14,
+      "code": "14",
+      "title": "Dimensionality Reduction",
+      "blockId": "KHOI_II",
+      "priority": "Nên biết",
+      "sourceAnchor": {
+        "paragraph": 518
+      },
+      "sections": {
+        "objective": [
+          "Giảm chiều hoặc trực quan hóa dữ liệu cao chiều đúng mục đích."
+        ],
+        "coreConcepts": [
+          "PCA: variance, principal components, explained variance",
+          "Chuẩn hóa trước PCA khi scale khác nhau",
+          "PCA linear và unsupervised",
+          "t-SNE/UMAP chủ yếu cho visualization/manifold",
+          "Không diễn giải khoảng cách/global geometry của t-SNE quá mức"
+        ],
+        "commandsAndTools": [
+          "PCA(n_components=...), fit_transform(), explained_variance_ratio_",
+          "TSNE()",
+          "umap.UMAP()"
+        ],
+        "minimumPractices": [
+          "Chọn số component đạt 90-95% explained variance rồi đánh giá model.",
+          "Visualize embeddings bằng PCA/t-SNE/UMAP và so sánh."
+        ],
+        "commonPitfalls": [
+          "Dùng t-SNE output làm feature mặc định cho production.",
+          "Fit PCA trên toàn data trước split.",
+          "Quên scale khi đơn vị rất khác nhau."
+        ],
+        "doneCriteria": [
+          "Giải thích được PCA và sử dụng trong pipeline; biết t-SNE/UMAP là công cụ exploratory chứ không phải mặc định preprocessing."
+        ]
+      }
+    },
+    {
+      "id": 15,
+      "code": "15",
+      "title": "Machine Learning Fundamentals",
+      "blockId": "KHOI_II",
+      "priority": "Bắt buộc",
+      "sourceAnchor": {
+        "paragraph": 542
+      },
+      "sections": {
+        "objective": [
+          "Hiểu cấu trúc bài toán ML và train/validation/test trước khi học thuật toán."
+        ],
+        "coreConcepts": [
+          "Supervised vs unsupervised",
+          "Regression vs classification vs clustering",
+          "Feature X, target y, observation/grain",
+          "Train/validation/test",
+          "Fit, predict, predict_proba",
+          "Generalization",
+          "Underfitting, overfitting, bias-variance",
+          "Baseline và metric gắn với business"
+        ],
+        "commandsAndTools": [
+          "train_test_split()",
+          "model.fit(), predict(), predict_proba(), score()"
+        ],
+        "minimumPractices": [
+          "Lấy một dataset và viết problem framing: target, unit, split, metric, baseline trước khi model."
+        ],
+        "commonPitfalls": [
+          "Chọn thuật toán trước khi định nghĩa target/metric.",
+          "Tune trên test set.",
+          "Không phân biệt validation và test."
+        ],
+        "doneCriteria": [
+          "Có thể thiết kế một ML experiment hợp lý trước khi viết model.fit()."
+        ]
+      }
+    },
+    {
+      "id": 16,
+      "code": "16",
+      "title": "Regression",
+      "blockId": "KHOI_II",
+      "priority": "Bắt buộc",
+      "sourceAnchor": {
+        "paragraph": 567
+      },
+      "sections": {
+        "objective": [
+          "Dự đoán target liên tục và hiểu linear/non-linear regression cùng assumptions."
+        ],
+        "coreConcepts": [
+          "Linear regression: coefficient, intercept, residual",
+          "Assumptions: linearity, residual independence, homoscedasticity, multicollinearity tùy mục tiêu inference",
+          "Ridge/Lasso/ElasticNet regularization",
+          "Tree/ensemble regression",
+          "Residual analysis và extrapolation"
+        ],
+        "commandsAndTools": [
+          "LinearRegression(), Ridge(), Lasso(), ElasticNet()",
+          "DecisionTreeRegressor(), RandomForestRegressor()",
+          "GradientBoostingRegressor(), HistGradientBoostingRegressor()"
+        ],
+        "minimumPractices": [
+          "Dự đoán giá/nhu cầu với baseline + linear + tree ensemble; so sánh MAE/RMSE."
+        ],
+        "commonPitfalls": [
+          "Dùng R2 cao làm bằng chứng causal.",
+          "Không xem residual.",
+          "Scale target/feature rồi quên inverse transform khi báo cáo."
+        ],
+        "doneCriteria": [
+          "Huấn luyện và so sánh ít nhất linear, regularized và tree-based regression; giải thích metric và residual."
+        ]
+      }
+    },
+    {
+      "id": 17,
+      "code": "17",
+      "title": "Classification",
+      "blockId": "KHOI_II",
+      "priority": "Bắt buộc",
+      "sourceAnchor": {
+        "paragraph": 590
+      },
+      "sections": {
+        "objective": [
+          "Dự đoán nhãn/lớp và quản lý probability, threshold, imbalance."
+        ],
+        "coreConcepts": [
+          "Binary/multiclass classification",
+          "Logistic regression: sigmoid, odds, log-odds",
+          "KNN và distance",
+          "Naive Bayes assumptions",
+          "SVM margin/kernel",
+          "Decision Tree/Random Forest/Boosting",
+          "Probability vs predicted class",
+          "Threshold và class imbalance"
+        ],
+        "commandsAndTools": [
+          "LogisticRegression(), KNeighborsClassifier(), GaussianNB(), MultinomialNB()",
+          "SVC(probability=True khi cần probability, cân nhắc chi phí)",
+          "DecisionTreeClassifier(), RandomForestClassifier()"
+        ],
+        "minimumPractices": [
+          "Bài churn/spam: huấn luyện 4 model, so sánh PR-AUC/ROC-AUC/F1 và threshold."
+        ],
+        "commonPitfalls": [
+          "Dùng accuracy cho severe imbalance.",
+          "Label encoding nominal rồi hiểu số có thứ tự.",
+          "So model chỉ bằng default threshold 0.5."
+        ],
+        "doneCriteria": [
+          "Biết xây classification baseline, lấy probability, chọn metric và giải thích trade-off FP/FN."
+        ]
+      }
+    },
+    {
+      "id": 18,
+      "code": "18",
+      "title": "Model Evaluation",
+      "blockId": "KHOI_II",
+      "priority": "Bắt buộc",
+      "sourceAnchor": {
+        "paragraph": 616
+      },
+      "sections": {
+        "objective": [
+          "Đánh giá model bằng metric phù hợp và phân tích sai số thay vì chỉ nhìn một con số."
+        ],
+        "coreConcepts": [
+          "Regression: MAE, MSE/RMSE, R2, MAPE limitations",
+          "Classification: confusion matrix, accuracy, precision, recall, F1",
+          "ROC-AUC và PR-AUC",
+          "Micro/macro/weighted averaging",
+          "Metric phải gắn cost/business",
+          "Segment/error analysis"
+        ],
+        "commandsAndTools": [
+          "mean_absolute_error(), mean_squared_error(), root_mean_squared_error(), r2_score()",
+          "confusion_matrix(), accuracy_score(), precision_score(), recall_score(), f1_score(), classification_report()",
+          "roc_auc_score(), roc_curve(), precision_recall_curve(), average_precision_score()"
+        ],
+        "minimumPractices": [
+          "Tạo model card nhỏ: overall metrics + confusion matrix + metrics theo segment."
+        ],
+        "commonPitfalls": [
+          "Chọn metric sau khi thấy kết quả.",
+          "MAPE khi y gần 0.",
+          "Accuracy cho imbalance.",
+          "ROC-AUC cao nhưng threshold business hoạt động kém."
+        ],
+        "doneCriteria": [
+          "Tự chọn primary/secondary metrics và giải thích được chúng bằng business cost."
+        ]
+      }
+    },
+    {
+      "id": 19,
+      "code": "19",
+      "title": "Cross-Validation",
+      "blockId": "KHOI_II",
+      "priority": "Bắt buộc",
+      "sourceAnchor": {
+        "paragraph": 641
+      },
+      "sections": {
+        "objective": [
+          "Ước lượng generalization ổn định và chọn split phù hợp cấu trúc dữ liệu."
+        ],
+        "coreConcepts": [
+          "KFold",
+          "StratifiedKFold",
+          "GroupKFold khi cùng entity xuất hiện nhiều dòng",
+          "TimeSeriesSplit cho thời gian",
+          "Cross-validation scoring và variance",
+          "Nested CV khái niệm khi tuning + evaluation nghiêm ngặt"
+        ],
+        "commandsAndTools": [
+          "KFold(), StratifiedKFold(), GroupKFold(), TimeSeriesSplit()",
+          "cross_val_score(), cross_validate(), cross_val_predict()"
+        ],
+        "minimumPractices": [
+          "So sánh KFold và StratifiedKFold trên imbalance data.",
+          "Tạo GroupKFold theo customer_id để tránh customer xuất hiện ở train/test."
+        ],
+        "commonPitfalls": [
+          "Random KFold cho time series.",
+          "Split theo row khi entity lặp lại gây leakage.",
+          "Chỉ báo mean CV mà không xem độ phân tán."
+        ],
+        "doneCriteria": [
+          "Chọn được splitter dựa trên data generating process và giải thích vì sao."
+        ]
+      }
+    },
+    {
+      "id": 20,
+      "code": "20",
+      "title": "Data Leakage",
+      "blockId": "KHOI_II",
+      "priority": "Bắt buộc",
+      "sourceAnchor": {
+        "paragraph": 665
+      },
+      "sections": {
+        "objective": [
+          "Nhận diện và ngăn mọi thông tin không hợp lệ từ validation/test/future lọt vào training."
+        ],
+        "coreConcepts": [
+          "Target leakage",
+          "Train-test contamination",
+          "Temporal leakage",
+          "Entity leakage",
+          "Feature availability at inference time",
+          "Leakage qua scaling/imputation/selection/target encoding/SMOTE",
+          "Leakage qua cross-validation sai cấu trúc"
+        ],
+        "commandsAndTools": [
+          "Pipeline(), ColumnTransformer()",
+          "Fit preprocessing trên X_train/fold; chỉ transform validation/test"
+        ],
+        "minimumPractices": [
+          "Tạo một ví dụ leakage làm CV cao bất thường rồi sửa bằng pipeline/split đúng.",
+          "Audit từng feature: thời điểm tạo và availability khi dự đoán."
+        ],
+        "commonPitfalls": [
+          "Scale/impute/select trên toàn data trước split.",
+          "SMOTE trước CV.",
+          "Feature chứa outcome tương lai.",
+          "Customer cùng xuất hiện cả train và test."
+        ],
+        "doneCriteria": [
+          "Có checklist leakage và giải thích được vì sao từng bước preprocessing phải được fit trong training fold."
+        ]
+      }
+    },
+    {
+      "id": 21,
+      "code": "21",
+      "title": "Pipeline và ColumnTransformer",
+      "blockId": "KHOI_II",
+      "priority": "Bắt buộc",
+      "sourceAnchor": {
+        "paragraph": 691
+      },
+      "sections": {
+        "objective": [
+          "Đóng gói preprocessing + model để reproducible, tránh leakage và dễ deploy."
+        ],
+        "coreConcepts": [
+          "Estimator/transformer interface",
+          "fit/transform/predict",
+          "Pipeline sequencing",
+          "ColumnTransformer cho numeric/categorical",
+          "remainder, feature names",
+          "GridSearch tham số theo step__param",
+          "Persist toàn pipeline thay vì chỉ model"
+        ],
+        "commandsAndTools": [
+          "Pipeline([...])",
+          "ColumnTransformer([...])",
+          "OneHotEncoder(handle_unknown=\"ignore\")",
+          "StandardScaler(), SimpleImputer()",
+          "pipeline.fit(), predict(), predict_proba()",
+          "get_feature_names_out() khi hỗ trợ"
+        ],
+        "minimumPractices": [
+          "Tạo pipeline numeric impute+scale, categorical impute+OHE, model LogisticRegression.",
+          "Tune parameter của model bên trong pipeline."
+        ],
+        "commonPitfalls": [
+          "Preprocess ngoài pipeline rồi CV model riêng.",
+          "Lưu model nhưng quên encoder/scaler.",
+          "Dùng sparse/dense thiếu cân nhắc memory."
+        ],
+        "doneCriteria": [
+          "Một lệnh pipeline.fit() xử lý toàn bộ train và pipeline.predict() chạy trực tiếp raw input hợp lệ."
+        ]
+      }
+    },
+    {
+      "id": 22,
+      "code": "22",
+      "title": "Hyperparameter Tuning",
+      "blockId": "KHOI_II",
+      "priority": "Bắt buộc",
+      "sourceAnchor": {
+        "paragraph": 720
+      },
+      "sections": {
+        "objective": [
+          "Tìm cấu hình model hợp lý mà không overfit validation."
+        ],
+        "coreConcepts": [
+          "Parameter vs hyperparameter",
+          "Search space và budget",
+          "Grid vs Random vs Bayesian/Optuna",
+          "CV trong tuning",
+          "Primary scoring metric",
+          "Early stopping cho boosting",
+          "Không tune trước khi có baseline"
+        ],
+        "commandsAndTools": [
+          "GridSearchCV(), RandomizedSearchCV()",
+          "best_params_, best_score_, best_estimator_, cv_results_",
+          "Optuna: create_study(), study.optimize(), trial.suggest_float/int/categorical()"
+        ],
+        "minimumPractices": [
+          "Tune RandomForest/XGBoost trong pipeline, so baseline và tuned model trên untouched test."
+        ],
+        "commonPitfalls": [
+          "Search space quá rộng vô nghĩa.",
+          "Tune test set.",
+          "Chọn best CV rồi báo đúng CV score như final performance.",
+          "Không fix/repeat seed khi so sánh."
+        ],
+        "doneCriteria": [
+          "Biết thiết kế search space có lý do, chọn metric, dùng CV và đánh giá final trên test chỉ một lần."
+        ]
+      }
+    },
+    {
+      "id": 23,
+      "code": "23",
+      "title": "Imbalanced Data",
+      "blockId": "KHOI_II",
+      "priority": "Bắt buộc",
+      "sourceAnchor": {
+        "paragraph": 746
+      },
+      "sections": {
+        "objective": [
+          "Xử lý target lệch lớp bằng metric, resampling và cost-sensitive methods đúng cách."
+        ],
+        "coreConcepts": [
+          "Class distribution",
+          "Precision/recall/PR-AUC",
+          "Random over/under-sampling",
+          "SMOTE/ADASYN",
+          "Class weights",
+          "Threshold tuning",
+          "Resampling chỉ trong training fold"
+        ],
+        "commandsAndTools": [
+          "y.value_counts(normalize=True)",
+          "RandomOverSampler(), RandomUnderSampler()",
+          "SMOTE(), ADASYN()",
+          "class_weight=\"balanced\"",
+          "imblearn.pipeline.Pipeline"
+        ],
+        "minimumPractices": [
+          "So sánh class weight, SMOTE và threshold tuning trên cùng CV."
+        ],
+        "commonPitfalls": [
+          "SMOTE toàn dataset trước split.",
+          "Tối ưu accuracy.",
+          "Synthetic sample trên categorical/temporal structure không phù hợp."
+        ],
+        "doneCriteria": [
+          "Có thể xử lý imbalance mà không làm leakage và báo metric phù hợp."
+        ]
+      }
+    },
+    {
+      "id": 24,
+      "code": "24",
+      "title": "Unsupervised Learning",
+      "blockId": "KHOI_II",
+      "priority": "Nên biết",
+      "sourceAnchor": {
+        "paragraph": 773
+      },
+      "sections": {
+        "objective": [
+          "Khám phá cấu trúc dữ liệu không nhãn, đặc biệt segmentation/clustering."
+        ],
+        "coreConcepts": [
+          "Clustering objective và distance",
+          "K-Means: centroid, inertia, k",
+          "Hierarchical clustering và linkage",
+          "DBSCAN: density, eps, min_samples, noise",
+          "Scaling trước distance-based clustering",
+          "Internal metrics và business interpretability"
+        ],
+        "commandsAndTools": [
+          "KMeans(), AgglomerativeClustering(), DBSCAN()",
+          "silhouette_score()"
+        ],
+        "minimumPractices": [
+          "Customer segmentation: scale features, thử k, đánh giá silhouette và profile clusters."
+        ],
+        "commonPitfalls": [
+          "Chọn k chỉ bằng elbow.",
+          "Cluster đẹp về toán nhưng không actionable.",
+          "Không scale feature có đơn vị khác nhau."
+        ],
+        "doneCriteria": [
+          "Tạo được clustering workflow và mô tả profile/business meaning từng cluster."
+        ]
+      }
+    },
+    {
+      "id": 25,
+      "code": "25",
+      "title": "Anomaly Detection",
+      "blockId": "KHOI_II",
+      "priority": "Nên biết",
+      "sourceAnchor": {
+        "paragraph": 796
+      },
+      "sections": {
+        "objective": [
+          "Phát hiện quan sát bất thường khi không có hoặc có rất ít nhãn."
+        ],
+        "coreConcepts": [
+          "Point/contextual/collective anomaly",
+          "Statistical vs ML anomaly",
+          "Isolation Forest",
+          "Local Outlier Factor",
+          "Threshold và expected contamination",
+          "Anomaly không đồng nghĩa fraud/error"
+        ],
+        "commandsAndTools": [
+          "IsolationForest(), LocalOutlierFactor()",
+          "decision_function(), score_samples(), predict()"
+        ],
+        "minimumPractices": [
+          "Phát hiện giao dịch/sensor anomaly và review top anomalies theo domain."
+        ],
+        "commonPitfalls": [
+          "Đánh giá không có ground truth chỉ bằng “trông hợp lý”.",
+          "Đặt contamination tùy tiện.",
+          "Xóa anomaly khỏi training mà không hiểu chúng."
+        ],
+        "doneCriteria": [
+          "Có thể tạo anomaly score, chọn threshold có lý do và thực hiện manual/error review."
+        ]
+      }
+    },
+    {
+      "id": 26,
+      "code": "26",
+      "title": "Model Interpretability",
+      "blockId": "KHOI_II",
+      "priority": "Nên biết",
+      "sourceAnchor": {
+        "paragraph": 819
+      },
+      "sections": {
+        "objective": [
+          "Giải thích model ở mức global và local, đồng thời hiểu giới hạn của explanation."
+        ],
+        "coreConcepts": [
+          "Coefficient cho linear models",
+          "Tree feature importance và bias",
+          "Permutation importance",
+          "Partial dependence",
+          "SHAP global/local",
+          "Correlation không phải causal contribution",
+          "Stability của explanation"
+        ],
+        "commandsAndTools": [
+          "model.coef_, model.feature_importances_",
+          "permutation_importance()",
+          "PartialDependenceDisplay",
+          "shap.Explainer(); shap.plots.bar(), beeswarm(), waterfall()"
+        ],
+        "minimumPractices": [
+          "Giải thích 5 predictions đúng/sai bằng SHAP và đối chiếu với feature distribution."
+        ],
+        "commonPitfalls": [
+          "Gọi SHAP rồi diễn giải causal.",
+          "Tin impurity importance khi high-cardinality.",
+          "Giải thích transformed feature mà không map lại business meaning."
+        ],
+        "doneCriteria": [
+          "Có thể trả lời “model dùng gì”, “prediction này vì sao”, và nói rõ explanation không chứng minh nhân quả."
+        ]
+      }
+    },
+    {
+      "id": 27,
+      "code": "27",
+      "title": "Time Series",
+      "blockId": "KHOI_II",
+      "priority": "Nên biết",
+      "sourceAnchor": {
+        "paragraph": 845
+      },
+      "sections": {
+        "objective": [
+          "Phân tích và dự báo dữ liệu theo thời gian mà không phá thứ tự thời gian."
+        ],
+        "coreConcepts": [
+          "Datetime index, frequency",
+          "Trend, seasonality, cycle, noise",
+          "Lag/rolling features",
+          "Stationarity và differencing",
+          "ACF/PACF",
+          "ARIMA/SARIMA/Exponential Smoothing",
+          "Walk-forward/TimeSeriesSplit",
+          "Forecast horizon và leakage"
+        ],
+        "commandsAndTools": [
+          "pd.to_datetime(), set_index(), resample(), shift(), rolling()",
+          "adfuller(), plot_acf(), plot_pacf()",
+          "ARIMA(), SARIMAX(), ExponentialSmoothing()",
+          "TimeSeriesSplit()"
+        ],
+        "minimumPractices": [
+          "Forecast daily demand với naive baseline + lag model + ARIMA/SARIMA."
+        ],
+        "commonPitfalls": [
+          "Random train_test_split.",
+          "Tạo rolling feature dùng future values.",
+          "Đánh giá one-step nhưng business cần 30-step."
+        ],
+        "doneCriteria": [
+          "Tạo đúng temporal split, baseline, lag features và ít nhất một statistical forecast."
+        ]
+      }
+    },
+    {
+      "id": 28,
+      "code": "28",
+      "title": "NLP",
+      "blockId": "KHOI_II",
+      "priority": "Nên biết",
+      "sourceAnchor": {
+        "paragraph": 872
+      },
+      "sections": {
+        "objective": [
+          "Xử lý và mô hình hóa văn bản từ baseline cổ điển đến transformer."
+        ],
+        "coreConcepts": [
+          "Text normalization và tokenization",
+          "Stopwords/stemming/lemmatization khi phù hợp",
+          "Bag of Words, n-gram",
+          "TF-IDF",
+          "Cosine similarity",
+          "Word2Vec/FastText/GloVe concept",
+          "Transformer tokenizer, attention mask, truncation, padding",
+          "Text classification, NER, embeddings"
+        ],
+        "commandsAndTools": [
+          "re.sub(), str.lower()",
+          "CountVectorizer(), TfidfVectorizer()",
+          "cosine_similarity()",
+          "gensim Word2Vec/FastText",
+          "transformers.AutoTokenizer, AutoModel, AutoModelForSequenceClassification, pipeline()"
+        ],
+        "minimumPractices": [
+          "Làm baseline TF-IDF + LogisticRegression trước BERT.",
+          "Fine-tune text classifier và so sánh error by text length/category."
+        ],
+        "commonPitfalls": [
+          "Remove stopword/stem theo thói quen dù model transformer không cần.",
+          "Không xử lý class imbalance/label quality.",
+          "So transformer với baseline không công bằng split/metric."
+        ],
+        "doneCriteria": [
+          "Có thể xây baseline text mạnh và hiểu input/output của transformer pipeline."
+        ]
+      }
+    },
+    {
+      "id": 29,
+      "code": "29",
+      "title": "Deep Learning và PyTorch",
+      "blockId": "KHOI_II",
+      "priority": "Nên biết",
+      "sourceAnchor": {
+        "paragraph": 901
+      },
+      "sections": {
+        "objective": [
+          "Hiểu neural network và tự viết training loop cơ bản."
+        ],
+        "coreConcepts": [
+          "Neuron, weight, bias, activation",
+          "Forward pass, loss, backpropagation",
+          "Gradient descent, SGD/Adam/AdamW",
+          "Batch/epoch/learning rate",
+          "Overfitting, regularization, dropout",
+          "train/eval mode và gradient context",
+          "Dataset/DataLoader",
+          "CNN/RNN/Transformer ở mức kiến trúc"
+        ],
+        "commandsAndTools": [
+          "torch.tensor(), nn.Module, nn.Linear(), nn.ReLU(), nn.Dropout()",
+          "nn.MSELoss(), nn.CrossEntropyLoss()",
+          "torch.optim.Adam()/AdamW()",
+          "Dataset, DataLoader",
+          "optimizer.zero_grad(), loss.backward(), optimizer.step()",
+          "model.train(), model.eval(), torch.no_grad()/inference_mode()",
+          "torch.save(), torch.load()"
+        ],
+        "minimumPractices": [
+          "Viết MLP classifier end-to-end với train/validation loop và early stopping đơn giản."
+        ],
+        "commonPitfalls": [
+          "Quên model.eval() khi validation.",
+          "Nhầm eval() với tắt gradient.",
+          "Không normalize input/track validation.",
+          "Chọn deep learning khi dataset nhỏ và baseline đơn giản đủ tốt."
+        ],
+        "doneCriteria": [
+          "Tự viết training/evaluation loop, lưu/load model và giải thích backprop/optimizer ở mức trực giác."
+        ]
+      }
+    },
+    {
+      "id": 30,
+      "code": "30",
+      "title": "Git",
+      "blockId": "KHOI_III",
+      "priority": "Bắt buộc",
+      "sourceAnchor": {
+        "paragraph": 935
+      },
+      "sections": {
+        "objective": [
+          "Quản lý phiên bản code và cộng tác an toàn."
+        ],
+        "coreConcepts": [
+          "Repository, working tree, staging, commit",
+          "Branch, merge, conflict",
+          "Remote, pull/push",
+          ".gitignore",
+          "Commit nhỏ, message có ý nghĩa",
+          "Không commit secrets/data lớn tùy tiện"
+        ],
+        "commandsAndTools": [
+          "git init, clone, status, add, commit, log, diff",
+          "git branch, switch/checkout, merge",
+          "git remote -v, pull, push",
+          "git stash"
+        ],
+        "minimumPractices": [
+          "Tạo repo project DS, branch feature, merge và xử lý một conflict giả lập."
+        ],
+        "commonPitfalls": [
+          "git add . mà không review.",
+          "Commit API key/data nhạy cảm.",
+          "Một commit chứa quá nhiều thay đổi."
+        ],
+        "doneCriteria": [
+          "Dùng được branch/merge/pull/push và đọc git diff trước commit."
+        ]
+      }
+    },
+    {
+      "id": 31,
+      "code": "31",
+      "title": "Linux và Terminal",
+      "blockId": "KHOI_III",
+      "priority": "Bắt buộc",
+      "sourceAnchor": {
+        "paragraph": 960
+      },
+      "sections": {
+        "objective": [
+          "Làm việc được trên server/cloud/container bằng command line."
+        ],
+        "coreConcepts": [
+          "Filesystem path, relative/absolute",
+          "File operations",
+          "Pipe/redirection",
+          "Search text/file",
+          "Process và environment variable",
+          "Permission ở mức cơ bản",
+          "Shell script khái niệm"
+        ],
+        "commandsAndTools": [
+          "pwd, ls, cd, mkdir, touch, cp, mv, rm",
+          "cat, head, tail, less",
+          "grep, find, wc",
+          "ps, kill",
+          "echo, export, env",
+          "|, >, >>"
+        ],
+        "minimumPractices": [
+          "Dùng terminal tìm log lỗi, lọc dòng chứa ERROR và đếm số lần."
+        ],
+        "commonPitfalls": [
+          "rm sai path.",
+          "Lưu secret trong shell history.",
+          "Không hiểu current working directory."
+        ],
+        "doneCriteria": [
+          "Điều hướng file, tìm/đọc log, set env var và chạy Python project trên terminal."
+        ]
+      }
+    },
+    {
+      "id": 32,
+      "code": "32",
+      "title": "API và Data Collection",
+      "blockId": "KHOI_III",
+      "priority": "Nên biết",
+      "sourceAnchor": {
+        "paragraph": 988
+      },
+      "sections": {
+        "objective": [
+          "Lấy và gửi dữ liệu qua HTTP API một cách có kiểm soát."
+        ],
+        "coreConcepts": [
+          "HTTP methods GET/POST/PUT/PATCH/DELETE",
+          "Status codes",
+          "Headers, query params, JSON body",
+          "Authentication/token",
+          "Pagination, rate limit, retry",
+          "Timeout và error handling",
+          "JSON normalization"
+        ],
+        "commandsAndTools": [
+          "requests.get(), post(), params=, headers=, json=, timeout=",
+          "response.status_code, json(), text",
+          "response.raise_for_status()",
+          "pd.json_normalize()"
+        ],
+        "minimumPractices": [
+          "Lấy dữ liệu từ API public có pagination và lưu raw + cleaned data."
+        ],
+        "commonPitfalls": [
+          "Không timeout/retry.",
+          "Hard-code token.",
+          "Không kiểm tra status code/schema thay đổi."
+        ],
+        "doneCriteria": [
+          "Viết collector xử lý pagination, lỗi HTTP và lưu dữ liệu reproducible."
+        ]
+      }
+    },
+    {
+      "id": 33,
+      "code": "33",
+      "title": "Database Connection từ Python",
+      "blockId": "KHOI_III",
+      "priority": "Nên biết",
+      "sourceAnchor": {
+        "paragraph": 1014
+      },
+      "sections": {
+        "objective": [
+          "Kết nối DB từ Python và trao đổi dữ liệu an toàn/hiệu quả."
+        ],
+        "coreConcepts": [
+          "Connection/engine",
+          "Credential qua environment variable",
+          "Parameterized query",
+          "Read in chunks",
+          "Transaction khái niệm",
+          "Không tải SELECT * khổng lồ khi không cần"
+        ],
+        "commandsAndTools": [
+          "sqlalchemy.create_engine()",
+          "pd.read_sql(), read_sql_query(), DataFrame.to_sql()"
+        ],
+        "minimumPractices": [
+          "Đọc một query từ DB vào pandas và ghi bảng kết quả staging."
+        ],
+        "commonPitfalls": [
+          "String-format user input vào SQL gây SQL injection.",
+          "Commit password.",
+          "Đọc toàn bảng lớn vào RAM."
+        ],
+        "doneCriteria": [
+          "Kết nối được qua env secrets, chạy query parameterized và biết khi nào xử lý ở SQL thay vì pandas."
+        ]
+      }
+    },
+    {
+      "id": 34,
+      "code": "34",
+      "title": "Spark Basics",
+      "blockId": "KHOI_III",
+      "priority": "Nên biết",
+      "sourceAnchor": {
+        "paragraph": 1037
+      },
+      "sections": {
+        "objective": [
+          "Xử lý dữ liệu phân tán khi pandas không còn phù hợp."
+        ],
+        "coreConcepts": [
+          "Driver/executor, lazy evaluation",
+          "Transformation vs action",
+          "Partition",
+          "Spark DataFrame API",
+          "Shuffle và join cost",
+          "Parquet và columnar storage",
+          "Spark SQL"
+        ],
+        "commandsAndTools": [
+          "SparkSession.builder.getOrCreate()",
+          "spark.read.csv/parquet()",
+          "select(), filter(), withColumn(), groupBy(), agg(), join(), orderBy()",
+          "pyspark.sql.functions: col, when, sum, avg, count",
+          "explain()"
+        ],
+        "minimumPractices": [
+          "Chuyển một pipeline pandas groupby/join sang PySpark và so kết quả."
+        ],
+        "commonPitfalls": [
+          "collect() dataset lớn về driver.",
+          "UDF Python khi built-in function làm được.",
+          "Không để ý shuffle/partition."
+        ],
+        "doneCriteria": [
+          "Viết được DataFrame transformation, group/join và giải thích lazy evaluation/shuffle."
+        ]
+      }
+    },
+    {
+      "id": 35,
+      "code": "35",
+      "title": "Save/Load Model",
+      "blockId": "KHOI_III",
+      "priority": "Bắt buộc",
+      "sourceAnchor": {
+        "paragraph": 1064
+      },
+      "sections": {
+        "objective": [
+          "Lưu toàn bộ artifact phục vụ inference và tái sử dụng an toàn."
+        ],
+        "coreConcepts": [
+          "Serialize pipeline/model",
+          "joblib vs pickle",
+          "Version compatibility",
+          "ONNX concept cho portability",
+          "Artifact gồm model + preprocess + metadata",
+          "Security: không load pickle không tin cậy"
+        ],
+        "commandsAndTools": [
+          "joblib.dump(), joblib.load()",
+          "pickle.dump(), pickle.load()",
+          "sklearn/ONNX tools ở mức khái niệm"
+        ],
+        "minimumPractices": [
+          "Lưu một sklearn Pipeline, restart process và load để predict cùng raw input."
+        ],
+        "commonPitfalls": [
+          "Chỉ lưu estimator quên encoder/scaler.",
+          "Load pickle từ nguồn không tin cậy.",
+          "Không lưu version/schema."
+        ],
+        "doneCriteria": [
+          "Artifact load lại predict đúng và có metadata về feature/schema/version."
+        ]
+      }
+    },
+    {
+      "id": 36,
+      "code": "36",
+      "title": "FastAPI",
+      "blockId": "KHOI_III",
+      "priority": "Nên biết",
+      "sourceAnchor": {
+        "paragraph": 1088
+      },
+      "sections": {
+        "objective": [
+          "Đưa model thành HTTP prediction service có validation."
+        ],
+        "coreConcepts": [
+          "FastAPI app và path operation",
+          "GET/POST",
+          "Pydantic request schema",
+          "Input validation và response model",
+          "Model load một lần khi startup",
+          "Error handling, health endpoint",
+          "OpenAPI docs"
+        ],
+        "commandsAndTools": [
+          "from fastapi import FastAPI",
+          "from pydantic import BaseModel",
+          "app = FastAPI()",
+          "@app.get(), @app.post()",
+          "uvicorn main:app --reload"
+        ],
+        "minimumPractices": [
+          "Tạo /health và /predict cho sklearn pipeline, test bằng curl/Postman."
+        ],
+        "commonPitfalls": [
+          "Load model mỗi request.",
+          "Không validate input.",
+          "Trả raw traceback cho client.",
+          "Không pin dependency versions."
+        ],
+        "doneCriteria": [
+          "API nhận JSON hợp lệ, reject input sai, predict được và có docs endpoint."
+        ]
+      }
+    },
+    {
+      "id": 37,
+      "code": "37",
+      "title": "Docker",
+      "blockId": "KHOI_III",
+      "priority": "Nên biết",
+      "sourceAnchor": {
+        "paragraph": 1116
+      },
+      "sections": {
+        "objective": [
+          "Đóng gói app/model cùng dependency để chạy nhất quán."
+        ],
+        "coreConcepts": [
+          "Image, container, layer",
+          "Dockerfile, build context",
+          ".dockerignore",
+          "Port mapping",
+          "Environment variable",
+          "Volume",
+          "Container lifecycle"
+        ],
+        "commandsAndTools": [
+          "docker build -t name .",
+          "docker run -p 8000:8000 name",
+          "docker ps, docker images, docker logs, docker stop",
+          "FROM, WORKDIR, COPY, RUN, CMD/ENTRYPOINT"
+        ],
+        "minimumPractices": [
+          "Containerize FastAPI model service và gọi /predict từ host."
+        ],
+        "commonPitfalls": [
+          "Copy secret vào image.",
+          "Image quá lớn do base/dependency.",
+          "Không dùng .dockerignore.",
+          "Bind 127.0.0.1 trong container khiến host không truy cập."
+        ],
+        "doneCriteria": [
+          "Build/run image reproducibly và hiểu port/env/log."
+        ]
+      }
+    },
+    {
+      "id": 38,
+      "code": "38",
+      "title": "MLflow",
+      "blockId": "KHOI_III",
+      "priority": "Nên biết",
+      "sourceAnchor": {
+        "paragraph": 1143
+      },
+      "sections": {
+        "objective": [
+          "Theo dõi experiment, parameter, metric, artifact và model lifecycle."
+        ],
+        "coreConcepts": [
+          "Experiment, run, parameter, metric, artifact",
+          "Model logging/registry concept",
+          "Tracking URI/local vs remote",
+          "Autologging",
+          "Code/data version cần bổ sung ngoài MLflow"
+        ],
+        "commandsAndTools": [
+          "mlflow.set_experiment()",
+          "mlflow.start_run()",
+          "mlflow.log_param(s)(), log_metric(s)(), log_artifact()",
+          "mlflow.autolog()"
+        ],
+        "minimumPractices": [
+          "Track 10 runs tuning model và chọn run theo metric + artifact."
+        ],
+        "commonPitfalls": [
+          "Chỉ log final score không log dataset/code version.",
+          "Dùng metric tên không nhất quán.",
+          "Registry nhưng không có acceptance criteria."
+        ],
+        "doneCriteria": [
+          "Mỗi experiment có run reproducible, params/metrics/artifacts rõ ràng và biết tìm best run."
+        ]
+      }
+    },
+    {
+      "id": 39,
+      "code": "39",
+      "title": "Model Monitoring",
+      "blockId": "KHOI_III",
+      "priority": "Nên biết",
+      "sourceAnchor": {
+        "paragraph": 1167
+      },
+      "sections": {
+        "objective": [
+          "Theo dõi model sau deploy và phát hiện khi hệ thống/data/model thay đổi."
+        ],
+        "coreConcepts": [
+          "Service health: latency, throughput, error rate",
+          "Input schema/missing/category/range drift",
+          "Data drift, prediction drift",
+          "Concept drift/performance degradation khi có label",
+          "Monitoring segment",
+          "Alert threshold và retraining trigger",
+          "Feedback loop/label delay"
+        ],
+        "commandsAndTools": [
+          "Logging/metrics stack tùy hệ thống; PSI/KS/drift metrics ở mức khái niệm",
+          "Custom monitoring bằng pandas + scheduled job"
+        ],
+        "minimumPractices": [
+          "Tạo dashboard giả lập theo tuần: missing rate, feature distribution, prediction rate, accuracy khi label tới."
+        ],
+        "commonPitfalls": [
+          "Chỉ monitor CPU/API mà không monitor data/model.",
+          "Drift -> tự động retrain ngay mà không xác minh.",
+          "Không có baseline/reference window."
+        ],
+        "doneCriteria": [
+          "Xác định được metrics, reference, alert rule và action khi alert."
+        ]
+      }
+    },
+    {
+      "id": 40,
+      "code": "40",
+      "title": "CI/CD cho ML",
+      "blockId": "KHOI_III",
+      "priority": "Nên biết",
+      "sourceAnchor": {
+        "paragraph": 1191
+      },
+      "sections": {
+        "objective": [
+          "Tự động kiểm tra, build và triển khai thay đổi code/model có kiểm soát."
+        ],
+        "coreConcepts": [
+          "Continuous Integration, Delivery, Deployment",
+          "Trigger theo push/PR/tag",
+          "Install, lint, test, build image",
+          "Artifact/version",
+          "Secrets management",
+          "Environment dev/staging/prod",
+          "Rollback concept"
+        ],
+        "commandsAndTools": [
+          "GitHub Actions workflow YAML",
+          "pytest, ruff/black, docker build",
+          "CI secret/env variables"
+        ],
+        "minimumPractices": [
+          "Tạo workflow chạy test trên mỗi PR và build Docker khi merge main."
+        ],
+        "commonPitfalls": [
+          "Deploy nếu test pass nhưng không có data/model validation.",
+          "Secret hard-code trong YAML.",
+          "Không pin action/dependency quan trọng."
+        ],
+        "doneCriteria": [
+          "Push/PR tự chạy checks; release có version và có đường rollback."
+        ]
+      }
+    },
+    {
+      "id": 41,
+      "code": "41",
+      "title": "Testing",
+      "blockId": "KHOI_III",
+      "priority": "Bắt buộc",
+      "sourceAnchor": {
+        "paragraph": 1216
+      },
+      "sections": {
+        "objective": [
+          "Kiểm chứng code/data/model pipeline thay vì chỉ thấy “chạy được”."
+        ],
+        "coreConcepts": [
+          "Unit test",
+          "Integration test",
+          "Data validation test",
+          "Regression test",
+          "Test deterministic functions",
+          "Fixture/mocking khái niệm",
+          "Model sanity test"
+        ],
+        "commandsAndTools": [
+          "assert",
+          "pytest",
+          "pytest.raises()",
+          "fixtures ở mức cơ bản"
+        ],
+        "minimumPractices": [
+          "Viết test cho clean_data(), feature function và API /predict."
+        ],
+        "commonPitfalls": [
+          "Chỉ test happy path.",
+          "Test phụ thuộc network/data production thật.",
+          "Assertion quá lỏng hoặc snapshot vô nghĩa."
+        ],
+        "doneCriteria": [
+          "Core transformations có unit tests, pipeline có integration test và lỗi phổ biến được bắt tự động."
+        ]
+      }
+    },
+    {
+      "id": 42,
+      "code": "42",
+      "title": "Workflow dự án Data Science",
+      "blockId": "KHOI_III",
+      "priority": "Bắt buộc",
+      "sourceAnchor": {
+        "paragraph": 1242
+      },
+      "sections": {
+        "objective": [
+          "Có tư duy end-to-end từ business problem đến deployment/monitoring."
+        ],
+        "coreConcepts": [
+          "Business problem và decision",
+          "Target definition và prediction time",
+          "Unit of analysis/grain",
+          "Data collection/validation/EDA",
+          "Split strategy",
+          "Feature engineering + baseline",
+          "Modeling/evaluation/error analysis",
+          "Interpretation",
+          "Deployment/monitoring",
+          "Các câu hỏi trước model: target là gì, row đại diện gì, feature có available lúc predict không, FP/FN cost, realtime hay batch, entity overlap, time leakage"
+        ],
+        "commandsAndTools": [
+          "Không có một lệnh duy nhất; dùng checklist/project template",
+          "README, config, Pipeline, Git, tests, MLflow là các building blocks"
+        ],
+        "minimumPractices": [
+          "Thực hiện project end-to-end và viết decision log cho từng lựa chọn quan trọng."
+        ],
+        "commonPitfalls": [
+          "Bắt đầu từ thuật toán.",
+          "Không định nghĩa prediction time.",
+          "Không baseline.",
+          "Chỉ tối ưu metric kỹ thuật, không kiểm tra actionability."
+        ],
+        "doneCriteria": [
+          "Có thể trình bày project theo Problem -> Data -> Method -> Evidence -> Limitations -> Recommendation -> Deployment plan."
+        ]
+      }
+    },
+    {
+      "id": 43,
+      "code": "43",
+      "title": "Toán cho Machine Learning: Đại số tuyến tính",
+      "blockId": "KHOI_IV",
+      "priority": "Nên biết",
+      "sourceAnchor": {
+        "paragraph": 1273
+      },
+      "sections": {
+        "objective": [
+          "Hiểu ngôn ngữ vector/matrix đứng sau regression, PCA, embeddings và neural networks."
+        ],
+        "coreConcepts": [
+          "Scalar, vector, matrix, tensor",
+          "Vector norm, distance, dot product, cosine",
+          "Matrix multiplication, transpose",
+          "Inverse, determinant, rank",
+          "Linear dependence, basis",
+          "Eigenvalue/eigenvector",
+          "SVD và low-rank approximation"
+        ],
+        "commandsAndTools": [
+          "A @ B, np.dot(), np.linalg.norm()",
+          "A.T, np.linalg.inv(), det(), matrix_rank()",
+          "np.linalg.eig(), np.linalg.svd()"
+        ],
+        "minimumPractices": [
+          "Tự tính dot/cosine của hai vector và đối chiếu NumPy.",
+          "Dùng SVD/PCA nén ma trận nhỏ và đo reconstruction error."
+        ],
+        "commonPitfalls": [
+          "Học công thức nhưng không gắn với shape.",
+          "Dùng inverse trực tiếp cho mọi bài toán linear solve."
+        ],
+        "doneCriteria": [
+          "Nhìn một phép toán ML và giải thích được shape/vector-matrix operation chính."
+        ]
+      }
+    },
+    {
+      "id": 44,
+      "code": "44",
+      "title": "Calculus cho Machine Learning",
+      "blockId": "KHOI_IV",
+      "priority": "Nâng cao",
+      "sourceAnchor": {
+        "paragraph": 1298
+      },
+      "sections": {
+        "objective": [
+          "Hiểu derivative/gradient/chain rule để hiểu optimization và backprop."
+        ],
+        "coreConcepts": [
+          "Function",
+          "Derivative và slope",
+          "Partial derivative",
+          "Gradient vector",
+          "Chain rule",
+          "Jacobian/Hessian ở mức nhận biết",
+          "Gradient của loss theo parameter"
+        ],
+        "commandsAndTools": [
+          "Có thể dùng sympy/autograd để kiểm tra, nhưng trọng tâm là khái niệm",
+          "PyTorch autograd minh họa gradient"
+        ],
+        "minimumPractices": [
+          "Tính đạo hàm MSE đơn giản theo w và mô phỏng gradient descent."
+        ],
+        "commonPitfalls": [
+          "Cố học calculus rất sâu trước khi làm ML thực tế.",
+          "Thuộc công thức nhưng không hiểu gradient direction."
+        ],
+        "doneCriteria": [
+          "Giải thích được vì sao backprop cần chain rule và learning rate ảnh hưởng cập nhật."
+        ]
+      }
+    },
+    {
+      "id": 45,
+      "code": "45",
+      "title": "Optimization",
+      "blockId": "KHOI_IV",
+      "priority": "Nâng cao",
+      "sourceAnchor": {
+        "paragraph": 1321
+      },
+      "sections": {
+        "objective": [
+          "Hiểu cách model tìm parameter tối ưu và các failure modes của training."
+        ],
+        "coreConcepts": [
+          "Objective/loss function",
+          "Convex vs non-convex",
+          "Global/local minimum, saddle point",
+          "Batch GD, SGD, mini-batch",
+          "Momentum, RMSProp, Adam, AdamW",
+          "Learning-rate schedule",
+          "Regularization và early stopping"
+        ],
+        "commandsAndTools": [
+          "torch.optim.SGD(), Adam(), AdamW()",
+          "optimizer.zero_grad(), step()",
+          "learning-rate schedulers ở mức khái niệm"
+        ],
+        "minimumPractices": [
+          "Train cùng model với 3 learning rates và plot loss."
+        ],
+        "commonPitfalls": [
+          "Learning rate quá lớn/nhỏ.",
+          "Đổi optimizer nhưng không kiểm soát các yếu tố khác."
+        ],
+        "doneCriteria": [
+          "Đọc training curve và chẩn đoán divergence/slow convergence/overfit."
+        ]
+      }
+    },
+    {
+      "id": 46,
+      "code": "46",
+      "title": "Information Theory",
+      "blockId": "KHOI_IV",
+      "priority": "Nâng cao",
+      "sourceAnchor": {
+        "paragraph": 1345
+      },
+      "sections": {
+        "objective": [
+          "Hiểu entropy, information gain, cross-entropy và KL divergence trong ML."
+        ],
+        "coreConcepts": [
+          "Entropy",
+          "Conditional entropy",
+          "Information gain",
+          "Cross entropy",
+          "KL divergence",
+          "Quan hệ với classification loss và tree split"
+        ],
+        "commandsAndTools": [
+          "scipy.stats.entropy() ở mức thực hành",
+          "PyTorch CrossEntropyLoss"
+        ],
+        "minimumPractices": [
+          "Tính entropy trước/sau một split Decision Tree nhỏ.",
+          "So cross-entropy khi prediction probability tốt/xấu."
+        ],
+        "commonPitfalls": [
+          "Nhầm cross-entropy với entropy của dataset.",
+          "Diễn giải KL như distance đối xứng."
+        ],
+        "doneCriteria": [
+          "Giải thích được vì sao confident wrong prediction bị cross-entropy phạt mạnh."
+        ]
+      }
+    },
+    {
+      "id": 47,
+      "code": "47",
+      "title": "Bayesian Statistics",
+      "blockId": "KHOI_IV",
+      "priority": "Nâng cao",
+      "sourceAnchor": {
+        "paragraph": 1368
+      },
+      "sections": {
+        "objective": [
+          "Cập nhật niềm tin bằng dữ liệu và phân biệt Bayesian với frequentist inference."
+        ],
+        "coreConcepts": [
+          "Prior, likelihood, posterior, evidence",
+          "Bayes theorem",
+          "MLE vs MAP",
+          "Posterior predictive",
+          "Credible interval vs confidence interval",
+          "Conjugate prior trực giác",
+          "MCMC/Monte Carlo ở mức nhận biết"
+        ],
+        "commandsAndTools": [
+          "PyMC nếu học sâu",
+          "scipy.stats distributions cho ví dụ Beta-Binomial"
+        ],
+        "minimumPractices": [
+          "Cập nhật Beta prior cho conversion rate sau quan sát clicks/conversions."
+        ],
+        "commonPitfalls": [
+          "Chọn prior quá mạnh mà không sensitivity analysis.",
+          "Gọi credible interval là confidence interval."
+        ],
+        "doneCriteria": [
+          "Có thể giải thích prior -> likelihood -> posterior và làm ví dụ Bernoulli/Beta."
+        ]
+      }
+    },
+    {
+      "id": 48,
+      "code": "48",
+      "title": "Monte Carlo và Simulation",
+      "blockId": "KHOI_IV",
+      "priority": "Nâng cao",
+      "sourceAnchor": {
+        "paragraph": 1391
+      },
+      "sections": {
+        "objective": [
+          "Dùng mô phỏng để ước lượng uncertainty/risk khi công thức đóng khó hoặc cần scenario analysis."
+        ],
+        "coreConcepts": [
+          "Random simulation",
+          "Law of large numbers trực giác",
+          "Monte Carlo estimation",
+          "Bootstrap resampling",
+          "Scenario/sensitivity simulation",
+          "Seed và reproducibility"
+        ],
+        "commandsAndTools": [
+          "np.random.default_rng()",
+          "rng.normal(), binomial(), poisson(), choice()",
+          "sklearn.utils.resample() hoặc scipy bootstrap tools"
+        ],
+        "minimumPractices": [
+          "Mô phỏng lợi nhuận/risk 10.000 scenarios và báo percentile.",
+          "Bootstrap CI cho median/metric."
+        ],
+        "commonPitfalls": [
+          "Mô phỏng từ distribution giả định không kiểm tra.",
+          "Số simulation ít nhưng báo precision quá cao."
+        ],
+        "doneCriteria": [
+          "Xây được simulation có assumptions rõ và báo distribution/percentile thay vì chỉ mean."
+        ]
+      }
+    },
+    {
+      "id": 49,
+      "code": "49",
+      "title": "Causal Inference",
+      "blockId": "KHOI_IV",
+      "priority": "Nâng cao",
+      "sourceAnchor": {
+        "paragraph": 1415
+      },
+      "sections": {
+        "objective": [
+          "Ước lượng tác động của intervention thay vì chỉ association."
+        ],
+        "coreConcepts": [
+          "Treatment, outcome, potential outcomes",
+          "ATE, ATT",
+          "Confounder, mediator, collider",
+          "DAG",
+          "Randomized experiment",
+          "Regression adjustment/matching/propensity score/IPW",
+          "Difference-in-Differences, IV, RDD ở mức khái niệm",
+          "Identification assumptions"
+        ],
+        "commandsAndTools": [
+          "DoWhy/EconML nếu học sâu",
+          "statsmodels cho regression/DiD đơn giản"
+        ],
+        "minimumPractices": [
+          "Vẽ DAG cho marketing campaign và liệt kê confounders.",
+          "Phân tích toy DiD trước/sau giữa treatment/control."
+        ],
+        "commonPitfalls": [
+          "Control collider.",
+          "Dùng predictive feature importance như causal effect.",
+          "Bỏ assumption/parallel trends."
+        ],
+        "doneCriteria": [
+          "Phân biệt predictive question và causal question; nói rõ assumptions cần để causal claim."
+        ]
+      }
+    },
+    {
+      "id": 50,
+      "code": "50",
+      "title": "Model Calibration",
+      "blockId": "KHOI_IV",
+      "priority": "Nên biết",
+      "sourceAnchor": {
+        "paragraph": 1441
+      },
+      "sections": {
+        "objective": [
+          "Đảm bảo probability dự đoán có ý nghĩa tần suất thực tế khi probability được dùng để ra quyết định."
+        ],
+        "coreConcepts": [
+          "Calibration/reliability",
+          "Well-calibrated probability",
+          "Calibration curve",
+          "Brier score",
+          "Platt/sigmoid và isotonic calibration",
+          "Calibration phải dùng validation/CV phù hợp"
+        ],
+        "commandsAndTools": [
+          "CalibratedClassifierCV()",
+          "sklearn.calibration.calibration_curve()",
+          "brier_score_loss()"
+        ],
+        "minimumPractices": [
+          "So calibration của LogisticRegression và tree ensemble; vẽ reliability diagram."
+        ],
+        "commonPitfalls": [
+          "Calibration trên test rồi vẫn báo test như unbiased.",
+          "Chỉ nhìn AUC và tưởng probability tốt."
+        ],
+        "doneCriteria": [
+          "Có thể kiểm tra calibration và chọn phương pháp calibrate mà giữ test untouched."
+        ]
+      }
+    },
+    {
+      "id": 51,
+      "code": "51",
+      "title": "Threshold Tuning",
+      "blockId": "KHOI_IV",
+      "priority": "Nên biết",
+      "sourceAnchor": {
+        "paragraph": 1464
+      },
+      "sections": {
+        "objective": [
+          "Chọn ngưỡng classification theo trade-off business thay vì mặc định 0.5."
+        ],
+        "coreConcepts": [
+          "Decision threshold",
+          "Precision-recall trade-off",
+          "Sensitivity/specificity",
+          "Cost matrix",
+          "Expected utility/cost",
+          "Threshold theo capacity/quota",
+          "Threshold stability theo segment/time"
+        ],
+        "commandsAndTools": [
+          "predict_proba()",
+          "precision_recall_curve(), roc_curve()",
+          "y_pred=(y_prob>=t).astype(int)"
+        ],
+        "minimumPractices": [
+          "Chọn threshold cho fraud với cost FN > FP và lập bảng cost theo t."
+        ],
+        "commonPitfalls": [
+          "Tune threshold trên test.",
+          "Chọn threshold chỉ tối đa F1 khi business cost khác."
+        ],
+        "doneCriteria": [
+          "Có threshold selection rule dựa validation + business constraint và báo metrics tại threshold đó."
+        ]
+      }
+    },
+    {
+      "id": 52,
+      "code": "52",
+      "title": "Cost-Sensitive Learning",
+      "blockId": "KHOI_IV",
+      "priority": "Nên biết",
+      "sourceAnchor": {
+        "paragraph": 1488
+      },
+      "sections": {
+        "objective": [
+          "Đưa chi phí sai lầm không đối xứng vào training/evaluation."
+        ],
+        "coreConcepts": [
+          "False-positive/false-negative cost",
+          "Class weighting",
+          "Sample weighting",
+          "Custom metric/utility",
+          "Decision-theoretic evaluation"
+        ],
+        "commandsAndTools": [
+          "class_weight=",
+          "sample_weight trong fit()/metrics khi hỗ trợ",
+          "make_scorer() cho custom score"
+        ],
+        "minimumPractices": [
+          "Tạo cost matrix cho churn/fraud và so model theo expected cost thay vì accuracy."
+        ],
+        "commonPitfalls": [
+          "Gán cost tùy ý không có stakeholder input.",
+          "Đổi class_weight nhưng không tune threshold."
+        ],
+        "doneCriteria": [
+          "Biết chuyển business cost thành evaluation/tuning criterion hợp lý."
+        ]
+      }
+    },
+    {
+      "id": 53,
+      "code": "53",
+      "title": "Uncertainty",
+      "blockId": "KHOI_IV",
+      "priority": "Nâng cao",
+      "sourceAnchor": {
+        "paragraph": 1510
+      },
+      "sections": {
+        "objective": [
+          "Biết khi nào prediction không chắc chắn và cách truyền đạt khoảng bất định."
+        ],
+        "coreConcepts": [
+          "Confidence interval vs prediction interval",
+          "Aleatoric vs epistemic uncertainty",
+          "Bootstrap prediction uncertainty",
+          "Quantile regression",
+          "Probabilistic forecasting",
+          "Out-of-distribution uncertainty ở mức khái niệm"
+        ],
+        "commandsAndTools": [
+          "statsmodels prediction intervals",
+          "sklearn QuantileRegressor/GradientBoosting quantile concepts",
+          "bootstrap"
+        ],
+        "minimumPractices": [
+          "Báo forecast point estimate + 80/95% intervals và kiểm tra coverage."
+        ],
+        "commonPitfalls": [
+          "Đưa một point prediction như chắc chắn.",
+          "Khoảng hẹp do model assumptions sai nhưng trình bày như đảm bảo."
+        ],
+        "doneCriteria": [
+          "Có thể giải thích loại uncertainty và báo interval/coverage phù hợp."
+        ]
+      }
+    },
+    {
+      "id": 54,
+      "code": "54",
+      "title": "Data Sampling",
+      "blockId": "KHOI_IV",
+      "priority": "Bắt buộc",
+      "sourceAnchor": {
+        "paragraph": 1533
+      },
+      "sections": {
+        "objective": [
+          "Lấy mẫu đại diện và hiểu bias do quy trình thu thập dữ liệu."
+        ],
+        "coreConcepts": [
+          "Simple random, stratified, cluster, systematic sampling",
+          "Convenience sampling",
+          "Selection/sampling/survivorship/non-response bias",
+          "Oversampling trong khảo sát khác với ML oversampling",
+          "Weighting concept"
+        ],
+        "commandsAndTools": [
+          "df.sample()",
+          "train_test_split(stratify=y)"
+        ],
+        "minimumPractices": [
+          "Thiết kế sample cho population nhiều vùng/nhóm và giải thích stratification."
+        ],
+        "commonPitfalls": [
+          "Sample dễ lấy rồi suy rộng toàn population.",
+          "Train/test cùng nguồn bias mà tưởng unbiased."
+        ],
+        "doneCriteria": [
+          "Nhận diện được sampling frame và các nhóm bị thiếu/overrepresented."
+        ]
+      }
+    },
+    {
+      "id": 55,
+      "code": "55",
+      "title": "Data Validation",
+      "blockId": "KHOI_IV",
+      "priority": "Bắt buộc",
+      "sourceAnchor": {
+        "paragraph": 1554
+      },
+      "sections": {
+        "objective": [
+          "Biến giả định dữ liệu thành rule kiểm tra tự động."
+        ],
+        "coreConcepts": [
+          "Schema, dtype, nullability",
+          "Range/domain checks",
+          "Uniqueness/key constraints",
+          "Cross-field business rules",
+          "Distribution sanity check",
+          "Fail/warn/quarantine strategy"
+        ],
+        "commandsAndTools": [
+          "assert",
+          "pandas checks: ge(), le(), isin(), is_unique",
+          "Pandera/Great Expectations ở mức công cụ"
+        ],
+        "minimumPractices": [
+          "Tạo 10 validation rules cho customer/order dataset và report số lỗi."
+        ],
+        "commonPitfalls": [
+          "Chỉ validate lúc EDA thủ công.",
+          "Rule quá cứng khiến dữ liệu hợp lệ bị loại."
+        ],
+        "doneCriteria": [
+          "Pipeline fail/warn rõ khi schema/business rule bị phá."
+        ]
+      }
+    },
+    {
+      "id": 56,
+      "code": "56",
+      "title": "Data Governance",
+      "blockId": "KHOI_IV",
+      "priority": "Nâng cao",
+      "sourceAnchor": {
+        "paragraph": 1577
+      },
+      "sections": {
+        "objective": [
+          "Hiểu quyền sở hữu, nguồn gốc và vòng đời dữ liệu trong tổ chức."
+        ],
+        "coreConcepts": [
+          "Data owner, steward",
+          "Data catalog/metadata",
+          "Data lineage",
+          "Data quality ownership",
+          "Retention",
+          "Access control",
+          "Master/reference data"
+        ],
+        "commandsAndTools": [
+          "Công cụ tùy doanh nghiệp; trọng tâm khái niệm và quy trình"
+        ],
+        "minimumPractices": [
+          "Vẽ lineage source -> transform -> feature -> dashboard/model."
+        ],
+        "commonPitfalls": [
+          "Không biết ai chịu trách nhiệm dataset.",
+          "Copy data tạo nhiều nguồn sự thật."
+        ],
+        "doneCriteria": [
+          "Đối với dataset quan trọng biết owner, definition, source, refresh, access và retention."
+        ]
+      }
+    },
+    {
+      "id": 57,
+      "code": "57",
+      "title": "Privacy và Data Ethics",
+      "blockId": "KHOI_IV",
+      "priority": "Bắt buộc",
+      "sourceAnchor": {
+        "paragraph": 1599
+      },
+      "sections": {
+        "objective": [
+          "Xử lý dữ liệu cá nhân có nguyên tắc và giảm rủi ro lộ lọt/lạm dụng."
+        ],
+        "coreConcepts": [
+          "PII/sensitive data",
+          "Data minimization",
+          "Purpose limitation/consent ở mức khái niệm",
+          "Anonymization vs pseudonymization",
+          "Access and secrets",
+          "Retention/deletion",
+          "Ethical use beyond legal compliance"
+        ],
+        "commandsAndTools": [
+          "Environment variables/secrets manager thay vì hard-code",
+          "Hash/tokenization tùy use case"
+        ],
+        "minimumPractices": [
+          "Audit một dataset: cột nào nhạy cảm, có thật sự cần cho mục tiêu không, ai được truy cập."
+        ],
+        "commonPitfalls": [
+          "Đưa data thật lên repo/notebook public.",
+          "Log raw PII.",
+          "Giữ dữ liệu “phòng khi cần” không có mục đích."
+        ],
+        "doneCriteria": [
+          "Biết loại bỏ/minimize sensitive fields và thiết kế access/logging an toàn."
+        ]
+      }
+    },
+    {
+      "id": 58,
+      "code": "58",
+      "title": "Fairness và Bias",
+      "blockId": "KHOI_IV",
+      "priority": "Nâng cao",
+      "sourceAnchor": {
+        "paragraph": 1623
+      },
+      "sections": {
+        "objective": [
+          "Nhận diện bias dữ liệu/model và đánh giá tác động khác nhau giữa nhóm."
+        ],
+        "coreConcepts": [
+          "Historical, sampling, measurement, label bias",
+          "Protected/sensitive groups ở mức bối cảnh",
+          "Group performance",
+          "Demographic parity, equal opportunity, equalized odds khái niệm",
+          "Fairness trade-offs",
+          "Intersectional analysis"
+        ],
+        "commandsAndTools": [
+          "Groupby metrics; fairness libraries nếu học sâu"
+        ],
+        "minimumPractices": [
+          "Đánh giá precision/recall/FPR theo nhóm và viết caveat."
+        ],
+        "commonPitfalls": [
+          "Chọn một fairness metric như universal.",
+          "Giảm khác biệt metric nhưng bỏ qua data-generating process."
+        ],
+        "doneCriteria": [
+          "Có thể audit performance theo nhóm và thảo luận trade-off/limitation không tuyên bố “fair” quá mức."
+        ]
+      }
+    },
+    {
+      "id": 59,
+      "code": "59",
+      "title": "Business Understanding",
+      "blockId": "KHOI_V",
+      "priority": "Bắt buộc",
+      "sourceAnchor": {
+        "paragraph": 1647
+      },
+      "sections": {
+        "objective": [
+          "Chuyển câu hỏi kinh doanh thành quyết định dữ liệu/model có thể hành động."
+        ],
+        "coreConcepts": [
+          "Decision cần hỗ trợ",
+          "User/stakeholder của output",
+          "Target và action",
+          "Prediction horizon",
+          "Constraints: budget/capacity/latency",
+          "Cost of error",
+          "Success metric và baseline",
+          "Feasibility: feature có sẵn lúc quyết định không"
+        ],
+        "commandsAndTools": [
+          "Framework/checklist, không có một API cụ thể"
+        ],
+        "minimumPractices": [
+          "Viết one-page problem framing cho churn: định nghĩa churn, horizon, action, eligible population, metric, cost."
+        ],
+        "commonPitfalls": [
+          "“Hãy làm AI dự đoán X” nhưng không hỏi quyết định gì.",
+          "Target dễ đo nhưng không actionable."
+        ],
+        "doneCriteria": [
+          "Trước modeling có problem statement và decision/action rõ."
+        ]
+      }
+    },
+    {
+      "id": 60,
+      "code": "60",
+      "title": "KPI và Metrics Design",
+      "blockId": "KHOI_V",
+      "priority": "Bắt buộc",
+      "sourceAnchor": {
+        "paragraph": 1670
+      },
+      "sections": {
+        "objective": [
+          "Định nghĩa metric đúng denominator, grain, thời gian và business meaning."
+        ],
+        "coreConcepts": [
+          "Metric vs KPI",
+          "North-star, leading/lagging indicator",
+          "Rate vs count",
+          "Denominator và eligibility",
+          "Time window",
+          "Metric gaming và guardrails",
+          "Metric tree"
+        ],
+        "commandsAndTools": [
+          "SQL/Pandas aggregate functions",
+          "Ratio phải tính từ numerator/denominator đúng grain"
+        ],
+        "minimumPractices": [
+          "Xây metric dictionary cho ecommerce: revenue, orders, AOV, conversion, retention, repeat rate."
+        ],
+        "commonPitfalls": [
+          "Average of averages không weighted đúng.",
+          "Denominator thay đổi giữa report.",
+          "Metric name giống nhau nhưng definition khác."
+        ],
+        "doneCriteria": [
+          "Mỗi KPI có công thức, grain, filter, time window, owner và source rõ."
+        ]
+      }
+    },
+    {
+      "id": 61,
+      "code": "61",
+      "title": "Cohort Analysis",
+      "blockId": "KHOI_V",
+      "priority": "Nên biết",
+      "sourceAnchor": {
+        "paragraph": 1694
+      },
+      "sections": {
+        "objective": [
+          "Theo dõi hành vi/retention theo nhóm bắt đầu cùng thời điểm hoặc cùng đặc điểm."
+        ],
+        "coreConcepts": [
+          "Acquisition cohort",
+          "Cohort period vs activity period",
+          "Retention matrix",
+          "Logo/user retention vs revenue retention",
+          "Censoring do cohort mới chưa đủ thời gian"
+        ],
+        "commandsAndTools": [
+          "groupby(), period conversion, pivot_table()"
+        ],
+        "minimumPractices": [
+          "Tạo monthly retention heatmap từ first_purchase_month."
+        ],
+        "commonPitfalls": [
+          "So retention tháng 6 của cohort mới chưa có đủ tuổi với cohort cũ.",
+          "Dùng active event không nhất quán."
+        ],
+        "doneCriteria": [
+          "Tạo đúng cohort table và giải thích denominator/age của cohort."
+        ]
+      }
+    },
+    {
+      "id": 62,
+      "code": "62",
+      "title": "Funnel Analysis",
+      "blockId": "KHOI_V",
+      "priority": "Nên biết",
+      "sourceAnchor": {
+        "paragraph": 1714
+      },
+      "sections": {
+        "objective": [
+          "Đo chuyển đổi và drop-off qua các bước hành trình."
+        ],
+        "coreConcepts": [
+          "Ordered steps",
+          "Eligible users/events",
+          "Step conversion vs overall conversion",
+          "Strict vs loose funnel",
+          "Time window between steps",
+          "Drop-off segmentation"
+        ],
+        "commandsAndTools": [
+          "SQL CTE/window; pandas groupby/pivot tùy dữ liệu event"
+        ],
+        "minimumPractices": [
+          "Xây funnel Visit -> Product -> Cart -> Checkout -> Purchase và phân tích theo device."
+        ],
+        "commonPitfalls": [
+          "Đếm events thay vì users khi metric cần users.",
+          "Không enforce sequence/time window."
+        ],
+        "doneCriteria": [
+          "Định nghĩa được funnel logic và tìm được bước drop-off lớn theo segment."
+        ]
+      }
+    },
+    {
+      "id": 63,
+      "code": "63",
+      "title": "Customer Analytics",
+      "blockId": "KHOI_V",
+      "priority": "Nên biết",
+      "sourceAnchor": {
+        "paragraph": 1735
+      },
+      "sections": {
+        "objective": [
+          "Phân tích giá trị, hành vi và vòng đời khách hàng."
+        ],
+        "coreConcepts": [
+          "RFM: Recency/Frequency/Monetary",
+          "Churn/retention",
+          "CLV concept",
+          "Segmentation",
+          "Repeat purchase",
+          "Customer lifecycle"
+        ],
+        "commandsAndTools": [
+          "groupby(), agg(), qcut() cho RFM scoring",
+          "Clustering tools khi segmentation model-based"
+        ],
+        "minimumPractices": [
+          "Xây RFM segmentation và profile 5 nhóm.",
+          "Tạo churn definition và cohort retention."
+        ],
+        "commonPitfalls": [
+          "Dùng tổng doanh thu lifetime gây leakage cho prediction sớm.",
+          "CLV formula không phù hợp business."
+        ],
+        "doneCriteria": [
+          "Tạo được RFM/churn/retention analysis có business action cho từng segment."
+        ]
+      }
+    },
+    {
+      "id": 64,
+      "code": "64",
+      "title": "Survival Analysis",
+      "blockId": "KHOI_V",
+      "priority": "Nâng cao",
+      "sourceAnchor": {
+        "paragraph": 1758
+      },
+      "sections": {
+        "objective": [
+          "Mô hình hóa thời gian đến sự kiện khi có censoring."
+        ],
+        "coreConcepts": [
+          "Time-to-event",
+          "Right censoring",
+          "Survival function",
+          "Hazard function",
+          "Kaplan-Meier",
+          "Log-rank test",
+          "Cox proportional hazards và assumption"
+        ],
+        "commandsAndTools": [
+          "lifelines.KaplanMeierFitter",
+          "CoxPHFitter"
+        ],
+        "minimumPractices": [
+          "Ước lượng thời gian đến churn và survival curve theo customer segment."
+        ],
+        "commonPitfalls": [
+          "Bỏ censored observations.",
+          "Diễn giải hazard ratio như probability.",
+          "Không kiểm tra proportional hazards."
+        ],
+        "doneCriteria": [
+          "Hiểu censoring và đọc được Kaplan-Meier/Cox ở mức ứng dụng."
+        ]
+      }
+    },
+    {
+      "id": 65,
+      "code": "65",
+      "title": "Recommender Systems",
+      "blockId": "KHOI_V",
+      "priority": "Nâng cao",
+      "sourceAnchor": {
+        "paragraph": 1782
+      },
+      "sections": {
+        "objective": [
+          "Xếp hạng item phù hợp cho user và đánh giá theo top-k."
+        ],
+        "coreConcepts": [
+          "Content-based",
+          "Collaborative filtering",
+          "User-item matrix",
+          "User-based/item-based CF",
+          "Matrix factorization/SVD",
+          "Implicit vs explicit feedback",
+          "Cold start",
+          "Offline ranking metrics"
+        ],
+        "commandsAndTools": [
+          "TfidfVectorizer(), cosine_similarity() cho content-based",
+          "SVD/matrix factorization tools tùy thư viện",
+          "Precision@K, Recall@K, MAP/NDCG concept"
+        ],
+        "minimumPractices": [
+          "Xây content-based recommender và offline top-k evaluation."
+        ],
+        "commonPitfalls": [
+          "Random split interaction gây future leakage.",
+          "Dùng RMSE rating nhưng product cần top-k."
+        ],
+        "doneCriteria": [
+          "Có thể xây baseline popularity + content/CF và đánh giá top-k temporal split."
+        ]
+      }
+    },
+    {
+      "id": 66,
+      "code": "66",
+      "title": "Graph Data và Graph ML",
+      "blockId": "KHOI_V",
+      "priority": "Nâng cao",
+      "sourceAnchor": {
+        "paragraph": 1807
+      },
+      "sections": {
+        "objective": [
+          "Mô hình hóa quan hệ giữa entity bằng node/edge thay vì bảng độc lập."
+        ],
+        "coreConcepts": [
+          "Node, edge, directed/undirected, weighted graph",
+          "Degree, path, connected component",
+          "Centrality/PageRank",
+          "Community detection",
+          "Graph embeddings",
+          "GNN ở mức khái niệm"
+        ],
+        "commandsAndTools": [
+          "networkx.Graph(), DiGraph(), add_node(), add_edge()",
+          "nx.pagerank(), connected_components() và centrality functions"
+        ],
+        "minimumPractices": [
+          "Xây graph giao dịch/user-product và tìm node central/community."
+        ],
+        "commonPitfalls": [
+          "Ép graph problem thành tabular làm mất relational information.",
+          "Dùng centrality như causal importance."
+        ],
+        "doneCriteria": [
+          "Đọc/khởi tạo graph và tính metric/network insight cơ bản."
+        ]
+      }
+    },
+    {
+      "id": 67,
+      "code": "67",
+      "title": "Geospatial Data",
+      "blockId": "KHOI_V",
+      "priority": "Nâng cao",
+      "sourceAnchor": {
+        "paragraph": 1829
+      },
+      "sections": {
+        "objective": [
+          "Phân tích dữ liệu có tọa độ, vùng và khoảng cách đúng hệ quy chiếu."
+        ],
+        "coreConcepts": [
+          "Latitude/longitude",
+          "Point/line/polygon",
+          "CRS/projection",
+          "Spatial join",
+          "Distance/buffer",
+          "Choropleth và spatial bias"
+        ],
+        "commandsAndTools": [
+          "geopandas.GeoDataFrame",
+          "gpd.read_file(), to_crs(), sjoin()",
+          "shapely geometry",
+          "folium cho interactive map"
+        ],
+        "minimumPractices": [
+          "Gán cửa hàng/khách hàng vào quận và tính khoảng cách đến điểm dịch vụ."
+        ],
+        "commonPitfalls": [
+          "Tính distance trực tiếp trên lat/lon như mét.",
+          "Sai CRS giữa layers."
+        ],
+        "doneCriteria": [
+          "Biết kiểm tra CRS, spatial join và distance/buffer đúng projection."
+        ]
+      }
+    },
+    {
+      "id": 68,
+      "code": "68",
+      "title": "Data Warehouse và Data Modeling",
+      "blockId": "KHOI_VI",
+      "priority": "Nên biết",
+      "sourceAnchor": {
+        "paragraph": 1856
+      },
+      "sections": {
+        "objective": [
+          "Hiểu cấu trúc dữ liệu phân tích và grain để tránh aggregate/join sai."
+        ],
+        "coreConcepts": [
+          "OLTP vs OLAP",
+          "Data warehouse/lake/mart",
+          "Fact table, dimension table",
+          "Star vs snowflake schema",
+          "Grain",
+          "Primary/foreign/surrogate key",
+          "Slowly changing dimensions ở mức khái niệm"
+        ],
+        "commandsAndTools": [
+          "SQL DDL/DML tùy DB; trọng tâm thiết kế"
+        ],
+        "minimumPractices": [
+          "Thiết kế star schema cho ecommerce orders với fact_order_items và dimensions."
+        ],
+        "commonPitfalls": [
+          "Không xác định grain.",
+          "Fact chứa mixed grains.",
+          "Join dimension duplicate làm nhân fact."
+        ],
+        "doneCriteria": [
+          "Mỗi bảng mô tả được grain, key và quan hệ; query aggregate không double count."
+        ]
+      }
+    },
+    {
+      "id": 69,
+      "code": "69",
+      "title": "ETL và ELT",
+      "blockId": "KHOI_VI",
+      "priority": "Nên biết",
+      "sourceAnchor": {
+        "paragraph": 1879
+      },
+      "sections": {
+        "objective": [
+          "Thiết kế luồng dữ liệu từ source đến analytical/model-ready datasets."
+        ],
+        "coreConcepts": [
+          "Extract/Transform/Load vs Extract/Load/Transform",
+          "Full vs incremental load",
+          "CDC concept",
+          "Staging",
+          "Idempotency",
+          "Backfill",
+          "Data quality checks giữa stages"
+        ],
+        "commandsAndTools": [
+          "SQL/Python/Spark transformations; công cụ tùy stack"
+        ],
+        "minimumPractices": [
+          "Thiết kế pipeline incremental daily orders có watermark và rerun an toàn."
+        ],
+        "commonPitfalls": [
+          "Pipeline rerun tạo duplicate.",
+          "Không lưu raw/source snapshot cần thiết.",
+          "Transform business logic rải rác."
+        ],
+        "doneCriteria": [
+          "Pipeline có source, target, schedule, incremental key, validation và rerun behavior rõ."
+        ]
+      }
+    },
+    {
+      "id": 70,
+      "code": "70",
+      "title": "Workflow Orchestration",
+      "blockId": "KHOI_VI",
+      "priority": "Nâng cao",
+      "sourceAnchor": {
+        "paragraph": 1902
+      },
+      "sections": {
+        "objective": [
+          "Điều phối pipeline nhiều task có dependency, schedule, retry và monitoring."
+        ],
+        "coreConcepts": [
+          "DAG",
+          "Task/dependency",
+          "Schedule",
+          "Retry/backoff",
+          "Idempotency",
+          "Backfill",
+          "SLA/alert"
+        ],
+        "commandsAndTools": [
+          "Airflow/Prefect/Dagster concepts",
+          "Airflow DAG/operator/task decorators tùy phiên bản"
+        ],
+        "minimumPractices": [
+          "Tạo DAG extract -> validate -> transform -> train -> evaluate."
+        ],
+        "commonPitfalls": [
+          "Task không idempotent.",
+          "Retry gây duplicate writes.",
+          "DAG chứa business logic quá nhiều thay vì gọi module."
+        ],
+        "doneCriteria": [
+          "Vẽ/triển khai được DAG có dependency, retry và failure notification rõ."
+        ]
+      }
+    },
+    {
+      "id": 71,
+      "code": "71",
+      "title": "Batch vs Streaming",
+      "blockId": "KHOI_VI",
+      "priority": "Nâng cao",
+      "sourceAnchor": {
+        "paragraph": 1926
+      },
+      "sections": {
+        "objective": [
+          "Chọn mô hình xử lý theo độ trễ, volume, complexity và cost."
+        ],
+        "coreConcepts": [
+          "Batch processing",
+          "Streaming/event processing",
+          "Event time vs processing time",
+          "Window",
+          "Late/out-of-order events",
+          "Exactly-once/at-least-once ở mức khái niệm",
+          "Kafka/Spark Structured Streaming concept"
+        ],
+        "commandsAndTools": [
+          "Kafka/Spark streaming APIs nếu chuyên sâu"
+        ],
+        "minimumPractices": [
+          "So thiết kế fraud realtime với daily reporting batch: latency, consistency, cost."
+        ],
+        "commonPitfalls": [
+          "Chọn streaming vì “hiện đại” dù business không cần.",
+          "Không xử lý late events/idempotency."
+        ],
+        "doneCriteria": [
+          "Giải thích được khi nào batch đủ và khi nào streaming đáng chi phí."
+        ]
+      }
+    },
+    {
+      "id": 72,
+      "code": "72",
+      "title": "Feature Store",
+      "blockId": "KHOI_VI",
+      "priority": "Nâng cao",
+      "sourceAnchor": {
+        "paragraph": 1948
+      },
+      "sections": {
+        "objective": [
+          "Quản lý feature dùng chung giữa training và serving để giảm training-serving skew."
+        ],
+        "coreConcepts": [
+          "Feature registry",
+          "Offline vs online store",
+          "Point-in-time correctness",
+          "Feature freshness",
+          "Feature ownership/versioning",
+          "Training-serving consistency"
+        ],
+        "commandsAndTools": [
+          "Feast concepts/API nếu học sâu"
+        ],
+        "minimumPractices": [
+          "Thiết kế feature “last_30d_orders” với event timestamp và point-in-time join."
+        ],
+        "commonPitfalls": [
+          "Offline feature dùng future data.",
+          "Online feature logic khác training."
+        ],
+        "doneCriteria": [
+          "Hiểu vấn đề feature store giải quyết và point-in-time correctness."
+        ]
+      }
+    },
+    {
+      "id": 73,
+      "code": "73",
+      "title": "Experiment Reproducibility",
+      "blockId": "KHOI_VI",
+      "priority": "Bắt buộc",
+      "sourceAnchor": {
+        "paragraph": 1969
+      },
+      "sections": {
+        "objective": [
+          "Có thể tái tạo kết quả từ code, data, config và environment."
+        ],
+        "coreConcepts": [
+          "Code version",
+          "Data version/snapshot",
+          "Random seed",
+          "Dependency version",
+          "Config/hyperparameters",
+          "Artifact/model version",
+          "Hardware/non-determinism caveat"
+        ],
+        "commandsAndTools": [
+          "git commit/tag",
+          "requirements.txt/lock file",
+          "random.seed(), np.random.seed()/default_rng, random_state",
+          "MLflow"
+        ],
+        "minimumPractices": [
+          "Từ một run ID, ghi đủ thông tin để người khác chạy lại gần cùng kết quả."
+        ],
+        "commonPitfalls": [
+          "Chỉ set seed rồi gọi là reproducible.",
+          "Data source thay đổi nhưng không snapshot/version."
+        ],
+        "doneCriteria": [
+          "Mỗi experiment trace được code+data+config+metrics+artifact."
+        ]
+      }
+    },
+    {
+      "id": 74,
+      "code": "74",
+      "title": "Configuration Management",
+      "blockId": "KHOI_VI",
+      "priority": "Nên biết",
+      "sourceAnchor": {
+        "paragraph": 1994
+      },
+      "sections": {
+        "objective": [
+          "Tách cấu hình khỏi code để thay đổi môi trường/model mà không sửa logic."
+        ],
+        "coreConcepts": [
+          "Config file vs code",
+          "Environment-specific config",
+          "Secrets không nằm trong config commit",
+          "Validation/defaults",
+          "Override command line/env"
+        ],
+        "commandsAndTools": [
+          "YAML/JSON/TOML",
+          "yaml.safe_load()",
+          "os.environ/os.getenv()",
+          "argparse hoặc config frameworks nếu cần"
+        ],
+        "minimumPractices": [
+          "Chuyển paths, model params, random seed từ script vào config.yaml."
+        ],
+        "commonPitfalls": [
+          "Config chứa password.",
+          "Config key không validate gây silent default sai."
+        ],
+        "doneCriteria": [
+          "Project chạy được với config khác mà không sửa source code."
+        ]
+      }
+    },
+    {
+      "id": 75,
+      "code": "75",
+      "title": "Logging",
+      "blockId": "KHOI_VI",
+      "priority": "Bắt buộc",
+      "sourceAnchor": {
+        "paragraph": 2017
+      },
+      "sections": {
+        "objective": [
+          "Ghi lại sự kiện có cấu trúc để debug, vận hành và audit."
+        ],
+        "coreConcepts": [
+          "DEBUG/INFO/WARNING/ERROR/CRITICAL",
+          "Structured/contextual logging",
+          "Timestamp/request/run ID",
+          "Exception stacktrace",
+          "Không log sensitive data",
+          "Rotation/centralization concept"
+        ],
+        "commandsAndTools": [
+          "import logging",
+          "logging.debug/info/warning/error/exception()",
+          "logging.getLogger()"
+        ],
+        "minimumPractices": [
+          "Thay print trong training/API bằng logger và thêm run/request context."
+        ],
+        "commonPitfalls": [
+          "Log quá nhiều raw data.",
+          "Catch exception rồi chỉ log message không stacktrace."
+        ],
+        "doneCriteria": [
+          "Log đủ để truy vết một run/request mà không lộ dữ liệu nhạy cảm."
+        ]
+      }
+    },
+    {
+      "id": 76,
+      "code": "76",
+      "title": "Python Project Structure",
+      "blockId": "KHOI_VI",
+      "priority": "Bắt buộc",
+      "sourceAnchor": {
+        "paragraph": 2040
+      },
+      "sections": {
+        "objective": [
+          "Chuyển từ notebook đơn lẻ sang project module hóa có thể test và deploy."
+        ],
+        "coreConcepts": [
+          "src/, notebooks/, tests/, configs/, data/, models/",
+          "Module/function boundaries",
+          "Notebook cho exploration, src cho reusable logic",
+          "Entry point train.py/predict.py",
+          "Packaging/import basics"
+        ],
+        "commandsAndTools": [
+          "python -m package.module",
+          "__init__.py khi cần",
+          "pyproject.toml/requirements ở mức cơ bản"
+        ],
+        "minimumPractices": [
+          "Refactor một notebook thành src/data.py, features.py, train.py, evaluate.py."
+        ],
+        "commonPitfalls": [
+          "Copy-paste function giữa notebooks.",
+          "Relative path phụ thuộc nơi chạy."
+        ],
+        "doneCriteria": [
+          "Project có cấu trúc rõ, notebook mỏng và logic chính import được/test được."
+        ]
+      }
+    },
+    {
+      "id": 77,
+      "code": "77",
+      "title": "Code Quality",
+      "blockId": "KHOI_VI",
+      "priority": "Bắt buộc",
+      "sourceAnchor": {
+        "paragraph": 2062
+      },
+      "sections": {
+        "objective": [
+          "Viết code dễ đọc, review, bảo trì và ít lỗi."
+        ],
+        "coreConcepts": [
+          "DRY, KISS, single responsibility",
+          "Naming và function nhỏ",
+          "Type hints",
+          "Formatting/linting",
+          "Avoid hidden side effects",
+          "Complexity vừa phải"
+        ],
+        "commandsAndTools": [
+          "black hoặc formatter tương đương",
+          "ruff/lint tools",
+          "typing: list[str], dict[str, ...], Optional..."
+        ],
+        "minimumPractices": [
+          "Refactor một function 100 dòng thành các bước có tên và test."
+        ],
+        "commonPitfalls": [
+          "Abstraction quá sớm.",
+          "One-liner khó đọc.",
+          "Function vừa mutate vừa return không rõ."
+        ],
+        "doneCriteria": [
+          "Code pass formatter/linter, function có mục đích rõ và người khác đọc được."
+        ]
+      }
+    },
+    {
+      "id": 78,
+      "code": "78",
+      "title": "Documentation",
+      "blockId": "KHOI_VI",
+      "priority": "Bắt buộc",
+      "sourceAnchor": {
+        "paragraph": 2086
+      },
+      "sections": {
+        "objective": [
+          "Giúp người khác hiểu, chạy và đánh giá project mà không cần hỏi tác giả."
+        ],
+        "coreConcepts": [
+          "README",
+          "Problem/data/method/results/limitations",
+          "Installation/usage",
+          "Project structure",
+          "Docstring",
+          "Model/data card ở mức khái niệm"
+        ],
+        "commandsAndTools": [
+          "Markdown",
+          "Python docstrings"
+        ],
+        "minimumPractices": [
+          "Viết README đầy đủ cho một project portfolio và hướng dẫn reproduce."
+        ],
+        "commonPitfalls": [
+          "README chỉ có title + accuracy.",
+          "Không ghi data source/licensing/limitations."
+        ],
+        "doneCriteria": [
+          "Người mới clone repo có thể hiểu mục tiêu và chạy theo hướng dẫn."
+        ]
+      }
+    },
+    {
+      "id": 79,
+      "code": "79",
+      "title": "Error Analysis",
+      "blockId": "KHOI_VII",
+      "priority": "Bắt buộc",
+      "sourceAnchor": {
+        "paragraph": 2111
+      },
+      "sections": {
+        "objective": [
+          "Tìm hệ thống các trường hợp model sai để quyết định cải thiện data/feature/model."
+        ],
+        "coreConcepts": [
+          "False positive/negative review",
+          "Residual analysis",
+          "Error slicing theo segment/time/range",
+          "Label quality review",
+          "Hard examples",
+          "Model vs data problem"
+        ],
+        "commandsAndTools": [
+          "groupby() metrics",
+          "confusion matrix subsets",
+          "residual = y - y_pred"
+        ],
+        "minimumPractices": [
+          "Lập bảng 100 errors quan trọng và gắn reason category."
+        ],
+        "commonPitfalls": [
+          "Chỉ tune hyperparameter khi lỗi do label/data.",
+          "Chỉ xem 5 ví dụ cherry-picked."
+        ],
+        "doneCriteria": [
+          "Có taxonomy lỗi và mỗi hướng cải thiện gắn với evidence."
+        ]
+      }
+    },
+    {
+      "id": 80,
+      "code": "80",
+      "title": "Baseline Model",
+      "blockId": "KHOI_VII",
+      "priority": "Bắt buộc",
+      "sourceAnchor": {
+        "paragraph": 2134
+      },
+      "sections": {
+        "objective": [
+          "Có mốc tối thiểu để biết ML có thực sự tạo thêm giá trị."
+        ],
+        "coreConcepts": [
+          "Naive business baseline",
+          "Mean/median baseline cho regression",
+          "Most-frequent/stratified cho classification",
+          "Seasonal naive cho time series",
+          "Simple heuristic baseline"
+        ],
+        "commandsAndTools": [
+          "DummyRegressor(), DummyClassifier()"
+        ],
+        "minimumPractices": [
+          "So mọi model với dummy và một business heuristic."
+        ],
+        "commonPitfalls": [
+          "Chỉ so các model phức tạp với nhau.",
+          "Baseline dùng thông tin không available thực tế."
+        ],
+        "doneCriteria": [
+          "Mọi project có baseline metric rõ trước tuning."
+        ]
+      }
+    },
+    {
+      "id": 81,
+      "code": "81",
+      "title": "Learning Curve",
+      "blockId": "KHOI_VII",
+      "priority": "Nên biết",
+      "sourceAnchor": {
+        "paragraph": 2154
+      },
+      "sections": {
+        "objective": [
+          "Chẩn đoán model cần thêm dữ liệu hay cần thay đổi capacity/features."
+        ],
+        "coreConcepts": [
+          "Train score vs validation score theo training size",
+          "High bias vs high variance",
+          "Data value",
+          "Learning curve uncertainty"
+        ],
+        "commandsAndTools": [
+          "sklearn.model_selection.learning_curve()"
+        ],
+        "minimumPractices": [
+          "Plot learning curve cho linear model và boosted tree, giải thích pattern."
+        ],
+        "commonPitfalls": [
+          "Kết luận từ một split/seed.",
+          "Train score metric khác validation."
+        ],
+        "doneCriteria": [
+          "Đọc curve và đề xuất “thêm data / tăng giảm complexity / feature” có căn cứ."
+        ]
+      }
+    },
+    {
+      "id": 82,
+      "code": "82",
+      "title": "Validation Curve",
+      "blockId": "KHOI_VII",
+      "priority": "Nên biết",
+      "sourceAnchor": {
+        "paragraph": 2173
+      },
+      "sections": {
+        "objective": [
+          "Quan sát quan hệ giữa hyperparameter và underfit/overfit."
+        ],
+        "coreConcepts": [
+          "Single hyperparameter sweep",
+          "Train/validation score",
+          "Model complexity",
+          "CV uncertainty"
+        ],
+        "commandsAndTools": [
+          "sklearn.model_selection.validation_curve()"
+        ],
+        "minimumPractices": [
+          "Plot max_depth hoặc C/alpha và giải thích vùng hợp lý."
+        ],
+        "commonPitfalls": [
+          "Dùng validation curve để tune hàng chục params đồng thời."
+        ],
+        "doneCriteria": [
+          "Nhìn curve và nhận biết vùng underfit/overfit."
+        ]
+      }
+    },
+    {
+      "id": 83,
+      "code": "83",
+      "title": "Explainability vs Predictive Performance",
+      "blockId": "KHOI_VII",
+      "priority": "Nên biết",
+      "sourceAnchor": {
+        "paragraph": 2191
+      },
+      "sections": {
+        "objective": [
+          "Chọn độ phức tạp model phù hợp risk, stakeholder và yêu cầu giải thích."
+        ],
+        "coreConcepts": [
+          "Transparent vs black-box model",
+          "Global/local explanation",
+          "Regulatory/high-stakes context",
+          "Performance delta có đáng đổi interpretability không",
+          "Latency/maintenance trade-off"
+        ],
+        "commandsAndTools": [
+          "Không có API duy nhất; so Logistic/Tree/Boosting + SHAP"
+        ],
+        "minimumPractices": [
+          "Viết decision memo chọn model A hay B khi A AUC cao hơn 0.5 điểm % nhưng khó giải thích hơn."
+        ],
+        "commonPitfalls": [
+          "Mặc định “phức tạp hơn = tốt hơn”.",
+          "Dùng post-hoc explanation để giả vờ model hoàn toàn transparent."
+        ],
+        "doneCriteria": [
+          "Có thể biện minh model choice bằng performance + interpretability + operation constraints."
+        ]
+      }
+    },
+    {
+      "id": 84,
+      "code": "84",
+      "title": "LLM và Generative AI",
+      "blockId": "KHOI_VIII",
+      "priority": "Nâng cao",
+      "sourceAnchor": {
+        "paragraph": 2214
+      },
+      "sections": {
+        "objective": [
+          "Hiểu các thành phần chính của hệ LLM để ứng dụng có đánh giá, không chỉ prompt thử nghiệm."
+        ],
+        "coreConcepts": [
+          "Token/tokenizer",
+          "Embedding",
+          "Transformer/attention",
+          "Context window",
+          "Instruction/system/user messages",
+          "Generation và decoding parameters ở mức khái niệm",
+          "Fine-tuning vs prompting vs RAG",
+          "Hallucination và grounding"
+        ],
+        "commandsAndTools": [
+          "Transformers pipeline/Auto classes",
+          "LLM API concepts tùy nhà cung cấp"
+        ],
+        "minimumPractices": [
+          "So một task bằng prompting và RAG; ghi failure cases."
+        ],
+        "commonPitfalls": [
+          "Dùng LLM cho dữ liệu nhạy cảm không kiểm soát.",
+          "Đánh giá bằng cảm giác."
+        ],
+        "doneCriteria": [
+          "Giải thích được token->context->generation và chọn prompting/RAG/fine-tune theo mục tiêu."
+        ]
+      }
+    },
+    {
+      "id": 85,
+      "code": "85",
+      "title": "Embeddings",
+      "blockId": "KHOI_VIII",
+      "priority": "Nâng cao",
+      "sourceAnchor": {
+        "paragraph": 2238
+      },
+      "sections": {
+        "objective": [
+          "Biểu diễn đối tượng thành vector để semantic search, clustering và recommendation."
+        ],
+        "coreConcepts": [
+          "Embedding dimension",
+          "Semantic similarity",
+          "Cosine/dot/L2 similarity",
+          "Normalization",
+          "Sentence/document embeddings",
+          "Domain adaptation",
+          "Embedding drift/version"
+        ],
+        "commandsAndTools": [
+          "cosine_similarity()",
+          "embedding model encode() tùy thư viện"
+        ],
+        "minimumPractices": [
+          "Embed 1.000 văn bản, search top-k và inspect false positives."
+        ],
+        "commonPitfalls": [
+          "Tin cosine cao luôn đồng nghĩa đúng business intent.",
+          "So embeddings khác model/dimension trực tiếp không chuẩn hóa."
+        ],
+        "doneCriteria": [
+          "Biết tạo, lưu, normalize khi cần và đánh giá retrieval bằng labeled queries."
+        ]
+      }
+    },
+    {
+      "id": 86,
+      "code": "86",
+      "title": "Vector Database",
+      "blockId": "KHOI_VIII",
+      "priority": "Nâng cao",
+      "sourceAnchor": {
+        "paragraph": 2261
+      },
+      "sections": {
+        "objective": [
+          "Lưu và truy vấn embeddings hiệu quả với metadata và nearest-neighbor index."
+        ],
+        "coreConcepts": [
+          "Vector index",
+          "Exact vs approximate nearest neighbor",
+          "Top-k",
+          "Metadata filter",
+          "Distance metric",
+          "Index build/update",
+          "Recall-latency-memory trade-off"
+        ],
+        "commandsAndTools": [
+          "FAISS/Chroma/Qdrant/Milvus/Pinecone concepts; chỉ cần thành thạo 1 hệ"
+        ],
+        "minimumPractices": [
+          "Index corpus embeddings và query với metadata filter."
+        ],
+        "commonPitfalls": [
+          "Chọn DB trước khi có scale/latency requirement.",
+          "Không version embedding model/index."
+        ],
+        "doneCriteria": [
+          "Hiểu schema vector+metadata, metric, top-k và trade-off ANN."
+        ]
+      }
+    },
+    {
+      "id": 87,
+      "code": "87",
+      "title": "RAG",
+      "blockId": "KHOI_VIII",
+      "priority": "Nâng cao",
+      "sourceAnchor": {
+        "paragraph": 2283
+      },
+      "sections": {
+        "objective": [
+          "Xây hệ retrieval-augmented generation có grounding vào nguồn dữ liệu."
+        ],
+        "coreConcepts": [
+          "Ingestion/parsing",
+          "Chunking/chunk overlap",
+          "Embedding/index",
+          "Retriever/top-k/filter",
+          "Reranking",
+          "Context construction",
+          "Prompt with evidence",
+          "Citation/source mapping",
+          "Failure: missing retrieval vs bad generation"
+        ],
+        "commandsAndTools": [
+          "Text splitter/embedding/vector DB/retriever APIs tùy stack",
+          "Reranker concept"
+        ],
+        "minimumPractices": [
+          "Xây RAG nhỏ từ 50-100 tài liệu và log retrieved chunks cho mỗi query."
+        ],
+        "commonPitfalls": [
+          "Chunk size chọn tùy tiện.",
+          "Nhét quá nhiều context.",
+          "Không đánh giá retriever riêng."
+        ],
+        "doneCriteria": [
+          "Có pipeline ingest->retrieve->rerank->generate và debug được từng stage."
+        ]
+      }
+    },
+    {
+      "id": 88,
+      "code": "88",
+      "title": "RAG Evaluation",
+      "blockId": "KHOI_VIII",
+      "priority": "Nâng cao",
+      "sourceAnchor": {
+        "paragraph": 2309
+      },
+      "sections": {
+        "objective": [
+          "Đo chất lượng retriever và answer riêng biệt để biết hệ sai ở đâu."
+        ],
+        "coreConcepts": [
+          "Retrieval Recall@K, Precision@K, Hit Rate",
+          "MRR/NDCG khi ranking",
+          "Context relevance",
+          "Faithfulness/groundedness",
+          "Answer relevance/correctness",
+          "Golden set và human review",
+          "Latency/cost"
+        ],
+        "commandsAndTools": [
+          "Custom evaluation scripts; RAG evaluation frameworks nếu dùng"
+        ],
+        "minimumPractices": [
+          "Tạo 50 câu hỏi có expected evidence; tính retrieval recall@k và review answer."
+        ],
+        "commonPitfalls": [
+          "Chỉ dùng LLM-as-judge một mình.",
+          "Không giữ fixed eval set khi thay system."
+        ],
+        "doneCriteria": [
+          "Có eval dataset, retriever metrics, generator metrics và regression checks."
+        ]
+      }
+    },
+    {
+      "id": 89,
+      "code": "89",
+      "title": "Prompt Engineering",
+      "blockId": "KHOI_VIII",
+      "priority": "Nên biết",
+      "sourceAnchor": {
+        "paragraph": 2331
+      },
+      "sections": {
+        "objective": [
+          "Viết instruction rõ và output có cấu trúc nhưng không dùng prompt thay cho data/system design."
+        ],
+        "coreConcepts": [
+          "System vs user instruction",
+          "Task/context/constraints",
+          "Zero-shot/few-shot",
+          "Structured output/schema",
+          "Examples và edge cases",
+          "Prompt versioning",
+          "Prompt injection awareness"
+        ],
+        "commandsAndTools": [
+          "Template strings; structured output features tùy LLM stack"
+        ],
+        "minimumPractices": [
+          "Thiết kế prompt extract JSON và test trên 30 edge cases."
+        ],
+        "commonPitfalls": [
+          "Prompt quá dài mâu thuẫn.",
+          "Few-shot examples bias một chiều.",
+          "Không version prompt."
+        ],
+        "doneCriteria": [
+          "Prompt có mục tiêu, input/output contract và eval cases rõ."
+        ]
+      }
+    },
+    {
+      "id": 90,
+      "code": "90",
+      "title": "LLM Application Safety",
+      "blockId": "KHOI_VIII",
+      "priority": "Nâng cao",
+      "sourceAnchor": {
+        "paragraph": 2354
+      },
+      "sections": {
+        "objective": [
+          "Thiết kế ứng dụng LLM giảm rủi ro injection, data leakage và tool misuse."
+        ],
+        "coreConcepts": [
+          "Prompt injection",
+          "Untrusted retrieved content",
+          "Data exfiltration",
+          "Tool permissions/least privilege",
+          "Output validation",
+          "Sensitive data controls",
+          "Human approval cho action rủi ro",
+          "Audit/logging"
+        ],
+        "commandsAndTools": [
+          "Input/output validators; permission controls; sandbox/tool policy tùy hệ thống"
+        ],
+        "minimumPractices": [
+          "Threat-model RAG agent: attacker document cố yêu cầu lộ secret; thiết kế defense layers."
+        ],
+        "commonPitfalls": [
+          "Tin system prompt là rào chắn tuyệt đối.",
+          "Cho model quyền ghi/xóa quá rộng."
+        ],
+        "doneCriteria": [
+          "Có threat model, least privilege, validation và human gate cho action quan trọng."
+        ]
+      }
+    },
+    {
+      "id": 91,
+      "code": "91",
+      "title": "Communication và Data Storytelling",
+      "blockId": "KHOI_IX",
+      "priority": "Bắt buộc",
+      "sourceAnchor": {
+        "paragraph": 2380
+      },
+      "sections": {
+        "objective": [
+          "Biến phân tích thành thông điệp có evidence, implication và recommendation."
+        ],
+        "coreConcepts": [
+          "Audience-first communication",
+          "Problem -> finding -> evidence -> impact -> recommendation",
+          "Chart/message alignment",
+          "Uncertainty/caveat",
+          "Executive summary",
+          "Không nói technical metric khi stakeholder cần decision"
+        ],
+        "commandsAndTools": [
+          "Slides/docs/dashboard tools; kỹ năng chính là cấu trúc"
+        ],
+        "minimumPractices": [
+          "Viết 1 trang executive summary từ một project kỹ thuật."
+        ],
+        "commonPitfalls": [
+          "Data dump.",
+          "Mỗi chart một insight không kết nối.",
+          "Causal wording từ correlation."
+        ],
+        "doneCriteria": [
+          "Người không kỹ thuật hiểu được quyết định đề xuất và bằng chứng trong vài phút."
+        ]
+      }
+    },
+    {
+      "id": 92,
+      "code": "92",
+      "title": "Stakeholder Communication",
+      "blockId": "KHOI_IX",
+      "priority": "Bắt buộc",
+      "sourceAnchor": {
+        "paragraph": 2402
+      },
+      "sections": {
+        "objective": [
+          "Làm rõ yêu cầu và quản lý kỳ vọng trước/trong/sau dự án."
+        ],
+        "coreConcepts": [
+          "Discovery questions",
+          "Definition alignment",
+          "Scope/time/quality trade-off",
+          "Decision owner",
+          "Update cadence",
+          "Risk/assumption log",
+          "Recommendation và next action"
+        ],
+        "commandsAndTools": [
+          "Không có API; dùng meeting notes/decision log"
+        ],
+        "minimumPractices": [
+          "Role-play intake meeting cho yêu cầu “dự đoán khách churn” và viết câu hỏi cần làm rõ."
+        ],
+        "commonPitfalls": [
+          "Nhận yêu cầu kỹ thuật nguyên văn không hỏi business decision.",
+          "Báo blocker quá muộn."
+        ],
+        "doneCriteria": [
+          "Có thể biến yêu cầu mơ hồ thành scope, metric, deliverable và decision owner."
+        ]
+      }
+    },
+    {
+      "id": 93,
+      "code": "93",
+      "title": "Project Design",
+      "blockId": "KHOI_IX",
+      "priority": "Bắt buộc",
+      "sourceAnchor": {
+        "paragraph": 2424
+      },
+      "sections": {
+        "objective": [
+          "Thiết kế portfolio/production project chứng minh khả năng end-to-end thay vì chỉ fit model."
+        ],
+        "coreConcepts": [
+          "Problem framing",
+          "Data pipeline/EDA",
+          "Baseline",
+          "Feature/model",
+          "Evaluation/error analysis",
+          "Interpretation",
+          "Deployment/API",
+          "Tests/reproducibility",
+          "README/limitations"
+        ],
+        "commandsAndTools": [
+          "Project template/checklist"
+        ],
+        "minimumPractices": [
+          "Thiết kế một capstone có raw data -> pipeline -> model -> API -> monitoring mock."
+        ],
+        "commonPitfalls": [
+          "Chỉ notebook + accuracy.",
+          "Project quá rộng nhưng không hoàn thành."
+        ],
+        "doneCriteria": [
+          "Project có artifact chạy được và câu chuyện rõ từ problem đến impact."
+        ]
+      }
+    },
+    {
+      "id": 94,
+      "code": "94",
+      "title": "Experiment Design",
+      "blockId": "KHOI_IX",
+      "priority": "Nên biết",
+      "sourceAnchor": {
+        "paragraph": 2448
+      },
+      "sections": {
+        "objective": [
+          "Thiết kế experiment trước thu dữ liệu để giảm bias và p-hacking."
+        ],
+        "coreConcepts": [
+          "Randomization",
+          "Control/treatment",
+          "Unit of randomization",
+          "Sample size/power/MDE",
+          "Primary/secondary/guardrail metrics",
+          "Stopping rule",
+          "Pre-analysis plan",
+          "Novelty/network effects"
+        ],
+        "commandsAndTools": [
+          "Power analysis tools tùy test",
+          "Random assignment code"
+        ],
+        "minimumPractices": [
+          "Viết experiment design doc hoàn chỉnh trước khi “chạy A/B”."
+        ],
+        "commonPitfalls": [
+          "Unit randomization khác unit analysis mà không điều chỉnh.",
+          "Không định nghĩa stopping rule."
+        ],
+        "doneCriteria": [
+          "Plan đủ để team khác triển khai mà không cần hỏi lại metric/hypothesis."
+        ]
+      }
+    },
+    {
+      "id": 95,
+      "code": "95",
+      "title": "Multiple Hypothesis Testing",
+      "blockId": "KHOI_IX",
+      "priority": "Nâng cao",
+      "sourceAnchor": {
+        "paragraph": 2472
+      },
+      "sections": {
+        "objective": [
+          "Kiểm soát false positives khi thử nhiều metric/segment/hypothesis."
+        ],
+        "coreConcepts": [
+          "Family-wise error rate",
+          "False discovery rate",
+          "Bonferroni/Holm",
+          "Benjamini-Hochberg",
+          "Pre-specification vs exploratory analysis"
+        ],
+        "commandsAndTools": [
+          "statsmodels.stats.multitest.multipletests()"
+        ],
+        "minimumPractices": [
+          "Mô phỏng 100 null tests và so false positives trước/sau correction."
+        ],
+        "commonPitfalls": [
+          "Report chỉ các p<0.05 sau thử hàng chục test.",
+          "Correction mọi exploratory question quá máy móc không phân biệt mục tiêu."
+        ],
+        "doneCriteria": [
+          "Biết khi nào cần FWER/FDR control và báo số tests."
+        ]
+      }
+    },
+    {
+      "id": 96,
+      "code": "96",
+      "title": "Missing Data Theory",
+      "blockId": "KHOI_IX",
+      "priority": "Nâng cao",
+      "sourceAnchor": {
+        "paragraph": 2492
+      },
+      "sections": {
+        "objective": [
+          "Hiểu cơ chế missing để chọn chiến lược phân tích/imputation đúng hơn."
+        ],
+        "coreConcepts": [
+          "MCAR",
+          "MAR",
+          "MNAR",
+          "Missingness indicator",
+          "Complete-case bias",
+          "Multiple imputation concept",
+          "Sensitivity analysis cho MNAR"
+        ],
+        "commandsAndTools": [
+          "SimpleImputer/KNNImputer/IterativeImputer là công cụ; theory quyết định dùng thế nào"
+        ],
+        "minimumPractices": [
+          "Phân tích missing rate theo observed variables để đánh giá plausibility của MCAR/MAR."
+        ],
+        "commonPitfalls": [
+          "Tuyên bố MCAR chỉ vì missing rate thấp.",
+          "Mean impute và giả vờ uncertainty không đổi."
+        ],
+        "doneCriteria": [
+          "Có thể mô tả missing mechanism giả định và limitation của imputation."
+        ]
+      }
+    },
+    {
+      "id": 97,
+      "code": "97",
+      "title": "Multicollinearity",
+      "blockId": "KHOI_IX",
+      "priority": "Nên biết",
+      "sourceAnchor": {
+        "paragraph": 2514
+      },
+      "sections": {
+        "objective": [
+          "Nhận diện feature tuyến tính phụ thuộc làm coefficient không ổn định và inference khó."
+        ],
+        "coreConcepts": [
+          "Pairwise correlation vs multicollinearity",
+          "VIF",
+          "Coefficient instability",
+          "Dummy variable trap trong một số linear design",
+          "Regularization",
+          "Prediction vs inference impact"
+        ],
+        "commandsAndTools": [
+          "statsmodels.stats.outliers_influence.variance_inflation_factor",
+          "Ridge/Lasso"
+        ],
+        "minimumPractices": [
+          "Tạo correlated features và quan sát coefficient đổi khi thêm/bớt biến."
+        ],
+        "commonPitfalls": [
+          "VIF>10 là luật universal.",
+          "Xóa mọi correlated variables dù prediction không bị ảnh hưởng."
+        ],
+        "doneCriteria": [
+          "Biết kiểm tra VIF và xử lý theo mục tiêu inference/prediction, không theo ngưỡng máy móc."
+        ]
+      }
+    },
+    {
+      "id": 98,
+      "code": "98",
+      "title": "Statistical vs Practical Significance",
+      "blockId": "KHOI_IX",
+      "priority": "Bắt buộc",
+      "sourceAnchor": {
+        "paragraph": 2536
+      },
+      "sections": {
+        "objective": [
+          "Không nhầm “có ý nghĩa thống kê” với “đáng làm trong thực tế”."
+        ],
+        "coreConcepts": [
+          "p-value",
+          "Effect size",
+          "Confidence interval",
+          "Minimum important difference",
+          "Business impact/cost",
+          "Large sample -> tiny effect significant"
+        ],
+        "commandsAndTools": [
+          "Cohen effect size tools hoặc tính trực tiếp tùy bài",
+          "CI + business calculation"
+        ],
+        "minimumPractices": [
+          "Ví dụ conversion +0.05% trên sample lớn: tính revenue impact và CI."
+        ],
+        "commonPitfalls": [
+          "Chỉ báo p<0.05.",
+          "Gọi non-significant là “không có effect” tuyệt đối."
+        ],
+        "doneCriteria": [
+          "Mọi kết luận có magnitude + uncertainty + business interpretation."
+        ]
+      }
+    },
+    {
+      "id": 99,
+      "code": "99",
+      "title": "Data Contract",
+      "blockId": "KHOI_IX",
+      "priority": "Nâng cao",
+      "sourceAnchor": {
+        "paragraph": 2558
+      },
+      "sections": {
+        "objective": [
+          "Định nghĩa giao kèo schema/semantic giữa upstream và downstream để phát hiện breaking change."
+        ],
+        "coreConcepts": [
+          "Column/schema contract",
+          "Type",
+          "Nullability",
+          "Range/domain",
+          "Semantic definition",
+          "Freshness",
+          "Versioning",
+          "Backward compatibility",
+          "Owner"
+        ],
+        "commandsAndTools": [
+          "JSON Schema/Pandera/Great Expectations hoặc contract tool tùy stack"
+        ],
+        "minimumPractices": [
+          "Viết contract cho model input và test upstream change income float -> string."
+        ],
+        "commonPitfalls": [
+          "Contract chỉ schema mà không có semantics/freshness.",
+          "Breaking change không version."
+        ],
+        "doneCriteria": [
+          "Downstream phát hiện sớm schema/meaning change trước khi model âm thầm sai."
+        ]
+      }
+    },
+    {
+      "id": 100,
+      "code": "100",
+      "title": "System Design cho Machine Learning",
+      "blockId": "KHOI_IX",
+      "priority": "Nâng cao",
+      "sourceAnchor": {
+        "paragraph": 2582
+      },
+      "sections": {
+        "objective": [
+          "Thiết kế kiến trúc ML đáp ứng latency, scale, reliability, cost và monitoring."
+        ],
+        "coreConcepts": [
+          "Batch vs online inference",
+          "Client/API/model service",
+          "Feature retrieval",
+          "Model artifact/registry",
+          "Caching",
+          "Latency/throughput",
+          "Scaling",
+          "Reliability/fallback",
+          "Logging/monitoring",
+          "Security/access",
+          "Retraining/data feedback loop",
+          "Cost and capacity"
+        ],
+        "commandsAndTools": [
+          "Không có một API; dùng architecture diagram + SLO checklist"
+        ],
+        "minimumPractices": [
+          "Thiết kế hệ churn batch hàng ngày và fraud online; so trade-off."
+        ],
+        "commonPitfalls": [
+          "Chỉ vẽ model service mà quên data/feature/monitoring.",
+          "Over-engineer scale chưa tồn tại.",
+          "Không có fallback khi feature service/model down."
+        ],
+        "doneCriteria": [
+          "Có architecture end-to-end, SLO, failure modes, monitoring và retraining plan phù hợp requirement."
+        ]
+      }
+    }
+  ]
+}

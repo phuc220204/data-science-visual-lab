@@ -1,0 +1,126 @@
+{
+  "brand": "DS-100",
+  "brandSub": "Visual Lab",
+  "tagline": "Hiểu từ bản chất. Học qua thực hành.",
+  "nav": {
+    "roadmap": "Lộ trình học",
+    "lab": "Phòng thực hành",
+    "review": "Ôn tập",
+    "progress": "Tiến độ",
+    "soon": "Sắp có"
+  },
+  "search": "Tìm chủ đề, kỹ năng…",
+  "hero": {
+    "eyebrow": "Mỗi ngày, hiểu thêm một chút",
+    "title": "Học bằng cách khám phá",
+    "description": "Bắt đầu từ một câu hỏi. Tự tay thử và quan sát dữ liệu trả lời.",
+    "note": "Một lộ trình rõ ràng · 100 chủ đề Data Science",
+    "action": "Thử phòng thực hành"
+  },
+  "kpi": {
+    "mastery": "Chủ đề đã vững",
+    "core": "Nền tảng cốt lõi",
+    "published": "Bài đã phát hành",
+    "masteryNote": "Đủ thử thách ở cả 4 trụ cột",
+    "coreNote": "Những kiến thức cần nắm chắc",
+    "publishedNote": "Nội dung đã được kiểm duyệt"
+  },
+  "filters": {
+    "core": "Cốt lõi",
+    "extended": "Mở rộng",
+    "all": "Toàn bộ",
+    "map": "Bản đồ",
+    "list": "Danh sách",
+    "search": "Tìm trong lộ trình…",
+    "empty": "Không tìm thấy chủ đề phù hợp.",
+    "clear": "Xóa tìm kiếm"
+  },
+  "state": {
+    "planned": "Đang biên soạn",
+    "published": "Có thể học",
+    "learning": "Đang học",
+    "done": "Đã vững",
+    "goals": "Xem mục tiêu"
+  },
+  "legend": {
+    "title": "Đọc lộ trình",
+    "planned": "Đang chuẩn bị nội dung",
+    "published": "Đã sẵn sàng để bắt đầu",
+    "learning": "Bạn đang khám phá chủ đề",
+    "done": "Đã vượt đủ bốn trụ cột"
+  },
+  "weekly": {
+    "title": "Nhịp học của bạn",
+    "number": "Chưa có hoạt động",
+    "note": "Tiến độ sẽ xuất hiện khi tính năng lưu quá trình học sẵn sàng.",
+    "hint": "Không cần học thật nhiều một lúc. Hiểu chắc một ý, rồi thử áp dụng nó."
+  },
+  "catalogNote": "100 chủ đề trong lộ trình. Sân thử được mở riêng, chưa tính là bài đã phát hành.",
+  "drawer": {
+    "close": "Đóng",
+    "objective": "Mục tiêu học tập",
+    "status": "Chủ đề đang được biên soạn. Xem mục tiêu không làm thay đổi tiến độ.",
+    "sources": "Nguồn và học sâu",
+    "sourceNote": "Một mạch kiến thức đã tổng hợp. Nguồn chỉ hỗ trợ kiểm chứng và tìm hiểu thêm.",
+    "about": "Về phòng học",
+    "aboutBody": "Học Data Science qua mô phỏng và thực hành. Hiện có lộ trình 100 chủ đề và một sân thử thống kê; chưa có tài khoản hoặc lưu tiến độ học."
+  },
+  "arena": {
+    "preview": "Sân thử · không ghi tiến độ",
+    "objective": "Mục tiêu",
+    "submit": "Nộp lời giải",
+    "reset": "Làm lại",
+    "noCredit": "Kết quả chỉ giúp bạn tự kiểm tra trong sân thử; chưa cấp DONE cho chủ đề.",
+    "progress": "Bốn trụ cột học tập",
+    "progressNote": "Chưa có bằng chứng hoàn thành",
+    "notDone": "Chưa đánh giá",
+    "simulation": "Khám phá dữ liệu",
+    "before": "Trước thay đổi",
+    "after": "Sau thay đổi",
+    "control": "Giá trị cuối",
+    "chart": "Phân bố các giá trị",
+    "table": "Bảng đối chiếu",
+    "metric": "Chỉ số",
+    "insight": "Bạn nhận thấy gì?",
+    "predict": "Kiểm tra dự đoán",
+    "explain": "Xem giải thích",
+    "hideExplain": "Ẩn giải thích",
+    "predictMean": "Mean dự đoán",
+    "predictMedian": "Median dự đoán",
+    "reveal": "Quan sát kết quả",
+    "hidden": "Nhập dự đoán trước, rồi mở kết quả để đối chiếu.",
+    "observed": "Bạn đã mở kết quả. Phần nhập số dưới đây là tự kiểm tra, không còn là dự đoán.",
+    "toolSelect": "Chọn công cụ",
+    "toolCheck": "Kiểm tra lựa chọn",
+    "toolPlaceholder": "Chọn một hàm…",
+    "practice": "Thử thay đổi giá trị cuối, so sánh hai thước đo rồi giải thích sự khác biệt.",
+    "resetHint": "Làm lại để ẩn kết quả và bắt đầu một lượt dự đoán mới.",
+    "labels": {
+      "n": "Số phần tử",
+      "mean": "Mean",
+      "median": "Median",
+      "sd": "Độ lệch chuẩn mẫu",
+      "min": "Nhỏ nhất",
+      "max": "Lớn nhất"
+    },
+    "feedback": {
+      "missing": "Hãy nhập đủ mean và median trước khi kiểm tra.",
+      "invalid": "Hãy nhập hai số hữu hạn hợp lệ.",
+      "correct": "Chính xác. Hãy quan sát các điểm dữ liệu để giải thích kết quả.",
+      "incorrect": "Chưa chính xác. Mean là tổng chia số phần tử; median là giá trị giữa sau khi sắp xếp.",
+      "trapMissing": "Hãy chọn một nhận định rồi thử lại.",
+      "trapWrong": "Chưa đúng. Ngoại lệ không nhất thiết là lỗi; hãy xem phân phối trước khi quyết định.",
+      "trapCorrect": "Đúng. Median ít nhạy với ngoại lệ; kết hợp biểu đồ và độ phân tán để hiểu dữ liệu.",
+      "submitted": "Đã kiểm tra lời giải trong sân thử. Bạn có thể chỉnh sửa và thử lại.",
+      "toolCorrect": "Đúng. ddof=1 dùng mẫu số N−1 để tính độ lệch chuẩn mẫu.",
+      "toolWrong": "Chưa đúng. Hãy tìm hàm đo độ phân tán và chú ý tham số ddof=1."
+    },
+    "inputHint": "Nhập số nguyên trong khoảng"
+  },
+  "topicNoun": "chủ đề",
+  "a11y": {
+    "navigation": "Điều hướng chính",
+    "mobileNavigation": "Điều hướng trên điện thoại",
+    "search": "Tìm kiếm"
+  }
+}

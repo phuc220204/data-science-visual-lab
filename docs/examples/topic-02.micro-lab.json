@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "id": "numpy.axis_mean.micro",
+  "topicId": 2,
+  "scope": "micro_lab",
+  "status": "draft",
+  "revision": 1,
+  "title": "NumPy: đọc axis qua trung bình từng cột",
+  "objectives": [
+    {"id": "axis.output_shape", "text": "Dự đoán trục bị reduce và shape đầu ra."},
+    {"id": "axis.mean_columns", "text": "Tính trung bình từng cột bằng một thao tác vectorized."}
+  ],
+  "sourceRefs": [
+    {"section": "coreConcepts", "itemIndex": 0},
+    {"section": "coreConcepts", "itemIndex": 2},
+    {"section": "commandsAndTools", "itemIndex": 3},
+    {"section": "minimumPractices", "itemIndex": 0},
+    {"section": "commonPitfalls", "itemIndex": 1}
+  ],
+  "sources": ["numpy.mean", "user.curriculum"],
+  "game": {
+    "type": "MATRIX_SHAPER",
+    "datasetRef": "matrix.axis.tutorial",
+    "mode": "reduce_axis",
+    "allowedOperations": ["mean_axis_0", "mean_axis_1"],
+    "showShapes": true
+  },
+  "challenges": [
+    {
+      "id": "axis.essence", "pillar": "essence", "required": true,
+      "prompt": "Dự đoán output shape và chọn lý do trước khi chạy phép mean theo cột.",
+      "variantSetId": "axis.essence.variants",
+      "validator": {"id": "selection.exact", "version": 1, "fixtureRef": "axis.essence.fixtures"},
+      "hints": ["Đọc ý nghĩa hàng và cột.", "Reduce loại bỏ trục được chọn.", "Ma trận 4x2 reduce trục hàng sẽ giữ lại hai cột."]
+    },
+    {
+      "id": "axis.tooling", "pillar": "tooling", "required": true,
+      "prompt": "Lắp operation mean và axis để lấy trung bình từng môn, rồi nộp output.",
+      "variantSetId": "axis.tooling.variants",
+      "validator": {"id": "matrix.axis_mean", "version": 1, "fixtureRef": "axis.tooling.fixtures"},
+      "hints": ["Mỗi cột là một môn.", "Cần gộp các học sinh của cùng cột.", "Xem output shape của mean(axis=0) trên ma trận ví dụ khác."]
+    },
+    {
+      "id": "axis.pitfall", "pillar": "pitfall", "required": true,
+      "prompt": "Đoạn code trả trung bình từng học sinh thay vì từng môn. Chọn lỗi, cách sửa và lý do.",
+      "variantSetId": "axis.pitfall.variants",
+      "validator": {"id": "selection.exact", "version": 1, "fixtureRef": "axis.pitfall.fixtures"},
+      "hints": ["So số phần tử đầu ra với số môn.", "Kiểm tra trục nào đang bị loại.", "Phân biệt mục tiêu từng hàng và từng cột trước khi chọn axis."]
+    },
+    {
+      "id": "axis.practice", "pillar": "practice", "required": true,
+      "prompt": "Với input mới về phép đo máy, lấy trung bình mỗi chỉ số bằng vectorization và nộp kết quả.",
+      "variantSetId": "axis.practice.variants",
+      "validator": {"id": "matrix.axis_mean", "version": 1, "fixtureRef": "axis.practice.fixtures"},
+      "hints": ["Xác định cột nào là chỉ số.", "Output cần một giá trị trên mỗi chỉ số.", "Làm ví dụ tương tự với hai máy và một chỉ số trước."]
+    }
+  ],
+  "coverage": [
+    {"section": "coreConcepts", "itemIndex": 0, "competencyId": "axis.output_shape", "challengeIds": ["axis.essence"]},
+    {"section": "coreConcepts", "itemIndex": 2, "competencyId": "axis.vectorized_mean", "challengeIds": ["axis.tooling", "axis.practice"]},
+    {"section": "commandsAndTools", "itemIndex": 3, "competencyId": "axis.mean_api", "challengeIds": ["axis.tooling"]},
+    {"section": "minimumPractices", "itemIndex": 0, "competencyId": "axis.mean_columns", "challengeIds": ["axis.practice"]},
+    {"section": "commonPitfalls", "itemIndex": 1, "competencyId": "axis.detect_wrong_axis", "challengeIds": ["axis.pitfall"]}
+  ],
+  "passPolicy": {"requiredPillars": ["essence", "tooling", "pitfall", "practice"]}
+}

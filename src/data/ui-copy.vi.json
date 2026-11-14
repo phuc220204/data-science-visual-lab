@@ -1,0 +1,35 @@
+{
+  "app": {
+    "name": "DS-100 Visual Lab",
+    "tagline": "Phòng thí nghiệm trực quan Khoa học Dữ liệu",
+    "version": "v0.1.0",
+    "skipToContent": "Chuyển đến nội dung chính"
+  },
+  "nav": {
+    "dashboard": "Lộ trình học",
+    "review": "Ôn tập",
+    "settings": "Cài đặt",
+    "upcomingBadge": "Sắp ra mắt"
+  },
+  "hud": {
+    "masteryLabel": "Đã vững",
+    "coreLabel": "Cốt lõi",
+    "publishedLabel": "Đã phát hành",
+    "studyingLabel": "Đang học",
+    "masteryValue": "0/100",
+    "coreValue": "0/41",
+    "publishedValue": "0",
+    "studyingValue": "0"
+  },
+  "freshLaunch": {
+    "badge": "Chuẩn bị nội dung",
+    "title": "Chương trình học đang được chuẩn bị",
+    "description": "Các bài học tương tác, mô phỏng trực quan và thử thách thực hành đang được biên soạn. Hệ thống sẽ hiển thị lộ trình học tập ngay khi bài giảng đầu tiên được phát hành.",
+    "statusTitle": "Trạng thái biên soạn",
+    "statusBody": "100 chuyên đề đang trong giai đoạn chuẩn bị. Hiện chưa có bài học nào được phát hành."
+  },
+  "footer": {
+    "copyright": "DS-100 Visual Learning Lab — Phòng thí nghiệm trực quan Khoa học Dữ liệu.",
+    "accessibilityNotice": "Hỗ trợ điều hướng bằng bàn phím và độ tương phản cao."
+  }
+}

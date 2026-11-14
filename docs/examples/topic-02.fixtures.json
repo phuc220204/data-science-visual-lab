@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "note": "Draft examples for contract review. No app evaluator or Python runtime has been implemented. Answers are public self-study fixtures.",
+  "datasets": [
+    {"id": "matrix.axis.tutorial", "kind": "matrix", "values": [[1,2,3],[4,5,6]], "rowLabels": ["Học sinh A","Học sinh B"], "columnLabels": ["Môn 1","Môn 2","Môn 3"], "sourceIds": ["user.synthetic"]}
+  ],
+  "variantSets": [
+    {"id": "axis.essence.variants", "fixtureRef": "axis.essence.fixtures", "variants": [
+      {"id": "axis.essence.a", "kind": "selection", "inputShape": [2,3], "context": "Trung bình theo từng môn; mỗi cột là một môn.", "options": ["shape_3","shape_2","remove_rows","remove_columns"], "correctChoiceIds": ["shape_3","remove_rows"]},
+      {"id": "axis.essence.b", "kind": "selection", "inputShape": [3,2], "context": "Trung bình theo từng chỉ số; mỗi cột là một chỉ số.", "options": ["shape_2","shape_3","remove_columns","remove_rows"], "correctChoiceIds": ["shape_2","remove_rows"]}
+    ]},
+    {"id": "axis.tooling.variants", "fixtureRef": "axis.tooling.fixtures", "variants": [
+      {"id": "axis.tooling.a", "kind": "axis_mean", "matrix": [[2,4,6],[4,6,8]], "expectedAxis": 0, "expectedOutput": [3,5,7]},
+      {"id": "axis.tooling.b", "kind": "axis_mean", "matrix": [[1,3],[3,5],[5,7]], "expectedAxis": 0, "expectedOutput": [3,5]}
+    ]},
+    {"id": "axis.pitfall.variants", "fixtureRef": "axis.pitfall.fixtures", "variants": [
+      {"id": "axis.pitfall.a", "kind": "selection", "context": "Mỗi cột là môn; code A.mean(axis=1) cho trung bình từng môn.", "options": ["bug_axis_1","bug_mean","fix_axis_0","fix_transpose_only","reason_keep_columns","reason_keep_rows"], "correctChoiceIds": ["bug_axis_1","fix_axis_0","reason_keep_columns"]},
+      {"id": "axis.pitfall.b", "kind": "selection", "context": "Mỗi hàng là một máy; code A.mean(axis=0) cho trung bình các chỉ số của từng máy.", "options": ["bug_axis_0","bug_mean","fix_axis_1","fix_reshape_only","reason_keep_columns","reason_keep_rows"], "correctChoiceIds": ["bug_axis_0","fix_axis_1","reason_keep_rows"]}
+    ]},
+    {"id": "axis.practice.variants", "fixtureRef": "axis.practice.fixtures", "variants": [
+      {"id": "axis.practice.a", "kind": "axis_mean", "context": "Mỗi hàng là máy, mỗi cột là chỉ số. Tính trung bình mỗi chỉ số.", "matrix": [[10,20,30],[30,40,50]], "expectedAxis": 0, "expectedOutput": [20,30,40]},
+      {"id": "axis.practice.b", "kind": "axis_mean", "context": "Mỗi hàng là máy, mỗi cột là chỉ số. Tính trung bình mỗi chỉ số.", "matrix": [[2,6],[4,8],[6,10]], "expectedAxis": 0, "expectedOutput": [4,8]}
+    ]}
+  ],
+  "answerContracts": {
+    "selection.exact.v1": "{choiceIds:string[]} must match the entire expected ID set; all selected criteria are critical.",
+    "matrix.axis_mean.v1": "{operation:'mean',axis:0|1,output:number[]} with structured builder only; compute independently, require expectedAxis and each output value; atol=1e-8, rtol=1e-6. Does not validate arbitrary Python code."
+  }
+}
