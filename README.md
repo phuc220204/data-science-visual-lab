@@ -2,7 +2,7 @@
 
 Đặc tả **1.0 — 14/11/2026**. Sản phẩm dùng tiếng Việt, giữ tên API/thuật ngữ tiếng Anh khi cần.
 
-Repo hiện có **Dashboard light theme và sân thử thống kê** tại [localhost:3000](http://localhost:3000). Lộ trình dùng catalog thật 100 chủ đề; [Arena 07](http://localhost:3000/topics/07/preview) có mô phỏng và tự kiểm tra, chưa cấp DONE hoặc lưu tiến độ. UI theo HTML người dùng đã duyệt; xem [bàn giao UI](docs/ux/LIGHT_UI_HANDOFF.md). Chưa deploy ra ngoài.
+Repo hiện có **Dashboard light theme và sân thử thống kê** tại [localhost:3000](http://localhost:3000). Lộ trình dùng catalog thật 100 chủ đề; [Arena 07](http://localhost:3000/topics/07/preview) có mô phỏng và tự kiểm tra, chưa cấp DONE hoặc lưu tiến độ. UI theo HTML người dùng đã duyệt; xem [bàn giao UI](docs/ux/LIGHT_UI_HANDOFF.md). Trạng thái deploy production chưa được xác minh.
 
 Chạy trên máy có Node24.22.2/npm11+:
 
@@ -11,7 +11,9 @@ npm ci
 npm run dev
 ```
 
-Codex trực tiếp chuyển UI đã duyệt ở UI-02; sau đó trở lại vai trò harness và kiểm thử, Gemini3.8Flash triển khai các ticket tiếp theo. Xem [STATUS](docs/STATUS.md) để biết trạng thái thực tế thay vì suy ra mọi mục trong spec đã được xây.
+Antigravity nhận task trực tiếp từ chủ sản phẩm. Codex kiểm tra độc lập khi được yêu cầu. Xem [STATUS](docs/STATUS.md) để biết trạng thái thực tế thay vì suy ra mọi mục trong spec đã được xây.
+
+> **Chuyển PC hoặc mở chat mới:** đọc [Bàn giao dự án](docs/PROJECT_HANDOFF.md) để lấy ngữ cảnh PRD, cách cài, kiểm tra và task tiếp theo.
 
 ## Bắt đầu
 
@@ -24,7 +26,7 @@ Prompt khởi động:
 
 ```text
 Đọc AGENTS.md, docs/STATUS.md và docs/AGENT_PLAYBOOK.md.
-Triển khai ticket chưa hoàn thành đầu tiên trong docs/IMPLEMENTATION_PLAN.md.
+Đọc docs/PROJECT_HANDOFF.md để xác định mốc hiện tại và triển khai task chủ sản phẩm giao.
 Đọc các tài liệu liên quan mà ticket chỉ định. Hoàn thành một ticket có thể kiểm chứng,
 chạy đúng các check, cập nhật STATUS.md với bằng chứng và việc còn thiếu.
 Không tự mở rộng scope, không tạo tiến độ DONE giả, không sinh 100 bài bằng template chung.

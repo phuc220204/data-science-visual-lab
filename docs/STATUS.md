@@ -1,5 +1,7 @@
 # Trạng thái bàn giao
 
+> **24/11/2026:** [Bàn giao dự án](PROJECT_HANDOFF.md) có hướng dẫn chuyển PC và ngữ cảnh PRD hiện hành. Các ghi chú trước về Git và cách điều phối là lịch sử.
+
 Ngày14/11/2026. **UI-02 đã triển khai trực tiếp bởi Codex** theo HTML và plan người dùng duyệt. Từ các task sau, Gemini3.8Flash/Antigravity implement; Codex làm harness, review và kiểm thử.
 
 ## App local hiện hành
