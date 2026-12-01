@@ -1,0 +1,1369 @@
+{
+  "lesson": {
+    "schemaVersion": 1,
+    "id": "topic.01",
+    "topicId": 1,
+    "scope": "topic",
+    "status": "review",
+    "revision": 1,
+    "title": "Python thực chiến",
+    "objectives": [
+      {
+        "id": "py.types",
+        "text": "Chọn cấu trúc phù hợp và dự đoán kết quả indexing, slicing và comprehension."
+      },
+      {
+        "id": "py.tooling",
+        "text": "Chọn type/isinstance, enumerate/zip, phương thức chuỗi và thao tác collection theo ngữ cảnh."
+      },
+      {
+        "id": "py.structure",
+        "text": "Giải thích scope, mặc định, *args, **kwargs, import guard, venv và dependencies."
+      },
+      {
+        "id": "py.debug",
+        "text": "Đọc traceback và thay đường dẫn cứng, except rỗng cùng thao tác sửa nhầm dữ liệu gốc."
+      },
+      {
+        "id": "py.write",
+        "text": "Viết script Python xử lý tệp, kiểm loại/miền và ghi kết quả đúng."
+      },
+      {
+        "id": "py.refactor",
+        "text": "Refactor bằng hàm có trách nhiệm riêng và dùng giá trị trả về."
+      }
+    ],
+    "sourceRefs": [
+      {
+        "section": "objective",
+        "itemIndex": 0
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 0
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 1
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 2
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 3
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 4
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 5
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 6
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 0
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 1
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 2
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 3
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 4
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 5
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 6
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 7
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 0
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 1
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 0
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 1
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 2
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 3
+      },
+      {
+        "section": "doneCriteria",
+        "itemIndex": 0
+      }
+    ],
+    "sources": [
+      "py.source1",
+      "py.source2"
+    ],
+    "game": {
+      "type": "CODE_REFACTOR_LAB",
+      "language": "python",
+      "mode": "runtime",
+      "starterRef": "py.demo",
+      "allowedCommandIds": [
+        "run",
+        "submit"
+      ]
+    },
+    "challenges": [
+      {
+        "id": "py.types",
+        "pillar": "essence",
+        "required": true,
+        "prompt": "Đọc kiểu và cấu trúc dữ liệu",
+        "variantSetId": "py.types.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "py.types.fixtures"
+        },
+        "hints": [
+          "None biểu diễn thiếu dữ liệu.",
+          "Một phần của list được cắt theo chỉ số dừng loại trừ.",
+          "Set bỏ phần tử trùng, dict tra theo khóa."
+        ]
+      },
+      {
+        "id": "py.tooling",
+        "pillar": "tooling",
+        "required": true,
+        "prompt": "Lắp công cụ cho vòng xử lý",
+        "variantSetId": "py.tooling.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "py.tooling.fixtures"
+        },
+        "hints": [
+          "enumerate giữ chỉ số.",
+          "zip ghép theo vị trí.",
+          "strip loại khoảng trắng đầu/cuối."
+        ]
+      },
+      {
+        "id": "py.structure",
+        "pillar": "tooling",
+        "required": true,
+        "prompt": "Tách giao diện terminal khỏi logic",
+        "variantSetId": "py.structure.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "py.structure.fixtures"
+        },
+        "hints": [
+          "Hàm trả giá trị cho caller.",
+          "Import file không nên tự chạy tác vụ I/O.",
+          "Môi trường ảo giữ dependencies riêng."
+        ]
+      },
+      {
+        "id": "py.debug",
+        "pillar": "pitfall",
+        "required": true,
+        "prompt": "Sửa lỗi bị giấu và tác dụng phụ",
+        "variantSetId": "py.debug.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "py.debug.fixtures"
+        },
+        "hints": [
+          "Đọc dòng cuối của traceback trước.",
+          "Chỉ bắt ngoại lệ bạn biết xử lý.",
+          "Tạo bản sao khi muốn giữ đầu vào."
+        ]
+      },
+      {
+        "id": "py.write",
+        "pillar": "practice",
+        "required": true,
+        "prompt": "Viết script JSON đầu vào và đầu ra",
+        "variantSetId": "py.write.variants",
+        "validator": {
+          "id": "runtime.code",
+          "version": 1,
+          "fixtureRef": "py.write.fixtures"
+        },
+        "hints": [
+          "Xem input.json.",
+          "Kiểm kiểu trước rồi chuẩn hóa chuỗi.",
+          "Đọc lại output.json để kiểm cấu trúc."
+        ]
+      },
+      {
+        "id": "py.refactor",
+        "pillar": "practice",
+        "required": true,
+        "prompt": "Refactor quy trình thành ba hàm",
+        "variantSetId": "py.refactor.variants",
+        "validator": {
+          "id": "runtime.code",
+          "version": 1,
+          "fixtureRef": "py.refactor.fixtures"
+        },
+        "hints": [
+          "Viết từng hàm trước khi gọi.",
+          "Không coi bool là điểm số.",
+          "Khi không còn dữ liệu, mean bằng None."
+        ]
+      }
+    ],
+    "coverage": [
+      {
+        "section": "objective",
+        "itemIndex": 0,
+        "competencyId": "py.write",
+        "challengeIds": [
+          "py.write",
+          "py.refactor",
+          "py.debug",
+          "py.structure"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 0,
+        "competencyId": "py.types",
+        "challengeIds": [
+          "py.types"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 1,
+        "competencyId": "py.types",
+        "challengeIds": [
+          "py.types",
+          "py.tooling"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 2,
+        "competencyId": "py.types",
+        "challengeIds": [
+          "py.types",
+          "py.refactor"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 3,
+        "competencyId": "py.structure",
+        "challengeIds": [
+          "py.structure",
+          "py.refactor"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 4,
+        "competencyId": "py.structure",
+        "challengeIds": [
+          "py.structure"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 5,
+        "competencyId": "py.debug",
+        "challengeIds": [
+          "py.debug"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 6,
+        "competencyId": "py.write",
+        "challengeIds": [
+          "py.write",
+          "py.structure"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 0,
+        "competencyId": "py.tooling",
+        "challengeIds": [
+          "py.tooling",
+          "py.types"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 1,
+        "competencyId": "py.tooling",
+        "challengeIds": [
+          "py.tooling"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 2,
+        "competencyId": "py.tooling",
+        "challengeIds": [
+          "py.tooling",
+          "py.write"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 3,
+        "competencyId": "py.tooling",
+        "challengeIds": [
+          "py.tooling"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 4,
+        "competencyId": "py.structure",
+        "challengeIds": [
+          "py.structure",
+          "py.refactor"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 5,
+        "competencyId": "py.debug",
+        "challengeIds": [
+          "py.debug"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 6,
+        "competencyId": "py.write",
+        "challengeIds": [
+          "py.write"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 7,
+        "competencyId": "py.structure",
+        "challengeIds": [
+          "py.structure"
+        ]
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 0,
+        "competencyId": "py.write",
+        "challengeIds": [
+          "py.write"
+        ]
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 1,
+        "competencyId": "py.refactor",
+        "challengeIds": [
+          "py.refactor"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 0,
+        "competencyId": "py.refactor",
+        "challengeIds": [
+          "py.refactor"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 1,
+        "competencyId": "py.debug",
+        "challengeIds": [
+          "py.debug"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 2,
+        "competencyId": "py.debug",
+        "challengeIds": [
+          "py.debug"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 3,
+        "competencyId": "py.debug",
+        "challengeIds": [
+          "py.debug"
+        ]
+      },
+      {
+        "section": "doneCriteria",
+        "itemIndex": 0,
+        "competencyId": "py.write",
+        "challengeIds": [
+          "py.write",
+          "py.refactor",
+          "py.debug",
+          "py.structure"
+        ]
+      }
+    ],
+    "passPolicy": {
+      "requiredPillars": [
+        "essence",
+        "tooling",
+        "pitfall",
+        "practice"
+      ]
+    }
+  },
+  "labs": [
+    {
+      "kind": "code",
+      "id": "py.demo",
+      "title": "Đọc input.json và tạo output.json",
+      "description": "Giữ bản ghi có name là chuỗi không trống sau khi cắt khoảng trắng và score là số từ 0 đến 10. Giữ thứ tự dòng. Lưu list các object cùng hai khóa name, score vào output.json.",
+      "language": "python",
+      "packages": "standard",
+      "starter": "from pathlib import Path\nimport json\n\ndef load_data(path):\n    return json.loads(path.read_text(encoding=\"utf8\"))\n\ndef clean_data(rows):\n    return [\n        {\"name\": row[\"name\"].strip(), \"score\": row[\"score\"]}\n        for row in rows\n        if isinstance(row.get(\"name\"), str) and row[\"name\"].strip()\n        and type(row.get(\"score\")) in (int, float) and 0 <= row[\"score\"] <= 10\n    ]\n\nif __name__ == \"__main__\":\n    rows = clean_data(load_data(Path(\"input.json\")))\n    Path(\"output.json\").write_text(json.dumps(rows, ensure_ascii=False), encoding=\"utf8\")\n",
+      "fixtures": [
+        {
+          "id": "case.0",
+          "files": [
+            {
+              "name": "input.json",
+              "text": "[{\"name\":\" Mai \",\"score\":8},{\"name\":\"Nam\",\"score\":null},{\"name\":\"An\",\"score\":6}]"
+            }
+          ],
+          "tables": []
+        },
+        {
+          "id": "case.1",
+          "files": [
+            {
+              "name": "input.json",
+              "text": "[{\"name\":\" Lan \",\"score\":9},{\"name\":\"\",\"score\":5}]"
+            }
+          ],
+          "tables": []
+        }
+      ],
+      "contract": {
+        "output": "file",
+        "filename": "output.json",
+        "functions": [],
+        "vectorized": false
+      }
+    },
+    {
+      "kind": "code",
+      "id": "py.demo.refactor",
+      "title": "Chia script thành ba hàm",
+      "description": "Đọc input.json. Loại score thiếu, boolean, chuỗi hoặc ngoài [0,10]. Đặt result thành dict có count và mean. Mã có ba hàm load_data, clean_data và summarize_data.",
+      "language": "python",
+      "packages": "standard",
+      "starter": "from pathlib import Path\nimport json\n\ndef load_data(path):\n    return json.loads(path.read_text(encoding=\"utf8\"))\n\ndef clean_data(rows):\n    return [row[\"score\"] for row in rows if type(row.get(\"score\")) in (int, float)\n            and 0 <= row[\"score\"] <= 10]\n\ndef summarize_data(scores):\n    return {\"count\": len(scores), \"mean\": sum(scores) / len(scores) if scores else None}\n\nif __name__ == \"__main__\":\n    result = summarize_data(clean_data(load_data(Path(\"input.json\"))))\n",
+      "fixtures": [
+        {
+          "id": "case.0",
+          "files": [
+            {
+              "name": "input.json",
+              "text": "[{\"score\":2},{\"score\":8},{\"score\":11}]"
+            }
+          ],
+          "tables": []
+        },
+        {
+          "id": "case.1",
+          "files": [
+            {
+              "name": "input.json",
+              "text": "[{\"score\":6},{\"score\":true},{\"score\":0}]"
+            }
+          ],
+          "tables": []
+        }
+      ],
+      "contract": {
+        "output": "result",
+        "functions": [
+          "load_data",
+          "clean_data",
+          "summarize_data"
+        ],
+        "vectorized": false
+      }
+    }
+  ],
+  "guide": {
+    "intro": "Biến một notebook điểm thành script có đầu vào và đầu ra kiểm được. Chạy thử bằng Python, rồi thử dữ liệu mới ở bốn trụ cột.",
+    "next": "Chạy mã mẫu trên dữ liệu nhỏ rồi mở Bản chất để dự đoán một kết quả mới.",
+    "methods": [
+      {
+        "label": "Đọc rồi xác thực",
+        "description": "JSON đọc thành list/dict. Xác nhận kiểu và miền giá trị trước khi tính."
+      },
+      {
+        "label": "Chia trách nhiệm",
+        "description": "Đọc tệp, làm sạch và tóm tắt có đầu vào, đầu ra riêng. Dùng traceback để tìm lỗi."
+      },
+      {
+        "label": "Đối chiếu ngoài trình duyệt",
+        "description": "Tải solution.py. Đặt input.json cùng thư mục, chạy python -m venv .venv rồi chạy python solution.py trong môi trường đó. Lưu requirements.txt theo các gói cài thực tế."
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "py.source1",
+      "publisher": "Python Software Foundation",
+      "title": "Python tutorial",
+      "url": "https://docs.python.org/3/tutorial/",
+      "purpose": "Kiểu, collections, hàm, module và ngoại lệ.",
+      "versionScope": "Tài liệu tham chiếu",
+      "retrievedOn": "2026-11-26",
+      "topicIds": [
+        1
+      ],
+      "licenseStatus": "reference_link_only_no_copied_assets",
+      "attribution": "Python Software Foundation",
+      "notes": "Đọc sâu tùy chọn."
+    },
+    {
+      "id": "py.source2",
+      "publisher": "Python Software Foundation",
+      "title": "venv",
+      "url": "https://docs.python.org/3/library/venv.html",
+      "purpose": "Kiểm môi trường ảo trên terminal.",
+      "versionScope": "Tài liệu tham chiếu",
+      "retrievedOn": "2026-11-26",
+      "topicIds": [
+        1
+      ],
+      "licenseStatus": "reference_link_only_no_copied_assets",
+      "attribution": "Python Software Foundation",
+      "notes": "Đọc sâu tùy chọn."
+    }
+  ],
+  "variantSets": [
+    {
+      "id": "py.types.variants",
+      "fixtureRef": "py.types.fixtures",
+      "variants": [
+        {
+          "id": "py.types.a",
+          "context": "Báo cáo điểm đọc [8, None, 5, 8]. Xem ba phần tử đầu rồi lọc giá trị thiếu.",
+          "solution": "Slice lấy 8, None, 5. None là thiếu, tập {8,5} giữ hai giá trị.",
+          "fields": [
+            {
+              "kind": "number",
+              "id": "distinct",
+              "label": "Số điểm khác nhau",
+              "expected": 2,
+              "tolerance": 0,
+              "feedback": "Một giá trị có thể lặp trong list, nhưng set giữ một bản."
+            },
+            {
+              "kind": "choice",
+              "id": "missing",
+              "label": "Xử lý None",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Kiểm tra is None trước khi tính"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Đổi None thành 0 luôn"
+                }
+              ],
+              "feedback": "0 có ý nghĩa điểm thật."
+            }
+          ]
+        },
+        {
+          "id": "py.types.b",
+          "context": "Tệp chi phí đọc [12, None, 12, 4]. Xem ba phần tử đầu rồi lọc giá trị thiếu.",
+          "solution": "Phần được cắt còn 12, None, 12. Chỉ còn một giá trị phân biệt.",
+          "fields": [
+            {
+              "kind": "number",
+              "id": "distinct",
+              "label": "Số điểm khác nhau",
+              "expected": 1,
+              "tolerance": 0,
+              "feedback": "Ba phần tử đầu chưa có 4."
+            },
+            {
+              "kind": "choice",
+              "id": "missing",
+              "label": "Xử lý None",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Cộng None vào tổng"
+                },
+                {
+                  "id": "correct",
+                  "label": "Chỉ tính những giá trị hiện diện"
+                }
+              ],
+              "feedback": "None không phải số."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "py.tooling.variants",
+      "fixtureRef": "py.tooling.fixtures",
+      "variants": [
+        {
+          "id": "py.tooling.a",
+          "context": "Chuẩn hóa tệp điểm trước khi gộp hai cột.",
+          "solution": "Kiểm kiểu trước, làm sạch chuỗi, ghép các hàng đã thẳng thứ tự.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "type",
+              "label": "Kiểm kiểu",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "isinstance(x, dict)"
+                },
+                {
+                  "id": "wrong",
+                  "label": "len(x) > 0"
+                }
+              ],
+              "feedback": "Độ dài không xác định kiểu."
+            },
+            {
+              "kind": "choice",
+              "id": "paired",
+              "label": "Cặp hai dãy đã cùng thứ tự",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "left.extend(right)"
+                },
+                {
+                  "id": "correct",
+                  "label": "zip(left, right)"
+                }
+              ],
+              "feedback": "extend nối hai dãy thay vì tạo cặp."
+            },
+            {
+              "kind": "choice",
+              "id": "text",
+              "label": "Chuỗi nhãn có khoảng trắng",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "text.strip().lower()"
+                },
+                {
+                  "id": "wrong",
+                  "label": "text.split(\",\")"
+                }
+              ],
+              "feedback": "split không bỏ khoảng trắng và không đưa về chữ thường."
+            },
+            {
+              "kind": "choice",
+              "id": "lookup",
+              "label": "Khóa có thể vắng",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "record[key] + 1"
+                },
+                {
+                  "id": "correct",
+                  "label": "record.get(key)"
+                }
+              ],
+              "feedback": "Truy cập trực tiếp tạo KeyError nếu khóa vắng."
+            }
+          ]
+        },
+        {
+          "id": "py.tooling.b",
+          "context": "Chuẩn hóa tệp đơn trước khi gộp hai cột.",
+          "solution": "Kiểm kiểu trước, làm sạch chuỗi, ghép các hàng đã thẳng thứ tự.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "type",
+              "label": "Kiểm kiểu",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "len(x) > 0"
+                },
+                {
+                  "id": "correct",
+                  "label": "isinstance(x, list)"
+                }
+              ],
+              "feedback": "Độ dài không xác định kiểu."
+            },
+            {
+              "kind": "choice",
+              "id": "paired",
+              "label": "Cặp hai dãy đã cùng thứ tự",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "zip(left, right)"
+                },
+                {
+                  "id": "wrong",
+                  "label": "left.extend(right)"
+                }
+              ],
+              "feedback": "extend nối hai dãy thay vì tạo cặp."
+            },
+            {
+              "kind": "choice",
+              "id": "text",
+              "label": "Chuỗi nhãn có khoảng trắng",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "text.split(\",\")"
+                },
+                {
+                  "id": "correct",
+                  "label": "text.strip().lower()"
+                }
+              ],
+              "feedback": "split không bỏ khoảng trắng và không đưa về chữ thường."
+            },
+            {
+              "kind": "choice",
+              "id": "lookup",
+              "label": "Khóa có thể vắng",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "record.get(key)"
+                },
+                {
+                  "id": "wrong",
+                  "label": "record[key] + 1"
+                }
+              ],
+              "feedback": "Truy cập trực tiếp tạo KeyError nếu khóa vắng."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "py.structure.variants",
+      "fixtureRef": "py.structure.fixtures",
+      "variants": [
+        {
+          "id": "py.structure.a",
+          "context": "File clean.py có thể được import trong test và gọi từ terminal.",
+          "solution": "Dùng return và tham số rõ. Đặt phần gọi chính sau guard. Biên bản kiểm ngoài trình duyệt gồm lệnh chạy và dependencies.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "guard",
+              "label": "Khi import module",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "if __name__ == \"__main__\": main()"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Gọi main() ở cấp module"
+                }
+              ],
+              "feedback": "Guard tách chạy trực tiếp khỏi import."
+            },
+            {
+              "kind": "choice",
+              "id": "environment",
+              "label": "Chuẩn bị môi trường",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Cài dependencies tùy ý vào Python hệ thống"
+                },
+                {
+                  "id": "correct",
+                  "label": "python -m venv .venv rồi cài dependencies trong .venv"
+                }
+              ],
+              "feedback": "venv tách môi trường."
+            },
+            {
+              "kind": "choice",
+              "id": "varargs",
+              "label": "Truyền tham số linh hoạt",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "*args nhận đối số vị trí, **kwargs nhận đối số tên"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Cả hai đều nhận đúng một đối số"
+                }
+              ],
+              "feedback": "Cú pháp thu thập các đối số bổ sung."
+            },
+            {
+              "kind": "choice",
+              "id": "defaults",
+              "label": "Tham số danh sách tùy chọn",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Đặt mặc định [] rồi append ở mỗi lần gọi"
+                },
+                {
+                  "id": "correct",
+                  "label": "Mặc định None rồi tạo list trong hàm"
+                }
+              ],
+              "feedback": "Giá trị mặc định được tạo một lần khi định nghĩa hàm."
+            }
+          ]
+        },
+        {
+          "id": "py.structure.b",
+          "context": "File report.py có thể được import trong test và gọi từ terminal.",
+          "solution": "Dùng return và tham số rõ. Đặt phần gọi chính sau guard. Biên bản kiểm ngoài trình duyệt gồm lệnh chạy và dependencies.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "guard",
+              "label": "Khi import module",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Gọi main() ở cấp module"
+                },
+                {
+                  "id": "correct",
+                  "label": "if __name__ == \"__main__\": main()"
+                }
+              ],
+              "feedback": "Guard tách chạy trực tiếp khỏi import."
+            },
+            {
+              "kind": "choice",
+              "id": "environment",
+              "label": "Chuẩn bị môi trường",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "python -m venv .venv rồi cài dependencies trong .venv"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Cài dependencies tùy ý vào Python hệ thống"
+                }
+              ],
+              "feedback": "venv tách môi trường."
+            },
+            {
+              "kind": "choice",
+              "id": "varargs",
+              "label": "Truyền tham số linh hoạt",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Cả hai đều nhận đúng một đối số"
+                },
+                {
+                  "id": "correct",
+                  "label": "*args nhận đối số vị trí, **kwargs nhận đối số tên"
+                }
+              ],
+              "feedback": "Cú pháp thu thập các đối số bổ sung."
+            },
+            {
+              "kind": "choice",
+              "id": "defaults",
+              "label": "Tham số danh sách tùy chọn",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Mặc định None rồi tạo list trong hàm"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Đặt mặc định [] rồi append ở mỗi lần gọi"
+                }
+              ],
+              "feedback": "Giá trị mặc định được tạo một lần khi định nghĩa hàm."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "py.debug.variants",
+      "fixtureRef": "py.debug.fixtures",
+      "variants": [
+        {
+          "id": "py.debug.a",
+          "context": "Traceback kết thúc ở ValueError tại clean_data. Script nhận đường dẫn từ đồng đội.",
+          "solution": "Bắt lỗi dự kiến có thông báo, truyền Path từ ngoài và không sửa cấu trúc gốc.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "exception",
+              "label": "Xử lý ngoại lệ",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "except: pass"
+                },
+                {
+                  "id": "correct",
+                  "label": "Hiện thông báo đi kèm dòng gây lỗi"
+                }
+              ],
+              "feedback": "Bỏ lỗi làm báo cáo thiếu mà không có tín hiệu."
+            },
+            {
+              "kind": "choice",
+              "id": "path",
+              "label": "Đường dẫn và cấu hình",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Truyền Path từ tham số hoặc cấu hình"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Ghi đường dẫn máy cá nhân và secret vào mã"
+                }
+              ],
+              "feedback": "Tách cấu hình khỏi logic."
+            },
+            {
+              "kind": "choice",
+              "id": "mutation",
+              "label": "Giữ dữ liệu gốc",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Sắp xếp list đầu vào tại chỗ một cách mặc định"
+                },
+                {
+                  "id": "correct",
+                  "label": "Tạo danh sách hoặc bản ghi mới"
+                }
+              ],
+              "feedback": "Biến tham chiếu chung có thể thấy thay đổi."
+            }
+          ]
+        },
+        {
+          "id": "py.debug.b",
+          "context": "Traceback kết thúc ở KeyError tại summarize_data. Script nhận đường dẫn từ đồng đội.",
+          "solution": "Bắt lỗi dự kiến có thông báo, truyền Path từ ngoài và không sửa cấu trúc gốc.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "exception",
+              "label": "Xử lý ngoại lệ",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Hiện thông báo đi kèm dòng gây lỗi"
+                },
+                {
+                  "id": "wrong",
+                  "label": "except: pass"
+                }
+              ],
+              "feedback": "Bỏ lỗi làm báo cáo thiếu mà không có tín hiệu."
+            },
+            {
+              "kind": "choice",
+              "id": "path",
+              "label": "Đường dẫn và cấu hình",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Ghi đường dẫn máy cá nhân và secret vào mã"
+                },
+                {
+                  "id": "correct",
+                  "label": "Truyền Path từ tham số hoặc cấu hình"
+                }
+              ],
+              "feedback": "Tách cấu hình khỏi logic."
+            },
+            {
+              "kind": "choice",
+              "id": "mutation",
+              "label": "Giữ dữ liệu gốc",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Tạo danh sách hoặc bản ghi mới"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Sắp xếp list đầu vào tại chỗ một cách mặc định"
+                }
+              ],
+              "feedback": "Biến tham chiếu chung có thể thấy thay đổi."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "py.write.variants",
+      "fixtureRef": "py.write.fixtures",
+      "variants": [
+        {
+          "id": "py.write.a",
+          "context": "Chuẩn hóa phiếu lớp A.",
+          "solution": "Đọc JSON UTF-8, kiểm kiểu trước khi so sánh, rồi ghi mảng bản ghi đã làm sạch.",
+          "fields": [],
+          "exercise": {
+            "kind": "code",
+            "lab": {
+              "kind": "code",
+              "id": "py.write.0",
+              "title": "Đọc input.json và tạo output.json",
+              "description": "Giữ bản ghi có name là chuỗi không trống sau khi cắt khoảng trắng và score là số từ 0 đến 10. Giữ thứ tự dòng. Lưu list các object cùng hai khóa name, score vào output.json.",
+              "language": "python",
+              "packages": "standard",
+              "starter": "from pathlib import Path\nimport json\n\n# Đọc input.json và ghi output.json.\n",
+              "fixtures": [
+                {
+                  "id": "case.0",
+                  "files": [
+                    {
+                      "name": "input.json",
+                      "text": "[{\"name\":\" Mai \",\"score\":8},{\"name\":\"Nam\",\"score\":null},{\"name\":\"An\",\"score\":6}]"
+                    }
+                  ],
+                  "tables": []
+                },
+                {
+                  "id": "case.1",
+                  "files": [
+                    {
+                      "name": "input.json",
+                      "text": "[{\"name\":\" Lan \",\"score\":9},{\"name\":\"\",\"score\":5}]"
+                    }
+                  ],
+                  "tables": []
+                }
+              ],
+              "contract": {
+                "output": "file",
+                "filename": "output.json",
+                "functions": [],
+                "vectorized": false
+              }
+            },
+            "expected": [
+              [
+                {
+                  "name": "Mai",
+                  "score": 8
+                },
+                {
+                  "name": "An",
+                  "score": 6
+                }
+              ],
+              [
+                {
+                  "name": "Lan",
+                  "score": 9
+                }
+              ]
+            ],
+            "solution": "from pathlib import Path\nimport json\n\ndef load_data(path):\n    return json.loads(path.read_text(encoding=\"utf8\"))\n\ndef clean_data(rows):\n    return [\n        {\"name\": row[\"name\"].strip(), \"score\": row[\"score\"]}\n        for row in rows\n        if isinstance(row.get(\"name\"), str) and row[\"name\"].strip()\n        and type(row.get(\"score\")) in (int, float) and 0 <= row[\"score\"] <= 10\n    ]\n\nif __name__ == \"__main__\":\n    rows = clean_data(load_data(Path(\"input.json\")))\n    Path(\"output.json\").write_text(json.dumps(rows, ensure_ascii=False), encoding=\"utf8\")\n",
+            "tolerance": 1e-8,
+            "feedback": "Đối chiếu đầu ra trên các bộ dữ liệu. Kiểm tên biến hoặc tệp, đơn vị và trường hợp biên."
+          }
+        },
+        {
+          "id": "py.write.b",
+          "context": "Chuẩn hóa phiếu lớp B.",
+          "solution": "Đọc JSON UTF-8, kiểm kiểu trước khi so sánh, rồi ghi mảng bản ghi đã làm sạch.",
+          "fields": [],
+          "exercise": {
+            "kind": "code",
+            "lab": {
+              "kind": "code",
+              "id": "py.write.1",
+              "title": "Đọc input.json và tạo output.json",
+              "description": "Giữ bản ghi có name là chuỗi không trống sau khi cắt khoảng trắng và score là số từ 0 đến 10. Giữ thứ tự dòng. Lưu list các object cùng hai khóa name, score vào output.json.",
+              "language": "python",
+              "packages": "standard",
+              "starter": "from pathlib import Path\nimport json\n\n# Đọc input.json và ghi output.json.\n",
+              "fixtures": [
+                {
+                  "id": "case.0",
+                  "files": [
+                    {
+                      "name": "input.json",
+                      "text": "[{\"name\":\" Linh \",\"score\":5},{\"name\":\"Bảo\",\"score\":7},{\"name\":\"Vũ\",\"score\":13}]"
+                    }
+                  ],
+                  "tables": []
+                },
+                {
+                  "id": "case.1",
+                  "files": [
+                    {
+                      "name": "input.json",
+                      "text": "[{\"name\":\" Di \",\"score\":10},{\"name\":1,\"score\":0},{\"name\":\"Khôi\",\"score\":4}]"
+                    }
+                  ],
+                  "tables": []
+                }
+              ],
+              "contract": {
+                "output": "file",
+                "filename": "output.json",
+                "functions": [],
+                "vectorized": false
+              }
+            },
+            "expected": [
+              [
+                {
+                  "name": "Linh",
+                  "score": 5
+                },
+                {
+                  "name": "Bảo",
+                  "score": 7
+                }
+              ],
+              [
+                {
+                  "name": "Di",
+                  "score": 10
+                },
+                {
+                  "name": "Khôi",
+                  "score": 4
+                }
+              ]
+            ],
+            "solution": "from pathlib import Path\nimport json\n\ndef load_data(path):\n    return json.loads(path.read_text(encoding=\"utf8\"))\n\ndef clean_data(rows):\n    return [\n        {\"name\": row[\"name\"].strip(), \"score\": row[\"score\"]}\n        for row in rows\n        if isinstance(row.get(\"name\"), str) and row[\"name\"].strip()\n        and type(row.get(\"score\")) in (int, float) and 0 <= row[\"score\"] <= 10\n    ]\n\nif __name__ == \"__main__\":\n    rows = clean_data(load_data(Path(\"input.json\")))\n    Path(\"output.json\").write_text(json.dumps(rows, ensure_ascii=False), encoding=\"utf8\")\n",
+            "tolerance": 1e-8,
+            "feedback": "Đối chiếu đầu ra trên các bộ dữ liệu. Kiểm tên biến hoặc tệp, đơn vị và trường hợp biên."
+          }
+        }
+      ]
+    },
+    {
+      "id": "py.refactor.variants",
+      "fixtureRef": "py.refactor.fixtures",
+      "variants": [
+        {
+          "id": "py.refactor.a",
+          "context": "Kiểm điểm 0 và giá trị boolean.",
+          "solution": "load_data đọc tệp, clean_data chọn các số trong miền, summarize_data trả count/mean với mean bằng None khi rỗng.",
+          "fields": [],
+          "exercise": {
+            "kind": "code",
+            "lab": {
+              "kind": "code",
+              "id": "py.refactor.0",
+              "title": "Chia script thành ba hàm",
+              "description": "Đọc input.json. Loại score thiếu, boolean, chuỗi hoặc ngoài [0,10]. Đặt result thành dict có count và mean. Mã có ba hàm load_data, clean_data và summarize_data.",
+              "language": "python",
+              "packages": "standard",
+              "starter": "# Viết lời giải ở đây.\n",
+              "fixtures": [
+                {
+                  "id": "case.0",
+                  "files": [
+                    {
+                      "name": "input.json",
+                      "text": "[{\"score\":2},{\"score\":8},{\"score\":11}]"
+                    }
+                  ],
+                  "tables": []
+                },
+                {
+                  "id": "case.1",
+                  "files": [
+                    {
+                      "name": "input.json",
+                      "text": "[{\"score\":6},{\"score\":true},{\"score\":0}]"
+                    }
+                  ],
+                  "tables": []
+                }
+              ],
+              "contract": {
+                "output": "result",
+                "functions": [
+                  "load_data",
+                  "clean_data",
+                  "summarize_data"
+                ],
+                "vectorized": false
+              }
+            },
+            "expected": [
+              {
+                "count": 2,
+                "mean": 5
+              },
+              {
+                "count": 2,
+                "mean": 3
+              }
+            ],
+            "solution": "from pathlib import Path\nimport json\n\ndef load_data(path):\n    return json.loads(path.read_text(encoding=\"utf8\"))\n\ndef clean_data(rows):\n    return [row[\"score\"] for row in rows if type(row.get(\"score\")) in (int, float)\n            and 0 <= row[\"score\"] <= 10]\n\ndef summarize_data(scores):\n    return {\"count\": len(scores), \"mean\": sum(scores) / len(scores) if scores else None}\n\nif __name__ == \"__main__\":\n    result = summarize_data(clean_data(load_data(Path(\"input.json\"))))\n",
+            "tolerance": 1e-8,
+            "feedback": "Đối chiếu đầu ra trên các bộ dữ liệu. Kiểm tên biến hoặc tệp, đơn vị và trường hợp biên."
+          }
+        },
+        {
+          "id": "py.refactor.b",
+          "context": "Kiểm cả trường hợp không có điểm hợp lệ.",
+          "solution": "load_data đọc tệp, clean_data chọn các số trong miền, summarize_data trả count/mean với mean bằng None khi rỗng.",
+          "fields": [],
+          "exercise": {
+            "kind": "code",
+            "lab": {
+              "kind": "code",
+              "id": "py.refactor.1",
+              "title": "Chia script thành ba hàm",
+              "description": "Đọc input.json. Loại score thiếu, boolean, chuỗi hoặc ngoài [0,10]. Đặt result thành dict có count và mean. Mã có ba hàm load_data, clean_data và summarize_data.",
+              "language": "python",
+              "packages": "standard",
+              "starter": "# Viết lời giải ở đây.\n",
+              "fixtures": [
+                {
+                  "id": "case.0",
+                  "files": [
+                    {
+                      "name": "input.json",
+                      "text": "[{\"score\":10},{\"score\":9},{\"score\":-1}]"
+                    }
+                  ],
+                  "tables": []
+                },
+                {
+                  "id": "case.1",
+                  "files": [
+                    {
+                      "name": "input.json",
+                      "text": "[{\"score\":\"5\"},{\"score\":null}]"
+                    }
+                  ],
+                  "tables": []
+                }
+              ],
+              "contract": {
+                "output": "result",
+                "functions": [
+                  "load_data",
+                  "clean_data",
+                  "summarize_data"
+                ],
+                "vectorized": false
+              }
+            },
+            "expected": [
+              {
+                "count": 2,
+                "mean": 9.5
+              },
+              {
+                "count": 0,
+                "mean": null
+              }
+            ],
+            "solution": "from pathlib import Path\nimport json\n\ndef load_data(path):\n    return json.loads(path.read_text(encoding=\"utf8\"))\n\ndef clean_data(rows):\n    return [row[\"score\"] for row in rows if type(row.get(\"score\")) in (int, float)\n            and 0 <= row[\"score\"] <= 10]\n\ndef summarize_data(scores):\n    return {\"count\": len(scores), \"mean\": sum(scores) / len(scores) if scores else None}\n\nif __name__ == \"__main__\":\n    result = summarize_data(clean_data(load_data(Path(\"input.json\"))))\n",
+            "tolerance": 1e-8,
+            "feedback": "Đối chiếu đầu ra trên các bộ dữ liệu. Kiểm tên biến hoặc tệp, đơn vị và trường hợp biên."
+          }
+        }
+      ]
+    }
+  ],
+  "integrity": {
+    "sha256": "443d010fd993be08cbad4b112c79bfb2fc9860952b33819015e9b33e2f0760ab",
+    "sizeBytes": 19635
+  }
+}

@@ -1,0 +1,1203 @@
+{
+  "lesson": {
+    "schemaVersion": 1,
+    "id": "topic.63",
+    "topicId": 63,
+    "scope": "topic",
+    "status": "review",
+    "revision": 1,
+    "title": "Customer Analytics",
+    "objectives": [
+      {
+        "id": "customer-cycle.concept",
+        "text": "Phân biệt số đo và hành động theo vòng đời."
+      },
+      {
+        "id": "customer-cycle.tool",
+        "text": "Chọn công cụ phù hợp với grain và dữ liệu."
+      },
+      {
+        "id": "customer-cycle.bug",
+        "text": "Giữ snapshot, tài chính và mốc ra quyết định."
+      },
+      {
+        "id": "customer-cycle.practice",
+        "text": "Tính RFM, cohort và action từ cùng snapshot."
+      }
+    ],
+    "sourceRefs": [
+      {
+        "section": "objective",
+        "itemIndex": 0
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 0
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 1
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 2
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 3
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 4
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 5
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 0
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 1
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 0
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 1
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 0
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 1
+      },
+      {
+        "section": "doneCriteria",
+        "itemIndex": 0
+      }
+    ],
+    "sources": [
+      "customer-cycle.source1"
+    ],
+    "game": {
+      "type": "CODE_REFACTOR_LAB",
+      "language": "python",
+      "mode": "runtime",
+      "starterRef": "customer.action.0",
+      "allowedCommandIds": [
+        "run",
+        "submit"
+      ]
+    },
+    "challenges": [
+      {
+        "id": "customer-cycle.concept",
+        "pillar": "essence",
+        "required": true,
+        "prompt": "Đọc RFM, cohort và churn",
+        "variantSetId": "customer-cycle.concept.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "customer-cycle.concept.fixtures"
+        },
+        "hints": [
+          "Đọc tình huống.",
+          "Xác định điều cần kiểm.",
+          "Đối chiếu với ví dụ trong Khám phá."
+        ]
+      },
+      {
+        "id": "customer-cycle.tool",
+        "pillar": "tooling",
+        "required": true,
+        "prompt": "Ghép agg, qcut và phân cụm",
+        "variantSetId": "customer-cycle.tool.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "customer-cycle.tool.fixtures"
+        },
+        "hints": [
+          "Đọc tình huống.",
+          "Xác định điều cần kiểm.",
+          "Đối chiếu với ví dụ trong Khám phá."
+        ]
+      },
+      {
+        "id": "customer-cycle.bug",
+        "pillar": "pitfall",
+        "required": true,
+        "prompt": "Chặn lifetime leakage và công thức CLV lệch",
+        "variantSetId": "customer-cycle.bug.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "customer-cycle.bug.fixtures"
+        },
+        "hints": [
+          "Đọc tình huống.",
+          "Xác định điều cần kiểm.",
+          "Đối chiếu với ví dụ trong Khám phá."
+        ]
+      },
+      {
+        "id": "customer-cycle.practice",
+        "pillar": "practice",
+        "required": true,
+        "prompt": "Lập profile năm nhóm và định nghĩa churn",
+        "variantSetId": "customer-cycle.practice.variants",
+        "validator": {
+          "id": "runtime.code",
+          "version": 1,
+          "fixtureRef": "customer-cycle.practice.fixtures"
+        },
+        "hints": [
+          "Đọc tên cột và hợp đồng đầu ra.",
+          "Chạy thử với fixture đang mở.",
+          "Kiểm trường hợp biên trước khi nộp."
+        ]
+      }
+    ],
+    "coverage": [
+      {
+        "section": "objective",
+        "itemIndex": 0,
+        "competencyId": "customer-cycle.practice",
+        "challengeIds": [
+          "customer-cycle.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 0,
+        "competencyId": "customer-cycle.concept",
+        "challengeIds": [
+          "customer-cycle.concept",
+          "customer-cycle.tool",
+          "customer-cycle.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 1,
+        "competencyId": "customer-cycle.concept",
+        "challengeIds": [
+          "customer-cycle.concept",
+          "customer-cycle.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 2,
+        "competencyId": "customer-cycle.concept",
+        "challengeIds": [
+          "customer-cycle.concept",
+          "customer-cycle.bug"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 3,
+        "competencyId": "customer-cycle.tool",
+        "challengeIds": [
+          "customer-cycle.tool",
+          "customer-cycle.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 4,
+        "competencyId": "customer-cycle.concept",
+        "challengeIds": [
+          "customer-cycle.concept"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 5,
+        "competencyId": "customer-cycle.concept",
+        "challengeIds": [
+          "customer-cycle.concept",
+          "customer-cycle.practice"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 0,
+        "competencyId": "customer-cycle.tool",
+        "challengeIds": [
+          "customer-cycle.tool",
+          "customer-cycle.practice"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 1,
+        "competencyId": "customer-cycle.tool",
+        "challengeIds": [
+          "customer-cycle.tool"
+        ]
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 0,
+        "competencyId": "customer-cycle.practice",
+        "challengeIds": [
+          "customer-cycle.practice"
+        ]
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 1,
+        "competencyId": "customer-cycle.concept",
+        "challengeIds": [
+          "customer-cycle.concept",
+          "customer-cycle.practice"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 0,
+        "competencyId": "customer-cycle.bug",
+        "challengeIds": [
+          "customer-cycle.bug",
+          "customer-cycle.practice"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 1,
+        "competencyId": "customer-cycle.concept",
+        "challengeIds": [
+          "customer-cycle.concept",
+          "customer-cycle.bug"
+        ]
+      },
+      {
+        "section": "doneCriteria",
+        "itemIndex": 0,
+        "competencyId": "customer-cycle.practice",
+        "challengeIds": [
+          "customer-cycle.practice"
+        ]
+      }
+    ],
+    "passPolicy": {
+      "requiredPillars": [
+        "essence",
+        "tooling",
+        "pitfall",
+        "practice"
+      ]
+    }
+  },
+  "labs": [
+    {
+      "kind": "decision",
+      "id": "customer.action.0",
+      "title": "Chọn hành động theo vòng đời",
+      "description": "Cohort, RFM và CLV có nhiệm vụ khác nhau. Đọc profile trước khi chọn hành động.",
+      "stages": [
+        {
+          "id": "timing",
+          "label": "Ngày chạy snapshot",
+          "options": [
+            {
+              "id": "a",
+              "label": "Tính chỉ dữ liệu tới as_of",
+              "note": "RFM phải phục vụ quyết định ở cùng thời điểm."
+            },
+            {
+              "id": "b",
+              "label": "Dùng lifetime revenue gồm tương lai",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "new",
+          "label": "Nhóm mua mới",
+          "options": [
+            {
+              "id": "a",
+              "label": "Gán nhóm VIP từ một lần mua",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "b",
+              "label": "Thử hướng dẫn chăm sóc và đo repeat",
+              "note": "Nhóm mới chưa đủ lịch sử."
+            }
+          ]
+        },
+        {
+          "id": "inactive",
+          "label": "Khách r>60 theo contract",
+          "options": [
+            {
+              "id": "a",
+              "label": "Đánh giá khả năng tiếp cận rồi thử tái kích hoạt",
+              "note": "Định nghĩa là quy tắc hoạt động, cần kiểm tác động."
+            },
+            {
+              "id": "b",
+              "label": "Tuyên bố churn vĩnh viễn ngay",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "clv",
+          "label": "Giá trị dài hơn một giao dịch",
+          "options": [
+            {
+              "id": "a",
+              "label": "Dùng revenue trọn đời thật khi dự báo lúc mới",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "b",
+              "label": "Chọn margin, horizon và xác suất giữ phù hợp",
+              "note": "CLV là giá trị kỳ vọng theo giả định."
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "kind": "table",
+        "columns": [
+          "Nhóm",
+          "Đặc điểm",
+          "Bước thử"
+        ],
+        "rows": [
+          [
+            "Champions",
+            "R thấp, F và M cao",
+            "Giữ lợi ích"
+          ],
+          [
+            "Repeat",
+            "Mua nhiều trong kỳ",
+            "Đo repeat"
+          ],
+          [
+            "New",
+            "Lịch sử ngắn",
+            "Onboarding"
+          ],
+          [
+            "At risk",
+            "Vượt cửa sổ gần",
+            "Nhắc quay lại"
+          ],
+          [
+            "Inactive",
+            "Hơn 60 ngày",
+            "Kiểm khả năng tái kích hoạt"
+          ]
+        ]
+      },
+      "exportTitle": "Phiếu hành động RFM"
+    },
+    {
+      "kind": "decision",
+      "id": "customer.action.1",
+      "title": "Chọn hành động theo vòng đời",
+      "description": "Cohort, RFM và CLV có nhiệm vụ khác nhau. Đọc profile trước khi chọn hành động.",
+      "stages": [
+        {
+          "id": "timing",
+          "label": "Ngày chạy snapshot",
+          "options": [
+            {
+              "id": "a",
+              "label": "Tính chỉ dữ liệu tới as_of",
+              "note": "RFM phải phục vụ quyết định ở cùng thời điểm."
+            },
+            {
+              "id": "b",
+              "label": "Dùng lifetime revenue gồm tương lai",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "new",
+          "label": "Nhóm mua mới",
+          "options": [
+            {
+              "id": "a",
+              "label": "Gán nhóm VIP từ một lần mua",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "b",
+              "label": "Thử hướng dẫn chăm sóc và đo repeat",
+              "note": "Nhóm mới chưa đủ lịch sử."
+            }
+          ]
+        },
+        {
+          "id": "inactive",
+          "label": "Khách r>60 theo contract",
+          "options": [
+            {
+              "id": "a",
+              "label": "Đánh giá khả năng tiếp cận rồi thử tái kích hoạt",
+              "note": "Định nghĩa là quy tắc hoạt động, cần kiểm tác động."
+            },
+            {
+              "id": "b",
+              "label": "Tuyên bố churn vĩnh viễn ngay",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "clv",
+          "label": "Giá trị dài hơn một giao dịch",
+          "options": [
+            {
+              "id": "a",
+              "label": "Dùng revenue trọn đời thật khi dự báo lúc mới",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "b",
+              "label": "Chọn margin, horizon và xác suất giữ phù hợp",
+              "note": "CLV là giá trị kỳ vọng theo giả định."
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "kind": "table",
+        "columns": [
+          "Nhóm",
+          "Đặc điểm",
+          "Bước thử"
+        ],
+        "rows": [
+          [
+            "Champions",
+            "R thấp, F và M cao",
+            "Giữ lợi ích"
+          ],
+          [
+            "Repeat",
+            "Mua nhiều trong kỳ",
+            "Đo repeat"
+          ],
+          [
+            "New",
+            "Lịch sử ngắn",
+            "Onboarding"
+          ],
+          [
+            "At risk",
+            "31–60 ngày",
+            "Nhắc quay lại"
+          ],
+          [
+            "Inactive",
+            "Hơn 60 ngày",
+            "Kiểm khả năng tái kích hoạt"
+          ]
+        ]
+      },
+      "exportTitle": "Phiếu hành động RFM"
+    }
+  ],
+  "guide": {
+    "intro": "RFM tóm lần mua gần nhất, số lượt và giá trị tại thời điểm phân tích. Gắn hành động với nhóm và giữ định nghĩa churn, repeat, retention rõ ràng.",
+    "next": "Chọn hành động theo profile rồi chạy RFM trên fixture có giao dịch sau cutoff.",
+    "methods": [
+      {
+        "label": "Recency, Frequency và Monetary",
+        "description": "Recency là số ngày từ lần mua cuối. Frequency đếm đơn trong phạm vi thời gian. Monetary là doanh thu hoặc margin nhất quán. Gộp bằng groupby/agg. qcut phân theo quantile và cần xử lý ties."
+      },
+      {
+        "label": "Vòng đời và giữ chân",
+        "description": "Cohort tháng mua đầu giúp so retention theo tuổi. Repeat là mua lần nữa. Churn có thể đo không mua trong cửa sổ đã định, có thể khác theo mô hình kinh doanh."
+      },
+      {
+        "label": "CLV và phân khúc",
+        "description": "CLV ước lượng giá trị kỳ vọng theo margin, horizon, chiết khấu và hành vi giữ chân. Chọn rule hoặc clustering tùy mục tiêu. Mỗi nhóm cần hành động và thước đo để kiểm phản ứng."
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "customer-cycle.source1",
+      "publisher": "pandas",
+      "title": "Group by: split-apply-combine",
+      "url": "https://pandas.pydata.org/docs/user_guide/groupby.html",
+      "purpose": "Đối chiếu groupby, agg và reshape.",
+      "versionScope": "Tài liệu tham chiếu",
+      "retrievedOn": "2026-11-26",
+      "topicIds": [
+        63
+      ],
+      "licenseStatus": "reference_link_only_no_copied_assets",
+      "attribution": "pandas",
+      "notes": "Đọc sâu tùy chọn."
+    }
+  ],
+  "variantSets": [
+    {
+      "id": "customer-cycle.concept.variants",
+      "fixtureRef": "customer-cycle.concept.fixtures",
+      "variants": [
+        {
+          "id": "customer-cycle.concept.a",
+          "context": "Khách mua ba lần, lần cuối cách 5 ngày.",
+          "solution": "Recency thấp là mua gần. Frequency là số giao dịch. Churn theo contract ở mốc đã chốt.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "recency",
+              "label": "Mua lần cuối cách 5 ngày",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Recency = 5"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Recency = số đơn"
+                }
+              ],
+              "feedback": "R đo thời gian kể từ mua gần nhất."
+            },
+            {
+              "kind": "choice",
+              "id": "clv",
+              "label": "CLV dùng để làm gì?",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Tổng revenue quá khứ là đủ"
+                },
+                {
+                  "id": "correct",
+                  "label": "Ước lượng giá trị tương lai theo margin và retention"
+                }
+              ],
+              "feedback": "CLV cần giả định thời gian và khả năng ở lại."
+            }
+          ]
+        },
+        {
+          "id": "customer-cycle.concept.b",
+          "context": "Khách đã không mua hơn 60 ngày.",
+          "solution": "Recency thấp là mua gần. Frequency là số giao dịch. Churn theo contract ở mốc đã chốt.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "recency",
+              "label": "Mua lần cuối cách 5 ngày",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Recency = số đơn"
+                },
+                {
+                  "id": "correct",
+                  "label": "Recency = 5"
+                }
+              ],
+              "feedback": "R đo thời gian kể từ mua gần nhất."
+            },
+            {
+              "kind": "choice",
+              "id": "clv",
+              "label": "CLV dùng để làm gì?",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Ước lượng giá trị tương lai theo margin và retention"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Tổng revenue quá khứ là đủ"
+                }
+              ],
+              "feedback": "CLV cần giả định thời gian và khả năng ở lại."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "customer-cycle.tool.variants",
+      "fixtureRef": "customer-cycle.tool.fixtures",
+      "variants": [
+        {
+          "id": "customer-cycle.tool.a",
+          "context": "Cần latest, count và sum theo khách.",
+          "solution": "groupby/agg lấy các thống kê. qcut phân vị và chú ý ties. Clustering phù hợp khi muốn phát hiện nhóm.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "summary",
+              "label": "Một hồ sơ mỗi khách",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "groupby(\"user\").agg(...)"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Tính tổng trên tất cả khách"
+                }
+              ],
+              "feedback": "Groupby giữ grain khách."
+            },
+            {
+              "kind": "choice",
+              "id": "q",
+              "label": "Chia các bin theo phân vị",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Chia thành 5 nhóm bất kể giá trị trùng"
+                },
+                {
+                  "id": "correct",
+                  "label": "qcut có chính sách khi cạnh trùng"
+                }
+              ],
+              "feedback": "Quantile bins chịu ảnh hưởng ties."
+            }
+          ]
+        },
+        {
+          "id": "customer-cycle.tool.b",
+          "context": "Muốn tư duy nhóm theo phân vị.",
+          "solution": "groupby/agg lấy các thống kê. qcut phân vị và chú ý ties. Clustering phù hợp khi muốn phát hiện nhóm.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "summary",
+              "label": "Một hồ sơ mỗi khách",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Tính tổng trên tất cả khách"
+                },
+                {
+                  "id": "correct",
+                  "label": "groupby(\"user\").agg(...)"
+                }
+              ],
+              "feedback": "Groupby giữ grain khách."
+            },
+            {
+              "kind": "choice",
+              "id": "q",
+              "label": "Chia các bin theo phân vị",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "qcut có chính sách khi cạnh trùng"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Chia thành 5 nhóm bất kể giá trị trùng"
+                }
+              ],
+              "feedback": "Quantile bins chịu ảnh hưởng ties."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "customer-cycle.bug.variants",
+      "fixtureRef": "customer-cycle.bug.fixtures",
+      "variants": [
+        {
+          "id": "customer-cycle.bug.a",
+          "context": "Feature lifetime gồm mua ở tháng sau.",
+          "solution": "Cắt theo as_of. Chọn horizon, margin và kịch bản retention phù hợp.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "cut",
+              "label": "Dự đoán tại ngày cutoff",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Dùng giao dịch được biết tới cutoff"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Dùng doanh thu thật tới hết năm"
+                }
+              ],
+              "feedback": "Không dùng thông tin tương lai làm feature."
+            },
+            {
+              "kind": "choice",
+              "id": "measure",
+              "label": "Ước lượng lợi ích lâu dài",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Gọi tổng revenue là CLV cho mọi sản phẩm"
+                },
+                {
+                  "id": "correct",
+                  "label": "Nêu margin, horizon và giả định retention"
+                }
+              ],
+              "feedback": "Chi phí và thời gian thay ý nghĩa phép đo."
+            }
+          ]
+        },
+        {
+          "id": "customer-cycle.bug.b",
+          "context": "CLV bỏ chi phí và dùng giả định retention bất biến không kiểm.",
+          "solution": "Cắt theo as_of. Chọn horizon, margin và kịch bản retention phù hợp.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "cut",
+              "label": "Dự đoán tại ngày cutoff",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Dùng doanh thu thật tới hết năm"
+                },
+                {
+                  "id": "correct",
+                  "label": "Dùng giao dịch được biết tới cutoff"
+                }
+              ],
+              "feedback": "Không dùng thông tin tương lai làm feature."
+            },
+            {
+              "kind": "choice",
+              "id": "measure",
+              "label": "Ước lượng lợi ích lâu dài",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Nêu margin, horizon và giả định retention"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Gọi tổng revenue là CLV cho mọi sản phẩm"
+                }
+              ],
+              "feedback": "Chi phí và thời gian thay ý nghĩa phép đo."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "customer-cycle.practice.variants",
+      "fixtureRef": "customer-cycle.practice.fixtures",
+      "variants": [
+        {
+          "id": "customer-cycle.practice.a",
+          "context": "Phân nhóm khách tháng 6.",
+          "solution": "Lọc theo cutoff, tạo năm nhóm tăng dần, báo cohort và churn riêng.",
+          "fields": [],
+          "exercise": {
+            "kind": "code",
+            "lab": {
+              "kind": "code",
+              "id": "customer.rfm.0",
+              "title": "Lập RFM và profile năm nhóm",
+              "description": "Viết rfm(case). Lọc ngày ≤ as_of. Một dòng là một đơn. Với mỗi khách, r là số ngày từ đơn mới nhất đến cutoff, f là số đơn, m là tổng revenue, cohort là tháng mua đầu YYYY-MM, churn khi r>60. Segment theo thứ tự: champions nếu r≤14, f≥3, m≥100; repeat nếu r≤30,f≥2; new nếu r≤30; at_risk nếu r≤60; các dòng còn lại inactive. Trả detail theo customer → {r,f,m,cohort,churn}, segments đủ năm key → {members ID tăng,size,total_money}.",
+              "language": "python",
+              "packages": "pandas",
+              "starter": "# Viết lời giải ở đây.\n",
+              "fixtures": [
+                {
+                  "id": "case.0",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"as_of\":\"2026-06-30\",\"rows\":[[\"a\",\"2026-06-26\",80],[\"a\",\"2026-06-25\",70],[\"a\",\"2026-06-20\",60],[\"b\",\"2026-06-18\",25],[\"b\",\"2026-06-13\",30],[\"c\",\"2026-06-29\",20],[\"d\",\"2026-05-15\",40],[\"d\",\"2026-05-20\",40],[\"e\",\"2026-04-10\",25],[\"e\",\"2026-07-03\",999]]}"
+                    }
+                  ],
+                  "tables": []
+                },
+                {
+                  "id": "case.1",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"as_of\":\"2026-09-30\",\"rows\":[[\"a\",\"2026-09-15\",20],[\"b\",\"2026-09-10\",40],[\"b\",\"2026-09-12\",40],[\"f\",\"2026-10-10\",100],[\"x\",\"2026-08-15\",25]]}"
+                    }
+                  ],
+                  "tables": []
+                }
+              ],
+              "contract": {
+                "output": "result",
+                "functions": [
+                  "rfm"
+                ],
+                "vectorized": false
+              }
+            },
+            "expected": [
+              {
+                "detail": {
+                  "a": {
+                    "r": 4,
+                    "f": 3,
+                    "m": 210,
+                    "cohort": "2026-06",
+                    "churn": false
+                  },
+                  "b": {
+                    "r": 12,
+                    "f": 2,
+                    "m": 55,
+                    "cohort": "2026-06",
+                    "churn": false
+                  },
+                  "c": {
+                    "r": 1,
+                    "f": 1,
+                    "m": 20,
+                    "cohort": "2026-06",
+                    "churn": false
+                  },
+                  "d": {
+                    "r": 41,
+                    "f": 2,
+                    "m": 80,
+                    "cohort": "2026-05",
+                    "churn": false
+                  },
+                  "e": {
+                    "r": 81,
+                    "f": 1,
+                    "m": 25,
+                    "cohort": "2026-04",
+                    "churn": true
+                  }
+                },
+                "segments": {
+                  "champions": {
+                    "members": [
+                      "a"
+                    ],
+                    "size": 1,
+                    "total_money": 210
+                  },
+                  "repeat": {
+                    "members": [
+                      "b"
+                    ],
+                    "size": 1,
+                    "total_money": 55
+                  },
+                  "new": {
+                    "members": [
+                      "c"
+                    ],
+                    "size": 1,
+                    "total_money": 20
+                  },
+                  "at_risk": {
+                    "members": [
+                      "d"
+                    ],
+                    "size": 1,
+                    "total_money": 80
+                  },
+                  "inactive": {
+                    "members": [
+                      "e"
+                    ],
+                    "size": 1,
+                    "total_money": 25
+                  }
+                }
+              },
+              {
+                "detail": {
+                  "a": {
+                    "r": 15,
+                    "f": 1,
+                    "m": 20,
+                    "cohort": "2026-09",
+                    "churn": false
+                  },
+                  "b": {
+                    "r": 18,
+                    "f": 2,
+                    "m": 80,
+                    "cohort": "2026-09",
+                    "churn": false
+                  },
+                  "x": {
+                    "r": 46,
+                    "f": 1,
+                    "m": 25,
+                    "cohort": "2026-08",
+                    "churn": false
+                  }
+                },
+                "segments": {
+                  "champions": {
+                    "members": [],
+                    "size": 0,
+                    "total_money": 0
+                  },
+                  "repeat": {
+                    "members": [
+                      "b"
+                    ],
+                    "size": 1,
+                    "total_money": 80
+                  },
+                  "new": {
+                    "members": [
+                      "a"
+                    ],
+                    "size": 1,
+                    "total_money": 20
+                  },
+                  "at_risk": {
+                    "members": [
+                      "x"
+                    ],
+                    "size": 1,
+                    "total_money": 25
+                  },
+                  "inactive": {
+                    "members": [],
+                    "size": 0,
+                    "total_money": 0
+                  }
+                }
+              }
+            ],
+            "solution": "import json\nfrom pathlib import Path\nimport pandas as pd\n\ndef rfm(case):\n    orders = pd.DataFrame(case[\"rows\"], columns=[\"user\",\"day\",\"amount\"])\n    orders[\"day\"] = pd.to_datetime(orders[\"day\"])\n    cutoff = pd.Timestamp(case[\"as_of\"])\n    known = orders.loc[orders[\"day\"] <= cutoff]\n    summary = known.groupby(\"user\").agg(last=(\"day\",\"max\"),frequency=(\"day\",\"size\"),monetary=(\"amount\",\"sum\"))\n    summary[\"recency\"] = (cutoff - summary[\"last\"]).dt.days\n    cohorts = known.groupby(\"user\")[\"day\"].min().dt.to_period(\"M\").astype(str)\n    labels = [\"champions\",\"repeat\",\"new\",\"at_risk\",\"inactive\"]\n    groups = {label:[] for label in labels}\n    detail = {}\n    for row in summary.itertuples():\n        r, f, m = int(row.recency), int(row.frequency), int(row.monetary)\n        segment = (\"champions\" if r<=14 and f>=3 and m>=100 else \"repeat\" if r<=30 and f>=2\n                   else \"new\" if r<=30 else \"at_risk\" if r<=60 else \"inactive\")\n        groups[segment].append(row.Index)\n        detail[row.Index] = {\"r\":r,\"f\":f,\"m\":m,\"cohort\":cohorts[row.Index],\"churn\":r>60}\n    return {\"detail\":detail, \"segments\":{key:{\"members\":ids,\"size\":len(ids),\n             \"total_money\":sum(detail[i][\"m\"] for i in ids)} for key,ids in groups.items()}}\n\nresult = rfm(json.loads(Path(\"data.json\").read_text(encoding=\"utf8\")))\n",
+            "tolerance": 1e-8,
+            "feedback": "Đối chiếu đầu ra trên các bộ dữ liệu. Kiểm tên biến hoặc tệp, đơn vị và trường hợp biên."
+          }
+        },
+        {
+          "id": "customer-cycle.practice.b",
+          "context": "Phân nhóm khách tháng 8.",
+          "solution": "Lọc theo cutoff, tạo năm nhóm tăng dần, báo cohort và churn riêng.",
+          "fields": [],
+          "exercise": {
+            "kind": "code",
+            "lab": {
+              "kind": "code",
+              "id": "customer.rfm.1",
+              "title": "Lập RFM và profile năm nhóm",
+              "description": "Viết rfm(case). Lọc ngày ≤ as_of. Một dòng là một đơn. Với mỗi khách, r là số ngày từ đơn mới nhất đến cutoff, f là số đơn, m là tổng revenue, cohort là tháng mua đầu YYYY-MM, churn khi r>60. Segment theo thứ tự: champions nếu r≤14, f≥3, m≥100; repeat nếu r≤30,f≥2; new nếu r≤30; at_risk nếu r≤60; các dòng còn lại inactive. Trả detail theo customer → {r,f,m,cohort,churn}, segments đủ năm key → {members ID tăng,size,total_money}.",
+              "language": "python",
+              "packages": "pandas",
+              "starter": "# Viết lời giải ở đây.\n",
+              "fixtures": [
+                {
+                  "id": "case.0",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"as_of\":\"2026-08-31\",\"rows\":[[\"a\",\"2026-08-26\",150],[\"a\",\"2026-08-25\",70],[\"a\",\"2026-08-20\",60],[\"b\",\"2026-08-18\",25],[\"b\",\"2026-08-13\",30],[\"c\",\"2026-08-29\",20],[\"d\",\"2026-07-15\",40],[\"d\",\"2026-07-20\",40],[\"e\",\"2026-06-10\",25],[\"e\",\"2026-09-03\",999]]}"
+                    }
+                  ],
+                  "tables": []
+                },
+                {
+                  "id": "case.1",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"as_of\":\"2026-09-30\",\"rows\":[[\"a\",\"2026-09-15\",20],[\"b\",\"2026-09-10\",40],[\"b\",\"2026-09-12\",40],[\"f\",\"2026-10-10\",100],[\"x\",\"2026-08-15\",25]]}"
+                    }
+                  ],
+                  "tables": []
+                }
+              ],
+              "contract": {
+                "output": "result",
+                "functions": [
+                  "rfm"
+                ],
+                "vectorized": false
+              }
+            },
+            "expected": [
+              {
+                "detail": {
+                  "a": {
+                    "r": 5,
+                    "f": 3,
+                    "m": 280,
+                    "cohort": "2026-08",
+                    "churn": false
+                  },
+                  "b": {
+                    "r": 13,
+                    "f": 2,
+                    "m": 55,
+                    "cohort": "2026-08",
+                    "churn": false
+                  },
+                  "c": {
+                    "r": 2,
+                    "f": 1,
+                    "m": 20,
+                    "cohort": "2026-08",
+                    "churn": false
+                  },
+                  "d": {
+                    "r": 42,
+                    "f": 2,
+                    "m": 80,
+                    "cohort": "2026-07",
+                    "churn": false
+                  },
+                  "e": {
+                    "r": 82,
+                    "f": 1,
+                    "m": 25,
+                    "cohort": "2026-06",
+                    "churn": true
+                  }
+                },
+                "segments": {
+                  "champions": {
+                    "members": [
+                      "a"
+                    ],
+                    "size": 1,
+                    "total_money": 280
+                  },
+                  "repeat": {
+                    "members": [
+                      "b"
+                    ],
+                    "size": 1,
+                    "total_money": 55
+                  },
+                  "new": {
+                    "members": [
+                      "c"
+                    ],
+                    "size": 1,
+                    "total_money": 20
+                  },
+                  "at_risk": {
+                    "members": [
+                      "d"
+                    ],
+                    "size": 1,
+                    "total_money": 80
+                  },
+                  "inactive": {
+                    "members": [
+                      "e"
+                    ],
+                    "size": 1,
+                    "total_money": 25
+                  }
+                }
+              },
+              {
+                "detail": {
+                  "a": {
+                    "r": 15,
+                    "f": 1,
+                    "m": 20,
+                    "cohort": "2026-09",
+                    "churn": false
+                  },
+                  "b": {
+                    "r": 18,
+                    "f": 2,
+                    "m": 80,
+                    "cohort": "2026-09",
+                    "churn": false
+                  },
+                  "x": {
+                    "r": 46,
+                    "f": 1,
+                    "m": 25,
+                    "cohort": "2026-08",
+                    "churn": false
+                  }
+                },
+                "segments": {
+                  "champions": {
+                    "members": [],
+                    "size": 0,
+                    "total_money": 0
+                  },
+                  "repeat": {
+                    "members": [
+                      "b"
+                    ],
+                    "size": 1,
+                    "total_money": 80
+                  },
+                  "new": {
+                    "members": [
+                      "a"
+                    ],
+                    "size": 1,
+                    "total_money": 20
+                  },
+                  "at_risk": {
+                    "members": [
+                      "x"
+                    ],
+                    "size": 1,
+                    "total_money": 25
+                  },
+                  "inactive": {
+                    "members": [],
+                    "size": 0,
+                    "total_money": 0
+                  }
+                }
+              }
+            ],
+            "solution": "import json\nfrom pathlib import Path\nimport pandas as pd\n\ndef rfm(case):\n    orders = pd.DataFrame(case[\"rows\"], columns=[\"user\",\"day\",\"amount\"])\n    orders[\"day\"] = pd.to_datetime(orders[\"day\"])\n    cutoff = pd.Timestamp(case[\"as_of\"])\n    known = orders.loc[orders[\"day\"] <= cutoff]\n    summary = known.groupby(\"user\").agg(last=(\"day\",\"max\"),frequency=(\"day\",\"size\"),monetary=(\"amount\",\"sum\"))\n    summary[\"recency\"] = (cutoff - summary[\"last\"]).dt.days\n    cohorts = known.groupby(\"user\")[\"day\"].min().dt.to_period(\"M\").astype(str)\n    labels = [\"champions\",\"repeat\",\"new\",\"at_risk\",\"inactive\"]\n    groups = {label:[] for label in labels}\n    detail = {}\n    for row in summary.itertuples():\n        r, f, m = int(row.recency), int(row.frequency), int(row.monetary)\n        segment = (\"champions\" if r<=14 and f>=3 and m>=100 else \"repeat\" if r<=30 and f>=2\n                   else \"new\" if r<=30 else \"at_risk\" if r<=60 else \"inactive\")\n        groups[segment].append(row.Index)\n        detail[row.Index] = {\"r\":r,\"f\":f,\"m\":m,\"cohort\":cohorts[row.Index],\"churn\":r>60}\n    return {\"detail\":detail, \"segments\":{key:{\"members\":ids,\"size\":len(ids),\n             \"total_money\":sum(detail[i][\"m\"] for i in ids)} for key,ids in groups.items()}}\n\nresult = rfm(json.loads(Path(\"data.json\").read_text(encoding=\"utf8\")))\n",
+            "tolerance": 1e-8,
+            "feedback": "Đối chiếu đầu ra trên các bộ dữ liệu. Kiểm tên biến hoặc tệp, đơn vị và trường hợp biên."
+          }
+        }
+      ]
+    }
+  ],
+  "integrity": {
+    "sha256": "7c71eeb4160181a46f14f2e578c17d40b64c2c294754f862a303c1c3d417b549",
+    "sizeBytes": 17820
+  }
+}

@@ -1,4 +1,50 @@
 {
   "schemaVersion": 1,
-  "entries": []
+  "entries": [
+    {
+      "id": "stats.center",
+      "termVi": "Trung tâm",
+      "termEn": "Center",
+      "definitionVi": "Mean dùng mọi giá trị, median dùng thứ tự, mode dùng tần số.",
+      "contextTopicIds": [
+        7
+      ]
+    },
+    {
+      "id": "stats.spread",
+      "termVi": "Độ phân tán",
+      "termEn": "Dispersion",
+      "definitionVi": "Range dùng hai đầu mút. IQR đo nửa giữa. Độ lệch chuẩn là căn bậc hai của phương sai.",
+      "contextTopicIds": [
+        7
+      ]
+    },
+    {
+      "id": "stats.shape",
+      "termVi": "Hình dạng phân phối",
+      "termEn": "Distribution shape",
+      "definitionVi": "Skewness mô tả hướng lệch. Kurtosis nhạy với giá trị xa ở đuôi.",
+      "contextTopicIds": [
+        7
+      ]
+    },
+    {
+      "id": "stats.scale",
+      "termVi": "Thang đo",
+      "termEn": "Measurement scale",
+      "definitionVi": "Dùng tần số hoặc mode cho nhãn và cân nhắc mức giữa với dữ liệu có thứ tự.",
+      "contextTopicIds": [
+        7
+      ]
+    },
+    {
+      "id": "stats.sample",
+      "termVi": "Mẫu và tổng thể",
+      "termEn": "Sample and population",
+      "definitionVi": "Phương sai tổng thể dùng ddof=0. Phương sai mẫu dùng ddof=1.",
+      "contextTopicIds": [
+        7
+      ]
+    }
+  ]
 }

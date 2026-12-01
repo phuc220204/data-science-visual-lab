@@ -1,0 +1,1193 @@
+{
+  "lesson": {
+    "schemaVersion": 1,
+    "id": "topic.08",
+    "topicId": 8,
+    "scope": "topic",
+    "status": "review",
+    "revision": 1,
+    "title": "Xác suất",
+    "objectives": [
+      {
+        "id": "prob.events",
+        "text": "Giải thích complement, union, intersection, independence và mutually exclusive."
+      },
+      {
+        "id": "prob.distribution",
+        "text": "Phân biệt xác suất rời rạc, mật độ liên tục, tích lũy và ppf."
+      },
+      {
+        "id": "prob.pitfall",
+        "text": "Nhận diện đảo điều kiện, mật độ tại điểm và nhầm loại trừ với độc lập."
+      },
+      {
+        "id": "prob.bayes",
+        "text": "Dùng total probability và Bayes để tính hậu nghiệm."
+      },
+      {
+        "id": "prob.sim",
+        "text": "Đo tần suất có seed và giải thích kỳ vọng, phương sai."
+      }
+    ],
+    "sourceRefs": [
+      {
+        "section": "objective",
+        "itemIndex": 0
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 0
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 1
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 2
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 3
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 4
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 5
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 6
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 7
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 0
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 1
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 0
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 1
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 0
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 1
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 2
+      },
+      {
+        "section": "doneCriteria",
+        "itemIndex": 0
+      }
+    ],
+    "sources": [
+      "prob.source1"
+    ],
+    "game": {
+      "type": "DECISION_SCENARIO",
+      "scenarioRef": "prob.demo.0",
+      "objectiveMetricIds": [
+        "evidence"
+      ],
+      "allowMultipleSolutions": true
+    },
+    "challenges": [
+      {
+        "id": "prob.events",
+        "pillar": "essence",
+        "required": true,
+        "prompt": "Lắp biến cố từ không gian mẫu",
+        "variantSetId": "prob.events.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "prob.events.fixtures"
+        },
+        "hints": [
+          "Xác định các mặt đồng khả năng.",
+          "Giao đếm phần chung.",
+          "Độc lập khi xác suất của giao bằng tích."
+        ]
+      },
+      {
+        "id": "prob.distribution",
+        "pillar": "tooling",
+        "required": true,
+        "prompt": "Chọn PMF, PDF, CDF hoặc phân vị",
+        "variantSetId": "prob.distribution.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "prob.distribution.fixtures"
+        },
+        "hints": [
+          "PMF tại một giá trị rời rạc.",
+          "PDF tích phân trên khoảng.",
+          "PPF đi ngược CDF."
+        ]
+      },
+      {
+        "id": "prob.pitfall",
+        "pillar": "pitfall",
+        "required": true,
+        "prompt": "Sửa ba lỗi diễn giải xác suất",
+        "variantSetId": "prob.pitfall.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "prob.pitfall.fixtures"
+        },
+        "hints": [
+          "P(A|B) có mẫu số P(B).",
+          "Điểm đơn của biến liên tục có xác suất 0.",
+          "Hai biến cố loại trừ có giao rỗng."
+        ]
+      },
+      {
+        "id": "prob.bayes",
+        "pillar": "practice",
+        "required": true,
+        "prompt": "Tính xác suất mắc bệnh sau test dương",
+        "variantSetId": "prob.bayes.variants",
+        "validator": {
+          "id": "engine.artifact",
+          "version": 1,
+          "fixtureRef": "prob.bayes.fixtures"
+        },
+        "hints": [
+          "Đổi tỷ lệ nền thành số người.",
+          "Gộp dương đúng và dương sai.",
+          "Dương đúng chia tổng dương."
+        ]
+      },
+      {
+        "id": "prob.sim",
+        "pillar": "practice",
+        "required": true,
+        "prompt": "Đối chiếu đồng xu hoặc xúc xắc với lý thuyết",
+        "variantSetId": "prob.sim.variants",
+        "validator": {
+          "id": "engine.artifact",
+          "version": 1,
+          "fixtureRef": "prob.sim.fixtures"
+        },
+        "hints": [
+          "X chọn số mặt 1 đến k.",
+          "E(X) = (k+1)/2.",
+          "Var(X) = (k²−1)/12."
+        ]
+      }
+    ],
+    "coverage": [
+      {
+        "section": "objective",
+        "itemIndex": 0,
+        "competencyId": "prob.events",
+        "challengeIds": [
+          "prob.events",
+          "prob.bayes",
+          "prob.sim"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 0,
+        "competencyId": "prob.events",
+        "challengeIds": [
+          "prob.events"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 1,
+        "competencyId": "prob.events",
+        "challengeIds": [
+          "prob.events",
+          "prob.bayes"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 2,
+        "competencyId": "prob.events",
+        "challengeIds": [
+          "prob.events",
+          "prob.pitfall"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 3,
+        "competencyId": "prob.bayes",
+        "challengeIds": [
+          "prob.bayes"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 4,
+        "competencyId": "prob.bayes",
+        "challengeIds": [
+          "prob.bayes"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 5,
+        "competencyId": "prob.distribution",
+        "challengeIds": [
+          "prob.distribution",
+          "prob.sim"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 6,
+        "competencyId": "prob.sim",
+        "challengeIds": [
+          "prob.sim"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 7,
+        "competencyId": "prob.distribution",
+        "challengeIds": [
+          "prob.distribution"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 0,
+        "competencyId": "prob.events",
+        "challengeIds": [
+          "prob.events",
+          "prob.bayes"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 1,
+        "competencyId": "prob.distribution",
+        "challengeIds": [
+          "prob.distribution"
+        ]
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 0,
+        "competencyId": "prob.bayes",
+        "challengeIds": [
+          "prob.bayes"
+        ]
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 1,
+        "competencyId": "prob.sim",
+        "challengeIds": [
+          "prob.sim"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 0,
+        "competencyId": "prob.pitfall",
+        "challengeIds": [
+          "prob.pitfall",
+          "prob.bayes"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 1,
+        "competencyId": "prob.pitfall",
+        "challengeIds": [
+          "prob.pitfall"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 2,
+        "competencyId": "prob.pitfall",
+        "challengeIds": [
+          "prob.pitfall",
+          "prob.events"
+        ]
+      },
+      {
+        "section": "doneCriteria",
+        "itemIndex": 0,
+        "competencyId": "prob.events",
+        "challengeIds": [
+          "prob.events",
+          "prob.bayes",
+          "prob.sim"
+        ]
+      }
+    ],
+    "passPolicy": {
+      "requiredPillars": [
+        "essence",
+        "tooling",
+        "pitfall",
+        "practice"
+      ]
+    }
+  },
+  "labs": [
+    {
+      "kind": "decision",
+      "id": "prob.demo.0",
+      "title": "Tỷ lệ nền và xác suất sau test",
+      "description": "Đổi tỷ lệ nền và số lượt rồi đọc hai đầu ra.",
+      "stages": [
+        {
+          "id": "base",
+          "label": "Tỷ lệ mắc bệnh",
+          "options": [
+            {
+              "id": "low",
+              "label": "1%",
+              "note": "Ít người ban đầu có bệnh.",
+              "effect": {
+                "kind": "prevalence",
+                "value": 0.01
+              }
+            },
+            {
+              "id": "high",
+              "label": "10%",
+              "note": "Nhiều ca dương đúng hơn.",
+              "effect": {
+                "kind": "prevalence",
+                "value": 0.1
+              }
+            }
+          ]
+        },
+        {
+          "id": "runs",
+          "label": "Số lượt mô phỏng",
+          "options": [
+            {
+              "id": "long",
+              "label": "1.000 lượt",
+              "note": "So tần suất mẫu với xác suất lý thuyết.",
+              "effect": {
+                "kind": "dice",
+                "sides": 6,
+                "rolls": 1000
+              }
+            },
+            {
+              "id": "short",
+              "label": "20 lượt",
+              "note": "Mẫu nhỏ dao động nhiều.",
+              "effect": {
+                "kind": "dice",
+                "sides": 6,
+                "rolls": 20
+              }
+            }
+          ]
+        },
+        {
+          "id": "meaning",
+          "label": "Giải thích độ lệch",
+          "options": [
+            {
+              "id": "a",
+              "label": "Mẫu ngẫu nhiên vẫn có sai khác",
+              "note": "Seed đổi mẫu tái lập, không đổi mô hình đồng xu/xúc xắc."
+            },
+            {
+              "id": "b",
+              "label": "Xác suất lý thuyết đổi theo seed",
+              "note": "Xác suất lý thuyết do cơ chế chọn mặt."
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "kind": "bayes",
+        "prevalence": 0.01,
+        "sensitivity": 0.9,
+        "falsePositive": 0.05,
+        "sides": 6,
+        "rolls": 1000,
+        "seed": 72
+      }
+    }
+  ],
+  "guide": {
+    "intro": "So xác suất điều kiện với tần suất trên 10.000 người. Đổi tỷ lệ nền, số lượt và seed trong các tình huống để kiểm trực giác.",
+    "next": "Đổi tỷ lệ nền, quan sát mẫu số rồi làm thử thách Bản chất.",
+    "methods": [
+      {
+        "label": "Vẽ nhánh trước khi chia",
+        "description": "Nhân tỷ lệ nền để có dương đúng và dương sai, rồi chia cho tổng dương."
+      },
+      {
+        "label": "Tách biến cố và biến ngẫu nhiên",
+        "description": "Biến cố là tập kết quả. Biến ngẫu nhiên gắn mỗi kết quả với một số."
+      },
+      {
+        "label": "So mô phỏng với mô hình",
+        "description": "Xác suất lý thuyết theo số mặt. Nhiều lượt giúp tần suất thực nghiệm ổn định hơn."
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "prob.source1",
+      "publisher": "SciPy",
+      "title": "Statistical functions",
+      "url": "https://docs.scipy.org/doc/scipy/reference/stats.html",
+      "purpose": "Phân phối, phép kiểm định và hệ số tương quan.",
+      "versionScope": "Tài liệu tham chiếu",
+      "retrievedOn": "2026-11-26",
+      "topicIds": [
+        8
+      ],
+      "licenseStatus": "reference_link_only_no_copied_assets",
+      "attribution": "SciPy",
+      "notes": "Đọc sâu tùy chọn."
+    }
+  ],
+  "variantSets": [
+    {
+      "id": "prob.events.variants",
+      "fixtureRef": "prob.events.fixtures",
+      "variants": [
+        {
+          "id": "prob.events.a",
+          "context": "Xúc xắc đều. A = {2, 4, 6}, B = {4, 5, 6}.",
+          "solution": "P(A)=1/2. Đếm giao và dùng cộng trừ phần giao cho hợp.",
+          "fields": [
+            {
+              "kind": "number",
+              "id": "intersection",
+              "label": "P(A ∩ B)",
+              "expected": 0.3333333333333333,
+              "tolerance": 0.0001,
+              "feedback": "Giao là tập mặt nằm trong cả A và B."
+            },
+            {
+              "kind": "number",
+              "id": "union",
+              "label": "P(A ∪ B)",
+              "expected": 0.6666666666666666,
+              "tolerance": 0.0001,
+              "feedback": "Hợp đếm mỗi mặt đúng một lần."
+            },
+            {
+              "kind": "choice",
+              "id": "independence",
+              "label": "A, B có độc lập?",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Không vì P(A∩B) khác P(A)P(B)"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Có vì P(A)=P(B)"
+                }
+              ],
+              "feedback": "Cần kiểm P(A∩B)."
+            }
+          ]
+        },
+        {
+          "id": "prob.events.b",
+          "context": "Xúc xắc đều. A = {2, 4, 6}, B = {1, 3, 5}.",
+          "solution": "P(A)=1/2. Đếm giao và dùng cộng trừ phần giao cho hợp.",
+          "fields": [
+            {
+              "kind": "number",
+              "id": "intersection",
+              "label": "P(A ∩ B)",
+              "expected": 0,
+              "tolerance": 0.0001,
+              "feedback": "Giao là tập mặt nằm trong cả A và B."
+            },
+            {
+              "kind": "number",
+              "id": "union",
+              "label": "P(A ∪ B)",
+              "expected": 1,
+              "tolerance": 0.0001,
+              "feedback": "Hợp đếm mỗi mặt đúng một lần."
+            },
+            {
+              "kind": "choice",
+              "id": "independence",
+              "label": "A, B có độc lập?",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Có vì P(A)=P(B)"
+                },
+                {
+                  "id": "correct",
+                  "label": "Không vì P(A∩B) khác P(A)P(B)"
+                }
+              ],
+              "feedback": "Cần kiểm P(A∩B)."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "prob.distribution.variants",
+      "fixtureRef": "prob.distribution.fixtures",
+      "variants": [
+        {
+          "id": "prob.distribution.a",
+          "context": "Xem số mặt trong một lượt.",
+          "solution": "PMF cho giá trị rời rạc. PDF mô tả mật độ. PPF đọc ngưỡng từ xác suất tích lũy.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "mass",
+              "label": "Xác suất xúc xắc bằng 3",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "pmf(3)"
+                },
+                {
+                  "id": "wrong",
+                  "label": "pdf(3)"
+                }
+              ],
+              "feedback": "Số mặt là rời rạc."
+            },
+            {
+              "kind": "choice",
+              "id": "cumulative",
+              "label": "Xác suất nhỏ hơn hoặc bằng x",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "ppf(x)"
+                },
+                {
+                  "id": "correct",
+                  "label": "cdf(x)"
+                }
+              ],
+              "feedback": "CDF nhận giá trị x và trả xác suất."
+            },
+            {
+              "kind": "choice",
+              "id": "ppf",
+              "label": "Mốc phân vị 90%",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "ppf(0.9)"
+                },
+                {
+                  "id": "wrong",
+                  "label": "pmf(0.9)"
+                }
+              ],
+              "feedback": "PPF nhận xác suất và trả ngưỡng."
+            }
+          ]
+        },
+        {
+          "id": "prob.distribution.b",
+          "context": "Xem một phép đo thời gian liên tục.",
+          "solution": "PMF cho giá trị rời rạc. PDF mô tả mật độ. PPF đọc ngưỡng từ xác suất tích lũy.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "mass",
+              "label": "Xác suất xúc xắc bằng 3",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "pdf(3)"
+                },
+                {
+                  "id": "correct",
+                  "label": "pmf(3)"
+                }
+              ],
+              "feedback": "Số mặt là rời rạc."
+            },
+            {
+              "kind": "choice",
+              "id": "cumulative",
+              "label": "Xác suất nhỏ hơn hoặc bằng x",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "cdf(x)"
+                },
+                {
+                  "id": "wrong",
+                  "label": "ppf(x)"
+                }
+              ],
+              "feedback": "CDF nhận giá trị x và trả xác suất."
+            },
+            {
+              "kind": "choice",
+              "id": "ppf",
+              "label": "Mốc phân vị 90%",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "pmf(0.9)"
+                },
+                {
+                  "id": "correct",
+                  "label": "ppf(0.9)"
+                }
+              ],
+              "feedback": "PPF nhận xác suất và trả ngưỡng."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "prob.pitfall.variants",
+      "fixtureRef": "prob.pitfall.fixtures",
+      "variants": [
+        {
+          "id": "prob.pitfall.a",
+          "context": "Bạn nhận ba kết luận về mô hình xác suất.",
+          "solution": "Xác định mẫu số trước, dùng khoảng cho biến liên tục và kiểm tích để xét độc lập.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "inverse",
+              "label": "P(Bệnh | dương) và P(dương | Bệnh)",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Hai mẫu số khác nhau"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Hai xác suất luôn bằng nhau"
+                }
+              ],
+              "feedback": "Bayes cần tỷ lệ nền."
+            },
+            {
+              "kind": "choice",
+              "id": "density",
+              "label": "Xác suất đúng một điểm liên tục",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Bằng PDF tại điểm đó"
+                },
+                {
+                  "id": "correct",
+                  "label": "Bằng 0 cho phân phối liên tục"
+                }
+              ],
+              "feedback": "Tích phân PDF trên khoảng mới cho xác suất."
+            },
+            {
+              "kind": "choice",
+              "id": "exclusive",
+              "label": "A, B loại trừ và có xác suất dương",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Phụ thuộc vì giao bằng 0 còn tích dương"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Độc lập vì không cùng xảy ra"
+                }
+              ],
+              "feedback": "Kiểm giao so với tích."
+            }
+          ]
+        },
+        {
+          "id": "prob.pitfall.b",
+          "context": "Bạn nhận ba kết luận về mô hình xác suất.",
+          "solution": "Xác định mẫu số trước, dùng khoảng cho biến liên tục và kiểm tích để xét độc lập.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "inverse",
+              "label": "P(Bệnh | dương) và P(dương | Bệnh)",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Hai xác suất luôn bằng nhau"
+                },
+                {
+                  "id": "correct",
+                  "label": "Hai mẫu số khác nhau"
+                }
+              ],
+              "feedback": "Bayes cần tỷ lệ nền."
+            },
+            {
+              "kind": "choice",
+              "id": "density",
+              "label": "Xác suất đúng một điểm liên tục",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Bằng 0 cho phân phối liên tục"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Bằng PDF tại điểm đó"
+                }
+              ],
+              "feedback": "Tích phân PDF trên khoảng mới cho xác suất."
+            },
+            {
+              "kind": "choice",
+              "id": "exclusive",
+              "label": "A, B loại trừ và có xác suất dương",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Độc lập vì không cùng xảy ra"
+                },
+                {
+                  "id": "correct",
+                  "label": "Phụ thuộc vì giao bằng 0 còn tích dương"
+                }
+              ],
+              "feedback": "Kiểm giao so với tích."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "prob.bayes.variants",
+      "fixtureRef": "prob.bayes.fixtures",
+      "variants": [
+        {
+          "id": "prob.bayes.a",
+          "context": "Đọc bảng trên 10.000 người và tính tỷ lệ hậu nghiệm.",
+          "solution": "90 / (90 + 495) ≈ 0,1538.",
+          "fields": [
+            {
+              "kind": "number",
+              "id": "posterior",
+              "label": "P(Bệnh | dương), dạng thập phân",
+              "expected": 0.15384615384615385,
+              "tolerance": 0.0001,
+              "feedback": "Chia dương đúng cho tổng dương."
+            }
+          ],
+          "exercise": {
+            "kind": "decision",
+            "lab": {
+              "kind": "decision",
+              "id": "prob.screen.0",
+              "title": "Lập cây kết quả test bệnh",
+              "description": "Đọc tỷ lệ nền, độ nhạy và false-positive rate trong bảng.",
+              "stages": [
+                {
+                  "id": "space",
+                  "label": "Biến cố dùng làm mẫu số",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "Mọi người có kết quả dương tính",
+                      "note": "Dương tính gồm dương đúng và dương sai."
+                    },
+                    {
+                      "id": "b",
+                      "label": "Mọi người mắc bệnh",
+                      "note": "Số mắc bệnh là mẫu số của sensitivity."
+                    }
+                  ]
+                },
+                {
+                  "id": "total",
+                  "label": "Số dương đúng và dương sai trên 10.000",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "900 và 500",
+                      "note": "Dùng tổng người làm mẫu số của cả hai nhánh."
+                    },
+                    {
+                      "id": "b",
+                      "label": "90 và 495",
+                      "note": "Nhân mỗi tỷ lệ với số người trong nhóm có/không bệnh."
+                    }
+                  ]
+                }
+              ],
+              "analysis": {
+                "kind": "bayes",
+                "prevalence": 0.01,
+                "sensitivity": 0.9,
+                "falsePositive": 0.05,
+                "sides": 6,
+                "rolls": 1000,
+                "seed": 72
+              }
+            },
+            "accepted": {
+              "space": [
+                "a"
+              ],
+              "total": [
+                "b"
+              ]
+            },
+            "solution": {
+              "kind": "decision",
+              "choices": {
+                "space": "a",
+                "total": "b"
+              }
+            },
+            "feedback": "So sánh từng lựa chọn với câu hỏi, bảng số liệu và điều kiện của tình huống."
+          }
+        },
+        {
+          "id": "prob.bayes.b",
+          "context": "Đọc bảng trên 10.000 người và tính tỷ lệ hậu nghiệm.",
+          "solution": "160 / (160 + 392) ≈ 0,2899.",
+          "fields": [
+            {
+              "kind": "number",
+              "id": "posterior",
+              "label": "P(Bệnh | dương), dạng thập phân",
+              "expected": 0.2898550724637681,
+              "tolerance": 0.0001,
+              "feedback": "Chia dương đúng cho tổng dương."
+            }
+          ],
+          "exercise": {
+            "kind": "decision",
+            "lab": {
+              "kind": "decision",
+              "id": "prob.screen.1",
+              "title": "Lập cây kết quả test bệnh",
+              "description": "Đọc tỷ lệ nền, độ nhạy và false-positive rate trong bảng.",
+              "stages": [
+                {
+                  "id": "space",
+                  "label": "Biến cố dùng làm mẫu số",
+                  "options": [
+                    {
+                      "id": "b",
+                      "label": "Mọi người có kết quả dương tính",
+                      "note": "Dương tính gồm dương đúng và dương sai."
+                    },
+                    {
+                      "id": "a",
+                      "label": "Mọi người mắc bệnh",
+                      "note": "Số mắc bệnh là mẫu số của sensitivity."
+                    }
+                  ]
+                },
+                {
+                  "id": "total",
+                  "label": "Số dương đúng và dương sai trên 10.000",
+                  "options": [
+                    {
+                      "id": "b",
+                      "label": "160 và 40",
+                      "note": "Dùng tổng người làm mẫu số của cả hai nhánh."
+                    },
+                    {
+                      "id": "a",
+                      "label": "160 và 392",
+                      "note": "Nhân mỗi tỷ lệ với số người trong nhóm có/không bệnh."
+                    }
+                  ]
+                }
+              ],
+              "analysis": {
+                "kind": "bayes",
+                "prevalence": 0.02,
+                "sensitivity": 0.8,
+                "falsePositive": 0.04,
+                "sides": 2,
+                "rolls": 1000,
+                "seed": 225
+              }
+            },
+            "accepted": {
+              "space": [
+                "b"
+              ],
+              "total": [
+                "a"
+              ]
+            },
+            "solution": {
+              "kind": "decision",
+              "choices": {
+                "space": "b",
+                "total": "a"
+              }
+            },
+            "feedback": "So sánh từng lựa chọn với câu hỏi, bảng số liệu và điều kiện của tình huống."
+          }
+        }
+      ]
+    },
+    {
+      "id": "prob.sim.variants",
+      "fixtureRef": "prob.sim.fixtures",
+      "variants": [
+        {
+          "id": "prob.sim.a",
+          "context": "Xúc xắc đều có sáu mặt.",
+          "solution": "Chọn lần chạy dài, đọc tần suất thực nghiệm và tính mômen theo số mặt.",
+          "fields": [
+            {
+              "kind": "number",
+              "id": "mean",
+              "label": "Kỳ vọng của số mặt",
+              "expected": 3.5,
+              "tolerance": 0.0001,
+              "feedback": "Lấy trung bình các mặt đồng xác suất."
+            },
+            {
+              "kind": "number",
+              "id": "variance",
+              "label": "Phương sai",
+              "expected": 2.9166666666666665,
+              "tolerance": 0.0001,
+              "feedback": "Tính E(X²) − E(X)²."
+            }
+          ],
+          "exercise": {
+            "kind": "decision",
+            "lab": {
+              "kind": "decision",
+              "id": "prob.sim.0",
+              "title": "Tạo mẫu có seed",
+              "description": "Đổi số lượt để xem sai khác với xác suất lý thuyết.",
+              "stages": [
+                {
+                  "id": "runs",
+                  "label": "Số lượt mô phỏng",
+                  "options": [
+                    {
+                      "id": "short",
+                      "label": "20 lượt",
+                      "note": "Mẫu nhỏ dao động nhiều.",
+                      "effect": {
+                        "kind": "dice",
+                        "sides": 6,
+                        "rolls": 20
+                      }
+                    },
+                    {
+                      "id": "long",
+                      "label": "1.000 lượt",
+                      "note": "So tần suất mẫu với xác suất lý thuyết.",
+                      "effect": {
+                        "kind": "dice",
+                        "sides": 6,
+                        "rolls": 1000
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "meaning",
+                  "label": "Giải thích độ lệch",
+                  "options": [
+                    {
+                      "id": "b",
+                      "label": "Xác suất lý thuyết đổi theo seed",
+                      "note": "Xác suất lý thuyết do cơ chế chọn mặt."
+                    },
+                    {
+                      "id": "a",
+                      "label": "Mẫu ngẫu nhiên vẫn có sai khác",
+                      "note": "Seed đổi mẫu tái lập, không đổi mô hình đồng xu/xúc xắc."
+                    }
+                  ]
+                }
+              ],
+              "analysis": {
+                "kind": "bayes",
+                "prevalence": 0.01,
+                "sensitivity": 0.9,
+                "falsePositive": 0.05,
+                "sides": 6,
+                "rolls": 1000,
+                "seed": 72
+              }
+            },
+            "accepted": {
+              "runs": [
+                "long"
+              ],
+              "meaning": [
+                "a"
+              ]
+            },
+            "solution": {
+              "kind": "decision",
+              "choices": {
+                "runs": "long",
+                "meaning": "a"
+              }
+            },
+            "feedback": "So sánh từng lựa chọn với câu hỏi, bảng số liệu và điều kiện của tình huống."
+          }
+        },
+        {
+          "id": "prob.sim.b",
+          "context": "Đồng xu được mã hóa hai mặt 1 và 2.",
+          "solution": "Chọn lần chạy dài, đọc tần suất thực nghiệm và tính mômen theo số mặt.",
+          "fields": [
+            {
+              "kind": "number",
+              "id": "mean",
+              "label": "Kỳ vọng của số mặt",
+              "expected": 1.5,
+              "tolerance": 0.0001,
+              "feedback": "Lấy trung bình các mặt đồng xác suất."
+            },
+            {
+              "kind": "number",
+              "id": "variance",
+              "label": "Phương sai",
+              "expected": 0.25,
+              "tolerance": 0.0001,
+              "feedback": "Tính E(X²) − E(X)²."
+            }
+          ],
+          "exercise": {
+            "kind": "decision",
+            "lab": {
+              "kind": "decision",
+              "id": "prob.sim.1",
+              "title": "Tạo mẫu có seed",
+              "description": "Đổi số lượt để xem sai khác với xác suất lý thuyết.",
+              "stages": [
+                {
+                  "id": "runs",
+                  "label": "Số lượt mô phỏng",
+                  "options": [
+                    {
+                      "id": "short",
+                      "label": "20 lượt",
+                      "note": "Mẫu nhỏ dao động nhiều.",
+                      "effect": {
+                        "kind": "dice",
+                        "sides": 2,
+                        "rolls": 20
+                      }
+                    },
+                    {
+                      "id": "long",
+                      "label": "1.000 lượt",
+                      "note": "So tần suất mẫu với xác suất lý thuyết.",
+                      "effect": {
+                        "kind": "dice",
+                        "sides": 2,
+                        "rolls": 1000
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "meaning",
+                  "label": "Giải thích độ lệch",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "Xác suất lý thuyết đổi theo seed",
+                      "note": "Xác suất lý thuyết do cơ chế chọn mặt."
+                    },
+                    {
+                      "id": "b",
+                      "label": "Mẫu ngẫu nhiên vẫn có sai khác",
+                      "note": "Seed đổi mẫu tái lập, không đổi mô hình đồng xu/xúc xắc."
+                    }
+                  ]
+                }
+              ],
+              "analysis": {
+                "kind": "bayes",
+                "prevalence": 0.02,
+                "sensitivity": 0.8,
+                "falsePositive": 0.04,
+                "sides": 2,
+                "rolls": 1000,
+                "seed": 225
+              }
+            },
+            "accepted": {
+              "runs": [
+                "long"
+              ],
+              "meaning": [
+                "b"
+              ]
+            },
+            "solution": {
+              "kind": "decision",
+              "choices": {
+                "runs": "long",
+                "meaning": "b"
+              }
+            },
+            "feedback": "So sánh từng lựa chọn với câu hỏi, bảng số liệu và điều kiện của tình huống."
+          }
+        }
+      ]
+    }
+  ],
+  "integrity": {
+    "sha256": "8f5a700f1151893155b54d12b9cc43d27b0087224c9a00433cc7c78a9c72257a",
+    "sizeBytes": 13674
+  }
+}

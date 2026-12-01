@@ -1,0 +1,963 @@
+{
+  "lesson": {
+    "schemaVersion": 1,
+    "id": "topic.25",
+    "topicId": 25,
+    "scope": "topic",
+    "status": "review",
+    "revision": 1,
+    "title": "Anomaly Detection",
+    "objectives": [
+      {
+        "id": "anomaly.concept",
+        "text": "Đọc ngữ cảnh và loại dấu hiệu."
+      },
+      {
+        "id": "anomaly.tool",
+        "text": "Chọn đúng cách đọc Isolation Forest và LOF."
+      },
+      {
+        "id": "anomaly.bug",
+        "text": "Giữ nhãn kiểm, quota review và domain."
+      },
+      {
+        "id": "anomaly.practice",
+        "text": "Xếp hạng Isolation Forest và so số điểm LOF gắn nhãn."
+      }
+    ],
+    "sourceRefs": [
+      {
+        "section": "objective",
+        "itemIndex": 0
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 0
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 1
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 2
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 3
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 4
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 5
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 0
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 1
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 0
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 0
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 1
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 2
+      },
+      {
+        "section": "doneCriteria",
+        "itemIndex": 0
+      }
+    ],
+    "sources": [
+      "anomaly.source1"
+    ],
+    "game": {
+      "type": "CODE_REFACTOR_LAB",
+      "language": "python",
+      "mode": "runtime",
+      "starterRef": "anomaly.review.0",
+      "allowedCommandIds": [
+        "run",
+        "submit"
+      ]
+    },
+    "challenges": [
+      {
+        "id": "anomaly.concept",
+        "pillar": "essence",
+        "required": true,
+        "prompt": "Phân loại point, contextual và collective",
+        "variantSetId": "anomaly.concept.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "anomaly.concept.fixtures"
+        },
+        "hints": [
+          "Đọc tình huống.",
+          "Xác định điều cần kiểm.",
+          "Đối chiếu với ví dụ trong Khám phá."
+        ]
+      },
+      {
+        "id": "anomaly.tool",
+        "pillar": "tooling",
+        "required": true,
+        "prompt": "Ghép model, score và đầu ra nhãn",
+        "variantSetId": "anomaly.tool.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "anomaly.tool.fixtures"
+        },
+        "hints": [
+          "Đọc tình huống.",
+          "Xác định điều cần kiểm.",
+          "Đối chiếu với ví dụ trong Khám phá."
+        ]
+      },
+      {
+        "id": "anomaly.bug",
+        "pillar": "pitfall",
+        "required": true,
+        "prompt": "Chặn kết luận sai từ contamination và xóa dữ liệu",
+        "variantSetId": "anomaly.bug.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "anomaly.bug.fixtures"
+        },
+        "hints": [
+          "Đọc tình huống.",
+          "Xác định điều cần kiểm.",
+          "Đối chiếu với ví dụ trong Khám phá."
+        ]
+      },
+      {
+        "id": "anomaly.practice",
+        "pillar": "practice",
+        "required": true,
+        "prompt": "Sinh hàng review từ hai detector",
+        "variantSetId": "anomaly.practice.variants",
+        "validator": {
+          "id": "runtime.code",
+          "version": 1,
+          "fixtureRef": "anomaly.practice.fixtures"
+        },
+        "hints": [
+          "Đọc tên cột và hợp đồng đầu ra.",
+          "Chạy thử với fixture đang mở.",
+          "Kiểm trường hợp biên trước khi nộp."
+        ]
+      }
+    ],
+    "coverage": [
+      {
+        "section": "objective",
+        "itemIndex": 0,
+        "competencyId": "anomaly.practice",
+        "challengeIds": [
+          "anomaly.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 0,
+        "competencyId": "anomaly.concept",
+        "challengeIds": [
+          "anomaly.concept"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 1,
+        "competencyId": "anomaly.concept",
+        "challengeIds": [
+          "anomaly.concept",
+          "anomaly.tool"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 2,
+        "competencyId": "anomaly.tool",
+        "challengeIds": [
+          "anomaly.tool",
+          "anomaly.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 3,
+        "competencyId": "anomaly.tool",
+        "challengeIds": [
+          "anomaly.tool",
+          "anomaly.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 4,
+        "competencyId": "anomaly.tool",
+        "challengeIds": [
+          "anomaly.tool",
+          "anomaly.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 5,
+        "competencyId": "anomaly.bug",
+        "challengeIds": [
+          "anomaly.bug",
+          "anomaly.practice"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 0,
+        "competencyId": "anomaly.tool",
+        "challengeIds": [
+          "anomaly.tool",
+          "anomaly.practice"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 1,
+        "competencyId": "anomaly.tool",
+        "challengeIds": [
+          "anomaly.tool",
+          "anomaly.practice"
+        ]
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 0,
+        "competencyId": "anomaly.practice",
+        "challengeIds": [
+          "anomaly.practice"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 0,
+        "competencyId": "anomaly.bug",
+        "challengeIds": [
+          "anomaly.bug",
+          "anomaly.practice"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 1,
+        "competencyId": "anomaly.bug",
+        "challengeIds": [
+          "anomaly.bug"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 2,
+        "competencyId": "anomaly.bug",
+        "challengeIds": [
+          "anomaly.bug",
+          "anomaly.practice"
+        ]
+      },
+      {
+        "section": "doneCriteria",
+        "itemIndex": 0,
+        "competencyId": "anomaly.practice",
+        "challengeIds": [
+          "anomaly.practice"
+        ]
+      }
+    ],
+    "passPolicy": {
+      "requiredPillars": [
+        "essence",
+        "tooling",
+        "pitfall",
+        "practice"
+      ]
+    }
+  },
+  "labs": [
+    {
+      "kind": "decision",
+      "id": "anomaly.review.0",
+      "title": "Điều tra bất thường trước khi kết luận",
+      "description": "Tín hiệu của giao dịch giả lập có ba dạng. Đọc điều kiện để xếp hàng case phù hợp.",
+      "stages": [
+        {
+          "id": "type",
+          "label": "Lệch theo giờ nhưng giá trị vẫn bình thường ở giờ khác",
+          "options": [
+            {
+              "id": "a",
+              "label": "Contextual anomaly",
+              "note": "Giờ hoạt động thay phép so tham chiếu."
+            },
+            {
+              "id": "b",
+              "label": "Point anomaly không cần ngữ cảnh",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "budget",
+          "label": "Nhóm review chỉ xử lý ba lượt",
+          "options": [
+            {
+              "id": "a",
+              "label": "Đặt contamination để đúng ba fraud",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "b",
+              "label": "Chọn top 3 theo score, ghi nghi vấn và xác minh",
+              "note": "Contamination ảnh hưởng floor, không quyết định bản chất."
+            }
+          ]
+        },
+        {
+          "id": "validate",
+          "label": "Không có nhãn đầy đủ",
+          "options": [
+            {
+              "id": "a",
+              "label": "Rà mẫu ở nhiều mức score cùng quy tắc kiểm",
+              "note": "Bằng chứng cần domain review hoặc nhãn khác."
+            },
+            {
+              "id": "b",
+              "label": "Kết luận tất cả score thấp đều là fraud",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "kind": "table",
+        "columns": [
+          "Dạng",
+          "Tín hiệu"
+        ],
+        "rows": [
+          [
+            "Point",
+            "Một điểm rất xa"
+          ],
+          [
+            "Contextual",
+            "Giá trị khác hẳn ở cùng giờ"
+          ],
+          [
+            "Collective",
+            "Một chuỗi lệch kéo dài"
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "decision",
+      "id": "anomaly.review.1",
+      "title": "Điều tra bất thường trước khi kết luận",
+      "description": "Tín hiệu của cảm biến có ba dạng. Đọc điều kiện để xếp hàng case phù hợp.",
+      "stages": [
+        {
+          "id": "type",
+          "label": "Lệch theo giờ nhưng giá trị vẫn bình thường ở giờ khác",
+          "options": [
+            {
+              "id": "a",
+              "label": "Contextual anomaly",
+              "note": "Giờ hoạt động thay phép so tham chiếu."
+            },
+            {
+              "id": "b",
+              "label": "Point anomaly không cần ngữ cảnh",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "budget",
+          "label": "Nhóm review chỉ xử lý ba lượt",
+          "options": [
+            {
+              "id": "a",
+              "label": "Đặt contamination để đúng ba fraud",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "b",
+              "label": "Chọn top 3 theo score, ghi nghi vấn và xác minh",
+              "note": "Contamination ảnh hưởng floor, không quyết định bản chất."
+            }
+          ]
+        },
+        {
+          "id": "validate",
+          "label": "Không có nhãn đầy đủ",
+          "options": [
+            {
+              "id": "a",
+              "label": "Rà mẫu ở nhiều mức score cùng quy tắc kiểm",
+              "note": "Bằng chứng cần domain review hoặc nhãn khác."
+            },
+            {
+              "id": "b",
+              "label": "Kết luận tất cả score thấp đều là fraud",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "kind": "table",
+        "columns": [
+          "Dạng",
+          "Tín hiệu"
+        ],
+        "rows": [
+          [
+            "Point",
+            "Một điểm rất xa"
+          ],
+          [
+            "Contextual",
+            "Giá trị khác hẳn ở cùng giờ"
+          ],
+          [
+            "Collective",
+            "Một chuỗi lệch kéo dài"
+          ]
+        ]
+      }
+    }
+  ],
+  "guide": {
+    "intro": "Một điểm hiếm, một giá trị lạ ở sai thời điểm và một chuỗi lệch cần phép so khác nhau. Dùng score để ưu tiên kiểm trước khi kết luận.",
+    "next": "Phân loại dạng bất thường, rồi tạo hàng review theo ngân sách.",
+    "methods": [
+      {
+        "label": "Ba dạng bất thường",
+        "description": "Point khác phần lớn điểm. Contextual chỉ bất thường trong ngữ cảnh như giờ. Collective xuất hiện ở một cụm hoặc chuỗi. Z-score hữu ích khi có phân bố tham chiếu tương đối ổn định."
+      },
+      {
+        "label": "Hai họ mô hình",
+        "description": "Isolation Forest tách điểm hiếm bằng đường đi ngắn hơn. LOF so mật độ lân cận với các lân cận chung. Chọn đúng chế độ novelty nếu cần chấm điểm mới sau fit."
+      },
+      {
+        "label": "Từ score đến hàng kiểm",
+        "description": "score_samples và decision_function của Isolation Forest thấp hơn với điểm lạ. predict trả −1 nếu qua cutoff. Contamination đổi ngưỡng theo giả định. Chọn top K khi có capacity và xác nhận qua domain review."
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "anomaly.source1",
+      "publisher": "scikit-learn",
+      "title": "Novelty and Outlier Detection",
+      "url": "https://scikit-learn.org/stable/modules/outlier_detection.html",
+      "purpose": "Đối chiếu API và giả định của phương pháp.",
+      "versionScope": "Tài liệu tham chiếu",
+      "retrievedOn": "2026-11-26",
+      "topicIds": [
+        25
+      ],
+      "licenseStatus": "reference_link_only_no_copied_assets",
+      "attribution": "scikit-learn",
+      "notes": "Đọc sâu tùy chọn."
+    }
+  ],
+  "variantSets": [
+    {
+      "id": "anomaly.concept.variants",
+      "fixtureRef": "anomaly.concept.fixtures",
+      "variants": [
+        {
+          "id": "anomaly.concept.a",
+          "context": "Một đỉnh cao bất thường.",
+          "solution": "Point là một quan sát xa, contextual phụ thuộc điều kiện và collective xem chuỗi/cụm.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "collective",
+              "label": "Cả chuỗi thấp liền nhau",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Collective"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Chỉ kiểm point"
+                }
+              ],
+              "feedback": "Dãy là đơn vị thể hiện lệch."
+            },
+            {
+              "kind": "choice",
+              "id": "context",
+              "label": "Cùng giá trị nhưng chỉ sai ở 3 giờ sáng",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Point độc lập ngữ cảnh"
+                },
+                {
+                  "id": "correct",
+                  "label": "Contextual"
+                }
+              ],
+              "feedback": "Mốc giờ điều chỉnh phân bố tham chiếu."
+            }
+          ]
+        },
+        {
+          "id": "anomaly.concept.b",
+          "context": "Cả chuỗi mức thấp liên tục.",
+          "solution": "Point là một quan sát xa, contextual phụ thuộc điều kiện và collective xem chuỗi/cụm.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "collective",
+              "label": "Cả chuỗi thấp liền nhau",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Chỉ kiểm point"
+                },
+                {
+                  "id": "correct",
+                  "label": "Collective"
+                }
+              ],
+              "feedback": "Dãy là đơn vị thể hiện lệch."
+            },
+            {
+              "kind": "choice",
+              "id": "context",
+              "label": "Cùng giá trị nhưng chỉ sai ở 3 giờ sáng",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Contextual"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Point độc lập ngữ cảnh"
+                }
+              ],
+              "feedback": "Mốc giờ điều chỉnh phân bố tham chiếu."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "anomaly.tool.variants",
+      "fixtureRef": "anomaly.tool.fixtures",
+      "variants": [
+        {
+          "id": "anomaly.tool.a",
+          "context": "Cần xếp hạng để review.",
+          "solution": "score_samples giữ thứ tự, predict cho nhãn, LOF fit_predict dùng cho phát hiện outlier trên bảng fit.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "rank",
+              "label": "Xếp hàng review Isolation Forest",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "score_samples theo chiều tăng"
+                },
+                {
+                  "id": "wrong",
+                  "label": "predict và sort chỉ nhãn"
+                }
+              ],
+              "feedback": "Nhãn −1/1 bỏ độ phân giải của score."
+            },
+            {
+              "kind": "choice",
+              "id": "lof",
+              "label": "Tìm outlier trong bộ dữ liệu LOF đang fit",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "fit xong rồi predict(X_new) với novelty=False"
+                },
+                {
+                  "id": "correct",
+                  "label": "LocalOutlierFactor(...).fit_predict(X)"
+                }
+              ],
+              "feedback": "Novelty mode khác mục tiêu fit_predict."
+            }
+          ]
+        },
+        {
+          "id": "anomaly.tool.b",
+          "context": "Cần fit LOF trên bảng hiện tại.",
+          "solution": "score_samples giữ thứ tự, predict cho nhãn, LOF fit_predict dùng cho phát hiện outlier trên bảng fit.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "rank",
+              "label": "Xếp hàng review Isolation Forest",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "predict và sort chỉ nhãn"
+                },
+                {
+                  "id": "correct",
+                  "label": "score_samples theo chiều tăng"
+                }
+              ],
+              "feedback": "Nhãn −1/1 bỏ độ phân giải của score."
+            },
+            {
+              "kind": "choice",
+              "id": "lof",
+              "label": "Tìm outlier trong bộ dữ liệu LOF đang fit",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "LocalOutlierFactor(...).fit_predict(X)"
+                },
+                {
+                  "id": "wrong",
+                  "label": "fit xong rồi predict(X_new) với novelty=False"
+                }
+              ],
+              "feedback": "Novelty mode khác mục tiêu fit_predict."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "anomaly.bug.variants",
+      "fixtureRef": "anomaly.bug.fixtures",
+      "variants": [
+        {
+          "id": "anomaly.bug.a",
+          "context": "Nhóm chưa có ground truth.",
+          "solution": "Kiểm mẫu có quy tắc, ghi giả định, xem lịch sử trước loại dữ liệu. Dùng contamination có căn cứ.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "truth",
+              "label": "Đánh giá khi nhãn thiếu",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Review các lát score với quy tắc và thu thêm nhãn"
+                },
+                {
+                  "id": "wrong",
+                  "label": "So hình rồi gọi tất cả là gian lận"
+                }
+              ],
+              "feedback": "Điểm cao chỉ thể hiện sự hiếm theo model."
+            },
+            {
+              "kind": "choice",
+              "id": "clean",
+              "label": "Xử lý case hiếm chưa rõ nguyên nhân",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Xóa các điểm hiếm khỏi train tự động"
+                },
+                {
+                  "id": "correct",
+                  "label": "Giữ và kiểm nguồn, sau đó mới quyết định"
+                }
+              ],
+              "feedback": "Điểm hiếm có thể là dữ liệu hợp lệ."
+            }
+          ]
+        },
+        {
+          "id": "anomaly.bug.b",
+          "context": "Một tệp có giao dịch hiếm nhưng hợp lệ.",
+          "solution": "Kiểm mẫu có quy tắc, ghi giả định, xem lịch sử trước loại dữ liệu. Dùng contamination có căn cứ.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "truth",
+              "label": "Đánh giá khi nhãn thiếu",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "So hình rồi gọi tất cả là gian lận"
+                },
+                {
+                  "id": "correct",
+                  "label": "Review các lát score với quy tắc và thu thêm nhãn"
+                }
+              ],
+              "feedback": "Điểm cao chỉ thể hiện sự hiếm theo model."
+            },
+            {
+              "kind": "choice",
+              "id": "clean",
+              "label": "Xử lý case hiếm chưa rõ nguyên nhân",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Giữ và kiểm nguồn, sau đó mới quyết định"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Xóa các điểm hiếm khỏi train tự động"
+                }
+              ],
+              "feedback": "Điểm hiếm có thể là dữ liệu hợp lệ."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "anomaly.practice.variants",
+      "fixtureRef": "anomaly.practice.fixtures",
+      "variants": [
+        {
+          "id": "anomaly.practice.a",
+          "context": "Review giao dịch giả lập.",
+          "solution": "Trả index, score, decision và số điểm gắn nhãn. Gắn quota với nguồn lực review.",
+          "fields": [],
+          "exercise": {
+            "kind": "code",
+            "lab": {
+              "kind": "code",
+              "id": "anomaly.rank.0",
+              "title": "Xếp hàng kiểm tra theo anomaly score",
+              "description": "Viết prioritize(case). Scale hai cột. Fit IsolationForest(n_estimators=40,random_state=4,contamination=\"auto\") và LocalOutlierFactor(n_neighbors=4,contamination=\"auto\",novelty=False). Sắp record theo score_samples thấp trước, hòa theo index. Chọn budget dòng. Trả review (index 0-based), score và decision theo review, forest_outliers theo predict == -1 và lof_outliers theo fit_predict == -1. Review ranking theo capacity, khác nhãn tự động.",
+              "language": "python",
+              "packages": "sklearn",
+              "starter": "# Viết lời giải ở đây.\n",
+              "fixtures": [
+                {
+                  "id": "case.0",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"rows\":[[0.1,1],[0.14,1.1],[0.17,0.8],[0.05,0.98],[0.04,1.05],[0.24,1.2],[0.25,1.11],[0.18,0.95],[0.33,1],[0.27,0.88],[0.37,1.9],[0.9,2.1],[0.02,0.03],[0.24,1.03]],\"budget\":3}"
+                    }
+                  ],
+                  "tables": []
+                },
+                {
+                  "id": "case.1",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"rows\":[[0.1,1],[0.14,1.1],[0.17,0.8],[0.05,0.98],[0.04,1.05],[0.24,1.2],[0.25,1.11],[0.18,0.95],[0.33,1],[0.27,0.88],[0.37,1.9],[1.2,2.1],[0.02,0.03],[0.24,1.03]],\"budget\":5}"
+                    }
+                  ],
+                  "tables": []
+                }
+              ],
+              "contract": {
+                "output": "result",
+                "functions": [
+                  "prioritize"
+                ],
+                "vectorized": false
+              }
+            },
+            "expected": [
+              {
+                "review": [
+                  11,
+                  12,
+                  10
+                ],
+                "score": [
+                  -0.7311533307479957,
+                  -0.6384313385258109,
+                  -0.5824169616637906
+                ],
+                "forest_outliers": 3,
+                "decision": [
+                  -0.2311533307479957,
+                  -0.1384313385258109,
+                  -0.08241696166379064
+                ],
+                "lof_outliers": 3
+              },
+              {
+                "review": [
+                  11,
+                  12,
+                  10,
+                  4,
+                  8
+                ],
+                "score": [
+                  -0.7426907922009313,
+                  -0.6354212838189185,
+                  -0.584361693956414,
+                  -0.4410480041021347,
+                  -0.4378472695747163
+                ],
+                "forest_outliers": 3,
+                "decision": [
+                  -0.24269079220093126,
+                  -0.1354212838189185,
+                  -0.08436169395641402,
+                  0.05895199589786532,
+                  0.062152730425283687
+                ],
+                "lof_outliers": 3
+              }
+            ],
+            "solution": "import json\nfrom pathlib import Path\nfrom sklearn.ensemble import IsolationForest\nfrom sklearn.neighbors import LocalOutlierFactor\nfrom sklearn.preprocessing import StandardScaler\n\ndef prioritize(case):\n    z = StandardScaler().fit_transform(case[\"rows\"])\n    forest = IsolationForest(n_estimators=40, random_state=4, contamination=\"auto\").fit(z)\n    lof = LocalOutlierFactor(n_neighbors=4, contamination=\"auto\", novelty=False)\n    lof_labels = lof.fit_predict(z)\n    forest_scores = forest.score_samples(z)\n    decision = forest.decision_function(z)\n    ranked = sorted(range(len(z)), key=lambda i: (forest_scores[i], i))[:case[\"budget\"]]\n    return {\"review\": ranked, \"score\": [float(forest_scores[i]) for i in ranked],\n            \"forest_outliers\": int((forest.predict(z) == -1).sum()),\n            \"decision\": [float(decision[i]) for i in ranked], \"lof_outliers\": int((lof_labels == -1).sum())}\n\nresult = prioritize(json.loads(Path(\"data.json\").read_text(encoding=\"utf8\")))\n",
+            "tolerance": 0.000001,
+            "feedback": "Đối chiếu đầu ra trên các bộ dữ liệu. Kiểm tên biến hoặc tệp, đơn vị và trường hợp biên."
+          }
+        },
+        {
+          "id": "anomaly.practice.b",
+          "context": "Review giá trị cảm biến giả lập.",
+          "solution": "Trả index, score, decision và số điểm gắn nhãn. Gắn quota với nguồn lực review.",
+          "fields": [],
+          "exercise": {
+            "kind": "code",
+            "lab": {
+              "kind": "code",
+              "id": "anomaly.rank.1",
+              "title": "Xếp hàng kiểm tra theo anomaly score",
+              "description": "Viết prioritize(case). Scale hai cột. Fit IsolationForest(n_estimators=40,random_state=4,contamination=\"auto\") và LocalOutlierFactor(n_neighbors=4,contamination=\"auto\",novelty=False). Sắp record theo score_samples thấp trước, hòa theo index. Chọn budget dòng. Trả review (index 0-based), score và decision theo review, forest_outliers theo predict == -1 và lof_outliers theo fit_predict == -1. Review ranking theo capacity, khác nhãn tự động.",
+              "language": "python",
+              "packages": "sklearn",
+              "starter": "# Viết lời giải ở đây.\n",
+              "fixtures": [
+                {
+                  "id": "case.0",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"rows\":[[0.1,1],[0.14,1.1],[0.17,0.8],[0.05,0.98],[0.04,1.05],[0.24,1.2],[0.25,1.11],[0.18,0.95],[0.33,1],[0.27,0.88],[0.37,1.9],[1.05,2.1],[0.02,0.03],[0.24,1.03]],\"budget\":4}"
+                    }
+                  ],
+                  "tables": []
+                },
+                {
+                  "id": "case.1",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"rows\":[[0.1,1],[0.14,1.1],[0.17,0.8],[0.05,0.98],[0.04,1.05],[0.24,1.2],[0.25,1.11],[0.18,0.95],[0.33,1],[0.27,0.88],[0.37,1.9],[1.2,2.1],[0.02,0.03],[0.24,1.03]],\"budget\":5}"
+                    }
+                  ],
+                  "tables": []
+                }
+              ],
+              "contract": {
+                "output": "result",
+                "functions": [
+                  "prioritize"
+                ],
+                "vectorized": false
+              }
+            },
+            "expected": [
+              {
+                "review": [
+                  11,
+                  12,
+                  10,
+                  8
+                ],
+                "score": [
+                  -0.7368994819061677,
+                  -0.6379132925914025,
+                  -0.5847010969527232,
+                  -0.4503607952863957
+                ],
+                "forest_outliers": 3,
+                "decision": [
+                  -0.23689948190616772,
+                  -0.1379132925914025,
+                  -0.08470109695272321,
+                  0.04963920471360428
+                ],
+                "lof_outliers": 3
+              },
+              {
+                "review": [
+                  11,
+                  12,
+                  10,
+                  4,
+                  8
+                ],
+                "score": [
+                  -0.7426907922009313,
+                  -0.6354212838189185,
+                  -0.584361693956414,
+                  -0.4410480041021347,
+                  -0.4378472695747163
+                ],
+                "forest_outliers": 3,
+                "decision": [
+                  -0.24269079220093126,
+                  -0.1354212838189185,
+                  -0.08436169395641402,
+                  0.05895199589786532,
+                  0.062152730425283687
+                ],
+                "lof_outliers": 3
+              }
+            ],
+            "solution": "import json\nfrom pathlib import Path\nfrom sklearn.ensemble import IsolationForest\nfrom sklearn.neighbors import LocalOutlierFactor\nfrom sklearn.preprocessing import StandardScaler\n\ndef prioritize(case):\n    z = StandardScaler().fit_transform(case[\"rows\"])\n    forest = IsolationForest(n_estimators=40, random_state=4, contamination=\"auto\").fit(z)\n    lof = LocalOutlierFactor(n_neighbors=4, contamination=\"auto\", novelty=False)\n    lof_labels = lof.fit_predict(z)\n    forest_scores = forest.score_samples(z)\n    decision = forest.decision_function(z)\n    ranked = sorted(range(len(z)), key=lambda i: (forest_scores[i], i))[:case[\"budget\"]]\n    return {\"review\": ranked, \"score\": [float(forest_scores[i]) for i in ranked],\n            \"forest_outliers\": int((forest.predict(z) == -1).sum()),\n            \"decision\": [float(decision[i]) for i in ranked], \"lof_outliers\": int((lof_labels == -1).sum())}\n\nresult = prioritize(json.loads(Path(\"data.json\").read_text(encoding=\"utf8\")))\n",
+            "tolerance": 0.000001,
+            "feedback": "Đối chiếu đầu ra trên các bộ dữ liệu. Kiểm tên biến hoặc tệp, đơn vị và trường hợp biên."
+          }
+        }
+      ]
+    }
+  ],
+  "integrity": {
+    "sha256": "f9b8a0d96b0ebfc0f4d0ed36eb27996a5405b891b27d505d21168c76cbb25931",
+    "sizeBytes": 14818
+  }
+}

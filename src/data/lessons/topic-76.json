@@ -1,0 +1,954 @@
+{
+  "lesson": {
+    "schemaVersion": 1,
+    "id": "topic.76",
+    "topicId": 76,
+    "scope": "topic",
+    "status": "review",
+    "revision": 1,
+    "title": "Python Project Structure",
+    "objectives": [
+      {
+        "id": "modules.concept",
+        "text": "Phân biệt EDA, feature, train, evaluate và artifact."
+      },
+      {
+        "id": "modules.tool",
+        "text": "Chọn đúng cơ chế import và khai báo package."
+      },
+      {
+        "id": "modules.bug",
+        "text": "Di chuyển logic và làm đường dẫn độc lập."
+      },
+      {
+        "id": "modules.practice",
+        "text": "Tạo các hàm đọc, biến đổi, train và evaluate với fixture biên."
+      }
+    ],
+    "sourceRefs": [
+      {
+        "section": "objective",
+        "itemIndex": 0
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 0
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 1
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 2
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 3
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 4
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 0
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 1
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 2
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 0
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 0
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 1
+      },
+      {
+        "section": "doneCriteria",
+        "itemIndex": 0
+      }
+    ],
+    "sources": [
+      "modules.source1"
+    ],
+    "game": {
+      "type": "CODE_REFACTOR_LAB",
+      "language": "python",
+      "mode": "runtime",
+      "starterRef": "module.layout.0",
+      "allowedCommandIds": [
+        "run",
+        "submit"
+      ]
+    },
+    "challenges": [
+      {
+        "id": "modules.concept",
+        "pillar": "essence",
+        "required": true,
+        "prompt": "Chọn ranh giới module và notebook",
+        "variantSetId": "modules.concept.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "modules.concept.fixtures"
+        },
+        "hints": [
+          "Đọc tình huống.",
+          "Xác định điều cần kiểm.",
+          "Đối chiếu với ví dụ trong Khám phá."
+        ]
+      },
+      {
+        "id": "modules.tool",
+        "pillar": "tooling",
+        "required": true,
+        "prompt": "Ghép -m, __init__.py và pyproject",
+        "variantSetId": "modules.tool.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "modules.tool.fixtures"
+        },
+        "hints": [
+          "Đọc tình huống.",
+          "Xác định điều cần kiểm.",
+          "Đối chiếu với ví dụ trong Khám phá."
+        ]
+      },
+      {
+        "id": "modules.bug",
+        "pillar": "pitfall",
+        "required": true,
+        "prompt": "Sửa notebook phải sao mã hoặc phụ thuộc cwd",
+        "variantSetId": "modules.bug.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "modules.bug.fixtures"
+        },
+        "hints": [
+          "Đọc tình huống.",
+          "Xác định điều cần kiểm.",
+          "Đối chiếu với ví dụ trong Khám phá."
+        ]
+      },
+      {
+        "id": "modules.practice",
+        "pillar": "practice",
+        "required": true,
+        "prompt": "Tách bốn trách nhiệm và chạy lại",
+        "variantSetId": "modules.practice.variants",
+        "validator": {
+          "id": "runtime.code",
+          "version": 1,
+          "fixtureRef": "modules.practice.fixtures"
+        },
+        "hints": [
+          "Đọc tên cột và hợp đồng đầu ra.",
+          "Chạy thử với fixture đang mở.",
+          "Kiểm trường hợp biên trước khi nộp."
+        ]
+      }
+    ],
+    "coverage": [
+      {
+        "section": "objective",
+        "itemIndex": 0,
+        "competencyId": "modules.practice",
+        "challengeIds": [
+          "modules.practice",
+          "modules.concept"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 0,
+        "competencyId": "modules.concept",
+        "challengeIds": [
+          "modules.concept"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 1,
+        "competencyId": "modules.concept",
+        "challengeIds": [
+          "modules.concept",
+          "modules.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 2,
+        "competencyId": "modules.concept",
+        "challengeIds": [
+          "modules.concept"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 3,
+        "competencyId": "modules.tool",
+        "challengeIds": [
+          "modules.tool",
+          "modules.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 4,
+        "competencyId": "modules.tool",
+        "challengeIds": [
+          "modules.tool",
+          "modules.bug"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 0,
+        "competencyId": "modules.tool",
+        "challengeIds": [
+          "modules.tool"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 1,
+        "competencyId": "modules.tool",
+        "challengeIds": [
+          "modules.tool"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 2,
+        "competencyId": "modules.tool",
+        "challengeIds": [
+          "modules.tool"
+        ]
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 0,
+        "competencyId": "modules.practice",
+        "challengeIds": [
+          "modules.practice"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 0,
+        "competencyId": "modules.concept",
+        "challengeIds": [
+          "modules.concept",
+          "modules.bug"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 1,
+        "competencyId": "modules.bug",
+        "challengeIds": [
+          "modules.bug",
+          "modules.practice"
+        ]
+      },
+      {
+        "section": "doneCriteria",
+        "itemIndex": 0,
+        "competencyId": "modules.practice",
+        "challengeIds": [
+          "modules.practice",
+          "modules.concept"
+        ]
+      }
+    ],
+    "passPolicy": {
+      "requiredPillars": [
+        "essence",
+        "tooling",
+        "pitfall",
+        "practice"
+      ]
+    }
+  },
+  "labs": [
+    {
+      "kind": "decision",
+      "id": "module.layout.0",
+      "title": "Tách trách nhiệm khỏi notebook",
+      "description": "Dự án Python đi kèm nằm trong labs/local/queue-capstone. Chọn chỗ đặt logic, cấu hình và dữ liệu.",
+      "stages": [
+        {
+          "id": "extract",
+          "label": "Logic đọc và kiểm bảng",
+          "options": [
+            {
+              "id": "a",
+              "label": "data.py",
+              "note": "Hàm đọc độc lập dễ test."
+            },
+            {
+              "id": "b",
+              "label": "Một ô notebook được sao chép",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "feature",
+          "label": "Phép biến đổi dùng ở hai entry point",
+          "options": [
+            {
+              "id": "a",
+              "label": "Hai bản riêng theo train và predict",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "b",
+              "label": "features.py",
+              "note": "Cùng một hàm giữ quy ước đặc trưng."
+            }
+          ]
+        },
+        {
+          "id": "entry",
+          "label": "Chạy lệnh train từ repo",
+          "options": [
+            {
+              "id": "a",
+              "label": "python -m queue_lab.train artifact.json",
+              "note": "-m giữ ngữ cảnh import của package."
+            },
+            {
+              "id": "b",
+              "label": "Chạy file con với đường dẫn dữ liệu ngầm",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "path",
+          "label": "Đường dẫn input",
+          "options": [
+            {
+              "id": "a",
+              "label": "Tính từ cwd bất kỳ",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "b",
+              "label": "Nhận từ tham số hoặc giải theo gốc đã xác định",
+              "note": "CLI và kiểm thử cần biết file nào được đọc."
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "kind": "table",
+        "columns": [
+          "Vị trí",
+          "Nội dung"
+        ],
+        "rows": [
+          [
+            "notebooks/",
+            "EDA và gọi logic"
+          ],
+          [
+            "src/queue_lab/",
+            "Hàm dùng lại"
+          ],
+          [
+            "tests/",
+            "Test tự động"
+          ],
+          [
+            "configs/, data/, models/",
+            "Config, input và artifact"
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "decision",
+      "id": "module.layout.1",
+      "title": "Tách trách nhiệm khỏi notebook",
+      "description": "Dự án Python đi kèm nằm trong labs/local/queue-capstone. Chọn chỗ đặt logic, cấu hình và dữ liệu.",
+      "stages": [
+        {
+          "id": "extract",
+          "label": "Logic đọc và kiểm bảng",
+          "options": [
+            {
+              "id": "a",
+              "label": "data.py",
+              "note": "Hàm đọc độc lập dễ test."
+            },
+            {
+              "id": "b",
+              "label": "Một ô notebook được sao chép",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "feature",
+          "label": "Phép biến đổi dùng ở hai entry point",
+          "options": [
+            {
+              "id": "a",
+              "label": "Hai bản riêng theo train và predict",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "b",
+              "label": "features.py",
+              "note": "Cùng một hàm giữ quy ước đặc trưng."
+            }
+          ]
+        },
+        {
+          "id": "entry",
+          "label": "Chạy lệnh train từ repo",
+          "options": [
+            {
+              "id": "a",
+              "label": "python -m queue_lab.train artifact.json",
+              "note": "-m giữ ngữ cảnh import của package."
+            },
+            {
+              "id": "b",
+              "label": "Chạy file con với đường dẫn dữ liệu ngầm",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "path",
+          "label": "Đường dẫn input",
+          "options": [
+            {
+              "id": "a",
+              "label": "Tính từ cwd bất kỳ",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "b",
+              "label": "Nhận từ tham số hoặc giải theo gốc đã xác định",
+              "note": "CLI và kiểm thử cần biết file nào được đọc."
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "kind": "table",
+        "columns": [
+          "Vị trí",
+          "Nội dung"
+        ],
+        "rows": [
+          [
+            "notebooks/",
+            "EDA và gọi logic"
+          ],
+          [
+            "queue_lab/",
+            "Hàm dùng lại"
+          ],
+          [
+            "tests/",
+            "Test tự động"
+          ],
+          [
+            "configs/, data/, models/",
+            "Config, input và artifact"
+          ]
+        ]
+      }
+    }
+  ],
+  "guide": {
+    "intro": "Tách bước đọc, tạo feature, chạy model và báo kết quả thành những ranh giới có đầu vào và đầu ra rõ.",
+    "next": "Chọn chỗ đặt logic rồi refactor trên fixture khác. Đọc package local để thấy các hàm tách thành file.",
+    "methods": [
+      {
+        "label": "Tách tài liệu khám phá khỏi logic",
+        "description": "notebooks/ dùng cho EDA. Package trong src/ hoặc ở root chứa hàm dùng lại. tests/, configs/, data/ và models/ giữ kiểm thử, cấu hình, input và artifact."
+      },
+      {
+        "label": "Đặt entry point có thể import",
+        "description": "train.py và predict.py giữ việc điều phối trong main(). Điều kiện __name__ == \"__main__\" để module import được khi test. __init__.py rõ cho regular package."
+      },
+      {
+        "label": "Quản lý import và đường dẫn",
+        "description": "python -m package.module chạy với ngữ cảnh package. pyproject.toml khai báo project và cấu hình build. File requirements có thể khóa môi trường. Truyền đường dẫn vào CLI hoặc giải từ gốc xác định."
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "modules.source1",
+      "publisher": "PyPA",
+      "title": "Src layout vs flat layout",
+      "url": "https://packaging.python.org/en/latest/discussions/src-layout-vs-flat-layout/",
+      "purpose": "Đối chiếu cách tổ chức và import package.",
+      "versionScope": "Tài liệu tham chiếu",
+      "retrievedOn": "2026-11-26",
+      "topicIds": [
+        76
+      ],
+      "licenseStatus": "reference_link_only_no_copied_assets",
+      "attribution": "PyPA",
+      "notes": "Đọc sâu tùy chọn."
+    }
+  ],
+  "variantSets": [
+    {
+      "id": "modules.concept.variants",
+      "fixtureRef": "modules.concept.fixtures",
+      "variants": [
+        {
+          "id": "modules.concept.a",
+          "context": "Feature bị copy qua hai notebook.",
+          "solution": "Đặt logic lặp tại module, giữ notebook mỏng.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "transform",
+              "label": "Biến đổi dùng ở train và inference",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Module features dùng chung"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Hai bản sao trong notebook"
+                }
+              ],
+              "feedback": "Dùng chung logic giảm sai khác."
+            },
+            {
+              "kind": "choice",
+              "id": "model",
+              "label": "Nơi lưu đầu ra huấn luyện",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "tests/fixture source"
+                },
+                {
+                  "id": "correct",
+                  "label": "models/ hoặc thư mục artifact được chỉ định"
+                }
+              ],
+              "feedback": "Giữ đường dẫn đầu ra tách mã kiểm thử."
+            }
+          ]
+        },
+        {
+          "id": "modules.concept.b",
+          "context": "Cần chạy dự đoán sau khi train xong.",
+          "solution": "Đặt logic lặp tại module, giữ notebook mỏng.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "transform",
+              "label": "Biến đổi dùng ở train và inference",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Hai bản sao trong notebook"
+                },
+                {
+                  "id": "correct",
+                  "label": "Module features dùng chung"
+                }
+              ],
+              "feedback": "Dùng chung logic giảm sai khác."
+            },
+            {
+              "kind": "choice",
+              "id": "model",
+              "label": "Nơi lưu đầu ra huấn luyện",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "models/ hoặc thư mục artifact được chỉ định"
+                },
+                {
+                  "id": "wrong",
+                  "label": "tests/fixture source"
+                }
+              ],
+              "feedback": "Giữ đường dẫn đầu ra tách mã kiểm thử."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "modules.tool.variants",
+      "fixtureRef": "modules.tool.fixtures",
+      "variants": [
+        {
+          "id": "modules.tool.a",
+          "context": "Chạy mô đun train có relative import.",
+          "solution": "Dùng -m cho module. __init__.py đánh dấu regular package. pyproject.toml mô tả cấu hình project.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "module",
+              "label": "Chạy package.train",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "python -m package.train"
+                },
+                {
+                  "id": "wrong",
+                  "label": "python -m package/train.py"
+                }
+              ],
+              "feedback": "-m nhận tên module có dấu chấm."
+            },
+            {
+              "kind": "choice",
+              "id": "metadata",
+              "label": "Khai báo project và build backend",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Chỉ ghi trong output notebook"
+                },
+                {
+                  "id": "correct",
+                  "label": "pyproject.toml"
+                }
+              ],
+              "feedback": "Packaging tools đọc pyproject."
+            },
+            {
+              "kind": "choice",
+              "id": "package",
+              "label": "Dấu hiệu của regular package",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "__init__.py"
+                },
+                {
+                  "id": "wrong",
+                  "label": "main.ipynb"
+                }
+              ],
+              "feedback": "Package chuẩn có thể có file khởi tạo rỗng."
+            }
+          ]
+        },
+        {
+          "id": "modules.tool.b",
+          "context": "Khai báo dependency của project.",
+          "solution": "Dùng -m cho module. __init__.py đánh dấu regular package. pyproject.toml mô tả cấu hình project.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "module",
+              "label": "Chạy package.train",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "python -m package/train.py"
+                },
+                {
+                  "id": "correct",
+                  "label": "python -m package.train"
+                }
+              ],
+              "feedback": "-m nhận tên module có dấu chấm."
+            },
+            {
+              "kind": "choice",
+              "id": "metadata",
+              "label": "Khai báo project và build backend",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "pyproject.toml"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Chỉ ghi trong output notebook"
+                }
+              ],
+              "feedback": "Packaging tools đọc pyproject."
+            },
+            {
+              "kind": "choice",
+              "id": "package",
+              "label": "Dấu hiệu của regular package",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "main.ipynb"
+                },
+                {
+                  "id": "correct",
+                  "label": "__init__.py"
+                }
+              ],
+              "feedback": "Package chuẩn có thể có file khởi tạo rỗng."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "modules.bug.variants",
+      "fixtureRef": "modules.bug.fixtures",
+      "variants": [
+        {
+          "id": "modules.bug.a",
+          "context": "Mở notebook từ thư mục khác làm mất tệp.",
+          "solution": "Nhận đường dẫn từ cấu hình. Đưa điều phối vào main và chỉ gọi từ entry point.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "path",
+              "label": "Tệp input phụ thuộc cwd",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Nhận path rõ qua tham số"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Chèn thêm ../ theo môi trường"
+                }
+              ],
+              "feedback": "Hợp đồng không phụ thuộc thư mục bất kỳ."
+            },
+            {
+              "kind": "choice",
+              "id": "import",
+              "label": "Tránh fit khi import train",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Fit ở top-level rồi mock toàn module"
+                },
+                {
+                  "id": "correct",
+                  "label": "Tách main và bảo vệ entry point"
+                }
+              ],
+              "feedback": "Import module chỉ nên định nghĩa API."
+            }
+          ]
+        },
+        {
+          "id": "modules.bug.b",
+          "context": "Chạy import train vô tình fit model.",
+          "solution": "Nhận đường dẫn từ cấu hình. Đưa điều phối vào main và chỉ gọi từ entry point.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "path",
+              "label": "Tệp input phụ thuộc cwd",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Chèn thêm ../ theo môi trường"
+                },
+                {
+                  "id": "correct",
+                  "label": "Nhận path rõ qua tham số"
+                }
+              ],
+              "feedback": "Hợp đồng không phụ thuộc thư mục bất kỳ."
+            },
+            {
+              "kind": "choice",
+              "id": "import",
+              "label": "Tránh fit khi import train",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Tách main và bảo vệ entry point"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Fit ở top-level rồi mock toàn module"
+                }
+              ],
+              "feedback": "Import module chỉ nên định nghĩa API."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "modules.practice.variants",
+      "fixtureRef": "modules.practice.fixtures",
+      "variants": [
+        {
+          "id": "modules.practice.a",
+          "context": "Refactor batch có số không hợp lệ.",
+          "solution": "Chia bốn hàm, bảo toàn kết quả hợp lệ và lọc hàng sai.",
+          "fields": [],
+          "exercise": {
+            "kind": "code",
+            "lab": {
+              "kind": "code",
+              "id": "module.boundaries.0",
+              "title": "Refactor luồng notebook thành bốn hàm",
+              "description": "Viết load_rows(path), build_features(rows), train(features, threshold), evaluate(features,predictions). Input data.json có rows [backlog, priority] dạng chuỗi và threshold. Chỉ dùng hàng parse được với backlog >=0, priority 0..2. Feature = backlog + 2×priority. train áp threshold để tạo 0/1. evaluate trả accepted và review. Bản local đặt từng phần vào module thật.",
+              "language": "python",
+              "packages": "standard",
+              "starter": "# Viết lời giải ở đây.\n",
+              "fixtures": [
+                {
+                  "id": "case.0",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"rows\":[[\"10\",\"2\"],[\"2\",\"0\"],[\"bad\",\"0\"]],\"threshold\":9}"
+                    }
+                  ],
+                  "tables": []
+                },
+                {
+                  "id": "case.1",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"rows\":[[\"-1\",\"0\"],[\"3\",\"1\"],[\"1\",\"1\"]],\"threshold\":4}"
+                    }
+                  ],
+                  "tables": []
+                }
+              ],
+              "contract": {
+                "output": "result",
+                "functions": [
+                  "load_rows",
+                  "build_features",
+                  "train",
+                  "evaluate"
+                ],
+                "vectorized": false
+              }
+            },
+            "expected": [
+              {
+                "accepted": 2,
+                "review": 1
+              },
+              {
+                "accepted": 2,
+                "review": 1
+              }
+            ],
+            "solution": "import json\nfrom pathlib import Path\n\ndef load_rows(path):\n    return json.loads(path.read_text(encoding=\"utf8\"))\n\ndef build_features(rows):\n    scores = []\n    for backlog, priority in rows:\n        try:\n            backlog, priority = int(backlog), int(priority)\n        except ValueError:\n            continue\n        if backlog >= 0 and 0 <= priority <= 2:\n            scores.append(backlog + 2 * priority)\n    return scores\n\ndef train(features, threshold):\n    return [int(score >= threshold) for score in features]\n\ndef evaluate(features, predictions):\n    return {\"accepted\": len(features), \"review\": sum(predictions)}\n\ncase = load_rows(Path(\"data.json\"))\nfeatures = build_features(case[\"rows\"])\nresult = evaluate(features, train(features, case[\"threshold\"]))\n",
+            "tolerance": 1e-8,
+            "feedback": "Đối chiếu đầu ra trên các bộ dữ liệu. Kiểm tên biến hoặc tệp, đơn vị và trường hợp biên."
+          }
+        },
+        {
+          "id": "modules.practice.b",
+          "context": "Refactor batch có priority ngoài miền.",
+          "solution": "Chia bốn hàm, bảo toàn kết quả hợp lệ và lọc hàng sai.",
+          "fields": [],
+          "exercise": {
+            "kind": "code",
+            "lab": {
+              "kind": "code",
+              "id": "module.boundaries.1",
+              "title": "Refactor luồng notebook thành bốn hàm",
+              "description": "Viết load_rows(path), build_features(rows), train(features, threshold), evaluate(features,predictions). Input data.json có rows [backlog, priority] dạng chuỗi và threshold. Chỉ dùng hàng parse được với backlog >=0, priority 0..2. Feature = backlog + 2×priority. train áp threshold để tạo 0/1. evaluate trả accepted và review. Bản local đặt từng phần vào module thật.",
+              "language": "python",
+              "packages": "standard",
+              "starter": "# Viết lời giải ở đây.\n",
+              "fixtures": [
+                {
+                  "id": "case.0",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"rows\":[[\"4\",\"2\"],[\"6\",\"1\"],[\"7\",\"3\"],[\"0\",\"0\"]],\"threshold\":8}"
+                    }
+                  ],
+                  "tables": []
+                },
+                {
+                  "id": "case.1",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"rows\":[[\"-1\",\"0\"],[\"3\",\"1\"],[\"1\",\"1\"]],\"threshold\":4}"
+                    }
+                  ],
+                  "tables": []
+                }
+              ],
+              "contract": {
+                "output": "result",
+                "functions": [
+                  "load_rows",
+                  "build_features",
+                  "train",
+                  "evaluate"
+                ],
+                "vectorized": false
+              }
+            },
+            "expected": [
+              {
+                "accepted": 3,
+                "review": 2
+              },
+              {
+                "accepted": 2,
+                "review": 1
+              }
+            ],
+            "solution": "import json\nfrom pathlib import Path\n\ndef load_rows(path):\n    return json.loads(path.read_text(encoding=\"utf8\"))\n\ndef build_features(rows):\n    scores = []\n    for backlog, priority in rows:\n        try:\n            backlog, priority = int(backlog), int(priority)\n        except ValueError:\n            continue\n        if backlog >= 0 and 0 <= priority <= 2:\n            scores.append(backlog + 2 * priority)\n    return scores\n\ndef train(features, threshold):\n    return [int(score >= threshold) for score in features]\n\ndef evaluate(features, predictions):\n    return {\"accepted\": len(features), \"review\": sum(predictions)}\n\ncase = load_rows(Path(\"data.json\"))\nfeatures = build_features(case[\"rows\"])\nresult = evaluate(features, train(features, case[\"threshold\"]))\n",
+            "tolerance": 1e-8,
+            "feedback": "Đối chiếu đầu ra trên các bộ dữ liệu. Kiểm tên biến hoặc tệp, đơn vị và trường hợp biên."
+          }
+        }
+      ]
+    }
+  ],
+  "integrity": {
+    "sha256": "f6ddd62858dac09cf352fd5f8664783c857b4bffd83b63e0b12c722a9088db1b",
+    "sizeBytes": 13475
+  }
+}

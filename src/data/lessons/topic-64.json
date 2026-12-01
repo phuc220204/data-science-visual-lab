@@ -1,0 +1,1074 @@
+{
+  "lesson": {
+    "schemaVersion": 1,
+    "id": "topic.64",
+    "topicId": 64,
+    "scope": "topic",
+    "status": "review",
+    "revision": 1,
+    "title": "Survival Analysis",
+    "objectives": [
+      {
+        "id": "survival.concept",
+        "text": "Phân biệt event với kết thúc quan sát."
+      },
+      {
+        "id": "survival.tool",
+        "text": "Chọn công cụ theo câu hỏi."
+      },
+      {
+        "id": "survival.bug",
+        "text": "Giữ assumptions và so tỷ lệ đúng."
+      },
+      {
+        "id": "survival.practice",
+        "text": "Giữ censored, xây bậc KM và giải thích median."
+      }
+    ],
+    "sourceRefs": [
+      {
+        "section": "objective",
+        "itemIndex": 0
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 0
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 1
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 2
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 3
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 4
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 5
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 6
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 0
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 1
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 0
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 0
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 1
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 2
+      },
+      {
+        "section": "doneCriteria",
+        "itemIndex": 0
+      }
+    ],
+    "sources": [
+      "survival.source1"
+    ],
+    "game": {
+      "type": "CODE_REFACTOR_LAB",
+      "language": "python",
+      "mode": "runtime",
+      "starterRef": "survival.risk.0",
+      "allowedCommandIds": [
+        "run",
+        "submit"
+      ]
+    },
+    "challenges": [
+      {
+        "id": "survival.concept",
+        "pillar": "essence",
+        "required": true,
+        "prompt": "Đọc risk set và censor",
+        "variantSetId": "survival.concept.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "survival.concept.fixtures"
+        },
+        "hints": [
+          "Đọc tình huống.",
+          "Xác định điều cần kiểm.",
+          "Đối chiếu với ví dụ trong Khám phá."
+        ]
+      },
+      {
+        "id": "survival.tool",
+        "pillar": "tooling",
+        "required": true,
+        "prompt": "Ghép KaplanMeierFitter, CoxPHFitter và log-rank",
+        "variantSetId": "survival.tool.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "survival.tool.fixtures"
+        },
+        "hints": [
+          "Đọc tình huống.",
+          "Xác định điều cần kiểm.",
+          "Đối chiếu với ví dụ trong Khám phá."
+        ]
+      },
+      {
+        "id": "survival.bug",
+        "pillar": "pitfall",
+        "required": true,
+        "prompt": "Sửa bỏ censored và đọc hazard sai",
+        "variantSetId": "survival.bug.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "survival.bug.fixtures"
+        },
+        "hints": [
+          "Đọc tình huống.",
+          "Xác định điều cần kiểm.",
+          "Đối chiếu với ví dụ trong Khám phá."
+        ]
+      },
+      {
+        "id": "survival.practice",
+        "pillar": "practice",
+        "required": true,
+        "prompt": "Ước lượng survival và median theo nhóm",
+        "variantSetId": "survival.practice.variants",
+        "validator": {
+          "id": "runtime.code",
+          "version": 1,
+          "fixtureRef": "survival.practice.fixtures"
+        },
+        "hints": [
+          "Đọc tên cột và hợp đồng đầu ra.",
+          "Chạy thử với fixture đang mở.",
+          "Kiểm trường hợp biên trước khi nộp."
+        ]
+      }
+    ],
+    "coverage": [
+      {
+        "section": "objective",
+        "itemIndex": 0,
+        "competencyId": "survival.practice",
+        "challengeIds": [
+          "survival.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 0,
+        "competencyId": "survival.concept",
+        "challengeIds": [
+          "survival.concept",
+          "survival.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 1,
+        "competencyId": "survival.concept",
+        "challengeIds": [
+          "survival.concept",
+          "survival.bug",
+          "survival.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 2,
+        "competencyId": "survival.concept",
+        "challengeIds": [
+          "survival.concept",
+          "survival.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 3,
+        "competencyId": "survival.bug",
+        "challengeIds": [
+          "survival.bug"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 4,
+        "competencyId": "survival.tool",
+        "challengeIds": [
+          "survival.tool",
+          "survival.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 5,
+        "competencyId": "survival.tool",
+        "challengeIds": [
+          "survival.tool"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 6,
+        "competencyId": "survival.tool",
+        "challengeIds": [
+          "survival.tool",
+          "survival.bug"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 0,
+        "competencyId": "survival.tool",
+        "challengeIds": [
+          "survival.tool",
+          "survival.practice"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 1,
+        "competencyId": "survival.tool",
+        "challengeIds": [
+          "survival.tool"
+        ]
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 0,
+        "competencyId": "survival.practice",
+        "challengeIds": [
+          "survival.practice"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 0,
+        "competencyId": "survival.concept",
+        "challengeIds": [
+          "survival.concept",
+          "survival.bug"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 1,
+        "competencyId": "survival.bug",
+        "challengeIds": [
+          "survival.bug"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 2,
+        "competencyId": "survival.bug",
+        "challengeIds": [
+          "survival.bug"
+        ]
+      },
+      {
+        "section": "doneCriteria",
+        "itemIndex": 0,
+        "competencyId": "survival.practice",
+        "challengeIds": [
+          "survival.practice"
+        ]
+      }
+    ],
+    "passPolicy": {
+      "requiredPillars": [
+        "essence",
+        "tooling",
+        "pitfall",
+        "practice"
+      ]
+    }
+  },
+  "labs": [
+    {
+      "kind": "decision",
+      "id": "survival.risk.0",
+      "title": "Đọc censor và risk set",
+      "description": "Thời điểm cuối quan sát có thể đến trước churn. Chọn cách đếm và đọc hazard.",
+      "stages": [
+        {
+          "id": "censor",
+          "label": "Khách còn hoạt động khi dừng đo",
+          "options": [
+            {
+              "id": "a",
+              "label": "Right-censored và ở risk set đến ngày cuối",
+              "note": "Có thông tin đã sống tới mốc censor."
+            },
+            {
+              "id": "b",
+              "label": "Xóa khỏi toàn bộ mẫu",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "ratio",
+          "label": "Hazard ratio = 2 dưới Cox PH",
+          "options": [
+            {
+              "id": "a",
+              "label": "Xác suất churn tăng chính xác gấp đôi mọi kỳ",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "b",
+              "label": "Tỷ lệ hazard tức thời giữa nhóm theo giả định",
+              "note": "Hazard ratio khác probability ratio."
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "kind": "table",
+        "columns": [
+          "Nhóm",
+          "Ngày quan sát",
+          "Event"
+        ],
+        "rows": [
+          [
+            "A",
+            1,
+            1
+          ],
+          [
+            "A",
+            4,
+            0
+          ],
+          [
+            "A",
+            3,
+            1
+          ],
+          [
+            "A",
+            5,
+            0
+          ],
+          [
+            "B",
+            2,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "decision",
+      "id": "survival.risk.1",
+      "title": "Đọc censor và risk set",
+      "description": "Thời điểm cuối quan sát có thể đến trước churn. Chọn cách đếm và đọc hazard.",
+      "stages": [
+        {
+          "id": "censor",
+          "label": "Khách còn hoạt động khi dừng đo",
+          "options": [
+            {
+              "id": "a",
+              "label": "Right-censored và ở risk set đến ngày cuối",
+              "note": "Có thông tin đã sống tới mốc censor."
+            },
+            {
+              "id": "b",
+              "label": "Xóa khỏi toàn bộ mẫu",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "ratio",
+          "label": "Hazard ratio = 2 dưới Cox PH",
+          "options": [
+            {
+              "id": "a",
+              "label": "Xác suất churn tăng chính xác gấp đôi mọi kỳ",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "b",
+              "label": "Tỷ lệ hazard tức thời giữa nhóm theo giả định",
+              "note": "Hazard ratio khác probability ratio."
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "kind": "table",
+        "columns": [
+          "Nhóm",
+          "Ngày quan sát",
+          "Event"
+        ],
+        "rows": [
+          [
+            "A",
+            4,
+            1
+          ],
+          [
+            "A",
+            4,
+            0
+          ],
+          [
+            "A",
+            8,
+            1
+          ],
+          [
+            "A",
+            9,
+            0
+          ],
+          [
+            "B",
+            3,
+            1
+          ]
+        ]
+      }
+    }
+  ],
+  "guide": {
+    "intro": "Dữ liệu churn nhiều khách chưa có event. Ước lượng survival theo nhóm giữ các khách right-censored.",
+    "next": "Thử tình huống trong Khám phá, rồi áp dụng trên dữ liệu mới ở Thực hành.",
+    "methods": [
+      {
+        "label": "Time-to-event và censor",
+        "description": "Thời lượng tính từ mốc bắt đầu tới event hay lần quan sát cuối. Right-censor nói event chưa quan sát trước mốc đó. Cần giả định censoring phù hợp."
+      },
+      {
+        "label": "Survival và hazard",
+        "description": "Survival S(t) là xác suất chưa có event tới t. Hazard là tốc độ tức thời có điều kiện vẫn ở risk. Kaplan–Meier nhân 1−d/n qua event times."
+      },
+      {
+        "label": "So hai nhóm",
+        "description": "Log-rank so đường survival dưới giả định phù hợp. CoxPH dùng hazard ratio và giả định proportional hazards. Kiểm PH và covariates trước diễn giải."
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "survival.source1",
+      "publisher": "lifelines",
+      "title": "Estimating univariate models",
+      "url": "https://lifelines.readthedocs.io/en/latest/Survival%20analysis%20with%20lifelines.html",
+      "purpose": "Đối chiếu Kaplan–Meier với censoring.",
+      "versionScope": "Tài liệu tham chiếu",
+      "retrievedOn": "2026-11-26",
+      "topicIds": [
+        64
+      ],
+      "licenseStatus": "reference_link_only_no_copied_assets",
+      "attribution": "lifelines",
+      "notes": "Đọc sâu tùy chọn."
+    }
+  ],
+  "variantSets": [
+    {
+      "id": "survival.concept.variants",
+      "fixtureRef": "survival.concept.fixtures",
+      "variants": [
+        {
+          "id": "survival.concept.a",
+          "context": "Churn quan sát ngày 5.",
+          "solution": "Censor giữ thông tin sống tới ngày cuối; event làm survival giảm.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "risk",
+              "label": "Right-censored day 5 góp vào risk khi nào?",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Tới ngày 5"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Không góp vào risk"
+                }
+              ],
+              "feedback": "Dữ liệu đã chứng minh chưa event trước mốc."
+            },
+            {
+              "kind": "choice",
+              "id": "drop",
+              "label": "Điều gì làm KM nhảy xuống?",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Chỉ censor"
+                },
+                {
+                  "id": "correct",
+                  "label": "Event quan sát"
+                }
+              ],
+              "feedback": "Censor đổi risk set sau đó."
+            }
+          ]
+        },
+        {
+          "id": "survival.concept.b",
+          "context": "Hết quan sát ngày 5 mà chưa churn.",
+          "solution": "Censor giữ thông tin sống tới ngày cuối; event làm survival giảm.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "risk",
+              "label": "Right-censored day 5 góp vào risk khi nào?",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Không góp vào risk"
+                },
+                {
+                  "id": "correct",
+                  "label": "Tới ngày 5"
+                }
+              ],
+              "feedback": "Dữ liệu đã chứng minh chưa event trước mốc."
+            },
+            {
+              "kind": "choice",
+              "id": "drop",
+              "label": "Điều gì làm KM nhảy xuống?",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Event quan sát"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Chỉ censor"
+                }
+              ],
+              "feedback": "Censor đổi risk set sau đó."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "survival.tool.variants",
+      "fixtureRef": "survival.tool.fixtures",
+      "variants": [
+        {
+          "id": "survival.tool.a",
+          "context": "Cần đường S(t).",
+          "solution": "Kaplan–Meier cho S(t). CoxPHFitter ước lượng hazard ratio có điều kiện.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "km",
+              "label": "Vẽ S(t) từ thời lượng và event",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "KaplanMeierFitter"
+                },
+                {
+                  "id": "wrong",
+                  "label": "DummyRegressor"
+                }
+              ],
+              "feedback": "KM dùng censoring."
+            },
+            {
+              "kind": "choice",
+              "id": "cox",
+              "label": "Ước lượng hazard ratio theo covariates",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Median giản lược"
+                },
+                {
+                  "id": "correct",
+                  "label": "CoxPHFitter và kiểm PH"
+                }
+              ],
+              "feedback": "Cox mô hình hazard."
+            }
+          ]
+        },
+        {
+          "id": "survival.tool.b",
+          "context": "Cần so hazard có điều chỉnh.",
+          "solution": "Kaplan–Meier cho S(t). CoxPHFitter ước lượng hazard ratio có điều kiện.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "km",
+              "label": "Vẽ S(t) từ thời lượng và event",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "DummyRegressor"
+                },
+                {
+                  "id": "correct",
+                  "label": "KaplanMeierFitter"
+                }
+              ],
+              "feedback": "KM dùng censoring."
+            },
+            {
+              "kind": "choice",
+              "id": "cox",
+              "label": "Ước lượng hazard ratio theo covariates",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "CoxPHFitter và kiểm PH"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Median giản lược"
+                }
+              ],
+              "feedback": "Cox mô hình hazard."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "survival.bug.variants",
+      "fixtureRef": "survival.bug.fixtures",
+      "variants": [
+        {
+          "id": "survival.bug.a",
+          "context": "Báo cáo xóa khách chưa churn.",
+          "solution": "Giữ censor. Kiểm PH và tránh đọc HR như tỷ lệ xác suất.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "discard",
+              "label": "Khách chưa churn đến ngày cuối",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Giữ right-censored"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Xóa như bản ghi lỗi"
+                }
+              ],
+              "feedback": "Censor là thông tin hợp lệ."
+            },
+            {
+              "kind": "choice",
+              "id": "assumptions",
+              "label": "Khi hazard ratio thay theo thời gian",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Báo HR không điều kiện"
+                },
+                {
+                  "id": "correct",
+                  "label": "Kiểm PH và cân mô hình phù hợp"
+                }
+              ],
+              "feedback": "PH đòi tỷ lệ hazard tương đối ổn định."
+            }
+          ]
+        },
+        {
+          "id": "survival.bug.b",
+          "context": "Cox PH không được kiểm.",
+          "solution": "Giữ censor. Kiểm PH và tránh đọc HR như tỷ lệ xác suất.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "discard",
+              "label": "Khách chưa churn đến ngày cuối",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Xóa như bản ghi lỗi"
+                },
+                {
+                  "id": "correct",
+                  "label": "Giữ right-censored"
+                }
+              ],
+              "feedback": "Censor là thông tin hợp lệ."
+            },
+            {
+              "kind": "choice",
+              "id": "assumptions",
+              "label": "Khi hazard ratio thay theo thời gian",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Kiểm PH và cân mô hình phù hợp"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Báo HR không điều kiện"
+                }
+              ],
+              "feedback": "PH đòi tỷ lệ hazard tương đối ổn định."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "survival.practice.variants",
+      "fixtureRef": "survival.practice.fixtures",
+      "variants": [
+        {
+          "id": "survival.practice.a",
+          "context": "Nhóm A/B có event ở các ngày khác.",
+          "solution": "Tính risk trước mỗi mốc và giữ median chưa đạt là null.",
+          "fields": [],
+          "exercise": {
+            "kind": "code",
+            "lab": {
+              "kind": "code",
+              "id": "survival.km.0",
+              "title": "Tính bậc Kaplan–Meier theo segment",
+              "description": "Viết survival(case). Rows [group,duration,event] (event=0 right-censored). Với mỗi mốc gồm event và censor, risk đếm duration>=time. event trước censor tại cùng mốc. Cập nhật S nhân 1−events/risk. Trả group->{steps:[[time,risk,events,censored,S]],median:thời điểm đầu S<=.5 hoặc null}. Gói local đối chiếu lifelines.",
+              "language": "python",
+              "packages": "standard",
+              "starter": "# Viết lời giải ở đây.\n",
+              "fixtures": [
+                {
+                  "id": "case.0",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"rows\":[[\"A\",1,1],[\"A\",4,0],[\"A\",3,1],[\"A\",5,0],[\"B\",2,1],[\"B\",3,0],[\"B\",5,1],[\"B\",5,0]]}"
+                    }
+                  ],
+                  "tables": []
+                },
+                {
+                  "id": "case.1",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"rows\":[[\"A\",2,0],[\"A\",5,0],[\"B\",1,1],[\"B\",1,0],[\"B\",3,1]]}"
+                    }
+                  ],
+                  "tables": []
+                }
+              ],
+              "contract": {
+                "output": "result",
+                "functions": [
+                  "survival"
+                ],
+                "vectorized": false
+              }
+            },
+            "expected": [
+              {
+                "A": {
+                  "steps": [
+                    [
+                      1,
+                      4,
+                      1,
+                      0,
+                      0.75
+                    ],
+                    [
+                      3,
+                      3,
+                      1,
+                      0,
+                      0.5
+                    ],
+                    [
+                      4,
+                      2,
+                      0,
+                      1,
+                      0.5
+                    ],
+                    [
+                      5,
+                      1,
+                      0,
+                      1,
+                      0.5
+                    ]
+                  ],
+                  "median": 3
+                },
+                "B": {
+                  "steps": [
+                    [
+                      2,
+                      4,
+                      1,
+                      0,
+                      0.75
+                    ],
+                    [
+                      3,
+                      3,
+                      0,
+                      1,
+                      0.75
+                    ],
+                    [
+                      5,
+                      2,
+                      1,
+                      1,
+                      0.375
+                    ]
+                  ],
+                  "median": 5
+                }
+              },
+              {
+                "A": {
+                  "steps": [
+                    [
+                      2,
+                      2,
+                      0,
+                      1,
+                      1
+                    ],
+                    [
+                      5,
+                      1,
+                      0,
+                      1,
+                      1
+                    ]
+                  ],
+                  "median": null
+                },
+                "B": {
+                  "steps": [
+                    [
+                      1,
+                      3,
+                      1,
+                      1,
+                      0.6666666666666667
+                    ],
+                    [
+                      3,
+                      1,
+                      1,
+                      0,
+                      0
+                    ]
+                  ],
+                  "median": 3
+                }
+              }
+            ],
+            "solution": "import json\nfrom pathlib import Path\nfrom collections import defaultdict\n\ndef survival(case):\n    groups=defaultdict(list)\n    for key,duration,event in case[\"rows\"]:\n        groups[key].append((duration,event))\n    result={}\n    for key,entries in groups.items():\n        s=1.0\n        steps=[]\n        median=None\n        for time in sorted({duration for duration,_ in entries}):\n            risk=sum(duration>=time for duration,_ in entries)\n            events=sum(duration==time and event==1 for duration,event in entries)\n            censored=sum(duration==time and event==0 for duration,event in entries)\n            s*=1-events/risk\n            if median is None and s<=0.5:\n                median=time\n            steps.append([time,risk,events,censored,s])\n        result[key]={\"steps\":steps,\"median\":median}\n    return result\nresult=survival(json.loads(Path(\"data.json\").read_text(encoding=\"utf8\")))\n",
+            "tolerance": 0.000001,
+            "feedback": "Đối chiếu đầu ra trên các bộ dữ liệu. Kiểm tên biến hoặc tệp, đơn vị và trường hợp biên."
+          }
+        },
+        {
+          "id": "survival.practice.b",
+          "context": "Nhóm A/B có censor đồng thời với event.",
+          "solution": "Tính risk trước mỗi mốc và giữ median chưa đạt là null.",
+          "fields": [],
+          "exercise": {
+            "kind": "code",
+            "lab": {
+              "kind": "code",
+              "id": "survival.km.1",
+              "title": "Tính bậc Kaplan–Meier theo segment",
+              "description": "Viết survival(case). Rows [group,duration,event] (event=0 right-censored). Với mỗi mốc gồm event và censor, risk đếm duration>=time. event trước censor tại cùng mốc. Cập nhật S nhân 1−events/risk. Trả group->{steps:[[time,risk,events,censored,S]],median:thời điểm đầu S<=.5 hoặc null}. Gói local đối chiếu lifelines.",
+              "language": "python",
+              "packages": "standard",
+              "starter": "# Viết lời giải ở đây.\n",
+              "fixtures": [
+                {
+                  "id": "case.0",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"rows\":[[\"A\",4,1],[\"A\",4,0],[\"A\",8,1],[\"A\",9,0],[\"B\",3,1],[\"B\",6,0],[\"B\",8,1],[\"B\",8,0]]}"
+                    }
+                  ],
+                  "tables": []
+                },
+                {
+                  "id": "case.1",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"rows\":[[\"A\",2,0],[\"A\",5,0],[\"B\",1,1],[\"B\",1,0],[\"B\",3,1]]}"
+                    }
+                  ],
+                  "tables": []
+                }
+              ],
+              "contract": {
+                "output": "result",
+                "functions": [
+                  "survival"
+                ],
+                "vectorized": false
+              }
+            },
+            "expected": [
+              {
+                "A": {
+                  "steps": [
+                    [
+                      4,
+                      4,
+                      1,
+                      1,
+                      0.75
+                    ],
+                    [
+                      8,
+                      2,
+                      1,
+                      0,
+                      0.375
+                    ],
+                    [
+                      9,
+                      1,
+                      0,
+                      1,
+                      0.375
+                    ]
+                  ],
+                  "median": 8
+                },
+                "B": {
+                  "steps": [
+                    [
+                      3,
+                      4,
+                      1,
+                      0,
+                      0.75
+                    ],
+                    [
+                      6,
+                      3,
+                      0,
+                      1,
+                      0.75
+                    ],
+                    [
+                      8,
+                      2,
+                      1,
+                      1,
+                      0.375
+                    ]
+                  ],
+                  "median": 8
+                }
+              },
+              {
+                "A": {
+                  "steps": [
+                    [
+                      2,
+                      2,
+                      0,
+                      1,
+                      1
+                    ],
+                    [
+                      5,
+                      1,
+                      0,
+                      1,
+                      1
+                    ]
+                  ],
+                  "median": null
+                },
+                "B": {
+                  "steps": [
+                    [
+                      1,
+                      3,
+                      1,
+                      1,
+                      0.6666666666666667
+                    ],
+                    [
+                      3,
+                      1,
+                      1,
+                      0,
+                      0
+                    ]
+                  ],
+                  "median": 3
+                }
+              }
+            ],
+            "solution": "import json\nfrom pathlib import Path\nfrom collections import defaultdict\n\ndef survival(case):\n    groups=defaultdict(list)\n    for key,duration,event in case[\"rows\"]:\n        groups[key].append((duration,event))\n    result={}\n    for key,entries in groups.items():\n        s=1.0\n        steps=[]\n        median=None\n        for time in sorted({duration for duration,_ in entries}):\n            risk=sum(duration>=time for duration,_ in entries)\n            events=sum(duration==time and event==1 for duration,event in entries)\n            censored=sum(duration==time and event==0 for duration,event in entries)\n            s*=1-events/risk\n            if median is None and s<=0.5:\n                median=time\n            steps.append([time,risk,events,censored,s])\n        result[key]={\"steps\":steps,\"median\":median}\n    return result\nresult=survival(json.loads(Path(\"data.json\").read_text(encoding=\"utf8\")))\n",
+            "tolerance": 0.000001,
+            "feedback": "Đối chiếu đầu ra trên các bộ dữ liệu. Kiểm tên biến hoặc tệp, đơn vị và trường hợp biên."
+          }
+        }
+      ]
+    }
+  ],
+  "integrity": {
+    "sha256": "c1f014b21dcb993cd0b4b45e4a99b40f65c25ade9a3f445e82d949ae4728fecb",
+    "sizeBytes": 11805
+  }
+}

@@ -1,0 +1,1080 @@
+{
+  "lesson": {
+    "schemaVersion": 1,
+    "id": "topic.24",
+    "topicId": 24,
+    "scope": "topic",
+    "status": "review",
+    "revision": 1,
+    "title": "Unsupervised Learning",
+    "objectives": [
+      {
+        "id": "segments.concept",
+        "text": "Ghép mục tiêu với ba họ clustering."
+      },
+      {
+        "id": "segments.tool",
+        "text": "Phân biệt input, labels và tham số đặc thù."
+      },
+      {
+        "id": "segments.bug",
+        "text": "Cân scale, độ ổn định và hành động."
+      },
+      {
+        "id": "segments.practice",
+        "text": "Chạy K-Means, hierarchical và DBSCAN, mô tả nhóm ở đơn vị gốc."
+      }
+    ],
+    "sourceRefs": [
+      {
+        "section": "objective",
+        "itemIndex": 0
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 0
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 1
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 2
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 3
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 4
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 5
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 0
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 1
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 0
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 0
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 1
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 2
+      },
+      {
+        "section": "doneCriteria",
+        "itemIndex": 0
+      }
+    ],
+    "sources": [
+      "segments.source1"
+    ],
+    "game": {
+      "type": "CODE_REFACTOR_LAB",
+      "language": "python",
+      "mode": "runtime",
+      "starterRef": "segments.profile.0",
+      "allowedCommandIds": [
+        "run",
+        "submit"
+      ]
+    },
+    "challenges": [
+      {
+        "id": "segments.concept",
+        "pillar": "essence",
+        "required": true,
+        "prompt": "Phân biệt centroid, linkage và density",
+        "variantSetId": "segments.concept.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "segments.concept.fixtures"
+        },
+        "hints": [
+          "Đọc tình huống.",
+          "Xác định điều cần kiểm.",
+          "Đối chiếu với ví dụ trong Khám phá."
+        ]
+      },
+      {
+        "id": "segments.tool",
+        "pillar": "tooling",
+        "required": true,
+        "prompt": "Chọn tham số và phép đo silhouette",
+        "variantSetId": "segments.tool.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "segments.tool.fixtures"
+        },
+        "hints": [
+          "Đọc tình huống.",
+          "Xác định điều cần kiểm.",
+          "Đối chiếu với ví dụ trong Khám phá."
+        ]
+      },
+      {
+        "id": "segments.bug",
+        "pillar": "pitfall",
+        "required": true,
+        "prompt": "Sửa chọn cụm đẹp nhưng thiếu ý nghĩa",
+        "variantSetId": "segments.bug.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "segments.bug.fixtures"
+        },
+        "hints": [
+          "Đọc tình huống.",
+          "Xác định điều cần kiểm.",
+          "Đối chiếu với ví dụ trong Khám phá."
+        ]
+      },
+      {
+        "id": "segments.practice",
+        "pillar": "practice",
+        "required": true,
+        "prompt": "So k và viết profile cụm",
+        "variantSetId": "segments.practice.variants",
+        "validator": {
+          "id": "runtime.code",
+          "version": 1,
+          "fixtureRef": "segments.practice.fixtures"
+        },
+        "hints": [
+          "Đọc tên cột và hợp đồng đầu ra.",
+          "Chạy thử với fixture đang mở.",
+          "Kiểm trường hợp biên trước khi nộp."
+        ]
+      }
+    ],
+    "coverage": [
+      {
+        "section": "objective",
+        "itemIndex": 0,
+        "competencyId": "segments.practice",
+        "challengeIds": [
+          "segments.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 0,
+        "competencyId": "segments.concept",
+        "challengeIds": [
+          "segments.concept"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 1,
+        "competencyId": "segments.concept",
+        "challengeIds": [
+          "segments.concept",
+          "segments.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 2,
+        "competencyId": "segments.concept",
+        "challengeIds": [
+          "segments.concept",
+          "segments.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 3,
+        "competencyId": "segments.concept",
+        "challengeIds": [
+          "segments.concept",
+          "segments.tool",
+          "segments.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 4,
+        "competencyId": "segments.bug",
+        "challengeIds": [
+          "segments.bug",
+          "segments.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 5,
+        "competencyId": "segments.tool",
+        "challengeIds": [
+          "segments.tool",
+          "segments.bug",
+          "segments.practice"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 0,
+        "competencyId": "segments.concept",
+        "challengeIds": [
+          "segments.concept",
+          "segments.practice"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 1,
+        "competencyId": "segments.tool",
+        "challengeIds": [
+          "segments.tool",
+          "segments.practice"
+        ]
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 0,
+        "competencyId": "segments.practice",
+        "challengeIds": [
+          "segments.practice"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 0,
+        "competencyId": "segments.bug",
+        "challengeIds": [
+          "segments.bug"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 1,
+        "competencyId": "segments.bug",
+        "challengeIds": [
+          "segments.bug",
+          "segments.practice"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 2,
+        "competencyId": "segments.bug",
+        "challengeIds": [
+          "segments.bug",
+          "segments.practice"
+        ]
+      },
+      {
+        "section": "doneCriteria",
+        "itemIndex": 0,
+        "competencyId": "segments.practice",
+        "challengeIds": [
+          "segments.practice"
+        ]
+      }
+    ],
+    "passPolicy": {
+      "requiredPillars": [
+        "essence",
+        "tooling",
+        "pitfall",
+        "practice"
+      ]
+    }
+  },
+  "labs": [
+    {
+      "kind": "decision",
+      "id": "segments.profile.0",
+      "title": "Từ cụm tới hành động",
+      "description": "So silhouette và khả năng triển khai hành động theo profile.",
+      "stages": [
+        {
+          "id": "scaling",
+          "label": "Hai cột khác đơn vị",
+          "options": [
+            {
+              "id": "a",
+              "label": "Scale trước thuật toán khoảng cách",
+              "note": "Scaling thay đổi cách tính gần/xa."
+            },
+            {
+              "id": "b",
+              "label": "Để chi tiêu có đơn vị lớn lấn số lượt",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "fit",
+          "label": "Chọn số cụm",
+          "options": [
+            {
+              "id": "a",
+              "label": "Chọn khuỷu elbow rồi dừng",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "b",
+              "label": "So silhouette, stability, kích thước và mục đích",
+              "note": "Inertia giảm khi tăng k. Profile và action cần đánh giá thêm."
+            }
+          ]
+        },
+        {
+          "id": "density",
+          "label": "Một số điểm thưa tách khỏi cụm",
+          "options": [
+            {
+              "id": "a",
+              "label": "Kiểm DBSCAN và nhãn noise theo eps/min_samples",
+              "note": "Độ dày có thể gom vùng và giữ noise ngoài cụm."
+            },
+            {
+              "id": "b",
+              "label": "Ép mọi điểm thành cụm hành động",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "kind": "table",
+        "columns": [
+          "k",
+          "Silhouette",
+          "Cụm nhỏ nhất",
+          "Hành động"
+        ],
+        "rows": [
+          [
+            2,
+            0.48,
+            39,
+            "Hai nhóm cùng ưu đãi"
+          ],
+          [
+            3,
+            0.58,
+            14,
+            "Tách nhóm mua nhiều"
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "decision",
+      "id": "segments.profile.1",
+      "title": "Từ cụm tới hành động",
+      "description": "So silhouette và khả năng triển khai hành động theo profile.",
+      "stages": [
+        {
+          "id": "scaling",
+          "label": "Hai cột khác đơn vị",
+          "options": [
+            {
+              "id": "a",
+              "label": "Scale trước thuật toán khoảng cách",
+              "note": "Scaling thay đổi cách tính gần/xa."
+            },
+            {
+              "id": "b",
+              "label": "Để chi tiêu có đơn vị lớn lấn số lượt",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "fit",
+          "label": "Chọn số cụm",
+          "options": [
+            {
+              "id": "a",
+              "label": "Chọn khuỷu elbow rồi dừng",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "b",
+              "label": "So silhouette, stability, kích thước và mục đích",
+              "note": "Inertia giảm khi tăng k. Profile và action cần đánh giá thêm."
+            }
+          ]
+        },
+        {
+          "id": "density",
+          "label": "Một số điểm thưa tách khỏi cụm",
+          "options": [
+            {
+              "id": "a",
+              "label": "Kiểm DBSCAN và nhãn noise theo eps/min_samples",
+              "note": "Độ dày có thể gom vùng và giữ noise ngoài cụm."
+            },
+            {
+              "id": "b",
+              "label": "Ép mọi điểm thành cụm hành động",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "kind": "table",
+        "columns": [
+          "k",
+          "Silhouette",
+          "Cụm nhỏ nhất",
+          "Hành động"
+        ],
+        "rows": [
+          [
+            2,
+            0.53,
+            42,
+            "Có thể chia theo hai hướng"
+          ],
+          [
+            3,
+            0.56,
+            3,
+            "Nhóm quá nhỏ để chạy"
+          ]
+        ]
+      }
+    }
+  ],
+  "guide": {
+    "intro": "Các cụm phụ thuộc thang đo và khoảng cách. Đo độ tách cụm, rồi đọc profile để biết nhóm có dùng được cho hành động hay không.",
+    "next": "So các lựa chọn k trong Khám phá rồi fit ba họ thuật toán.",
+    "methods": [
+      {
+        "label": "Centroid và thang đo",
+        "description": "K-Means gán điểm gần centroid, dịch centroid để giảm tổng bình phương khoảng cách (inertia). Đặc trưng có đơn vị lớn dễ áp đảo nếu chưa scale."
+      },
+      {
+        "label": "Linkage và mật độ",
+        "description": "Hierarchical clustering gộp các cụm theo linkage và có thể biểu diễn bởi cây. DBSCAN dùng eps và min_samples để nhận vùng dày. Điểm có nhãn −1 là noise."
+      },
+      {
+        "label": "Chọn k và đọc profile",
+        "description": "Silhouette so khoảng cách nội cụm và cụm gần nhất. Elbow tóm mức giảm inertia. Kiểm độ ổn định cùng quy mô cụm, rồi đọc mean/trung vị thước đo gốc để gắn hành động."
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "segments.source1",
+      "publisher": "scikit-learn",
+      "title": "Clustering",
+      "url": "https://scikit-learn.org/stable/modules/clustering.html",
+      "purpose": "Đối chiếu API và giả định của phương pháp.",
+      "versionScope": "Tài liệu tham chiếu",
+      "retrievedOn": "2026-11-26",
+      "topicIds": [
+        24
+      ],
+      "licenseStatus": "reference_link_only_no_copied_assets",
+      "attribution": "scikit-learn",
+      "notes": "Đọc sâu tùy chọn."
+    }
+  ],
+  "variantSets": [
+    {
+      "id": "segments.concept.variants",
+      "fixtureRef": "segments.concept.fixtures",
+      "variants": [
+        {
+          "id": "segments.concept.a",
+          "context": "Cụm tròn có scale tương tự.",
+          "solution": "K-Means tối ưu inertia. Hierarchical dùng linkage. DBSCAN có thể nhận noise.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "centroid",
+              "label": "Thuật toán cập nhật centroid",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "K-Means"
+                },
+                {
+                  "id": "wrong",
+                  "label": "DBSCAN"
+                }
+              ],
+              "feedback": "Centroid là đại diện dùng trong mục tiêu K-Means."
+            },
+            {
+              "kind": "choice",
+              "id": "noise",
+              "label": "Thuật toán có nhãn noise theo mật độ",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "AgglomerativeClustering mặc định"
+                },
+                {
+                  "id": "correct",
+                  "label": "DBSCAN"
+                }
+              ],
+              "feedback": "DBSCAN tách điểm ngoài vùng mật độ."
+            },
+            {
+              "kind": "choice",
+              "id": "linkage",
+              "label": "Ghép cụm dựa trên liên kết",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "AgglomerativeClustering"
+                },
+                {
+                  "id": "wrong",
+                  "label": "DummyClassifier"
+                }
+              ],
+              "feedback": "Linkage quy định tiêu chí gộp."
+            }
+          ]
+        },
+        {
+          "id": "segments.concept.b",
+          "context": "Nhiều điểm nằm ngoài vùng mật độ.",
+          "solution": "K-Means tối ưu inertia. Hierarchical dùng linkage. DBSCAN có thể nhận noise.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "centroid",
+              "label": "Thuật toán cập nhật centroid",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "DBSCAN"
+                },
+                {
+                  "id": "correct",
+                  "label": "K-Means"
+                }
+              ],
+              "feedback": "Centroid là đại diện dùng trong mục tiêu K-Means."
+            },
+            {
+              "kind": "choice",
+              "id": "noise",
+              "label": "Thuật toán có nhãn noise theo mật độ",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "DBSCAN"
+                },
+                {
+                  "id": "wrong",
+                  "label": "AgglomerativeClustering mặc định"
+                }
+              ],
+              "feedback": "DBSCAN tách điểm ngoài vùng mật độ."
+            },
+            {
+              "kind": "choice",
+              "id": "linkage",
+              "label": "Ghép cụm dựa trên liên kết",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "DummyClassifier"
+                },
+                {
+                  "id": "correct",
+                  "label": "AgglomerativeClustering"
+                }
+              ],
+              "feedback": "Linkage quy định tiêu chí gộp."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "segments.tool.variants",
+      "fixtureRef": "segments.tool.fixtures",
+      "variants": [
+        {
+          "id": "segments.tool.a",
+          "context": "Có nhãn cụm suy ra từ k=3.",
+          "solution": "silhouette_score dùng x đã scale và nhãn cụm. eps thay bán kính DBSCAN.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "metric",
+              "label": "Lời gọi đánh giá silhouette",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "silhouette_score(z, labels)"
+                },
+                {
+                  "id": "wrong",
+                  "label": "silhouette_score(labels, z)"
+                }
+              ],
+              "feedback": "X trước, nhãn cụm sau."
+            },
+            {
+              "kind": "choice",
+              "id": "density",
+              "label": "Cặp tham số mật độ",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "n_clusters và max_iter"
+                },
+                {
+                  "id": "correct",
+                  "label": "eps và min_samples"
+                }
+              ],
+              "feedback": "Chúng xác định vùng lân cận và mật độ."
+            }
+          ]
+        },
+        {
+          "id": "segments.tool.b",
+          "context": "Cần thử ảnh hưởng bán kính vùng dày.",
+          "solution": "silhouette_score dùng x đã scale và nhãn cụm. eps thay bán kính DBSCAN.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "metric",
+              "label": "Lời gọi đánh giá silhouette",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "silhouette_score(labels, z)"
+                },
+                {
+                  "id": "correct",
+                  "label": "silhouette_score(z, labels)"
+                }
+              ],
+              "feedback": "X trước, nhãn cụm sau."
+            },
+            {
+              "kind": "choice",
+              "id": "density",
+              "label": "Cặp tham số mật độ",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "eps và min_samples"
+                },
+                {
+                  "id": "wrong",
+                  "label": "n_clusters và max_iter"
+                }
+              ],
+              "feedback": "Chúng xác định vùng lân cận và mật độ."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "segments.bug.variants",
+      "fixtureRef": "segments.bug.fixtures",
+      "variants": [
+        {
+          "id": "segments.bug.a",
+          "context": "Elbow gợi ý 3 cụm, một cụm có ba người.",
+          "solution": "Đối chiếu action với profile và scale trước distance.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "use",
+              "label": "Trước khi chọn k",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Xem profile, kích thước, stability và khả năng hành động"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Chọn chỉ bằng elbow"
+                }
+              ],
+              "feedback": "Một điểm hình học không viết được chiến dịch."
+            },
+            {
+              "kind": "choice",
+              "id": "scale",
+              "label": "Hai cột khác đơn vị",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Bỏ scale vì K-Means tự cân đơn vị"
+                },
+                {
+                  "id": "correct",
+                  "label": "Scale theo cách phù hợp trước distance"
+                }
+              ],
+              "feedback": "K-Means dùng khoảng cách trên chính input."
+            }
+          ]
+        },
+        {
+          "id": "segments.bug.b",
+          "context": "Chi tiêu lớn hơn số lượt 100 lần vì đơn vị.",
+          "solution": "Đối chiếu action với profile và scale trước distance.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "use",
+              "label": "Trước khi chọn k",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Chọn chỉ bằng elbow"
+                },
+                {
+                  "id": "correct",
+                  "label": "Xem profile, kích thước, stability và khả năng hành động"
+                }
+              ],
+              "feedback": "Một điểm hình học không viết được chiến dịch."
+            },
+            {
+              "kind": "choice",
+              "id": "scale",
+              "label": "Hai cột khác đơn vị",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Scale theo cách phù hợp trước distance"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Bỏ scale vì K-Means tự cân đơn vị"
+                }
+              ],
+              "feedback": "K-Means dùng khoảng cách trên chính input."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "segments.practice.variants",
+      "fixtureRef": "segments.practice.fixtures",
+      "variants": [
+        {
+          "id": "segments.practice.a",
+          "context": "Phân cụm nhóm khách mua.",
+          "solution": "Profile cho biết nhóm ở đơn vị kinh doanh, score dùng dữ liệu đã scale.",
+          "fields": [],
+          "exercise": {
+            "kind": "code",
+            "lab": {
+              "kind": "code",
+              "id": "segments.fit.0",
+              "title": "Tìm cụm và đọc profile trên đơn vị gốc",
+              "description": "Viết profile_clusters(case). Scale cả hai cột với StandardScaler để khám phá fixture. Fit KMeans(n_clusters=k,n_init=10,random_state=7) cho k=2 và 3. Trả kmeans theo k dạng chuỗi → silhouette, inertia, profiles là trung bình mỗi cụm trên dữ liệu gốc, sắp lexicographic. Trả noise của DBSCAN(eps=case[\"eps\"],min_samples=3) và hierarchical_sizes của AgglomerativeClustering(n_clusters=3,linkage=\"ward\") tăng dần.",
+              "language": "python",
+              "packages": "sklearn",
+              "starter": "# Viết lời giải ở đây.\n",
+              "fixtures": [
+                {
+                  "id": "case.0",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"rows\":[[1,12],[2,18],[2,22],[3,30],[7,25],[8,27],[9,31],[10,36],[9,85],[10,96],[11,100],[12,94],[3,110]],\"eps\":0.75}"
+                    }
+                  ],
+                  "tables": []
+                },
+                {
+                  "id": "case.1",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"rows\":[[1,12],[2,18],[2,22],[3,30],[7,25],[8,27],[9,31],[10,36],[9,85],[10,96],[11,100],[12,94],[5,112]],\"eps\":0.9}"
+                    }
+                  ],
+                  "tables": []
+                }
+              ],
+              "contract": {
+                "output": "result",
+                "functions": [
+                  "profile_clusters"
+                ],
+                "vectorized": false
+              }
+            },
+            "expected": [
+              {
+                "kmeans": {
+                  "2": {
+                    "silhouette": 0.5227987244502365,
+                    "inertia": 10.53758478171893,
+                    "profiles": [
+                      [
+                        5.25,
+                        25.125
+                      ],
+                      [
+                        9,
+                        97
+                      ]
+                    ]
+                  },
+                  "3": {
+                    "silhouette": 0.6321727628554746,
+                    "inertia": 4.4586418924901565,
+                    "profiles": [
+                      [
+                        2,
+                        20.5
+                      ],
+                      [
+                        8.5,
+                        29.75
+                      ],
+                      [
+                        9,
+                        97
+                      ]
+                    ]
+                  }
+                },
+                "noise": 1,
+                "hierarchical_sizes": [
+                  4,
+                  4,
+                  5
+                ]
+              },
+              {
+                "kmeans": {
+                  "2": {
+                    "silhouette": 0.5386407081469817,
+                    "inertia": 9.650220907830832,
+                    "profiles": [
+                      [
+                        5.25,
+                        25.125
+                      ],
+                      [
+                        9.4,
+                        97.4
+                      ]
+                    ]
+                  },
+                  "3": {
+                    "silhouette": 0.661765504163874,
+                    "inertia": 3.193972925243802,
+                    "profiles": [
+                      [
+                        2,
+                        20.5
+                      ],
+                      [
+                        8.5,
+                        29.75
+                      ],
+                      [
+                        9.4,
+                        97.4
+                      ]
+                    ]
+                  }
+                },
+                "noise": 1,
+                "hierarchical_sizes": [
+                  4,
+                  4,
+                  5
+                ]
+              }
+            ],
+            "solution": "import json\nfrom pathlib import Path\nimport numpy as np\nfrom sklearn.cluster import AgglomerativeClustering, DBSCAN, KMeans\nfrom sklearn.metrics import silhouette_score\nfrom sklearn.preprocessing import StandardScaler\n\ndef profile_clusters(case):\n    x = np.array(case[\"rows\"])\n    z = StandardScaler().fit_transform(x)\n    scores = {}\n    for k in [2, 3]:\n        model = KMeans(n_clusters=k, n_init=10, random_state=7)\n        labels = model.fit_predict(z)\n        profiles = sorted([x[labels == label].mean(axis=0).tolist() for label in np.unique(labels)])\n        scores[str(k)] = {\"silhouette\": float(silhouette_score(z, labels)),\n                          \"inertia\": float(model.inertia_), \"profiles\": profiles}\n    density = DBSCAN(eps=case[\"eps\"], min_samples=3).fit_predict(z)\n    hierarchy = AgglomerativeClustering(n_clusters=3, linkage=\"ward\").fit_predict(z)\n    return {\"kmeans\": scores, \"noise\": int((density == -1).sum()),\n            \"hierarchical_sizes\": sorted(np.bincount(hierarchy).tolist())}\n\nresult = profile_clusters(json.loads(Path(\"data.json\").read_text(encoding=\"utf8\")))\n",
+            "tolerance": 0.000001,
+            "feedback": "Đối chiếu đầu ra trên các bộ dữ liệu. Kiểm tên biến hoặc tệp, đơn vị và trường hợp biên."
+          }
+        },
+        {
+          "id": "segments.practice.b",
+          "context": "Phân cụm với mật độ thay đổi.",
+          "solution": "Profile cho biết nhóm ở đơn vị kinh doanh, score dùng dữ liệu đã scale.",
+          "fields": [],
+          "exercise": {
+            "kind": "code",
+            "lab": {
+              "kind": "code",
+              "id": "segments.fit.1",
+              "title": "Tìm cụm và đọc profile trên đơn vị gốc",
+              "description": "Viết profile_clusters(case). Scale cả hai cột với StandardScaler để khám phá fixture. Fit KMeans(n_clusters=k,n_init=10,random_state=7) cho k=2 và 3. Trả kmeans theo k dạng chuỗi → silhouette, inertia, profiles là trung bình mỗi cụm trên dữ liệu gốc, sắp lexicographic. Trả noise của DBSCAN(eps=case[\"eps\"],min_samples=3) và hierarchical_sizes của AgglomerativeClustering(n_clusters=3,linkage=\"ward\") tăng dần.",
+              "language": "python",
+              "packages": "sklearn",
+              "starter": "# Viết lời giải ở đây.\n",
+              "fixtures": [
+                {
+                  "id": "case.0",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"rows\":[[1,12],[2,18],[2,22],[3,30],[7,25],[8,27],[9,31],[10,36],[9,85],[10,96],[11,100],[12,94],[4,111]],\"eps\":0.8}"
+                    }
+                  ],
+                  "tables": []
+                },
+                {
+                  "id": "case.1",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"rows\":[[1,12],[2,18],[2,22],[3,30],[7,25],[8,27],[9,31],[10,36],[9,85],[10,96],[11,100],[12,94],[5,112]],\"eps\":0.9}"
+                    }
+                  ],
+                  "tables": []
+                }
+              ],
+              "contract": {
+                "output": "result",
+                "functions": [
+                  "profile_clusters"
+                ],
+                "vectorized": false
+              }
+            },
+            "expected": [
+              {
+                "kmeans": {
+                  "2": {
+                    "silhouette": 0.5295446085710604,
+                    "inertia": 10.098579053734625,
+                    "profiles": [
+                      [
+                        5.25,
+                        25.125
+                      ],
+                      [
+                        9.2,
+                        97.2
+                      ]
+                    ]
+                  },
+                  "3": {
+                    "silhouette": 0.6481635611918842,
+                    "inertia": 3.8051118624413185,
+                    "profiles": [
+                      [
+                        2,
+                        20.5
+                      ],
+                      [
+                        8.5,
+                        29.75
+                      ],
+                      [
+                        9.2,
+                        97.2
+                      ]
+                    ]
+                  }
+                },
+                "noise": 1,
+                "hierarchical_sizes": [
+                  4,
+                  4,
+                  5
+                ]
+              },
+              {
+                "kmeans": {
+                  "2": {
+                    "silhouette": 0.5386407081469817,
+                    "inertia": 9.650220907830832,
+                    "profiles": [
+                      [
+                        5.25,
+                        25.125
+                      ],
+                      [
+                        9.4,
+                        97.4
+                      ]
+                    ]
+                  },
+                  "3": {
+                    "silhouette": 0.661765504163874,
+                    "inertia": 3.193972925243802,
+                    "profiles": [
+                      [
+                        2,
+                        20.5
+                      ],
+                      [
+                        8.5,
+                        29.75
+                      ],
+                      [
+                        9.4,
+                        97.4
+                      ]
+                    ]
+                  }
+                },
+                "noise": 1,
+                "hierarchical_sizes": [
+                  4,
+                  4,
+                  5
+                ]
+              }
+            ],
+            "solution": "import json\nfrom pathlib import Path\nimport numpy as np\nfrom sklearn.cluster import AgglomerativeClustering, DBSCAN, KMeans\nfrom sklearn.metrics import silhouette_score\nfrom sklearn.preprocessing import StandardScaler\n\ndef profile_clusters(case):\n    x = np.array(case[\"rows\"])\n    z = StandardScaler().fit_transform(x)\n    scores = {}\n    for k in [2, 3]:\n        model = KMeans(n_clusters=k, n_init=10, random_state=7)\n        labels = model.fit_predict(z)\n        profiles = sorted([x[labels == label].mean(axis=0).tolist() for label in np.unique(labels)])\n        scores[str(k)] = {\"silhouette\": float(silhouette_score(z, labels)),\n                          \"inertia\": float(model.inertia_), \"profiles\": profiles}\n    density = DBSCAN(eps=case[\"eps\"], min_samples=3).fit_predict(z)\n    hierarchy = AgglomerativeClustering(n_clusters=3, linkage=\"ward\").fit_predict(z)\n    return {\"kmeans\": scores, \"noise\": int((density == -1).sum()),\n            \"hierarchical_sizes\": sorted(np.bincount(hierarchy).tolist())}\n\nresult = profile_clusters(json.loads(Path(\"data.json\").read_text(encoding=\"utf8\")))\n",
+            "tolerance": 0.000001,
+            "feedback": "Đối chiếu đầu ra trên các bộ dữ liệu. Kiểm tên biến hoặc tệp, đơn vị và trường hợp biên."
+          }
+        }
+      ]
+    }
+  ],
+  "integrity": {
+    "sha256": "821bc57e82106bd1867971b6ff085a5b9645946e63d7e045034566e407d860aa",
+    "sizeBytes": 14686
+  }
+}

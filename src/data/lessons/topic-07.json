@@ -1,0 +1,1964 @@
+{
+  "lesson": {
+    "schemaVersion": 1,
+    "id": "topic.07",
+    "topicId": 7,
+    "scope": "topic",
+    "status": "review",
+    "revision": 2,
+    "title": "Thống kê mô tả",
+    "objectives": [
+      {
+        "id": "stats.center",
+        "text": "Mean dùng mọi giá trị, median dùng thứ tự, mode dùng tần số."
+      },
+      {
+        "id": "stats.spread",
+        "text": "Range dùng hai đầu mút. IQR đo nửa giữa. Độ lệch chuẩn là căn bậc hai của phương sai."
+      },
+      {
+        "id": "stats.shape",
+        "text": "Skewness mô tả hướng lệch. Kurtosis nhạy với giá trị xa ở đuôi."
+      },
+      {
+        "id": "stats.scale",
+        "text": "Dùng tần số hoặc mode cho nhãn và cân nhắc mức giữa với dữ liệu có thứ tự."
+      },
+      {
+        "id": "stats.sample",
+        "text": "Phương sai tổng thể dùng ddof=0. Phương sai mẫu dùng ddof=1."
+      },
+      {
+        "id": "stats.tools",
+        "text": "Chọn API theo kiểu dữ liệu, chỉ số cần đo và quy ước mẫu."
+      },
+      {
+        "id": "stats.robust",
+        "text": "Khi có ngoại lệ, kết hợp median, phân vị và biểu đồ với các chỉ số nhạy với độ lớn."
+      },
+      {
+        "id": "stats.segment",
+        "text": "Giữ một hàng mỗi nhóm và so sánh cả trung tâm lẫn độ phân tán."
+      }
+    ],
+    "sourceRefs": [
+      {
+        "section": "objective",
+        "itemIndex": 0
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 0
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 1
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 2
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 3
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 4
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 5
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 6
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 0
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 1
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 2
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 0
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 1
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 0
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 1
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 2
+      },
+      {
+        "section": "doneCriteria",
+        "itemIndex": 0
+      }
+    ],
+    "sources": [
+      "numpy.std",
+      "numpy.quantile",
+      "pandas.describe",
+      "pandas.skew",
+      "pandas.kurt",
+      "numpy.var"
+    ],
+    "game": {
+      "type": "PARAMETER_SIMULATOR",
+      "datasetRef": "delivery.times",
+      "simulationId": "summary_statistics",
+      "controls": [
+        {
+          "id": "outlier",
+          "label": "Thời gian lượt đang thử (phút)",
+          "min": 0,
+          "max": 80,
+          "step": 1,
+          "initial": 8
+        }
+      ]
+    },
+    "challenges": [
+      {
+        "id": "stats.center",
+        "pillar": "essence",
+        "required": true,
+        "prompt": "Tìm ba cách đo trung tâm",
+        "variantSetId": "stats.center.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "stats.center.fixtures"
+        },
+        "hints": [
+          "Sắp xếp dãy.",
+          "Đếm lượt lặp.",
+          "Tính tổng để tìm mean."
+        ]
+      },
+      {
+        "id": "stats.spread",
+        "pillar": "essence",
+        "required": true,
+        "prompt": "Đo độ phân tán",
+        "variantSetId": "stats.spread.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "stats.spread.fixtures"
+        },
+        "hints": [
+          "Sắp xếp dãy. Với nội suy linear, phân vị p nằm ở vị trí p × (n−1) nếu đếm từ 0.",
+          "IQR là Q3 trừ Q1. Range là giá trị lớn nhất trừ giá trị nhỏ nhất.",
+          "Cùng một tổng bình phương: dùng n−1 cho mẫu và n cho tổng thể."
+        ]
+      },
+      {
+        "id": "stats.shape",
+        "pillar": "essence",
+        "required": true,
+        "prompt": "Đọc hình dạng và đuôi",
+        "variantSetId": "stats.shape.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "stats.shape.fixtures"
+        },
+        "hints": [
+          "Tìm phía đuôi kéo dài hơn so với cụm chính.",
+          "Mean đổi theo độ lớn của từng điểm. Median dựa vào thứ tự.",
+          "Kurtosis nhạy với các điểm ở đuôi xa."
+        ]
+      },
+      {
+        "id": "stats.tooling",
+        "pillar": "tooling",
+        "required": true,
+        "prompt": "Lắp quy trình tóm tắt",
+        "variantSetId": "stats.tooling.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "stats.tooling.fixtures"
+        },
+        "hints": [
+          "Xác định mẫu hay tổng thể.",
+          "Kiểm quy ước phân vị.",
+          "Đọc kết quả theo kiểu cột."
+        ]
+      },
+      {
+        "id": "stats.pitfall",
+        "pillar": "pitfall",
+        "required": true,
+        "prompt": "Sửa ba kết luận sai",
+        "variantSetId": "stats.pitfall.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "stats.pitfall.fixtures"
+        },
+        "hints": [
+          "Kiểm giả định Normal.",
+          "Mã không bảo đảm khoảng cách.",
+          "Xem toàn bộ phân bố."
+        ]
+      },
+      {
+        "id": "stats.outlier",
+        "pillar": "practice",
+        "required": true,
+        "prompt": "So sánh trước và sau khi thêm ngoại lệ",
+        "variantSetId": "stats.outlier.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "stats.outlier.fixtures"
+        },
+        "hints": [
+          "Số lượt tăng lên một.",
+          "Sắp xếp lại dãy sau khi thêm.",
+          "So chênh lệch từng chỉ số."
+        ]
+      },
+      {
+        "id": "stats.segments",
+        "pillar": "practice",
+        "required": true,
+        "prompt": "Lập bảng theo hai kênh",
+        "variantSetId": "stats.segments.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "stats.segments.fixtures"
+        },
+        "hints": [
+          "Tách từng kênh trước.",
+          "Tính n, mean và median từng hàng.",
+          "Kết hợp trung tâm với phần đuôi."
+        ]
+      }
+    ],
+    "coverage": [
+      {
+        "section": "objective",
+        "itemIndex": 0,
+        "competencyId": "stats.center",
+        "challengeIds": [
+          "stats.center",
+          "stats.spread",
+          "stats.shape",
+          "stats.segments"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 0,
+        "competencyId": "stats.center",
+        "challengeIds": [
+          "stats.center"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 1,
+        "competencyId": "stats.spread",
+        "challengeIds": [
+          "stats.spread"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 2,
+        "competencyId": "stats.spread",
+        "challengeIds": [
+          "stats.spread",
+          "stats.tooling"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 3,
+        "competencyId": "stats.shape",
+        "challengeIds": [
+          "stats.shape"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 4,
+        "competencyId": "stats.robust",
+        "challengeIds": [
+          "stats.outlier",
+          "stats.segments"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 5,
+        "competencyId": "stats.scale",
+        "challengeIds": [
+          "stats.pitfall",
+          "stats.tooling"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 6,
+        "competencyId": "stats.sample",
+        "challengeIds": [
+          "stats.spread",
+          "stats.tooling"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 0,
+        "competencyId": "stats.tools",
+        "challengeIds": [
+          "stats.center",
+          "stats.spread",
+          "stats.shape",
+          "stats.tooling"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 1,
+        "competencyId": "stats.tools",
+        "challengeIds": [
+          "stats.center",
+          "stats.spread",
+          "stats.tooling"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 2,
+        "competencyId": "stats.tools",
+        "challengeIds": [
+          "stats.tooling"
+        ]
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 0,
+        "competencyId": "stats.robust",
+        "challengeIds": [
+          "stats.outlier"
+        ]
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 1,
+        "competencyId": "stats.segment",
+        "challengeIds": [
+          "stats.segments"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 0,
+        "competencyId": "stats.shape",
+        "challengeIds": [
+          "stats.pitfall"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 1,
+        "competencyId": "stats.scale",
+        "challengeIds": [
+          "stats.pitfall"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 2,
+        "competencyId": "stats.robust",
+        "challengeIds": [
+          "stats.pitfall",
+          "stats.segments"
+        ]
+      },
+      {
+        "section": "doneCriteria",
+        "itemIndex": 0,
+        "competencyId": "stats.segment",
+        "challengeIds": [
+          "stats.tooling",
+          "stats.pitfall",
+          "stats.outlier",
+          "stats.segments",
+          "stats.shape"
+        ]
+      }
+    ],
+    "passPolicy": {
+      "requiredPillars": [
+        "essence",
+        "tooling",
+        "pitfall",
+        "practice"
+      ]
+    }
+  },
+  "dataset": {
+    "id": "delivery.times",
+    "revision": 1,
+    "kind": "numeric_series",
+    "label": "Thời gian giao hàng · dữ liệu mô phỏng",
+    "unit": "phút",
+    "grain": "Một điểm tương ứng một lượt giao.",
+    "license": "Dữ liệu mô phỏng do dự án tạo.",
+    "values": [
+      2,
+      3,
+      3,
+      4,
+      8
+    ],
+    "sha256": "51bebfefc59612e97e077beae042fb648d6c147cb4fd956dfae8e6649138aa83",
+    "sizeBytes": 11
+  },
+  "sources": [
+    {
+      "id": "numpy.std",
+      "title": "NumPy · std",
+      "publisher": "NumPy",
+      "url": "https://numpy.org/doc/stable/reference/generated/numpy.std.html",
+      "purpose": "Quy ước n−ddof.",
+      "versionScope": "2.5",
+      "retrievedOn": "2026-11-24",
+      "topicIds": [
+        7
+      ],
+      "licenseStatus": "reference_link_only_no_copied_assets",
+      "attribution": "NumPy",
+      "notes": "Tham khảo API, dữ liệu mô phỏng tự biên soạn."
+    },
+    {
+      "id": "numpy.quantile",
+      "title": "NumPy · quantile",
+      "publisher": "NumPy",
+      "url": "https://numpy.org/doc/stable/reference/generated/numpy.quantile.html",
+      "purpose": "Nội suy linear và miền xác suất.",
+      "versionScope": "2.5",
+      "retrievedOn": "2026-11-24",
+      "topicIds": [
+        7
+      ],
+      "licenseStatus": "reference_link_only_no_copied_assets",
+      "attribution": "NumPy",
+      "notes": "Tham khảo API, dữ liệu mô phỏng tự biên soạn."
+    },
+    {
+      "id": "pandas.describe",
+      "title": "pandas · describe",
+      "publisher": "pandas",
+      "url": "https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.describe.html",
+      "purpose": "Đọc cột số và cột nhãn.",
+      "versionScope": "3.1.1",
+      "retrievedOn": "2026-11-24",
+      "topicIds": [
+        7
+      ],
+      "licenseStatus": "reference_link_only_no_copied_assets",
+      "attribution": "pandas",
+      "notes": "Tham khảo API, dữ liệu mô phỏng tự biên soạn."
+    },
+    {
+      "id": "pandas.skew",
+      "title": "pandas · skew",
+      "publisher": "pandas",
+      "url": "https://pandas.pydata.org/docs/reference/api/pandas.Series.skew.html",
+      "purpose": "Skewness hiệu chỉnh mẫu.",
+      "versionScope": "3.1.1",
+      "retrievedOn": "2026-11-24",
+      "topicIds": [
+        7
+      ],
+      "licenseStatus": "reference_link_only_no_copied_assets",
+      "attribution": "pandas",
+      "notes": "Tham khảo API, dữ liệu mô phỏng tự biên soạn."
+    },
+    {
+      "id": "pandas.kurt",
+      "title": "pandas · kurt",
+      "publisher": "pandas",
+      "url": "https://pandas.pydata.org/docs/reference/api/pandas.Series.kurt.html",
+      "purpose": "Excess kurtosis hiệu chỉnh mẫu.",
+      "versionScope": "3.1.1",
+      "retrievedOn": "2026-11-24",
+      "topicIds": [
+        7
+      ],
+      "licenseStatus": "reference_link_only_no_copied_assets",
+      "attribution": "pandas",
+      "notes": "Tham khảo API, dữ liệu mô phỏng tự biên soạn."
+    },
+    {
+      "id": "numpy.var",
+      "title": "NumPy · var",
+      "publisher": "NumPy",
+      "url": "https://numpy.org/doc/stable/reference/generated/numpy.var.html",
+      "purpose": "Đối chiếu phương sai mẫu, phương sai tổng thể và quy ước ddof.",
+      "versionScope": "2.5",
+      "retrievedOn": "2026-11-25",
+      "topicIds": [
+        7
+      ],
+      "licenseStatus": "reference_link_only_no_copied_assets",
+      "attribution": "NumPy",
+      "notes": "Tham khảo API, dữ liệu mô phỏng do dự án biên soạn."
+    }
+  ],
+  "guide": {
+    "intro": "Bạn đang tóm tắt thời gian giao hàng của một cửa hàng. Hãy dự đoán, đổi một lượt rồi đối chiếu biểu đồ với bảng trước khi áp dụng cho ca mới.",
+    "numeric": "Thời gian giao (phút)",
+    "nominal": "Kênh đặt hàng",
+    "ordinal": "Mức hài lòng",
+    "nominalValues": [
+      "Ứng dụng",
+      "Điện thoại",
+      "Ứng dụng",
+      "Tại quầy",
+      "Ứng dụng",
+      "Điện thoại"
+    ],
+    "ordinalLevels": [
+      "Thấp",
+      "Vừa",
+      "Cao"
+    ],
+    "ordinalValues": [
+      "Thấp",
+      "Vừa",
+      "Vừa",
+      "Cao",
+      "Cao"
+    ],
+    "methods": [
+      {
+        "label": "Trung tâm và ngoại lệ",
+        "description": "Thay giá trị cuối rồi thử thêm một lượt. Mean dùng độ lớn, median dùng thứ tự và mode dùng tần số."
+      },
+      {
+        "label": "Độ phân tán",
+        "description": "Đổi từ tổng thể (ddof=0) sang mẫu (ddof=1). Range nhìn hai đầu mút, IQR nhìn nửa giữa. Q1 và Q3 dùng nội suy linear."
+      },
+      {
+        "label": "Hình dạng",
+        "description": "Kéo lượt cuối sang phía nhỏ hoặc lớn để nhìn đuôi. Skewness hiệu chỉnh mẫu đo bất đối xứng. Excess kurtosis hiệu chỉnh mẫu nhạy với đuôi xa và lấy Normal làm mốc 0."
+      },
+      {
+        "label": "Thang đo",
+        "description": "Đổi sang kênh hoặc mức hài lòng. Dùng tần số cho nhãn. Với thang có thứ tự, xem thêm mức giữa khi xác định được."
+      }
+    ],
+    "toolNotes": [
+      "pandas Series có mean(), median(), mode(), var(), std(), quantile(), skew() và kurt(). var()/std() mặc định ddof=1. skew()/kurt() hiệu chỉnh mẫu.",
+      "NumPy có mean(), median(), std(), var(), quantile() và percentile(). std()/var() mặc định ddof=0. Bài này dùng method='linear'.",
+      "df.describe(include='all') giữ cột số và nhãn. 50% là median của cột số. Cột nhãn có unique, top và freq."
+    ],
+    "next": "Thử thay và thêm một điểm, rồi chuyển sang Bản chất để tự kiểm tra với dữ liệu mới.",
+    "toolExamples": [
+      {
+        "label": "Series.median()",
+        "metric": "median",
+        "explanation": "Đọc giá trị giữa của dãy. Thử đổi lượt cuối để kiểm tra ảnh hưởng của ngoại lệ."
+      },
+      {
+        "label": "np.mean(x)",
+        "metric": "mean",
+        "explanation": "Chia tổng cho số lượt. Điểm ở đuôi vẫn có trọng lượng như mọi điểm khác."
+      },
+      {
+        "label": "np.std(x, ddof=1)",
+        "metric": "sample_sd",
+        "explanation": "Đưa độ phân tán về phút, với mẫu số n−1 ở bước tính phương sai."
+      },
+      {
+        "label": "np.var(x, ddof=0)",
+        "metric": "population_variance",
+        "explanation": "Chia tổng độ lệch bình phương cho n khi coi dãy là toàn bộ tổng thể."
+      },
+      {
+        "label": "np.quantile(x, 0.75, method='linear')",
+        "metric": "q3",
+        "explanation": "Lấy phân vị 75% theo nội suy linear."
+      },
+      {
+        "label": "df.describe(include='all')",
+        "metric": "describe",
+        "explanation": "Bảng mô phỏng tách cột số và cột nhãn vì hai kiểu dữ liệu cần các chỉ số khác nhau."
+      }
+    ]
+  },
+  "variantSets": [
+    {
+      "id": "stats.center.variants",
+      "fixtureRef": "stats.center.fixtures",
+      "variants": [
+        {
+          "id": "stats.center.a",
+          "context": "Nhập ba chỉ số trung tâm cho các lượt giao của ca này.",
+          "fields": [
+            {
+              "kind": "number",
+              "id": "mean",
+              "label": "Mean (phút)",
+              "expected": 6,
+              "feedback": "Cộng mọi giá trị rồi chia số lượt.",
+              "tolerance": 0
+            },
+            {
+              "kind": "number",
+              "id": "median",
+              "label": "Median (phút)",
+              "expected": 4,
+              "feedback": "Sắp xếp và lấy trung bình hai điểm giữa.",
+              "tolerance": 0
+            },
+            {
+              "kind": "number",
+              "id": "mode",
+              "label": "Mode (phút)",
+              "expected": 3,
+              "feedback": "Đếm các giá trị lặp lại.",
+              "tolerance": 0
+            }
+          ],
+          "solution": "Mean 6, median 4, mode 3. Mean dùng độ lớn, median dùng vị trí và mode dùng tần số.",
+          "table": {
+            "label": "Thời gian giao hàng · dữ liệu mô phỏng",
+            "columns": [
+              "Lượt",
+              "Thời gian (phút)"
+            ],
+            "rows": [
+              [
+                "1",
+                "2"
+              ],
+              [
+                "2",
+                "3"
+              ],
+              [
+                "3",
+                "3"
+              ],
+              [
+                "4",
+                "5"
+              ],
+              [
+                "5",
+                "7"
+              ],
+              [
+                "6",
+                "16"
+              ]
+            ]
+          }
+        },
+        {
+          "id": "stats.center.b",
+          "context": "Nhập ba chỉ số trung tâm cho các lượt giao của ca này.",
+          "fields": [
+            {
+              "kind": "number",
+              "id": "mean",
+              "label": "Mean (phút)",
+              "expected": 8,
+              "feedback": "Cộng mọi giá trị rồi chia số lượt.",
+              "tolerance": 0
+            },
+            {
+              "kind": "number",
+              "id": "median",
+              "label": "Median (phút)",
+              "expected": 6,
+              "feedback": "Sắp xếp và lấy trung bình hai điểm giữa.",
+              "tolerance": 0
+            },
+            {
+              "kind": "number",
+              "id": "mode",
+              "label": "Mode (phút)",
+              "expected": 5,
+              "feedback": "Đếm các giá trị lặp lại.",
+              "tolerance": 0
+            }
+          ],
+          "solution": "Mean 8, median 6, mode 5. Mean dùng độ lớn, median dùng vị trí và mode dùng tần số.",
+          "table": {
+            "label": "Thời gian giao hàng · dữ liệu mô phỏng",
+            "columns": [
+              "Lượt",
+              "Thời gian (phút)"
+            ],
+            "rows": [
+              [
+                "1",
+                "4"
+              ],
+              [
+                "2",
+                "5"
+              ],
+              [
+                "3",
+                "5"
+              ],
+              [
+                "4",
+                "7"
+              ],
+              [
+                "5",
+                "9"
+              ],
+              [
+                "6",
+                "18"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "stats.spread.variants",
+      "fixtureRef": "stats.spread.fixtures",
+      "variants": [
+        {
+          "id": "stats.spread.a",
+          "context": "Tính range và các phân vị bằng nội suy linear. Tính cùng lúc phương sai mẫu (ddof=1), phương sai tổng thể (ddof=0) và độ lệch chuẩn mẫu. Làm tròn phương sai và độ lệch chuẩn đến hai chữ số thập phân khi cần.",
+          "fields": [
+            {
+              "kind": "number",
+              "id": "range",
+              "label": "Range (phút)",
+              "expected": 10,
+              "feedback": "Lấy giá trị lớn nhất trừ nhỏ nhất.",
+              "tolerance": 0
+            },
+            {
+              "kind": "number",
+              "id": "q1",
+              "label": "Q1 · phân vị 25% (phút)",
+              "expected": 3.5,
+              "feedback": "Dùng vị trí 0,25 × (n−1) trong dãy đã sắp xếp, đếm từ 0. Nội suy nếu vị trí nằm giữa hai điểm.",
+              "tolerance": 0
+            },
+            {
+              "kind": "number",
+              "id": "q3",
+              "label": "Q3 · phân vị 75% (phút)",
+              "expected": 8.5,
+              "feedback": "Dùng vị trí 0,75 × (n−1) trong dãy đã sắp xếp, đếm từ 0. Nội suy nếu vị trí nằm giữa hai điểm.",
+              "tolerance": 0
+            },
+            {
+              "kind": "number",
+              "id": "iqr",
+              "label": "IQR (phút)",
+              "expected": 5,
+              "feedback": "Trừ Q1 khỏi Q3. Range dùng hai đầu mút nên có thể lớn hơn.",
+              "tolerance": 0
+            },
+            {
+              "kind": "number",
+              "id": "variance",
+              "label": "Phương sai mẫu · ddof=1 (phút²)",
+              "expected": 14,
+              "feedback": "Cộng bình phương độ lệch quanh mean rồi chia cho n−1.",
+              "tolerance": 0.005
+            },
+            {
+              "kind": "number",
+              "id": "population-variance",
+              "label": "Phương sai tổng thể · ddof=0 (phút²)",
+              "expected": 11.67,
+              "feedback": "Dùng cùng tử số với phương sai mẫu và chia cho n.",
+              "tolerance": 0.005
+            },
+            {
+              "kind": "number",
+              "id": "sd",
+              "label": "Độ lệch chuẩn mẫu (phút)",
+              "expected": 3.74,
+              "feedback": "Lấy căn bậc hai của phương sai mẫu để trở về đơn vị phút.",
+              "tolerance": 0.005
+            }
+          ],
+          "solution": "Q1 = 3,5 nằm giữa 3 và 5. Q3 = 8,5 nằm giữa 7 và 9. IQR là 5 và range là 10 phút. Cùng tổng bình phương 70, chia 5 cho phương sai mẫu 14 và chia 6 cho phương sai tổng thể khoảng 11,67. Độ lệch chuẩn mẫu khoảng 3,74 phút.",
+          "table": {
+            "label": "Thời gian giao hàng · dữ liệu mô phỏng",
+            "columns": [
+              "Lượt",
+              "Thời gian (phút)"
+            ],
+            "rows": [
+              [
+                "1",
+                "1"
+              ],
+              [
+                "2",
+                "3"
+              ],
+              [
+                "3",
+                "5"
+              ],
+              [
+                "4",
+                "7"
+              ],
+              [
+                "5",
+                "9"
+              ],
+              [
+                "6",
+                "11"
+              ]
+            ]
+          }
+        },
+        {
+          "id": "stats.spread.b",
+          "context": "Tính range và các phân vị bằng nội suy linear. Tính cùng lúc phương sai mẫu (ddof=1), phương sai tổng thể (ddof=0) và độ lệch chuẩn mẫu. Làm tròn phương sai và độ lệch chuẩn đến hai chữ số thập phân khi cần.",
+          "fields": [
+            {
+              "kind": "number",
+              "id": "range",
+              "label": "Range (phút)",
+              "expected": 16,
+              "feedback": "Lấy giá trị lớn nhất trừ nhỏ nhất.",
+              "tolerance": 0
+            },
+            {
+              "kind": "number",
+              "id": "q1",
+              "label": "Q1 · phân vị 25% (phút)",
+              "expected": 5,
+              "feedback": "Dùng vị trí 0,25 × (n−1) trong dãy đã sắp xếp, đếm từ 0. Nội suy nếu vị trí nằm giữa hai điểm.",
+              "tolerance": 0
+            },
+            {
+              "kind": "number",
+              "id": "q3",
+              "label": "Q3 · phân vị 75% (phút)",
+              "expected": 11.5,
+              "feedback": "Dùng vị trí 0,75 × (n−1) trong dãy đã sắp xếp, đếm từ 0. Nội suy nếu vị trí nằm giữa hai điểm.",
+              "tolerance": 0
+            },
+            {
+              "kind": "number",
+              "id": "iqr",
+              "label": "IQR (phút)",
+              "expected": 6.5,
+              "feedback": "Trừ Q1 khỏi Q3. Range dùng hai đầu mút nên có thể lớn hơn.",
+              "tolerance": 0
+            },
+            {
+              "kind": "number",
+              "id": "variance",
+              "label": "Phương sai mẫu · ddof=1 (phút²)",
+              "expected": 33.2,
+              "feedback": "Cộng bình phương độ lệch quanh mean rồi chia cho n−1.",
+              "tolerance": 0.005
+            },
+            {
+              "kind": "number",
+              "id": "population-variance",
+              "label": "Phương sai tổng thể · ddof=0 (phút²)",
+              "expected": 27.67,
+              "feedback": "Dùng cùng tử số với phương sai mẫu và chia cho n.",
+              "tolerance": 0.005
+            },
+            {
+              "kind": "number",
+              "id": "sd",
+              "label": "Độ lệch chuẩn mẫu (phút)",
+              "expected": 5.76,
+              "feedback": "Lấy căn bậc hai của phương sai mẫu để trở về đơn vị phút.",
+              "tolerance": 0.005
+            }
+          ],
+          "solution": "Q1 = 5 nằm giữa 4 và 8. Q3 = 11,5 nằm giữa 10 và 12. IQR là 6,5 và range là 16 phút. Cùng tổng bình phương 166, chia 5 cho phương sai mẫu 33,2 và chia 6 cho phương sai tổng thể khoảng 27,67. Độ lệch chuẩn mẫu khoảng 5,76 phút.",
+          "table": {
+            "label": "Thời gian giao hàng · dữ liệu mô phỏng",
+            "columns": [
+              "Lượt",
+              "Thời gian (phút)"
+            ],
+            "rows": [
+              [
+                "1",
+                "2"
+              ],
+              [
+                "2",
+                "4"
+              ],
+              [
+                "3",
+                "8"
+              ],
+              [
+                "4",
+                "10"
+              ],
+              [
+                "5",
+                "12"
+              ],
+              [
+                "6",
+                "18"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "stats.shape.variants",
+      "fixtureRef": "stats.shape.fixtures",
+      "variants": [
+        {
+          "id": "stats.shape.a",
+          "context": "Nhìn vào các lượt giao. Xác định hướng lệch, chọn cách mô tả thời gian điển hình ít bị đuôi dài chi phối và diễn giải kurtosis.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "direction",
+              "label": "Hướng lệch",
+              "expected": "right",
+              "options": [
+                {
+                  "id": "right",
+                  "label": "Lệch phải"
+                },
+                {
+                  "id": "left",
+                  "label": "Lệch trái"
+                },
+                {
+                  "id": "balanced",
+                  "label": "Gần đối xứng"
+                }
+              ],
+              "feedback": "Tìm phía có giá trị xa nhất khỏi nhóm điểm tập trung."
+            },
+            {
+              "kind": "choice",
+              "id": "representative",
+              "label": "Thước đo đại diện và lý do",
+              "expected": "median-robust",
+              "options": [
+                {
+                  "id": "median-robust",
+                  "label": "Median, vì thứ tự ít nhạy hơn với độ lớn của điểm ở đuôi"
+                },
+                {
+                  "id": "mean-robust",
+                  "label": "Mean, vì điểm ở đuôi đóng góp ít hơn vào tổng"
+                },
+                {
+                  "id": "median-tail-length",
+                  "label": "Median, vì nó đo được độ dài của đuôi"
+                }
+              ],
+              "feedback": "Một lượt rất xa làm đổi tổng và mean. Median nhìn vị trí giữa của dãy đã sắp xếp."
+            },
+            {
+              "kind": "choice",
+              "id": "meaning",
+              "label": "Kurtosis phản ánh mạnh",
+              "expected": "tail",
+              "options": [
+                {
+                  "id": "peak",
+                  "label": "Chỉ độ cao của đỉnh"
+                },
+                {
+                  "id": "tail",
+                  "label": "Giá trị ở đuôi xa"
+                },
+                {
+                  "id": "center",
+                  "label": "Vị trí trung tâm"
+                }
+              ],
+              "feedback": "Các độ lệch lớn có trọng lượng lớn trong moment bậc bốn."
+            }
+          ],
+          "solution": "Đuôi dài về phía giá trị lớn. Lượt 28 phút kéo mean lên khoảng 8,17 phút, trong khi median là 4,5 phút. Median mô tả thời gian điển hình khi cần hạn chế ảnh hưởng của đuôi. Kurtosis nhạy với các điểm xa trung tâm.",
+          "table": {
+            "label": "Thời gian giao hàng · dữ liệu mô phỏng",
+            "columns": [
+              "Lượt",
+              "Thời gian (phút)"
+            ],
+            "rows": [
+              [
+                "1",
+                "3"
+              ],
+              [
+                "2",
+                "4"
+              ],
+              [
+                "3",
+                "4"
+              ],
+              [
+                "4",
+                "5"
+              ],
+              [
+                "5",
+                "5"
+              ],
+              [
+                "6",
+                "28"
+              ]
+            ]
+          }
+        },
+        {
+          "id": "stats.shape.b",
+          "context": "Nhìn vào các lượt giao. Xác định hướng lệch, chọn cách mô tả thời gian điển hình ít bị đuôi dài chi phối và diễn giải kurtosis.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "direction",
+              "label": "Hướng lệch",
+              "expected": "left",
+              "options": [
+                {
+                  "id": "right",
+                  "label": "Lệch phải"
+                },
+                {
+                  "id": "left",
+                  "label": "Lệch trái"
+                },
+                {
+                  "id": "balanced",
+                  "label": "Gần đối xứng"
+                }
+              ],
+              "feedback": "Tìm phía có giá trị xa nhất khỏi nhóm điểm tập trung."
+            },
+            {
+              "kind": "choice",
+              "id": "representative",
+              "label": "Thước đo đại diện và lý do",
+              "expected": "median-robust",
+              "options": [
+                {
+                  "id": "mean-robust",
+                  "label": "Mean, vì điểm ở đuôi đóng góp ít hơn vào tổng"
+                },
+                {
+                  "id": "median-tail-length",
+                  "label": "Median, vì nó đo được độ dài của đuôi"
+                },
+                {
+                  "id": "median-robust",
+                  "label": "Median, vì thứ tự ít nhạy hơn với độ lớn của điểm ở đuôi"
+                }
+              ],
+              "feedback": "Một lượt rất xa làm đổi tổng và mean. Median nhìn vị trí giữa của dãy đã sắp xếp."
+            },
+            {
+              "kind": "choice",
+              "id": "meaning",
+              "label": "Kurtosis phản ánh mạnh",
+              "expected": "tail",
+              "options": [
+                {
+                  "id": "peak",
+                  "label": "Chỉ độ cao của đỉnh"
+                },
+                {
+                  "id": "tail",
+                  "label": "Giá trị ở đuôi xa"
+                },
+                {
+                  "id": "center",
+                  "label": "Vị trí trung tâm"
+                }
+              ],
+              "feedback": "Các độ lệch lớn có trọng lượng lớn trong moment bậc bốn."
+            }
+          ],
+          "solution": "Đuôi dài về phía giá trị nhỏ. Lượt 2 phút kéo mean xuống 21,5 phút, trong khi median là 25 phút. Median mô tả thời gian điển hình khi cần hạn chế ảnh hưởng của đuôi. Kurtosis nhạy với các điểm xa trung tâm.",
+          "table": {
+            "label": "Thời gian giao hàng · dữ liệu mô phỏng",
+            "columns": [
+              "Lượt",
+              "Thời gian (phút)"
+            ],
+            "rows": [
+              [
+                "1",
+                "2"
+              ],
+              [
+                "2",
+                "24"
+              ],
+              [
+                "3",
+                "25"
+              ],
+              [
+                "4",
+                "25"
+              ],
+              [
+                "5",
+                "26"
+              ],
+              [
+                "6",
+                "27"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "stats.tooling.variants",
+      "fixtureRef": "stats.tooling.fixtures",
+      "variants": [
+        {
+          "id": "stats.tooling.a",
+          "context": "Ghép API và đọc đầu ra khi báo cáo dùng một mẫu ngẫu nhiên. Sau đó đọc bảng tóm tắt có sẵn của hai cột. Dấu — biểu thị chỉ số không áp dụng cho cột đó.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "center",
+              "label": "Trung tâm khi có lượt rất dài",
+              "expected": "median",
+              "options": [
+                {
+                  "id": "mean",
+                  "label": "np.mean(x)"
+                },
+                {
+                  "id": "median",
+                  "label": "Series.median()"
+                },
+                {
+                  "id": "mode",
+                  "label": "Series.mode()"
+                }
+              ],
+              "feedback": "Chọn theo vị trí trung tâm hoặc tần số."
+            },
+            {
+              "kind": "choice",
+              "id": "spread",
+              "label": "Độ lệch chuẩn mẫu",
+              "expected": "sample",
+              "options": [
+                {
+                  "id": "pop",
+                  "label": "np.std(x)"
+                },
+                {
+                  "id": "sample",
+                  "label": "np.std(x, ddof=1)"
+                },
+                {
+                  "id": "var",
+                  "label": "np.var(x, ddof=0)"
+                }
+              ],
+              "feedback": "Phân biệt variance với standard deviation, rồi chọn mẫu số."
+            },
+            {
+              "kind": "choice",
+              "id": "percent",
+              "label": "Phân vị 75%",
+              "expected": "q",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "np.percentile(x, 0.75)"
+                },
+                {
+                  "id": "q",
+                  "label": "np.quantile(x, 0.75, method='linear')"
+                },
+                {
+                  "id": "p",
+                  "label": "np.percentile(x, 25, method='linear')"
+                }
+              ],
+              "feedback": "quantile nhận miền 0–1. percentile nhận miền 0–100."
+            },
+            {
+              "kind": "choice",
+              "id": "mixed",
+              "label": "Tóm tắt cả số và nhãn",
+              "expected": "describe",
+              "options": [
+                {
+                  "id": "mean",
+                  "label": "df.mean()"
+                },
+                {
+                  "id": "describe",
+                  "label": "df.describe(include='all')"
+                },
+                {
+                  "id": "skew",
+                  "label": "Series.skew()"
+                }
+              ],
+              "feedback": "Cần một API giữ cả hai kiểu cột."
+            },
+            {
+              "kind": "number",
+              "id": "read-median",
+              "label": "Median từ bảng (phút)",
+              "expected": 14,
+              "feedback": "Đọc dòng 50% trong cột Thời gian (phút). Dòng mean là trung bình.",
+              "tolerance": 0
+            },
+            {
+              "kind": "number",
+              "id": "read-frequency",
+              "label": "Số lượt của kênh xuất hiện nhiều nhất",
+              "expected": 4,
+              "feedback": "Đọc freq ở cột Kênh đặt hàng. count là tổng lượt có nhãn, còn unique là số kênh khác nhau.",
+              "tolerance": 0
+            }
+          ],
+          "solution": "Chọn median, SD mẫu với ddof=1, quantile 0,75 và describe(include='all'). Dòng 50% cho median 14 phút. Dòng freq cho biết trong 6 lượt có 4 lượt từ kênh Ứng dụng.",
+          "table": {
+            "label": "Trích kết quả describe(include='all')",
+            "columns": [
+              "Chỉ số",
+              "Thời gian (phút)",
+              "Kênh đặt hàng"
+            ],
+            "rows": [
+              [
+                "count",
+                "6",
+                "6"
+              ],
+              [
+                "unique",
+                "—",
+                "3"
+              ],
+              [
+                "top",
+                "—",
+                "Ứng dụng"
+              ],
+              [
+                "freq",
+                "—",
+                "4"
+              ],
+              [
+                "mean",
+                "15",
+                "—"
+              ],
+              [
+                "50%",
+                "14",
+                "—"
+              ]
+            ]
+          }
+        },
+        {
+          "id": "stats.tooling.b",
+          "context": "Ghép API và đọc đầu ra khi báo cáo có mọi lượt trong ca. Sau đó đọc bảng tóm tắt có sẵn của hai cột. Dấu — biểu thị chỉ số không áp dụng cho cột đó.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "center",
+              "label": "Tìm nhãn kênh phổ biến nhất",
+              "expected": "mode",
+              "options": [
+                {
+                  "id": "mean",
+                  "label": "np.mean(x)"
+                },
+                {
+                  "id": "median",
+                  "label": "Series.median()"
+                },
+                {
+                  "id": "mode",
+                  "label": "Series.mode()"
+                }
+              ],
+              "feedback": "Chọn theo vị trí trung tâm hoặc tần số."
+            },
+            {
+              "kind": "choice",
+              "id": "spread",
+              "label": "Phương sai tổng thể",
+              "expected": "var",
+              "options": [
+                {
+                  "id": "pop",
+                  "label": "np.std(x)"
+                },
+                {
+                  "id": "sample",
+                  "label": "np.std(x, ddof=1)"
+                },
+                {
+                  "id": "var",
+                  "label": "np.var(x, ddof=0)"
+                }
+              ],
+              "feedback": "Phân biệt variance với standard deviation, rồi chọn mẫu số."
+            },
+            {
+              "kind": "choice",
+              "id": "percent",
+              "label": "Phân vị 25%",
+              "expected": "p",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "np.percentile(x, 0.75)"
+                },
+                {
+                  "id": "q",
+                  "label": "np.quantile(x, 0.75, method='linear')"
+                },
+                {
+                  "id": "p",
+                  "label": "np.percentile(x, 25, method='linear')"
+                }
+              ],
+              "feedback": "quantile nhận miền 0–1. percentile nhận miền 0–100."
+            },
+            {
+              "kind": "choice",
+              "id": "mixed",
+              "label": "Tóm tắt cả số và nhãn",
+              "expected": "describe",
+              "options": [
+                {
+                  "id": "mean",
+                  "label": "df.mean()"
+                },
+                {
+                  "id": "describe",
+                  "label": "df.describe(include='all')"
+                },
+                {
+                  "id": "skew",
+                  "label": "Series.skew()"
+                }
+              ],
+              "feedback": "Cần một API giữ cả hai kiểu cột."
+            },
+            {
+              "kind": "number",
+              "id": "read-median",
+              "label": "Median từ bảng (phút)",
+              "expected": 22,
+              "feedback": "Đọc dòng 50% trong cột Thời gian (phút). Dòng mean là trung bình.",
+              "tolerance": 0
+            },
+            {
+              "kind": "number",
+              "id": "read-frequency",
+              "label": "Số lượt của kênh xuất hiện nhiều nhất",
+              "expected": 3,
+              "feedback": "Đọc freq ở cột Kênh đặt hàng. count là tổng lượt có nhãn, còn unique là số kênh khác nhau.",
+              "tolerance": 0
+            }
+          ],
+          "solution": "Chọn mode, phương sai tổng thể với ddof=0, percentile 25 và describe(include='all'). Dòng 50% cho median 22 phút. Dòng freq cho biết trong 6 lượt có 3 lượt từ kênh Điện thoại.",
+          "table": {
+            "label": "Trích kết quả describe(include='all')",
+            "columns": [
+              "Chỉ số",
+              "Thời gian (phút)",
+              "Kênh đặt hàng"
+            ],
+            "rows": [
+              [
+                "count",
+                "6",
+                "6"
+              ],
+              [
+                "unique",
+                "—",
+                "3"
+              ],
+              [
+                "top",
+                "—",
+                "Điện thoại"
+              ],
+              [
+                "freq",
+                "—",
+                "3"
+              ],
+              [
+                "mean",
+                "23",
+                "—"
+              ],
+              [
+                "50%",
+                "22",
+                "—"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "stats.pitfall.variants",
+      "fixtureRef": "stats.pitfall.fixtures",
+      "variants": [
+        {
+          "id": "stats.pitfall.a",
+          "context": "Báo cáo áp quy tắc Normal lên một ca lệch mạnh, lấy mean mã kênh và kết luận hai ca giống nhau vì mean bằng nhau.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "normal",
+              "label": "Sửa giả định về phân bố",
+              "expected": "distribution",
+              "options": [
+                {
+                  "id": "ddof",
+                  "label": "Chỉ đổi ddof là đủ"
+                },
+                {
+                  "id": "distribution",
+                  "label": "Kiểm tra hình dạng và dùng tỷ lệ thực tế hoặc phân vị"
+                },
+                {
+                  "id": "size",
+                  "label": "Áp quy tắc 68–95–99,7 cho mọi mẫu lớn"
+                }
+              ],
+              "feedback": "Quy tắc cần phân bố gần Normal."
+            },
+            {
+              "kind": "choice",
+              "id": "scale",
+              "label": "Sửa cách tóm tắt nhãn",
+              "expected": "frequency",
+              "options": [
+                {
+                  "id": "average",
+                  "label": "Làm tròn mean của mã"
+                },
+                {
+                  "id": "frequency",
+                  "label": "Dùng tần số và mode của kênh"
+                },
+                {
+                  "id": "zero",
+                  "label": "Đổi mã nhỏ nhất thành 0 rồi lấy mean"
+                }
+              ],
+              "feedback": "Khoảng cách giữa mã không phải khoảng cách đo lường."
+            },
+            {
+              "kind": "choice",
+              "id": "conclusion",
+              "label": "Sửa kết luận về hai ca",
+              "expected": "compare",
+              "options": [
+                {
+                  "id": "same",
+                  "label": "Chỉ số trung tâm bằng nhau là đủ"
+                },
+                {
+                  "id": "compare",
+                  "label": "Kết hợp biểu đồ và thước đo phân tán"
+                },
+                {
+                  "id": "remove",
+                  "label": "Bỏ mọi ngoại lệ trước khi đọc dữ liệu"
+                }
+              ],
+              "feedback": "Hai ca cùng trung tâm vẫn có thể khác độ phân tán."
+            }
+          ],
+          "solution": "Kiểm giả định về phân bố, giữ ý nghĩa của thang đo và đối chiếu trung tâm với phân tán."
+        },
+        {
+          "id": "stats.pitfall.b",
+          "context": "Báo cáo áp quy tắc Normal lên ca đuôi dài, lấy mean mã hài lòng và kết luận độ phân tán không đổi vì median bằng nhau.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "normal",
+              "label": "Sửa giả định về phân bố",
+              "expected": "distribution",
+              "options": [
+                {
+                  "id": "ddof",
+                  "label": "Chỉ đổi ddof là đủ"
+                },
+                {
+                  "id": "distribution",
+                  "label": "Kiểm tra hình dạng và dùng tỷ lệ thực tế hoặc phân vị"
+                },
+                {
+                  "id": "size",
+                  "label": "Áp quy tắc 68–95–99,7 cho mọi mẫu lớn"
+                }
+              ],
+              "feedback": "Quy tắc cần phân bố gần Normal."
+            },
+            {
+              "kind": "choice",
+              "id": "scale",
+              "label": "Sửa cách tóm tắt nhãn",
+              "expected": "frequency",
+              "options": [
+                {
+                  "id": "average",
+                  "label": "Làm tròn mean của mã"
+                },
+                {
+                  "id": "frequency",
+                  "label": "Dùng tần số và đọc mức giữa theo thứ tự"
+                },
+                {
+                  "id": "zero",
+                  "label": "Đổi mã nhỏ nhất thành 0 rồi lấy mean"
+                }
+              ],
+              "feedback": "Khoảng cách giữa mã không phải khoảng cách đo lường."
+            },
+            {
+              "kind": "choice",
+              "id": "conclusion",
+              "label": "Sửa kết luận về hai ca",
+              "expected": "compare",
+              "options": [
+                {
+                  "id": "same",
+                  "label": "Chỉ số trung tâm bằng nhau là đủ"
+                },
+                {
+                  "id": "compare",
+                  "label": "Kết hợp biểu đồ và thước đo phân tán"
+                },
+                {
+                  "id": "remove",
+                  "label": "Bỏ mọi ngoại lệ trước khi đọc dữ liệu"
+                }
+              ],
+              "feedback": "Hai ca cùng trung tâm vẫn có thể khác độ phân tán."
+            }
+          ],
+          "solution": "Kiểm giả định về phân bố, giữ ý nghĩa của thang đo và đối chiếu trung tâm với phân tán."
+        }
+      ]
+    },
+    {
+      "id": "stats.outlier.variants",
+      "fixtureRef": "stats.outlier.fixtures",
+      "variants": [
+        {
+          "id": "stats.outlier.a",
+          "context": "Dãy trước là 2, 4, 4, 6, 9 phút. Thêm một lượt 35 phút. Tính cả trước và sau, rồi giải thích.",
+          "fields": [
+            {
+              "kind": "number",
+              "id": "before-mean",
+              "label": "Mean trước (phút)",
+              "expected": 5,
+              "feedback": "Cộng dãy gốc và chia theo số lượt ban đầu.",
+              "tolerance": 0
+            },
+            {
+              "kind": "number",
+              "id": "before-median",
+              "label": "Median trước (phút)",
+              "expected": 4,
+              "feedback": "Tìm điểm giữa của dãy gốc đã sắp.",
+              "tolerance": 0
+            },
+            {
+              "kind": "number",
+              "id": "after-mean",
+              "label": "Mean sau (phút)",
+              "expected": 10,
+              "feedback": "Thêm vào tổng và tăng số lượt lên một.",
+              "tolerance": 0
+            },
+            {
+              "kind": "number",
+              "id": "after-median",
+              "label": "Median sau (phút)",
+              "expected": 5,
+              "feedback": "Sau khi thêm, lấy trung bình hai điểm giữa.",
+              "tolerance": 0
+            },
+            {
+              "kind": "choice",
+              "id": "sensitive",
+              "label": "Chỉ số thay đổi nhiều hơn",
+              "expected": "mean",
+              "options": [
+                {
+                  "id": "mean",
+                  "label": "Mean"
+                },
+                {
+                  "id": "median",
+                  "label": "Median"
+                }
+              ],
+              "feedback": "So độ thay đổi trước và sau."
+            }
+          ],
+          "solution": "Mean từ 5 lên 10 phút. Median từ 4 lên 5 phút. Lượt 35 phút làm mean tăng 5 phút, còn median tăng 1 phút."
+        },
+        {
+          "id": "stats.outlier.b",
+          "context": "Dãy trước là 4, 5, 5, 7, 9 phút. Thêm một lượt 48 phút. Tính cả trước và sau, rồi giải thích.",
+          "fields": [
+            {
+              "kind": "number",
+              "id": "before-mean",
+              "label": "Mean trước (phút)",
+              "expected": 6,
+              "feedback": "Cộng dãy gốc và chia theo số lượt ban đầu.",
+              "tolerance": 0
+            },
+            {
+              "kind": "number",
+              "id": "before-median",
+              "label": "Median trước (phút)",
+              "expected": 5,
+              "feedback": "Tìm điểm giữa của dãy gốc đã sắp.",
+              "tolerance": 0
+            },
+            {
+              "kind": "number",
+              "id": "after-mean",
+              "label": "Mean sau (phút)",
+              "expected": 13,
+              "feedback": "Thêm vào tổng và tăng số lượt lên một.",
+              "tolerance": 0
+            },
+            {
+              "kind": "number",
+              "id": "after-median",
+              "label": "Median sau (phút)",
+              "expected": 6,
+              "feedback": "Sau khi thêm, lấy trung bình hai điểm giữa.",
+              "tolerance": 0
+            },
+            {
+              "kind": "choice",
+              "id": "sensitive",
+              "label": "Chỉ số thay đổi nhiều hơn",
+              "expected": "mean",
+              "options": [
+                {
+                  "id": "mean",
+                  "label": "Mean"
+                },
+                {
+                  "id": "median",
+                  "label": "Median"
+                }
+              ],
+              "feedback": "So độ thay đổi trước và sau."
+            }
+          ],
+          "solution": "Mean từ 6 lên 13. Median từ 5 lên 6. Mean thay đổi nhiều hơn."
+        }
+      ]
+    },
+    {
+      "id": "stats.segments.variants",
+      "fixtureRef": "stats.segments.fixtures",
+      "variants": [
+        {
+          "id": "stats.segments.a",
+          "context": "Mỗi hàng là một lượt. Tóm tắt theo kênh rồi giải thích hai hàng kết quả.",
+          "fields": [
+            {
+              "kind": "number",
+              "id": "a-count",
+              "label": "Ứng dụng · n",
+              "expected": 4,
+              "feedback": "Đếm lượt Ứng dụng.",
+              "tolerance": 0
+            },
+            {
+              "kind": "number",
+              "id": "a-mean",
+              "label": "Ứng dụng · mean (phút)",
+              "expected": 7,
+              "feedback": "Cộng các lượt Ứng dụng rồi chia số lượt.",
+              "tolerance": 0
+            },
+            {
+              "kind": "number",
+              "id": "a-median",
+              "label": "Ứng dụng · median (phút)",
+              "expected": 7,
+              "feedback": "Lấy trung bình hai điểm giữa trong kênh.",
+              "tolerance": 0
+            },
+            {
+              "kind": "number",
+              "id": "b-count",
+              "label": "Điện thoại · n",
+              "expected": 4,
+              "feedback": "Đếm lượt Điện thoại.",
+              "tolerance": 0
+            },
+            {
+              "kind": "number",
+              "id": "b-mean",
+              "label": "Điện thoại · mean (phút)",
+              "expected": 15,
+              "feedback": "Giữ lượt dài khi tính mean.",
+              "tolerance": 0
+            },
+            {
+              "kind": "number",
+              "id": "b-median",
+              "label": "Điện thoại · median (phút)",
+              "expected": 7,
+              "feedback": "Giá trị lớn nhất không nằm giữa.",
+              "tolerance": 0
+            },
+            {
+              "kind": "choice",
+              "id": "compare",
+              "label": "Diễn giải hai kênh",
+              "expected": "tail",
+              "options": [
+                {
+                  "id": "slower",
+                  "label": "Mọi lượt Điện thoại chậm hơn"
+                },
+                {
+                  "id": "tail",
+                  "label": "Cùng median, một lượt Điện thoại dài kéo mean lên"
+                },
+                {
+                  "id": "same",
+                  "label": "Hai kênh có cùng độ phân tán"
+                }
+              ],
+              "feedback": "Đối chiếu median cùng các điểm cực đại."
+            }
+          ],
+          "solution": "Hai kênh cùng median 7. Lượt dài ở Điện thoại kéo mean lên 15, so với 7 ở Ứng dụng.",
+          "table": {
+            "label": "Lượt giao mô phỏng",
+            "columns": [
+              "Kênh",
+              "Thời gian (phút)"
+            ],
+            "rows": [
+              [
+                "Ứng dụng",
+                "4"
+              ],
+              [
+                "Điện thoại",
+                "4"
+              ],
+              [
+                "Điện thoại",
+                "6"
+              ],
+              [
+                "Ứng dụng",
+                "6"
+              ],
+              [
+                "Ứng dụng",
+                "8"
+              ],
+              [
+                "Điện thoại",
+                "8"
+              ],
+              [
+                "Điện thoại",
+                "42"
+              ],
+              [
+                "Ứng dụng",
+                "10"
+              ]
+            ]
+          }
+        },
+        {
+          "id": "stats.segments.b",
+          "context": "Mỗi hàng là một lượt. Tóm tắt theo kênh rồi giải thích hai hàng kết quả.",
+          "fields": [
+            {
+              "kind": "number",
+              "id": "a-count",
+              "label": "Ứng dụng · n",
+              "expected": 4,
+              "feedback": "Đếm lượt Ứng dụng.",
+              "tolerance": 0
+            },
+            {
+              "kind": "number",
+              "id": "a-mean",
+              "label": "Ứng dụng · mean (phút)",
+              "expected": 8,
+              "feedback": "Cộng các lượt Ứng dụng rồi chia số lượt.",
+              "tolerance": 0
+            },
+            {
+              "kind": "number",
+              "id": "a-median",
+              "label": "Ứng dụng · median (phút)",
+              "expected": 8,
+              "feedback": "Lấy trung bình hai điểm giữa trong kênh.",
+              "tolerance": 0
+            },
+            {
+              "kind": "number",
+              "id": "b-count",
+              "label": "Điện thoại · n",
+              "expected": 4,
+              "feedback": "Đếm lượt Điện thoại.",
+              "tolerance": 0
+            },
+            {
+              "kind": "number",
+              "id": "b-mean",
+              "label": "Điện thoại · mean (phút)",
+              "expected": 15,
+              "feedback": "Giữ lượt dài khi tính mean.",
+              "tolerance": 0
+            },
+            {
+              "kind": "number",
+              "id": "b-median",
+              "label": "Điện thoại · median (phút)",
+              "expected": 8,
+              "feedback": "Giá trị lớn nhất không nằm giữa.",
+              "tolerance": 0
+            },
+            {
+              "kind": "choice",
+              "id": "compare",
+              "label": "Diễn giải hai kênh",
+              "expected": "tail",
+              "options": [
+                {
+                  "id": "slower",
+                  "label": "Mọi lượt Điện thoại chậm hơn"
+                },
+                {
+                  "id": "tail",
+                  "label": "Cùng median, một lượt Điện thoại dài kéo mean lên"
+                },
+                {
+                  "id": "same",
+                  "label": "Hai kênh có cùng độ phân tán"
+                }
+              ],
+              "feedback": "Đối chiếu median cùng các điểm cực đại."
+            }
+          ],
+          "solution": "Hai kênh cùng median 8. Lượt dài ở Điện thoại kéo mean lên 15, so với 8 ở Ứng dụng.",
+          "table": {
+            "label": "Lượt giao mô phỏng",
+            "columns": [
+              "Kênh",
+              "Thời gian (phút)"
+            ],
+            "rows": [
+              [
+                "Điện thoại",
+                "5"
+              ],
+              [
+                "Ứng dụng",
+                "5"
+              ],
+              [
+                "Ứng dụng",
+                "7"
+              ],
+              [
+                "Điện thoại",
+                "7"
+              ],
+              [
+                "Ứng dụng",
+                "9"
+              ],
+              [
+                "Điện thoại",
+                "9"
+              ],
+              [
+                "Ứng dụng",
+                "11"
+              ],
+              [
+                "Điện thoại",
+                "39"
+              ]
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

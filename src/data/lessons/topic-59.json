@@ -1,0 +1,1115 @@
+{
+  "lesson": {
+    "schemaVersion": 1,
+    "id": "topic.59",
+    "topicId": 59,
+    "scope": "topic",
+    "status": "review",
+    "revision": 1,
+    "title": "Business Understanding",
+    "objectives": [
+      {
+        "id": "business.decision",
+        "text": "Gắn churn với hành động, horizon và capacity."
+      },
+      {
+        "id": "business.checklist",
+        "text": "Ghép dữ liệu cần tìm, baseline, metric và khi nào ra quyết định."
+      },
+      {
+        "id": "business.pitfalls",
+        "text": "Loại lẫn lộn giữa dự đoán rủi ro, khả năng tiếp cận và hiệu quả can thiệp."
+      },
+      {
+        "id": "business.spec",
+        "text": "Chốt đủ target, horizon, action, eligibility, metric, baseline, cost và feasibility."
+      }
+    ],
+    "sourceRefs": [
+      {
+        "section": "objective",
+        "itemIndex": 0
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 0
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 1
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 2
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 3
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 4
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 5
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 6
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 7
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 0
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 0
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 0
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 1
+      },
+      {
+        "section": "doneCriteria",
+        "itemIndex": 0
+      }
+    ],
+    "sources": [
+      "business.source1"
+    ],
+    "game": {
+      "type": "DECISION_SCENARIO",
+      "scenarioRef": "business.spec.0",
+      "objectiveMetricIds": [
+        "evidence"
+      ],
+      "allowMultipleSolutions": true
+    },
+    "challenges": [
+      {
+        "id": "business.decision",
+        "pillar": "essence",
+        "required": true,
+        "prompt": "Chốt stakeholder, đối tượng và mốc dự đoán",
+        "variantSetId": "business.decision.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "business.decision.fixtures"
+        },
+        "hints": [
+          "Ai đọc đầu ra?",
+          "Xác định đối tượng có thể nhận hỗ trợ.",
+          "Đo nhãn sau prediction time."
+        ]
+      },
+      {
+        "id": "business.checklist",
+        "pillar": "tooling",
+        "required": true,
+        "prompt": "Dùng khung xác định bài toán một trang",
+        "variantSetId": "business.checklist.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "business.checklist.fixtures"
+        },
+        "hints": [
+          "Điền capacity trước metric.",
+          "So top K với quy trình cũ.",
+          "Ghi tài liệu trước khi chọn estimator."
+        ]
+      },
+      {
+        "id": "business.pitfalls",
+        "pillar": "pitfall",
+        "required": true,
+        "prompt": "Phát hiện target dễ đo nhưng thiếu hành động",
+        "variantSetId": "business.pitfalls.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "business.pitfalls.fixtures"
+        },
+        "hints": [
+          "Hỏi đội sẽ làm gì với điểm cao.",
+          "Kiểm feature đúng thời điểm.",
+          "Không suy tác động từ xếp hạng rủi ro."
+        ]
+      },
+      {
+        "id": "business.spec",
+        "pillar": "practice",
+        "required": true,
+        "prompt": "Hoàn thành bản problem framing cho churn",
+        "variantSetId": "business.spec.variants",
+        "validator": {
+          "id": "engine.artifact",
+          "version": 1,
+          "fixtureRef": "business.spec.fixtures"
+        },
+        "hints": [
+          "Tìm cutoff eligibility.",
+          "Khớp metric credit với capacity.",
+          "Ghi cả hai kiểu sai."
+        ]
+      }
+    ],
+    "coverage": [
+      {
+        "section": "objective",
+        "itemIndex": 0,
+        "competencyId": "business.spec",
+        "challengeIds": [
+          "business.spec"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 0,
+        "competencyId": "business.decision",
+        "challengeIds": [
+          "business.decision",
+          "business.spec"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 1,
+        "competencyId": "business.decision",
+        "challengeIds": [
+          "business.decision",
+          "business.spec"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 2,
+        "competencyId": "business.decision",
+        "challengeIds": [
+          "business.decision",
+          "business.spec"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 3,
+        "competencyId": "business.decision",
+        "challengeIds": [
+          "business.decision",
+          "business.spec"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 4,
+        "competencyId": "business.decision",
+        "challengeIds": [
+          "business.decision",
+          "business.checklist",
+          "business.spec"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 5,
+        "competencyId": "business.spec",
+        "challengeIds": [
+          "business.spec"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 6,
+        "competencyId": "business.checklist",
+        "challengeIds": [
+          "business.checklist",
+          "business.spec"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 7,
+        "competencyId": "business.pitfalls",
+        "challengeIds": [
+          "business.pitfalls",
+          "business.spec"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 0,
+        "competencyId": "business.checklist",
+        "challengeIds": [
+          "business.checklist",
+          "business.spec"
+        ]
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 0,
+        "competencyId": "business.spec",
+        "challengeIds": [
+          "business.spec"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 0,
+        "competencyId": "business.pitfalls",
+        "challengeIds": [
+          "business.pitfalls"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 1,
+        "competencyId": "business.pitfalls",
+        "challengeIds": [
+          "business.pitfalls",
+          "business.spec"
+        ]
+      },
+      {
+        "section": "doneCriteria",
+        "itemIndex": 0,
+        "competencyId": "business.spec",
+        "challengeIds": [
+          "business.spec"
+        ]
+      }
+    ],
+    "passPolicy": {
+      "requiredPillars": [
+        "essence",
+        "tooling",
+        "pitfall",
+        "practice"
+      ]
+    }
+  },
+  "labs": [
+    {
+      "kind": "decision",
+      "id": "business.spec.0",
+      "title": "Bản mô tả bài toán một trang",
+      "description": "Nhóm giữ chân thuê bao cần quyết định ai được hỗ trợ vào đầu tuần. Khung phải vừa khớp cửa sổ dự đoán và chỉ tiêu tối đa 50 lượt.",
+      "stages": [
+        {
+          "id": "action",
+          "label": "Stakeholder và hành động",
+          "options": [
+            {
+              "id": "a",
+              "label": "Nhóm giữ chân thuê bao → Đề nghị tư vấn gói với tối đa 50 tài khoản mỗi tuần",
+              "note": "Xác suất cần được chuyển thành một hành động có người chịu trách nhiệm."
+            },
+            {
+              "id": "b",
+              "label": "Xuất mọi xác suất mà chưa có người quyết định",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "label",
+          "label": "Nhãn và prediction horizon",
+          "options": [
+            {
+              "id": "a",
+              "label": "Sử dụng mọi tài khoản đã rời trước khi chấm điểm",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "b",
+              "label": "Không gia hạn trong 30 ngày tính từ lúc chấm điểm",
+              "note": "Nhãn quan sát sau mốc chấm theo một cửa sổ cố định."
+            }
+          ]
+        },
+        {
+          "id": "population",
+          "label": "Eligible population",
+          "options": [
+            {
+              "id": "a",
+              "label": "Tài khoản đang hoạt động, còn trong kỳ gia hạn và có kênh liên hệ hợp lệ",
+              "note": "Khung hành động chỉ gồm đối tượng thực sự đủ điều kiện."
+            },
+            {
+              "id": "b",
+              "label": "Mọi ID kể cả tài khoản đã ngừng và không thể liên hệ",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "evidence",
+          "label": "Metric và baseline",
+          "options": [
+            {
+              "id": "a",
+              "label": "Accuracy toàn population và không so quy trình cũ",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "b",
+              "label": "Precision tại top 50 theo capacity. Baseline: Ưu tiên thuê bao gần đến hạn có số lần dùng giảm trong tháng vừa qua",
+              "note": "Dương tính hiếm có thể khiến accuracy cao mà danh sách gọi không hữu ích."
+            }
+          ]
+        },
+        {
+          "id": "cost",
+          "label": "Chi phí sai",
+          "options": [
+            {
+              "id": "a",
+              "label": "Liên hệ không cần thiết và tiêu tốn lượt. Bỏ lỡ thuê bao có thể được giữ lại",
+              "note": "Dùng chi phí và capacity để chốt ngưỡng phù hợp."
+            },
+            {
+              "id": "b",
+              "label": "Hai loại sai có chi phí bằng 0",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "success",
+          "label": "Feasibility và đánh giá hành động",
+          "options": [
+            {
+              "id": "a",
+              "label": "Lấy churn thật tương lai làm feature và coi recall là uplift",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "b",
+              "label": "Chỉ dùng feature có tại lúc chấm. Thử có đối chứng để đo uplift sau hành động.",
+              "note": "Đo nhóm có nguy cơ và đo hiệu quả can thiệp là hai câu hỏi."
+            }
+          ]
+        }
+      ],
+      "exportTitle": "Problem framing giữ chân"
+    },
+    {
+      "kind": "decision",
+      "id": "business.spec.1",
+      "title": "Bản mô tả bài toán một trang",
+      "description": "Nhóm hỗ trợ người bán cần quyết định ai được hỗ trợ vào đầu tuần. Khung phải vừa khớp cửa sổ dự đoán và chỉ tiêu tối đa 30 lượt.",
+      "stages": [
+        {
+          "id": "action",
+          "label": "Stakeholder và hành động",
+          "options": [
+            {
+              "id": "b",
+              "label": "Nhóm hỗ trợ người bán → Mời hỗ trợ tối đa 30 người bán mỗi tuần",
+              "note": "Xác suất cần được chuyển thành một hành động có người chịu trách nhiệm."
+            },
+            {
+              "id": "a",
+              "label": "Xuất mọi xác suất mà chưa có người quyết định",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "label",
+          "label": "Nhãn và prediction horizon",
+          "options": [
+            {
+              "id": "b",
+              "label": "Sử dụng mọi tài khoản đã rời trước khi chấm điểm",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "a",
+              "label": "Không đăng sản phẩm trong 21 ngày kế tiếp sau ngày chấm điểm",
+              "note": "Nhãn quan sát sau mốc chấm theo một cửa sổ cố định."
+            }
+          ]
+        },
+        {
+          "id": "population",
+          "label": "Eligible population",
+          "options": [
+            {
+              "id": "b",
+              "label": "Người bán còn hoạt động, có lịch sử đăng và thuộc chương trình hỗ trợ",
+              "note": "Khung hành động chỉ gồm đối tượng thực sự đủ điều kiện."
+            },
+            {
+              "id": "a",
+              "label": "Mọi ID kể cả tài khoản đã ngừng và không thể liên hệ",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "evidence",
+          "label": "Metric và baseline",
+          "options": [
+            {
+              "id": "b",
+              "label": "Accuracy toàn population và không so quy trình cũ",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "a",
+              "label": "Precision tại top 30 theo capacity. Baseline: Ưu tiên người bán có thời gian từ lần đăng gần nhất dài nhất",
+              "note": "Dương tính hiếm có thể khiến accuracy cao mà danh sách gọi không hữu ích."
+            }
+          ]
+        },
+        {
+          "id": "cost",
+          "label": "Chi phí sai",
+          "options": [
+            {
+              "id": "b",
+              "label": "Làm phiền người bán còn kế hoạch đăng và lãng phí suất. Bỏ lỡ người bán đang cần hỗ trợ",
+              "note": "Dùng chi phí và capacity để chốt ngưỡng phù hợp."
+            },
+            {
+              "id": "a",
+              "label": "Hai loại sai có chi phí bằng 0",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "success",
+          "label": "Feasibility và đánh giá hành động",
+          "options": [
+            {
+              "id": "b",
+              "label": "Lấy churn thật tương lai làm feature và coi recall là uplift",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "a",
+              "label": "Chỉ dùng feature có tại lúc chấm. Thử có đối chứng để đo uplift sau hành động.",
+              "note": "Đo nhóm có nguy cơ và đo hiệu quả can thiệp là hai câu hỏi."
+            }
+          ]
+        }
+      ],
+      "exportTitle": "Problem framing giữ chân"
+    }
+  ],
+  "guide": {
+    "intro": "Biến yêu cầu dự đoán churn thành quyết định đủ cụ thể để vận hành trong hạn mức. Viết đối tượng, nhãn, cửa sổ, hành động, baseline và chi phí trước khi huấn luyện.",
+    "next": "Lập bản một trang cho thuê bao hoặc người bán và xuất bản HTML.",
+    "methods": [
+      {
+        "label": "Định nghĩa một quyết định có người phụ trách",
+        "description": "Tên stakeholder cần đi kèm hành động và mốc thực hiện. Với nhóm chỉ xử lý được 50 lượt mỗi tuần, mô hình cần ưu tiên tối đa 50 đối tượng đủ điều kiện."
+      },
+      {
+        "label": "Target và horizon",
+        "description": "Target đo sự kiện trong khoảng sau prediction time, ví dụ không gia hạn trong 30 ngày. Kiểm thời điểm lấy feature. Dữ liệu ghi sau khi ra quyết định chỉ dùng làm nhãn hoặc đánh giá."
+      },
+      {
+        "label": "So với cách đang làm",
+        "description": "Chi phí FP là dùng suất không cần thiết. FN bỏ lỡ người có nguy cơ. Precision tại K đo chất lượng danh sách trong capacity. Thử nghiệm đối chứng đo can thiệp có thực sự giúp giữ người hay không."
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "business.source1",
+      "publisher": "scikit-learn",
+      "title": "Scikit-learn user guide",
+      "url": "https://scikit-learn.org/stable/user_guide.html",
+      "purpose": "Đối chiếu ngữ nghĩa estimator, split, pipeline và phép đo.",
+      "versionScope": "Tài liệu tham chiếu",
+      "retrievedOn": "2026-11-26",
+      "topicIds": [
+        59
+      ],
+      "licenseStatus": "reference_link_only_no_copied_assets",
+      "attribution": "scikit-learn",
+      "notes": "Đọc sâu tùy chọn."
+    }
+  ],
+  "variantSets": [
+    {
+      "id": "business.decision.variants",
+      "fixtureRef": "business.decision.fixtures",
+      "variants": [
+        {
+          "id": "business.decision.a",
+          "context": "Đội giữ chân xử lý 50 lượt một tuần.",
+          "solution": "Chọn người có thể hành động, chốt horizon từ lúc chấm điểm và áp giới hạn dùng suất.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "action",
+              "label": "Đầu ra nên hỗ trợ gì?",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Đề nghị tư vấn gói với tối đa 50 tài khoản mỗi tuần"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Báo cáo điểm cho mọi người mà không có bước xử lý"
+                }
+              ],
+              "feedback": "Hành động phải có constraint và người chịu trách nhiệm."
+            },
+            {
+              "kind": "choice",
+              "id": "horizon",
+              "label": "Nhãn đo trong cửa sổ nào?",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Chỉ dùng trạng thái trước lúc chấm"
+                },
+                {
+                  "id": "correct",
+                  "label": "Không gia hạn trong 30 ngày tính từ lúc chấm điểm"
+                }
+              ],
+              "feedback": "Cửa sổ nhãn bắt đầu sau hoặc từ prediction time."
+            }
+          ]
+        },
+        {
+          "id": "business.decision.b",
+          "context": "Đội hỗ trợ người bán xử lý 30 lượt một tuần.",
+          "solution": "Chọn người có thể hành động, chốt horizon từ lúc chấm điểm và áp giới hạn dùng suất.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "action",
+              "label": "Đầu ra nên hỗ trợ gì?",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Báo cáo điểm cho mọi người mà không có bước xử lý"
+                },
+                {
+                  "id": "correct",
+                  "label": "Mời hỗ trợ tối đa 30 người bán mỗi tuần"
+                }
+              ],
+              "feedback": "Hành động phải có constraint và người chịu trách nhiệm."
+            },
+            {
+              "kind": "choice",
+              "id": "horizon",
+              "label": "Nhãn đo trong cửa sổ nào?",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Không đăng sản phẩm trong 21 ngày kế tiếp sau ngày chấm điểm"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Chỉ dùng trạng thái trước lúc chấm"
+                }
+              ],
+              "feedback": "Cửa sổ nhãn bắt đầu sau hoặc từ prediction time."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "business.checklist.variants",
+      "fixtureRef": "business.checklist.fixtures",
+      "variants": [
+        {
+          "id": "business.checklist.a",
+          "context": "Stakeholder muốn giảm churn nhưng reporting chưa ghi khi nào hành động.",
+          "solution": "Checklist cần action, eligibility, target, horizon, metric, baseline, cost và feature availability.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "baseline",
+              "label": "Baseline hợp lý trong tình huống",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Ưu tiên thuê bao gần đến hạn có số lần dùng giảm trong tháng vừa qua"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Kết quả train tốt nhất của pipeline mới"
+                }
+              ],
+              "feedback": "Baseline mô tả một chính sách đơn giản có thể chạy."
+            },
+            {
+              "kind": "choice",
+              "id": "metric",
+              "label": "Đo danh sách đúng trong hạn mức",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Tỷ lệ dự đoán đúng trên đa số âm"
+                },
+                {
+                  "id": "correct",
+                  "label": "Precision tại K có K bằng capacity"
+                }
+              ],
+              "feedback": "K đo phần workload thực sự xử lý."
+            }
+          ]
+        },
+        {
+          "id": "business.checklist.b",
+          "context": "Đội đã có cách ưu tiên thủ công.",
+          "solution": "Checklist cần action, eligibility, target, horizon, metric, baseline, cost và feature availability.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "baseline",
+              "label": "Baseline hợp lý trong tình huống",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Kết quả train tốt nhất của pipeline mới"
+                },
+                {
+                  "id": "correct",
+                  "label": "Ưu tiên người bán có thời gian từ lần đăng gần nhất dài nhất"
+                }
+              ],
+              "feedback": "Baseline mô tả một chính sách đơn giản có thể chạy."
+            },
+            {
+              "kind": "choice",
+              "id": "metric",
+              "label": "Đo danh sách đúng trong hạn mức",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Precision tại K có K bằng capacity"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Tỷ lệ dự đoán đúng trên đa số âm"
+                }
+              ],
+              "feedback": "K đo phần workload thực sự xử lý."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "business.pitfalls.variants",
+      "fixtureRef": "business.pitfalls.fixtures",
+      "variants": [
+        {
+          "id": "business.pitfalls.a",
+          "context": "Yêu cầu “làm AI churn” chưa chỉ định cách liên hệ.",
+          "solution": "Xác định hành động và eligibility trước. Bỏ cột phát sinh sau mốc. Đo hiệu quả can thiệp riêng.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "use",
+              "label": "Bước đầu khi chưa có quyết định",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Hỏi ai hành động, trên ai và năng lực xử lý"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Chọn mạng sâu rồi tìm nơi dùng"
+                }
+              ],
+              "feedback": "Mô hình chưa có tiêu chí đánh giá khi không có decision."
+            },
+            {
+              "kind": "choice",
+              "id": "future",
+              "label": "Feature ghi kết quả sau lúc gọi",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Giữ vì tương quan cao với churn"
+                },
+                {
+                  "id": "correct",
+                  "label": "Bỏ khỏi dữ liệu đầu vào ở prediction time"
+                }
+              ],
+              "feedback": "Đây là dữ liệu tương lai đối với lúc chấm."
+            }
+          ]
+        },
+        {
+          "id": "business.pitfalls.b",
+          "context": "Một cột ghi nhận kết quả gọi sau khi chấm điểm.",
+          "solution": "Xác định hành động và eligibility trước. Bỏ cột phát sinh sau mốc. Đo hiệu quả can thiệp riêng.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "use",
+              "label": "Bước đầu khi chưa có quyết định",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Chọn mạng sâu rồi tìm nơi dùng"
+                },
+                {
+                  "id": "correct",
+                  "label": "Hỏi ai hành động, trên ai và năng lực xử lý"
+                }
+              ],
+              "feedback": "Mô hình chưa có tiêu chí đánh giá khi không có decision."
+            },
+            {
+              "kind": "choice",
+              "id": "future",
+              "label": "Feature ghi kết quả sau lúc gọi",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Bỏ khỏi dữ liệu đầu vào ở prediction time"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Giữ vì tương quan cao với churn"
+                }
+              ],
+              "feedback": "Đây là dữ liệu tương lai đối với lúc chấm."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "business.spec.variants",
+      "fixtureRef": "business.spec.fixtures",
+      "variants": [
+        {
+          "id": "business.spec.a",
+          "context": "Lập thiết kế giữ chân thuê bao.",
+          "solution": "Hoàn thành các lựa chọn và tải problem framing. Kiểm constraint trước khi đề xuất metric.",
+          "fields": [],
+          "exercise": {
+            "kind": "decision",
+            "lab": {
+              "kind": "decision",
+              "id": "business.spec.0",
+              "title": "Bản mô tả bài toán một trang",
+              "description": "Nhóm giữ chân thuê bao cần quyết định ai được hỗ trợ vào đầu tuần. Khung phải vừa khớp cửa sổ dự đoán và chỉ tiêu tối đa 50 lượt.",
+              "stages": [
+                {
+                  "id": "action",
+                  "label": "Stakeholder và hành động",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "Nhóm giữ chân thuê bao → Đề nghị tư vấn gói với tối đa 50 tài khoản mỗi tuần",
+                      "note": "Xác suất cần được chuyển thành một hành động có người chịu trách nhiệm."
+                    },
+                    {
+                      "id": "b",
+                      "label": "Xuất mọi xác suất mà chưa có người quyết định",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    }
+                  ]
+                },
+                {
+                  "id": "label",
+                  "label": "Nhãn và prediction horizon",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "Sử dụng mọi tài khoản đã rời trước khi chấm điểm",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    },
+                    {
+                      "id": "b",
+                      "label": "Không gia hạn trong 30 ngày tính từ lúc chấm điểm",
+                      "note": "Nhãn quan sát sau mốc chấm theo một cửa sổ cố định."
+                    }
+                  ]
+                },
+                {
+                  "id": "population",
+                  "label": "Eligible population",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "Tài khoản đang hoạt động, còn trong kỳ gia hạn và có kênh liên hệ hợp lệ",
+                      "note": "Khung hành động chỉ gồm đối tượng thực sự đủ điều kiện."
+                    },
+                    {
+                      "id": "b",
+                      "label": "Mọi ID kể cả tài khoản đã ngừng và không thể liên hệ",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    }
+                  ]
+                },
+                {
+                  "id": "evidence",
+                  "label": "Metric và baseline",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "Accuracy toàn population và không so quy trình cũ",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    },
+                    {
+                      "id": "b",
+                      "label": "Precision tại top 50 theo capacity. Baseline: Ưu tiên thuê bao gần đến hạn có số lần dùng giảm trong tháng vừa qua",
+                      "note": "Dương tính hiếm có thể khiến accuracy cao mà danh sách gọi không hữu ích."
+                    }
+                  ]
+                },
+                {
+                  "id": "cost",
+                  "label": "Chi phí sai",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "Liên hệ không cần thiết và tiêu tốn lượt. Bỏ lỡ thuê bao có thể được giữ lại",
+                      "note": "Dùng chi phí và capacity để chốt ngưỡng phù hợp."
+                    },
+                    {
+                      "id": "b",
+                      "label": "Hai loại sai có chi phí bằng 0",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    }
+                  ]
+                },
+                {
+                  "id": "success",
+                  "label": "Feasibility và đánh giá hành động",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "Lấy churn thật tương lai làm feature và coi recall là uplift",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    },
+                    {
+                      "id": "b",
+                      "label": "Chỉ dùng feature có tại lúc chấm. Thử có đối chứng để đo uplift sau hành động.",
+                      "note": "Đo nhóm có nguy cơ và đo hiệu quả can thiệp là hai câu hỏi."
+                    }
+                  ]
+                }
+              ],
+              "exportTitle": "Problem framing giữ chân"
+            },
+            "accepted": {
+              "action": [
+                "a"
+              ],
+              "label": [
+                "b"
+              ],
+              "population": [
+                "a"
+              ],
+              "evidence": [
+                "b"
+              ],
+              "cost": [
+                "a"
+              ],
+              "success": [
+                "b"
+              ]
+            },
+            "solution": {
+              "kind": "decision",
+              "choices": {
+                "action": "a",
+                "label": "b",
+                "population": "a",
+                "evidence": "b",
+                "cost": "a",
+                "success": "b"
+              }
+            },
+            "feedback": "So sánh từng lựa chọn với câu hỏi, bảng số liệu và điều kiện của tình huống."
+          }
+        },
+        {
+          "id": "business.spec.b",
+          "context": "Lập thiết kế kích hoạt người bán.",
+          "solution": "Hoàn thành các lựa chọn và tải problem framing. Kiểm constraint trước khi đề xuất metric.",
+          "fields": [],
+          "exercise": {
+            "kind": "decision",
+            "lab": {
+              "kind": "decision",
+              "id": "business.spec.1",
+              "title": "Bản mô tả bài toán một trang",
+              "description": "Nhóm hỗ trợ người bán cần quyết định ai được hỗ trợ vào đầu tuần. Khung phải vừa khớp cửa sổ dự đoán và chỉ tiêu tối đa 30 lượt.",
+              "stages": [
+                {
+                  "id": "action",
+                  "label": "Stakeholder và hành động",
+                  "options": [
+                    {
+                      "id": "b",
+                      "label": "Nhóm hỗ trợ người bán → Mời hỗ trợ tối đa 30 người bán mỗi tuần",
+                      "note": "Xác suất cần được chuyển thành một hành động có người chịu trách nhiệm."
+                    },
+                    {
+                      "id": "a",
+                      "label": "Xuất mọi xác suất mà chưa có người quyết định",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    }
+                  ]
+                },
+                {
+                  "id": "label",
+                  "label": "Nhãn và prediction horizon",
+                  "options": [
+                    {
+                      "id": "b",
+                      "label": "Sử dụng mọi tài khoản đã rời trước khi chấm điểm",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    },
+                    {
+                      "id": "a",
+                      "label": "Không đăng sản phẩm trong 21 ngày kế tiếp sau ngày chấm điểm",
+                      "note": "Nhãn quan sát sau mốc chấm theo một cửa sổ cố định."
+                    }
+                  ]
+                },
+                {
+                  "id": "population",
+                  "label": "Eligible population",
+                  "options": [
+                    {
+                      "id": "b",
+                      "label": "Người bán còn hoạt động, có lịch sử đăng và thuộc chương trình hỗ trợ",
+                      "note": "Khung hành động chỉ gồm đối tượng thực sự đủ điều kiện."
+                    },
+                    {
+                      "id": "a",
+                      "label": "Mọi ID kể cả tài khoản đã ngừng và không thể liên hệ",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    }
+                  ]
+                },
+                {
+                  "id": "evidence",
+                  "label": "Metric và baseline",
+                  "options": [
+                    {
+                      "id": "b",
+                      "label": "Accuracy toàn population và không so quy trình cũ",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    },
+                    {
+                      "id": "a",
+                      "label": "Precision tại top 30 theo capacity. Baseline: Ưu tiên người bán có thời gian từ lần đăng gần nhất dài nhất",
+                      "note": "Dương tính hiếm có thể khiến accuracy cao mà danh sách gọi không hữu ích."
+                    }
+                  ]
+                },
+                {
+                  "id": "cost",
+                  "label": "Chi phí sai",
+                  "options": [
+                    {
+                      "id": "b",
+                      "label": "Làm phiền người bán còn kế hoạch đăng và lãng phí suất. Bỏ lỡ người bán đang cần hỗ trợ",
+                      "note": "Dùng chi phí và capacity để chốt ngưỡng phù hợp."
+                    },
+                    {
+                      "id": "a",
+                      "label": "Hai loại sai có chi phí bằng 0",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    }
+                  ]
+                },
+                {
+                  "id": "success",
+                  "label": "Feasibility và đánh giá hành động",
+                  "options": [
+                    {
+                      "id": "b",
+                      "label": "Lấy churn thật tương lai làm feature và coi recall là uplift",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    },
+                    {
+                      "id": "a",
+                      "label": "Chỉ dùng feature có tại lúc chấm. Thử có đối chứng để đo uplift sau hành động.",
+                      "note": "Đo nhóm có nguy cơ và đo hiệu quả can thiệp là hai câu hỏi."
+                    }
+                  ]
+                }
+              ],
+              "exportTitle": "Problem framing giữ chân"
+            },
+            "accepted": {
+              "action": [
+                "b"
+              ],
+              "label": [
+                "a"
+              ],
+              "population": [
+                "b"
+              ],
+              "evidence": [
+                "a"
+              ],
+              "cost": [
+                "b"
+              ],
+              "success": [
+                "a"
+              ]
+            },
+            "solution": {
+              "kind": "decision",
+              "choices": {
+                "action": "b",
+                "label": "a",
+                "population": "b",
+                "evidence": "a",
+                "cost": "b",
+                "success": "a"
+              }
+            },
+            "feedback": "So sánh từng lựa chọn với câu hỏi, bảng số liệu và điều kiện của tình huống."
+          }
+        }
+      ]
+    }
+  ],
+  "integrity": {
+    "sha256": "04e304e70a920f16cc7c6d1140ec2c3d5b3f0735c9456b769bebe741b3e0649b",
+    "sizeBytes": 19290
+  }
+}

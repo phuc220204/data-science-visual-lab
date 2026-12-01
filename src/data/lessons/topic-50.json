@@ -1,0 +1,1089 @@
+{
+  "lesson": {
+    "schemaVersion": 1,
+    "id": "topic.50",
+    "topicId": 50,
+    "scope": "topic",
+    "status": "review",
+    "revision": 1,
+    "title": "Model Calibration",
+    "objectives": [
+      {
+        "id": "calibration.concept",
+        "text": "Giải thích quan hệ giữa p và tần suất."
+      },
+      {
+        "id": "calibration.tool",
+        "text": "Chọn đúng API đo lường và fit hiệu chỉnh."
+      },
+      {
+        "id": "calibration.bug",
+        "text": "Giữ test độc lập và tách calibration khỏi ranking."
+      },
+      {
+        "id": "calibration.practice",
+        "text": "Tính Brier và tọa độ diagram trên test untouched."
+      }
+    ],
+    "sourceRefs": [
+      {
+        "section": "objective",
+        "itemIndex": 0
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 0
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 1
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 2
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 3
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 4
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 5
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 0
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 1
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 2
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 0
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 0
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 1
+      },
+      {
+        "section": "doneCriteria",
+        "itemIndex": 0
+      }
+    ],
+    "sources": [
+      "calibration.source1"
+    ],
+    "game": {
+      "type": "CODE_REFACTOR_LAB",
+      "language": "python",
+      "mode": "runtime",
+      "starterRef": "calibration.read.0",
+      "allowedCommandIds": [
+        "run",
+        "submit"
+      ]
+    },
+    "challenges": [
+      {
+        "id": "calibration.concept",
+        "pillar": "essence",
+        "required": true,
+        "prompt": "Đọc mức tự tin và Brier",
+        "variantSetId": "calibration.concept.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "calibration.concept.fixtures"
+        },
+        "hints": [
+          "Đọc tình huống.",
+          "Xác định điều cần kiểm.",
+          "Đối chiếu với ví dụ trong Khám phá."
+        ]
+      },
+      {
+        "id": "calibration.tool",
+        "pillar": "tooling",
+        "required": true,
+        "prompt": "Ghép calibration_curve, Brier và calibrator",
+        "variantSetId": "calibration.tool.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "calibration.tool.fixtures"
+        },
+        "hints": [
+          "Đọc tình huống.",
+          "Xác định điều cần kiểm.",
+          "Đối chiếu với ví dụ trong Khám phá."
+        ]
+      },
+      {
+        "id": "calibration.bug",
+        "pillar": "pitfall",
+        "required": true,
+        "prompt": "Chặn fit calibrator trên test",
+        "variantSetId": "calibration.bug.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "calibration.bug.fixtures"
+        },
+        "hints": [
+          "Đọc tình huống.",
+          "Xác định điều cần kiểm.",
+          "Đối chiếu với ví dụ trong Khám phá."
+        ]
+      },
+      {
+        "id": "calibration.practice",
+        "pillar": "practice",
+        "required": true,
+        "prompt": "So khả năng calibration của ba pipeline",
+        "variantSetId": "calibration.practice.variants",
+        "validator": {
+          "id": "runtime.code",
+          "version": 1,
+          "fixtureRef": "calibration.practice.fixtures"
+        },
+        "hints": [
+          "Đọc tên cột và hợp đồng đầu ra.",
+          "Chạy thử với fixture đang mở.",
+          "Kiểm trường hợp biên trước khi nộp."
+        ]
+      }
+    ],
+    "coverage": [
+      {
+        "section": "objective",
+        "itemIndex": 0,
+        "competencyId": "calibration.practice",
+        "challengeIds": [
+          "calibration.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 0,
+        "competencyId": "calibration.concept",
+        "challengeIds": [
+          "calibration.concept"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 1,
+        "competencyId": "calibration.concept",
+        "challengeIds": [
+          "calibration.concept"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 2,
+        "competencyId": "calibration.tool",
+        "challengeIds": [
+          "calibration.tool",
+          "calibration.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 3,
+        "competencyId": "calibration.concept",
+        "challengeIds": [
+          "calibration.concept",
+          "calibration.tool",
+          "calibration.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 4,
+        "competencyId": "calibration.tool",
+        "challengeIds": [
+          "calibration.tool",
+          "calibration.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 5,
+        "competencyId": "calibration.bug",
+        "challengeIds": [
+          "calibration.bug",
+          "calibration.practice"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 0,
+        "competencyId": "calibration.tool",
+        "challengeIds": [
+          "calibration.tool",
+          "calibration.practice"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 1,
+        "competencyId": "calibration.tool",
+        "challengeIds": [
+          "calibration.tool",
+          "calibration.practice"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 2,
+        "competencyId": "calibration.tool",
+        "challengeIds": [
+          "calibration.tool",
+          "calibration.practice"
+        ]
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 0,
+        "competencyId": "calibration.practice",
+        "challengeIds": [
+          "calibration.practice"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 0,
+        "competencyId": "calibration.bug",
+        "challengeIds": [
+          "calibration.bug",
+          "calibration.practice"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 1,
+        "competencyId": "calibration.concept",
+        "challengeIds": [
+          "calibration.concept",
+          "calibration.bug"
+        ]
+      },
+      {
+        "section": "doneCriteria",
+        "itemIndex": 0,
+        "competencyId": "calibration.practice",
+        "challengeIds": [
+          "calibration.practice"
+        ]
+      }
+    ],
+    "passPolicy": {
+      "requiredPillars": [
+        "essence",
+        "tooling",
+        "pitfall",
+        "practice"
+      ]
+    }
+  },
+  "labs": [
+    {
+      "kind": "decision",
+      "id": "calibration.read.0",
+      "title": "Đọc reliability diagram theo bin",
+      "description": "Trục X là xác suất trung bình. Trục Y là tỷ lệ dương quan sát. Đọc x/y và số dòng trước chọn calibrator.",
+      "stages": [
+        {
+          "id": "read",
+          "label": "Bin dự đoán 0.8, thực tế 0.6",
+          "options": [
+            {
+              "id": "a",
+              "label": "Model tự tin quá ở bin này",
+              "note": "Bin cho tần suất thực tế."
+            },
+            {
+              "id": "b",
+              "label": "Tỷ lệ dự đoán đúng luôn bằng 80%",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "metric",
+          "label": "So xác suất và thứ hạng",
+          "options": [
+            {
+              "id": "a",
+              "label": "Dùng AUC làm bằng chứng calibration",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "b",
+              "label": "Đọc reliability và Brier cùng AUC nếu cần ranking",
+              "note": "Ranking có thể giữ nguyên khi thay thang điểm."
+            }
+          ]
+        },
+        {
+          "id": "method",
+          "label": "Có ít mẫu cho calibration",
+          "options": [
+            {
+              "id": "a",
+              "label": "So sigmoid trong CV trước. Isotonic cần nhiều dữ liệu.",
+              "note": "Hiệu chỉnh dùng validation/CV."
+            },
+            {
+              "id": "b",
+              "label": "Fit isotonic trên test rồi báo chỉ số test",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "kind": "table",
+        "columns": [
+          "Bin",
+          "Xác suất dự đoán trung bình",
+          "Tỷ lệ dương thực tế",
+          "n"
+        ],
+        "rows": [
+          [
+            1,
+            0.2,
+            0.25,
+            8
+          ],
+          [
+            2,
+            0.45,
+            0.5,
+            8
+          ],
+          [
+            3,
+            0.8,
+            0.6,
+            10
+          ]
+        ],
+        "reliability": {
+          "title": "Reliability · mô hình tuyến tính",
+          "predicted": 1,
+          "observed": 2
+        }
+      }
+    },
+    {
+      "kind": "decision",
+      "id": "calibration.read.1",
+      "title": "Đọc reliability diagram theo bin",
+      "description": "Trục X là xác suất trung bình. Trục Y là tỷ lệ dương quan sát. Đọc x/y và số dòng trước chọn calibrator.",
+      "stages": [
+        {
+          "id": "read",
+          "label": "Bin dự đoán 0.8, thực tế 0.6",
+          "options": [
+            {
+              "id": "a",
+              "label": "Model tự tin quá ở bin này",
+              "note": "Bin cho tần suất thực tế."
+            },
+            {
+              "id": "b",
+              "label": "Tỷ lệ dự đoán đúng luôn bằng 80%",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "metric",
+          "label": "So xác suất và thứ hạng",
+          "options": [
+            {
+              "id": "a",
+              "label": "Dùng AUC làm bằng chứng calibration",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "b",
+              "label": "Đọc reliability và Brier cùng AUC nếu cần ranking",
+              "note": "Ranking có thể giữ nguyên khi thay thang điểm."
+            }
+          ]
+        },
+        {
+          "id": "method",
+          "label": "Có ít mẫu cho calibration",
+          "options": [
+            {
+              "id": "a",
+              "label": "So sigmoid trong CV trước. Isotonic cần nhiều dữ liệu.",
+              "note": "Hiệu chỉnh dùng validation/CV."
+            },
+            {
+              "id": "b",
+              "label": "Fit isotonic trên test rồi báo chỉ số test",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "kind": "table",
+        "columns": [
+          "Bin",
+          "Xác suất dự đoán trung bình",
+          "Tỷ lệ dương thực tế",
+          "n"
+        ],
+        "rows": [
+          [
+            1,
+            0.12,
+            0.16666666666666666,
+            6
+          ],
+          [
+            2,
+            0.45,
+            0.4,
+            10
+          ],
+          [
+            3,
+            0.8,
+            0.6,
+            5
+          ]
+        ],
+        "reliability": {
+          "title": "Reliability · mô hình cây",
+          "predicted": 1,
+          "observed": 2
+        }
+      }
+    }
+  ],
+  "guide": {
+    "intro": "Xác suất 0,8 có ý nghĩa khi thực tế khoảng 80% trường hợp tương tự là dương. So reliability và Brier giữa mô hình trước và sau hiệu chỉnh.",
+    "next": "Đọc tọa độ từng bin rồi chạy phép so LogisticRegression, forest và forest sigmoid.",
+    "methods": [
+      {
+        "label": "Xác suất theo tần suất",
+        "description": "Calibration tốt khi tỷ lệ outcome gần mức xác suất dự báo. Reliability diagram ghép xác suất trung bình với tỷ lệ dương mỗi bin. Hiện cả cỡ mẫu để đọc độ chắc chắn."
+      },
+      {
+        "label": "Brier score và ranking",
+        "description": "Brier trung bình của (p−y)², nhỏ tốt hơn. Nó tổng hợp lỗi xác suất và chịu ảnh hưởng cả calibration lẫn khả năng phân biệt. AUC đo ranking, nên có thể giữ nguyên sau biến đổi đơn điệu."
+      },
+      {
+        "label": "Hiệu chỉnh tách khỏi test",
+        "description": "Sigmoid/Platt mô tả hàm đơn điệu đơn giản. Isotonic linh hoạt hơn và cần nhiều mẫu. CalibratedClassifierCV tạo dự đoán ngoài fold train theo cấu hình. Khóa lựa chọn trước test."
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "calibration.source1",
+      "publisher": "scikit-learn",
+      "title": "Probability calibration",
+      "url": "https://scikit-learn.org/stable/modules/calibration.html",
+      "purpose": "Đối chiếu API và giả định của phương pháp.",
+      "versionScope": "Tài liệu tham chiếu",
+      "retrievedOn": "2026-11-26",
+      "topicIds": [
+        50
+      ],
+      "licenseStatus": "reference_link_only_no_copied_assets",
+      "attribution": "scikit-learn",
+      "notes": "Đọc sâu tùy chọn."
+    }
+  ],
+  "variantSets": [
+    {
+      "id": "calibration.concept.variants",
+      "fixtureRef": "calibration.concept.fixtures",
+      "variants": [
+        {
+          "id": "calibration.concept.a",
+          "context": "Bin p≈0.8 có 6/10 nhãn dương.",
+          "solution": "Bin có observed .6 nên dự đoán quá cao. Ranking có thể không đổi.",
+          "fields": [
+            {
+              "kind": "number",
+              "id": "rate",
+              "label": "Tỷ lệ dương khi 6/10",
+              "expected": 0.6,
+              "tolerance": 0.00001,
+              "feedback": "Chia số dương cho tổng trong bin."
+            },
+            {
+              "kind": "choice",
+              "id": "loss",
+              "label": "Brier với y=1 và p=0.7",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "0.7"
+                },
+                {
+                  "id": "correct",
+                  "label": "(0.7−1)² = 0.09"
+                }
+              ],
+              "feedback": "Brier là sai số bình phương xác suất."
+            }
+          ]
+        },
+        {
+          "id": "calibration.concept.b",
+          "context": "Model giữ rank nhưng đẩy tất cả điểm gần 1.",
+          "solution": "Bin có observed .6 nên dự đoán quá cao. Ranking có thể không đổi.",
+          "fields": [
+            {
+              "kind": "number",
+              "id": "rate",
+              "label": "Tỷ lệ dương khi 6/10",
+              "expected": 0.6,
+              "tolerance": 0.00001,
+              "feedback": "Chia số dương cho tổng trong bin."
+            },
+            {
+              "kind": "choice",
+              "id": "loss",
+              "label": "Brier với y=1 và p=0.7",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "(0.7−1)² = 0.09"
+                },
+                {
+                  "id": "wrong",
+                  "label": "0.7"
+                }
+              ],
+              "feedback": "Brier là sai số bình phương xác suất."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "calibration.tool.variants",
+      "fixtureRef": "calibration.tool.fixtures",
+      "variants": [
+        {
+          "id": "calibration.tool.a",
+          "context": "Model forest có output probability.",
+          "solution": "Dùng calibration_curve để tính bin. brier_score_loss đo sai số. CalibratedClassifierCV hiệu chỉnh trong CV.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "curve",
+              "label": "Lấy hai vector cho reliability",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "calibration_curve(y, p)"
+                },
+                {
+                  "id": "wrong",
+                  "label": "brier_score_loss(y, p) trả curve"
+                }
+              ],
+              "feedback": "Brier trả một số."
+            },
+            {
+              "kind": "choice",
+              "id": "model",
+              "label": "Hiệu chỉnh sigmoid trong CV",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "roc_auc_score()"
+                },
+                {
+                  "id": "correct",
+                  "label": "CalibratedClassifierCV(...,method=\"sigmoid\")"
+                }
+              ],
+              "feedback": "AUC đo ranking, không fit hiệu chỉnh."
+            }
+          ]
+        },
+        {
+          "id": "calibration.tool.b",
+          "context": "Cần bin x và y cho reliability.",
+          "solution": "Dùng calibration_curve để tính bin. brier_score_loss đo sai số. CalibratedClassifierCV hiệu chỉnh trong CV.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "curve",
+              "label": "Lấy hai vector cho reliability",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "brier_score_loss(y, p) trả curve"
+                },
+                {
+                  "id": "correct",
+                  "label": "calibration_curve(y, p)"
+                }
+              ],
+              "feedback": "Brier trả một số."
+            },
+            {
+              "kind": "choice",
+              "id": "model",
+              "label": "Hiệu chỉnh sigmoid trong CV",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "CalibratedClassifierCV(...,method=\"sigmoid\")"
+                },
+                {
+                  "id": "wrong",
+                  "label": "roc_auc_score()"
+                }
+              ],
+              "feedback": "AUC đo ranking, không fit hiệu chỉnh."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "calibration.bug.variants",
+      "fixtureRef": "calibration.bug.fixtures",
+      "variants": [
+        {
+          "id": "calibration.bug.a",
+          "context": "Đã tune isotonic trên test.",
+          "solution": "Dùng validation/CV và báo reliability/Brier cùng ranking.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "test",
+              "label": "Khôi phục phép đo độc lập",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Chọn lại trên validation rồi đo tập giữ riêng mới"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Giữ số test đã dùng tune"
+                }
+              ],
+              "feedback": "Dữ liệu tune ảnh hưởng output final."
+            },
+            {
+              "kind": "choice",
+              "id": "auc",
+              "label": "AUC tốt có đủ cho quyết định dựa p?",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Đủ vì cả hai dùng xác suất"
+                },
+                {
+                  "id": "correct",
+                  "label": "Đo thêm reliability và Brier"
+                }
+              ],
+              "feedback": "Câu hỏi calibration khác ranking."
+            }
+          ]
+        },
+        {
+          "id": "calibration.bug.b",
+          "context": "AUC tốt nhưng dự đoán p=.9 thường sai.",
+          "solution": "Dùng validation/CV và báo reliability/Brier cùng ranking.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "test",
+              "label": "Khôi phục phép đo độc lập",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Giữ số test đã dùng tune"
+                },
+                {
+                  "id": "correct",
+                  "label": "Chọn lại trên validation rồi đo tập giữ riêng mới"
+                }
+              ],
+              "feedback": "Dữ liệu tune ảnh hưởng output final."
+            },
+            {
+              "kind": "choice",
+              "id": "auc",
+              "label": "AUC tốt có đủ cho quyết định dựa p?",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Đo thêm reliability và Brier"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Đủ vì cả hai dùng xác suất"
+                }
+              ],
+              "feedback": "Câu hỏi calibration khác ranking."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "calibration.practice.variants",
+      "fixtureRef": "calibration.practice.fixtures",
+      "variants": [
+        {
+          "id": "calibration.practice.a",
+          "context": "Dùng dữ liệu giữ riêng A.",
+          "solution": "Dựng calibrator trên train CV, rồi đo với cùng tập test.",
+          "fields": [],
+          "exercise": {
+            "kind": "code",
+            "lab": {
+              "kind": "code",
+              "id": "calibration.brier.0",
+              "title": "Đo Brier và tọa độ reliability trên test",
+              "description": "Viết reliability(case). Chia rows tại test, cột cuối là nhãn. Fit logistic(max_iter=300), RandomForest(n_estimators=20,max_depth=3,random_state=7), và forest cùng cấu hình vào CalibratedClassifierCV(method=\"sigmoid\",cv=StratifiedKFold(3,shuffle=True,random_state=7)). Chỉ fit trước split. Trả logistic, forest, sigmoid → {brier,diagram}. Dùng calibration_curve(n_bins=4,strategy=\"uniform\"). diagram là [mean predicted, observed fraction] mỗi bin không trống.",
+              "language": "python",
+              "packages": "sklearn",
+              "starter": "# Viết lời giải ở đây.\n",
+              "fixtures": [
+                {
+                  "id": "case.0",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"rows\":[[0,0,0],[7,3,0],[14,6,1],[21,9,1],[28,12,1],[6,15,0],[13,1,1],[20,4,1],[27,7,1],[5,10,0],[12,13,0],[19,16,0],[26,2,1],[4,5,0],[11,8,0],[18,11,0],[25,14,1],[3,0,0],[10,3,1],[17,6,1],[24,9,1],[2,12,0],[9,15,0],[16,1,1],[23,4,1],[1,7,0],[8,10,0],[15,13,0],[22,16,1],[0,2,0],[7,5,0],[14,8,0],[21,11,1],[28,14,1],[6,0,1],[13,3,1],[20,6,1],[27,9,1],[5,12,0],[12,15,0],[19,1,1],[26,4,1],[4,7,0],[11,10,0],[18,13,1],[25,16,1],[3,2,0],[10,5,0],[17,8,1],[24,11,1],[2,14,0],[9,0,1],[16,3,1],[23,6,1],[1,9,0],[8,12,0],[15,15,0],[22,1,1],[0,4,0],[7,7,0],[14,10,0],[21,13,1],[28,16,1],[6,2,0],[13,5,1],[20,8,1],[27,11,1],[5,14,0]],\"test\":54}"
+                    }
+                  ],
+                  "tables": []
+                },
+                {
+                  "id": "case.1",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"rows\":[[2,4,0],[9,7,0],[16,10,0],[23,13,1],[1,16,0],[8,2,0],[15,5,1],[22,8,1],[0,11,0],[7,14,0],[14,0,1],[21,3,1],[28,6,1],[6,9,0],[13,12,0],[20,15,0],[27,1,1],[5,4,0],[12,7,0],[19,10,1],[26,13,1],[4,16,0],[11,2,1],[18,5,1],[25,8,1],[3,11,0],[10,14,0],[17,0,1],[24,3,1],[2,6,0],[9,9,0],[16,12,0],[23,15,1],[1,1,0],[8,4,0],[15,7,0],[22,10,1],[0,13,0],[7,16,0],[14,2,1],[21,5,1],[28,8,1],[6,11,0],[13,14,0],[20,0,1],[27,3,1],[5,6,0],[12,9,0],[19,12,1],[26,15,1],[4,1,0],[11,4,0],[18,7,1],[25,10,1],[3,13,0],[10,16,0],[17,2,1],[24,5,1],[2,8,0],[9,11,0],[16,14,0],[23,0,1],[1,3,0],[8,6,0],[15,9,1],[22,12,1],[0,15,0],[7,1,0]],\"test\":54}"
+                    }
+                  ],
+                  "tables": []
+                }
+              ],
+              "contract": {
+                "output": "result",
+                "functions": [
+                  "reliability"
+                ],
+                "vectorized": false
+              }
+            },
+            "expected": [
+              {
+                "logistic": {
+                  "brier": 0.005750895181308086,
+                  "diagram": [
+                    [
+                      0.04251484211923077,
+                      0
+                    ],
+                    [
+                      0.9610399257837193,
+                      1
+                    ]
+                  ]
+                },
+                "forest": {
+                  "brier": 0.051517825546767045,
+                  "diagram": [
+                    [
+                      0.1829853459005473,
+                      0
+                    ],
+                    [
+                      0.32028414799714355,
+                      0
+                    ],
+                    [
+                      0.7088946021298962,
+                      1
+                    ],
+                    [
+                      0.8803937537904929,
+                      1
+                    ]
+                  ]
+                },
+                "sigmoid": {
+                  "brier": 0.054480192871974344,
+                  "diagram": [
+                    [
+                      0.17758994907350314,
+                      0
+                    ],
+                    [
+                      0.37086573246765475,
+                      0
+                    ],
+                    [
+                      0.7067236581928671,
+                      1
+                    ],
+                    [
+                      0.8486626415856497,
+                      1
+                    ]
+                  ]
+                }
+              },
+              {
+                "logistic": {
+                  "brier": 0.050051121252479125,
+                  "diagram": [
+                    [
+                      0.01972269117235917,
+                      0.1
+                    ],
+                    [
+                      0.9946702290867234,
+                      1
+                    ]
+                  ]
+                },
+                "forest": {
+                  "brier": 0.064050207372163,
+                  "diagram": [
+                    [
+                      0.1202948313940961,
+                      0.1
+                    ],
+                    [
+                      0.8901575069130216,
+                      1
+                    ]
+                  ]
+                },
+                "sigmoid": {
+                  "brier": 0.0464545756199989,
+                  "diagram": [
+                    [
+                      0.11255857275478724,
+                      0
+                    ],
+                    [
+                      0.3083921013548399,
+                      1
+                    ],
+                    [
+                      0.9000233965465847,
+                      1
+                    ]
+                  ]
+                }
+              }
+            ],
+            "solution": "import json\nfrom pathlib import Path\nimport numpy as np\nfrom sklearn.calibration import calibration_curve, CalibratedClassifierCV\nfrom sklearn.ensemble import RandomForestClassifier\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.metrics import brier_score_loss\nfrom sklearn.model_selection import StratifiedKFold\n\ndef reliability(case):\n    data = np.array(case[\"rows\"])\n    split = case[\"test\"]\n    train, test = data[:split], data[split:]\n    models = {\n        \"logistic\": LogisticRegression(max_iter=300),\n        \"forest\": RandomForestClassifier(n_estimators=20, max_depth=3, random_state=7),\n        \"sigmoid\": CalibratedClassifierCV(RandomForestClassifier(n_estimators=20, max_depth=3, random_state=7),\n                    method=\"sigmoid\", cv=StratifiedKFold(3, shuffle=True, random_state=7)),\n    }\n    ret = {}\n    for key, model in models.items():\n        model.fit(train[:, :-1], train[:, -1])\n        p = model.predict_proba(test[:, :-1])[:, 1]\n        observed, estimated = calibration_curve(test[:, -1], p, n_bins=4, strategy=\"uniform\")\n        ret[key] = {\"brier\": float(brier_score_loss(test[:, -1], p)),\n                    \"diagram\": [[float(x), float(y)] for x, y in zip(estimated, observed)]}\n    return ret\n\nresult = reliability(json.loads(Path(\"data.json\").read_text(encoding=\"utf8\")))\n",
+            "tolerance": 0.000001,
+            "feedback": "Đối chiếu đầu ra trên các bộ dữ liệu. Kiểm tên biến hoặc tệp, đơn vị và trường hợp biên."
+          }
+        },
+        {
+          "id": "calibration.practice.b",
+          "context": "Dùng dữ liệu giữ riêng B.",
+          "solution": "Dựng calibrator trên train CV, rồi đo với cùng tập test.",
+          "fields": [],
+          "exercise": {
+            "kind": "code",
+            "lab": {
+              "kind": "code",
+              "id": "calibration.brier.1",
+              "title": "Đo Brier và tọa độ reliability trên test",
+              "description": "Viết reliability(case). Chia rows tại test, cột cuối là nhãn. Fit logistic(max_iter=300), RandomForest(n_estimators=20,max_depth=3,random_state=7), và forest cùng cấu hình vào CalibratedClassifierCV(method=\"sigmoid\",cv=StratifiedKFold(3,shuffle=True,random_state=7)). Chỉ fit trước split. Trả logistic, forest, sigmoid → {brier,diagram}. Dùng calibration_curve(n_bins=4,strategy=\"uniform\"). diagram là [mean predicted, observed fraction] mỗi bin không trống.",
+              "language": "python",
+              "packages": "sklearn",
+              "starter": "# Viết lời giải ở đây.\n",
+              "fixtures": [
+                {
+                  "id": "case.0",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"rows\":[[1,2,0],[8,5,0],[15,8,1],[22,11,1],[0,14,0],[7,0,0],[14,3,1],[21,6,1],[28,9,1],[6,12,0],[13,15,0],[20,1,1],[27,4,1],[5,7,0],[12,10,0],[19,13,0],[26,16,1],[4,2,0],[11,5,1],[18,8,1],[25,11,1],[3,14,0],[10,0,1],[17,3,1],[24,6,1],[2,9,0],[9,12,0],[16,15,0],[23,1,1],[1,4,0],[8,7,0],[15,10,0],[22,13,1],[0,16,0],[7,2,1],[14,5,1],[21,8,1],[28,11,1],[6,14,0],[13,0,1],[20,3,1],[27,6,1],[5,9,0],[12,12,0],[19,15,0],[26,1,1],[4,4,0],[11,7,0],[18,10,1],[25,13,1],[3,16,0],[10,2,1],[17,5,1],[24,8,1],[2,11,0],[9,14,0],[16,0,1],[23,3,1],[1,6,0],[8,9,0],[15,12,0],[22,15,0],[0,1,0],[7,4,0],[14,7,1],[21,10,1],[28,13,1],[6,16,0]],\"test\":54}"
+                    }
+                  ],
+                  "tables": []
+                },
+                {
+                  "id": "case.1",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"rows\":[[2,4,0],[9,7,0],[16,10,0],[23,13,1],[1,16,0],[8,2,0],[15,5,1],[22,8,1],[0,11,0],[7,14,0],[14,0,1],[21,3,1],[28,6,1],[6,9,0],[13,12,0],[20,15,0],[27,1,1],[5,4,0],[12,7,0],[19,10,1],[26,13,1],[4,16,0],[11,2,1],[18,5,1],[25,8,1],[3,11,0],[10,14,0],[17,0,1],[24,3,1],[2,6,0],[9,9,0],[16,12,0],[23,15,1],[1,1,0],[8,4,0],[15,7,0],[22,10,1],[0,13,0],[7,16,0],[14,2,1],[21,5,1],[28,8,1],[6,11,0],[13,14,0],[20,0,1],[27,3,1],[5,6,0],[12,9,0],[19,12,1],[26,15,1],[4,1,0],[11,4,0],[18,7,1],[25,10,1],[3,13,0],[10,16,0],[17,2,1],[24,5,1],[2,8,0],[9,11,0],[16,14,0],[23,0,1],[1,3,0],[8,6,0],[15,9,1],[22,12,1],[0,15,0],[7,1,0]],\"test\":54}"
+                    }
+                  ],
+                  "tables": []
+                }
+              ],
+              "contract": {
+                "output": "result",
+                "functions": [
+                  "reliability"
+                ],
+                "vectorized": false
+              }
+            },
+            "expected": [
+              {
+                "logistic": {
+                  "brier": 0.03161635908474368,
+                  "diagram": [
+                    [
+                      0.0171618718606061,
+                      0
+                    ],
+                    [
+                      0.6584774422692508,
+                      0.5
+                    ],
+                    [
+                      0.9965137421490787,
+                      1
+                    ]
+                  ]
+                },
+                "forest": {
+                  "brier": 0.06092549479558762,
+                  "diagram": [
+                    [
+                      0.13548007840113102,
+                      0
+                    ],
+                    [
+                      0.33116077113298076,
+                      0
+                    ],
+                    [
+                      0.5549140562502631,
+                      1
+                    ],
+                    [
+                      0.8809520825514474,
+                      1
+                    ]
+                  ]
+                },
+                "sigmoid": {
+                  "brier": 0.04901928867081369,
+                  "diagram": [
+                    [
+                      0.11975726849070874,
+                      0
+                    ],
+                    [
+                      0.3234763208428155,
+                      0
+                    ],
+                    [
+                      0.6686537499094986,
+                      1
+                    ],
+                    [
+                      0.8962033809516691,
+                      1
+                    ]
+                  ]
+                }
+              },
+              {
+                "logistic": {
+                  "brier": 0.050051121252479125,
+                  "diagram": [
+                    [
+                      0.01972269117235917,
+                      0.1
+                    ],
+                    [
+                      0.9946702290867234,
+                      1
+                    ]
+                  ]
+                },
+                "forest": {
+                  "brier": 0.064050207372163,
+                  "diagram": [
+                    [
+                      0.1202948313940961,
+                      0.1
+                    ],
+                    [
+                      0.8901575069130216,
+                      1
+                    ]
+                  ]
+                },
+                "sigmoid": {
+                  "brier": 0.0464545756199989,
+                  "diagram": [
+                    [
+                      0.11255857275478724,
+                      0
+                    ],
+                    [
+                      0.3083921013548399,
+                      1
+                    ],
+                    [
+                      0.9000233965465847,
+                      1
+                    ]
+                  ]
+                }
+              }
+            ],
+            "solution": "import json\nfrom pathlib import Path\nimport numpy as np\nfrom sklearn.calibration import calibration_curve, CalibratedClassifierCV\nfrom sklearn.ensemble import RandomForestClassifier\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.metrics import brier_score_loss\nfrom sklearn.model_selection import StratifiedKFold\n\ndef reliability(case):\n    data = np.array(case[\"rows\"])\n    split = case[\"test\"]\n    train, test = data[:split], data[split:]\n    models = {\n        \"logistic\": LogisticRegression(max_iter=300),\n        \"forest\": RandomForestClassifier(n_estimators=20, max_depth=3, random_state=7),\n        \"sigmoid\": CalibratedClassifierCV(RandomForestClassifier(n_estimators=20, max_depth=3, random_state=7),\n                    method=\"sigmoid\", cv=StratifiedKFold(3, shuffle=True, random_state=7)),\n    }\n    ret = {}\n    for key, model in models.items():\n        model.fit(train[:, :-1], train[:, -1])\n        p = model.predict_proba(test[:, :-1])[:, 1]\n        observed, estimated = calibration_curve(test[:, -1], p, n_bins=4, strategy=\"uniform\")\n        ret[key] = {\"brier\": float(brier_score_loss(test[:, -1], p)),\n                    \"diagram\": [[float(x), float(y)] for x, y in zip(estimated, observed)]}\n    return ret\n\nresult = reliability(json.loads(Path(\"data.json\").read_text(encoding=\"utf8\")))\n",
+            "tolerance": 0.000001,
+            "feedback": "Đối chiếu đầu ra trên các bộ dữ liệu. Kiểm tên biến hoặc tệp, đơn vị và trường hợp biên."
+          }
+        }
+      ]
+    }
+  ],
+  "integrity": {
+    "sha256": "a43733ef9fe76c25d82964b8df119fb4a58eb21964259b68d7dd890fa3394bb1",
+    "sizeBytes": 17139
+  }
+}

@@ -1,0 +1,1153 @@
+{
+  "lesson": {
+    "schemaVersion": 1,
+    "id": "topic.34",
+    "topicId": 34,
+    "scope": "topic",
+    "status": "review",
+    "revision": 1,
+    "title": "Spark Basics",
+    "objectives": [
+      {
+        "id": "spark.concept",
+        "text": "Phân biệt kế hoạch, action và shuffle."
+      },
+      {
+        "id": "spark.tool",
+        "text": "Chọn API dựng plan và tổng đúng."
+      },
+      {
+        "id": "spark.bug",
+        "text": "Chọn built-in, kích thước kết quả và xem shuffle."
+      },
+      {
+        "id": "spark.practice",
+        "text": "Giữ output nhỏ, tìm shuffle và đối chiếu pandas."
+      }
+    ],
+    "sourceRefs": [
+      {
+        "section": "objective",
+        "itemIndex": 0
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 0
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 1
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 2
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 3
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 4
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 5
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 6
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 0
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 1
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 2
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 3
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 4
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 0
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 0
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 1
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 2
+      },
+      {
+        "section": "doneCriteria",
+        "itemIndex": 0
+      }
+    ],
+    "sources": [
+      "spark.source1"
+    ],
+    "game": {
+      "type": "DECISION_SCENARIO",
+      "scenarioRef": "spark.plan.0",
+      "objectiveMetricIds": [
+        "evidence"
+      ],
+      "allowMultipleSolutions": true
+    },
+    "challenges": [
+      {
+        "id": "spark.concept",
+        "pillar": "essence",
+        "required": true,
+        "prompt": "Đọc lazy evaluation và partition",
+        "variantSetId": "spark.concept.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "spark.concept.fixtures"
+        },
+        "hints": [
+          "Đọc tình huống.",
+          "Xác định điều cần kiểm.",
+          "Đối chiếu với ví dụ trong Khám phá."
+        ]
+      },
+      {
+        "id": "spark.tool",
+        "pillar": "tooling",
+        "required": true,
+        "prompt": "Ghép SparkSession, read và explain",
+        "variantSetId": "spark.tool.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "spark.tool.fixtures"
+        },
+        "hints": [
+          "Đọc tình huống.",
+          "Xác định điều cần kiểm.",
+          "Đối chiếu với ví dụ trong Khám phá."
+        ]
+      },
+      {
+        "id": "spark.bug",
+        "pillar": "pitfall",
+        "required": true,
+        "prompt": "Chặn collect toàn bảng và UDF dư",
+        "variantSetId": "spark.bug.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "spark.bug.fixtures"
+        },
+        "hints": [
+          "Đọc tình huống.",
+          "Xác định điều cần kiểm.",
+          "Đối chiếu với ví dụ trong Khám phá."
+        ]
+      },
+      {
+        "id": "spark.practice",
+        "pillar": "practice",
+        "required": true,
+        "prompt": "Lập plan Spark và chạy so kết quả",
+        "variantSetId": "spark.practice.variants",
+        "validator": {
+          "id": "engine.artifact",
+          "version": 1,
+          "fixtureRef": "spark.practice.fixtures"
+        },
+        "hints": [
+          "Lọc và chọn cột trước khi join.",
+          "Kiểm exchange.",
+          "Đối chiếu số doanh thu theo vùng."
+        ]
+      }
+    ],
+    "coverage": [
+      {
+        "section": "objective",
+        "itemIndex": 0,
+        "competencyId": "spark.practice",
+        "challengeIds": [
+          "spark.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 0,
+        "competencyId": "spark.concept",
+        "challengeIds": [
+          "spark.concept"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 1,
+        "competencyId": "spark.concept",
+        "challengeIds": [
+          "spark.concept"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 2,
+        "competencyId": "spark.concept",
+        "challengeIds": [
+          "spark.concept",
+          "spark.bug"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 3,
+        "competencyId": "spark.tool",
+        "challengeIds": [
+          "spark.tool",
+          "spark.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 4,
+        "competencyId": "spark.concept",
+        "challengeIds": [
+          "spark.concept",
+          "spark.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 5,
+        "competencyId": "spark.tool",
+        "challengeIds": [
+          "spark.tool"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 6,
+        "competencyId": "spark.tool",
+        "challengeIds": [
+          "spark.tool",
+          "spark.practice"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 0,
+        "competencyId": "spark.tool",
+        "challengeIds": [
+          "spark.tool"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 1,
+        "competencyId": "spark.tool",
+        "challengeIds": [
+          "spark.tool"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 2,
+        "competencyId": "spark.tool",
+        "challengeIds": [
+          "spark.tool",
+          "spark.practice"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 3,
+        "competencyId": "spark.bug",
+        "challengeIds": [
+          "spark.bug",
+          "spark.practice"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 4,
+        "competencyId": "spark.tool",
+        "challengeIds": [
+          "spark.tool",
+          "spark.practice"
+        ]
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 0,
+        "competencyId": "spark.practice",
+        "challengeIds": [
+          "spark.practice"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 0,
+        "competencyId": "spark.bug",
+        "challengeIds": [
+          "spark.bug",
+          "spark.practice"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 1,
+        "competencyId": "spark.bug",
+        "challengeIds": [
+          "spark.bug"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 2,
+        "competencyId": "spark.concept",
+        "challengeIds": [
+          "spark.concept",
+          "spark.bug",
+          "spark.practice"
+        ]
+      },
+      {
+        "section": "doneCriteria",
+        "itemIndex": 0,
+        "competencyId": "spark.practice",
+        "challengeIds": [
+          "spark.practice"
+        ]
+      }
+    ],
+    "passPolicy": {
+      "requiredPillars": [
+        "essence",
+        "tooling",
+        "pitfall",
+        "practice"
+      ]
+    }
+  },
+  "labs": [
+    {
+      "kind": "decision",
+      "id": "spark.plan.0",
+      "title": "Đọc kế hoạch Spark group/join",
+      "description": "Dùng fixture nhỏ để đọc shuffle trước, rồi tái hiện cùng PySpark và pandas. Gói chạy thật trên máy nằm trong labs/local/ops-basics.",
+      "stages": [
+        {
+          "id": "read",
+          "label": "Chọn cột cần trước join",
+          "options": [
+            {
+              "id": "a",
+              "label": "select và filter rồi mới join",
+              "note": "Spark thực thi phân tán trước action."
+            },
+            {
+              "id": "b",
+              "label": "collect raw vào driver",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "agg",
+          "label": "Gom doanh thu theo vùng",
+          "options": [
+            {
+              "id": "a",
+              "label": "Python UDF tính tổng mỗi partition",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "b",
+              "label": "groupBy().agg(sum(...)) bằng hàm Spark",
+              "note": "Built-in giúp planner tối ưu."
+            }
+          ]
+        },
+        {
+          "id": "shuffle",
+          "label": "Xác nhận di chuyển dữ liệu",
+          "options": [
+            {
+              "id": "a",
+              "label": "Đọc Exchange qua explain() và xem partition",
+              "note": "Join/group có thể đưa dữ liệu qua partition."
+            },
+            {
+              "id": "b",
+              "label": "Chỉ thấy một biến DataFrame nên giả sử không shuffle",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "action",
+          "label": "Lấy kết quả đã gộp",
+          "options": [
+            {
+              "id": "a",
+              "label": "collect toàn bộ bảng raw",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "b",
+              "label": "Chỉ collect bảng summary nhỏ hoặc ghi Parquet",
+              "note": "Giữ dữ liệu lớn tại executor."
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "kind": "table",
+        "columns": [
+          "Vùng",
+          "ID shop",
+          "Doanh thu"
+        ],
+        "rows": [
+          [
+            "North",
+            1,
+            5
+          ],
+          [
+            "South",
+            2,
+            15
+          ],
+          [
+            "North",
+            1,
+            8
+          ]
+        ]
+      },
+      "exportTitle": "Phiếu kiểm Spark group/join"
+    },
+    {
+      "kind": "decision",
+      "id": "spark.plan.1",
+      "title": "Đọc kế hoạch Spark group/join",
+      "description": "Dùng fixture nhỏ để đọc shuffle trước, rồi tái hiện cùng PySpark và pandas. Gói chạy thật trên máy nằm trong labs/local/ops-basics.",
+      "stages": [
+        {
+          "id": "read",
+          "label": "Chọn cột cần trước join",
+          "options": [
+            {
+              "id": "a",
+              "label": "select và filter rồi mới join",
+              "note": "Spark thực thi phân tán trước action."
+            },
+            {
+              "id": "b",
+              "label": "collect raw vào driver",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "agg",
+          "label": "Gom doanh thu theo vùng",
+          "options": [
+            {
+              "id": "a",
+              "label": "Python UDF tính tổng mỗi partition",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "b",
+              "label": "groupBy().agg(sum(...)) bằng hàm Spark",
+              "note": "Built-in giúp planner tối ưu."
+            }
+          ]
+        },
+        {
+          "id": "shuffle",
+          "label": "Xác nhận di chuyển dữ liệu",
+          "options": [
+            {
+              "id": "a",
+              "label": "Đọc Exchange qua explain() và xem partition",
+              "note": "Join/group có thể đưa dữ liệu qua partition."
+            },
+            {
+              "id": "b",
+              "label": "Chỉ thấy một biến DataFrame nên giả sử không shuffle",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "action",
+          "label": "Lấy kết quả đã gộp",
+          "options": [
+            {
+              "id": "a",
+              "label": "collect toàn bộ bảng raw",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "b",
+              "label": "Chỉ collect bảng summary nhỏ hoặc ghi Parquet",
+              "note": "Giữ dữ liệu lớn tại executor."
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "kind": "table",
+        "columns": [
+          "Vùng",
+          "ID item",
+          "Doanh thu"
+        ],
+        "rows": [
+          [
+            "East",
+            1,
+            8
+          ],
+          [
+            "West",
+            2,
+            12
+          ],
+          [
+            "West",
+            2,
+            20
+          ]
+        ]
+      },
+      "exportTitle": "Phiếu kiểm Spark group/join"
+    }
+  ],
+  "guide": {
+    "intro": "Spark lưu kế hoạch DataFrame lười rồi chạy khi cần kết quả. So join và groupBy giữa Spark và pandas trên cùng dữ liệu.",
+    "next": "Đọc kế hoạch, rồi chạy spark_compare.py trên máy và đối chiếu bảng kết quả.",
+    "methods": [
+      {
+        "label": "Driver, executor và partitions",
+        "description": "Driver điều phối kế hoạch. Executor xử lý partition. select/filter/withColumn là transformation. count, collect và write khởi động action."
+      },
+      {
+        "label": "Shuffle và biểu thức tích hợp",
+        "description": "Join hoặc groupBy thường đổi partition theo key. explain() cho thấy Exchange. Dùng col, when, sum, avg, count và toán tử tích hợp để planner tối ưu."
+      },
+      {
+        "label": "Đọc, ghi và đối chiếu",
+        "description": "SparkSession khởi tạo runtime. read.csv cần schema phù hợp. Parquet lưu theo cột và giúp đọc cột cần. Spark SQL và DataFrame có thể vào cùng planner. So summary nhỏ với pandas làm oracle."
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "spark.source1",
+      "publisher": "Apache Spark",
+      "title": "PySpark installation",
+      "url": "https://spark.apache.org/docs/4.0.1/api/python/getting_started/install.html",
+      "purpose": "Đối chiếu môi trường Spark local.",
+      "versionScope": "Tài liệu tham chiếu",
+      "retrievedOn": "2026-11-26",
+      "topicIds": [
+        34
+      ],
+      "licenseStatus": "reference_link_only_no_copied_assets",
+      "attribution": "Apache Spark",
+      "notes": "Đọc sâu tùy chọn."
+    }
+  ],
+  "variantSets": [
+    {
+      "id": "spark.concept.variants",
+      "fixtureRef": "spark.concept.fixtures",
+      "variants": [
+        {
+          "id": "spark.concept.a",
+          "context": "Thực hiện select/filter nhưng chưa đếm.",
+          "solution": "Transform nối kế hoạch. Action bắt thực thi. Shuffle chuyển dữ liệu theo key.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "lazy",
+              "label": "Thao tác nào kích hoạt truy vấn?",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "count()"
+                },
+                {
+                  "id": "wrong",
+                  "label": "select()"
+                }
+              ],
+              "feedback": "count cần kết quả trả về."
+            },
+            {
+              "kind": "choice",
+              "id": "part",
+              "label": "Dữ liệu chuyển giữa partition ở đâu?",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Gán tên biến"
+                },
+                {
+                  "id": "correct",
+                  "label": "Exchange của join/group"
+                }
+              ],
+              "feedback": "Shuffle liên quan bố trí theo key."
+            }
+          ]
+        },
+        {
+          "id": "spark.concept.b",
+          "context": "Group theo key phân bố qua nhiều partition.",
+          "solution": "Transform nối kế hoạch. Action bắt thực thi. Shuffle chuyển dữ liệu theo key.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "lazy",
+              "label": "Thao tác nào kích hoạt truy vấn?",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "select()"
+                },
+                {
+                  "id": "correct",
+                  "label": "count()"
+                }
+              ],
+              "feedback": "count cần kết quả trả về."
+            },
+            {
+              "kind": "choice",
+              "id": "part",
+              "label": "Dữ liệu chuyển giữa partition ở đâu?",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Exchange của join/group"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Gán tên biến"
+                }
+              ],
+              "feedback": "Shuffle liên quan bố trí theo key."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "spark.tool.variants",
+      "fixtureRef": "spark.tool.fixtures",
+      "variants": [
+        {
+          "id": "spark.tool.a",
+          "context": "Đọc dữ liệu dạng cột.",
+          "solution": "Khởi tạo SparkSession. read.parquet đọc input. explain xem plan.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "read",
+              "label": "Đọc bộ dữ liệu Parquet",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "spark.read.parquet(...)"
+                },
+                {
+                  "id": "wrong",
+                  "label": "spark.read.csv(...)"
+                }
+              ],
+              "feedback": "Reader phải khớp định dạng."
+            },
+            {
+              "kind": "choice",
+              "id": "agg",
+              "label": "Doanh thu theo vùng",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "orderBy(\"region\")"
+                },
+                {
+                  "id": "correct",
+                  "label": "groupBy(\"region\").agg(sum(\"amount\"))"
+                }
+              ],
+              "feedback": "Sort không tính tổng."
+            },
+            {
+              "kind": "choice",
+              "id": "plan",
+              "label": "Xem kế hoạch thực thi",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "df.explain()"
+                },
+                {
+                  "id": "wrong",
+                  "label": "df.collect()"
+                }
+              ],
+              "feedback": "Explain mô tả kế hoạch không tải bảng về driver."
+            }
+          ]
+        },
+        {
+          "id": "spark.tool.b",
+          "context": "Tìm shuffle trong physical plan.",
+          "solution": "Khởi tạo SparkSession. read.parquet đọc input. explain xem plan.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "read",
+              "label": "Đọc bộ dữ liệu Parquet",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "spark.read.csv(...)"
+                },
+                {
+                  "id": "correct",
+                  "label": "spark.read.parquet(...)"
+                }
+              ],
+              "feedback": "Reader phải khớp định dạng."
+            },
+            {
+              "kind": "choice",
+              "id": "agg",
+              "label": "Doanh thu theo vùng",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "groupBy(\"region\").agg(sum(\"amount\"))"
+                },
+                {
+                  "id": "wrong",
+                  "label": "orderBy(\"region\")"
+                }
+              ],
+              "feedback": "Sort không tính tổng."
+            },
+            {
+              "kind": "choice",
+              "id": "plan",
+              "label": "Xem kế hoạch thực thi",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "df.collect()"
+                },
+                {
+                  "id": "correct",
+                  "label": "df.explain()"
+                }
+              ],
+              "feedback": "Explain mô tả kế hoạch không tải bảng về driver."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "spark.bug.variants",
+      "fixtureRef": "spark.bug.fixtures",
+      "variants": [
+        {
+          "id": "spark.bug.a",
+          "context": "Pipeline gọi collect trước lọc.",
+          "solution": "Gộp/lọc ở Spark và chỉ lấy kết quả nhỏ. Ưu tiên built-in.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "driver",
+              "label": "Giữ driver khỏi hết bộ nhớ",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Collect sau agg khi đầu ra nhỏ"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Collect toàn bảng rồi filter"
+                }
+              ],
+              "feedback": "Driver có bộ nhớ hữu hạn."
+            },
+            {
+              "kind": "choice",
+              "id": "built",
+              "label": "Tính điều kiện theo cột",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Python UDF cho mọi phép tính"
+                },
+                {
+                  "id": "correct",
+                  "label": "Dùng when/col"
+                }
+              ],
+              "feedback": "Built-in hỗ trợ tối ưu hóa."
+            }
+          ]
+        },
+        {
+          "id": "spark.bug.b",
+          "context": "Tổng hợp dùng UDF dù có sum.",
+          "solution": "Gộp/lọc ở Spark và chỉ lấy kết quả nhỏ. Ưu tiên built-in.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "driver",
+              "label": "Giữ driver khỏi hết bộ nhớ",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Collect toàn bảng rồi filter"
+                },
+                {
+                  "id": "correct",
+                  "label": "Collect sau agg khi đầu ra nhỏ"
+                }
+              ],
+              "feedback": "Driver có bộ nhớ hữu hạn."
+            },
+            {
+              "kind": "choice",
+              "id": "built",
+              "label": "Tính điều kiện theo cột",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Dùng when/col"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Python UDF cho mọi phép tính"
+                }
+              ],
+              "feedback": "Built-in hỗ trợ tối ưu hóa."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "spark.practice.variants",
+      "fixtureRef": "spark.practice.fixtures",
+      "variants": [
+        {
+          "id": "spark.practice.a",
+          "context": "Chuyển pipeline bán hàng.",
+          "solution": "Debug bằng explain, chạy Spark thật trong gói local và xác minh cùng grain với pandas.",
+          "fields": [],
+          "exercise": {
+            "kind": "decision",
+            "lab": {
+              "kind": "decision",
+              "id": "spark.plan.0",
+              "title": "Đọc kế hoạch Spark group/join",
+              "description": "Dùng fixture nhỏ để đọc shuffle trước, rồi tái hiện cùng PySpark và pandas. Gói chạy thật trên máy nằm trong labs/local/ops-basics.",
+              "stages": [
+                {
+                  "id": "read",
+                  "label": "Chọn cột cần trước join",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "select và filter rồi mới join",
+                      "note": "Spark thực thi phân tán trước action."
+                    },
+                    {
+                      "id": "b",
+                      "label": "collect raw vào driver",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    }
+                  ]
+                },
+                {
+                  "id": "agg",
+                  "label": "Gom doanh thu theo vùng",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "Python UDF tính tổng mỗi partition",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    },
+                    {
+                      "id": "b",
+                      "label": "groupBy().agg(sum(...)) bằng hàm Spark",
+                      "note": "Built-in giúp planner tối ưu."
+                    }
+                  ]
+                },
+                {
+                  "id": "shuffle",
+                  "label": "Xác nhận di chuyển dữ liệu",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "Đọc Exchange qua explain() và xem partition",
+                      "note": "Join/group có thể đưa dữ liệu qua partition."
+                    },
+                    {
+                      "id": "b",
+                      "label": "Chỉ thấy một biến DataFrame nên giả sử không shuffle",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    }
+                  ]
+                },
+                {
+                  "id": "action",
+                  "label": "Lấy kết quả đã gộp",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "collect toàn bộ bảng raw",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    },
+                    {
+                      "id": "b",
+                      "label": "Chỉ collect bảng summary nhỏ hoặc ghi Parquet",
+                      "note": "Giữ dữ liệu lớn tại executor."
+                    }
+                  ]
+                }
+              ],
+              "analysis": {
+                "kind": "table",
+                "columns": [
+                  "Vùng",
+                  "ID shop",
+                  "Doanh thu"
+                ],
+                "rows": [
+                  [
+                    "North",
+                    1,
+                    5
+                  ],
+                  [
+                    "South",
+                    2,
+                    15
+                  ],
+                  [
+                    "North",
+                    1,
+                    8
+                  ]
+                ]
+              },
+              "exportTitle": "Phiếu kiểm Spark group/join"
+            },
+            "accepted": {
+              "read": [
+                "a"
+              ],
+              "agg": [
+                "b"
+              ],
+              "shuffle": [
+                "a"
+              ],
+              "action": [
+                "b"
+              ]
+            },
+            "solution": {
+              "kind": "decision",
+              "choices": {
+                "read": "a",
+                "agg": "b",
+                "shuffle": "a",
+                "action": "b"
+              }
+            },
+            "feedback": "So sánh từng lựa chọn với câu hỏi, bảng số liệu và điều kiện của tình huống."
+          }
+        },
+        {
+          "id": "spark.practice.b",
+          "context": "Chuyển pipeline danh mục.",
+          "solution": "Debug bằng explain, chạy Spark thật trong gói local và xác minh cùng grain với pandas.",
+          "fields": [],
+          "exercise": {
+            "kind": "decision",
+            "lab": {
+              "kind": "decision",
+              "id": "spark.plan.1",
+              "title": "Đọc kế hoạch Spark group/join",
+              "description": "Dùng fixture nhỏ để đọc shuffle trước, rồi tái hiện cùng PySpark và pandas. Gói chạy thật trên máy nằm trong labs/local/ops-basics.",
+              "stages": [
+                {
+                  "id": "read",
+                  "label": "Chọn cột cần trước join",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "select và filter rồi mới join",
+                      "note": "Spark thực thi phân tán trước action."
+                    },
+                    {
+                      "id": "b",
+                      "label": "collect raw vào driver",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    }
+                  ]
+                },
+                {
+                  "id": "agg",
+                  "label": "Gom doanh thu theo vùng",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "Python UDF tính tổng mỗi partition",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    },
+                    {
+                      "id": "b",
+                      "label": "groupBy().agg(sum(...)) bằng hàm Spark",
+                      "note": "Built-in giúp planner tối ưu."
+                    }
+                  ]
+                },
+                {
+                  "id": "shuffle",
+                  "label": "Xác nhận di chuyển dữ liệu",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "Đọc Exchange qua explain() và xem partition",
+                      "note": "Join/group có thể đưa dữ liệu qua partition."
+                    },
+                    {
+                      "id": "b",
+                      "label": "Chỉ thấy một biến DataFrame nên giả sử không shuffle",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    }
+                  ]
+                },
+                {
+                  "id": "action",
+                  "label": "Lấy kết quả đã gộp",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "collect toàn bộ bảng raw",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    },
+                    {
+                      "id": "b",
+                      "label": "Chỉ collect bảng summary nhỏ hoặc ghi Parquet",
+                      "note": "Giữ dữ liệu lớn tại executor."
+                    }
+                  ]
+                }
+              ],
+              "analysis": {
+                "kind": "table",
+                "columns": [
+                  "Vùng",
+                  "ID item",
+                  "Doanh thu"
+                ],
+                "rows": [
+                  [
+                    "East",
+                    1,
+                    8
+                  ],
+                  [
+                    "West",
+                    2,
+                    12
+                  ],
+                  [
+                    "West",
+                    2,
+                    20
+                  ]
+                ]
+              },
+              "exportTitle": "Phiếu kiểm Spark group/join"
+            },
+            "accepted": {
+              "read": [
+                "a"
+              ],
+              "agg": [
+                "b"
+              ],
+              "shuffle": [
+                "a"
+              ],
+              "action": [
+                "b"
+              ]
+            },
+            "solution": {
+              "kind": "decision",
+              "choices": {
+                "read": "a",
+                "agg": "b",
+                "shuffle": "a",
+                "action": "b"
+              }
+            },
+            "feedback": "So sánh từng lựa chọn với câu hỏi, bảng số liệu và điều kiện của tình huống."
+          }
+        }
+      ]
+    }
+  ],
+  "integrity": {
+    "sha256": "2dafa83975f2d5fbb2d4c665e0d3de55a505e027274d2d0d5f98e6808bb7da98",
+    "sizeBytes": 13065
+  }
+}

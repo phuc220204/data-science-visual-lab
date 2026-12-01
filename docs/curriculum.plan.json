@@ -6,37 +6,37 @@
     {
       "topicId": 1,
       "engine": "CODE_REFACTOR_LAB",
-      "activity": "Tách load/clean/summarize trong virtual file tree, sửa except nuốt lỗi",
+      "activity": "Viết và chạy Python trên tệp JSON, tách load/clean/summarize",
       "status": "planned"
     },
     {
       "topicId": 2,
       "engine": "MATRIX_SHAPER",
-      "activity": "Đổi shape/axis/mask/broadcast; trace output và phép linalg",
+      "activity": "Đổi shape/axis/mask/broadcast và chạy bài thực hành NumPy",
       "status": "planned"
     },
     {
       "topicId": 3,
       "engine": "MATRIX_SHAPER",
-      "activity": "Ghép customer/order/product, phát hiện nhân dòng và tổng hợp doanh thu",
+      "activity": "Ghép customer/order/product và tổng hợp doanh thu bằng pandas",
       "status": "planned"
     },
     {
       "topicId": 4,
-      "engine": "MATRIX_SHAPER",
-      "activity": "Gắn business rules vào bảng lỗi, thử giữ/xóa/impute và xem hệ quả",
+      "engine": "DECISION_SCENARIO",
+      "activity": "Phân tích mẫu bán lẻ thật, xuất báo cáo EDA và bảng vi phạm",
       "status": "planned"
     },
     {
       "topicId": 5,
-      "engine": "PARAMETER_SIMULATOR",
-      "activity": "Chọn chart/scale cho biến, sửa baseline và thể hiện uncertainty",
+      "engine": "DECISION_SCENARIO",
+      "activity": "Dựng năm biểu đồ và ghép trang dashboard tĩnh",
       "status": "planned"
     },
     {
       "topicId": 6,
-      "engine": "MATRIX_SHAPER",
-      "activity": "Xây JOIN/CTE/window query và kiểm grain/NULL/row count",
+      "engine": "CODE_REFACTOR_LAB",
+      "activity": "Chạy JOIN/CTE/window trong SQLite và kiểm grain, NULL, số dòng",
       "status": "planned"
     },
     {
@@ -47,49 +47,49 @@
     },
     {
       "topicId": 8,
-      "engine": "PARAMETER_SIMULATOR",
+      "engine": "DECISION_SCENARIO",
       "activity": "Lọc sample space, mô phỏng coin/dice và đảo điều kiện Bayes",
       "status": "planned"
     },
     {
       "topicId": 9,
-      "engine": "PARAMETER_SIMULATOR",
-      "activity": "Lấy nhiều sample, quan sát CI/type I-II/power và chọn test đúng",
+      "engine": "DECISION_SCENARIO",
+      "activity": "So Welch và Mann–Whitney, báo p-value, CI và effect size",
       "status": "planned"
     },
     {
       "topicId": 10,
-      "engine": "PARAMETER_SIMULATOR",
+      "engine": "DECISION_SCENARIO",
       "activity": "Biến đổi scatterplot, so Pearson/Spearman và counterexample causal",
       "status": "planned"
     },
     {
       "topicId": 11,
-      "engine": "PARAMETER_SIMULATOR",
+      "engine": "DECISION_SCENARIO",
       "activity": "Chọn randomization unit/metric/stopping rule, so CI/lift và peeking",
       "status": "planned"
     },
     {
       "topicId": 12,
-      "engine": "MATRIX_SHAPER",
+      "engine": "CODE_REFACTOR_LAB",
       "activity": "Lắp feature từ ngày/ratio/missing, kiểm availability và fit scope",
       "status": "planned"
     },
     {
       "topicId": 13,
-      "engine": "MATRIX_SHAPER",
+      "engine": "CODE_REFACTOR_LAB",
       "activity": "Chọn feature trong fold, so stability và validation score",
       "status": "planned"
     },
     {
       "topicId": 14,
-      "engine": "MATRIX_SHAPER",
+      "engine": "CODE_REFACTOR_LAB",
       "activity": "Xoay PCA projection, chọn variance budget và phát hiện fit trước split",
       "status": "planned"
     },
     {
       "topicId": 15,
-      "engine": "PARAMETER_SIMULATOR",
+      "engine": "DECISION_SCENARIO",
       "activity": "Chọn target/unit/split/baseline trước khi mở model",
       "status": "planned"
     },
@@ -125,37 +125,37 @@
     },
     {
       "topicId": 21,
-      "engine": "PIPELINE_ARCHITECT",
+      "engine": "CODE_REFACTOR_LAB",
       "activity": "Nối numeric/categorical branches và persist nguyên pipeline",
       "status": "planned"
     },
     {
       "topicId": 22,
-      "engine": "PARAMETER_SIMULATOR",
+      "engine": "CODE_REFACTOR_LAB",
       "activity": "Chọn search space/budget/CV, khóa test khỏi tuning",
       "status": "planned"
     },
     {
       "topicId": 23,
-      "engine": "PARAMETER_SIMULATOR",
+      "engine": "CODE_REFACTOR_LAB",
       "activity": "Đổi class ratio, resampling/class weight/threshold và đọc PR",
       "status": "planned"
     },
     {
       "topicId": 24,
-      "engine": "PARAMETER_SIMULATOR",
+      "engine": "CODE_REFACTOR_LAB",
       "activity": "Đổi k/eps trên cluster toy, so objective và interpretation",
       "status": "planned"
     },
     {
       "topicId": 25,
-      "engine": "PARAMETER_SIMULATOR",
+      "engine": "CODE_REFACTOR_LAB",
       "activity": "Đổi contamination/cutoff, audit false alarm trên anomaly fixture",
       "status": "planned"
     },
     {
       "topicId": 26,
-      "engine": "PARAMETER_SIMULATOR",
+      "engine": "CODE_REFACTOR_LAB",
       "activity": "So feature effects/importance với correlated features và limitations",
       "status": "planned"
     },
@@ -173,133 +173,133 @@
     },
     {
       "topicId": 29,
-      "engine": "PARAMETER_SIMULATOR",
+      "engine": "CODE_REFACTOR_LAB",
       "activity": "Thay learning rate/batch/model capacity trên training simulation",
       "status": "planned"
     },
     {
       "topicId": 30,
-      "engine": "CODE_REFACTOR_LAB",
-      "activity": "Di chuyển change giữa working tree/stage/commit và xử lý conflict toy",
+      "engine": "DECISION_SCENARIO",
+      "activity": "Kiểm staging, lập nhật ký hợp nhất và xử lý conflict trong repository local",
       "status": "planned"
     },
     {
       "topicId": 31,
-      "engine": "CODE_REFACTOR_LAB",
-      "activity": "Điều hướng virtual filesystem và xây command pipeline an toàn",
+      "engine": "DECISION_SCENARIO",
+      "activity": "Lập pipeline lọc log, chạy Bash trên fixture và bảo toàn báo cáo",
       "status": "planned"
     },
     {
       "topicId": 32,
-      "engine": "PIPELINE_ARCHITECT",
+      "engine": "CODE_REFACTOR_LAB",
       "activity": "Nối API pagination/retry/rate limit/schema checks trong luồng thu thập",
       "status": "planned"
     },
     {
       "topicId": 33,
-      "engine": "MATRIX_SHAPER",
+      "engine": "CODE_REFACTOR_LAB",
       "activity": "Ghép query parameter với schema và sửa SQL string interpolation",
       "status": "planned"
     },
     {
       "topicId": 34,
-      "engine": "MATRIX_SHAPER",
+      "engine": "DECISION_SCENARIO",
       "activity": "Chia partitions, so shuffle/groupby/join và memory trên bảng toy",
       "status": "planned"
     },
     {
       "topicId": 35,
-      "engine": "PIPELINE_ARCHITECT",
-      "activity": "Nối artifact/pipeline/version rồi kiểm input-output sau reload",
+      "engine": "CODE_REFACTOR_LAB",
+      "activity": "Lưu Pipeline, kiểm schema/phiên bản và dự đoán lại trong process mới",
       "status": "planned"
     },
     {
       "topicId": 36,
-      "engine": "PIPELINE_ARCHITECT",
+      "engine": "DECISION_SCENARIO",
       "activity": "Xây request-validation-predict-response với invalid input/failure",
       "status": "planned"
     },
     {
       "topicId": 37,
-      "engine": "PIPELINE_ARCHITECT",
+      "engine": "DECISION_SCENARIO",
       "activity": "Xếp Dockerfile layers/config/artifacts, phát hiện secret trong image",
       "status": "planned"
     },
     {
       "topicId": 38,
-      "engine": "PIPELINE_ARCHITECT",
+      "engine": "DECISION_SCENARIO",
       "activity": "Liên kết run/params/metrics/artifact và chọn model bằng validation",
       "status": "planned"
     },
     {
       "topicId": 39,
-      "engine": "PIPELINE_ARCHITECT",
+      "engine": "CODE_REFACTOR_LAB",
       "activity": "Nối data/prediction/label signals với drift/performance alerts",
       "status": "planned"
     },
     {
       "topicId": 40,
-      "engine": "PIPELINE_ARCHITECT",
+      "engine": "DECISION_SCENARIO",
       "activity": "Lắp checks/test/build/approval/deploy và chặn failed quality gate",
       "status": "planned"
     },
     {
       "topicId": 41,
       "engine": "CODE_REFACTOR_LAB",
-      "activity": "Chọn unit/integration/data test và bắt regression bằng fixture",
+      "activity": "Viết unit test và test handler, chạy trên fixture cùng ba phiên bản lỗi",
       "status": "planned"
     },
     {
       "topicId": 42,
-      "engine": "PIPELINE_ARCHITECT",
-      "activity": "Nối problem-baseline-split-pipeline-evaluation-error analysis-delivery",
+      "engine": "DECISION_SCENARIO",
+      "activity": "Đối chiếu MAE với baseline và xuất decision log đến kế hoạch giám sát",
       "status": "planned"
     },
     {
       "topicId": 43,
-      "engine": "MATRIX_SHAPER",
+      "engine": "CODE_REFACTOR_LAB",
       "activity": "Biến đổi vector/matrix, quan sát dot/projection/norm và SVD",
       "status": "planned"
     },
     {
       "topicId": 44,
-      "engine": "PARAMETER_SIMULATOR",
+      "engine": "CODE_REFACTOR_LAB",
       "activity": "Dịch điểm trên loss curve, ước lượng derivative/gradient",
       "status": "planned"
     },
     {
       "topicId": 45,
-      "engine": "PARAMETER_SIMULATOR",
+      "engine": "CODE_REFACTOR_LAB",
       "activity": "Điều chỉnh step size, so convergence/divergence và local minima",
       "status": "planned"
     },
     {
       "topicId": 46,
-      "engine": "PARAMETER_SIMULATOR",
+      "engine": "CODE_REFACTOR_LAB",
       "activity": "Thay distribution, so entropy/cross-entropy/KL với convention rõ",
       "status": "planned"
     },
     {
       "topicId": 47,
-      "engine": "PARAMETER_SIMULATOR",
+      "engine": "CODE_REFACTOR_LAB",
       "activity": "Đổi prior/likelihood, quan sát posterior và uncertainty",
       "status": "planned"
     },
     {
       "topicId": 48,
-      "engine": "PARAMETER_SIMULATOR",
+      "engine": "CODE_REFACTOR_LAB",
       "activity": "Tăng sample/budget, so Monte Carlo estimate với analytical result",
       "status": "planned"
     },
     {
       "topicId": 49,
-      "engine": "PARAMETER_SIMULATOR",
+      "engine": "CODE_REFACTOR_LAB",
       "activity": "Thêm confounder/intervention, phân biệt association và causal effect",
       "status": "planned"
     },
     {
       "topicId": 50,
-      "engine": "PARAMETER_SIMULATOR",
+      "engine": "CODE_REFACTOR_LAB",
       "activity": "Thay calibration bins/map, so reliability diagram/Brier và ranking",
       "status": "planned"
     },
@@ -311,26 +311,26 @@
     },
     {
       "topicId": 52,
-      "engine": "PARAMETER_SIMULATOR",
+      "engine": "CODE_REFACTOR_LAB",
       "activity": "Điều chỉnh cost FP/FN, chọn operating point theo constraints",
       "status": "planned"
     },
     {
       "topicId": 53,
-      "engine": "PARAMETER_SIMULATOR",
+      "engine": "CODE_REFACTOR_LAB",
       "activity": "Thay noise/sample/model, phân biệt predictive và parameter uncertainty",
       "status": "planned"
     },
     {
       "topicId": 54,
-      "engine": "MATRIX_SHAPER",
-      "activity": "Lấy random/stratified/group/time samples, audit selection bias",
+      "engine": "PARAMETER_SIMULATOR",
+      "activity": "Chọn frame, phân tầng theo vùng và kiểm trọng số dân số bằng pandas",
       "status": "planned"
     },
     {
       "topicId": 55,
-      "engine": "MATRIX_SHAPER",
-      "activity": "Gắn schema/range/uniqueness rules và trace row vi phạm",
+      "engine": "CODE_REFACTOR_LAB",
+      "activity": "Chạy 10 rule pandas cho đơn hàng, báo dòng lỗi và fail/quarantine",
       "status": "planned"
     },
     {
@@ -347,7 +347,7 @@
     },
     {
       "topicId": 58,
-      "engine": "PARAMETER_SIMULATOR",
+      "engine": "CODE_REFACTOR_LAB",
       "activity": "Thay group thresholds, quan sát fairness metrics và trade-off",
       "status": "planned"
     },
@@ -359,86 +359,86 @@
     },
     {
       "topicId": 60,
-      "engine": "DECISION_SCENARIO",
-      "activity": "Xây metric numerator/denominator/window và guardrail chống gaming",
+      "engine": "CODE_REFACTOR_LAB",
+      "activity": "Viết từ điển KPI, kiểm sáu metric trên SQLite và xử lý mẫu số 0",
       "status": "planned"
     },
     {
       "topicId": 61,
-      "engine": "MATRIX_SHAPER",
+      "engine": "CODE_REFACTOR_LAB",
       "activity": "Đổi cohort/window, đọc retention matrix và tránh cohort mixing",
       "status": "planned"
     },
     {
       "topicId": 62,
-      "engine": "MATRIX_SHAPER",
+      "engine": "CODE_REFACTOR_LAB",
       "activity": "Sắp bước funnel, kiểm denominator/dropoff theo segment",
       "status": "planned"
     },
     {
       "topicId": 63,
-      "engine": "MATRIX_SHAPER",
+      "engine": "CODE_REFACTOR_LAB",
       "activity": "Tạo RFM/segment/CLV assumptions từ transactions và audit leakage",
       "status": "planned"
     },
     {
       "topicId": 64,
-      "engine": "PARAMETER_SIMULATOR",
+      "engine": "CODE_REFACTOR_LAB",
       "activity": "Thay censoring/event, quan sát survival curves và assumptions",
       "status": "planned"
     },
     {
       "topicId": 65,
-      "engine": "MATRIX_SHAPER",
+      "engine": "CODE_REFACTOR_LAB",
       "activity": "Chọn user-item candidates/ranking, split đúng và cold-start fallback",
       "status": "planned"
     },
     {
       "topicId": 66,
-      "engine": "MATRIX_SHAPER",
+      "engine": "CODE_REFACTOR_LAB",
       "activity": "Tạo node/edge/feature, phân biệt graph relation và label leakage",
       "status": "planned"
     },
     {
       "topicId": 67,
-      "engine": "MATRIX_SHAPER",
+      "engine": "CODE_REFACTOR_LAB",
       "activity": "Đổi coordinate/projection/radius và kiểm spatial join/units",
       "status": "planned"
     },
     {
       "topicId": 68,
-      "engine": "MATRIX_SHAPER",
+      "engine": "CODE_REFACTOR_LAB",
       "activity": "Xếp fact/dimension với grain/key, phát hiện double-counting",
       "status": "planned"
     },
     {
       "topicId": 69,
-      "engine": "PIPELINE_ARCHITECT",
+      "engine": "CODE_REFACTOR_LAB",
       "activity": "Nối ETL/ELT và kiểm idempotency/backfill trên data lineage",
       "status": "planned"
     },
     {
       "topicId": 70,
-      "engine": "PIPELINE_ARCHITECT",
+      "engine": "CODE_REFACTOR_LAB",
       "activity": "Tạo DAG dependencies/retry/SLA và xử lý task failure",
       "status": "planned"
     },
     {
       "topicId": 71,
-      "engine": "PIPELINE_ARCHITECT",
+      "engine": "CODE_REFACTOR_LAB",
       "activity": "Nối event-time/window/watermark, so batch và streaming trade-off",
       "status": "planned"
     },
     {
       "topicId": 72,
-      "engine": "PIPELINE_ARCHITECT",
+      "engine": "CODE_REFACTOR_LAB",
       "activity": "Nối offline/online features, audit point-in-time correctness",
       "status": "planned"
     },
     {
       "topicId": 73,
-      "engine": "PIPELINE_ARCHITECT",
-      "activity": "Gắn seed/data/code/dependency versions để tái lập experiment",
+      "engine": "CODE_REFACTOR_LAB",
+      "activity": "Tái chạy bootstrap có seed và xuất run manifest với checksum",
       "status": "planned"
     },
     {
@@ -467,67 +467,67 @@
     },
     {
       "topicId": 78,
-      "engine": "CODE_REFACTOR_LAB",
+      "engine": "DECISION_SCENARIO",
       "activity": "Ghép README/data dictionary/model card/runbook theo người đọc",
       "status": "planned"
     },
     {
       "topicId": 79,
-      "engine": "PARAMETER_SIMULATOR",
+      "engine": "CODE_REFACTOR_LAB",
       "activity": "Lọc error slices, chọn next action theo pattern thay overall score",
       "status": "planned"
     },
     {
       "topicId": 80,
-      "engine": "PARAMETER_SIMULATOR",
+      "engine": "CODE_REFACTOR_LAB",
       "activity": "So dummy/simple baseline với model phức tạp theo cost/metric",
       "status": "planned"
     },
     {
       "topicId": 81,
-      "engine": "PARAMETER_SIMULATOR",
+      "engine": "CODE_REFACTOR_LAB",
       "activity": "Tăng training size, đọc train-validation gap và learning curve",
       "status": "planned"
     },
     {
       "topicId": 82,
-      "engine": "PARAMETER_SIMULATOR",
+      "engine": "CODE_REFACTOR_LAB",
       "activity": "Đổi hyperparameter, đọc validation curve mà không tune test",
       "status": "planned"
     },
     {
       "topicId": 83,
-      "engine": "PARAMETER_SIMULATOR",
+      "engine": "DECISION_SCENARIO",
       "activity": "So interpretability/performance/latency constraints, nêu limitation",
       "status": "planned"
     },
     {
       "topicId": 84,
-      "engine": "PIPELINE_ARCHITECT",
+      "engine": "DECISION_SCENARIO",
       "activity": "Nối tokens/context/model/output, quan sát limitations/cost mô phỏng",
       "status": "planned"
     },
     {
       "topicId": 85,
-      "engine": "MATRIX_SHAPER",
+      "engine": "CODE_REFACTOR_LAB",
       "activity": "Dịch embedding vectors, so cosine/dot/distance đúng normalization",
       "status": "planned"
     },
     {
       "topicId": 86,
-      "engine": "MATRIX_SHAPER",
+      "engine": "CODE_REFACTOR_LAB",
       "activity": "Lập vector index/query/filter và so recall-latency toy",
       "status": "planned"
     },
     {
       "topicId": 87,
-      "engine": "PIPELINE_ARCHITECT",
+      "engine": "CODE_REFACTOR_LAB",
       "activity": "Nối ingest/chunk/embed/retrieve/context/answer với provenance",
       "status": "planned"
     },
     {
       "topicId": 88,
-      "engine": "PIPELINE_ARCHITECT",
+      "engine": "CODE_REFACTOR_LAB",
       "activity": "Tách retrieval/answer evaluation, bắt unsupported claims bằng evidence",
       "status": "planned"
     },
@@ -539,7 +539,7 @@
     },
     {
       "topicId": 90,
-      "engine": "PIPELINE_ARCHITECT",
+      "engine": "CODE_REFACTOR_LAB",
       "activity": "Nối untrusted input/tool boundary/output checks và escalation",
       "status": "planned"
     },
@@ -563,25 +563,25 @@
     },
     {
       "topicId": 94,
-      "engine": "PARAMETER_SIMULATOR",
+      "engine": "CODE_REFACTOR_LAB",
       "activity": "Đổi unit/randomization/guardrail và kiểm contamination",
       "status": "planned"
     },
     {
       "topicId": 95,
-      "engine": "PARAMETER_SIMULATOR",
+      "engine": "CODE_REFACTOR_LAB",
       "activity": "Tăng số hypotheses, quan sát false discoveries và correction",
       "status": "planned"
     },
     {
       "topicId": 96,
-      "engine": "MATRIX_SHAPER",
+      "engine": "CODE_REFACTOR_LAB",
       "activity": "Tạo MCAR/MAR/MNAR patterns và so missing handling assumptions",
       "status": "planned"
     },
     {
       "topicId": 97,
-      "engine": "MATRIX_SHAPER",
+      "engine": "PARAMETER_SIMULATOR",
       "activity": "Tăng correlated features, xem coefficient stability/VIF với caveats",
       "status": "planned"
     },
@@ -593,13 +593,13 @@
     },
     {
       "topicId": 99,
-      "engine": "MATRIX_SHAPER",
+      "engine": "CODE_REFACTOR_LAB",
       "activity": "Đổi schema/semantic/freshness contract và bắt breaking change",
       "status": "planned"
     },
     {
       "topicId": 100,
-      "engine": "PIPELINE_ARCHITECT",
+      "engine": "DECISION_SCENARIO",
       "activity": "Thiết kế batch churn/online fraud theo SLO/cost/fallback/monitoring",
       "status": "planned"
     }

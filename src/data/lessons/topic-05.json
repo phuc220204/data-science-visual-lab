@@ -1,0 +1,2007 @@
+{
+  "lesson": {
+    "schemaVersion": 1,
+    "id": "topic.05",
+    "topicId": 5,
+    "scope": "topic",
+    "status": "review",
+    "revision": 1,
+    "title": "Data Visualization",
+    "objectives": [
+      {
+        "id": "viz.mapping",
+        "text": "Ánh xạ thời gian, so sánh, phân phối, quan hệ và cơ cấu vào encoding phù hợp."
+      },
+      {
+        "id": "viz.tooling",
+        "text": "Chọn Matplotlib Axes và Seaborn theo câu hỏi, ghi title/trục/đơn vị."
+      },
+      {
+        "id": "viz.pitfall",
+        "text": "Sửa baseline, cách sắp xếp, lựa chọn màu và thông điệp khi dữ liệu lệch."
+      },
+      {
+        "id": "viz.five",
+        "text": "Tạo năm chart có lý do, tên, biến và đơn vị phù hợp."
+      },
+      {
+        "id": "viz.story",
+        "text": "Tạo trang tĩnh có bằng chứng, phân khúc và khuyến nghị có caveat."
+      }
+    ],
+    "sourceRefs": [
+      {
+        "section": "objective",
+        "itemIndex": 0
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 0
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 1
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 2
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 3
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 4
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 5
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 6
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 0
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 1
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 2
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 0
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 1
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 0
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 1
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 2
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 3
+      },
+      {
+        "section": "doneCriteria",
+        "itemIndex": 0
+      }
+    ],
+    "sources": [
+      "viz.source1",
+      "viz.source2",
+      "viz.source3"
+    ],
+    "game": {
+      "type": "DECISION_SCENARIO",
+      "scenarioRef": "viz.explore.0",
+      "objectiveMetricIds": [
+        "evidence"
+      ],
+      "allowMultipleSolutions": true
+    },
+    "challenges": [
+      {
+        "id": "viz.mapping",
+        "pillar": "essence",
+        "required": true,
+        "prompt": "Ghép câu hỏi với biểu đồ",
+        "variantSetId": "viz.mapping.variants",
+        "validator": {
+          "id": "engine.artifact",
+          "version": 1,
+          "fixtureRef": "viz.mapping.fixtures"
+        },
+        "hints": [
+          "Xem loại biến trên trục.",
+          "Phân biệt đếm theo bins với danh mục.",
+          "Cơ cấu cần cùng tổng."
+        ]
+      },
+      {
+        "id": "viz.tooling",
+        "pillar": "tooling",
+        "required": true,
+        "prompt": "Chọn API vẽ và đặt nhãn",
+        "variantSetId": "viz.tooling.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "viz.tooling.fixtures"
+        },
+        "hints": [
+          "plt.subplots trả fig và ax.",
+          "API Axes đặt title và nhãn.",
+          "KDE làm mượt phân phối và cần chú ý bandwidth."
+        ]
+      },
+      {
+        "id": "viz.pitfall",
+        "pillar": "pitfall",
+        "required": true,
+        "prompt": "Phát hiện mã hóa gây hiểu nhầm",
+        "variantSetId": "viz.pitfall.variants",
+        "validator": {
+          "id": "engine.artifact",
+          "version": 1,
+          "fixtureRef": "viz.pitfall.fixtures"
+        },
+        "hints": [
+          "Bar so từ 0.",
+          "Pie nhiều nhóm khó đọc.",
+          "Nêu uncertainty khi mean không đủ."
+        ]
+      },
+      {
+        "id": "viz.five",
+        "pillar": "practice",
+        "required": true,
+        "prompt": "Tạo năm biểu đồ cùng dữ liệu",
+        "variantSetId": "viz.five.variants",
+        "validator": {
+          "id": "engine.artifact",
+          "version": 1,
+          "fixtureRef": "viz.five.fixtures"
+        },
+        "hints": [
+          "Một câu hỏi cho một chart.",
+          "Xem bảng cùng dữ liệu.",
+          "Tải sản phẩm để đối chiếu."
+        ]
+      },
+      {
+        "id": "viz.story",
+        "pillar": "practice",
+        "required": true,
+        "prompt": "Ghép trang dashboard tĩnh",
+        "variantSetId": "viz.story.variants",
+        "validator": {
+          "id": "engine.artifact",
+          "version": 1,
+          "fixtureRef": "viz.story.fixtures"
+        },
+        "hints": [
+          "Tổng quan đặt trước phân khúc.",
+          "Tiêu đề nói rõ câu hỏi.",
+          "Khuyến nghị dùng phạm vi dữ liệu đúng."
+        ]
+      }
+    ],
+    "coverage": [
+      {
+        "section": "objective",
+        "itemIndex": 0,
+        "competencyId": "viz.five",
+        "challengeIds": [
+          "viz.five",
+          "viz.story",
+          "viz.tooling"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 0,
+        "competencyId": "viz.mapping",
+        "challengeIds": [
+          "viz.mapping",
+          "viz.five"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 1,
+        "competencyId": "viz.mapping",
+        "challengeIds": [
+          "viz.mapping",
+          "viz.five"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 2,
+        "competencyId": "viz.pitfall",
+        "challengeIds": [
+          "viz.pitfall"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 3,
+        "competencyId": "viz.pitfall",
+        "challengeIds": [
+          "viz.pitfall",
+          "viz.story"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 4,
+        "competencyId": "viz.tooling",
+        "challengeIds": [
+          "viz.tooling"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 5,
+        "competencyId": "viz.tooling",
+        "challengeIds": [
+          "viz.tooling"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 6,
+        "competencyId": "viz.pitfall",
+        "challengeIds": [
+          "viz.pitfall",
+          "viz.tooling"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 0,
+        "competencyId": "viz.tooling",
+        "challengeIds": [
+          "viz.tooling",
+          "viz.five"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 1,
+        "competencyId": "viz.tooling",
+        "challengeIds": [
+          "viz.tooling",
+          "viz.story"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 2,
+        "competencyId": "viz.tooling",
+        "challengeIds": [
+          "viz.tooling",
+          "viz.five"
+        ]
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 0,
+        "competencyId": "viz.five",
+        "challengeIds": [
+          "viz.five"
+        ]
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 1,
+        "competencyId": "viz.story",
+        "challengeIds": [
+          "viz.story"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 0,
+        "competencyId": "viz.pitfall",
+        "challengeIds": [
+          "viz.pitfall"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 1,
+        "competencyId": "viz.pitfall",
+        "challengeIds": [
+          "viz.pitfall"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 2,
+        "competencyId": "viz.story",
+        "challengeIds": [
+          "viz.story",
+          "viz.pitfall"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 3,
+        "competencyId": "viz.pitfall",
+        "challengeIds": [
+          "viz.pitfall",
+          "viz.story"
+        ]
+      },
+      {
+        "section": "doneCriteria",
+        "itemIndex": 0,
+        "competencyId": "viz.five",
+        "challengeIds": [
+          "viz.five",
+          "viz.story",
+          "viz.tooling"
+        ]
+      }
+    ],
+    "passPolicy": {
+      "requiredPillars": [
+        "essence",
+        "tooling",
+        "pitfall",
+        "practice"
+      ]
+    }
+  },
+  "labs": [
+    {
+      "kind": "decision",
+      "id": "viz.explore.0",
+      "title": "Thử các câu hỏi biểu đồ",
+      "description": "Xem đầu ra đổi theo chart và đọc bảng đi kèm.",
+      "stages": [
+        {
+          "id": "trend",
+          "label": "Doanh thu theo tháng",
+          "options": [
+            {
+              "id": "a",
+              "label": "Đường thời gian",
+              "note": "Đường giữ thứ tự thời gian.",
+              "effect": {
+                "kind": "chart",
+                "chart": "line"
+              }
+            },
+            {
+              "id": "b",
+              "label": "Cơ cấu hình vòng",
+              "note": "Pie bỏ thứ tự tháng.",
+              "effect": {
+                "kind": "chart",
+                "chart": "pie"
+              }
+            }
+          ]
+        },
+        {
+          "id": "driver",
+          "label": "So sánh doanh thu các mặt hàng",
+          "options": [
+            {
+              "id": "b",
+              "label": "Histogram",
+              "note": "Histogram gộp theo khoảng số, không theo mã.",
+              "effect": {
+                "kind": "chart",
+                "chart": "histogram"
+              }
+            },
+            {
+              "id": "a",
+              "label": "Thanh theo danh mục",
+              "note": "Thanh chung baseline giúp so độ lớn giữa danh mục.",
+              "effect": {
+                "kind": "chart",
+                "chart": "bar"
+              }
+            }
+          ]
+        },
+        {
+          "id": "dist",
+          "label": "Phân phối giá trị dòng",
+          "options": [
+            {
+              "id": "a",
+              "label": "Histogram",
+              "note": "Histogram đếm quan sát trong mỗi khoảng GBP.",
+              "effect": {
+                "kind": "chart",
+                "chart": "histogram"
+              }
+            },
+            {
+              "id": "b",
+              "label": "Đường thời gian",
+              "note": "Line theo index dòng dễ gợi xu hướng giả.",
+              "effect": {
+                "kind": "chart",
+                "chart": "line"
+              }
+            }
+          ]
+        },
+        {
+          "id": "joint",
+          "label": "Quan hệ số lượng với đơn giá",
+          "options": [
+            {
+              "id": "b",
+              "label": "Thanh theo danh mục",
+              "note": "Bar theo danh mục không biểu diễn từng cặp.",
+              "effect": {
+                "kind": "chart",
+                "chart": "bar"
+              }
+            },
+            {
+              "id": "a",
+              "label": "Scatterplot",
+              "note": "Mỗi điểm giữ cặp số lượng và đơn giá.",
+              "effect": {
+                "kind": "chart",
+                "chart": "scatter"
+              }
+            }
+          ]
+        },
+        {
+          "id": "mix",
+          "label": "Cơ cấu doanh thu theo quốc gia",
+          "options": [
+            {
+              "id": "a",
+              "label": "Cơ cấu hình vòng",
+              "note": "Pie dùng cho ít nhóm không âm và cùng tổng.",
+              "effect": {
+                "kind": "chart",
+                "chart": "pie"
+              }
+            },
+            {
+              "id": "b",
+              "label": "Scatterplot",
+              "note": "Scatter không cho tỷ trọng trong tổng.",
+              "effect": {
+                "kind": "chart",
+                "chart": "scatter"
+              }
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "kind": "retail",
+        "months": [
+          "2010-12",
+          "2011-01",
+          "2011-02"
+        ],
+        "cleaned": false
+      },
+      "exportTitle": "Khám phá biểu đồ · Online Retail"
+    }
+  ],
+  "guide": {
+    "intro": "Biến cùng một mẫu doanh thu thành năm góc nhìn. Chọn chart theo câu hỏi và ghép một trang tĩnh có thể mở độc lập.",
+    "next": "Chọn hai loại biểu đồ cho cùng câu hỏi và so cách đọc.",
+    "methods": [
+      {
+        "label": "Chọn cách đọc trước",
+        "description": "Thời gian dùng đường, so danh mục dùng thanh, phân phối dùng histogram, cặp số dùng scatterplot."
+      },
+      {
+        "label": "Giữ thang đo và thông điệp",
+        "description": "Bar cần baseline 0. Ghi đơn vị, phạm vi và caveat. Chỉ dùng thang log với miền giá trị phù hợp và nêu rõ."
+      },
+      {
+        "label": "Nêu độ không chắc chắn",
+        "description": "Một giá trị trung bình không cho thấy phân phối. Hiển thị phân vị, dữ liệu thô hoặc khoảng tin cậy khi phù hợp."
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "viz.source1",
+      "publisher": "UCI Machine Learning Repository",
+      "title": "Online Retail — Daqing Chen",
+      "url": "https://archive.ics.uci.edu/dataset/352/online+retail",
+      "purpose": "Dữ liệu bán lẻ CC BY 4.0 và định nghĩa hóa đơn hủy.",
+      "versionScope": "Tài liệu tham chiếu",
+      "retrievedOn": "2026-11-26",
+      "topicIds": [
+        5
+      ],
+      "licenseStatus": "reference_link_only_no_copied_assets",
+      "attribution": "UCI Machine Learning Repository",
+      "notes": "Đọc sâu tùy chọn."
+    },
+    {
+      "id": "viz.source2",
+      "publisher": "Matplotlib",
+      "title": "Quick start guide",
+      "url": "https://matplotlib.org/stable/users/explain/quick_start.html",
+      "purpose": "Figure, Axes, nhãn và các loại chart.",
+      "versionScope": "Tài liệu tham chiếu",
+      "retrievedOn": "2026-11-26",
+      "topicIds": [
+        5
+      ],
+      "licenseStatus": "reference_link_only_no_copied_assets",
+      "attribution": "Matplotlib",
+      "notes": "Đọc sâu tùy chọn."
+    },
+    {
+      "id": "viz.source3",
+      "publisher": "Seaborn",
+      "title": "API reference",
+      "url": "https://seaborn.pydata.org/api.html",
+      "purpose": "Các biểu đồ thống kê và lựa chọn encoding.",
+      "versionScope": "Tài liệu tham chiếu",
+      "retrievedOn": "2026-11-26",
+      "topicIds": [
+        5
+      ],
+      "licenseStatus": "reference_link_only_no_copied_assets",
+      "attribution": "Seaborn",
+      "notes": "Đọc sâu tùy chọn."
+    }
+  ],
+  "variantSets": [
+    {
+      "id": "viz.mapping.variants",
+      "fixtureRef": "viz.mapping.fixtures",
+      "variants": [
+        {
+          "id": "viz.mapping.a",
+          "context": "Dùng dữ liệu tháng 12–2.",
+          "solution": "Chọn biểu đồ theo câu hỏi, đọc đơn vị, rồi kiểm ý nghĩa trên bảng trước khi khuyến nghị.",
+          "fields": [],
+          "exercise": {
+            "kind": "decision",
+            "lab": {
+              "kind": "decision",
+              "id": "viz.mapping.0",
+              "title": "Thử hai cách mã hóa",
+              "description": "Chọn biểu đồ rồi đọc dữ liệu đính kèm.",
+              "stages": [
+                {
+                  "id": "trend",
+                  "label": "Doanh thu theo tháng",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "Đường thời gian",
+                      "note": "Đường giữ thứ tự thời gian.",
+                      "effect": {
+                        "kind": "chart",
+                        "chart": "line"
+                      }
+                    },
+                    {
+                      "id": "b",
+                      "label": "Cơ cấu hình vòng",
+                      "note": "Pie bỏ thứ tự tháng.",
+                      "effect": {
+                        "kind": "chart",
+                        "chart": "pie"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "driver",
+                  "label": "So sánh doanh thu các mặt hàng",
+                  "options": [
+                    {
+                      "id": "b",
+                      "label": "Histogram",
+                      "note": "Histogram gộp theo khoảng số, không theo mã.",
+                      "effect": {
+                        "kind": "chart",
+                        "chart": "histogram"
+                      }
+                    },
+                    {
+                      "id": "a",
+                      "label": "Thanh theo danh mục",
+                      "note": "Thanh chung baseline giúp so độ lớn giữa danh mục.",
+                      "effect": {
+                        "kind": "chart",
+                        "chart": "bar"
+                      }
+                    }
+                  ]
+                }
+              ],
+              "analysis": {
+                "kind": "retail",
+                "months": [
+                  "2010-12",
+                  "2011-01",
+                  "2011-02"
+                ],
+                "cleaned": false
+              }
+            },
+            "accepted": {
+              "trend": [
+                "a"
+              ],
+              "driver": [
+                "a"
+              ]
+            },
+            "solution": {
+              "kind": "decision",
+              "choices": {
+                "trend": "a",
+                "driver": "a"
+              }
+            },
+            "feedback": "So sánh từng lựa chọn với câu hỏi, bảng số liệu và điều kiện của tình huống."
+          }
+        },
+        {
+          "id": "viz.mapping.b",
+          "context": "Dùng dữ liệu từ tháng 1–2.",
+          "solution": "Chọn biểu đồ theo câu hỏi, đọc đơn vị, rồi kiểm ý nghĩa trên bảng trước khi khuyến nghị.",
+          "fields": [],
+          "exercise": {
+            "kind": "decision",
+            "lab": {
+              "kind": "decision",
+              "id": "viz.mapping.1",
+              "title": "Thử hai cách mã hóa",
+              "description": "Chọn biểu đồ rồi đọc dữ liệu đính kèm.",
+              "stages": [
+                {
+                  "id": "trend",
+                  "label": "Doanh thu theo tháng",
+                  "options": [
+                    {
+                      "id": "b",
+                      "label": "Đường thời gian",
+                      "note": "Đường giữ thứ tự thời gian.",
+                      "effect": {
+                        "kind": "chart",
+                        "chart": "line"
+                      }
+                    },
+                    {
+                      "id": "a",
+                      "label": "Cơ cấu hình vòng",
+                      "note": "Pie bỏ thứ tự tháng.",
+                      "effect": {
+                        "kind": "chart",
+                        "chart": "pie"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "driver",
+                  "label": "So sánh doanh thu các mặt hàng",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "Histogram",
+                      "note": "Histogram gộp theo khoảng số, không theo mã.",
+                      "effect": {
+                        "kind": "chart",
+                        "chart": "histogram"
+                      }
+                    },
+                    {
+                      "id": "b",
+                      "label": "Thanh theo danh mục",
+                      "note": "Thanh chung baseline giúp so độ lớn giữa danh mục.",
+                      "effect": {
+                        "kind": "chart",
+                        "chart": "bar"
+                      }
+                    }
+                  ]
+                }
+              ],
+              "analysis": {
+                "kind": "retail",
+                "months": [
+                  "2011-01",
+                  "2011-02"
+                ],
+                "cleaned": false
+              }
+            },
+            "accepted": {
+              "trend": [
+                "b"
+              ],
+              "driver": [
+                "b"
+              ]
+            },
+            "solution": {
+              "kind": "decision",
+              "choices": {
+                "trend": "b",
+                "driver": "b"
+              }
+            },
+            "feedback": "So sánh từng lựa chọn với câu hỏi, bảng số liệu và điều kiện của tình huống."
+          }
+        }
+      ]
+    },
+    {
+      "id": "viz.tooling.variants",
+      "fixtureRef": "viz.tooling.fixtures",
+      "variants": [
+        {
+          "id": "viz.tooling.a",
+          "context": "Giữ cùng dataset và chọn API cho từng hình.",
+          "solution": "Dùng API đúng cho cặp biến và ghi labels trên Axes.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "axes",
+              "label": "Khởi tạo figure và axes",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "fig, ax = plt.subplots()"
+                },
+                {
+                  "id": "wrong",
+                  "label": "ax = plt.legend()"
+                }
+              ],
+              "feedback": "legend giải thích nhãn, không tạo Axes."
+            },
+            {
+              "kind": "choice",
+              "id": "distribution",
+              "label": "Đọc phân phối và đuôi",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "ax.plot(index, mean)"
+                },
+                {
+                  "id": "correct",
+                  "label": "sns.histplot() hoặc sns.violinplot() theo dữ liệu"
+                }
+              ],
+              "feedback": "Mean không cho hình dạng."
+            },
+            {
+              "kind": "choice",
+              "id": "label",
+              "label": "Ghi tên và đơn vị",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "ax.set_title(), ax.set_xlabel(), ax.set_ylabel()"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Thêm màu khác cho mọi điểm"
+                }
+              ],
+              "feedback": "Màu riêng không thay được nhãn."
+            },
+            {
+              "kind": "choice",
+              "id": "pair",
+              "label": "Đọc nhiều cặp biến và tương quan",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "sns.countplot() cho mọi cặp"
+                },
+                {
+                  "id": "correct",
+                  "label": "sns.pairplot() hoặc heatmap ma trận"
+                }
+              ],
+              "feedback": "Countplot không biểu diễn các cặp số."
+            }
+          ]
+        },
+        {
+          "id": "viz.tooling.b",
+          "context": "Giữ cùng dataset và chọn API cho từng hình.",
+          "solution": "Dùng API đúng cho cặp biến và ghi labels trên Axes.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "axes",
+              "label": "Khởi tạo figure và axes",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "ax = plt.legend()"
+                },
+                {
+                  "id": "correct",
+                  "label": "fig, ax = plt.subplots()"
+                }
+              ],
+              "feedback": "legend giải thích nhãn, không tạo Axes."
+            },
+            {
+              "kind": "choice",
+              "id": "distribution",
+              "label": "Đọc phân phối và đuôi",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "sns.histplot() hoặc sns.violinplot() theo dữ liệu"
+                },
+                {
+                  "id": "wrong",
+                  "label": "ax.plot(index, mean)"
+                }
+              ],
+              "feedback": "Mean không cho hình dạng."
+            },
+            {
+              "kind": "choice",
+              "id": "label",
+              "label": "Ghi tên và đơn vị",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Thêm màu khác cho mọi điểm"
+                },
+                {
+                  "id": "correct",
+                  "label": "ax.set_title(), ax.set_xlabel(), ax.set_ylabel()"
+                }
+              ],
+              "feedback": "Màu riêng không thay được nhãn."
+            },
+            {
+              "kind": "choice",
+              "id": "pair",
+              "label": "Đọc nhiều cặp biến và tương quan",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "sns.pairplot() hoặc heatmap ma trận"
+                },
+                {
+                  "id": "wrong",
+                  "label": "sns.countplot() cho mọi cặp"
+                }
+              ],
+              "feedback": "Countplot không biểu diễn các cặp số."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "viz.pitfall.variants",
+      "fixtureRef": "viz.pitfall.fixtures",
+      "variants": [
+        {
+          "id": "viz.pitfall.a",
+          "context": "Dùng dữ liệu tháng 12–2.",
+          "solution": "Chọn biểu đồ theo câu hỏi, đọc đơn vị, rồi kiểm ý nghĩa trên bảng trước khi khuyến nghị.",
+          "fields": [],
+          "exercise": {
+            "kind": "decision",
+            "lab": {
+              "kind": "decision",
+              "id": "viz.pitfall.0",
+              "title": "Sửa bố cục sai",
+              "description": "So cách trình bày của hai phương án.",
+              "stages": [
+                {
+                  "id": "baseline",
+                  "label": "Bar so 40 và 42",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "Baseline 0 và ghi đơn vị",
+                      "note": "Độ dài thanh cần chung baseline 0."
+                    },
+                    {
+                      "id": "b",
+                      "label": "Cắt trục bắt đầu 39",
+                      "note": "Điểm bắt đầu 39 phóng đại tỷ lệ."
+                    }
+                  ]
+                },
+                {
+                  "id": "many",
+                  "label": "Cơ cấu 24 mặt hàng",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "Dùng pie 24 lát màu gần nhau",
+                      "note": "Pie nhiều lát khó phân biệt."
+                    },
+                    {
+                      "id": "b",
+                      "label": "Dùng bar sắp xếp hoặc top + nhóm còn lại",
+                      "note": "Bar dễ đối chiếu danh mục."
+                    }
+                  ]
+                },
+                {
+                  "id": "spread",
+                  "label": "Doanh thu lệch phải",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "Thêm histogram hoặc boxplot và nêu độ phân tán",
+                      "note": "Hình dạng và outlier ảnh hưởng mean."
+                    },
+                    {
+                      "id": "b",
+                      "label": "Vẽ một thanh mean và thêm hiệu ứng",
+                      "note": "Hiệu ứng không thêm bằng chứng."
+                    }
+                  ]
+                }
+              ],
+              "analysis": {
+                "kind": "retail",
+                "months": [
+                  "2010-12",
+                  "2011-01",
+                  "2011-02"
+                ],
+                "cleaned": false
+              }
+            },
+            "accepted": {
+              "baseline": [
+                "a"
+              ],
+              "many": [
+                "b"
+              ],
+              "spread": [
+                "a"
+              ]
+            },
+            "solution": {
+              "kind": "decision",
+              "choices": {
+                "baseline": "a",
+                "many": "b",
+                "spread": "a"
+              }
+            },
+            "feedback": "So sánh từng lựa chọn với câu hỏi, bảng số liệu và điều kiện của tình huống."
+          }
+        },
+        {
+          "id": "viz.pitfall.b",
+          "context": "Dùng dữ liệu từ tháng 1–2.",
+          "solution": "Chọn biểu đồ theo câu hỏi, đọc đơn vị, rồi kiểm ý nghĩa trên bảng trước khi khuyến nghị.",
+          "fields": [],
+          "exercise": {
+            "kind": "decision",
+            "lab": {
+              "kind": "decision",
+              "id": "viz.pitfall.1",
+              "title": "Sửa bố cục sai",
+              "description": "So cách trình bày của hai phương án.",
+              "stages": [
+                {
+                  "id": "baseline",
+                  "label": "Bar so 40 và 42",
+                  "options": [
+                    {
+                      "id": "b",
+                      "label": "Baseline 0 và ghi đơn vị",
+                      "note": "Độ dài thanh cần chung baseline 0."
+                    },
+                    {
+                      "id": "a",
+                      "label": "Cắt trục bắt đầu 39",
+                      "note": "Điểm bắt đầu 39 phóng đại tỷ lệ."
+                    }
+                  ]
+                },
+                {
+                  "id": "many",
+                  "label": "Cơ cấu 24 mặt hàng",
+                  "options": [
+                    {
+                      "id": "b",
+                      "label": "Dùng pie 24 lát màu gần nhau",
+                      "note": "Pie nhiều lát khó phân biệt."
+                    },
+                    {
+                      "id": "a",
+                      "label": "Dùng bar sắp xếp hoặc top + nhóm còn lại",
+                      "note": "Bar dễ đối chiếu danh mục."
+                    }
+                  ]
+                },
+                {
+                  "id": "spread",
+                  "label": "Doanh thu lệch phải",
+                  "options": [
+                    {
+                      "id": "b",
+                      "label": "Thêm histogram hoặc boxplot và nêu độ phân tán",
+                      "note": "Hình dạng và outlier ảnh hưởng mean."
+                    },
+                    {
+                      "id": "a",
+                      "label": "Vẽ một thanh mean và thêm hiệu ứng",
+                      "note": "Hiệu ứng không thêm bằng chứng."
+                    }
+                  ]
+                }
+              ],
+              "analysis": {
+                "kind": "retail",
+                "months": [
+                  "2011-01",
+                  "2011-02"
+                ],
+                "cleaned": false
+              }
+            },
+            "accepted": {
+              "baseline": [
+                "b"
+              ],
+              "many": [
+                "a"
+              ],
+              "spread": [
+                "b"
+              ]
+            },
+            "solution": {
+              "kind": "decision",
+              "choices": {
+                "baseline": "b",
+                "many": "a",
+                "spread": "b"
+              }
+            },
+            "feedback": "So sánh từng lựa chọn với câu hỏi, bảng số liệu và điều kiện của tình huống."
+          }
+        }
+      ]
+    },
+    {
+      "id": "viz.five.variants",
+      "fixtureRef": "viz.five.fixtures",
+      "variants": [
+        {
+          "id": "viz.five.a",
+          "context": "Dùng dữ liệu tháng 12–2.",
+          "solution": "Chọn biểu đồ theo câu hỏi, đọc đơn vị, rồi kiểm ý nghĩa trên bảng trước khi khuyến nghị.",
+          "fields": [],
+          "exercise": {
+            "kind": "decision",
+            "lab": {
+              "kind": "decision",
+              "id": "viz.five.0",
+              "title": "Bộ năm biểu đồ",
+              "description": "Chọn cho đủ năm câu hỏi và đối chiếu trực tiếp.",
+              "stages": [
+                {
+                  "id": "trend",
+                  "label": "Doanh thu theo tháng",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "Đường thời gian",
+                      "note": "Đường giữ thứ tự thời gian.",
+                      "effect": {
+                        "kind": "chart",
+                        "chart": "line"
+                      }
+                    },
+                    {
+                      "id": "b",
+                      "label": "Cơ cấu hình vòng",
+                      "note": "Pie bỏ thứ tự tháng.",
+                      "effect": {
+                        "kind": "chart",
+                        "chart": "pie"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "driver",
+                  "label": "So sánh doanh thu các mặt hàng",
+                  "options": [
+                    {
+                      "id": "b",
+                      "label": "Histogram",
+                      "note": "Histogram gộp theo khoảng số, không theo mã.",
+                      "effect": {
+                        "kind": "chart",
+                        "chart": "histogram"
+                      }
+                    },
+                    {
+                      "id": "a",
+                      "label": "Thanh theo danh mục",
+                      "note": "Thanh chung baseline giúp so độ lớn giữa danh mục.",
+                      "effect": {
+                        "kind": "chart",
+                        "chart": "bar"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "dist",
+                  "label": "Phân phối giá trị dòng",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "Histogram",
+                      "note": "Histogram đếm quan sát trong mỗi khoảng GBP.",
+                      "effect": {
+                        "kind": "chart",
+                        "chart": "histogram"
+                      }
+                    },
+                    {
+                      "id": "b",
+                      "label": "Đường thời gian",
+                      "note": "Line theo index dòng dễ gợi xu hướng giả.",
+                      "effect": {
+                        "kind": "chart",
+                        "chart": "line"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "joint",
+                  "label": "Quan hệ số lượng với đơn giá",
+                  "options": [
+                    {
+                      "id": "b",
+                      "label": "Thanh theo danh mục",
+                      "note": "Bar theo danh mục không biểu diễn từng cặp.",
+                      "effect": {
+                        "kind": "chart",
+                        "chart": "bar"
+                      }
+                    },
+                    {
+                      "id": "a",
+                      "label": "Scatterplot",
+                      "note": "Mỗi điểm giữ cặp số lượng và đơn giá.",
+                      "effect": {
+                        "kind": "chart",
+                        "chart": "scatter"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "mix",
+                  "label": "Cơ cấu doanh thu theo quốc gia",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "Cơ cấu hình vòng",
+                      "note": "Pie dùng cho ít nhóm không âm và cùng tổng.",
+                      "effect": {
+                        "kind": "chart",
+                        "chart": "pie"
+                      }
+                    },
+                    {
+                      "id": "b",
+                      "label": "Scatterplot",
+                      "note": "Scatter không cho tỷ trọng trong tổng.",
+                      "effect": {
+                        "kind": "chart",
+                        "chart": "scatter"
+                      }
+                    }
+                  ]
+                }
+              ],
+              "analysis": {
+                "kind": "retail",
+                "months": [
+                  "2010-12",
+                  "2011-01",
+                  "2011-02"
+                ],
+                "cleaned": false
+              },
+              "exportTitle": "Bộ biểu đồ · Online Retail"
+            },
+            "accepted": {
+              "trend": [
+                "a"
+              ],
+              "driver": [
+                "a"
+              ],
+              "dist": [
+                "a"
+              ],
+              "joint": [
+                "a"
+              ],
+              "mix": [
+                "a"
+              ]
+            },
+            "solution": {
+              "kind": "decision",
+              "choices": {
+                "trend": "a",
+                "driver": "a",
+                "dist": "a",
+                "joint": "a",
+                "mix": "a"
+              }
+            },
+            "feedback": "So sánh từng lựa chọn với câu hỏi, bảng số liệu và điều kiện của tình huống."
+          }
+        },
+        {
+          "id": "viz.five.b",
+          "context": "Dùng dữ liệu từ tháng 1–2.",
+          "solution": "Chọn biểu đồ theo câu hỏi, đọc đơn vị, rồi kiểm ý nghĩa trên bảng trước khi khuyến nghị.",
+          "fields": [],
+          "exercise": {
+            "kind": "decision",
+            "lab": {
+              "kind": "decision",
+              "id": "viz.five.1",
+              "title": "Bộ năm biểu đồ",
+              "description": "Chọn cho đủ năm câu hỏi và đối chiếu trực tiếp.",
+              "stages": [
+                {
+                  "id": "trend",
+                  "label": "Doanh thu theo tháng",
+                  "options": [
+                    {
+                      "id": "b",
+                      "label": "Đường thời gian",
+                      "note": "Đường giữ thứ tự thời gian.",
+                      "effect": {
+                        "kind": "chart",
+                        "chart": "line"
+                      }
+                    },
+                    {
+                      "id": "a",
+                      "label": "Cơ cấu hình vòng",
+                      "note": "Pie bỏ thứ tự tháng.",
+                      "effect": {
+                        "kind": "chart",
+                        "chart": "pie"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "driver",
+                  "label": "So sánh doanh thu các mặt hàng",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "Histogram",
+                      "note": "Histogram gộp theo khoảng số, không theo mã.",
+                      "effect": {
+                        "kind": "chart",
+                        "chart": "histogram"
+                      }
+                    },
+                    {
+                      "id": "b",
+                      "label": "Thanh theo danh mục",
+                      "note": "Thanh chung baseline giúp so độ lớn giữa danh mục.",
+                      "effect": {
+                        "kind": "chart",
+                        "chart": "bar"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "dist",
+                  "label": "Phân phối giá trị dòng",
+                  "options": [
+                    {
+                      "id": "b",
+                      "label": "Histogram",
+                      "note": "Histogram đếm quan sát trong mỗi khoảng GBP.",
+                      "effect": {
+                        "kind": "chart",
+                        "chart": "histogram"
+                      }
+                    },
+                    {
+                      "id": "a",
+                      "label": "Đường thời gian",
+                      "note": "Line theo index dòng dễ gợi xu hướng giả.",
+                      "effect": {
+                        "kind": "chart",
+                        "chart": "line"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "joint",
+                  "label": "Quan hệ số lượng với đơn giá",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "Thanh theo danh mục",
+                      "note": "Bar theo danh mục không biểu diễn từng cặp.",
+                      "effect": {
+                        "kind": "chart",
+                        "chart": "bar"
+                      }
+                    },
+                    {
+                      "id": "b",
+                      "label": "Scatterplot",
+                      "note": "Mỗi điểm giữ cặp số lượng và đơn giá.",
+                      "effect": {
+                        "kind": "chart",
+                        "chart": "scatter"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "mix",
+                  "label": "Cơ cấu doanh thu theo quốc gia",
+                  "options": [
+                    {
+                      "id": "b",
+                      "label": "Cơ cấu hình vòng",
+                      "note": "Pie dùng cho ít nhóm không âm và cùng tổng.",
+                      "effect": {
+                        "kind": "chart",
+                        "chart": "pie"
+                      }
+                    },
+                    {
+                      "id": "a",
+                      "label": "Scatterplot",
+                      "note": "Scatter không cho tỷ trọng trong tổng.",
+                      "effect": {
+                        "kind": "chart",
+                        "chart": "scatter"
+                      }
+                    }
+                  ]
+                }
+              ],
+              "analysis": {
+                "kind": "retail",
+                "months": [
+                  "2011-01",
+                  "2011-02"
+                ],
+                "cleaned": false
+              },
+              "exportTitle": "Bộ biểu đồ · Online Retail"
+            },
+            "accepted": {
+              "trend": [
+                "b"
+              ],
+              "driver": [
+                "b"
+              ],
+              "dist": [
+                "b"
+              ],
+              "joint": [
+                "b"
+              ],
+              "mix": [
+                "b"
+              ]
+            },
+            "solution": {
+              "kind": "decision",
+              "choices": {
+                "trend": "b",
+                "driver": "b",
+                "dist": "b",
+                "joint": "b",
+                "mix": "b"
+              }
+            },
+            "feedback": "So sánh từng lựa chọn với câu hỏi, bảng số liệu và điều kiện của tình huống."
+          }
+        }
+      ]
+    },
+    {
+      "id": "viz.story.variants",
+      "fixtureRef": "viz.story.fixtures",
+      "variants": [
+        {
+          "id": "viz.story.a",
+          "context": "Dùng dữ liệu tháng 12–2.",
+          "solution": "Chọn biểu đồ theo câu hỏi, đọc đơn vị, rồi kiểm ý nghĩa trên bảng trước khi khuyến nghị.",
+          "fields": [],
+          "exercise": {
+            "kind": "decision",
+            "lab": {
+              "kind": "decision",
+              "id": "viz.story.0",
+              "title": "Dashboard tĩnh",
+              "description": "Chọn đủ chart và mạch lập luận rồi tải HTML.",
+              "stages": [
+                {
+                  "id": "trend",
+                  "label": "Doanh thu theo tháng",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "Đường thời gian",
+                      "note": "Đường giữ thứ tự thời gian.",
+                      "effect": {
+                        "kind": "chart",
+                        "chart": "line"
+                      }
+                    },
+                    {
+                      "id": "b",
+                      "label": "Cơ cấu hình vòng",
+                      "note": "Pie bỏ thứ tự tháng.",
+                      "effect": {
+                        "kind": "chart",
+                        "chart": "pie"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "driver",
+                  "label": "So sánh doanh thu các mặt hàng",
+                  "options": [
+                    {
+                      "id": "b",
+                      "label": "Histogram",
+                      "note": "Histogram gộp theo khoảng số, không theo mã.",
+                      "effect": {
+                        "kind": "chart",
+                        "chart": "histogram"
+                      }
+                    },
+                    {
+                      "id": "a",
+                      "label": "Thanh theo danh mục",
+                      "note": "Thanh chung baseline giúp so độ lớn giữa danh mục.",
+                      "effect": {
+                        "kind": "chart",
+                        "chart": "bar"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "dist",
+                  "label": "Phân phối giá trị dòng",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "Histogram",
+                      "note": "Histogram đếm quan sát trong mỗi khoảng GBP.",
+                      "effect": {
+                        "kind": "chart",
+                        "chart": "histogram"
+                      }
+                    },
+                    {
+                      "id": "b",
+                      "label": "Đường thời gian",
+                      "note": "Line theo index dòng dễ gợi xu hướng giả.",
+                      "effect": {
+                        "kind": "chart",
+                        "chart": "line"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "joint",
+                  "label": "Quan hệ số lượng với đơn giá",
+                  "options": [
+                    {
+                      "id": "b",
+                      "label": "Thanh theo danh mục",
+                      "note": "Bar theo danh mục không biểu diễn từng cặp.",
+                      "effect": {
+                        "kind": "chart",
+                        "chart": "bar"
+                      }
+                    },
+                    {
+                      "id": "a",
+                      "label": "Scatterplot",
+                      "note": "Mỗi điểm giữ cặp số lượng và đơn giá.",
+                      "effect": {
+                        "kind": "chart",
+                        "chart": "scatter"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "mix",
+                  "label": "Cơ cấu doanh thu theo quốc gia",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "Cơ cấu hình vòng",
+                      "note": "Pie dùng cho ít nhóm không âm và cùng tổng.",
+                      "effect": {
+                        "kind": "chart",
+                        "chart": "pie"
+                      }
+                    },
+                    {
+                      "id": "b",
+                      "label": "Scatterplot",
+                      "note": "Scatter không cho tỷ trọng trong tổng.",
+                      "effect": {
+                        "kind": "chart",
+                        "chart": "scatter"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "order",
+                  "label": "Thứ tự kể chuyện",
+                  "options": [
+                    {
+                      "id": "b",
+                      "label": "Khuyến nghị → mọi chart không có thứ tự",
+                      "note": "Thiếu bằng chứng trước khuyến nghị."
+                    },
+                    {
+                      "id": "a",
+                      "label": "Tổng quan → yếu tố chính → phân khúc → khuyến nghị",
+                      "note": "Mỗi phần trả lời một câu hỏi nối tiếp."
+                    }
+                  ]
+                },
+                {
+                  "id": "units",
+                  "label": "Tiêu đề và trục",
+                  "options": [
+                    {
+                      "id": "b",
+                      "label": "Câu hỏi cụ thể, đơn vị ở trục và phạm vi mẫu",
+                      "note": "Tiêu đề và đơn vị giúp đọc giá trị."
+                    },
+                    {
+                      "id": "a",
+                      "label": "Chỉ viết Chart 1",
+                      "note": "Số thứ tự không nói dữ liệu gì."
+                    }
+                  ]
+                },
+                {
+                  "id": "message",
+                  "label": "Khuyến nghị",
+                  "options": [
+                    {
+                      "id": "b",
+                      "label": "Áp dụng ngay cho mọi khách",
+                      "note": "Mẫu không đại diện toàn thị trường."
+                    },
+                    {
+                      "id": "a",
+                      "label": "Kiểm độ bền theo tháng và mặt hàng trước hành động",
+                      "note": "Mẫu có cách lấy mẫu riêng."
+                    }
+                  ]
+                }
+              ],
+              "analysis": {
+                "kind": "retail",
+                "months": [
+                  "2010-12",
+                  "2011-01",
+                  "2011-02"
+                ],
+                "cleaned": false
+              },
+              "exportTitle": "Dashboard bán hàng · Online Retail",
+              "exportSections": [
+                {
+                  "title": "Tổng quan",
+                  "stageIds": [
+                    "trend",
+                    "dist",
+                    "units"
+                  ]
+                },
+                {
+                  "title": "Yếu tố chính",
+                  "stageIds": [
+                    "driver",
+                    "joint"
+                  ]
+                },
+                {
+                  "title": "Phân khúc",
+                  "stageIds": [
+                    "mix"
+                  ]
+                },
+                {
+                  "title": "Khuyến nghị",
+                  "stageIds": [
+                    "message"
+                  ]
+                }
+              ]
+            },
+            "accepted": {
+              "trend": [
+                "a"
+              ],
+              "driver": [
+                "a"
+              ],
+              "dist": [
+                "a"
+              ],
+              "joint": [
+                "a"
+              ],
+              "mix": [
+                "a"
+              ],
+              "order": [
+                "a"
+              ],
+              "units": [
+                "b"
+              ],
+              "message": [
+                "a"
+              ]
+            },
+            "solution": {
+              "kind": "decision",
+              "choices": {
+                "trend": "a",
+                "driver": "a",
+                "dist": "a",
+                "joint": "a",
+                "mix": "a",
+                "order": "a",
+                "units": "b",
+                "message": "a"
+              }
+            },
+            "feedback": "So sánh từng lựa chọn với câu hỏi, bảng số liệu và điều kiện của tình huống."
+          }
+        },
+        {
+          "id": "viz.story.b",
+          "context": "Dùng dữ liệu từ tháng 1–2.",
+          "solution": "Chọn biểu đồ theo câu hỏi, đọc đơn vị, rồi kiểm ý nghĩa trên bảng trước khi khuyến nghị.",
+          "fields": [],
+          "exercise": {
+            "kind": "decision",
+            "lab": {
+              "kind": "decision",
+              "id": "viz.story.1",
+              "title": "Dashboard tĩnh",
+              "description": "Chọn đủ chart và mạch lập luận rồi tải HTML.",
+              "stages": [
+                {
+                  "id": "trend",
+                  "label": "Doanh thu theo tháng",
+                  "options": [
+                    {
+                      "id": "b",
+                      "label": "Đường thời gian",
+                      "note": "Đường giữ thứ tự thời gian.",
+                      "effect": {
+                        "kind": "chart",
+                        "chart": "line"
+                      }
+                    },
+                    {
+                      "id": "a",
+                      "label": "Cơ cấu hình vòng",
+                      "note": "Pie bỏ thứ tự tháng.",
+                      "effect": {
+                        "kind": "chart",
+                        "chart": "pie"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "driver",
+                  "label": "So sánh doanh thu các mặt hàng",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "Histogram",
+                      "note": "Histogram gộp theo khoảng số, không theo mã.",
+                      "effect": {
+                        "kind": "chart",
+                        "chart": "histogram"
+                      }
+                    },
+                    {
+                      "id": "b",
+                      "label": "Thanh theo danh mục",
+                      "note": "Thanh chung baseline giúp so độ lớn giữa danh mục.",
+                      "effect": {
+                        "kind": "chart",
+                        "chart": "bar"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "dist",
+                  "label": "Phân phối giá trị dòng",
+                  "options": [
+                    {
+                      "id": "b",
+                      "label": "Histogram",
+                      "note": "Histogram đếm quan sát trong mỗi khoảng GBP.",
+                      "effect": {
+                        "kind": "chart",
+                        "chart": "histogram"
+                      }
+                    },
+                    {
+                      "id": "a",
+                      "label": "Đường thời gian",
+                      "note": "Line theo index dòng dễ gợi xu hướng giả.",
+                      "effect": {
+                        "kind": "chart",
+                        "chart": "line"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "joint",
+                  "label": "Quan hệ số lượng với đơn giá",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "Thanh theo danh mục",
+                      "note": "Bar theo danh mục không biểu diễn từng cặp.",
+                      "effect": {
+                        "kind": "chart",
+                        "chart": "bar"
+                      }
+                    },
+                    {
+                      "id": "b",
+                      "label": "Scatterplot",
+                      "note": "Mỗi điểm giữ cặp số lượng và đơn giá.",
+                      "effect": {
+                        "kind": "chart",
+                        "chart": "scatter"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "mix",
+                  "label": "Cơ cấu doanh thu theo quốc gia",
+                  "options": [
+                    {
+                      "id": "b",
+                      "label": "Cơ cấu hình vòng",
+                      "note": "Pie dùng cho ít nhóm không âm và cùng tổng.",
+                      "effect": {
+                        "kind": "chart",
+                        "chart": "pie"
+                      }
+                    },
+                    {
+                      "id": "a",
+                      "label": "Scatterplot",
+                      "note": "Scatter không cho tỷ trọng trong tổng.",
+                      "effect": {
+                        "kind": "chart",
+                        "chart": "scatter"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "order",
+                  "label": "Thứ tự kể chuyện",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "Khuyến nghị → mọi chart không có thứ tự",
+                      "note": "Thiếu bằng chứng trước khuyến nghị."
+                    },
+                    {
+                      "id": "b",
+                      "label": "Tổng quan → yếu tố chính → phân khúc → khuyến nghị",
+                      "note": "Mỗi phần trả lời một câu hỏi nối tiếp."
+                    }
+                  ]
+                },
+                {
+                  "id": "units",
+                  "label": "Tiêu đề và trục",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "Câu hỏi cụ thể, đơn vị ở trục và phạm vi mẫu",
+                      "note": "Tiêu đề và đơn vị giúp đọc giá trị."
+                    },
+                    {
+                      "id": "b",
+                      "label": "Chỉ viết Chart 1",
+                      "note": "Số thứ tự không nói dữ liệu gì."
+                    }
+                  ]
+                },
+                {
+                  "id": "message",
+                  "label": "Khuyến nghị",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "Áp dụng ngay cho mọi khách",
+                      "note": "Mẫu không đại diện toàn thị trường."
+                    },
+                    {
+                      "id": "b",
+                      "label": "Kiểm độ bền theo tháng và mặt hàng trước hành động",
+                      "note": "Mẫu có cách lấy mẫu riêng."
+                    }
+                  ]
+                }
+              ],
+              "analysis": {
+                "kind": "retail",
+                "months": [
+                  "2011-01",
+                  "2011-02"
+                ],
+                "cleaned": false
+              },
+              "exportTitle": "Dashboard bán hàng · Online Retail",
+              "exportSections": [
+                {
+                  "title": "Tổng quan",
+                  "stageIds": [
+                    "trend",
+                    "dist",
+                    "units"
+                  ]
+                },
+                {
+                  "title": "Yếu tố chính",
+                  "stageIds": [
+                    "driver",
+                    "joint"
+                  ]
+                },
+                {
+                  "title": "Phân khúc",
+                  "stageIds": [
+                    "mix"
+                  ]
+                },
+                {
+                  "title": "Khuyến nghị",
+                  "stageIds": [
+                    "message"
+                  ]
+                }
+              ]
+            },
+            "accepted": {
+              "trend": [
+                "b"
+              ],
+              "driver": [
+                "b"
+              ],
+              "dist": [
+                "b"
+              ],
+              "joint": [
+                "b"
+              ],
+              "mix": [
+                "b"
+              ],
+              "order": [
+                "b"
+              ],
+              "units": [
+                "a"
+              ],
+              "message": [
+                "b"
+              ]
+            },
+            "solution": {
+              "kind": "decision",
+              "choices": {
+                "trend": "b",
+                "driver": "b",
+                "dist": "b",
+                "joint": "b",
+                "mix": "b",
+                "order": "b",
+                "units": "a",
+                "message": "b"
+              }
+            },
+            "feedback": "So sánh từng lựa chọn với câu hỏi, bảng số liệu và điều kiện của tình huống."
+          }
+        }
+      ]
+    }
+  ],
+  "integrity": {
+    "sha256": "6bc6422beaa23a9a9e6f706d6f2bd982bd0f2c05d0e699df30b1fce37f3766ff",
+    "sizeBytes": 23969
+  }
+}

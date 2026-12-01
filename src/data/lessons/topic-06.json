@@ -1,0 +1,3078 @@
+{
+  "lesson": {
+    "schemaVersion": 1,
+    "id": "topic.06",
+    "topicId": 6,
+    "scope": "topic",
+    "status": "review",
+    "revision": 1,
+    "title": "SQL",
+    "objectives": [
+      {
+        "id": "sql.conditions",
+        "text": "Phân biệt lọc hàng với lọc nhóm, NULL với giá trị rỗng, CASE và phép gộp."
+      },
+      {
+        "id": "sql.tools",
+        "text": "Dùng trường NULL, xếp hạng, hàm cửa sổ và hàm ngày theo SQLite."
+      },
+      {
+        "id": "sql.debug",
+        "text": "Xác định grain, khóa trùng và NULL trước khi sửa truy vấn."
+      },
+      {
+        "id": "sql.month",
+        "text": "Gom đơn thành một dòng mỗi tháng."
+      },
+      {
+        "id": "sql.top",
+        "text": "Tổng hợp theo khách rồi xếp hạng theo doanh thu."
+      },
+      {
+        "id": "sql.mom",
+        "text": "Tính tăng trưởng từ tháng liền trước với mẫu số hợp lệ."
+      },
+      {
+        "id": "sql.retention",
+        "text": "Khử lượt trùng theo user/tháng trước khi tính quay lại."
+      },
+      {
+        "id": "sql.join",
+        "text": "Đo cardinality của LEFT JOIN và xác định khi nào grain đổi."
+      }
+    ],
+    "sourceRefs": [
+      {
+        "section": "objective",
+        "itemIndex": 0
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 0
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 1
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 2
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 3
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 4
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 5
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 6
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 7
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 8
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 0
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 1
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 2
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 3
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 4
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 5
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 6
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 7
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 8
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 0
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 1
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 2
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 0
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 1
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 2
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 3
+      },
+      {
+        "section": "doneCriteria",
+        "itemIndex": 0
+      }
+    ],
+    "sources": [
+      "sql.source1",
+      "sql.source2"
+    ],
+    "game": {
+      "type": "CODE_REFACTOR_LAB",
+      "language": "sql",
+      "mode": "runtime",
+      "starterRef": "sql.demo",
+      "allowedCommandIds": [
+        "run",
+        "submit"
+      ]
+    },
+    "challenges": [
+      {
+        "id": "sql.conditions",
+        "pillar": "essence",
+        "required": true,
+        "prompt": "Đọc kết quả lọc và aggregate",
+        "variantSetId": "sql.conditions.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "sql.conditions.fixtures"
+        },
+        "hints": [
+          "WHERE lọc trước khi GROUP BY.",
+          "NULL có logic ba giá trị.",
+          "COUNT(*) đếm dòng; COUNT(col) đếm giá trị khác NULL."
+        ]
+      },
+      {
+        "id": "sql.tools",
+        "pillar": "tooling",
+        "required": true,
+        "prompt": "Chọn hàm theo dialect và grain",
+        "variantSetId": "sql.tools.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "sql.tools.fixtures"
+        },
+        "hints": [
+          "ROW_NUMBER đánh số từng dòng.",
+          "RANK để khoảng trống khi hòa hạng.",
+          "COALESCE giữ giá trị không NULL đầu tiên."
+        ]
+      },
+      {
+        "id": "sql.debug",
+        "pillar": "pitfall",
+        "required": true,
+        "prompt": "Tìm nguyên nhân số dòng tăng",
+        "variantSetId": "sql.debug.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "sql.debug.fixtures"
+        },
+        "hints": [
+          "Xác định một dòng đang đại diện điều gì.",
+          "Đếm khóa phía phải trước khi ghép.",
+          "DISTINCT có thể che dòng lỗi."
+        ]
+      },
+      {
+        "id": "sql.month",
+        "pillar": "practice",
+        "required": true,
+        "prompt": "Tính doanh thu theo tháng",
+        "variantSetId": "sql.month.variants",
+        "validator": {
+          "id": "runtime.code",
+          "version": 1,
+          "fixtureRef": "sql.month.fixtures"
+        },
+        "hints": [
+          "Grain đầu vào là đơn.",
+          "GROUP BY month.",
+          "ORDER BY month."
+        ]
+      },
+      {
+        "id": "sql.top",
+        "pillar": "practice",
+        "required": true,
+        "prompt": "Tìm hai khách doanh thu cao nhất",
+        "variantSetId": "sql.top.variants",
+        "validator": {
+          "id": "runtime.code",
+          "version": 1,
+          "fixtureRef": "sql.top.fixtures"
+        },
+        "hints": [
+          "Lọc khóa thiếu.",
+          "Tổng trước xếp hạng.",
+          "Dùng khóa để phá hòa."
+        ]
+      },
+      {
+        "id": "sql.mom",
+        "pillar": "practice",
+        "required": true,
+        "prompt": "Tính tăng trưởng MoM có tháng trống",
+        "variantSetId": "sql.mom.variants",
+        "validator": {
+          "id": "runtime.code",
+          "version": 1,
+          "fixtureRef": "sql.mom.fixtures"
+        },
+        "hints": [
+          "Tạo CTE theo tháng.",
+          "LAG cả tháng và doanh thu.",
+          "Kiểm tháng liền kề và chia cho NULLIF."
+        ]
+      },
+      {
+        "id": "sql.retention",
+        "pillar": "practice",
+        "required": true,
+        "prompt": "Tính retention bằng CTE và window",
+        "variantSetId": "sql.retention.variants",
+        "validator": {
+          "id": "runtime.code",
+          "version": 1,
+          "fixtureRef": "sql.retention.fixtures"
+        },
+        "hints": [
+          "DISTINCT user_id, month.",
+          "LEAD trong từng user.",
+          "Đếm người quay lại ở đúng month + 1."
+        ]
+      },
+      {
+        "id": "sql.join",
+        "pillar": "practice",
+        "required": true,
+        "prompt": "Kiểm số dòng sau khi ghép",
+        "variantSetId": "sql.join.variants",
+        "validator": {
+          "id": "runtime.code",
+          "version": 1,
+          "fixtureRef": "sql.join.fixtures"
+        },
+        "hints": [
+          "Đếm COUNT(*) trước.",
+          "Giữ bên trái kể cả không khớp.",
+          "Khóa phải trùng sẽ nhân dòng."
+        ]
+      }
+    ],
+    "coverage": [
+      {
+        "section": "objective",
+        "itemIndex": 0,
+        "competencyId": "sql.month",
+        "challengeIds": [
+          "sql.month",
+          "sql.top",
+          "sql.mom",
+          "sql.retention",
+          "sql.join",
+          "sql.debug"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 0,
+        "competencyId": "sql.conditions",
+        "challengeIds": [
+          "sql.conditions"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 1,
+        "competencyId": "sql.conditions",
+        "challengeIds": [
+          "sql.conditions"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 2,
+        "competencyId": "sql.conditions",
+        "challengeIds": [
+          "sql.conditions",
+          "sql.month"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 3,
+        "competencyId": "sql.conditions",
+        "challengeIds": [
+          "sql.conditions"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 4,
+        "competencyId": "sql.join",
+        "challengeIds": [
+          "sql.join",
+          "sql.debug"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 5,
+        "competencyId": "sql.mom",
+        "challengeIds": [
+          "sql.mom",
+          "sql.retention"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 6,
+        "competencyId": "sql.tools",
+        "challengeIds": [
+          "sql.tools",
+          "sql.mom",
+          "sql.retention"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 7,
+        "competencyId": "sql.tools",
+        "challengeIds": [
+          "sql.tools"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 8,
+        "competencyId": "sql.debug",
+        "challengeIds": [
+          "sql.debug",
+          "sql.join"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 0,
+        "competencyId": "sql.conditions",
+        "challengeIds": [
+          "sql.conditions",
+          "sql.top"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 1,
+        "competencyId": "sql.conditions",
+        "challengeIds": [
+          "sql.conditions",
+          "sql.month"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 2,
+        "competencyId": "sql.conditions",
+        "challengeIds": [
+          "sql.conditions"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 3,
+        "competencyId": "sql.conditions",
+        "challengeIds": [
+          "sql.conditions"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 4,
+        "competencyId": "sql.join",
+        "challengeIds": [
+          "sql.join"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 5,
+        "competencyId": "sql.retention",
+        "challengeIds": [
+          "sql.retention"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 6,
+        "competencyId": "sql.tools",
+        "challengeIds": [
+          "sql.tools",
+          "sql.mom"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 7,
+        "competencyId": "sql.tools",
+        "challengeIds": [
+          "sql.tools"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 8,
+        "competencyId": "sql.tools",
+        "challengeIds": [
+          "sql.tools",
+          "sql.mom"
+        ]
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 0,
+        "competencyId": "sql.month",
+        "challengeIds": [
+          "sql.month",
+          "sql.top",
+          "sql.mom"
+        ]
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 1,
+        "competencyId": "sql.retention",
+        "challengeIds": [
+          "sql.retention"
+        ]
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 2,
+        "competencyId": "sql.join",
+        "challengeIds": [
+          "sql.join"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 0,
+        "competencyId": "sql.debug",
+        "challengeIds": [
+          "sql.debug"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 1,
+        "competencyId": "sql.conditions",
+        "challengeIds": [
+          "sql.conditions"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 2,
+        "competencyId": "sql.debug",
+        "challengeIds": [
+          "sql.debug"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 3,
+        "competencyId": "sql.debug",
+        "challengeIds": [
+          "sql.debug",
+          "sql.join"
+        ]
+      },
+      {
+        "section": "doneCriteria",
+        "itemIndex": 0,
+        "competencyId": "sql.month",
+        "challengeIds": [
+          "sql.month",
+          "sql.top",
+          "sql.mom",
+          "sql.retention",
+          "sql.join",
+          "sql.debug"
+        ]
+      }
+    ],
+    "passPolicy": {
+      "requiredPillars": [
+        "essence",
+        "tooling",
+        "pitfall",
+        "practice"
+      ]
+    }
+  },
+  "labs": [
+    {
+      "kind": "code",
+      "id": "sql.demo",
+      "title": "Tổng hợp doanh thu tháng",
+      "description": "Bảng sales có một dòng mỗi đơn. Trả hai cột month, tổng amount, tăng dần theo month.",
+      "language": "sql",
+      "starter": "SELECT month, SUM(amount) FROM sales GROUP BY month ORDER BY month",
+      "fixtures": [
+        {
+          "id": "sales.0",
+          "files": [],
+          "tables": [
+            {
+              "name": "sales",
+              "columns": [
+                {
+                  "name": "order_id",
+                  "type": "TEXT"
+                },
+                {
+                  "name": "customer",
+                  "type": "TEXT"
+                },
+                {
+                  "name": "month",
+                  "type": "INTEGER"
+                },
+                {
+                  "name": "amount",
+                  "type": "REAL"
+                }
+              ],
+              "rows": [
+                [
+                  "a",
+                  "c1",
+                  1,
+                  10
+                ],
+                [
+                  "b",
+                  "c1",
+                  1,
+                  30
+                ],
+                [
+                  "c",
+                  "c2",
+                  2,
+                  60
+                ],
+                [
+                  "d",
+                  "c3",
+                  3,
+                  15
+                ],
+                [
+                  "e",
+                  "c2",
+                  3,
+                  15
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "sales.1",
+          "files": [],
+          "tables": [
+            {
+              "name": "sales",
+              "columns": [
+                {
+                  "name": "order_id",
+                  "type": "TEXT"
+                },
+                {
+                  "name": "customer",
+                  "type": "TEXT"
+                },
+                {
+                  "name": "month",
+                  "type": "INTEGER"
+                },
+                {
+                  "name": "amount",
+                  "type": "REAL"
+                }
+              ],
+              "rows": [
+                [
+                  "a",
+                  "c3",
+                  1,
+                  0
+                ],
+                [
+                  "b",
+                  "c1",
+                  2,
+                  8
+                ],
+                [
+                  "c",
+                  "c2",
+                  2,
+                  22
+                ],
+                [
+                  "d",
+                  "c2",
+                  3,
+                  15
+                ],
+                [
+                  "e",
+                  null,
+                  3,
+                  5
+                ]
+              ]
+            }
+          ]
+        }
+      ],
+      "contract": {
+        "withWindow": false,
+        "ordered": true
+      }
+    },
+    {
+      "kind": "code",
+      "id": "sql.demo.join",
+      "title": "Đo cardinality của JOIN",
+      "description": "Trả đúng một dòng với hai cột số dòng sales, số dòng sau LEFT JOIN customers theo customer. Dữ liệu có thể có khóa chiều trùng.",
+      "language": "sql",
+      "starter": "SELECT (SELECT COUNT(*) FROM sales), COUNT(*) FROM sales LEFT JOIN customers USING (customer)",
+      "fixtures": [
+        {
+          "id": "join.0",
+          "files": [],
+          "tables": [
+            {
+              "name": "sales",
+              "columns": [
+                {
+                  "name": "order_id",
+                  "type": "TEXT"
+                },
+                {
+                  "name": "customer",
+                  "type": "TEXT"
+                },
+                {
+                  "name": "month",
+                  "type": "INTEGER"
+                },
+                {
+                  "name": "amount",
+                  "type": "REAL"
+                }
+              ],
+              "rows": [
+                [
+                  "a",
+                  "c1",
+                  1,
+                  10
+                ],
+                [
+                  "b",
+                  "c1",
+                  1,
+                  30
+                ],
+                [
+                  "c",
+                  "c2",
+                  2,
+                  60
+                ],
+                [
+                  "d",
+                  "c3",
+                  3,
+                  15
+                ],
+                [
+                  "e",
+                  "c2",
+                  3,
+                  15
+                ]
+              ]
+            },
+            {
+              "name": "customers",
+              "columns": [
+                {
+                  "name": "customer",
+                  "type": "TEXT"
+                },
+                {
+                  "name": "tier",
+                  "type": "TEXT"
+                }
+              ],
+              "rows": [
+                [
+                  "c1",
+                  "silver"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "join.1",
+          "files": [],
+          "tables": [
+            {
+              "name": "sales",
+              "columns": [
+                {
+                  "name": "order_id",
+                  "type": "TEXT"
+                },
+                {
+                  "name": "customer",
+                  "type": "TEXT"
+                },
+                {
+                  "name": "month",
+                  "type": "INTEGER"
+                },
+                {
+                  "name": "amount",
+                  "type": "REAL"
+                }
+              ],
+              "rows": [
+                [
+                  "a",
+                  "c3",
+                  1,
+                  0
+                ],
+                [
+                  "b",
+                  "c1",
+                  2,
+                  8
+                ],
+                [
+                  "c",
+                  "c2",
+                  2,
+                  22
+                ],
+                [
+                  "d",
+                  "c2",
+                  3,
+                  15
+                ],
+                [
+                  "e",
+                  null,
+                  3,
+                  5
+                ]
+              ]
+            },
+            {
+              "name": "customers",
+              "columns": [
+                {
+                  "name": "customer",
+                  "type": "TEXT"
+                },
+                {
+                  "name": "tier",
+                  "type": "TEXT"
+                }
+              ],
+              "rows": [
+                [
+                  "c3",
+                  "silver"
+                ],
+                [
+                  "c3",
+                  "gold"
+                ]
+              ]
+            }
+          ]
+        }
+      ],
+      "contract": {
+        "withWindow": false,
+        "ordered": true
+      }
+    }
+  ],
+  "guide": {
+    "intro": "Đọc bảng bán hàng và lượt ghé ở cấp dòng. Viết truy vấn SQLite, xem bảng kết quả rồi kiểm grain trên dữ liệu mới.",
+    "next": "Chạy truy vấn mẫu và kiểm rows trước khi mở Bản chất.",
+    "methods": [
+      {
+        "label": "Từ hàng đến nhóm",
+        "description": "Lọc hàng với WHERE, gom theo khóa với GROUP BY, lọc nhóm với HAVING. NULL có quy tắc riêng."
+      },
+      {
+        "label": "Theo dõi số dòng qua JOIN",
+        "description": "Một khóa bên phải khớp nhiều dòng có thể nhân bản mỗi hàng bên trái. Đếm trước và sau."
+      },
+      {
+        "label": "Tách bước bằng CTE",
+        "description": "Dùng CTE để ghi rõ grain. Dùng LAG/LEAD để tham chiếu quan sát liền kề rồi kiểm có đúng tháng trước hay không."
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "sql.source1",
+      "publisher": "SQLite",
+      "title": "Query Language Understood by SQLite",
+      "url": "https://www.sqlite.org/lang.html",
+      "purpose": "Cú pháp SELECT theo dialect.",
+      "versionScope": "Tài liệu tham chiếu",
+      "retrievedOn": "2026-11-26",
+      "topicIds": [
+        6
+      ],
+      "licenseStatus": "reference_link_only_no_copied_assets",
+      "attribution": "SQLite",
+      "notes": "Đọc sâu tùy chọn."
+    },
+    {
+      "id": "sql.source2",
+      "publisher": "SQLite",
+      "title": "Window Functions",
+      "url": "https://www.sqlite.org/windowfunctions.html",
+      "purpose": "Chức năng OVER, ranking, LAG và LEAD.",
+      "versionScope": "Tài liệu tham chiếu",
+      "retrievedOn": "2026-11-26",
+      "topicIds": [
+        6
+      ],
+      "licenseStatus": "reference_link_only_no_copied_assets",
+      "attribution": "SQLite",
+      "notes": "Đọc sâu tùy chọn."
+    }
+  ],
+  "variantSets": [
+    {
+      "id": "sql.conditions.variants",
+      "fixtureRef": "sql.conditions.fixtures",
+      "variants": [
+        {
+          "id": "sql.conditions.a",
+          "context": "Đơn từ tháng 1 tới 3. Xác định cách đọc từng mệnh đề.",
+          "solution": "Dùng IS NULL để phát hiện NULL, WHERE trước GROUP BY và HAVING với điều kiện trên SUM.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "null",
+              "label": "Giá trị thiếu",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "customer IS NULL"
+                },
+                {
+                  "id": "wrong",
+                  "label": "customer = NULL"
+                }
+              ],
+              "feedback": "So sánh với NULL không cho true."
+            },
+            {
+              "kind": "choice",
+              "id": "group",
+              "label": "Nhóm tổng > 100",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "WHERE SUM(amount) > 100"
+                },
+                {
+                  "id": "correct",
+                  "label": "HAVING SUM(amount) > 100"
+                }
+              ],
+              "feedback": "WHERE xử lý trước khi nhóm."
+            },
+            {
+              "kind": "choice",
+              "id": "case",
+              "label": "Cộng chỉ đơn dương",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "SUM(CASE WHEN amount > 0 THEN amount ELSE 0 END)"
+                },
+                {
+                  "id": "wrong",
+                  "label": "COUNT(amount > 0)"
+                }
+              ],
+              "feedback": "COUNT đếm cả giá trị false khác NULL."
+            }
+          ]
+        },
+        {
+          "id": "sql.conditions.b",
+          "context": "Lượt ghé từ tháng 2 tới 4. Xác định cách đọc từng mệnh đề.",
+          "solution": "Dùng IS NULL để phát hiện NULL, WHERE trước GROUP BY và HAVING với điều kiện trên SUM.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "null",
+              "label": "Giá trị thiếu",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "customer = NULL"
+                },
+                {
+                  "id": "correct",
+                  "label": "customer IS NULL"
+                }
+              ],
+              "feedback": "So sánh với NULL không cho true."
+            },
+            {
+              "kind": "choice",
+              "id": "group",
+              "label": "Nhóm tổng > 100",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "HAVING SUM(amount) > 100"
+                },
+                {
+                  "id": "wrong",
+                  "label": "WHERE SUM(amount) > 100"
+                }
+              ],
+              "feedback": "WHERE xử lý trước khi nhóm."
+            },
+            {
+              "kind": "choice",
+              "id": "case",
+              "label": "Cộng chỉ đơn dương",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "COUNT(amount > 0)"
+                },
+                {
+                  "id": "correct",
+                  "label": "SUM(CASE WHEN amount > 0 THEN amount ELSE 0 END)"
+                }
+              ],
+              "feedback": "COUNT đếm cả giá trị false khác NULL."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sql.tools.variants",
+      "fixtureRef": "sql.tools.fixtures",
+      "variants": [
+        {
+          "id": "sql.tools.a",
+          "context": "Báo cáo SQLite lập theo tháng và nhóm.",
+          "solution": "strftime dành cho ngày SQLite. ROW_NUMBER và RANK có mục đích khác. OVER giữ số dòng.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "date",
+              "label": "Lấy tháng từ cột day dạng ISO",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "CONVERT(day, month)"
+                },
+                {
+                  "id": "correct",
+                  "label": "strftime('%Y-%m', day)"
+                }
+              ],
+              "feedback": "Dùng cú pháp của SQLite."
+            },
+            {
+              "kind": "choice",
+              "id": "rank",
+              "label": "Cùng hạng rồi bỏ hạng kế tiếp",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "RANK() OVER (ORDER BY revenue DESC)"
+                },
+                {
+                  "id": "wrong",
+                  "label": "ROW_NUMBER() OVER (ORDER BY revenue DESC)"
+                }
+              ],
+              "feedback": "ROW_NUMBER luôn cho mỗi dòng số khác nhau."
+            },
+            {
+              "kind": "choice",
+              "id": "window",
+              "label": "Tổng theo nhóm và giữ từng dòng",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "GROUP BY customer"
+                },
+                {
+                  "id": "correct",
+                  "label": "SUM(amount) OVER (PARTITION BY customer)"
+                }
+              ],
+              "feedback": "GROUP BY thu về một dòng trên mỗi nhóm."
+            },
+            {
+              "kind": "choice",
+              "id": "null",
+              "label": "Mẫu số 0 thành NULL",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "NULLIF(previous, 0)"
+                },
+                {
+                  "id": "wrong",
+                  "label": "COALESCE(previous, 0)"
+                }
+              ],
+              "feedback": "NULLIF đổi số 0 thành NULL."
+            }
+          ]
+        },
+        {
+          "id": "sql.tools.b",
+          "context": "Bảng doanh thu SQLite lập theo tháng và nhóm.",
+          "solution": "strftime dành cho ngày SQLite. ROW_NUMBER và RANK có mục đích khác. OVER giữ số dòng.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "date",
+              "label": "Lấy tháng từ cột day dạng ISO",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "strftime('%Y-%m', day)"
+                },
+                {
+                  "id": "wrong",
+                  "label": "CONVERT(day, month)"
+                }
+              ],
+              "feedback": "Dùng cú pháp của SQLite."
+            },
+            {
+              "kind": "choice",
+              "id": "rank",
+              "label": "Cùng hạng rồi bỏ hạng kế tiếp",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "ROW_NUMBER() OVER (ORDER BY revenue DESC)"
+                },
+                {
+                  "id": "correct",
+                  "label": "RANK() OVER (ORDER BY revenue DESC)"
+                }
+              ],
+              "feedback": "ROW_NUMBER luôn cho mỗi dòng số khác nhau."
+            },
+            {
+              "kind": "choice",
+              "id": "window",
+              "label": "Tổng theo nhóm và giữ từng dòng",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "SUM(amount) OVER (PARTITION BY customer)"
+                },
+                {
+                  "id": "wrong",
+                  "label": "GROUP BY customer"
+                }
+              ],
+              "feedback": "GROUP BY thu về một dòng trên mỗi nhóm."
+            },
+            {
+              "kind": "choice",
+              "id": "null",
+              "label": "Mẫu số 0 thành NULL",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "COALESCE(previous, 0)"
+                },
+                {
+                  "id": "correct",
+                  "label": "NULLIF(previous, 0)"
+                }
+              ],
+              "feedback": "NULLIF đổi số 0 thành NULL."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sql.debug.variants",
+      "fixtureRef": "sql.debug.fixtures",
+      "variants": [
+        {
+          "id": "sql.debug.a",
+          "context": "Sau JOIN số dòng tăng. Bảng chiều theo customer có khóa lặp.",
+          "solution": "Đếm và xử lý grain phía dimension. Chỉ dùng DISTINCT nếu nghiệp vụ yêu cầu hàng phân biệt.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "cause",
+              "label": "Điều tra đầu tiên",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Thêm DISTINCT ở mọi cột ngay"
+                },
+                {
+                  "id": "correct",
+                  "label": "GROUP BY khóa ở dimension, kiểm COUNT(*) > 1"
+                }
+              ],
+              "feedback": "DISTINCT bỏ triệu chứng mà không chứng minh cardinality."
+            },
+            {
+              "kind": "choice",
+              "id": "count",
+              "label": "Đếm số bản ghi",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "COUNT(*)"
+                },
+                {
+                  "id": "wrong",
+                  "label": "COUNT(customer)"
+                }
+              ],
+              "feedback": "COUNT(customer) bỏ bản ghi có customer NULL."
+            },
+            {
+              "kind": "choice",
+              "id": "grain",
+              "label": "Một dòng sau khi gom",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Tự động vẫn là một đơn"
+                },
+                {
+                  "id": "correct",
+                  "label": "Đúng theo khóa đã GROUP BY"
+                }
+              ],
+              "feedback": "GROUP BY có thể đổi grain."
+            }
+          ]
+        },
+        {
+          "id": "sql.debug.b",
+          "context": "Sau JOIN số dòng tăng. Bảng chiều theo product có khóa lặp.",
+          "solution": "Đếm và xử lý grain phía dimension. Chỉ dùng DISTINCT nếu nghiệp vụ yêu cầu hàng phân biệt.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "cause",
+              "label": "Điều tra đầu tiên",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "GROUP BY khóa ở dimension, kiểm COUNT(*) > 1"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Thêm DISTINCT ở mọi cột ngay"
+                }
+              ],
+              "feedback": "DISTINCT bỏ triệu chứng mà không chứng minh cardinality."
+            },
+            {
+              "kind": "choice",
+              "id": "count",
+              "label": "Đếm số bản ghi",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "COUNT(customer)"
+                },
+                {
+                  "id": "correct",
+                  "label": "COUNT(*)"
+                }
+              ],
+              "feedback": "COUNT(customer) bỏ bản ghi có customer NULL."
+            },
+            {
+              "kind": "choice",
+              "id": "grain",
+              "label": "Một dòng sau khi gom",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Đúng theo khóa đã GROUP BY"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Tự động vẫn là một đơn"
+                }
+              ],
+              "feedback": "GROUP BY có thể đổi grain."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sql.month.variants",
+      "fixtureRef": "sql.month.fixtures",
+      "variants": [
+        {
+          "id": "sql.month.a",
+          "context": "Chạy trên bộ nghiệp vụ A.",
+          "solution": "Xác định grain đầu ra trước. Dùng bộ dữ liệu mẫu để kiểm thứ tự và trường hợp biên.",
+          "fields": [],
+          "exercise": {
+            "kind": "code",
+            "lab": {
+              "kind": "code",
+              "id": "sql.month.0",
+              "title": "Tổng hợp doanh thu tháng",
+              "description": "Bảng sales có một dòng mỗi đơn. Trả hai cột month, tổng amount, tăng dần theo month.",
+              "language": "sql",
+              "starter": "-- Viết một truy vấn SELECT hoặc WITH.\n",
+              "fixtures": [
+                {
+                  "id": "sales.0",
+                  "files": [],
+                  "tables": [
+                    {
+                      "name": "sales",
+                      "columns": [
+                        {
+                          "name": "order_id",
+                          "type": "TEXT"
+                        },
+                        {
+                          "name": "customer",
+                          "type": "TEXT"
+                        },
+                        {
+                          "name": "month",
+                          "type": "INTEGER"
+                        },
+                        {
+                          "name": "amount",
+                          "type": "REAL"
+                        }
+                      ],
+                      "rows": [
+                        [
+                          "a",
+                          "c1",
+                          1,
+                          10
+                        ],
+                        [
+                          "b",
+                          "c1",
+                          1,
+                          30
+                        ],
+                        [
+                          "c",
+                          "c2",
+                          2,
+                          60
+                        ],
+                        [
+                          "d",
+                          "c3",
+                          3,
+                          15
+                        ],
+                        [
+                          "e",
+                          "c2",
+                          3,
+                          15
+                        ]
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "sales.1",
+                  "files": [],
+                  "tables": [
+                    {
+                      "name": "sales",
+                      "columns": [
+                        {
+                          "name": "order_id",
+                          "type": "TEXT"
+                        },
+                        {
+                          "name": "customer",
+                          "type": "TEXT"
+                        },
+                        {
+                          "name": "month",
+                          "type": "INTEGER"
+                        },
+                        {
+                          "name": "amount",
+                          "type": "REAL"
+                        }
+                      ],
+                      "rows": [
+                        [
+                          "a",
+                          "c3",
+                          1,
+                          0
+                        ],
+                        [
+                          "b",
+                          "c1",
+                          2,
+                          8
+                        ],
+                        [
+                          "c",
+                          "c2",
+                          2,
+                          22
+                        ],
+                        [
+                          "d",
+                          "c2",
+                          3,
+                          15
+                        ],
+                        [
+                          "e",
+                          null,
+                          3,
+                          5
+                        ]
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "contract": {
+                "withWindow": false,
+                "ordered": true
+              }
+            },
+            "expected": [
+              [
+                [
+                  1,
+                  40
+                ],
+                [
+                  2,
+                  60
+                ],
+                [
+                  3,
+                  30
+                ]
+              ],
+              [
+                [
+                  1,
+                  0
+                ],
+                [
+                  2,
+                  30
+                ],
+                [
+                  3,
+                  20
+                ]
+              ]
+            ],
+            "solution": "SELECT month, SUM(amount) FROM sales GROUP BY month ORDER BY month",
+            "tolerance": 1e-8,
+            "feedback": "Kiểm grain, cột và thứ tự yêu cầu. Thử trên dữ liệu có tháng trống, khóa trùng hoặc NULL."
+          }
+        },
+        {
+          "id": "sql.month.b",
+          "context": "Chạy trên bộ nghiệp vụ B có khóa và tháng khác.",
+          "solution": "Xác định grain đầu ra trước. Dùng bộ dữ liệu mẫu để kiểm thứ tự và trường hợp biên.",
+          "fields": [],
+          "exercise": {
+            "kind": "code",
+            "lab": {
+              "kind": "code",
+              "id": "sql.month.1",
+              "title": "Tổng hợp doanh thu tháng",
+              "description": "Bảng sales có một dòng mỗi đơn. Trả hai cột month, tổng amount, tăng dần theo month.",
+              "language": "sql",
+              "starter": "-- Viết một truy vấn SELECT hoặc WITH.\n",
+              "fixtures": [
+                {
+                  "id": "sales.0",
+                  "files": [],
+                  "tables": [
+                    {
+                      "name": "sales",
+                      "columns": [
+                        {
+                          "name": "order_id",
+                          "type": "TEXT"
+                        },
+                        {
+                          "name": "customer",
+                          "type": "TEXT"
+                        },
+                        {
+                          "name": "month",
+                          "type": "INTEGER"
+                        },
+                        {
+                          "name": "amount",
+                          "type": "REAL"
+                        }
+                      ],
+                      "rows": [
+                        [
+                          "a",
+                          "c2",
+                          1,
+                          10
+                        ],
+                        [
+                          "b",
+                          "c1",
+                          2,
+                          9
+                        ],
+                        [
+                          "c",
+                          "c1",
+                          2,
+                          11
+                        ],
+                        [
+                          "d",
+                          "c3",
+                          4,
+                          30
+                        ],
+                        [
+                          "e",
+                          "c1",
+                          4,
+                          14
+                        ]
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "sales.1",
+                  "files": [],
+                  "tables": [
+                    {
+                      "name": "sales",
+                      "columns": [
+                        {
+                          "name": "order_id",
+                          "type": "TEXT"
+                        },
+                        {
+                          "name": "customer",
+                          "type": "TEXT"
+                        },
+                        {
+                          "name": "month",
+                          "type": "INTEGER"
+                        },
+                        {
+                          "name": "amount",
+                          "type": "REAL"
+                        }
+                      ],
+                      "rows": [
+                        [
+                          "a",
+                          "c3",
+                          2,
+                          30
+                        ],
+                        [
+                          "b",
+                          "c2",
+                          2,
+                          20
+                        ],
+                        [
+                          "c",
+                          "c1",
+                          3,
+                          15
+                        ],
+                        [
+                          "d",
+                          "c1",
+                          3,
+                          35
+                        ],
+                        [
+                          "e",
+                          "c3",
+                          4,
+                          45
+                        ]
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "contract": {
+                "withWindow": false,
+                "ordered": true
+              }
+            },
+            "expected": [
+              [
+                [
+                  1,
+                  10
+                ],
+                [
+                  2,
+                  20
+                ],
+                [
+                  4,
+                  44
+                ]
+              ],
+              [
+                [
+                  2,
+                  50
+                ],
+                [
+                  3,
+                  50
+                ],
+                [
+                  4,
+                  45
+                ]
+              ]
+            ],
+            "solution": "SELECT month, SUM(amount) FROM sales GROUP BY month ORDER BY month",
+            "tolerance": 1e-8,
+            "feedback": "Kiểm grain, cột và thứ tự yêu cầu. Thử trên dữ liệu có tháng trống, khóa trùng hoặc NULL."
+          }
+        }
+      ]
+    },
+    {
+      "id": "sql.top.variants",
+      "fixtureRef": "sql.top.fixtures",
+      "variants": [
+        {
+          "id": "sql.top.a",
+          "context": "Chạy trên bộ nghiệp vụ A.",
+          "solution": "Xác định grain đầu ra trước. Dùng bộ dữ liệu mẫu để kiểm thứ tự và trường hợp biên.",
+          "fields": [],
+          "exercise": {
+            "kind": "code",
+            "lab": {
+              "kind": "code",
+              "id": "sql.top.0",
+              "title": "Xếp hạng khách hàng",
+              "description": "Trả customer, tổng amount cho 2 khách doanh thu cao nhất. Bỏ customer NULL, xếp theo tổng giảm dần và customer tăng dần khi hòa.",
+              "language": "sql",
+              "starter": "-- Viết một truy vấn SELECT hoặc WITH.\n",
+              "fixtures": [
+                {
+                  "id": "sales.0",
+                  "files": [],
+                  "tables": [
+                    {
+                      "name": "sales",
+                      "columns": [
+                        {
+                          "name": "order_id",
+                          "type": "TEXT"
+                        },
+                        {
+                          "name": "customer",
+                          "type": "TEXT"
+                        },
+                        {
+                          "name": "month",
+                          "type": "INTEGER"
+                        },
+                        {
+                          "name": "amount",
+                          "type": "REAL"
+                        }
+                      ],
+                      "rows": [
+                        [
+                          "a",
+                          "c1",
+                          1,
+                          10
+                        ],
+                        [
+                          "b",
+                          "c1",
+                          1,
+                          30
+                        ],
+                        [
+                          "c",
+                          "c2",
+                          2,
+                          60
+                        ],
+                        [
+                          "d",
+                          "c3",
+                          3,
+                          15
+                        ],
+                        [
+                          "e",
+                          "c2",
+                          3,
+                          15
+                        ]
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "sales.1",
+                  "files": [],
+                  "tables": [
+                    {
+                      "name": "sales",
+                      "columns": [
+                        {
+                          "name": "order_id",
+                          "type": "TEXT"
+                        },
+                        {
+                          "name": "customer",
+                          "type": "TEXT"
+                        },
+                        {
+                          "name": "month",
+                          "type": "INTEGER"
+                        },
+                        {
+                          "name": "amount",
+                          "type": "REAL"
+                        }
+                      ],
+                      "rows": [
+                        [
+                          "a",
+                          "c3",
+                          1,
+                          0
+                        ],
+                        [
+                          "b",
+                          "c1",
+                          2,
+                          8
+                        ],
+                        [
+                          "c",
+                          "c2",
+                          2,
+                          22
+                        ],
+                        [
+                          "d",
+                          "c2",
+                          3,
+                          15
+                        ],
+                        [
+                          "e",
+                          null,
+                          3,
+                          5
+                        ]
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "contract": {
+                "withWindow": false,
+                "ordered": true
+              }
+            },
+            "expected": [
+              [
+                [
+                  "c2",
+                  75
+                ],
+                [
+                  "c1",
+                  40
+                ]
+              ],
+              [
+                [
+                  "c2",
+                  37
+                ],
+                [
+                  "c1",
+                  8
+                ]
+              ]
+            ],
+            "solution": "SELECT customer, SUM(amount) AS revenue FROM sales WHERE customer IS NOT NULL GROUP BY customer ORDER BY revenue DESC, customer LIMIT 2",
+            "tolerance": 1e-8,
+            "feedback": "Kiểm grain, cột và thứ tự yêu cầu. Thử trên dữ liệu có tháng trống, khóa trùng hoặc NULL."
+          }
+        },
+        {
+          "id": "sql.top.b",
+          "context": "Chạy trên bộ nghiệp vụ B có khóa và tháng khác.",
+          "solution": "Xác định grain đầu ra trước. Dùng bộ dữ liệu mẫu để kiểm thứ tự và trường hợp biên.",
+          "fields": [],
+          "exercise": {
+            "kind": "code",
+            "lab": {
+              "kind": "code",
+              "id": "sql.top.1",
+              "title": "Xếp hạng khách hàng",
+              "description": "Trả customer, tổng amount cho 2 khách doanh thu cao nhất. Bỏ customer NULL, xếp theo tổng giảm dần và customer tăng dần khi hòa.",
+              "language": "sql",
+              "starter": "-- Viết một truy vấn SELECT hoặc WITH.\n",
+              "fixtures": [
+                {
+                  "id": "sales.0",
+                  "files": [],
+                  "tables": [
+                    {
+                      "name": "sales",
+                      "columns": [
+                        {
+                          "name": "order_id",
+                          "type": "TEXT"
+                        },
+                        {
+                          "name": "customer",
+                          "type": "TEXT"
+                        },
+                        {
+                          "name": "month",
+                          "type": "INTEGER"
+                        },
+                        {
+                          "name": "amount",
+                          "type": "REAL"
+                        }
+                      ],
+                      "rows": [
+                        [
+                          "a",
+                          "c2",
+                          1,
+                          10
+                        ],
+                        [
+                          "b",
+                          "c1",
+                          2,
+                          9
+                        ],
+                        [
+                          "c",
+                          "c1",
+                          2,
+                          11
+                        ],
+                        [
+                          "d",
+                          "c3",
+                          4,
+                          30
+                        ],
+                        [
+                          "e",
+                          "c1",
+                          4,
+                          14
+                        ]
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "sales.1",
+                  "files": [],
+                  "tables": [
+                    {
+                      "name": "sales",
+                      "columns": [
+                        {
+                          "name": "order_id",
+                          "type": "TEXT"
+                        },
+                        {
+                          "name": "customer",
+                          "type": "TEXT"
+                        },
+                        {
+                          "name": "month",
+                          "type": "INTEGER"
+                        },
+                        {
+                          "name": "amount",
+                          "type": "REAL"
+                        }
+                      ],
+                      "rows": [
+                        [
+                          "a",
+                          "c3",
+                          2,
+                          30
+                        ],
+                        [
+                          "b",
+                          "c2",
+                          2,
+                          20
+                        ],
+                        [
+                          "c",
+                          "c1",
+                          3,
+                          15
+                        ],
+                        [
+                          "d",
+                          "c1",
+                          3,
+                          35
+                        ],
+                        [
+                          "e",
+                          "c3",
+                          4,
+                          45
+                        ]
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "contract": {
+                "withWindow": false,
+                "ordered": true
+              }
+            },
+            "expected": [
+              [
+                [
+                  "c1",
+                  34
+                ],
+                [
+                  "c3",
+                  30
+                ]
+              ],
+              [
+                [
+                  "c3",
+                  75
+                ],
+                [
+                  "c1",
+                  50
+                ]
+              ]
+            ],
+            "solution": "SELECT customer, SUM(amount) AS revenue FROM sales WHERE customer IS NOT NULL GROUP BY customer ORDER BY revenue DESC, customer LIMIT 2",
+            "tolerance": 1e-8,
+            "feedback": "Kiểm grain, cột và thứ tự yêu cầu. Thử trên dữ liệu có tháng trống, khóa trùng hoặc NULL."
+          }
+        }
+      ]
+    },
+    {
+      "id": "sql.mom.variants",
+      "fixtureRef": "sql.mom.fixtures",
+      "variants": [
+        {
+          "id": "sql.mom.a",
+          "context": "Chạy trên bộ nghiệp vụ A.",
+          "solution": "Xác định grain đầu ra trước. Dùng bộ dữ liệu mẫu để kiểm thứ tự và trường hợp biên.",
+          "fields": [],
+          "exercise": {
+            "kind": "code",
+            "lab": {
+              "kind": "code",
+              "id": "sql.mom.0",
+              "title": "Tăng trưởng tháng kề",
+              "description": "Trả month, revenue và MoM theo thứ tự tháng. MoM = (tháng này − tháng trước) / tháng trước. Nếu tháng trước vắng hoặc doanh thu 0, trả NULL.",
+              "language": "sql",
+              "starter": "-- Viết một truy vấn SELECT hoặc WITH.\n",
+              "fixtures": [
+                {
+                  "id": "sales.0",
+                  "files": [],
+                  "tables": [
+                    {
+                      "name": "sales",
+                      "columns": [
+                        {
+                          "name": "order_id",
+                          "type": "TEXT"
+                        },
+                        {
+                          "name": "customer",
+                          "type": "TEXT"
+                        },
+                        {
+                          "name": "month",
+                          "type": "INTEGER"
+                        },
+                        {
+                          "name": "amount",
+                          "type": "REAL"
+                        }
+                      ],
+                      "rows": [
+                        [
+                          "a",
+                          "c1",
+                          1,
+                          10
+                        ],
+                        [
+                          "b",
+                          "c1",
+                          1,
+                          30
+                        ],
+                        [
+                          "c",
+                          "c2",
+                          2,
+                          60
+                        ],
+                        [
+                          "d",
+                          "c3",
+                          3,
+                          15
+                        ],
+                        [
+                          "e",
+                          "c2",
+                          3,
+                          15
+                        ]
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "sales.1",
+                  "files": [],
+                  "tables": [
+                    {
+                      "name": "sales",
+                      "columns": [
+                        {
+                          "name": "order_id",
+                          "type": "TEXT"
+                        },
+                        {
+                          "name": "customer",
+                          "type": "TEXT"
+                        },
+                        {
+                          "name": "month",
+                          "type": "INTEGER"
+                        },
+                        {
+                          "name": "amount",
+                          "type": "REAL"
+                        }
+                      ],
+                      "rows": [
+                        [
+                          "a",
+                          "c3",
+                          1,
+                          0
+                        ],
+                        [
+                          "b",
+                          "c1",
+                          2,
+                          8
+                        ],
+                        [
+                          "c",
+                          "c2",
+                          2,
+                          22
+                        ],
+                        [
+                          "d",
+                          "c2",
+                          3,
+                          15
+                        ],
+                        [
+                          "e",
+                          null,
+                          3,
+                          5
+                        ]
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "contract": {
+                "withWindow": true,
+                "ordered": true
+              }
+            },
+            "expected": [
+              [
+                [
+                  1,
+                  40,
+                  null
+                ],
+                [
+                  2,
+                  60,
+                  0.5
+                ],
+                [
+                  3,
+                  30,
+                  -0.5
+                ]
+              ],
+              [
+                [
+                  1,
+                  0,
+                  null
+                ],
+                [
+                  2,
+                  30,
+                  null
+                ],
+                [
+                  3,
+                  20,
+                  -0.3333333333333333
+                ]
+              ]
+            ],
+            "solution": "WITH monthly AS (\n  SELECT month, SUM(amount) AS revenue FROM sales GROUP BY month\n), lagged AS (\n  SELECT *, LAG(month) OVER (ORDER BY month) AS previous_month,\n         LAG(revenue) OVER (ORDER BY month) AS previous\n  FROM monthly\n)\nSELECT month, revenue, CASE WHEN previous_month = month - 1\n  THEN (revenue - previous) / NULLIF(previous, 0) END AS mom\nFROM lagged ORDER BY month",
+            "tolerance": 1e-8,
+            "feedback": "Kiểm grain, cột và thứ tự yêu cầu. Thử trên dữ liệu có tháng trống, khóa trùng hoặc NULL."
+          }
+        },
+        {
+          "id": "sql.mom.b",
+          "context": "Chạy trên bộ nghiệp vụ B có khóa và tháng khác.",
+          "solution": "Xác định grain đầu ra trước. Dùng bộ dữ liệu mẫu để kiểm thứ tự và trường hợp biên.",
+          "fields": [],
+          "exercise": {
+            "kind": "code",
+            "lab": {
+              "kind": "code",
+              "id": "sql.mom.1",
+              "title": "Tăng trưởng tháng kề",
+              "description": "Trả month, revenue và MoM theo thứ tự tháng. MoM = (tháng này − tháng trước) / tháng trước. Nếu tháng trước vắng hoặc doanh thu 0, trả NULL.",
+              "language": "sql",
+              "starter": "-- Viết một truy vấn SELECT hoặc WITH.\n",
+              "fixtures": [
+                {
+                  "id": "sales.0",
+                  "files": [],
+                  "tables": [
+                    {
+                      "name": "sales",
+                      "columns": [
+                        {
+                          "name": "order_id",
+                          "type": "TEXT"
+                        },
+                        {
+                          "name": "customer",
+                          "type": "TEXT"
+                        },
+                        {
+                          "name": "month",
+                          "type": "INTEGER"
+                        },
+                        {
+                          "name": "amount",
+                          "type": "REAL"
+                        }
+                      ],
+                      "rows": [
+                        [
+                          "a",
+                          "c2",
+                          1,
+                          10
+                        ],
+                        [
+                          "b",
+                          "c1",
+                          2,
+                          9
+                        ],
+                        [
+                          "c",
+                          "c1",
+                          2,
+                          11
+                        ],
+                        [
+                          "d",
+                          "c3",
+                          4,
+                          30
+                        ],
+                        [
+                          "e",
+                          "c1",
+                          4,
+                          14
+                        ]
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "sales.1",
+                  "files": [],
+                  "tables": [
+                    {
+                      "name": "sales",
+                      "columns": [
+                        {
+                          "name": "order_id",
+                          "type": "TEXT"
+                        },
+                        {
+                          "name": "customer",
+                          "type": "TEXT"
+                        },
+                        {
+                          "name": "month",
+                          "type": "INTEGER"
+                        },
+                        {
+                          "name": "amount",
+                          "type": "REAL"
+                        }
+                      ],
+                      "rows": [
+                        [
+                          "a",
+                          "c3",
+                          2,
+                          30
+                        ],
+                        [
+                          "b",
+                          "c2",
+                          2,
+                          20
+                        ],
+                        [
+                          "c",
+                          "c1",
+                          3,
+                          15
+                        ],
+                        [
+                          "d",
+                          "c1",
+                          3,
+                          35
+                        ],
+                        [
+                          "e",
+                          "c3",
+                          4,
+                          45
+                        ]
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "contract": {
+                "withWindow": true,
+                "ordered": true
+              }
+            },
+            "expected": [
+              [
+                [
+                  1,
+                  10,
+                  null
+                ],
+                [
+                  2,
+                  20,
+                  1
+                ],
+                [
+                  4,
+                  44,
+                  null
+                ]
+              ],
+              [
+                [
+                  2,
+                  50,
+                  null
+                ],
+                [
+                  3,
+                  50,
+                  0
+                ],
+                [
+                  4,
+                  45,
+                  -0.1
+                ]
+              ]
+            ],
+            "solution": "WITH monthly AS (\n  SELECT month, SUM(amount) AS revenue FROM sales GROUP BY month\n), lagged AS (\n  SELECT *, LAG(month) OVER (ORDER BY month) AS previous_month,\n         LAG(revenue) OVER (ORDER BY month) AS previous\n  FROM monthly\n)\nSELECT month, revenue, CASE WHEN previous_month = month - 1\n  THEN (revenue - previous) / NULLIF(previous, 0) END AS mom\nFROM lagged ORDER BY month",
+            "tolerance": 1e-8,
+            "feedback": "Kiểm grain, cột và thứ tự yêu cầu. Thử trên dữ liệu có tháng trống, khóa trùng hoặc NULL."
+          }
+        }
+      ]
+    },
+    {
+      "id": "sql.retention.variants",
+      "fixtureRef": "sql.retention.fixtures",
+      "variants": [
+        {
+          "id": "sql.retention.a",
+          "context": "Chạy trên bộ nghiệp vụ A.",
+          "solution": "Xác định grain đầu ra trước. Dùng bộ dữ liệu mẫu để kiểm thứ tự và trường hợp biên.",
+          "fields": [],
+          "exercise": {
+            "kind": "code",
+            "lab": {
+              "kind": "code",
+              "id": "sql.retention.0",
+              "title": "Retention theo tháng liền kề",
+              "description": "Từ visits(user_id, month), trả month, số user phân biệt có hoạt động, số trong nhóm quay lại ở month + 1. Bỏ tháng quan sát cuối, xếp tăng dần. Dùng CTE và window function.",
+              "language": "sql",
+              "starter": "-- Viết một truy vấn SELECT hoặc WITH.\n",
+              "fixtures": [
+                {
+                  "id": "visit.0",
+                  "files": [],
+                  "tables": [
+                    {
+                      "name": "visits",
+                      "columns": [
+                        {
+                          "name": "user_id",
+                          "type": "TEXT"
+                        },
+                        {
+                          "name": "month",
+                          "type": "INTEGER"
+                        }
+                      ],
+                      "rows": [
+                        [
+                          "u1",
+                          1
+                        ],
+                        [
+                          "u1",
+                          1
+                        ],
+                        [
+                          "u1",
+                          2
+                        ],
+                        [
+                          "u1",
+                          3
+                        ],
+                        [
+                          "u2",
+                          1
+                        ],
+                        [
+                          "u2",
+                          3
+                        ],
+                        [
+                          "u3",
+                          2
+                        ]
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "visit.1",
+                  "files": [],
+                  "tables": [
+                    {
+                      "name": "visits",
+                      "columns": [
+                        {
+                          "name": "user_id",
+                          "type": "TEXT"
+                        },
+                        {
+                          "name": "month",
+                          "type": "INTEGER"
+                        }
+                      ],
+                      "rows": [
+                        [
+                          "u8",
+                          1
+                        ],
+                        [
+                          "u8",
+                          2
+                        ],
+                        [
+                          "u9",
+                          1
+                        ],
+                        [
+                          "u9",
+                          2
+                        ],
+                        [
+                          "u9",
+                          2
+                        ],
+                        [
+                          "u3",
+                          3
+                        ]
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "contract": {
+                "withWindow": true,
+                "ordered": true
+              }
+            },
+            "expected": [
+              [
+                [
+                  1,
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  2,
+                  1
+                ]
+              ],
+              [
+                [
+                  1,
+                  2,
+                  2
+                ],
+                [
+                  2,
+                  2,
+                  0
+                ]
+              ]
+            ],
+            "solution": "WITH active AS (\n  SELECT DISTINCT user_id, month FROM visits\n), next_active AS (\n  SELECT *, LEAD(month) OVER (PARTITION BY user_id ORDER BY month) AS following\n  FROM active\n)\nSELECT month, COUNT(*), SUM(CASE WHEN following = month + 1 THEN 1 ELSE 0 END)\nFROM next_active\nWHERE month < (SELECT MAX(month) FROM active)\nGROUP BY month ORDER BY month",
+            "tolerance": 1e-8,
+            "feedback": "Kiểm grain, cột và thứ tự yêu cầu. Thử trên dữ liệu có tháng trống, khóa trùng hoặc NULL."
+          }
+        },
+        {
+          "id": "sql.retention.b",
+          "context": "Chạy trên bộ nghiệp vụ B có khóa và tháng khác.",
+          "solution": "Xác định grain đầu ra trước. Dùng bộ dữ liệu mẫu để kiểm thứ tự và trường hợp biên.",
+          "fields": [],
+          "exercise": {
+            "kind": "code",
+            "lab": {
+              "kind": "code",
+              "id": "sql.retention.1",
+              "title": "Retention theo tháng liền kề",
+              "description": "Từ visits(user_id, month), trả month, số user phân biệt có hoạt động, số trong nhóm quay lại ở month + 1. Bỏ tháng quan sát cuối, xếp tăng dần. Dùng CTE và window function.",
+              "language": "sql",
+              "starter": "-- Viết một truy vấn SELECT hoặc WITH.\n",
+              "fixtures": [
+                {
+                  "id": "visit.0",
+                  "files": [],
+                  "tables": [
+                    {
+                      "name": "visits",
+                      "columns": [
+                        {
+                          "name": "user_id",
+                          "type": "TEXT"
+                        },
+                        {
+                          "name": "month",
+                          "type": "INTEGER"
+                        }
+                      ],
+                      "rows": [
+                        [
+                          "u1",
+                          1
+                        ],
+                        [
+                          "u1",
+                          3
+                        ],
+                        [
+                          "u1",
+                          4
+                        ],
+                        [
+                          "u2",
+                          3
+                        ],
+                        [
+                          "u2",
+                          4
+                        ],
+                        [
+                          "u3",
+                          1
+                        ]
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "visit.1",
+                  "files": [],
+                  "tables": [
+                    {
+                      "name": "visits",
+                      "columns": [
+                        {
+                          "name": "user_id",
+                          "type": "TEXT"
+                        },
+                        {
+                          "name": "month",
+                          "type": "INTEGER"
+                        }
+                      ],
+                      "rows": [
+                        [
+                          "u7",
+                          2
+                        ],
+                        [
+                          "u7",
+                          3
+                        ],
+                        [
+                          "u7",
+                          4
+                        ],
+                        [
+                          "u8",
+                          2
+                        ],
+                        [
+                          "u8",
+                          4
+                        ],
+                        [
+                          "u9",
+                          3
+                        ]
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "contract": {
+                "withWindow": true,
+                "ordered": true
+              }
+            },
+            "expected": [
+              [
+                [
+                  1,
+                  2,
+                  0
+                ],
+                [
+                  3,
+                  2,
+                  2
+                ]
+              ],
+              [
+                [
+                  2,
+                  2,
+                  1
+                ],
+                [
+                  3,
+                  2,
+                  1
+                ]
+              ]
+            ],
+            "solution": "WITH active AS (\n  SELECT DISTINCT user_id, month FROM visits\n), next_active AS (\n  SELECT *, LEAD(month) OVER (PARTITION BY user_id ORDER BY month) AS following\n  FROM active\n)\nSELECT month, COUNT(*), SUM(CASE WHEN following = month + 1 THEN 1 ELSE 0 END)\nFROM next_active\nWHERE month < (SELECT MAX(month) FROM active)\nGROUP BY month ORDER BY month",
+            "tolerance": 1e-8,
+            "feedback": "Kiểm grain, cột và thứ tự yêu cầu. Thử trên dữ liệu có tháng trống, khóa trùng hoặc NULL."
+          }
+        }
+      ]
+    },
+    {
+      "id": "sql.join.variants",
+      "fixtureRef": "sql.join.fixtures",
+      "variants": [
+        {
+          "id": "sql.join.a",
+          "context": "Chạy trên bộ nghiệp vụ A.",
+          "solution": "Đếm đầu vào độc lập. Một đơn khớp hai dòng dimension sẽ tạo hai dòng kết quả.",
+          "fields": [],
+          "exercise": {
+            "kind": "code",
+            "lab": {
+              "kind": "code",
+              "id": "sql.join.0",
+              "title": "Đo cardinality của JOIN",
+              "description": "Trả đúng một dòng với hai cột số dòng sales, số dòng sau LEFT JOIN customers theo customer. Dữ liệu có thể có khóa chiều trùng.",
+              "language": "sql",
+              "starter": "-- Viết một truy vấn SELECT hoặc WITH.\n",
+              "fixtures": [
+                {
+                  "id": "join.0",
+                  "files": [],
+                  "tables": [
+                    {
+                      "name": "sales",
+                      "columns": [
+                        {
+                          "name": "order_id",
+                          "type": "TEXT"
+                        },
+                        {
+                          "name": "customer",
+                          "type": "TEXT"
+                        },
+                        {
+                          "name": "month",
+                          "type": "INTEGER"
+                        },
+                        {
+                          "name": "amount",
+                          "type": "REAL"
+                        }
+                      ],
+                      "rows": [
+                        [
+                          "a",
+                          "c1",
+                          1,
+                          10
+                        ],
+                        [
+                          "b",
+                          "c1",
+                          1,
+                          30
+                        ],
+                        [
+                          "c",
+                          "c2",
+                          2,
+                          60
+                        ],
+                        [
+                          "d",
+                          "c3",
+                          3,
+                          15
+                        ],
+                        [
+                          "e",
+                          "c2",
+                          3,
+                          15
+                        ]
+                      ]
+                    },
+                    {
+                      "name": "customers",
+                      "columns": [
+                        {
+                          "name": "customer",
+                          "type": "TEXT"
+                        },
+                        {
+                          "name": "tier",
+                          "type": "TEXT"
+                        }
+                      ],
+                      "rows": [
+                        [
+                          "c1",
+                          "silver"
+                        ]
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "join.1",
+                  "files": [],
+                  "tables": [
+                    {
+                      "name": "sales",
+                      "columns": [
+                        {
+                          "name": "order_id",
+                          "type": "TEXT"
+                        },
+                        {
+                          "name": "customer",
+                          "type": "TEXT"
+                        },
+                        {
+                          "name": "month",
+                          "type": "INTEGER"
+                        },
+                        {
+                          "name": "amount",
+                          "type": "REAL"
+                        }
+                      ],
+                      "rows": [
+                        [
+                          "a",
+                          "c3",
+                          1,
+                          0
+                        ],
+                        [
+                          "b",
+                          "c1",
+                          2,
+                          8
+                        ],
+                        [
+                          "c",
+                          "c2",
+                          2,
+                          22
+                        ],
+                        [
+                          "d",
+                          "c2",
+                          3,
+                          15
+                        ],
+                        [
+                          "e",
+                          null,
+                          3,
+                          5
+                        ]
+                      ]
+                    },
+                    {
+                      "name": "customers",
+                      "columns": [
+                        {
+                          "name": "customer",
+                          "type": "TEXT"
+                        },
+                        {
+                          "name": "tier",
+                          "type": "TEXT"
+                        }
+                      ],
+                      "rows": [
+                        [
+                          "c3",
+                          "silver"
+                        ],
+                        [
+                          "c3",
+                          "gold"
+                        ]
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "contract": {
+                "withWindow": false,
+                "ordered": true
+              }
+            },
+            "expected": [
+              [
+                [
+                  5,
+                  5
+                ]
+              ],
+              [
+                [
+                  5,
+                  6
+                ]
+              ]
+            ],
+            "solution": "SELECT (SELECT COUNT(*) FROM sales), COUNT(*) FROM sales LEFT JOIN customers USING (customer)",
+            "tolerance": 1e-8,
+            "feedback": "Kiểm grain, cột và thứ tự yêu cầu. Thử trên dữ liệu có tháng trống, khóa trùng hoặc NULL."
+          }
+        },
+        {
+          "id": "sql.join.b",
+          "context": "Chạy trên bộ nghiệp vụ B có khóa và tháng khác.",
+          "solution": "Đếm đầu vào độc lập. Một đơn khớp hai dòng dimension sẽ tạo hai dòng kết quả.",
+          "fields": [],
+          "exercise": {
+            "kind": "code",
+            "lab": {
+              "kind": "code",
+              "id": "sql.join.1",
+              "title": "Đo cardinality của JOIN",
+              "description": "Trả đúng một dòng với hai cột số dòng sales, số dòng sau LEFT JOIN customers theo customer. Dữ liệu có thể có khóa chiều trùng.",
+              "language": "sql",
+              "starter": "-- Viết một truy vấn SELECT hoặc WITH.\n",
+              "fixtures": [
+                {
+                  "id": "join.0",
+                  "files": [],
+                  "tables": [
+                    {
+                      "name": "sales",
+                      "columns": [
+                        {
+                          "name": "order_id",
+                          "type": "TEXT"
+                        },
+                        {
+                          "name": "customer",
+                          "type": "TEXT"
+                        },
+                        {
+                          "name": "month",
+                          "type": "INTEGER"
+                        },
+                        {
+                          "name": "amount",
+                          "type": "REAL"
+                        }
+                      ],
+                      "rows": [
+                        [
+                          "a",
+                          "c2",
+                          1,
+                          10
+                        ],
+                        [
+                          "b",
+                          "c1",
+                          2,
+                          9
+                        ],
+                        [
+                          "c",
+                          "c1",
+                          2,
+                          11
+                        ],
+                        [
+                          "d",
+                          "c3",
+                          4,
+                          30
+                        ],
+                        [
+                          "e",
+                          "c1",
+                          4,
+                          14
+                        ]
+                      ]
+                    },
+                    {
+                      "name": "customers",
+                      "columns": [
+                        {
+                          "name": "customer",
+                          "type": "TEXT"
+                        },
+                        {
+                          "name": "tier",
+                          "type": "TEXT"
+                        }
+                      ],
+                      "rows": [
+                        [
+                          "c2",
+                          "silver"
+                        ]
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "join.1",
+                  "files": [],
+                  "tables": [
+                    {
+                      "name": "sales",
+                      "columns": [
+                        {
+                          "name": "order_id",
+                          "type": "TEXT"
+                        },
+                        {
+                          "name": "customer",
+                          "type": "TEXT"
+                        },
+                        {
+                          "name": "month",
+                          "type": "INTEGER"
+                        },
+                        {
+                          "name": "amount",
+                          "type": "REAL"
+                        }
+                      ],
+                      "rows": [
+                        [
+                          "a",
+                          "c3",
+                          2,
+                          30
+                        ],
+                        [
+                          "b",
+                          "c2",
+                          2,
+                          20
+                        ],
+                        [
+                          "c",
+                          "c1",
+                          3,
+                          15
+                        ],
+                        [
+                          "d",
+                          "c1",
+                          3,
+                          35
+                        ],
+                        [
+                          "e",
+                          "c3",
+                          4,
+                          45
+                        ]
+                      ]
+                    },
+                    {
+                      "name": "customers",
+                      "columns": [
+                        {
+                          "name": "customer",
+                          "type": "TEXT"
+                        },
+                        {
+                          "name": "tier",
+                          "type": "TEXT"
+                        }
+                      ],
+                      "rows": [
+                        [
+                          "c3",
+                          "silver"
+                        ],
+                        [
+                          "c3",
+                          "gold"
+                        ]
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "contract": {
+                "withWindow": false,
+                "ordered": true
+              }
+            },
+            "expected": [
+              [
+                [
+                  5,
+                  5
+                ]
+              ],
+              [
+                [
+                  5,
+                  7
+                ]
+              ]
+            ],
+            "solution": "SELECT (SELECT COUNT(*) FROM sales), COUNT(*) FROM sales LEFT JOIN customers USING (customer)",
+            "tolerance": 1e-8,
+            "feedback": "Kiểm grain, cột và thứ tự yêu cầu. Thử trên dữ liệu có tháng trống, khóa trùng hoặc NULL."
+          }
+        }
+      ]
+    }
+  ],
+  "integrity": {
+    "sha256": "94c5225d302f0969deb8ed162ac0a137ebe0305ad0702fafece73431b853065b",
+    "sizeBytes": 26163
+  }
+}

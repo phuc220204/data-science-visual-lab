@@ -1,0 +1,925 @@
+{
+  "lesson": {
+    "schemaVersion": 1,
+    "id": "topic.33",
+    "topicId": 33,
+    "scope": "topic",
+    "status": "review",
+    "revision": 1,
+    "title": "Database Connection từ Python",
+    "objectives": [
+      {
+        "id": "db-python.concept",
+        "text": "Quản lý lifecycle và chuyển xử lý vào SQL."
+      },
+      {
+        "id": "db-python.tool",
+        "text": "Chọn API theo lifecycle."
+      },
+      {
+        "id": "db-python.bug",
+        "text": "Giữ giá trị input ngoài cú pháp query và nguồn code."
+      },
+      {
+        "id": "db-python.practice",
+        "text": "Đọc theo chunk rồi ghi và đọc lại bảng."
+      }
+    ],
+    "sourceRefs": [
+      {
+        "section": "objective",
+        "itemIndex": 0
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 0
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 1
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 2
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 3
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 4
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 5
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 0
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 1
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 0
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 0
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 1
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 2
+      },
+      {
+        "section": "doneCriteria",
+        "itemIndex": 0
+      }
+    ],
+    "sources": [
+      "db-python.source1"
+    ],
+    "game": {
+      "type": "CODE_REFACTOR_LAB",
+      "language": "python",
+      "mode": "runtime",
+      "starterRef": "database.plan.0",
+      "allowedCommandIds": [
+        "run",
+        "submit"
+      ]
+    },
+    "challenges": [
+      {
+        "id": "db-python.concept",
+        "pillar": "essence",
+        "required": true,
+        "prompt": "Phân biệt engine, connection và transaction",
+        "variantSetId": "db-python.concept.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "db-python.concept.fixtures"
+        },
+        "hints": [
+          "Đọc tình huống.",
+          "Xác định điều cần kiểm.",
+          "Đối chiếu với ví dụ trong Khám phá."
+        ]
+      },
+      {
+        "id": "db-python.tool",
+        "pillar": "tooling",
+        "required": true,
+        "prompt": "Ghép create_engine, read_sql và to_sql",
+        "variantSetId": "db-python.tool.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "db-python.tool.fixtures"
+        },
+        "hints": [
+          "Đọc tình huống.",
+          "Xác định điều cần kiểm.",
+          "Đối chiếu với ví dụ trong Khám phá."
+        ]
+      },
+      {
+        "id": "db-python.bug",
+        "pillar": "pitfall",
+        "required": true,
+        "prompt": "Sửa ghép chuỗi và lộ credential",
+        "variantSetId": "db-python.bug.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "db-python.bug.fixtures"
+        },
+        "hints": [
+          "Đọc tình huống.",
+          "Xác định điều cần kiểm.",
+          "Đối chiếu với ví dụ trong Khám phá."
+        ]
+      },
+      {
+        "id": "db-python.practice",
+        "pillar": "practice",
+        "required": true,
+        "prompt": "Chạy truy vấn bind và xác minh staging",
+        "variantSetId": "db-python.practice.variants",
+        "validator": {
+          "id": "runtime.code",
+          "version": 1,
+          "fixtureRef": "db-python.practice.fixtures"
+        },
+        "hints": [
+          "Đọc tên cột và hợp đồng đầu ra.",
+          "Chạy thử với fixture đang mở.",
+          "Kiểm trường hợp biên trước khi nộp."
+        ]
+      }
+    ],
+    "coverage": [
+      {
+        "section": "objective",
+        "itemIndex": 0,
+        "competencyId": "db-python.concept",
+        "challengeIds": [
+          "db-python.concept",
+          "db-python.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 0,
+        "competencyId": "db-python.concept",
+        "challengeIds": [
+          "db-python.concept",
+          "db-python.tool"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 1,
+        "competencyId": "db-python.bug",
+        "challengeIds": [
+          "db-python.bug"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 2,
+        "competencyId": "db-python.bug",
+        "challengeIds": [
+          "db-python.bug",
+          "db-python.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 3,
+        "competencyId": "db-python.tool",
+        "challengeIds": [
+          "db-python.tool",
+          "db-python.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 4,
+        "competencyId": "db-python.concept",
+        "challengeIds": [
+          "db-python.concept"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 5,
+        "competencyId": "db-python.concept",
+        "challengeIds": [
+          "db-python.concept",
+          "db-python.practice"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 0,
+        "competencyId": "db-python.tool",
+        "challengeIds": [
+          "db-python.tool"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 1,
+        "competencyId": "db-python.tool",
+        "challengeIds": [
+          "db-python.tool",
+          "db-python.practice"
+        ]
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 0,
+        "competencyId": "db-python.practice",
+        "challengeIds": [
+          "db-python.practice"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 0,
+        "competencyId": "db-python.bug",
+        "challengeIds": [
+          "db-python.bug",
+          "db-python.practice"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 1,
+        "competencyId": "db-python.bug",
+        "challengeIds": [
+          "db-python.bug"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 2,
+        "competencyId": "db-python.concept",
+        "challengeIds": [
+          "db-python.concept",
+          "db-python.bug",
+          "db-python.practice"
+        ]
+      },
+      {
+        "section": "doneCriteria",
+        "itemIndex": 0,
+        "competencyId": "db-python.concept",
+        "challengeIds": [
+          "db-python.concept",
+          "db-python.practice"
+        ]
+      }
+    ],
+    "passPolicy": {
+      "requiredPillars": [
+        "essence",
+        "tooling",
+        "pitfall",
+        "practice"
+      ]
+    }
+  },
+  "labs": [
+    {
+      "kind": "decision",
+      "id": "database.plan.0",
+      "title": "Tối ưu input trước khi đưa vào Python",
+      "description": "Bảng nhiều dòng, nhưng báo cáo chỉ cần paid và số tiền tối thiểu.",
+      "stages": [
+        {
+          "id": "auth",
+          "label": "Cấu hình connection",
+          "options": [
+            {
+              "id": "a",
+              "label": "Lấy URL qua biến môi trường",
+              "note": "Credentials là cấu hình runtime."
+            },
+            {
+              "id": "b",
+              "label": "Ghi mật khẩu vào source",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "query",
+          "label": "Bộ lọc động",
+          "options": [
+            {
+              "id": "a",
+              "label": "Ghép chuỗi SQL bằng giá trị form",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "b",
+              "label": "Bind giá trị qua params",
+              "note": "Bind giữ vai trò dữ liệu."
+            }
+          ]
+        },
+        {
+          "id": "transaction",
+          "label": "Thay bảng staging",
+          "options": [
+            {
+              "id": "a",
+              "label": "Giữ các thay đổi trong một transaction",
+              "note": "Transaction giúp tránh trạng thái bảng rỗng nếu bước ghi lỗi."
+            },
+            {
+              "id": "b",
+              "label": "Xóa rồi commit trước khi có dữ liệu mới",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "kind": "table",
+        "columns": [
+          "Giai đoạn",
+          "Cột cần"
+        ],
+        "rows": [
+          [
+            "SQL filter",
+            "status,amount"
+          ],
+          [
+            "Đưa sang pandas",
+            "region,amount"
+          ],
+          [
+            "Staging",
+            "region,total"
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "decision",
+      "id": "database.plan.1",
+      "title": "Tối ưu input trước khi đưa vào Python",
+      "description": "Bảng nhiều dòng, nhưng báo cáo chỉ cần paid và số tiền tối thiểu.",
+      "stages": [
+        {
+          "id": "auth",
+          "label": "Cấu hình connection",
+          "options": [
+            {
+              "id": "a",
+              "label": "Lấy URL qua biến môi trường",
+              "note": "Credentials là cấu hình runtime."
+            },
+            {
+              "id": "b",
+              "label": "Ghi mật khẩu vào source",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "query",
+          "label": "Bộ lọc động",
+          "options": [
+            {
+              "id": "a",
+              "label": "Ghép chuỗi SQL bằng giá trị form",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "b",
+              "label": "Bind giá trị qua params",
+              "note": "Bind giữ vai trò dữ liệu."
+            }
+          ]
+        },
+        {
+          "id": "transaction",
+          "label": "Thay bảng staging",
+          "options": [
+            {
+              "id": "a",
+              "label": "Giữ các thay đổi trong một transaction",
+              "note": "Transaction giúp tránh trạng thái bảng rỗng nếu bước ghi lỗi."
+            },
+            {
+              "id": "b",
+              "label": "Xóa rồi commit trước khi có dữ liệu mới",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "kind": "table",
+        "columns": [
+          "Giai đoạn",
+          "Cột cần"
+        ],
+        "rows": [
+          [
+            "SQL filter",
+            "status,amount"
+          ],
+          [
+            "Đưa sang pandas",
+            "region,amount"
+          ],
+          [
+            "Staging",
+            "region,revenue"
+          ]
+        ]
+      }
+    }
+  ],
+  "guide": {
+    "intro": "Lọc dữ liệu tại database và bind tham số thay vì ghép chuỗi. Chia khối khi đọc lớn, viết bảng staging với transaction có phạm vi rõ.",
+    "next": "Chọn query và phạm vi ghi rồi chạy fixture bằng SQLite/pandas.",
+    "methods": [
+      {
+        "label": "Kết nối tách khỏi cấu hình",
+        "description": "Một connection làm việc với DB. Engine SQLAlchemy quản lý tạo connection. Lấy URL hoặc secret từ cấu hình runtime và thu hồi connection khi xong."
+      },
+      {
+        "label": "Giữ input ở tham số",
+        "description": "Placeholder nhận giá trị theo driver. Đặt điều kiện trong SQL và chỉ lấy cột cần thiết. pandas read_sql/read_sql_query nhận params và chunksize."
+      },
+      {
+        "label": "Đọc và ghi tương thích",
+        "description": "Tổng qua mọi chunk. to_sql viết frame vào staging. Dùng engine.begin() để quây các thay đổi cần commit chung. Chú ý từng dialect và hành vi DDL trong transaction."
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "db-python.source1",
+      "publisher": "Python",
+      "title": "sqlite3 placeholders",
+      "url": "https://docs.python.org/3/library/sqlite3.html#how-to-use-placeholders-to-bind-values-in-sql-queries",
+      "purpose": "Đối chiếu bind dữ liệu và transaction.",
+      "versionScope": "Tài liệu tham chiếu",
+      "retrievedOn": "2026-11-26",
+      "topicIds": [
+        33
+      ],
+      "licenseStatus": "reference_link_only_no_copied_assets",
+      "attribution": "Python",
+      "notes": "Đọc sâu tùy chọn."
+    }
+  ],
+  "variantSets": [
+    {
+      "id": "db-python.concept.variants",
+      "fixtureRef": "db-python.concept.fixtures",
+      "variants": [
+        {
+          "id": "db-python.concept.a",
+          "context": "Báo cáo chỉ cần hai cột trên DB lớn.",
+          "solution": "Lọc trong SQL. Giữ thay đổi liên quan trong transaction.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "columns",
+              "label": "Đọc dữ liệu lớn cho báo cáo",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Chọn cột cần và lọc ở SQL"
+                },
+                {
+                  "id": "wrong",
+                  "label": "SELECT * rồi mới lọc pandas"
+                }
+              ],
+              "feedback": "Pushdown giảm thời gian và RAM."
+            },
+            {
+              "kind": "choice",
+              "id": "transaction",
+              "label": "Ghi nhiều bước cần cùng thành công",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Commit từng bước kể cả khi bước sau lỗi"
+                },
+                {
+                  "id": "correct",
+                  "label": "Dùng transaction"
+                }
+              ],
+              "feedback": "Nhóm thay đổi để tránh kết quả dở."
+            }
+          ]
+        },
+        {
+          "id": "db-python.concept.b",
+          "context": "Ghi staging lỗi giữa chừng.",
+          "solution": "Lọc trong SQL. Giữ thay đổi liên quan trong transaction.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "columns",
+              "label": "Đọc dữ liệu lớn cho báo cáo",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "SELECT * rồi mới lọc pandas"
+                },
+                {
+                  "id": "correct",
+                  "label": "Chọn cột cần và lọc ở SQL"
+                }
+              ],
+              "feedback": "Pushdown giảm thời gian và RAM."
+            },
+            {
+              "kind": "choice",
+              "id": "transaction",
+              "label": "Ghi nhiều bước cần cùng thành công",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Dùng transaction"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Commit từng bước kể cả khi bước sau lỗi"
+                }
+              ],
+              "feedback": "Nhóm thay đổi để tránh kết quả dở."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "db-python.tool.variants",
+      "fixtureRef": "db-python.tool.fixtures",
+      "variants": [
+        {
+          "id": "db-python.tool.a",
+          "context": "Kết nối từ DB URL bên ngoài code.",
+          "solution": "create_engine tạo engine. read_sql_query đọc query. to_sql ghi frame.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "engine",
+              "label": "Tạo engine từ URL cấu hình",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "sqlalchemy.create_engine(url)"
+                },
+                {
+                  "id": "wrong",
+                  "label": "pd.read_sql_query(url)"
+                }
+              ],
+              "feedback": "Engine quản lý việc mở kết nối."
+            },
+            {
+              "kind": "choice",
+              "id": "write",
+              "label": "Ghi bảng staging từ DataFrame",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "df.read_sql()"
+                },
+                {
+                  "id": "correct",
+                  "label": "df.to_sql()"
+                }
+              ],
+              "feedback": "to_sql ghi, read_sql đọc."
+            },
+            {
+              "kind": "choice",
+              "id": "chunk",
+              "label": "Đọc batches qua pandas",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "read_sql_query(..., chunksize=...)"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Tự ý lấy toàn bảng vào list"
+                }
+              ],
+              "feedback": "chunksize trả lần lượt từng batch."
+            }
+          ]
+        },
+        {
+          "id": "db-python.tool.b",
+          "context": "Bảng kết quả đã tính thành DataFrame.",
+          "solution": "create_engine tạo engine. read_sql_query đọc query. to_sql ghi frame.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "engine",
+              "label": "Tạo engine từ URL cấu hình",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "pd.read_sql_query(url)"
+                },
+                {
+                  "id": "correct",
+                  "label": "sqlalchemy.create_engine(url)"
+                }
+              ],
+              "feedback": "Engine quản lý việc mở kết nối."
+            },
+            {
+              "kind": "choice",
+              "id": "write",
+              "label": "Ghi bảng staging từ DataFrame",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "df.to_sql()"
+                },
+                {
+                  "id": "wrong",
+                  "label": "df.read_sql()"
+                }
+              ],
+              "feedback": "to_sql ghi, read_sql đọc."
+            },
+            {
+              "kind": "choice",
+              "id": "chunk",
+              "label": "Đọc batches qua pandas",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Tự ý lấy toàn bảng vào list"
+                },
+                {
+                  "id": "correct",
+                  "label": "read_sql_query(..., chunksize=...)"
+                }
+              ],
+              "feedback": "chunksize trả lần lượt từng batch."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "db-python.bug.variants",
+      "fixtureRef": "db-python.bug.fixtures",
+      "variants": [
+        {
+          "id": "db-python.bug.a",
+          "context": "App ghép filter từ form vào câu SQL.",
+          "solution": "Bind giá trị bằng params. Truyền credential từ môi trường.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "bind",
+              "label": "Lọc theo status từ form",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Placeholder + params"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Dùng f-string chèn trực tiếp"
+                }
+              ],
+              "feedback": "Tham số là dữ liệu, không tham gia cú pháp."
+            },
+            {
+              "kind": "choice",
+              "id": "secret",
+              "label": "Lưu credential",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Ghi password vào docstring"
+                },
+                {
+                  "id": "correct",
+                  "label": "Biến môi trường hoặc secret manager"
+                }
+              ],
+              "feedback": "Source có thể được chia sẻ rộng."
+            }
+          ]
+        },
+        {
+          "id": "db-python.bug.b",
+          "context": "URL nối DB đã ghi trực tiếp vào notebook.",
+          "solution": "Bind giá trị bằng params. Truyền credential từ môi trường.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "bind",
+              "label": "Lọc theo status từ form",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Dùng f-string chèn trực tiếp"
+                },
+                {
+                  "id": "correct",
+                  "label": "Placeholder + params"
+                }
+              ],
+              "feedback": "Tham số là dữ liệu, không tham gia cú pháp."
+            },
+            {
+              "kind": "choice",
+              "id": "secret",
+              "label": "Lưu credential",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Biến môi trường hoặc secret manager"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Ghi password vào docstring"
+                }
+              ],
+              "feedback": "Source có thể được chia sẻ rộng."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "db-python.practice.variants",
+      "fixtureRef": "db-python.practice.fixtures",
+      "variants": [
+        {
+          "id": "db-python.practice.a",
+          "context": "Audit paid ở hai vùng.",
+          "solution": "Lọc cột tại query, cộng qua chunk và xác minh dữ liệu đã ghi.",
+          "fields": [],
+          "exercise": {
+            "kind": "code",
+            "lab": {
+              "kind": "code",
+              "id": "database.stage.0",
+              "title": "Lọc, đọc theo chunk và ghi staging",
+              "description": "Viết build_stage(case). Tạo SQLite in-memory bảng orders(region,amount,status) từ rows. Dùng pandas.read_sql_query với placeholder và params cho status paid và amount ≥ minimum. Chọn region,amount và đọc từng chunk 2 dòng. Cộng doanh thu theo region qua toàn chunk. Ghi bảng staging(region,revenue) bằng to_sql. Đọc lại theo region tăng và trả list [region,revenue]. Gói chạy thật trên máy nằm trong labs/local/ops-basics.",
+              "language": "python",
+              "packages": "pandas",
+              "starter": "# Viết lời giải ở đây.\n",
+              "fixtures": [
+                {
+                  "id": "case.0",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"rows\":[[\"east\",30,\"paid\"],[\"west\",90,\"paid\"],[\"east\",70,\"paid\"],[\"west\",500,\"pending\"]],\"minimum\":40}"
+                    }
+                  ],
+                  "tables": []
+                },
+                {
+                  "id": "case.1",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"rows\":[[\"x\",3,\"paid\"],[\"y\",40,\"pending\"]],\"minimum\":30}"
+                    }
+                  ],
+                  "tables": []
+                }
+              ],
+              "contract": {
+                "output": "result",
+                "functions": [
+                  "build_stage"
+                ],
+                "vectorized": false
+              }
+            },
+            "expected": [
+              [
+                [
+                  "east",
+                  70
+                ],
+                [
+                  "west",
+                  90
+                ]
+              ],
+              []
+            ],
+            "solution": "import json\nfrom pathlib import Path\nimport sqlite3\nfrom collections import Counter\nimport pandas as pd\n\ndef build_stage(case):\n    conn = sqlite3.connect(\":memory:\")\n    try:\n        conn.execute(\"CREATE TABLE orders(region TEXT, amount INTEGER, status TEXT)\")\n        conn.executemany(\"INSERT INTO orders VALUES (?, ?, ?)\", case[\"rows\"])\n        conn.commit()\n        total = Counter()\n        query = \"SELECT region, amount FROM orders WHERE status = ? AND amount >= ?\"\n        for chunk in pd.read_sql_query(query, conn, params=(\"paid\", case[\"minimum\"]), chunksize=2):\n            total.update(chunk.groupby(\"region\")[\"amount\"].sum().to_dict())\n        out = pd.DataFrame(sorted(total.items()), columns=[\"region\", \"revenue\"])\n        out.to_sql(\"staging\", conn, if_exists=\"replace\", index=False)\n        return pd.read_sql_query(\"SELECT region, revenue FROM staging ORDER BY region\", conn).values.tolist()\n    finally:\n        conn.close()\n\nresult = build_stage(json.loads(Path(\"data.json\").read_text(encoding=\"utf8\")))\n",
+            "tolerance": 1e-8,
+            "feedback": "Đối chiếu đầu ra trên các bộ dữ liệu. Kiểm tên biến hoặc tệp, đơn vị và trường hợp biên."
+          }
+        },
+        {
+          "id": "db-python.practice.b",
+          "context": "Audit dữ liệu bậc minimum khác.",
+          "solution": "Lọc cột tại query, cộng qua chunk và xác minh dữ liệu đã ghi.",
+          "fields": [],
+          "exercise": {
+            "kind": "code",
+            "lab": {
+              "kind": "code",
+              "id": "database.stage.1",
+              "title": "Lọc, đọc theo chunk và ghi staging",
+              "description": "Viết build_stage(case). Tạo SQLite in-memory bảng orders(region,amount,status) từ rows. Dùng pandas.read_sql_query với placeholder và params cho status paid và amount ≥ minimum. Chọn region,amount và đọc từng chunk 2 dòng. Cộng doanh thu theo region qua toàn chunk. Ghi bảng staging(region,revenue) bằng to_sql. Đọc lại theo region tăng và trả list [region,revenue]. Gói chạy thật trên máy nằm trong labs/local/ops-basics.",
+              "language": "python",
+              "packages": "pandas",
+              "starter": "# Viết lời giải ở đây.\n",
+              "fixtures": [
+                {
+                  "id": "case.0",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"rows\":[[\"a\",12,\"paid\"],[\"b\",9,\"paid\"],[\"a\",19,\"paid\"],[\"c\",90,\"cancelled\"]],\"minimum\":10}"
+                    }
+                  ],
+                  "tables": []
+                },
+                {
+                  "id": "case.1",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"rows\":[[\"x\",3,\"paid\"],[\"y\",40,\"pending\"]],\"minimum\":30}"
+                    }
+                  ],
+                  "tables": []
+                }
+              ],
+              "contract": {
+                "output": "result",
+                "functions": [
+                  "build_stage"
+                ],
+                "vectorized": false
+              }
+            },
+            "expected": [
+              [
+                [
+                  "a",
+                  31
+                ]
+              ],
+              []
+            ],
+            "solution": "import json\nfrom pathlib import Path\nimport sqlite3\nfrom collections import Counter\nimport pandas as pd\n\ndef build_stage(case):\n    conn = sqlite3.connect(\":memory:\")\n    try:\n        conn.execute(\"CREATE TABLE orders(region TEXT, amount INTEGER, status TEXT)\")\n        conn.executemany(\"INSERT INTO orders VALUES (?, ?, ?)\", case[\"rows\"])\n        conn.commit()\n        total = Counter()\n        query = \"SELECT region, amount FROM orders WHERE status = ? AND amount >= ?\"\n        for chunk in pd.read_sql_query(query, conn, params=(\"paid\", case[\"minimum\"]), chunksize=2):\n            total.update(chunk.groupby(\"region\")[\"amount\"].sum().to_dict())\n        out = pd.DataFrame(sorted(total.items()), columns=[\"region\", \"revenue\"])\n        out.to_sql(\"staging\", conn, if_exists=\"replace\", index=False)\n        return pd.read_sql_query(\"SELECT region, revenue FROM staging ORDER BY region\", conn).values.tolist()\n    finally:\n        conn.close()\n\nresult = build_stage(json.loads(Path(\"data.json\").read_text(encoding=\"utf8\")))\n",
+            "tolerance": 1e-8,
+            "feedback": "Đối chiếu đầu ra trên các bộ dữ liệu. Kiểm tên biến hoặc tệp, đơn vị và trường hợp biên."
+          }
+        }
+      ]
+    }
+  ],
+  "integrity": {
+    "sha256": "ec8a7d6072ae2412cfc5b79cb791e5a4628d9073b5a9d5bd6cd12d0e74704e65",
+    "sizeBytes": 13140
+  }
+}

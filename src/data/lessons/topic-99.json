@@ -1,0 +1,949 @@
+{
+  "lesson": {
+    "schemaVersion": 1,
+    "id": "topic.99",
+    "topicId": 99,
+    "scope": "topic",
+    "status": "review",
+    "revision": 1,
+    "title": "Data Contract",
+    "objectives": [
+      {
+        "id": "data-contract.concept",
+        "text": "Nhận diện thay đổi không hiện qua kiểu dữ liệu."
+      },
+      {
+        "id": "data-contract.tool",
+        "text": "Ghép contract tới nơi kiểm."
+      },
+      {
+        "id": "data-contract.bug",
+        "text": "Bảo vệ downstream khỏi đổi âm thầm."
+      },
+      {
+        "id": "data-contract.practice",
+        "text": "Tạo lỗi có thứ tự cho type, range, semantics, freshness và version."
+      }
+    ],
+    "sourceRefs": [
+      {
+        "section": "objective",
+        "itemIndex": 0
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 0
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 1
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 2
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 3
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 4
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 5
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 6
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 7
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 8
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 0
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 0
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 0
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 1
+      },
+      {
+        "section": "doneCriteria",
+        "itemIndex": 0
+      }
+    ],
+    "sources": [
+      "data-contract.source1"
+    ],
+    "game": {
+      "type": "CODE_REFACTOR_LAB",
+      "language": "python",
+      "mode": "runtime",
+      "starterRef": "contract.change.0",
+      "allowedCommandIds": [
+        "run",
+        "submit"
+      ]
+    },
+    "challenges": [
+      {
+        "id": "data-contract.concept",
+        "pillar": "essence",
+        "required": true,
+        "prompt": "Đọc schema, semantic và freshness",
+        "variantSetId": "data-contract.concept.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "data-contract.concept.fixtures"
+        },
+        "hints": [
+          "Đọc tình huống.",
+          "Xác định điều cần kiểm.",
+          "Đối chiếu với ví dụ trong Khám phá."
+        ]
+      },
+      {
+        "id": "data-contract.tool",
+        "pillar": "tooling",
+        "required": true,
+        "prompt": "Chọn JSON Schema và rule runtime",
+        "variantSetId": "data-contract.tool.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "data-contract.tool.fixtures"
+        },
+        "hints": [
+          "Đọc tình huống.",
+          "Xác định điều cần kiểm.",
+          "Đối chiếu với ví dụ trong Khám phá."
+        ]
+      },
+      {
+        "id": "data-contract.bug",
+        "pillar": "pitfall",
+        "required": true,
+        "prompt": "Bắt breaking change thiếu version",
+        "variantSetId": "data-contract.bug.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "data-contract.bug.fixtures"
+        },
+        "hints": [
+          "Đọc tình huống.",
+          "Xác định điều cần kiểm.",
+          "Đối chiếu với ví dụ trong Khám phá."
+        ]
+      },
+      {
+        "id": "data-contract.practice",
+        "pillar": "practice",
+        "required": true,
+        "prompt": "Kiểm contract và danh sách dòng bị chặn",
+        "variantSetId": "data-contract.practice.variants",
+        "validator": {
+          "id": "runtime.code",
+          "version": 1,
+          "fixtureRef": "data-contract.practice.fixtures"
+        },
+        "hints": [
+          "Đọc tên cột và hợp đồng đầu ra.",
+          "Chạy thử với fixture đang mở.",
+          "Kiểm trường hợp biên trước khi nộp."
+        ]
+      }
+    ],
+    "coverage": [
+      {
+        "section": "objective",
+        "itemIndex": 0,
+        "competencyId": "data-contract.practice",
+        "challengeIds": [
+          "data-contract.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 0,
+        "competencyId": "data-contract.concept",
+        "challengeIds": [
+          "data-contract.concept",
+          "data-contract.tool"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 1,
+        "competencyId": "data-contract.concept",
+        "challengeIds": [
+          "data-contract.concept",
+          "data-contract.tool",
+          "data-contract.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 2,
+        "competencyId": "data-contract.tool",
+        "challengeIds": [
+          "data-contract.tool",
+          "data-contract.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 3,
+        "competencyId": "data-contract.tool",
+        "challengeIds": [
+          "data-contract.tool",
+          "data-contract.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 4,
+        "competencyId": "data-contract.concept",
+        "challengeIds": [
+          "data-contract.concept",
+          "data-contract.bug",
+          "data-contract.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 5,
+        "competencyId": "data-contract.tool",
+        "challengeIds": [
+          "data-contract.tool",
+          "data-contract.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 6,
+        "competencyId": "data-contract.bug",
+        "challengeIds": [
+          "data-contract.bug",
+          "data-contract.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 7,
+        "competencyId": "data-contract.bug",
+        "challengeIds": [
+          "data-contract.bug"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 8,
+        "competencyId": "data-contract.concept",
+        "challengeIds": [
+          "data-contract.concept",
+          "data-contract.tool"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 0,
+        "competencyId": "data-contract.tool",
+        "challengeIds": [
+          "data-contract.tool",
+          "data-contract.practice"
+        ]
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 0,
+        "competencyId": "data-contract.practice",
+        "challengeIds": [
+          "data-contract.practice"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 0,
+        "competencyId": "data-contract.concept",
+        "challengeIds": [
+          "data-contract.concept",
+          "data-contract.bug",
+          "data-contract.practice"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 1,
+        "competencyId": "data-contract.bug",
+        "challengeIds": [
+          "data-contract.bug",
+          "data-contract.practice"
+        ]
+      },
+      {
+        "section": "doneCriteria",
+        "itemIndex": 0,
+        "competencyId": "data-contract.practice",
+        "challengeIds": [
+          "data-contract.practice"
+        ]
+      }
+    ],
+    "passPolicy": {
+      "requiredPillars": [
+        "essence",
+        "tooling",
+        "pitfall",
+        "practice"
+      ]
+    }
+  },
+  "labs": [
+    {
+      "kind": "decision",
+      "id": "contract.change.0",
+      "title": "Phát hiện breaking change trước inference",
+      "description": "Upstream gửi income dạng chuỗi hoặc đổi đơn vị. Xác định phản ứng theo hợp đồng.",
+      "stages": [
+        {
+          "id": "schema",
+          "label": "income từ số sang chuỗi",
+          "options": [
+            {
+              "id": "a",
+              "label": "Chặn và báo version không tương thích",
+              "note": "Schema/type là cam kết của upstream."
+            },
+            {
+              "id": "b",
+              "label": "Ép kiểu âm thầm rồi bỏ qua thay đổi",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "semantic",
+          "label": "Giá trị kiểu số nhưng đổi đơn vị",
+          "options": [
+            {
+              "id": "a",
+              "label": "Chấp nhận vì type vẫn đúng",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "b",
+              "label": "Kiểm định nghĩa và version",
+              "note": "Semantics khác có thể làm predict sai mà không lỗi kiểu."
+            }
+          ]
+        },
+        {
+          "id": "freshness",
+          "label": "Feature cũ ngoài SLA",
+          "options": [
+            {
+              "id": "a",
+              "label": "Cảnh báo/block theo policy có owner",
+              "note": "Freshness là phần của contract."
+            },
+            {
+              "id": "b",
+              "label": "Chỉ kiểm type",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "kind": "table",
+        "columns": [
+          "Kiểm",
+          "Yêu cầu"
+        ],
+        "rows": [
+          [
+            "income",
+            "number 0..100000"
+          ],
+          [
+            "đơn vị",
+            "million_vnd"
+          ],
+          [
+            "freshness",
+            "3 ngày"
+          ],
+          [
+            "version",
+            2
+          ]
+        ]
+      },
+      "exportTitle": "Contract model input"
+    },
+    {
+      "kind": "decision",
+      "id": "contract.change.1",
+      "title": "Phát hiện breaking change trước inference",
+      "description": "Upstream gửi income dạng chuỗi hoặc đổi đơn vị. Xác định phản ứng theo hợp đồng.",
+      "stages": [
+        {
+          "id": "schema",
+          "label": "income từ số sang chuỗi",
+          "options": [
+            {
+              "id": "a",
+              "label": "Chặn và báo version không tương thích",
+              "note": "Schema/type là cam kết của upstream."
+            },
+            {
+              "id": "b",
+              "label": "Ép kiểu âm thầm rồi bỏ qua thay đổi",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "semantic",
+          "label": "Giá trị kiểu số nhưng đổi đơn vị",
+          "options": [
+            {
+              "id": "a",
+              "label": "Chấp nhận vì type vẫn đúng",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "b",
+              "label": "Kiểm định nghĩa và version",
+              "note": "Semantics khác có thể làm predict sai mà không lỗi kiểu."
+            }
+          ]
+        },
+        {
+          "id": "freshness",
+          "label": "Feature cũ ngoài SLA",
+          "options": [
+            {
+              "id": "a",
+              "label": "Cảnh báo/block theo policy có owner",
+              "note": "Freshness là phần của contract."
+            },
+            {
+              "id": "b",
+              "label": "Chỉ kiểm type",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "kind": "table",
+        "columns": [
+          "Kiểm",
+          "Yêu cầu"
+        ],
+        "rows": [
+          [
+            "income",
+            "number 0..100000"
+          ],
+          [
+            "đơn vị",
+            "million_vnd"
+          ],
+          [
+            "freshness",
+            "1 ngày"
+          ],
+          [
+            "version",
+            3
+          ]
+        ]
+      },
+      "exportTitle": "Contract model input"
+    }
+  ],
+  "guide": {
+    "intro": "Dữ liệu đúng kiểu có thể sai ý nghĩa. Viết hợp đồng có schema, semantic, freshness và owner, rồi kiểm thay đổi upstream.",
+    "next": "Thử tình huống trong Khám phá, rồi áp dụng trên dữ liệu mới ở Thực hành.",
+    "methods": [
+      {
+        "label": "Cấu trúc và nghĩa",
+        "description": "Ghi tên, type, nullability, range/domain, đơn vị và grain. Semantic contract ghi cách tính và ý nghĩa bất kể dtype."
+      },
+      {
+        "label": "Vòng đời và tương thích",
+        "description": "Thêm trường tùy chọn có thể tương thích tùy consumer. Đổi kiểu, đơn vị hoặc yêu cầu cũ thường phá hợp đồng. Dùng version mới và chạy song song hoặc migration rõ."
+      },
+      {
+        "label": "Kiểm ở biên dữ liệu",
+        "description": "JSON Schema, Pandera hoặc Great Expectations hỗ trợ kiểm cấu trúc. Freshness cần timestamp và SLO. Owner nhận lỗi trước khi downstream dự đoán."
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "data-contract.source1",
+      "publisher": "JSON Schema",
+      "title": "Objects",
+      "url": "https://json-schema.org/understanding-json-schema/reference/object",
+      "purpose": "Đối chiếu required fields và additional properties.",
+      "versionScope": "Tài liệu tham chiếu",
+      "retrievedOn": "2026-11-26",
+      "topicIds": [
+        99
+      ],
+      "licenseStatus": "reference_link_only_no_copied_assets",
+      "attribution": "JSON Schema",
+      "notes": "Đọc sâu tùy chọn."
+    }
+  ],
+  "variantSets": [
+    {
+      "id": "data-contract.concept.variants",
+      "fixtureRef": "data-contract.concept.fixtures",
+      "variants": [
+        {
+          "id": "data-contract.concept.a",
+          "context": "Income còn number nhưng đổi USD.",
+          "solution": "Đơn vị là semantic. Tuổi là freshness.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "unit",
+              "label": "Tiền đổi từ VND sang USD",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Semantic change"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Chỉ style code"
+                }
+              ],
+              "feedback": "Số giống nhau có nghĩa khác."
+            },
+            {
+              "kind": "choice",
+              "id": "fresh",
+              "label": " dữ liệu cũ quá SLA",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Không có lỗi vì schema đúng"
+                },
+                {
+                  "id": "correct",
+                  "label": "Freshness violation"
+                }
+              ],
+              "feedback": "Cần check timestamp."
+            }
+          ]
+        },
+        {
+          "id": "data-contract.concept.b",
+          "context": "Dòng dữ liệu cũ dù schema đúng.",
+          "solution": "Đơn vị là semantic. Tuổi là freshness.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "unit",
+              "label": "Tiền đổi từ VND sang USD",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Chỉ style code"
+                },
+                {
+                  "id": "correct",
+                  "label": "Semantic change"
+                }
+              ],
+              "feedback": "Số giống nhau có nghĩa khác."
+            },
+            {
+              "kind": "choice",
+              "id": "fresh",
+              "label": " dữ liệu cũ quá SLA",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Freshness violation"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Không có lỗi vì schema đúng"
+                }
+              ],
+              "feedback": "Cần check timestamp."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "data-contract.tool.variants",
+      "fixtureRef": "data-contract.tool.fixtures",
+      "variants": [
+        {
+          "id": "data-contract.tool.a",
+          "context": "Kiểm type và required cho JSON.",
+          "solution": "Schema cho cấu trúc, rule runtime cho timestamp và định nghĩa.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "schema",
+              "label": "Kiểm required và type",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "JSON Schema/Pandera theo dạng dữ liệu"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Chỉ vẽ chart EDA"
+                }
+              ],
+              "feedback": "Contract chạy được khi nguồn đổi."
+            },
+            {
+              "kind": "choice",
+              "id": "runtime",
+              "label": "Kiểm độ mới",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Chỉ parse JSON"
+                },
+                {
+                  "id": "correct",
+                  "label": "So age đối với reference time và SLA"
+                }
+              ],
+              "feedback": "Freshness cần quy ước thời gian."
+            }
+          ]
+        },
+        {
+          "id": "data-contract.tool.b",
+          "context": "Kiểm freshness theo thời điểm inference.",
+          "solution": "Schema cho cấu trúc, rule runtime cho timestamp và định nghĩa.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "schema",
+              "label": "Kiểm required và type",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Chỉ vẽ chart EDA"
+                },
+                {
+                  "id": "correct",
+                  "label": "JSON Schema/Pandera theo dạng dữ liệu"
+                }
+              ],
+              "feedback": "Contract chạy được khi nguồn đổi."
+            },
+            {
+              "kind": "choice",
+              "id": "runtime",
+              "label": "Kiểm độ mới",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "So age đối với reference time và SLA"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Chỉ parse JSON"
+                }
+              ],
+              "feedback": "Freshness cần quy ước thời gian."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "data-contract.bug.variants",
+      "fixtureRef": "data-contract.bug.fixtures",
+      "variants": [
+        {
+          "id": "data-contract.bug.a",
+          "context": "Income thành string.",
+          "solution": "Chặn hoặc migrate khi version đổi có chủ đích.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "breaking",
+              "label": "String thay number",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Kích hoạt breaking change gate"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Coerce và coi tương thích mặc định"
+                }
+              ],
+              "feedback": "Thay type phải cập nhật contract."
+            },
+            {
+              "kind": "choice",
+              "id": "meaning",
+              "label": "Công thức business đổi",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Giữ phiên bản cũ"
+                },
+                {
+                  "id": "correct",
+                  "label": "Bump version và cập nhật consumer"
+                }
+              ],
+              "feedback": "Semantics là một phần của contract."
+            }
+          ]
+        },
+        {
+          "id": "data-contract.bug.b",
+          "context": "Cùng key nhưng tính net thay vì gross.",
+          "solution": "Chặn hoặc migrate khi version đổi có chủ đích.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "breaking",
+              "label": "String thay number",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Coerce và coi tương thích mặc định"
+                },
+                {
+                  "id": "correct",
+                  "label": "Kích hoạt breaking change gate"
+                }
+              ],
+              "feedback": "Thay type phải cập nhật contract."
+            },
+            {
+              "kind": "choice",
+              "id": "meaning",
+              "label": "Công thức business đổi",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Bump version và cập nhật consumer"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Giữ phiên bản cũ"
+                }
+              ],
+              "feedback": "Semantics là một phần của contract."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "data-contract.practice.variants",
+      "fixtureRef": "data-contract.practice.fixtures",
+      "variants": [
+        {
+          "id": "data-contract.practice.a",
+          "context": "Kiểm income đổi string.",
+          "solution": "Báo lỗi đúng loại trước predict và chuyển cho owner.",
+          "fields": [],
+          "exercise": {
+            "kind": "code",
+            "lab": {
+              "kind": "code",
+              "id": "contract.upstream.0",
+              "title": "Chặn thay đổi kiểu, đơn vị và độ mới",
+              "description": "Viết contracts(case). Với từng row, kiểm income là JSON number (bool/null/string sai), miền 0..100000, unit=million_vnd, age_days int trong 0..max_age, version đúng expected_version. Trả errors từng row theo thứ tự income_type hoặc income_range, semantic_unit, freshness, version. accepted là list index 0-based không lỗi. Không tự đổi string thành số.",
+              "language": "python",
+              "packages": "standard",
+              "starter": "# Viết lời giải ở đây.\n",
+              "fixtures": [
+                {
+                  "id": "case.0",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"expected_version\":2,\"max_age\":3,\"rows\":[{\"income\":42,\"unit\":\"million_vnd\",\"age_days\":1,\"version\":2},{\"income\":\"42\",\"unit\":\"million_vnd\",\"age_days\":4,\"version\":2}]}"
+                    }
+                  ],
+                  "tables": []
+                },
+                {
+                  "id": "case.1",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"expected_version\":3,\"max_age\":2,\"rows\":[{\"income\":-3,\"unit\":\"million_vnd\",\"age_days\":3,\"version\":4},{\"income\":0,\"unit\":\"million_vnd\",\"age_days\":0,\"version\":3}]}"
+                    }
+                  ],
+                  "tables": []
+                }
+              ],
+              "contract": {
+                "output": "result",
+                "functions": [
+                  "contracts"
+                ],
+                "vectorized": false
+              }
+            },
+            "expected": [
+              {
+                "errors": [
+                  [],
+                  [
+                    "income_type",
+                    "freshness"
+                  ]
+                ],
+                "accepted": [
+                  0
+                ]
+              },
+              {
+                "errors": [
+                  [
+                    "income_range",
+                    "freshness",
+                    "version"
+                  ],
+                  []
+                ],
+                "accepted": [
+                  1
+                ]
+              }
+            ],
+            "solution": "import json\nfrom pathlib import Path\n\ndef contracts(case):\n    result=[]\n    for row in case[\"rows\"]:\n        errors=[]\n        income=row.get(\"income\")\n        if type(income) not in (float,int):\n            errors.append(\"income_type\")\n        elif not 0<=income<=100000:\n            errors.append(\"income_range\")\n        if row.get(\"unit\")!=\"million_vnd\":\n            errors.append(\"semantic_unit\")\n        if type(row.get(\"age_days\")) is not int or not 0<=row[\"age_days\"]<=case[\"max_age\"]:\n            errors.append(\"freshness\")\n        if row.get(\"version\")!=case[\"expected_version\"]:\n            errors.append(\"version\")\n        result.append(errors)\n    return {\"errors\":result,\"accepted\":[i for i,e in enumerate(result) if not e]}\nresult=contracts(json.loads(Path(\"data.json\").read_text(encoding=\"utf8\")))\n",
+            "tolerance": 0.000001,
+            "feedback": "Đối chiếu đầu ra trên các bộ dữ liệu. Kiểm tên biến hoặc tệp, đơn vị và trường hợp biên."
+          }
+        },
+        {
+          "id": "data-contract.practice.b",
+          "context": "Kiểm đơn vị và version thay đổi.",
+          "solution": "Báo lỗi đúng loại trước predict và chuyển cho owner.",
+          "fields": [],
+          "exercise": {
+            "kind": "code",
+            "lab": {
+              "kind": "code",
+              "id": "contract.upstream.1",
+              "title": "Chặn thay đổi kiểu, đơn vị và độ mới",
+              "description": "Viết contracts(case). Với từng row, kiểm income là JSON number (bool/null/string sai), miền 0..100000, unit=million_vnd, age_days int trong 0..max_age, version đúng expected_version. Trả errors từng row theo thứ tự income_type hoặc income_range, semantic_unit, freshness, version. accepted là list index 0-based không lỗi. Không tự đổi string thành số.",
+              "language": "python",
+              "packages": "standard",
+              "starter": "# Viết lời giải ở đây.\n",
+              "fixtures": [
+                {
+                  "id": "case.0",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"expected_version\":3,\"max_age\":1,\"rows\":[{\"income\":42,\"unit\":\"usd\",\"age_days\":0,\"version\":3},{\"income\":null,\"unit\":\"million_vnd\",\"age_days\":1,\"version\":2}]}"
+                    }
+                  ],
+                  "tables": []
+                },
+                {
+                  "id": "case.1",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"expected_version\":3,\"max_age\":2,\"rows\":[{\"income\":-3,\"unit\":\"million_vnd\",\"age_days\":3,\"version\":4},{\"income\":0,\"unit\":\"million_vnd\",\"age_days\":0,\"version\":3}]}"
+                    }
+                  ],
+                  "tables": []
+                }
+              ],
+              "contract": {
+                "output": "result",
+                "functions": [
+                  "contracts"
+                ],
+                "vectorized": false
+              }
+            },
+            "expected": [
+              {
+                "errors": [
+                  [
+                    "semantic_unit"
+                  ],
+                  [
+                    "income_type",
+                    "version"
+                  ]
+                ],
+                "accepted": []
+              },
+              {
+                "errors": [
+                  [
+                    "income_range",
+                    "freshness",
+                    "version"
+                  ],
+                  []
+                ],
+                "accepted": [
+                  1
+                ]
+              }
+            ],
+            "solution": "import json\nfrom pathlib import Path\n\ndef contracts(case):\n    result=[]\n    for row in case[\"rows\"]:\n        errors=[]\n        income=row.get(\"income\")\n        if type(income) not in (float,int):\n            errors.append(\"income_type\")\n        elif not 0<=income<=100000:\n            errors.append(\"income_range\")\n        if row.get(\"unit\")!=\"million_vnd\":\n            errors.append(\"semantic_unit\")\n        if type(row.get(\"age_days\")) is not int or not 0<=row[\"age_days\"]<=case[\"max_age\"]:\n            errors.append(\"freshness\")\n        if row.get(\"version\")!=case[\"expected_version\"]:\n            errors.append(\"version\")\n        result.append(errors)\n    return {\"errors\":result,\"accepted\":[i for i,e in enumerate(result) if not e]}\nresult=contracts(json.loads(Path(\"data.json\").read_text(encoding=\"utf8\")))\n",
+            "tolerance": 0.000001,
+            "feedback": "Đối chiếu đầu ra trên các bộ dữ liệu. Kiểm tên biến hoặc tệp, đơn vị và trường hợp biên."
+          }
+        }
+      ]
+    }
+  ],
+  "integrity": {
+    "sha256": "f855b30f45c9c39d151170a3418afa9bc4cca8a0ef56957b9ebdf94413e3266f",
+    "sizeBytes": 12606
+  }
+}

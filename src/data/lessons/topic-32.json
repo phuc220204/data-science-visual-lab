@@ -1,0 +1,1158 @@
+{
+  "lesson": {
+    "schemaVersion": 1,
+    "id": "topic.32",
+    "topicId": 32,
+    "scope": "topic",
+    "status": "review",
+    "revision": 1,
+    "title": "API và Data Collection",
+    "objectives": [
+      {
+        "id": "collector.concept",
+        "text": "Phân biệt GET, POST, PUT, PATCH, DELETE và lỗi tạm thời."
+      },
+      {
+        "id": "collector.tool",
+        "text": "Ghép timeout, error check và split kết cấu."
+      },
+      {
+        "id": "collector.bug",
+        "text": "Rà retry, secret và schema."
+      },
+      {
+        "id": "collector.practice",
+        "text": "Áp retry giới hạn, giữ raw và bỏ trùng."
+      }
+    ],
+    "sourceRefs": [
+      {
+        "section": "objective",
+        "itemIndex": 0
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 0
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 1
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 2
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 3
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 4
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 5
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 6
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 0
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 1
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 2
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 3
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 0
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 0
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 1
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 2
+      },
+      {
+        "section": "doneCriteria",
+        "itemIndex": 0
+      }
+    ],
+    "sources": [
+      "collector.source1"
+    ],
+    "game": {
+      "type": "CODE_REFACTOR_LAB",
+      "language": "python",
+      "mode": "runtime",
+      "starterRef": "collector.review.0",
+      "allowedCommandIds": [
+        "run",
+        "submit"
+      ]
+    },
+    "challenges": [
+      {
+        "id": "collector.concept",
+        "pillar": "essence",
+        "required": true,
+        "prompt": "Ghép method, status và payload",
+        "variantSetId": "collector.concept.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "collector.concept.fixtures"
+        },
+        "hints": [
+          "Đọc tình huống.",
+          "Xác định điều cần kiểm.",
+          "Đối chiếu với ví dụ trong Khám phá."
+        ]
+      },
+      {
+        "id": "collector.tool",
+        "pillar": "tooling",
+        "required": true,
+        "prompt": "Chọn API requests và chuẩn hóa JSON",
+        "variantSetId": "collector.tool.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "collector.tool.fixtures"
+        },
+        "hints": [
+          "Đọc tình huống.",
+          "Xác định điều cần kiểm.",
+          "Đối chiếu với ví dụ trong Khám phá."
+        ]
+      },
+      {
+        "id": "collector.bug",
+        "pillar": "pitfall",
+        "required": true,
+        "prompt": "Chặn token hard-code và lỗi mất trang",
+        "variantSetId": "collector.bug.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "collector.bug.fixtures"
+        },
+        "hints": [
+          "Đọc tình huống.",
+          "Xác định điều cần kiểm.",
+          "Đối chiếu với ví dụ trong Khám phá."
+        ]
+      },
+      {
+        "id": "collector.practice",
+        "pillar": "practice",
+        "required": true,
+        "prompt": "Thu đủ trang và chuẩn hóa dữ liệu",
+        "variantSetId": "collector.practice.variants",
+        "validator": {
+          "id": "runtime.code",
+          "version": 1,
+          "fixtureRef": "collector.practice.fixtures"
+        },
+        "hints": [
+          "Đọc tên cột và hợp đồng đầu ra.",
+          "Chạy thử với fixture đang mở.",
+          "Kiểm trường hợp biên trước khi nộp."
+        ]
+      }
+    ],
+    "coverage": [
+      {
+        "section": "objective",
+        "itemIndex": 0,
+        "competencyId": "collector.practice",
+        "challengeIds": [
+          "collector.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 0,
+        "competencyId": "collector.concept",
+        "challengeIds": [
+          "collector.concept"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 1,
+        "competencyId": "collector.concept",
+        "challengeIds": [
+          "collector.concept",
+          "collector.tool"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 2,
+        "competencyId": "collector.concept",
+        "challengeIds": [
+          "collector.concept",
+          "collector.tool"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 3,
+        "competencyId": "collector.bug",
+        "challengeIds": [
+          "collector.bug"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 4,
+        "competencyId": "collector.concept",
+        "challengeIds": [
+          "collector.concept",
+          "collector.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 5,
+        "competencyId": "collector.tool",
+        "challengeIds": [
+          "collector.tool",
+          "collector.bug",
+          "collector.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 6,
+        "competencyId": "collector.tool",
+        "challengeIds": [
+          "collector.tool",
+          "collector.practice"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 0,
+        "competencyId": "collector.tool",
+        "challengeIds": [
+          "collector.tool"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 1,
+        "competencyId": "collector.tool",
+        "challengeIds": [
+          "collector.tool"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 2,
+        "competencyId": "collector.tool",
+        "challengeIds": [
+          "collector.tool",
+          "collector.bug"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 3,
+        "competencyId": "collector.tool",
+        "challengeIds": [
+          "collector.tool",
+          "collector.practice"
+        ]
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 0,
+        "competencyId": "collector.practice",
+        "challengeIds": [
+          "collector.practice"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 0,
+        "competencyId": "collector.tool",
+        "challengeIds": [
+          "collector.tool",
+          "collector.bug",
+          "collector.practice"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 1,
+        "competencyId": "collector.bug",
+        "challengeIds": [
+          "collector.bug"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 2,
+        "competencyId": "collector.bug",
+        "challengeIds": [
+          "collector.bug",
+          "collector.practice"
+        ]
+      },
+      {
+        "section": "doneCriteria",
+        "itemIndex": 0,
+        "competencyId": "collector.practice",
+        "challengeIds": [
+          "collector.practice"
+        ]
+      }
+    ],
+    "passPolicy": {
+      "requiredPillars": [
+        "essence",
+        "tooling",
+        "pitfall",
+        "practice"
+      ]
+    }
+  },
+  "labs": [
+    {
+      "kind": "decision",
+      "id": "collector.review.0",
+      "title": "Đọc trace HTTP và retry",
+      "description": "Mỗi hàng là một lần worker nhận response. Xác định việc nên làm và dữ liệu giữ lại.",
+      "stages": [
+        {
+          "id": "method",
+          "label": "Đọc trang hiện hành",
+          "options": [
+            {
+              "id": "a",
+              "label": "GET với query và timeout",
+              "note": "GET phù hợp truy xuất không thay đổi tài nguyên."
+            },
+            {
+              "id": "b",
+              "label": "POST để đọc dữ liệu danh sách",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "retry",
+          "label": "Throttled hoặc dịch vụ tạm lỗi",
+          "options": [
+            {
+              "id": "a",
+              "label": "Lặp vô hạn",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "b",
+              "label": "Retry có giới hạn và ghi thời gian chờ",
+              "note": "Quota và backoff giảm tải thêm."
+            }
+          ]
+        },
+        {
+          "id": "shape",
+          "label": "200 nhưng payload đổi schema",
+          "options": [
+            {
+              "id": "a",
+              "label": "Báo lỗi hợp đồng, giữ raw để điều tra",
+              "note": "Status HTTP không đảm bảo đúng kiểu payload."
+            },
+            {
+              "id": "b",
+              "label": "Mặc định trang rỗng và vẫn báo thành công",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "kind": "table",
+        "columns": [
+          "Lượt gọi",
+          "Mã",
+          "Hành động"
+        ],
+        "rows": [
+          [
+            1,
+            429,
+            "Retry có giới hạn"
+          ],
+          [
+            2,
+            200,
+            "Lưu và đọc next"
+          ],
+          [
+            3,
+            200,
+            "Trang cuối"
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "decision",
+      "id": "collector.review.1",
+      "title": "Đọc trace HTTP và retry",
+      "description": "Mỗi hàng là một lần worker nhận response. Xác định việc nên làm và dữ liệu giữ lại.",
+      "stages": [
+        {
+          "id": "method",
+          "label": "Đọc trang hiện hành",
+          "options": [
+            {
+              "id": "a",
+              "label": "GET với query và timeout",
+              "note": "GET phù hợp truy xuất không thay đổi tài nguyên."
+            },
+            {
+              "id": "b",
+              "label": "POST để đọc dữ liệu danh sách",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "retry",
+          "label": "Throttled hoặc dịch vụ tạm lỗi",
+          "options": [
+            {
+              "id": "a",
+              "label": "Lặp vô hạn",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "b",
+              "label": "Retry có giới hạn và ghi thời gian chờ",
+              "note": "Quota và backoff giảm tải thêm."
+            }
+          ]
+        },
+        {
+          "id": "shape",
+          "label": "200 nhưng payload đổi schema",
+          "options": [
+            {
+              "id": "a",
+              "label": "Báo lỗi hợp đồng, giữ raw để điều tra",
+              "note": "Status HTTP không đảm bảo đúng kiểu payload."
+            },
+            {
+              "id": "b",
+              "label": "Mặc định trang rỗng và vẫn báo thành công",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "kind": "table",
+        "columns": [
+          "Lượt gọi",
+          "Mã",
+          "Hành động"
+        ],
+        "rows": [
+          [
+            1,
+            503,
+            "Retry có giới hạn"
+          ],
+          [
+            2,
+            200,
+            "Lưu và đọc next"
+          ],
+          [
+            3,
+            200,
+            "Trang cuối"
+          ]
+        ]
+      }
+    }
+  ],
+  "guide": {
+    "intro": "Đọc API theo hợp đồng HTTP, ghi nguyên bản rồi làm sạch dữ liệu. Collector cần quản lý phân trang, status, retry và lỗi schema.",
+    "next": "Thử trace mô phỏng, rồi chạy collector công khai của gói local.",
+    "methods": [
+      {
+        "label": "HTTP và ngữ nghĩa thao tác",
+        "description": "GET đọc, POST tạo hoặc xử lý, PUT thay thế, PATCH cập nhật phần, DELETE xóa. Query params là phần truy vấn, headers mang metadata, JSON body là payload. Xác thực dùng token do môi trường cấp."
+      },
+      {
+        "label": "Giới hạn request",
+        "description": "requests.get dùng timeout, params và headers. post thêm json body. Đọc status_code, raise_for_status và json/text đúng response. Theo next, giới hạn số trang và chỉ retry lỗi tạm thời có căn cứ."
+      },
+      {
+        "label": "Giữ dữ liệu có thể tái lập",
+        "description": "Lưu raw page theo thứ tự. Kiểm schema trước chuẩn hóa và dùng pd.json_normalize cho trường lồng nhau. Ghi lỗi rõ và giữ thông tin nguồn."
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "collector.source1",
+      "publisher": "GitHub Docs",
+      "title": "REST API pagination",
+      "url": "https://docs.github.com/en/rest/using-the-rest-api/using-pagination-in-the-rest-api",
+      "purpose": "Đối chiếu Link rel=next và per_page.",
+      "versionScope": "Tài liệu tham chiếu",
+      "retrievedOn": "2026-11-26",
+      "topicIds": [
+        32
+      ],
+      "licenseStatus": "reference_link_only_no_copied_assets",
+      "attribution": "GitHub Docs",
+      "notes": "Đọc sâu tùy chọn."
+    }
+  ],
+  "variantSets": [
+    {
+      "id": "collector.concept.variants",
+      "fixtureRef": "collector.concept.fixtures",
+      "variants": [
+        {
+          "id": "collector.concept.a",
+          "context": "Đọc trang API, rồi chỉnh một phần tài nguyên.",
+          "solution": "GET đọc, PATCH cập nhật phần. 429 cần xem Retry-After và giới hạn thử.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "http",
+              "label": "Cập nhật một mình trạng thái",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "PATCH với JSON body"
+                },
+                {
+                  "id": "wrong",
+                  "label": "GET gửi JSON để sửa"
+                }
+              ],
+              "feedback": "GET dành cho đọc."
+            },
+            {
+              "kind": "choice",
+              "id": "rate",
+              "label": "429 biểu thị gì?",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "JSON decode error"
+                },
+                {
+                  "id": "correct",
+                  "label": "Rate limit"
+                }
+              ],
+              "feedback": "Status cho biết request bị giới hạn."
+            },
+            {
+              "kind": "choice",
+              "id": "replace",
+              "label": "Thay toàn bộ thực thể theo contract",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "PUT"
+                },
+                {
+                  "id": "wrong",
+                  "label": "PATCH chỉ thay một trường"
+                }
+              ],
+              "feedback": "PUT thường thay thế biểu diễn."
+            }
+          ]
+        },
+        {
+          "id": "collector.concept.b",
+          "context": "Đội cần xử lý 429 khi đọc nhiều trang.",
+          "solution": "GET đọc, PATCH cập nhật phần. 429 cần xem Retry-After và giới hạn thử.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "http",
+              "label": "Cập nhật một mình trạng thái",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "GET gửi JSON để sửa"
+                },
+                {
+                  "id": "correct",
+                  "label": "PATCH với JSON body"
+                }
+              ],
+              "feedback": "GET dành cho đọc."
+            },
+            {
+              "kind": "choice",
+              "id": "rate",
+              "label": "429 biểu thị gì?",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Rate limit"
+                },
+                {
+                  "id": "wrong",
+                  "label": "JSON decode error"
+                }
+              ],
+              "feedback": "Status cho biết request bị giới hạn."
+            },
+            {
+              "kind": "choice",
+              "id": "replace",
+              "label": "Thay toàn bộ thực thể theo contract",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "PATCH chỉ thay một trường"
+                },
+                {
+                  "id": "correct",
+                  "label": "PUT"
+                }
+              ],
+              "feedback": "PUT thường thay thế biểu diễn."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "collector.tool.variants",
+      "fixtureRef": "collector.tool.fixtures",
+      "variants": [
+        {
+          "id": "collector.tool.a",
+          "context": "Một response OK có trường meta lồng.",
+          "solution": "Đặt timeout. raise_for_status trước parse. json_normalize trải các trường lồng.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "timeout",
+              "label": "Cấu hình giới hạn kết nối",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "requests.get(url, timeout=(3, 8))"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Chỉ introspection response.text sau vô hạn"
+                }
+              ],
+              "feedback": "Timeout kiểm cả connect/read."
+            },
+            {
+              "kind": "choice",
+              "id": "schema",
+              "label": "Trải meta.region ra cột",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Chỉ response.status_code"
+                },
+                {
+                  "id": "correct",
+                  "label": "pd.json_normalize()"
+                }
+              ],
+              "feedback": "Normalize chuyển cấu trúc thành bảng."
+            }
+          ]
+        },
+        {
+          "id": "collector.tool.b",
+          "context": "Request đang treo và chưa xử lý lỗi.",
+          "solution": "Đặt timeout. raise_for_status trước parse. json_normalize trải các trường lồng.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "timeout",
+              "label": "Cấu hình giới hạn kết nối",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Chỉ introspection response.text sau vô hạn"
+                },
+                {
+                  "id": "correct",
+                  "label": "requests.get(url, timeout=(3, 8))"
+                }
+              ],
+              "feedback": "Timeout kiểm cả connect/read."
+            },
+            {
+              "kind": "choice",
+              "id": "schema",
+              "label": "Trải meta.region ra cột",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "pd.json_normalize()"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Chỉ response.status_code"
+                }
+              ],
+              "feedback": "Normalize chuyển cấu trúc thành bảng."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "collector.bug.variants",
+      "fixtureRef": "collector.bug.fixtures",
+      "variants": [
+        {
+          "id": "collector.bug.a",
+          "context": "Credential đã nằm trong ví dụ code nhóm.",
+          "solution": "Cấp token ngoài code. Kiểm status và schema, giữ raw và lỗi rõ.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "secret",
+              "label": "Cấp token khi API yêu cầu",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Đọc từ môi trường hoặc secret manager"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Ghi token trong JSON bài học"
+                }
+              ],
+              "feedback": "Tránh lưu bí mật ở source."
+            },
+            {
+              "kind": "choice",
+              "id": "contract",
+              "label": "Response mất trường bắt buộc",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Thay bằng list rỗng không báo"
+                },
+                {
+                  "id": "correct",
+                  "label": "Báo schema đổi và giữ dữ liệu để rà"
+                }
+              ],
+              "feedback": "Dữ liệu thiếu có thể phá phép đo."
+            }
+          ]
+        },
+        {
+          "id": "collector.bug.b",
+          "context": "Response 200 thiếu items.",
+          "solution": "Cấp token ngoài code. Kiểm status và schema, giữ raw và lỗi rõ.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "secret",
+              "label": "Cấp token khi API yêu cầu",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Ghi token trong JSON bài học"
+                },
+                {
+                  "id": "correct",
+                  "label": "Đọc từ môi trường hoặc secret manager"
+                }
+              ],
+              "feedback": "Tránh lưu bí mật ở source."
+            },
+            {
+              "kind": "choice",
+              "id": "contract",
+              "label": "Response mất trường bắt buộc",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Báo schema đổi và giữ dữ liệu để rà"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Thay bằng list rỗng không báo"
+                }
+              ],
+              "feedback": "Dữ liệu thiếu có thể phá phép đo."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "collector.practice.variants",
+      "fixtureRef": "collector.practice.fixtures",
+      "variants": [
+        {
+          "id": "collector.practice.a",
+          "context": "Replay API theo vùng.",
+          "solution": "Ghi trace, lưu raw page và tạo bảng phẳng theo thứ tự ổn định.",
+          "fields": [],
+          "exercise": {
+            "kind": "code",
+            "lab": {
+              "kind": "code",
+              "id": "collector.pages.0",
+              "title": "Chạy replay có retry và phân trang",
+              "description": "Viết collect(case) từ start. Mỗi token là chuỗi phản hồi đã ghi theo thứ tự. Retry 429/503 tối đa ba lần gọi, dừng ở 200. Lưu requests là [token,status] cho mỗi lần gọi. Lưu raw là list items mỗi page 200. Theo next đến null, chặn token lặp. Dùng pd.json_normalize cho dữ liệu sạch gồm [id,meta.region,count], giữ bản ghi đầu mỗi id và thứ tự. Trả requests,raw,clean. Gói chạy thật trên máy nằm trong labs/local/ops-basics.",
+              "language": "python",
+              "packages": "pandas",
+              "starter": "# Viết lời giải ở đây.\n",
+              "fixtures": [
+                {
+                  "id": "case.0",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"start\":\"a\",\"pages\":{\"a\":[{\"status\":429},{\"status\":200,\"next\":\"b\",\"items\":[{\"id\":3,\"meta\":{\"region\":\"north\"},\"count\":9}]}],\"b\":[{\"status\":200,\"next\":null,\"items\":[{\"id\":4,\"meta\":{\"region\":\"south\"},\"count\":0}]}]}}"
+                    }
+                  ],
+                  "tables": []
+                },
+                {
+                  "id": "case.1",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"start\":\"x\",\"pages\":{\"x\":[{\"status\":200,\"next\":\"y\",\"items\":[{\"id\":1,\"meta\":{\"region\":\"west\"},\"count\":5}]}],\"y\":[{\"status\":503},{\"status\":200,\"next\":null,\"items\":[{\"id\":1,\"meta\":{\"region\":\"west\"},\"count\":5},{\"id\":2,\"meta\":{\"region\":\"west\"},\"count\":1}]}]}}"
+                    }
+                  ],
+                  "tables": []
+                }
+              ],
+              "contract": {
+                "output": "result",
+                "functions": [
+                  "collect"
+                ],
+                "vectorized": false
+              }
+            },
+            "expected": [
+              {
+                "requests": [
+                  [
+                    "a",
+                    429
+                  ],
+                  [
+                    "a",
+                    200
+                  ],
+                  [
+                    "b",
+                    200
+                  ]
+                ],
+                "raw": [
+                  [
+                    {
+                      "id": 3,
+                      "meta": {
+                        "region": "north"
+                      },
+                      "count": 9
+                    }
+                  ],
+                  [
+                    {
+                      "id": 4,
+                      "meta": {
+                        "region": "south"
+                      },
+                      "count": 0
+                    }
+                  ]
+                ],
+                "clean": [
+                  [
+                    3,
+                    "north",
+                    9
+                  ],
+                  [
+                    4,
+                    "south",
+                    0
+                  ]
+                ]
+              },
+              {
+                "requests": [
+                  [
+                    "x",
+                    200
+                  ],
+                  [
+                    "y",
+                    503
+                  ],
+                  [
+                    "y",
+                    200
+                  ]
+                ],
+                "raw": [
+                  [
+                    {
+                      "id": 1,
+                      "meta": {
+                        "region": "west"
+                      },
+                      "count": 5
+                    }
+                  ],
+                  [
+                    {
+                      "id": 1,
+                      "meta": {
+                        "region": "west"
+                      },
+                      "count": 5
+                    },
+                    {
+                      "id": 2,
+                      "meta": {
+                        "region": "west"
+                      },
+                      "count": 1
+                    }
+                  ]
+                ],
+                "clean": [
+                  [
+                    1,
+                    "west",
+                    5
+                  ],
+                  [
+                    2,
+                    "west",
+                    1
+                  ]
+                ]
+              }
+            ],
+            "solution": "import json\nfrom pathlib import Path\nimport pandas as pd\n\ndef collect(case):\n    seen, requests, raw = set(), [], []\n    token = case[\"start\"]\n    while token is not None:\n        if token in seen:\n            raise ValueError(\"pagination loop\")\n        seen.add(token)\n        for response in case[\"pages\"][token][:3]:\n            status = response[\"status\"]\n            requests.append([token, status])\n            if status == 200:\n                raw.append(response[\"items\"])\n                token = response[\"next\"]\n                break\n            if status not in (429, 503):\n                raise ValueError(\"unexpected status\")\n        else:\n            raise ValueError(\"retry budget exhausted\")\n    flat = pd.json_normalize([item for page in raw for item in page]).drop_duplicates(\"id\")\n    return {\"requests\": requests, \"raw\": raw,\n            \"clean\": flat[[\"id\", \"meta.region\", \"count\"]].values.tolist()}\n\nresult = collect(json.loads(Path(\"data.json\").read_text(encoding=\"utf8\")))\n",
+            "tolerance": 1e-8,
+            "feedback": "Đối chiếu đầu ra trên các bộ dữ liệu. Kiểm tên biến hoặc tệp, đơn vị và trường hợp biên."
+          }
+        },
+        {
+          "id": "collector.practice.b",
+          "context": "Replay API theo phiên khác.",
+          "solution": "Ghi trace, lưu raw page và tạo bảng phẳng theo thứ tự ổn định.",
+          "fields": [],
+          "exercise": {
+            "kind": "code",
+            "lab": {
+              "kind": "code",
+              "id": "collector.pages.1",
+              "title": "Chạy replay có retry và phân trang",
+              "description": "Viết collect(case) từ start. Mỗi token là chuỗi phản hồi đã ghi theo thứ tự. Retry 429/503 tối đa ba lần gọi, dừng ở 200. Lưu requests là [token,status] cho mỗi lần gọi. Lưu raw là list items mỗi page 200. Theo next đến null, chặn token lặp. Dùng pd.json_normalize cho dữ liệu sạch gồm [id,meta.region,count], giữ bản ghi đầu mỗi id và thứ tự. Trả requests,raw,clean. Gói chạy thật trên máy nằm trong labs/local/ops-basics.",
+              "language": "python",
+              "packages": "pandas",
+              "starter": "# Viết lời giải ở đây.\n",
+              "fixtures": [
+                {
+                  "id": "case.0",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"start\":\"v1\",\"pages\":{\"v1\":[{\"status\":503},{\"status\":200,\"next\":\"v2\",\"items\":[{\"id\":7,\"meta\":{\"region\":\"city\"},\"count\":3}]}],\"v2\":[{\"status\":200,\"next\":null,\"items\":[{\"id\":8,\"meta\":{\"region\":\"coast\"},\"count\":10}]}]}}"
+                    }
+                  ],
+                  "tables": []
+                },
+                {
+                  "id": "case.1",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"start\":\"x\",\"pages\":{\"x\":[{\"status\":200,\"next\":\"y\",\"items\":[{\"id\":1,\"meta\":{\"region\":\"west\"},\"count\":5}]}],\"y\":[{\"status\":503},{\"status\":200,\"next\":null,\"items\":[{\"id\":1,\"meta\":{\"region\":\"west\"},\"count\":5},{\"id\":2,\"meta\":{\"region\":\"west\"},\"count\":1}]}]}}"
+                    }
+                  ],
+                  "tables": []
+                }
+              ],
+              "contract": {
+                "output": "result",
+                "functions": [
+                  "collect"
+                ],
+                "vectorized": false
+              }
+            },
+            "expected": [
+              {
+                "requests": [
+                  [
+                    "v1",
+                    503
+                  ],
+                  [
+                    "v1",
+                    200
+                  ],
+                  [
+                    "v2",
+                    200
+                  ]
+                ],
+                "raw": [
+                  [
+                    {
+                      "id": 7,
+                      "meta": {
+                        "region": "city"
+                      },
+                      "count": 3
+                    }
+                  ],
+                  [
+                    {
+                      "id": 8,
+                      "meta": {
+                        "region": "coast"
+                      },
+                      "count": 10
+                    }
+                  ]
+                ],
+                "clean": [
+                  [
+                    7,
+                    "city",
+                    3
+                  ],
+                  [
+                    8,
+                    "coast",
+                    10
+                  ]
+                ]
+              },
+              {
+                "requests": [
+                  [
+                    "x",
+                    200
+                  ],
+                  [
+                    "y",
+                    503
+                  ],
+                  [
+                    "y",
+                    200
+                  ]
+                ],
+                "raw": [
+                  [
+                    {
+                      "id": 1,
+                      "meta": {
+                        "region": "west"
+                      },
+                      "count": 5
+                    }
+                  ],
+                  [
+                    {
+                      "id": 1,
+                      "meta": {
+                        "region": "west"
+                      },
+                      "count": 5
+                    },
+                    {
+                      "id": 2,
+                      "meta": {
+                        "region": "west"
+                      },
+                      "count": 1
+                    }
+                  ]
+                ],
+                "clean": [
+                  [
+                    1,
+                    "west",
+                    5
+                  ],
+                  [
+                    2,
+                    "west",
+                    1
+                  ]
+                ]
+              }
+            ],
+            "solution": "import json\nfrom pathlib import Path\nimport pandas as pd\n\ndef collect(case):\n    seen, requests, raw = set(), [], []\n    token = case[\"start\"]\n    while token is not None:\n        if token in seen:\n            raise ValueError(\"pagination loop\")\n        seen.add(token)\n        for response in case[\"pages\"][token][:3]:\n            status = response[\"status\"]\n            requests.append([token, status])\n            if status == 200:\n                raw.append(response[\"items\"])\n                token = response[\"next\"]\n                break\n            if status not in (429, 503):\n                raise ValueError(\"unexpected status\")\n        else:\n            raise ValueError(\"retry budget exhausted\")\n    flat = pd.json_normalize([item for page in raw for item in page]).drop_duplicates(\"id\")\n    return {\"requests\": requests, \"raw\": raw,\n            \"clean\": flat[[\"id\", \"meta.region\", \"count\"]].values.tolist()}\n\nresult = collect(json.loads(Path(\"data.json\").read_text(encoding=\"utf8\")))\n",
+            "tolerance": 1e-8,
+            "feedback": "Đối chiếu đầu ra trên các bộ dữ liệu. Kiểm tên biến hoặc tệp, đơn vị và trường hợp biên."
+          }
+        }
+      ]
+    }
+  ],
+  "integrity": {
+    "sha256": "6574453c04954a6ac1b41330ccb59985c1ad04cb5cd4003b4c3b652176caa3bb",
+    "sizeBytes": 14865
+  }
+}

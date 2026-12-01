@@ -1,0 +1,1128 @@
+{
+  "lesson": {
+    "schemaVersion": 1,
+    "id": "topic.91",
+    "topicId": 91,
+    "scope": "topic",
+    "status": "review",
+    "revision": 1,
+    "title": "Communication và Data Storytelling",
+    "objectives": [
+      {
+        "id": "story.audience",
+        "text": "Nối đối tượng, finding và hành động có thể kiểm."
+      },
+      {
+        "id": "story.choices",
+        "text": "Dùng tài liệu tóm tắt, dashboard hoặc slide theo mục tiêu."
+      },
+      {
+        "id": "story.pitfalls",
+        "text": "Lược biểu đồ rời rạc và dùng đúng ngôn ngữ khi chỉ có tương quan."
+      },
+      {
+        "id": "story.brief",
+        "text": "Tạo bản một trang có vấn đề, phát hiện, số liệu, giới hạn và hành động."
+      }
+    ],
+    "sourceRefs": [
+      {
+        "section": "objective",
+        "itemIndex": 0
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 0
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 1
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 2
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 3
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 4
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 5
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 0
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 0
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 0
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 1
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 2
+      },
+      {
+        "section": "doneCriteria",
+        "itemIndex": 0
+      }
+    ],
+    "sources": [
+      "story.source1"
+    ],
+    "game": {
+      "type": "DECISION_SCENARIO",
+      "scenarioRef": "story.brief.0",
+      "objectiveMetricIds": [
+        "evidence"
+      ],
+      "allowMultipleSolutions": true
+    },
+    "challenges": [
+      {
+        "id": "story.audience",
+        "pillar": "essence",
+        "required": true,
+        "prompt": "Chọn thông điệp cho người có quyết định",
+        "variantSetId": "story.audience.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "story.audience.fixtures"
+        },
+        "hints": [
+          "Hỏi người đọc sẽ chốt gì.",
+          "Nêu sai khác bằng đơn vị quen thuộc.",
+          "Giữ nguyên bất định."
+        ]
+      },
+      {
+        "id": "story.choices",
+        "pillar": "tooling",
+        "required": true,
+        "prompt": "Chọn biểu đồ và hình thức báo cáo",
+        "variantSetId": "story.choices.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "story.choices.fixtures"
+        },
+        "hints": [
+          "So danh mục bằng thanh.",
+          "Đường biểu diễn thời gian.",
+          "Gắn chart với thông điệp đã chọn."
+        ]
+      },
+      {
+        "id": "story.pitfalls",
+        "pillar": "pitfall",
+        "required": true,
+        "prompt": "Sửa data dump và suy diễn nguyên nhân",
+        "variantSetId": "story.pitfalls.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "story.pitfalls.fixtures"
+        },
+        "hints": [
+          "Tìm thiết kế đối chứng nếu có.",
+          "Đọc giới hạn thời gian lấy dữ liệu.",
+          "Chỉ giữ bằng chứng hỗ trợ thông điệp."
+        ]
+      },
+      {
+        "id": "story.brief",
+        "pillar": "practice",
+        "required": true,
+        "prompt": "Xuất bản tóm tắt điều hành theo dữ liệu mới",
+        "variantSetId": "story.brief.variants",
+        "validator": {
+          "id": "engine.artifact",
+          "version": 1,
+          "fixtureRef": "story.brief.fixtures"
+        },
+        "hints": [
+          "Lấy nhóm có khoảng cách lớn nhất.",
+          "Dùng đúng đơn vị trên bảng.",
+          "Nêu bước thử, thời hạn và cách đo."
+        ]
+      }
+    ],
+    "coverage": [
+      {
+        "section": "objective",
+        "itemIndex": 0,
+        "competencyId": "story.brief",
+        "challengeIds": [
+          "story.brief"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 0,
+        "competencyId": "story.audience",
+        "challengeIds": [
+          "story.audience",
+          "story.brief"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 1,
+        "competencyId": "story.audience",
+        "challengeIds": [
+          "story.audience",
+          "story.brief"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 2,
+        "competencyId": "story.choices",
+        "challengeIds": [
+          "story.choices",
+          "story.brief"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 3,
+        "competencyId": "story.pitfalls",
+        "challengeIds": [
+          "story.pitfalls",
+          "story.brief"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 4,
+        "competencyId": "story.brief",
+        "challengeIds": [
+          "story.brief"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 5,
+        "competencyId": "story.audience",
+        "challengeIds": [
+          "story.audience"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 0,
+        "competencyId": "story.choices",
+        "challengeIds": [
+          "story.choices",
+          "story.brief"
+        ]
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 0,
+        "competencyId": "story.brief",
+        "challengeIds": [
+          "story.brief"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 0,
+        "competencyId": "story.pitfalls",
+        "challengeIds": [
+          "story.pitfalls"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 1,
+        "competencyId": "story.pitfalls",
+        "challengeIds": [
+          "story.pitfalls",
+          "story.choices"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 2,
+        "competencyId": "story.pitfalls",
+        "challengeIds": [
+          "story.pitfalls",
+          "story.brief"
+        ]
+      },
+      {
+        "section": "doneCriteria",
+        "itemIndex": 0,
+        "competencyId": "story.brief",
+        "challengeIds": [
+          "story.brief"
+        ]
+      }
+    ],
+    "passPolicy": {
+      "requiredPillars": [
+        "essence",
+        "tooling",
+        "pitfall",
+        "practice"
+      ]
+    }
+  },
+  "labs": [
+    {
+      "kind": "decision",
+      "id": "story.brief.0",
+      "title": "Tóm tắt điều hành một trang",
+      "description": "Trưởng nhóm vận hành giao hàng cần chốt thử nghiệm. Có cần thử tăng ca ở miền Bắc trong hai tuần?",
+      "stages": [
+        {
+          "id": "problem",
+          "label": "Quyết định cần đưa ra",
+          "options": [
+            {
+              "id": "a",
+              "label": "Có cần thử tăng ca ở miền Bắc trong hai tuần?",
+              "note": "Người đọc cần biết cuộc họp sẽ chốt gì."
+            },
+            {
+              "id": "b",
+              "label": "Trình bày mọi phép biến đổi dữ liệu",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "finding",
+          "label": "Phát hiện",
+          "options": [
+            {
+              "id": "a",
+              "label": "Tổng hợp tất cả bảng và số dòng từ raw log",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "b",
+              "label": "Miền Bắc có thời gian chờ trung vị 42 phút, cao hơn mục tiêu 30 phút",
+              "note": "Bắt đầu bằng phát hiện chi phối quyết định."
+            }
+          ]
+        },
+        {
+          "id": "evidence",
+          "label": "Bằng chứng và biểu đồ",
+          "options": [
+            {
+              "id": "a",
+              "label": "Bar chart ngang theo nhóm có đường mục tiêu. Ghi Bốn tuần log thời gian giao, chưa ngẫu nhiên hóa.",
+              "note": "So mức chờ theo nhóm và với ngưỡng trên cùng đơn vị."
+            },
+            {
+              "id": "b",
+              "label": "Biểu đồ tròn cho ba giá trị trung vị ở nhóm khác nhau",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "impact",
+          "label": "Hệ quả và giới hạn",
+          "options": [
+            {
+              "id": "a",
+              "label": "Đã chứng minh lịch hiện tại gây toàn bộ chậm trễ",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "b",
+              "label": "Nếu giữ lịch hiện tại, các đơn khu vực này dễ tiếp tục vượt mức phục vụ. Log bốn tuần có khác độ xa và lưu lượng. Chưa biết tăng ca sẽ giảm chờ bao nhiêu.",
+              "note": "Dữ liệu quan sát chỉ hỗ trợ nhận định mô tả."
+            }
+          ]
+        },
+        {
+          "id": "recommendation",
+          "label": "Khuyến nghị và cách đo",
+          "options": [
+            {
+              "id": "a",
+              "label": "Thử thêm ca ở một phần tuyến miền Bắc trong hai tuần. Theo dõi median, tỷ lệ giao đúng hẹn và chi phí.",
+              "note": "Thử giới hạn trước quyết định lâu dài, với đo lường rõ."
+            },
+            {
+              "id": "b",
+              "label": "Tăng nguồn lực vĩnh viễn ngay từ bảng tổng hợp",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "kind": "table",
+        "columns": [
+          "Miền",
+          "Thời gian chờ trung vị (phút)",
+          "Chênh so mục tiêu"
+        ],
+        "rows": [
+          [
+            "Bắc",
+            42,
+            12
+          ],
+          [
+            "Nam",
+            29,
+            -1
+          ],
+          [
+            "Trung",
+            31,
+            1
+          ]
+        ]
+      },
+      "exportTitle": "Tóm tắt điều hành"
+    },
+    {
+      "kind": "decision",
+      "id": "story.brief.1",
+      "title": "Tóm tắt điều hành một trang",
+      "description": "Trưởng nhóm hỗ trợ cần chốt thử nghiệm. Có cần thử cấp quyền xử lý bước đầu cho ca tối?",
+      "stages": [
+        {
+          "id": "problem",
+          "label": "Quyết định cần đưa ra",
+          "options": [
+            {
+              "id": "b",
+              "label": "Có cần thử cấp quyền xử lý bước đầu cho ca tối?",
+              "note": "Người đọc cần biết cuộc họp sẽ chốt gì."
+            },
+            {
+              "id": "a",
+              "label": "Trình bày mọi phép biến đổi dữ liệu",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "finding",
+          "label": "Phát hiện",
+          "options": [
+            {
+              "id": "b",
+              "label": "Tổng hợp tất cả bảng và số dòng từ raw log",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "a",
+              "label": "Ca tối xử lý trung vị 12 giờ, cao hơn mục tiêu 8 giờ",
+              "note": "Bắt đầu bằng phát hiện chi phối quyết định."
+            }
+          ]
+        },
+        {
+          "id": "evidence",
+          "label": "Bằng chứng và biểu đồ",
+          "options": [
+            {
+              "id": "b",
+              "label": "Bar chart ngang theo nhóm có đường mục tiêu. Ghi Một tháng log ticket, loại ticket không phân ngẫu nhiên giữa các ca.",
+              "note": "So mức chờ theo nhóm và với ngưỡng trên cùng đơn vị."
+            },
+            {
+              "id": "a",
+              "label": "Biểu đồ tròn cho ba giá trị trung vị ở nhóm khác nhau",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "impact",
+          "label": "Hệ quả và giới hạn",
+          "options": [
+            {
+              "id": "b",
+              "label": "Đã chứng minh lịch hiện tại gây toàn bộ chậm trễ",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "a",
+              "label": "Ticket ca tối có khoảng cách lớn nhất với mức phục vụ đã cam kết. Ca tối có thể nhận ticket phức tạp hơn. Chưa biết phân quyền sẽ cải thiện bao nhiêu.",
+              "note": "Dữ liệu quan sát chỉ hỗ trợ nhận định mô tả."
+            }
+          ]
+        },
+        {
+          "id": "recommendation",
+          "label": "Khuyến nghị và cách đo",
+          "options": [
+            {
+              "id": "b",
+              "label": "Thử phân quyền có đối chứng trong hai tuần. Theo dõi thời gian xử lý, tỷ lệ mở lại và số ca escalation.",
+              "note": "Thử giới hạn trước quyết định lâu dài, với đo lường rõ."
+            },
+            {
+              "id": "a",
+              "label": "Tăng nguồn lực vĩnh viễn ngay từ bảng tổng hợp",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "kind": "table",
+        "columns": [
+          "Ca",
+          "Thời gian xử lý trung vị (giờ)",
+          "Chênh so mục tiêu"
+        ],
+        "rows": [
+          [
+            "Tối",
+            12,
+            4
+          ],
+          [
+            "Sáng",
+            7,
+            -1
+          ],
+          [
+            "Chiều",
+            8,
+            0
+          ]
+        ]
+      },
+      "exportTitle": "Tóm tắt điều hành"
+    }
+  ],
+  "guide": {
+    "intro": "Giúp người quyết định biết chuyện gì xảy ra, tại sao nó quan trọng và thử bước nào tiếp theo. Chọn một phát hiện có đơn vị và ngưỡng so sánh, rồi viết bản tóm tắt điều hành.",
+    "next": "Đọc bảng và lập bản một trang cho người quản lý đang cần hành động.",
+    "methods": [
+      {
+        "label": "Bắt đầu từ người đọc",
+        "description": "Stakeholder vận hành cần quyết định điều phối, kể cả khi phân tích có nhiều metric kỹ thuật. Viết câu hỏi họ cần chốt, phát hiện trả lời câu hỏi và yêu cầu hành động cụ thể."
+      },
+      {
+        "label": "Biểu đồ phục vụ một thông điệp",
+        "description": "So nhóm bằng biểu đồ thanh trên cùng đơn vị. Dùng đường theo thời gian để nói xu hướng. Đặt tiêu đề nói phát hiện, ghi mẫu, mốc so sánh và cách đọc."
+      },
+      {
+        "label": "Hệ quả có giới hạn",
+        "description": "Kể chuỗi Problem → Finding → Evidence → Impact → Recommendation. Báo cỡ mẫu, bất định và điều quan sát chưa chứng minh. Kết thúc bằng người thực hiện, thời gian và phép đo."
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "story.source1",
+      "publisher": "Government Analysis Function",
+      "title": "Writing about data",
+      "url": "https://analysisfunction.civilservice.gov.uk/policy-store/writing-about-data/",
+      "purpose": "Đối chiếu cách đặt thông điệp, chú giải và sự bất định.",
+      "versionScope": "Tài liệu tham chiếu",
+      "retrievedOn": "2026-11-26",
+      "topicIds": [
+        91
+      ],
+      "licenseStatus": "reference_link_only_no_copied_assets",
+      "attribution": "Government Analysis Function",
+      "notes": "Đọc sâu tùy chọn."
+    }
+  ],
+  "variantSets": [
+    {
+      "id": "story.audience.variants",
+      "fixtureRef": "story.audience.fixtures",
+      "variants": [
+        {
+          "id": "story.audience.a",
+          "context": "Đội kho có cuộc họp về giờ chờ.",
+          "solution": "Nói nhóm có khoảng cách với mục tiêu, cách đo, giới hạn và bước thử có thể ra quyết định.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "headline",
+              "label": "Thông điệp mở đầu",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Miền Bắc có thời gian chờ trung vị 42 phút, cao hơn mục tiêu 30 phút"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Pipeline có train test split và AUC"
+                }
+              ],
+              "feedback": "Người đọc cần mức vận hành so mục tiêu."
+            },
+            {
+              "kind": "choice",
+              "id": "impact",
+              "label": "Hệ quả nên gắn với gì?",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Số cột của bảng gốc"
+                },
+                {
+                  "id": "correct",
+                  "label": "Quyết định thử thay đổi và điều kiện đánh giá"
+                }
+              ],
+              "feedback": "Chi tiết kỹ thuật chỉ có ích khi hỗ trợ quyết định."
+            }
+          ]
+        },
+        {
+          "id": "story.audience.b",
+          "context": "Đội hỗ trợ họp về SLA giữa các ca.",
+          "solution": "Nói nhóm có khoảng cách với mục tiêu, cách đo, giới hạn và bước thử có thể ra quyết định.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "headline",
+              "label": "Thông điệp mở đầu",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Pipeline có train test split và AUC"
+                },
+                {
+                  "id": "correct",
+                  "label": "Ca tối xử lý trung vị 12 giờ, cao hơn mục tiêu 8 giờ"
+                }
+              ],
+              "feedback": "Người đọc cần mức vận hành so mục tiêu."
+            },
+            {
+              "kind": "choice",
+              "id": "impact",
+              "label": "Hệ quả nên gắn với gì?",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Quyết định thử thay đổi và điều kiện đánh giá"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Số cột của bảng gốc"
+                }
+              ],
+              "feedback": "Chi tiết kỹ thuật chỉ có ích khi hỗ trợ quyết định."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "story.choices.variants",
+      "fixtureRef": "story.choices.fixtures",
+      "variants": [
+        {
+          "id": "story.choices.a",
+          "context": "So median giữa ba vùng cùng kỳ.",
+          "solution": "Dùng thanh cho so nhóm và đường cho xu hướng. Đặt tiêu đề trực tiếp. Giữ phụ lục chi tiết để đối chiếu.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "chart",
+              "label": "Chọn chart cho tình huống",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Thanh ngang theo vùng"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Đường nối ba vùng theo bảng chữ cái"
+                }
+              ],
+              "feedback": "Chart cần phù hợp cấu trúc phép so."
+            },
+            {
+              "kind": "choice",
+              "id": "format",
+              "label": "Người đọc có ba phút trước họp",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Gửi raw CSV duy nhất"
+                },
+                {
+                  "id": "correct",
+                  "label": "Bản một trang có quyết định và một chart liên quan"
+                }
+              ],
+              "feedback": "Tóm tắt cần phục vụ cuộc họp."
+            }
+          ]
+        },
+        {
+          "id": "story.choices.b",
+          "context": "Theo dõi thời gian xử lý qua 12 tuần.",
+          "solution": "Dùng thanh cho so nhóm và đường cho xu hướng. Đặt tiêu đề trực tiếp. Giữ phụ lục chi tiết để đối chiếu.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "chart",
+              "label": "Chọn chart cho tình huống",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Tròn theo từng tuần"
+                },
+                {
+                  "id": "correct",
+                  "label": "Đường theo thứ tự tuần"
+                }
+              ],
+              "feedback": "Chart cần phù hợp cấu trúc phép so."
+            },
+            {
+              "kind": "choice",
+              "id": "format",
+              "label": "Người đọc có ba phút trước họp",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Bản một trang có quyết định và một chart liên quan"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Gửi raw CSV duy nhất"
+                }
+              ],
+              "feedback": "Tóm tắt cần phục vụ cuộc họp."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "story.pitfalls.variants",
+      "fixtureRef": "story.pitfalls.fixtures",
+      "variants": [
+        {
+          "id": "story.pitfalls.a",
+          "context": "Ca tối có median cao hơn qua dữ liệu log.",
+          "solution": "Nêu quan sát và khả năng nhiễu, rồi đề xuất thử nghiệm. Nhóm biểu đồ theo một câu hỏi.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "causal",
+              "label": "Cách viết bằng chứng quan sát",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "“Hai nhóm có chênh lệch. Có thể khác thành phần và workload.”"
+                },
+                {
+                  "id": "wrong",
+                  "label": "“Quy trình hiện tại đã gây toàn bộ chênh lệch.”"
+                }
+              ],
+              "feedback": "Quan sát chưa cô lập nguyên nhân."
+            },
+            {
+              "kind": "choice",
+              "id": "focus",
+              "label": "Tinh giản tài liệu điều hành",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Chèn mọi chart để người đọc tự tìm ý nghĩa"
+                },
+                {
+                  "id": "correct",
+                  "label": "Giữ phát hiện chính và một chart gắn quyết định"
+                }
+              ],
+              "feedback": "Chi tiết khác có thể để phụ lục."
+            }
+          ]
+        },
+        {
+          "id": "story.pitfalls.b",
+          "context": "Slide có 12 chart về nhiều chủ đề.",
+          "solution": "Nêu quan sát và khả năng nhiễu, rồi đề xuất thử nghiệm. Nhóm biểu đồ theo một câu hỏi.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "causal",
+              "label": "Cách viết bằng chứng quan sát",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "“Quy trình hiện tại đã gây toàn bộ chênh lệch.”"
+                },
+                {
+                  "id": "correct",
+                  "label": "“Hai nhóm có chênh lệch. Có thể khác thành phần và workload.”"
+                }
+              ],
+              "feedback": "Quan sát chưa cô lập nguyên nhân."
+            },
+            {
+              "kind": "choice",
+              "id": "focus",
+              "label": "Tinh giản tài liệu điều hành",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Giữ phát hiện chính và một chart gắn quyết định"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Chèn mọi chart để người đọc tự tìm ý nghĩa"
+                }
+              ],
+              "feedback": "Chi tiết khác có thể để phụ lục."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "story.brief.variants",
+      "fixtureRef": "story.brief.fixtures",
+      "variants": [
+        {
+          "id": "story.brief.a",
+          "context": "Tóm tắt log giao hàng cho quản lý vận hành.",
+          "solution": "Nêu chênh với mục tiêu và rủi ro diễn giải. Khuyến nghị một thử nghiệm đo được thay vì đầu tư dài hạn ngay.",
+          "fields": [],
+          "exercise": {
+            "kind": "decision",
+            "lab": {
+              "kind": "decision",
+              "id": "story.brief.0",
+              "title": "Tóm tắt điều hành một trang",
+              "description": "Trưởng nhóm vận hành giao hàng cần chốt thử nghiệm. Có cần thử tăng ca ở miền Bắc trong hai tuần?",
+              "stages": [
+                {
+                  "id": "problem",
+                  "label": "Quyết định cần đưa ra",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "Có cần thử tăng ca ở miền Bắc trong hai tuần?",
+                      "note": "Người đọc cần biết cuộc họp sẽ chốt gì."
+                    },
+                    {
+                      "id": "b",
+                      "label": "Trình bày mọi phép biến đổi dữ liệu",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    }
+                  ]
+                },
+                {
+                  "id": "finding",
+                  "label": "Phát hiện",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "Tổng hợp tất cả bảng và số dòng từ raw log",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    },
+                    {
+                      "id": "b",
+                      "label": "Miền Bắc có thời gian chờ trung vị 42 phút, cao hơn mục tiêu 30 phút",
+                      "note": "Bắt đầu bằng phát hiện chi phối quyết định."
+                    }
+                  ]
+                },
+                {
+                  "id": "evidence",
+                  "label": "Bằng chứng và biểu đồ",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "Bar chart ngang theo nhóm có đường mục tiêu. Ghi Bốn tuần log thời gian giao, chưa ngẫu nhiên hóa.",
+                      "note": "So mức chờ theo nhóm và với ngưỡng trên cùng đơn vị."
+                    },
+                    {
+                      "id": "b",
+                      "label": "Biểu đồ tròn cho ba giá trị trung vị ở nhóm khác nhau",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    }
+                  ]
+                },
+                {
+                  "id": "impact",
+                  "label": "Hệ quả và giới hạn",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "Đã chứng minh lịch hiện tại gây toàn bộ chậm trễ",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    },
+                    {
+                      "id": "b",
+                      "label": "Nếu giữ lịch hiện tại, các đơn khu vực này dễ tiếp tục vượt mức phục vụ. Log bốn tuần có khác độ xa và lưu lượng. Chưa biết tăng ca sẽ giảm chờ bao nhiêu.",
+                      "note": "Dữ liệu quan sát chỉ hỗ trợ nhận định mô tả."
+                    }
+                  ]
+                },
+                {
+                  "id": "recommendation",
+                  "label": "Khuyến nghị và cách đo",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "Thử thêm ca ở một phần tuyến miền Bắc trong hai tuần. Theo dõi median, tỷ lệ giao đúng hẹn và chi phí.",
+                      "note": "Thử giới hạn trước quyết định lâu dài, với đo lường rõ."
+                    },
+                    {
+                      "id": "b",
+                      "label": "Tăng nguồn lực vĩnh viễn ngay từ bảng tổng hợp",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    }
+                  ]
+                }
+              ],
+              "analysis": {
+                "kind": "table",
+                "columns": [
+                  "Miền",
+                  "Thời gian chờ trung vị (phút)",
+                  "Chênh so mục tiêu"
+                ],
+                "rows": [
+                  [
+                    "Bắc",
+                    42,
+                    12
+                  ],
+                  [
+                    "Nam",
+                    29,
+                    -1
+                  ],
+                  [
+                    "Trung",
+                    31,
+                    1
+                  ]
+                ]
+              },
+              "exportTitle": "Tóm tắt điều hành"
+            },
+            "accepted": {
+              "problem": [
+                "a"
+              ],
+              "finding": [
+                "b"
+              ],
+              "evidence": [
+                "a"
+              ],
+              "impact": [
+                "b"
+              ],
+              "recommendation": [
+                "a"
+              ]
+            },
+            "solution": {
+              "kind": "decision",
+              "choices": {
+                "problem": "a",
+                "finding": "b",
+                "evidence": "a",
+                "impact": "b",
+                "recommendation": "a"
+              }
+            },
+            "feedback": "So sánh từng lựa chọn với câu hỏi, bảng số liệu và điều kiện của tình huống."
+          }
+        },
+        {
+          "id": "story.brief.b",
+          "context": "Tóm tắt log hỗ trợ cho trưởng nhóm.",
+          "solution": "Nêu chênh với mục tiêu và rủi ro diễn giải. Khuyến nghị một thử nghiệm đo được thay vì đầu tư dài hạn ngay.",
+          "fields": [],
+          "exercise": {
+            "kind": "decision",
+            "lab": {
+              "kind": "decision",
+              "id": "story.brief.1",
+              "title": "Tóm tắt điều hành một trang",
+              "description": "Trưởng nhóm hỗ trợ cần chốt thử nghiệm. Có cần thử cấp quyền xử lý bước đầu cho ca tối?",
+              "stages": [
+                {
+                  "id": "problem",
+                  "label": "Quyết định cần đưa ra",
+                  "options": [
+                    {
+                      "id": "b",
+                      "label": "Có cần thử cấp quyền xử lý bước đầu cho ca tối?",
+                      "note": "Người đọc cần biết cuộc họp sẽ chốt gì."
+                    },
+                    {
+                      "id": "a",
+                      "label": "Trình bày mọi phép biến đổi dữ liệu",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    }
+                  ]
+                },
+                {
+                  "id": "finding",
+                  "label": "Phát hiện",
+                  "options": [
+                    {
+                      "id": "b",
+                      "label": "Tổng hợp tất cả bảng và số dòng từ raw log",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    },
+                    {
+                      "id": "a",
+                      "label": "Ca tối xử lý trung vị 12 giờ, cao hơn mục tiêu 8 giờ",
+                      "note": "Bắt đầu bằng phát hiện chi phối quyết định."
+                    }
+                  ]
+                },
+                {
+                  "id": "evidence",
+                  "label": "Bằng chứng và biểu đồ",
+                  "options": [
+                    {
+                      "id": "b",
+                      "label": "Bar chart ngang theo nhóm có đường mục tiêu. Ghi Một tháng log ticket, loại ticket không phân ngẫu nhiên giữa các ca.",
+                      "note": "So mức chờ theo nhóm và với ngưỡng trên cùng đơn vị."
+                    },
+                    {
+                      "id": "a",
+                      "label": "Biểu đồ tròn cho ba giá trị trung vị ở nhóm khác nhau",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    }
+                  ]
+                },
+                {
+                  "id": "impact",
+                  "label": "Hệ quả và giới hạn",
+                  "options": [
+                    {
+                      "id": "b",
+                      "label": "Đã chứng minh lịch hiện tại gây toàn bộ chậm trễ",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    },
+                    {
+                      "id": "a",
+                      "label": "Ticket ca tối có khoảng cách lớn nhất với mức phục vụ đã cam kết. Ca tối có thể nhận ticket phức tạp hơn. Chưa biết phân quyền sẽ cải thiện bao nhiêu.",
+                      "note": "Dữ liệu quan sát chỉ hỗ trợ nhận định mô tả."
+                    }
+                  ]
+                },
+                {
+                  "id": "recommendation",
+                  "label": "Khuyến nghị và cách đo",
+                  "options": [
+                    {
+                      "id": "b",
+                      "label": "Thử phân quyền có đối chứng trong hai tuần. Theo dõi thời gian xử lý, tỷ lệ mở lại và số ca escalation.",
+                      "note": "Thử giới hạn trước quyết định lâu dài, với đo lường rõ."
+                    },
+                    {
+                      "id": "a",
+                      "label": "Tăng nguồn lực vĩnh viễn ngay từ bảng tổng hợp",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    }
+                  ]
+                }
+              ],
+              "analysis": {
+                "kind": "table",
+                "columns": [
+                  "Ca",
+                  "Thời gian xử lý trung vị (giờ)",
+                  "Chênh so mục tiêu"
+                ],
+                "rows": [
+                  [
+                    "Tối",
+                    12,
+                    4
+                  ],
+                  [
+                    "Sáng",
+                    7,
+                    -1
+                  ],
+                  [
+                    "Chiều",
+                    8,
+                    0
+                  ]
+                ]
+              },
+              "exportTitle": "Tóm tắt điều hành"
+            },
+            "accepted": {
+              "problem": [
+                "b"
+              ],
+              "finding": [
+                "a"
+              ],
+              "evidence": [
+                "b"
+              ],
+              "impact": [
+                "a"
+              ],
+              "recommendation": [
+                "b"
+              ]
+            },
+            "solution": {
+              "kind": "decision",
+              "choices": {
+                "problem": "b",
+                "finding": "a",
+                "evidence": "b",
+                "impact": "a",
+                "recommendation": "b"
+              }
+            },
+            "feedback": "So sánh từng lựa chọn với câu hỏi, bảng số liệu và điều kiện của tình huống."
+          }
+        }
+      ]
+    }
+  ],
+  "integrity": {
+    "sha256": "0a129e241a7591a09dffc7e94226762f77bee2ba3a7fb7166f780263b6116df0",
+    "sizeBytes": 17803
+  }
+}

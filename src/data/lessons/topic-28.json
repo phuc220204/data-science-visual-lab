@@ -1,0 +1,1127 @@
+{
+  "lesson": {
+    "schemaVersion": 1,
+    "id": "topic.28",
+    "topicId": 28,
+    "scope": "topic",
+    "status": "review",
+    "revision": 1,
+    "title": "NLP",
+    "objectives": [
+      {
+        "id": "text-nlp.concept",
+        "text": "Phân biệt biểu diễn văn bản và nhiệm vụ."
+      },
+      {
+        "id": "text-nlp.tool",
+        "text": "Chọn công cụ theo đầu vào và đầu ra."
+      },
+      {
+        "id": "text-nlp.bug",
+        "text": "Giữ token contract, nhãn và metric."
+      },
+      {
+        "id": "text-nlp.practice",
+        "text": "Huấn luyện TF-IDF đủ pipeline và đánh giá giữ riêng."
+      }
+    ],
+    "sourceRefs": [
+      {
+        "section": "objective",
+        "itemIndex": 0
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 0
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 1
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 2
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 3
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 4
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 5
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 6
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 7
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 0
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 1
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 2
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 3
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 4
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 0
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 1
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 0
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 1
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 2
+      },
+      {
+        "section": "doneCriteria",
+        "itemIndex": 0
+      }
+    ],
+    "sources": [
+      "text-nlp.source1"
+    ],
+    "game": {
+      "type": "CODE_REFACTOR_LAB",
+      "language": "python",
+      "mode": "runtime",
+      "starterRef": "text.tokens.0",
+      "allowedCommandIds": [
+        "run",
+        "submit"
+      ]
+    },
+    "challenges": [
+      {
+        "id": "text-nlp.concept",
+        "pillar": "essence",
+        "required": true,
+        "prompt": "Đọc n-gram, TF-IDF và embedding",
+        "variantSetId": "text-nlp.concept.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "text-nlp.concept.fixtures"
+        },
+        "hints": [
+          "Đọc tình huống.",
+          "Xác định điều cần kiểm.",
+          "Đối chiếu với ví dụ trong Khám phá."
+        ]
+      },
+      {
+        "id": "text-nlp.tool",
+        "pillar": "tooling",
+        "required": true,
+        "prompt": "Ghép tokenizer, vectorizer và model head",
+        "variantSetId": "text-nlp.tool.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "text-nlp.tool.fixtures"
+        },
+        "hints": [
+          "Đọc tình huống.",
+          "Xác định điều cần kiểm.",
+          "Đối chiếu với ví dụ trong Khám phá."
+        ]
+      },
+      {
+        "id": "text-nlp.bug",
+        "pillar": "pitfall",
+        "required": true,
+        "prompt": "Kiểm preprocessing và so mô hình công bằng",
+        "variantSetId": "text-nlp.bug.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "text-nlp.bug.fixtures"
+        },
+        "hints": [
+          "Đọc tình huống.",
+          "Xác định điều cần kiểm.",
+          "Đối chiếu với ví dụ trong Khám phá."
+        ]
+      },
+      {
+        "id": "text-nlp.practice",
+        "pillar": "practice",
+        "required": true,
+        "prompt": "Fit baseline text và báo lỗi theo lát",
+        "variantSetId": "text-nlp.practice.variants",
+        "validator": {
+          "id": "runtime.code",
+          "version": 1,
+          "fixtureRef": "text-nlp.practice.fixtures"
+        },
+        "hints": [
+          "Đọc tên cột và hợp đồng đầu ra.",
+          "Chạy thử với fixture đang mở.",
+          "Kiểm trường hợp biên trước khi nộp."
+        ]
+      }
+    ],
+    "coverage": [
+      {
+        "section": "objective",
+        "itemIndex": 0,
+        "competencyId": "text-nlp.practice",
+        "challengeIds": [
+          "text-nlp.practice",
+          "text-nlp.tool"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 0,
+        "competencyId": "text-nlp.concept",
+        "challengeIds": [
+          "text-nlp.concept",
+          "text-nlp.tool"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 1,
+        "competencyId": "text-nlp.concept",
+        "challengeIds": [
+          "text-nlp.concept",
+          "text-nlp.bug"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 2,
+        "competencyId": "text-nlp.concept",
+        "challengeIds": [
+          "text-nlp.concept",
+          "text-nlp.tool"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 3,
+        "competencyId": "text-nlp.tool",
+        "challengeIds": [
+          "text-nlp.tool",
+          "text-nlp.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 4,
+        "competencyId": "text-nlp.concept",
+        "challengeIds": [
+          "text-nlp.concept",
+          "text-nlp.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 5,
+        "competencyId": "text-nlp.tool",
+        "challengeIds": [
+          "text-nlp.tool"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 6,
+        "competencyId": "text-nlp.tool",
+        "challengeIds": [
+          "text-nlp.tool",
+          "text-nlp.bug"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 7,
+        "competencyId": "text-nlp.concept",
+        "challengeIds": [
+          "text-nlp.concept",
+          "text-nlp.tool"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 0,
+        "competencyId": "text-nlp.tool",
+        "challengeIds": [
+          "text-nlp.tool"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 1,
+        "competencyId": "text-nlp.tool",
+        "challengeIds": [
+          "text-nlp.tool",
+          "text-nlp.practice"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 2,
+        "competencyId": "text-nlp.concept",
+        "challengeIds": [
+          "text-nlp.concept",
+          "text-nlp.practice"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 3,
+        "competencyId": "text-nlp.tool",
+        "challengeIds": [
+          "text-nlp.tool"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 4,
+        "competencyId": "text-nlp.tool",
+        "challengeIds": [
+          "text-nlp.tool"
+        ]
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 0,
+        "competencyId": "text-nlp.practice",
+        "challengeIds": [
+          "text-nlp.practice"
+        ]
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 1,
+        "competencyId": "text-nlp.bug",
+        "challengeIds": [
+          "text-nlp.bug",
+          "text-nlp.practice"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 0,
+        "competencyId": "text-nlp.bug",
+        "challengeIds": [
+          "text-nlp.bug"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 1,
+        "competencyId": "text-nlp.bug",
+        "challengeIds": [
+          "text-nlp.bug",
+          "text-nlp.practice"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 2,
+        "competencyId": "text-nlp.bug",
+        "challengeIds": [
+          "text-nlp.bug",
+          "text-nlp.practice"
+        ]
+      },
+      {
+        "section": "doneCriteria",
+        "itemIndex": 0,
+        "competencyId": "text-nlp.practice",
+        "challengeIds": [
+          "text-nlp.practice",
+          "text-nlp.tool"
+        ]
+      }
+    ],
+    "passPolicy": {
+      "requiredPillars": [
+        "essence",
+        "tooling",
+        "pitfall",
+        "practice"
+      ]
+    }
+  },
+  "labs": [
+    {
+      "kind": "decision",
+      "id": "text.tokens.0",
+      "title": "Xếp tokens, padding và đánh giá",
+      "description": "Đội hỗ trợ phân loại yêu cầu thanh toán và truy cập. So TF-IDF với mô hình có tokenizer riêng.",
+      "stages": [
+        {
+          "id": "vocab",
+          "label": "Từ vựng và IDF",
+          "options": [
+            {
+              "id": "a",
+              "label": "Fit vocabulary/IDF trên train",
+              "note": "IDF học nội dung từ dữ liệu."
+            },
+            {
+              "id": "b",
+              "label": "Fit trên tất cả test và train",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "mask",
+          "label": "Padding trong batch",
+          "options": [
+            {
+              "id": "a",
+              "label": "Xóa chuỗi [PAD] thủ công sau khi tạo tensor",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "b",
+              "label": "Dùng tokenizer của model, padding và attention mask",
+              "note": "Mask báo vị trí padding cho mô hình."
+            }
+          ]
+        },
+        {
+          "id": "compare",
+          "label": "So transformer với baseline",
+          "options": [
+            {
+              "id": "a",
+              "label": "Giữ split và macro F1. Đọc lỗi theo độ dài/nhãn.",
+              "note": "Phép so cần cùng tập và mục tiêu."
+            },
+            {
+              "id": "b",
+              "label": "Chỉ báo transformer ở tập khác thuận lợi hơn",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "kind": "table",
+        "columns": [
+          "Văn bản",
+          "Token ví dụ",
+          "Nhãn"
+        ],
+        "rows": [
+          [
+            "reset password",
+            "reset / password",
+            "truy cập"
+          ],
+          [
+            "payment refund",
+            "payment / refund",
+            "thanh toán"
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "decision",
+      "id": "text.tokens.1",
+      "title": "Xếp tokens, padding và đánh giá",
+      "description": "Đội hỗ trợ phân loại yêu cầu thanh toán và truy cập. So TF-IDF với mô hình có tokenizer riêng.",
+      "stages": [
+        {
+          "id": "vocab",
+          "label": "Từ vựng và IDF",
+          "options": [
+            {
+              "id": "a",
+              "label": "Fit vocabulary/IDF trên train",
+              "note": "IDF học nội dung từ dữ liệu."
+            },
+            {
+              "id": "b",
+              "label": "Fit trên tất cả test và train",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "mask",
+          "label": "Padding trong batch",
+          "options": [
+            {
+              "id": "a",
+              "label": "Xóa chuỗi [PAD] thủ công sau khi tạo tensor",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "b",
+              "label": "Dùng tokenizer của model, padding và attention mask",
+              "note": "Mask báo vị trí padding cho mô hình."
+            }
+          ]
+        },
+        {
+          "id": "compare",
+          "label": "So transformer với baseline",
+          "options": [
+            {
+              "id": "a",
+              "label": "Giữ split và macro F1. Đọc lỗi theo độ dài/nhãn.",
+              "note": "Phép so cần cùng tập và mục tiêu."
+            },
+            {
+              "id": "b",
+              "label": "Chỉ báo transformer ở tập khác thuận lợi hơn",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "kind": "table",
+        "columns": [
+          "Văn bản",
+          "Token ví dụ",
+          "Nhãn"
+        ],
+        "rows": [
+          [
+            "cannot sign in",
+            "cannot / sign / in",
+            "truy cập"
+          ],
+          [
+            "invoice charge twice",
+            "invoice / charge / twice",
+            "thanh toán"
+          ]
+        ]
+      }
+    }
+  ],
+  "guide": {
+    "intro": "Từ token đến nhãn, một baseline tốt cho thấy transformer thêm giá trị ở đâu. Trình duyệt fit baseline thật. Gói local pretrain tiny BERT rồi fine-tune trên cùng split của bài local.",
+    "next": "Tạo TF-IDF baseline rồi chạy đối chiếu mô hình có attention trên máy.",
+    "methods": [
+      {
+        "label": "Tách từ và chuẩn hóa",
+        "description": "re.sub và lower có thể làm sạch có chủ đích. Stemming, lemmatization và stopwords thay đổi tín hiệu. CountVectorizer đếm token/n-gram. TF-IDF giảm trọng số từ phổ biến. Cosine so góc của vector."
+      },
+      {
+        "label": "Embedding và nhiệm vụ NLP",
+        "description": "Word2Vec học từ ngữ cảnh. FastText dùng subword để biểu diễn từ. GloVe học từ thống kê đồng xuất hiện. Text classification gán nhãn đoạn, NER gán span/token, embeddings là vector để so sánh."
+      },
+      {
+        "label": "Transformer giữ tokenizer tương ứng",
+        "description": "AutoTokenizer tạo input_ids và attention_mask; padding/truncation theo contract. AutoModel trả biểu diễn. AutoModelForSequenceClassification trả logits nhãn. pipeline gói bước xử lý. So cùng split/metric và xem lát ngắn/dài cùng nhóm nhãn."
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "text-nlp.source1",
+      "publisher": "Hugging Face",
+      "title": "Text classification",
+      "url": "https://huggingface.co/docs/transformers/tasks/sequence_classification",
+      "purpose": "Đọc chuẩn bị text, tokenizer và classification.",
+      "versionScope": "Tài liệu tham chiếu",
+      "retrievedOn": "2026-11-26",
+      "topicIds": [
+        28
+      ],
+      "licenseStatus": "reference_link_only_no_copied_assets",
+      "attribution": "Hugging Face",
+      "notes": "Đọc sâu tùy chọn."
+    }
+  ],
+  "variantSets": [
+    {
+      "id": "text-nlp.concept.variants",
+      "fixtureRef": "text-nlp.concept.fixtures",
+      "variants": [
+        {
+          "id": "text-nlp.concept.a",
+          "context": "Cụm \"not approved\" mang nghĩa chung.",
+          "solution": "N-gram giữ cụm từ. NER trả thực thể theo span. Embedding cho vector.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "ngram",
+              "label": "Giữ cụm hai token để phân lớp",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Dùng bigram"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Chỉ unigram luôn đủ"
+                }
+              ],
+              "feedback": "Bigram giữ thứ tự cục bộ."
+            },
+            {
+              "kind": "choice",
+              "id": "task",
+              "label": "Trích span tên địa điểm",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Classification toàn câu"
+                },
+                {
+                  "id": "correct",
+                  "label": "NER"
+                }
+              ],
+              "feedback": "NER tìm thực thể trong chuỗi."
+            },
+            {
+              "kind": "choice",
+              "id": "vectors",
+              "label": "So gần nhau theo góc vector",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Cosine similarity"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Accuracy dự đoán nhãn"
+                }
+              ],
+              "feedback": "Cosine đo độ tương đồng hướng."
+            }
+          ]
+        },
+        {
+          "id": "text-nlp.concept.b",
+          "context": "Tài liệu cần tìm các tên đơn vị.",
+          "solution": "N-gram giữ cụm từ. NER trả thực thể theo span. Embedding cho vector.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "ngram",
+              "label": "Giữ cụm hai token để phân lớp",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Chỉ unigram luôn đủ"
+                },
+                {
+                  "id": "correct",
+                  "label": "Dùng bigram"
+                }
+              ],
+              "feedback": "Bigram giữ thứ tự cục bộ."
+            },
+            {
+              "kind": "choice",
+              "id": "task",
+              "label": "Trích span tên địa điểm",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "NER"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Classification toàn câu"
+                }
+              ],
+              "feedback": "NER tìm thực thể trong chuỗi."
+            },
+            {
+              "kind": "choice",
+              "id": "vectors",
+              "label": "So gần nhau theo góc vector",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Accuracy dự đoán nhãn"
+                },
+                {
+                  "id": "correct",
+                  "label": "Cosine similarity"
+                }
+              ],
+              "feedback": "Cosine đo độ tương đồng hướng."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "text-nlp.tool.variants",
+      "fixtureRef": "text-nlp.tool.fixtures",
+      "variants": [
+        {
+          "id": "text-nlp.tool.a",
+          "context": "Cần pipeline feature cổ điển.",
+          "solution": "Dùng TF-IDF và logistic. AutoTokenizer nạp tokenizer, AutoModelForSequenceClassification có classification head.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "tfidf",
+              "label": "Đưa văn bản thành biểu diễn sparse có IDF",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "TfidfVectorizer"
+                },
+                {
+                  "id": "wrong",
+                  "label": "CountVectorizer chỉ đếm"
+                }
+              ],
+              "feedback": "TF-IDF thêm trọng số IDF."
+            },
+            {
+              "kind": "choice",
+              "id": "head",
+              "label": "Đọc logits phân lớp",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "AutoModel chỉ cần hidden state"
+                },
+                {
+                  "id": "correct",
+                  "label": "AutoModelForSequenceClassification"
+                }
+              ],
+              "feedback": "Classification head tạo logits mỗi nhãn."
+            },
+            {
+              "kind": "choice",
+              "id": "subwords",
+              "label": "Biểu diễn từ hiếm bằng subword n-gram",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "FastText"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Cosine similarity"
+                }
+              ],
+              "feedback": "FastText học vector với đơn vị nhỏ hơn từ."
+            }
+          ]
+        },
+        {
+          "id": "text-nlp.tool.b",
+          "context": "Cần logits phân lớp transformer.",
+          "solution": "Dùng TF-IDF và logistic. AutoTokenizer nạp tokenizer, AutoModelForSequenceClassification có classification head.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "tfidf",
+              "label": "Đưa văn bản thành biểu diễn sparse có IDF",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "CountVectorizer chỉ đếm"
+                },
+                {
+                  "id": "correct",
+                  "label": "TfidfVectorizer"
+                }
+              ],
+              "feedback": "TF-IDF thêm trọng số IDF."
+            },
+            {
+              "kind": "choice",
+              "id": "head",
+              "label": "Đọc logits phân lớp",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "AutoModelForSequenceClassification"
+                },
+                {
+                  "id": "wrong",
+                  "label": "AutoModel chỉ cần hidden state"
+                }
+              ],
+              "feedback": "Classification head tạo logits mỗi nhãn."
+            },
+            {
+              "kind": "choice",
+              "id": "subwords",
+              "label": "Biểu diễn từ hiếm bằng subword n-gram",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Cosine similarity"
+                },
+                {
+                  "id": "correct",
+                  "label": "FastText"
+                }
+              ],
+              "feedback": "FastText học vector với đơn vị nhỏ hơn từ."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "text-nlp.bug.variants",
+      "fixtureRef": "text-nlp.bug.fixtures",
+      "variants": [
+        {
+          "id": "text-nlp.bug.a",
+          "context": "Dùng stem trước tokenizer transformer không đo tác động.",
+          "solution": "Xác nhận tokenizer hợp model. Cùng split/metric, đọc lỗi theo lớp và chiều dài.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "tokenizer",
+              "label": "Input transformer mặc định",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Dùng tokenizer tương ứng với model"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Stem và bỏ stopwords theo thói quen"
+                }
+              ],
+              "feedback": "Tiền xử lý đổi phân bố đặc trưng."
+            },
+            {
+              "kind": "choice",
+              "id": "fair",
+              "label": "Muốn biết mô hình nào tốt hơn",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Mỗi model một test khác nhau"
+                },
+                {
+                  "id": "correct",
+                  "label": "Cùng split và macro F1, audit lỗi theo lát"
+                }
+              ],
+              "feedback": "Sự chênh khó diễn giải khi split đổi."
+            }
+          ]
+        },
+        {
+          "id": "text-nlp.bug.b",
+          "context": "So hai mô hình ở hai split.",
+          "solution": "Xác nhận tokenizer hợp model. Cùng split/metric, đọc lỗi theo lớp và chiều dài.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "tokenizer",
+              "label": "Input transformer mặc định",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Stem và bỏ stopwords theo thói quen"
+                },
+                {
+                  "id": "correct",
+                  "label": "Dùng tokenizer tương ứng với model"
+                }
+              ],
+              "feedback": "Tiền xử lý đổi phân bố đặc trưng."
+            },
+            {
+              "kind": "choice",
+              "id": "fair",
+              "label": "Muốn biết mô hình nào tốt hơn",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Cùng split và macro F1, audit lỗi theo lát"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Mỗi model một test khác nhau"
+                }
+              ],
+              "feedback": "Sự chênh khó diễn giải khi split đổi."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "text-nlp.practice.variants",
+      "fixtureRef": "text-nlp.practice.fixtures",
+      "variants": [
+        {
+          "id": "text-nlp.practice.a",
+          "context": "Phân loại ticket đăng nhập/thanh toán A.",
+          "solution": "Fit vocabulary chỉ từ train. Báo prediction, macro F1, cosine và lỗi theo lát. Trong gói local, so tiny BERT trên bộ giữ riêng của gói.",
+          "fields": [],
+          "exercise": {
+            "kind": "code",
+            "lab": {
+              "kind": "code",
+              "id": "text.compare.0",
+              "title": "Huấn luyện TF-IDF baseline và kiểm slice",
+              "description": "Viết text_report(case). Fit Pipeline TfidfVectorizer(lowercase=True,ngram_range=(1,2)) và LogisticRegression(random_state=7) trên train. Trả prediction theo test, f1_macro, cosine similarity của hai câu test đầu từ vector TF-IDF, và groups theo short/long (<=3 từ là short) và category_0/category_1, mỗi nhóm {n,errors}. Dùng chính tập giữ riêng này khi so mô hình khác. Gói kiểm thực hành trên máy ở labs/local/model-practice.",
+              "language": "python",
+              "packages": "sklearn",
+              "starter": "# Viết lời giải ở đây.\n",
+              "fixtures": [
+                {
+                  "id": "case.0",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"train\":[[\"please reset my password\",0],[\"cannot sign in account\",0],[\"account password locked\",0],[\"sign in after reset\",0],[\"account access broken\",0],[\"forgot password\",0],[\"card charge twice\",1],[\"refund payment please\",1],[\"incorrect billing invoice\",1],[\"payment charge duplicate\",1],[\"refund requested for invoice\",1],[\"billing account charge\",1]],\"test\":[[\"cannot sign in after reset\",0],[\"invoice charge\",1],[\"payment refund issue\",1],[\"account reset help\",0]]}"
+                    }
+                  ],
+                  "tables": []
+                },
+                {
+                  "id": "case.1",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"train\":[[\"please reset my password\",0],[\"cannot sign in account\",0],[\"account password locked\",0],[\"sign in after reset\",0],[\"account access broken\",0],[\"forgot password\",0],[\"card charge twice\",1],[\"refund payment please\",1],[\"incorrect billing invoice\",1],[\"payment charge duplicate\",1],[\"refund requested for invoice\",1],[\"billing account charge\",1]],\"test\":[[\"charge my card right away\",1],[\"help reset locked password please\",0],[\"account is broken\",0],[\"payment of the invoice\",1]]}"
+                    }
+                  ],
+                  "tables": []
+                }
+              ],
+              "contract": {
+                "output": "result",
+                "functions": [
+                  "text_report"
+                ],
+                "vectorized": false
+              }
+            },
+            "expected": [
+              {
+                "prediction": [
+                  0,
+                  1,
+                  1,
+                  0
+                ],
+                "f1_macro": 1,
+                "similarity": 0,
+                "groups": {
+                  "long": {
+                    "n": 1,
+                    "errors": 0
+                  },
+                  "category_0": {
+                    "n": 2,
+                    "errors": 0
+                  },
+                  "short": {
+                    "n": 3,
+                    "errors": 0
+                  },
+                  "category_1": {
+                    "n": 2,
+                    "errors": 0
+                  }
+                }
+              },
+              {
+                "prediction": [
+                  1,
+                  0,
+                  0,
+                  1
+                ],
+                "f1_macro": 1,
+                "similarity": 0,
+                "groups": {
+                  "long": {
+                    "n": 3,
+                    "errors": 0
+                  },
+                  "category_1": {
+                    "n": 2,
+                    "errors": 0
+                  },
+                  "category_0": {
+                    "n": 2,
+                    "errors": 0
+                  },
+                  "short": {
+                    "n": 1,
+                    "errors": 0
+                  }
+                }
+              }
+            ],
+            "solution": "import json\nfrom pathlib import Path\nfrom collections import defaultdict\nfrom sklearn.feature_extraction.text import TfidfVectorizer\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.metrics import f1_score\nfrom sklearn.metrics.pairwise import cosine_similarity\nfrom sklearn.pipeline import make_pipeline\n\ndef text_report(case):\n    train_text, train_y = zip(*case[\"train\"])\n    test_text, test_y = zip(*case[\"test\"])\n    pipe = make_pipeline(TfidfVectorizer(lowercase=True, ngram_range=(1, 2)),\n                         LogisticRegression(random_state=7))\n    pipe.fit(train_text, train_y)\n    prediction = pipe.predict(test_text).tolist()\n    features = pipe.named_steps[\"tfidfvectorizer\"].transform(test_text[:2])\n    similarity = float(cosine_similarity(features[:1], features[1:])[0, 0])\n    groups = defaultdict(lambda: {\"n\": 0, \"errors\": 0})\n    for text, label, value in zip(test_text, test_y, prediction):\n        for key in (\"short\" if len(text.split()) <= 3 else \"long\", \"category_\" + str(label)):\n            groups[key][\"n\"] += 1\n            groups[key][\"errors\"] += int(label != value)\n    return {\"prediction\": prediction, \"f1_macro\": float(f1_score(test_y, prediction, average=\"macro\")),\n            \"similarity\": similarity, \"groups\": dict(groups)}\n\nresult = text_report(json.loads(Path(\"data.json\").read_text(encoding=\"utf8\")))\n",
+            "tolerance": 1e-8,
+            "feedback": "Đối chiếu đầu ra trên các bộ dữ liệu. Kiểm tên biến hoặc tệp, đơn vị và trường hợp biên."
+          }
+        },
+        {
+          "id": "text-nlp.practice.b",
+          "context": "Phân loại ticket trong biến thể B.",
+          "solution": "Fit vocabulary chỉ từ train. Báo prediction, macro F1, cosine và lỗi theo lát. Trong gói local, so tiny BERT trên bộ giữ riêng của gói.",
+          "fields": [],
+          "exercise": {
+            "kind": "code",
+            "lab": {
+              "kind": "code",
+              "id": "text.compare.1",
+              "title": "Huấn luyện TF-IDF baseline và kiểm slice",
+              "description": "Viết text_report(case). Fit Pipeline TfidfVectorizer(lowercase=True,ngram_range=(1,2)) và LogisticRegression(random_state=7) trên train. Trả prediction theo test, f1_macro, cosine similarity của hai câu test đầu từ vector TF-IDF, và groups theo short/long (<=3 từ là short) và category_0/category_1, mỗi nhóm {n,errors}. Dùng chính tập giữ riêng này khi so mô hình khác. Gói kiểm thực hành trên máy ở labs/local/model-practice.",
+              "language": "python",
+              "packages": "sklearn",
+              "starter": "# Viết lời giải ở đây.\n",
+              "fixtures": [
+                {
+                  "id": "case.0",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"train\":[[\"please reset my password\",0],[\"cannot sign in account\",0],[\"account password locked\",0],[\"sign in after reset\",0],[\"account access broken\",0],[\"forgot password\",0],[\"card charge twice\",1],[\"refund payment please\",1],[\"incorrect billing invoice\",1],[\"payment charge duplicate\",1],[\"refund requested for invoice\",1],[\"billing account charge\",1]],\"test\":[[\"refund on card after duplicate charge\",1],[\"new password\",0],[\"billing trouble\",1],[\"my sign in account is locked\",0]]}"
+                    }
+                  ],
+                  "tables": []
+                },
+                {
+                  "id": "case.1",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"train\":[[\"please reset my password\",0],[\"cannot sign in account\",0],[\"account password locked\",0],[\"sign in after reset\",0],[\"account access broken\",0],[\"forgot password\",0],[\"card charge twice\",1],[\"refund payment please\",1],[\"incorrect billing invoice\",1],[\"payment charge duplicate\",1],[\"refund requested for invoice\",1],[\"billing account charge\",1]],\"test\":[[\"charge my card right away\",1],[\"help reset locked password please\",0],[\"account is broken\",0],[\"payment of the invoice\",1]]}"
+                    }
+                  ],
+                  "tables": []
+                }
+              ],
+              "contract": {
+                "output": "result",
+                "functions": [
+                  "text_report"
+                ],
+                "vectorized": false
+              }
+            },
+            "expected": [
+              {
+                "prediction": [
+                  1,
+                  0,
+                  1,
+                  0
+                ],
+                "f1_macro": 1,
+                "similarity": 0,
+                "groups": {
+                  "long": {
+                    "n": 2,
+                    "errors": 0
+                  },
+                  "category_1": {
+                    "n": 2,
+                    "errors": 0
+                  },
+                  "short": {
+                    "n": 2,
+                    "errors": 0
+                  },
+                  "category_0": {
+                    "n": 2,
+                    "errors": 0
+                  }
+                }
+              },
+              {
+                "prediction": [
+                  1,
+                  0,
+                  0,
+                  1
+                ],
+                "f1_macro": 1,
+                "similarity": 0,
+                "groups": {
+                  "long": {
+                    "n": 3,
+                    "errors": 0
+                  },
+                  "category_1": {
+                    "n": 2,
+                    "errors": 0
+                  },
+                  "category_0": {
+                    "n": 2,
+                    "errors": 0
+                  },
+                  "short": {
+                    "n": 1,
+                    "errors": 0
+                  }
+                }
+              }
+            ],
+            "solution": "import json\nfrom pathlib import Path\nfrom collections import defaultdict\nfrom sklearn.feature_extraction.text import TfidfVectorizer\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.metrics import f1_score\nfrom sklearn.metrics.pairwise import cosine_similarity\nfrom sklearn.pipeline import make_pipeline\n\ndef text_report(case):\n    train_text, train_y = zip(*case[\"train\"])\n    test_text, test_y = zip(*case[\"test\"])\n    pipe = make_pipeline(TfidfVectorizer(lowercase=True, ngram_range=(1, 2)),\n                         LogisticRegression(random_state=7))\n    pipe.fit(train_text, train_y)\n    prediction = pipe.predict(test_text).tolist()\n    features = pipe.named_steps[\"tfidfvectorizer\"].transform(test_text[:2])\n    similarity = float(cosine_similarity(features[:1], features[1:])[0, 0])\n    groups = defaultdict(lambda: {\"n\": 0, \"errors\": 0})\n    for text, label, value in zip(test_text, test_y, prediction):\n        for key in (\"short\" if len(text.split()) <= 3 else \"long\", \"category_\" + str(label)):\n            groups[key][\"n\"] += 1\n            groups[key][\"errors\"] += int(label != value)\n    return {\"prediction\": prediction, \"f1_macro\": float(f1_score(test_y, prediction, average=\"macro\")),\n            \"similarity\": similarity, \"groups\": dict(groups)}\n\nresult = text_report(json.loads(Path(\"data.json\").read_text(encoding=\"utf8\")))\n",
+            "tolerance": 1e-8,
+            "feedback": "Đối chiếu đầu ra trên các bộ dữ liệu. Kiểm tên biến hoặc tệp, đơn vị và trường hợp biên."
+          }
+        }
+      ]
+    }
+  ],
+  "integrity": {
+    "sha256": "1391f02fabd661c2bfc178a9034a40e20175a0ec2c58dcff4144b0d0ca4669ef",
+    "sizeBytes": 17249
+  }
+}

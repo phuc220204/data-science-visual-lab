@@ -1,0 +1,1253 @@
+{
+  "lesson": {
+    "schemaVersion": 1,
+    "id": "topic.62",
+    "topicId": 62,
+    "scope": "topic",
+    "status": "review",
+    "revision": 1,
+    "title": "Funnel Analysis",
+    "objectives": [
+      {
+        "id": "funnel.concept",
+        "text": "Tính mẫu số và hiểu thời gian hành trình."
+      },
+      {
+        "id": "funnel.tool",
+        "text": "Tìm bước đầu và tổng hợp theo device."
+      },
+      {
+        "id": "funnel.bug",
+        "text": "Bảo toàn grain user và horizon."
+      },
+      {
+        "id": "funnel.practice",
+        "text": "Kiểm strict sequence, horizon và visit device."
+      }
+    ],
+    "sourceRefs": [
+      {
+        "section": "objective",
+        "itemIndex": 0
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 0
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 1
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 2
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 3
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 4
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 5
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 0
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 0
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 0
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 1
+      },
+      {
+        "section": "doneCriteria",
+        "itemIndex": 0
+      }
+    ],
+    "sources": [
+      "funnel.source1"
+    ],
+    "game": {
+      "type": "CODE_REFACTOR_LAB",
+      "language": "sql",
+      "mode": "runtime",
+      "starterRef": "funnel.audit.0",
+      "allowedCommandIds": [
+        "run",
+        "submit"
+      ]
+    },
+    "challenges": [
+      {
+        "id": "funnel.concept",
+        "pillar": "essence",
+        "required": true,
+        "prompt": "Đọc step conversion và overall conversion",
+        "variantSetId": "funnel.concept.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "funnel.concept.fixtures"
+        },
+        "hints": [
+          "Đọc tình huống.",
+          "Xác định điều cần kiểm.",
+          "Đối chiếu với ví dụ trong Khám phá."
+        ]
+      },
+      {
+        "id": "funnel.tool",
+        "pillar": "tooling",
+        "required": true,
+        "prompt": "Ghép CTE, window và groupby",
+        "variantSetId": "funnel.tool.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "funnel.tool.fixtures"
+        },
+        "hints": [
+          "Đọc tình huống.",
+          "Xác định điều cần kiểm.",
+          "Đối chiếu với ví dụ trong Khám phá."
+        ]
+      },
+      {
+        "id": "funnel.bug",
+        "pillar": "pitfall",
+        "required": true,
+        "prompt": "Sửa event đếm lặp và ngoài cửa sổ",
+        "variantSetId": "funnel.bug.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "funnel.bug.fixtures"
+        },
+        "hints": [
+          "Đọc tình huống.",
+          "Xác định điều cần kiểm.",
+          "Đối chiếu với ví dụ trong Khám phá."
+        ]
+      },
+      {
+        "id": "funnel.practice",
+        "pillar": "practice",
+        "required": true,
+        "prompt": "Truy vấn funnel năm bước theo device",
+        "variantSetId": "funnel.practice.variants",
+        "validator": {
+          "id": "runtime.code",
+          "version": 1,
+          "fixtureRef": "funnel.practice.fixtures"
+        },
+        "hints": [
+          "Đọc tên cột và hợp đồng đầu ra.",
+          "Chạy thử với fixture đang mở.",
+          "Kiểm trường hợp biên trước khi nộp."
+        ]
+      }
+    ],
+    "coverage": [
+      {
+        "section": "objective",
+        "itemIndex": 0,
+        "competencyId": "funnel.practice",
+        "challengeIds": [
+          "funnel.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 0,
+        "competencyId": "funnel.concept",
+        "challengeIds": [
+          "funnel.concept",
+          "funnel.tool",
+          "funnel.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 1,
+        "competencyId": "funnel.concept",
+        "challengeIds": [
+          "funnel.concept",
+          "funnel.bug",
+          "funnel.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 2,
+        "competencyId": "funnel.concept",
+        "challengeIds": [
+          "funnel.concept"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 3,
+        "competencyId": "funnel.concept",
+        "challengeIds": [
+          "funnel.concept",
+          "funnel.tool"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 4,
+        "competencyId": "funnel.bug",
+        "challengeIds": [
+          "funnel.bug",
+          "funnel.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 5,
+        "competencyId": "funnel.concept",
+        "challengeIds": [
+          "funnel.concept",
+          "funnel.practice"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 0,
+        "competencyId": "funnel.tool",
+        "challengeIds": [
+          "funnel.tool",
+          "funnel.practice"
+        ]
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 0,
+        "competencyId": "funnel.practice",
+        "challengeIds": [
+          "funnel.practice"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 0,
+        "competencyId": "funnel.bug",
+        "challengeIds": [
+          "funnel.bug",
+          "funnel.practice"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 1,
+        "competencyId": "funnel.bug",
+        "challengeIds": [
+          "funnel.bug",
+          "funnel.practice"
+        ]
+      },
+      {
+        "section": "doneCriteria",
+        "itemIndex": 0,
+        "competencyId": "funnel.practice",
+        "challengeIds": [
+          "funnel.practice"
+        ]
+      }
+    ],
+    "passPolicy": {
+      "requiredPillars": [
+        "essence",
+        "tooling",
+        "pitfall",
+        "practice"
+      ]
+    }
+  },
+  "labs": [
+    {
+      "kind": "decision",
+      "id": "funnel.audit.0",
+      "title": "Đọc drop-off từng bước",
+      "description": "Chiếc funnel thử theo user, theo thứ tự và phân theo device của visit đầu.",
+      "stages": [
+        {
+          "id": "window",
+          "label": "Quy tắc thời gian",
+          "options": [
+            {
+              "id": "a",
+              "label": "Chỉ bước sau thực hiện sau bước trước, trong 7 ngày",
+              "note": "Strict funnel có sequence và horizon rõ."
+            },
+            {
+              "id": "b",
+              "label": "Bước nào cũng được nếu cùng tuần",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "dedup",
+          "label": "Customer mua hai lần",
+          "options": [
+            {
+              "id": "a",
+              "label": "Đếm hai purchase events trong user funnel",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "b",
+              "label": "Đếm một user đạt purchase",
+              "note": "Grain là khách hàng."
+            }
+          ]
+        },
+        {
+          "id": "drop",
+          "label": "Khoanh bước rớt nhiều",
+          "options": [
+            {
+              "id": "a",
+              "label": "Tính 1 − bước sau/bước trước theo device",
+              "note": "Step conversion dùng số người đủ điều kiện ở bước trước."
+            },
+            {
+              "id": "b",
+              "label": "Chỉ nhìn purchase gộp mọi nhóm",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "kind": "table",
+        "columns": [
+          "Device",
+          "Visit",
+          "Product",
+          "Cart",
+          "Checkout",
+          "Purchase"
+        ],
+        "rows": [
+          [
+            "mobile",
+            120,
+            100,
+            70,
+            68,
+            45
+          ],
+          [
+            "web",
+            80,
+            60,
+            32,
+            26,
+            22
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "decision",
+      "id": "funnel.audit.1",
+      "title": "Đọc drop-off từng bước",
+      "description": "Chiếc funnel thử theo user, theo thứ tự và phân theo device của visit đầu.",
+      "stages": [
+        {
+          "id": "window",
+          "label": "Quy tắc thời gian",
+          "options": [
+            {
+              "id": "a",
+              "label": "Chỉ bước sau thực hiện sau bước trước, trong 7 ngày",
+              "note": "Strict funnel có sequence và horizon rõ."
+            },
+            {
+              "id": "b",
+              "label": "Bước nào cũng được nếu cùng tuần",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "dedup",
+          "label": "Customer mua hai lần",
+          "options": [
+            {
+              "id": "a",
+              "label": "Đếm hai purchase events trong user funnel",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "b",
+              "label": "Đếm một user đạt purchase",
+              "note": "Grain là khách hàng."
+            }
+          ]
+        },
+        {
+          "id": "drop",
+          "label": "Khoanh bước rớt nhiều",
+          "options": [
+            {
+              "id": "a",
+              "label": "Tính 1 − bước sau/bước trước theo device",
+              "note": "Step conversion dùng số người đủ điều kiện ở bước trước."
+            },
+            {
+              "id": "b",
+              "label": "Chỉ nhìn purchase gộp mọi nhóm",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "kind": "table",
+        "columns": [
+          "Device",
+          "Visit",
+          "Product",
+          "Cart",
+          "Checkout",
+          "Purchase"
+        ],
+        "rows": [
+          [
+            "mobile",
+            120,
+            90,
+            50,
+            45,
+            30
+          ],
+          [
+            "web",
+            80,
+            48,
+            43,
+            31,
+            17
+          ]
+        ]
+      }
+    }
+  ],
+  "guide": {
+    "intro": "Funnel theo người dùng cần bước tuần tự, mốc thời gian và mẫu số đúng. Chạy SQLite qua năm bước rồi so drop-off theo thiết bị.",
+    "next": "Đọc bảng hành trình, sau đó dựng funnel thực thi trên ca có event trùng hoặc đến sai thứ tự.",
+    "methods": [
+      {
+        "label": "Thứ tự và đối tượng đủ điều kiện",
+        "description": "Strict funnel yêu cầu sự kiện theo trình tự và điều kiện thời gian. Loose funnel có thể cho bỏ bước theo định nghĩa. Chốt một user duy nhất và device ở mốc bắt đầu."
+      },
+      {
+        "label": "Hai kiểu conversion",
+        "description": "Step conversion chia số tới bước sau cho bước trước. Overall chia purchase cho visit. Dùng cùng mốc và cửa sổ qua các nhóm."
+      },
+      {
+        "label": "Xây chuỗi trên bảng event",
+        "description": "Chọn first visit bằng ROW_NUMBER. CTE theo bước cho phép join event hợp lệ sớm nhất với trạng thái bước trước. So drop-off theo lát và giữ mẫu số."
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "funnel.source1",
+      "publisher": "SQLite",
+      "title": "Window Functions",
+      "url": "https://www.sqlite.org/windowfunctions.html",
+      "purpose": "Đối chiếu row_number và ordering.",
+      "versionScope": "Tài liệu tham chiếu",
+      "retrievedOn": "2026-11-26",
+      "topicIds": [
+        62
+      ],
+      "licenseStatus": "reference_link_only_no_copied_assets",
+      "attribution": "SQLite",
+      "notes": "Đọc sâu tùy chọn."
+    }
+  ],
+  "variantSets": [
+    {
+      "id": "funnel.concept.variants",
+      "fixtureRef": "funnel.concept.fixtures",
+      "variants": [
+        {
+          "id": "funnel.concept.a",
+          "context": "Visit 100, cart 48, checkout 24, purchase 12.",
+          "solution": "Checkout/cart là 50%. Overall purchase/visit là 12%. Device dùng mốc đã chốt.",
+          "fields": [
+            {
+              "kind": "number",
+              "id": "conversion",
+              "label": "Step conversion cart → checkout (dạng tỷ lệ)",
+              "expected": 0.5,
+              "tolerance": 0,
+              "feedback": "24/48."
+            },
+            {
+              "kind": "choice",
+              "id": "overall",
+              "label": "Mẫu số overall purchase",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Checkout events"
+                },
+                {
+                  "id": "correct",
+                  "label": "Visit users"
+                }
+              ],
+              "feedback": "Overall đo tới cuối từ điểm đầu."
+            }
+          ]
+        },
+        {
+          "id": "funnel.concept.b",
+          "context": "User visit ở web rồi checkout mobile.",
+          "solution": "Checkout/cart là 50%. Overall purchase/visit là 12%. Device dùng mốc đã chốt.",
+          "fields": [
+            {
+              "kind": "number",
+              "id": "conversion",
+              "label": "Step conversion cart → checkout (dạng tỷ lệ)",
+              "expected": 0.5,
+              "tolerance": 0,
+              "feedback": "24/48."
+            },
+            {
+              "kind": "choice",
+              "id": "overall",
+              "label": "Mẫu số overall purchase",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Visit users"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Checkout events"
+                }
+              ],
+              "feedback": "Overall đo tới cuối từ điểm đầu."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "funnel.tool.variants",
+      "fixtureRef": "funnel.tool.fixtures",
+      "variants": [
+        {
+          "id": "funnel.tool.a",
+          "context": "Cần visit đầu của một user.",
+          "solution": "ROW_NUMBER chọn bản ghi đầu theo user. CTE nối bước. groupby/pivot tạo bảng segment.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "anchor",
+              "label": "Chọn visit đầu mỗi user",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "ROW_NUMBER theo customer và time"
+                },
+                {
+                  "id": "wrong",
+                  "label": "MAX toàn bộ timestamp"
+                }
+              ],
+              "feedback": "Window tách khách trước khi chọn mốc."
+            },
+            {
+              "kind": "choice",
+              "id": "order",
+              "label": "Giữ bước t sau bước trước",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Đếm có event trong toàn tháng"
+                },
+                {
+                  "id": "correct",
+                  "label": "JOIN với điều kiện time > time bước trước"
+                }
+              ],
+              "feedback": "Điều kiện của strict funnel là thứ tự."
+            }
+          ]
+        },
+        {
+          "id": "funnel.tool.b",
+          "context": "Cần gộp nhãn bước và thiết bị.",
+          "solution": "ROW_NUMBER chọn bản ghi đầu theo user. CTE nối bước. groupby/pivot tạo bảng segment.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "anchor",
+              "label": "Chọn visit đầu mỗi user",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "MAX toàn bộ timestamp"
+                },
+                {
+                  "id": "correct",
+                  "label": "ROW_NUMBER theo customer và time"
+                }
+              ],
+              "feedback": "Window tách khách trước khi chọn mốc."
+            },
+            {
+              "kind": "choice",
+              "id": "order",
+              "label": "Giữ bước t sau bước trước",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "JOIN với điều kiện time > time bước trước"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Đếm có event trong toàn tháng"
+                }
+              ],
+              "feedback": "Điều kiện của strict funnel là thứ tự."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "funnel.bug.variants",
+      "fixtureRef": "funnel.bug.fixtures",
+      "variants": [
+        {
+          "id": "funnel.bug.a",
+          "context": "Một khách purchase lặp lại.",
+          "solution": "Đếm duy nhất người trong một bước, loại event ngoài thứ tự.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "duplicate",
+              "label": "Hai purchase của một user",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Đếm một lần"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Đếm hai lần"
+                }
+              ],
+              "feedback": "Funnel ở grain user."
+            },
+            {
+              "kind": "choice",
+              "id": "window",
+              "label": "Cart ngoài 7 ngày",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Vẫn thêm vào vì có event"
+                },
+                {
+                  "id": "correct",
+                  "label": "Không đủ điều kiện cho bước cart"
+                }
+              ],
+              "feedback": "Window của hành trình đã cố định."
+            }
+          ]
+        },
+        {
+          "id": "funnel.bug.b",
+          "context": "Cart xảy ra trước product.",
+          "solution": "Đếm duy nhất người trong một bước, loại event ngoài thứ tự.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "duplicate",
+              "label": "Hai purchase của một user",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Đếm hai lần"
+                },
+                {
+                  "id": "correct",
+                  "label": "Đếm một lần"
+                }
+              ],
+              "feedback": "Funnel ở grain user."
+            },
+            {
+              "kind": "choice",
+              "id": "window",
+              "label": "Cart ngoài 7 ngày",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Không đủ điều kiện cho bước cart"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Vẫn thêm vào vì có event"
+                }
+              ],
+              "feedback": "Window của hành trình đã cố định."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "funnel.practice.variants",
+      "fixtureRef": "funnel.practice.fixtures",
+      "variants": [
+        {
+          "id": "funnel.practice.a",
+          "context": "Có purchase trùng và cart quá hạn.",
+          "solution": "Anchor mốc visit đầu rồi chỉ đếm bước sau hợp lệ.",
+          "fields": [],
+          "exercise": {
+            "kind": "code",
+            "lab": {
+              "kind": "code",
+              "id": "funnel.steps.0",
+              "title": "Đếm funnel theo device trên SQLite",
+              "description": "Events có event_id,customer,device,step,event_time (số ngày). Chọn visit đầu mỗi customer theo (event_time,event_id), dùng device của visit đó. Với mỗi bước product → cart → checkout → purchase, chọn event sớm nhất có thời điểm > bước trước và <= visit + 7 ngày. Mỗi người đếm một lần, kể cả đổi device. Trả device, số người đạt visit/product/cart/checkout/purchase, sắp device tăng. Dùng CTE và window.",
+              "language": "sql",
+              "starter": "-- Viết một truy vấn SELECT hoặc WITH.\n",
+              "fixtures": [
+                {
+                  "id": "case.0",
+                  "files": [],
+                  "tables": [
+                    {
+                      "name": "events",
+                      "columns": [
+                        {
+                          "name": "event_id",
+                          "type": "INTEGER"
+                        },
+                        {
+                          "name": "customer",
+                          "type": "TEXT"
+                        },
+                        {
+                          "name": "device",
+                          "type": "TEXT"
+                        },
+                        {
+                          "name": "step",
+                          "type": "TEXT"
+                        },
+                        {
+                          "name": "event_time",
+                          "type": "INTEGER"
+                        }
+                      ],
+                      "rows": [
+                        [
+                          1,
+                          "a",
+                          "mobile",
+                          "visit",
+                          1
+                        ],
+                        [
+                          2,
+                          "a",
+                          "mobile",
+                          "product",
+                          2
+                        ],
+                        [
+                          3,
+                          "a",
+                          "mobile",
+                          "cart",
+                          3
+                        ],
+                        [
+                          4,
+                          "a",
+                          "mobile",
+                          "checkout",
+                          4
+                        ],
+                        [
+                          5,
+                          "a",
+                          "mobile",
+                          "purchase",
+                          5
+                        ],
+                        [
+                          6,
+                          "a",
+                          "mobile",
+                          "purchase",
+                          6
+                        ],
+                        [
+                          7,
+                          "b",
+                          "mobile",
+                          "visit",
+                          1
+                        ],
+                        [
+                          8,
+                          "b",
+                          "mobile",
+                          "cart",
+                          2
+                        ],
+                        [
+                          9,
+                          "b",
+                          "mobile",
+                          "product",
+                          3
+                        ],
+                        [
+                          10,
+                          "b",
+                          "mobile",
+                          "purchase",
+                          4
+                        ],
+                        [
+                          11,
+                          "c",
+                          "web",
+                          "visit",
+                          1
+                        ],
+                        [
+                          12,
+                          "c",
+                          "web",
+                          "product",
+                          2
+                        ],
+                        [
+                          13,
+                          "c",
+                          "web",
+                          "cart",
+                          9
+                        ]
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "case.1",
+                  "files": [],
+                  "tables": [
+                    {
+                      "name": "events",
+                      "columns": [
+                        {
+                          "name": "event_id",
+                          "type": "INTEGER"
+                        },
+                        {
+                          "name": "customer",
+                          "type": "TEXT"
+                        },
+                        {
+                          "name": "device",
+                          "type": "TEXT"
+                        },
+                        {
+                          "name": "step",
+                          "type": "TEXT"
+                        },
+                        {
+                          "name": "event_time",
+                          "type": "INTEGER"
+                        }
+                      ],
+                      "rows": [
+                        [
+                          1,
+                          "g",
+                          "mobile",
+                          "visit",
+                          1
+                        ],
+                        [
+                          2,
+                          "g",
+                          "web",
+                          "visit",
+                          2
+                        ],
+                        [
+                          3,
+                          "g",
+                          "web",
+                          "product",
+                          2
+                        ],
+                        [
+                          4,
+                          "g",
+                          "web",
+                          "cart",
+                          3
+                        ],
+                        [
+                          5,
+                          "h",
+                          "web",
+                          "product",
+                          1
+                        ],
+                        [
+                          6,
+                          "h",
+                          "web",
+                          "purchase",
+                          2
+                        ]
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "contract": {
+                "withWindow": true,
+                "ordered": true
+              }
+            },
+            "expected": [
+              [
+                [
+                  "mobile",
+                  2,
+                  2,
+                  1,
+                  1,
+                  1
+                ],
+                [
+                  "web",
+                  1,
+                  1,
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              [
+                [
+                  "mobile",
+                  1,
+                  1,
+                  1,
+                  0,
+                  0
+                ]
+              ]
+            ],
+            "solution": "WITH ranked AS (\n  SELECT customer, device, event_time,\n         ROW_NUMBER() OVER (PARTITION BY customer ORDER BY event_time,event_id) AS position\n  FROM events WHERE step = 'visit'\n), eligible AS (\n  SELECT customer, device, event_time AS anchor FROM ranked WHERE position = 1\n), products AS (\n SELECT p.customer, p.device, p.anchor, MIN(e.event_time) AS product_time\n FROM eligible p LEFT JOIN events e ON e.customer = p.customer\n  AND e.step = 'product' AND e.event_time > p.anchor\n  AND e.event_time <= p.anchor + 7\n GROUP BY p.customer, p.device, p.anchor\n),\ncarts AS (\n SELECT p.customer, p.device, p.anchor, MIN(e.event_time) AS cart_time\n FROM products p LEFT JOIN events e ON e.customer = p.customer\n  AND e.step = 'cart' AND e.event_time > p.product_time\n  AND e.event_time <= p.anchor + 7\n GROUP BY p.customer, p.device, p.anchor\n),\ncheckouts AS (\n SELECT p.customer, p.device, p.anchor, MIN(e.event_time) AS checkout_time\n FROM carts p LEFT JOIN events e ON e.customer = p.customer\n  AND e.step = 'checkout' AND e.event_time > p.cart_time\n  AND e.event_time <= p.anchor + 7\n GROUP BY p.customer, p.device, p.anchor\n),\npurchases AS (\n SELECT p.customer, p.device, p.anchor, MIN(e.event_time) AS purchase_time\n FROM checkouts p LEFT JOIN events e ON e.customer = p.customer\n  AND e.step = 'purchase' AND e.event_time > p.checkout_time\n  AND e.event_time <= p.anchor + 7\n GROUP BY p.customer, p.device, p.anchor\n)\nSELECT eligible.device, COUNT(*) AS visit, COUNT(product_time) AS product, COUNT(cart_time) AS cart,\n       COUNT(checkout_time) AS checkout, COUNT(purchase_time) AS purchase\nFROM eligible JOIN products USING(customer) JOIN carts USING(customer)\nJOIN checkouts USING(customer) JOIN purchases USING(customer)\nGROUP BY eligible.device ORDER BY eligible.device;\n",
+            "tolerance": 1e-8,
+            "feedback": "Kiểm grain, cột và thứ tự yêu cầu. Thử trên dữ liệu có tháng trống, khóa trùng hoặc NULL."
+          }
+        },
+        {
+          "id": "funnel.practice.b",
+          "context": "Có chuyển device trong một hành trình.",
+          "solution": "Anchor mốc visit đầu rồi chỉ đếm bước sau hợp lệ.",
+          "fields": [],
+          "exercise": {
+            "kind": "code",
+            "lab": {
+              "kind": "code",
+              "id": "funnel.steps.1",
+              "title": "Đếm funnel theo device trên SQLite",
+              "description": "Events có event_id,customer,device,step,event_time (số ngày). Chọn visit đầu mỗi customer theo (event_time,event_id), dùng device của visit đó. Với mỗi bước product → cart → checkout → purchase, chọn event sớm nhất có thời điểm > bước trước và <= visit + 7 ngày. Mỗi người đếm một lần, kể cả đổi device. Trả device, số người đạt visit/product/cart/checkout/purchase, sắp device tăng. Dùng CTE và window.",
+              "language": "sql",
+              "starter": "-- Viết một truy vấn SELECT hoặc WITH.\n",
+              "fixtures": [
+                {
+                  "id": "case.0",
+                  "files": [],
+                  "tables": [
+                    {
+                      "name": "events",
+                      "columns": [
+                        {
+                          "name": "event_id",
+                          "type": "INTEGER"
+                        },
+                        {
+                          "name": "customer",
+                          "type": "TEXT"
+                        },
+                        {
+                          "name": "device",
+                          "type": "TEXT"
+                        },
+                        {
+                          "name": "step",
+                          "type": "TEXT"
+                        },
+                        {
+                          "name": "event_time",
+                          "type": "INTEGER"
+                        }
+                      ],
+                      "rows": [
+                        [
+                          1,
+                          "d",
+                          "web",
+                          "visit",
+                          1
+                        ],
+                        [
+                          2,
+                          "d",
+                          "web",
+                          "product",
+                          2
+                        ],
+                        [
+                          3,
+                          "d",
+                          "mobile",
+                          "cart",
+                          3
+                        ],
+                        [
+                          4,
+                          "d",
+                          "mobile",
+                          "checkout",
+                          4
+                        ],
+                        [
+                          5,
+                          "d",
+                          "mobile",
+                          "purchase",
+                          5
+                        ],
+                        [
+                          6,
+                          "e",
+                          "web",
+                          "visit",
+                          1
+                        ],
+                        [
+                          7,
+                          "e",
+                          "web",
+                          "product",
+                          2
+                        ],
+                        [
+                          8,
+                          "e",
+                          "web",
+                          "cart",
+                          3
+                        ],
+                        [
+                          9,
+                          "e",
+                          "web",
+                          "checkout",
+                          9
+                        ],
+                        [
+                          10,
+                          "f",
+                          "mobile",
+                          "visit",
+                          2
+                        ],
+                        [
+                          11,
+                          "f",
+                          "mobile",
+                          "product",
+                          3
+                        ],
+                        [
+                          12,
+                          "f",
+                          "mobile",
+                          "cart",
+                          4
+                        ],
+                        [
+                          13,
+                          "f",
+                          "mobile",
+                          "checkout",
+                          5
+                        ]
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "case.1",
+                  "files": [],
+                  "tables": [
+                    {
+                      "name": "events",
+                      "columns": [
+                        {
+                          "name": "event_id",
+                          "type": "INTEGER"
+                        },
+                        {
+                          "name": "customer",
+                          "type": "TEXT"
+                        },
+                        {
+                          "name": "device",
+                          "type": "TEXT"
+                        },
+                        {
+                          "name": "step",
+                          "type": "TEXT"
+                        },
+                        {
+                          "name": "event_time",
+                          "type": "INTEGER"
+                        }
+                      ],
+                      "rows": [
+                        [
+                          1,
+                          "g",
+                          "mobile",
+                          "visit",
+                          1
+                        ],
+                        [
+                          2,
+                          "g",
+                          "web",
+                          "visit",
+                          2
+                        ],
+                        [
+                          3,
+                          "g",
+                          "web",
+                          "product",
+                          2
+                        ],
+                        [
+                          4,
+                          "g",
+                          "web",
+                          "cart",
+                          3
+                        ],
+                        [
+                          5,
+                          "h",
+                          "web",
+                          "product",
+                          1
+                        ],
+                        [
+                          6,
+                          "h",
+                          "web",
+                          "purchase",
+                          2
+                        ]
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "contract": {
+                "withWindow": true,
+                "ordered": true
+              }
+            },
+            "expected": [
+              [
+                [
+                  "mobile",
+                  1,
+                  1,
+                  1,
+                  1,
+                  0
+                ],
+                [
+                  "web",
+                  2,
+                  2,
+                  2,
+                  1,
+                  1
+                ]
+              ],
+              [
+                [
+                  "mobile",
+                  1,
+                  1,
+                  1,
+                  0,
+                  0
+                ]
+              ]
+            ],
+            "solution": "WITH ranked AS (\n  SELECT customer, device, event_time,\n         ROW_NUMBER() OVER (PARTITION BY customer ORDER BY event_time,event_id) AS position\n  FROM events WHERE step = 'visit'\n), eligible AS (\n  SELECT customer, device, event_time AS anchor FROM ranked WHERE position = 1\n), products AS (\n SELECT p.customer, p.device, p.anchor, MIN(e.event_time) AS product_time\n FROM eligible p LEFT JOIN events e ON e.customer = p.customer\n  AND e.step = 'product' AND e.event_time > p.anchor\n  AND e.event_time <= p.anchor + 7\n GROUP BY p.customer, p.device, p.anchor\n),\ncarts AS (\n SELECT p.customer, p.device, p.anchor, MIN(e.event_time) AS cart_time\n FROM products p LEFT JOIN events e ON e.customer = p.customer\n  AND e.step = 'cart' AND e.event_time > p.product_time\n  AND e.event_time <= p.anchor + 7\n GROUP BY p.customer, p.device, p.anchor\n),\ncheckouts AS (\n SELECT p.customer, p.device, p.anchor, MIN(e.event_time) AS checkout_time\n FROM carts p LEFT JOIN events e ON e.customer = p.customer\n  AND e.step = 'checkout' AND e.event_time > p.cart_time\n  AND e.event_time <= p.anchor + 7\n GROUP BY p.customer, p.device, p.anchor\n),\npurchases AS (\n SELECT p.customer, p.device, p.anchor, MIN(e.event_time) AS purchase_time\n FROM checkouts p LEFT JOIN events e ON e.customer = p.customer\n  AND e.step = 'purchase' AND e.event_time > p.checkout_time\n  AND e.event_time <= p.anchor + 7\n GROUP BY p.customer, p.device, p.anchor\n)\nSELECT eligible.device, COUNT(*) AS visit, COUNT(product_time) AS product, COUNT(cart_time) AS cart,\n       COUNT(checkout_time) AS checkout, COUNT(purchase_time) AS purchase\nFROM eligible JOIN products USING(customer) JOIN carts USING(customer)\nJOIN checkouts USING(customer) JOIN purchases USING(customer)\nGROUP BY eligible.device ORDER BY eligible.device;\n",
+            "tolerance": 1e-8,
+            "feedback": "Kiểm grain, cột và thứ tự yêu cầu. Thử trên dữ liệu có tháng trống, khóa trùng hoặc NULL."
+          }
+        }
+      ]
+    }
+  ],
+  "integrity": {
+    "sha256": "ce86bbb7e968e93848bc472194887dae4c700f9bf678916fdcddb6eea02c6b70",
+    "sizeBytes": 15238
+  }
+}

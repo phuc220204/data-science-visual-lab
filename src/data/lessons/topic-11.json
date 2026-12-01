@@ -1,0 +1,1731 @@
+{
+  "lesson": {
+    "schemaVersion": 1,
+    "id": "topic.11",
+    "topicId": 11,
+    "scope": "topic",
+    "status": "review",
+    "revision": 1,
+    "title": "A/B Testing",
+    "objectives": [
+      {
+        "id": "ab.design",
+        "text": "Xác định đơn vị ngẫu nhiên hóa, mục tiêu, guardrail và giả thuyết."
+      },
+      {
+        "id": "ab.tooling",
+        "text": "Chọn công cụ cho tỷ lệ, metric liên tục và cỡ mẫu thiết kế."
+      },
+      {
+        "id": "ab.pitfall",
+        "text": "Giữ thời điểm định trước, metric và đơn vị đúng thiết kế, xem novelty và nhiều test."
+      },
+      {
+        "id": "ab.report",
+        "text": "Tính chênh tuyệt đối, lift, p-value và CI rồi so với ý nghĩa kinh doanh."
+      },
+      {
+        "id": "ab.memo",
+        "text": "Lắp hypothesis, unit, metric, MDE, duration và stopping rule thành memo."
+      }
+    ],
+    "sourceRefs": [
+      {
+        "section": "objective",
+        "itemIndex": 0
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 0
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 1
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 2
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 3
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 4
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 5
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 6
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 0
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 1
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 2
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 0
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 1
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 0
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 1
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 2
+      },
+      {
+        "section": "doneCriteria",
+        "itemIndex": 0
+      }
+    ],
+    "sources": [
+      "ab.source1",
+      "ab.source2"
+    ],
+    "game": {
+      "type": "DECISION_SCENARIO",
+      "scenarioRef": "ab.demo.0",
+      "objectiveMetricIds": [
+        "evidence"
+      ],
+      "allowMultipleSolutions": true
+    },
+    "challenges": [
+      {
+        "id": "ab.design",
+        "pillar": "essence",
+        "required": true,
+        "prompt": "Chọn đơn vị và metric trước khi chạy",
+        "variantSetId": "ab.design.variants",
+        "validator": {
+          "id": "engine.artifact",
+          "version": 1,
+          "fixtureRef": "ab.design.fixtures"
+        },
+        "hints": [
+          "Phân nhóm và phân tích cùng đơn vị.",
+          "Metric cần mẫu số và khoảng thời gian.",
+          "Guardrail theo dõi tác động phụ."
+        ]
+      },
+      {
+        "id": "ab.tooling",
+        "pillar": "tooling",
+        "required": true,
+        "prompt": "Chọn test conversion và tính power",
+        "variantSetId": "ab.tooling.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "ab.tooling.fixtures"
+        },
+        "hints": [
+          "Conversion là tỷ lệ.",
+          "MDE nhỏ đòi nhiều quan sát hơn.",
+          "Kiểm điều kiện trước khi dùng xấp xỉ z."
+        ]
+      },
+      {
+        "id": "ab.pitfall",
+        "pillar": "pitfall",
+        "required": true,
+        "prompt": "Ngăn peeking và đổi metric sau kết quả",
+        "variantSetId": "ab.pitfall.variants",
+        "validator": {
+          "id": "engine.artifact",
+          "version": 1,
+          "fixtureRef": "ab.pitfall.fixtures"
+        },
+        "hints": [
+          "Không đổi primary metric sau khi xem.",
+          "Sự kiện lặp theo user không độc lập.",
+          "Kiểm novelty theo thời gian."
+        ]
+      },
+      {
+        "id": "ab.report",
+        "pillar": "practice",
+        "required": true,
+        "prompt": "Phân tích conversion, lift và CI",
+        "variantSetId": "ab.report.variants",
+        "validator": {
+          "id": "engine.artifact",
+          "version": 1,
+          "fixtureRef": "ab.report.fixtures"
+        },
+        "hints": [
+          "Chọn mốc cuối.",
+          "Lift tính theo denominator control.",
+          "Đọc cả CI và ngưỡng kinh doanh."
+        ]
+      },
+      {
+        "id": "ab.memo",
+        "pillar": "practice",
+        "required": true,
+        "prompt": "Viết experiment memo trước khi chạy",
+        "variantSetId": "ab.memo.variants",
+        "validator": {
+          "id": "engine.artifact",
+          "version": 1,
+          "fixtureRef": "ab.memo.fixtures"
+        },
+        "hints": [
+          "Chốt trước khi xem effect.",
+          "Giữ người dùng ở một nhánh.",
+          "Tải memo rồi đối chiếu điều kiện thiếu."
+        ]
+      }
+    ],
+    "coverage": [
+      {
+        "section": "objective",
+        "itemIndex": 0,
+        "competencyId": "ab.design",
+        "challengeIds": [
+          "ab.design",
+          "ab.report",
+          "ab.memo"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 0,
+        "competencyId": "ab.design",
+        "challengeIds": [
+          "ab.design",
+          "ab.memo"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 1,
+        "competencyId": "ab.design",
+        "challengeIds": [
+          "ab.design",
+          "ab.memo"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 2,
+        "competencyId": "ab.design",
+        "challengeIds": [
+          "ab.design",
+          "ab.memo"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 3,
+        "competencyId": "ab.tooling",
+        "challengeIds": [
+          "ab.tooling",
+          "ab.report"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 4,
+        "competencyId": "ab.tooling",
+        "challengeIds": [
+          "ab.tooling",
+          "ab.memo"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 5,
+        "competencyId": "ab.report",
+        "challengeIds": [
+          "ab.report"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 6,
+        "competencyId": "ab.pitfall",
+        "challengeIds": [
+          "ab.pitfall",
+          "ab.memo"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 0,
+        "competencyId": "ab.tooling",
+        "challengeIds": [
+          "ab.tooling",
+          "ab.report"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 1,
+        "competencyId": "ab.tooling",
+        "challengeIds": [
+          "ab.tooling"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 2,
+        "competencyId": "ab.tooling",
+        "challengeIds": [
+          "ab.tooling",
+          "ab.memo"
+        ]
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 0,
+        "competencyId": "ab.report",
+        "challengeIds": [
+          "ab.report"
+        ]
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 1,
+        "competencyId": "ab.memo",
+        "challengeIds": [
+          "ab.memo"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 0,
+        "competencyId": "ab.pitfall",
+        "challengeIds": [
+          "ab.pitfall",
+          "ab.memo"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 1,
+        "competencyId": "ab.pitfall",
+        "challengeIds": [
+          "ab.pitfall"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 2,
+        "competencyId": "ab.pitfall",
+        "challengeIds": [
+          "ab.pitfall",
+          "ab.design"
+        ]
+      },
+      {
+        "section": "doneCriteria",
+        "itemIndex": 0,
+        "competencyId": "ab.design",
+        "challengeIds": [
+          "ab.design",
+          "ab.report",
+          "ab.memo"
+        ]
+      }
+    ],
+    "passPolicy": {
+      "requiredPillars": [
+        "essence",
+        "tooling",
+        "pitfall",
+        "practice"
+      ]
+    }
+  },
+  "labs": [
+    {
+      "kind": "decision",
+      "id": "ab.demo.0",
+      "title": "So hai mốc quan sát",
+      "description": "Chuyển mốc để thấy p và CI thay đổi.",
+      "stages": [
+        {
+          "id": "snapshot",
+          "label": "Mốc xem kết quả",
+          "options": [
+            {
+              "id": "early",
+              "label": "Giữa chừng",
+              "note": "Dùng để theo dõi vận hành theo kế hoạch.",
+              "effect": {
+                "kind": "snapshot",
+                "value": "early"
+              }
+            },
+            {
+              "id": "final",
+              "label": "Kết thúc định trước",
+              "note": "Dùng để báo cáo hiệu ứng và độ bất định.",
+              "effect": {
+                "kind": "snapshot",
+                "value": "final"
+              }
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "kind": "experiment",
+        "early": [
+          12,
+          160,
+          23,
+          160
+        ],
+        "final": [
+          120,
+          2000,
+          152,
+          2000
+        ]
+      }
+    }
+  ],
+  "guide": {
+    "intro": "So hai phiên bản theo conversion trên user. Lập kế hoạch trước, đọc lift cùng khoảng tin cậy và kiểm ngưỡng có ý nghĩa kinh doanh.",
+    "next": "So bản chụp giữa chừng với kết quả cuối và xét vì sao mốc được định trước.",
+    "methods": [
+      {
+        "label": "Chốt thiết kế trước",
+        "description": "Xác định đơn vị user, primary metric, guardrail, MDE và quy tắc dừng trước khi chia nhánh."
+      },
+      {
+        "label": "Đọc hai loại chênh lệch",
+        "description": "Điểm phần trăm là chênh tuyệt đối. Lift chia chênh đó cho conversion của control."
+      },
+      {
+        "label": "Đưa ra quyết định có caveat",
+        "description": "Đọc CI, tác động kinh doanh, novelty và nhiều phép so sánh trước khi triển khai."
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "ab.source1",
+      "publisher": "SciPy",
+      "title": "Statistical functions",
+      "url": "https://docs.scipy.org/doc/scipy/reference/stats.html",
+      "purpose": "Phân phối, phép kiểm định và hệ số tương quan.",
+      "versionScope": "Tài liệu tham chiếu",
+      "retrievedOn": "2026-11-26",
+      "topicIds": [
+        11
+      ],
+      "licenseStatus": "reference_link_only_no_copied_assets",
+      "attribution": "SciPy",
+      "notes": "Đọc sâu tùy chọn."
+    },
+    {
+      "id": "ab.source2",
+      "publisher": "statsmodels",
+      "title": "proportions_ztest",
+      "url": "https://www.statsmodels.org/stable/generated/statsmodels.stats.proportion.proportions_ztest.html",
+      "purpose": "Kiểm định tỷ lệ và điều kiện xấp xỉ.",
+      "versionScope": "Tài liệu tham chiếu",
+      "retrievedOn": "2026-11-26",
+      "topicIds": [
+        11
+      ],
+      "licenseStatus": "reference_link_only_no_copied_assets",
+      "attribution": "statsmodels",
+      "notes": "Đọc sâu tùy chọn."
+    }
+  ],
+  "variantSets": [
+    {
+      "id": "ab.design.variants",
+      "fixtureRef": "ab.design.fixtures",
+      "variants": [
+        {
+          "id": "ab.design.a",
+          "context": "Bạn định so checkout theo user.",
+          "solution": "Randomize user ổn định. Tính conversion trên user được gán, theo dõi tỷ lệ hoàn tiền.",
+          "fields": [],
+          "exercise": {
+            "kind": "decision",
+            "lab": {
+              "kind": "decision",
+              "id": "ab.design.0",
+              "title": "Thiết kế hai nhánh",
+              "description": "Đặt mục tiêu, đại lượng và guardrail.",
+              "stages": [
+                {
+                  "id": "h0",
+                  "label": "Giả thuyết",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "H0: conversion theo user bằng nhau giữa hai nhánh",
+                      "note": "Định trước đại lượng so sánh."
+                    },
+                    {
+                      "id": "b",
+                      "label": "H0: nhánh thử chắc chắn tăng",
+                      "note": "H0 thường là không khác biệt."
+                    }
+                  ]
+                },
+                {
+                  "id": "unit",
+                  "label": "Đơn vị ngẫu nhiên hóa và phân tích",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "Từng lượt click độc lập",
+                      "note": "Event cùng người có phụ thuộc."
+                    },
+                    {
+                      "id": "b",
+                      "label": "User ổn định trong một nhánh",
+                      "note": "Gộp theo user khi randomize theo user."
+                    }
+                  ]
+                },
+                {
+                  "id": "primary",
+                  "label": "Metric chính",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "User có đơn / user được gán nhánh",
+                      "note": "Mẫu số gắn với đơn vị ngẫu nhiên hóa."
+                    },
+                    {
+                      "id": "b",
+                      "label": "Số đơn thô không có mẫu số",
+                      "note": "Traffic hai nhóm có thể khác."
+                    }
+                  ]
+                },
+                {
+                  "id": "guardrail",
+                  "label": "Guardrail",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "Không cần kiểm tác động phụ",
+                      "note": "Conversion cao có thể kèm nhiều hoàn tiền."
+                    },
+                    {
+                      "id": "b",
+                      "label": "Tỷ lệ hoàn tiền theo nhóm",
+                      "note": "Hoàn tiền phản ánh chất lượng chuyển đổi."
+                    }
+                  ]
+                }
+              ],
+              "analysis": {
+                "kind": "experiment",
+                "early": [
+                  12,
+                  160,
+                  23,
+                  160
+                ],
+                "final": [
+                  120,
+                  2000,
+                  152,
+                  2000
+                ]
+              }
+            },
+            "accepted": {
+              "h0": [
+                "a"
+              ],
+              "unit": [
+                "b"
+              ],
+              "primary": [
+                "a"
+              ],
+              "guardrail": [
+                "b"
+              ]
+            },
+            "solution": {
+              "kind": "decision",
+              "choices": {
+                "h0": "a",
+                "unit": "b",
+                "primary": "a",
+                "guardrail": "b"
+              }
+            },
+            "feedback": "So sánh từng lựa chọn với câu hỏi, bảng số liệu và điều kiện của tình huống."
+          }
+        },
+        {
+          "id": "ab.design.b",
+          "context": "Bạn định so checkout theo user.",
+          "solution": "Randomize user ổn định. Tính conversion trên user được gán, theo dõi tỷ lệ hoàn tiền.",
+          "fields": [],
+          "exercise": {
+            "kind": "decision",
+            "lab": {
+              "kind": "decision",
+              "id": "ab.design.1",
+              "title": "Thiết kế hai nhánh",
+              "description": "Đặt mục tiêu, đại lượng và guardrail.",
+              "stages": [
+                {
+                  "id": "h0",
+                  "label": "Giả thuyết",
+                  "options": [
+                    {
+                      "id": "b",
+                      "label": "H0: conversion theo user bằng nhau giữa hai nhánh",
+                      "note": "Định trước đại lượng so sánh."
+                    },
+                    {
+                      "id": "a",
+                      "label": "H0: nhánh thử chắc chắn tăng",
+                      "note": "H0 thường là không khác biệt."
+                    }
+                  ]
+                },
+                {
+                  "id": "unit",
+                  "label": "Đơn vị ngẫu nhiên hóa và phân tích",
+                  "options": [
+                    {
+                      "id": "b",
+                      "label": "Từng lượt click độc lập",
+                      "note": "Event cùng người có phụ thuộc."
+                    },
+                    {
+                      "id": "a",
+                      "label": "User ổn định trong một nhánh",
+                      "note": "Gộp theo user khi randomize theo user."
+                    }
+                  ]
+                },
+                {
+                  "id": "primary",
+                  "label": "Metric chính",
+                  "options": [
+                    {
+                      "id": "b",
+                      "label": "User có đơn / user được gán nhánh",
+                      "note": "Mẫu số gắn với đơn vị ngẫu nhiên hóa."
+                    },
+                    {
+                      "id": "a",
+                      "label": "Số đơn thô không có mẫu số",
+                      "note": "Traffic hai nhóm có thể khác."
+                    }
+                  ]
+                },
+                {
+                  "id": "guardrail",
+                  "label": "Guardrail",
+                  "options": [
+                    {
+                      "id": "b",
+                      "label": "Không cần kiểm tác động phụ",
+                      "note": "Conversion cao có thể kèm nhiều hoàn tiền."
+                    },
+                    {
+                      "id": "a",
+                      "label": "Tỷ lệ hoàn tiền theo nhóm",
+                      "note": "Hoàn tiền phản ánh chất lượng chuyển đổi."
+                    }
+                  ]
+                }
+              ],
+              "analysis": {
+                "kind": "experiment",
+                "early": [
+                  9,
+                  140,
+                  20,
+                  140
+                ],
+                "final": [
+                  210,
+                  3000,
+                  255,
+                  3000
+                ]
+              }
+            },
+            "accepted": {
+              "h0": [
+                "b"
+              ],
+              "unit": [
+                "a"
+              ],
+              "primary": [
+                "b"
+              ],
+              "guardrail": [
+                "a"
+              ]
+            },
+            "solution": {
+              "kind": "decision",
+              "choices": {
+                "h0": "b",
+                "unit": "a",
+                "primary": "b",
+                "guardrail": "a"
+              }
+            },
+            "feedback": "So sánh từng lựa chọn với câu hỏi, bảng số liệu và điều kiện của tình huống."
+          }
+        }
+      ]
+    },
+    {
+      "id": "ab.tooling.variants",
+      "fixtureRef": "ab.tooling.fixtures",
+      "variants": [
+        {
+          "id": "ab.tooling.a",
+          "context": "Mẫu đủ lớn và điểm đếm nhóm không quá hiếm. Map công cụ theo loại outcome.",
+          "solution": "Dùng z-test hai tỷ lệ và báo CI. Với metric liên tục dùng test theo thiết kế. Tính power từ alpha, baseline, MDE, sample size.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "binary",
+              "label": "Tỷ lệ user chuyển đổi",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "proportions_ztest()"
+                },
+                {
+                  "id": "wrong",
+                  "label": "ttest_rel() cho user độc lập"
+                }
+              ],
+              "feedback": "So chênh hai tỷ lệ theo điều kiện."
+            },
+            {
+              "kind": "choice",
+              "id": "continuous",
+              "label": "Mean giá trị đơn theo nhóm độc lập",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "proportions_ztest() trên tổng GBP"
+                },
+                {
+                  "id": "correct",
+                  "label": "ttest_ind() khi giả định phù hợp"
+                }
+              ],
+              "feedback": "Đại lượng là số liên tục."
+            },
+            {
+              "kind": "choice",
+              "id": "power",
+              "label": "MDE nhỏ hơn với alpha, power giữ nguyên",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Cần cỡ mẫu lớn hơn"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Cỡ mẫu giảm"
+                }
+              ],
+              "feedback": "Hiệu ứng nhỏ khó nhận thấy hơn."
+            }
+          ]
+        },
+        {
+          "id": "ab.tooling.b",
+          "context": "Mẫu đủ lớn và điểm đếm nhóm không quá hiếm. Map công cụ theo loại outcome.",
+          "solution": "Dùng z-test hai tỷ lệ và báo CI. Với metric liên tục dùng test theo thiết kế. Tính power từ alpha, baseline, MDE, sample size.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "binary",
+              "label": "Tỷ lệ user chuyển đổi",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "ttest_rel() cho user độc lập"
+                },
+                {
+                  "id": "correct",
+                  "label": "proportions_ztest()"
+                }
+              ],
+              "feedback": "So chênh hai tỷ lệ theo điều kiện."
+            },
+            {
+              "kind": "choice",
+              "id": "continuous",
+              "label": "Mean giá trị đơn theo nhóm độc lập",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "ttest_ind() khi giả định phù hợp"
+                },
+                {
+                  "id": "wrong",
+                  "label": "proportions_ztest() trên tổng GBP"
+                }
+              ],
+              "feedback": "Đại lượng là số liên tục."
+            },
+            {
+              "kind": "choice",
+              "id": "power",
+              "label": "MDE nhỏ hơn với alpha, power giữ nguyên",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Cỡ mẫu giảm"
+                },
+                {
+                  "id": "correct",
+                  "label": "Cần cỡ mẫu lớn hơn"
+                }
+              ],
+              "feedback": "Hiệu ứng nhỏ khó nhận thấy hơn."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ab.pitfall.variants",
+      "fixtureRef": "ab.pitfall.fixtures",
+      "variants": [
+        {
+          "id": "ab.pitfall.a",
+          "context": "Nhánh thử có p thấp giữa chừng và tăng ở những ngày đầu.",
+          "solution": "Giữ mốc dừng đã định, không đổi outcome, đánh giá novelty và phụ thuộc ở cấp user.",
+          "fields": [],
+          "exercise": {
+            "kind": "decision",
+            "lab": {
+              "kind": "decision",
+              "id": "ab.pitfall.0",
+              "title": "Chọn quyết định phù hợp sau khi nhìn giữa kỳ",
+              "description": "Chọn và xem mức conversion thay đổi.",
+              "stages": [
+                {
+                  "id": "snapshot",
+                  "label": "Mốc xem kết quả",
+                  "options": [
+                    {
+                      "id": "early",
+                      "label": "Giữa chừng",
+                      "note": "Dùng để theo dõi vận hành theo kế hoạch.",
+                      "effect": {
+                        "kind": "snapshot",
+                        "value": "early"
+                      }
+                    },
+                    {
+                      "id": "final",
+                      "label": "Kết thúc định trước",
+                      "note": "Dùng để báo cáo hiệu ứng và độ bất định.",
+                      "effect": {
+                        "kind": "snapshot",
+                        "value": "final"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "metric",
+                  "label": "Metric sau khi xem dữ liệu",
+                  "options": [
+                    {
+                      "id": "b",
+                      "label": "Đổi primary sang metric có p thấp nhất",
+                      "note": "Chọn theo p làm tăng false positives."
+                    },
+                    {
+                      "id": "a",
+                      "label": "Giữ primary đã định, phân tích thêm là khám phá",
+                      "note": "Báo riêng phân tích khám phá."
+                    }
+                  ]
+                },
+                {
+                  "id": "events",
+                  "label": "User thực hiện nhiều event",
+                  "options": [
+                    {
+                      "id": "b",
+                      "label": "Tổng hợp theo user",
+                      "note": "Thiết kế dựa theo user."
+                    },
+                    {
+                      "id": "a",
+                      "label": "Coi từng event độc lập",
+                      "note": "Phụ thuộc làm SE bị đánh giá thấp."
+                    }
+                  ]
+                },
+                {
+                  "id": "novelty",
+                  "label": "Hiệu ứng tập trung ngày đầu",
+                  "options": [
+                    {
+                      "id": "b",
+                      "label": "Ngoại suy ngay cho hiệu ứng lâu dài",
+                      "note": "Cần đánh giá bền vững."
+                    },
+                    {
+                      "id": "a",
+                      "label": "Kiểm chu kỳ đủ dài và báo novelty",
+                      "note": "Hiệu ứng có thể giảm theo thời gian."
+                    }
+                  ]
+                }
+              ],
+              "analysis": {
+                "kind": "experiment",
+                "early": [
+                  12,
+                  160,
+                  23,
+                  160
+                ],
+                "final": [
+                  120,
+                  2000,
+                  152,
+                  2000
+                ]
+              }
+            },
+            "accepted": {
+              "snapshot": [
+                "final"
+              ],
+              "metric": [
+                "a"
+              ],
+              "events": [
+                "b"
+              ],
+              "novelty": [
+                "a"
+              ]
+            },
+            "solution": {
+              "kind": "decision",
+              "choices": {
+                "snapshot": "final",
+                "metric": "a",
+                "events": "b",
+                "novelty": "a"
+              }
+            },
+            "feedback": "So sánh từng lựa chọn với câu hỏi, bảng số liệu và điều kiện của tình huống."
+          }
+        },
+        {
+          "id": "ab.pitfall.b",
+          "context": "Nhánh thử có p thấp giữa chừng và tăng ở những ngày đầu.",
+          "solution": "Giữ mốc dừng đã định, không đổi outcome, đánh giá novelty và phụ thuộc ở cấp user.",
+          "fields": [],
+          "exercise": {
+            "kind": "decision",
+            "lab": {
+              "kind": "decision",
+              "id": "ab.pitfall.1",
+              "title": "Chọn quyết định phù hợp sau khi nhìn giữa kỳ",
+              "description": "Chọn và xem mức conversion thay đổi.",
+              "stages": [
+                {
+                  "id": "snapshot",
+                  "label": "Mốc xem kết quả",
+                  "options": [
+                    {
+                      "id": "early",
+                      "label": "Giữa chừng",
+                      "note": "Dùng để theo dõi vận hành theo kế hoạch.",
+                      "effect": {
+                        "kind": "snapshot",
+                        "value": "early"
+                      }
+                    },
+                    {
+                      "id": "final",
+                      "label": "Kết thúc định trước",
+                      "note": "Dùng để báo cáo hiệu ứng và độ bất định.",
+                      "effect": {
+                        "kind": "snapshot",
+                        "value": "final"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "metric",
+                  "label": "Metric sau khi xem dữ liệu",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "Đổi primary sang metric có p thấp nhất",
+                      "note": "Chọn theo p làm tăng false positives."
+                    },
+                    {
+                      "id": "b",
+                      "label": "Giữ primary đã định, phân tích thêm là khám phá",
+                      "note": "Báo riêng phân tích khám phá."
+                    }
+                  ]
+                },
+                {
+                  "id": "events",
+                  "label": "User thực hiện nhiều event",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "Tổng hợp theo user",
+                      "note": "Thiết kế dựa theo user."
+                    },
+                    {
+                      "id": "b",
+                      "label": "Coi từng event độc lập",
+                      "note": "Phụ thuộc làm SE bị đánh giá thấp."
+                    }
+                  ]
+                },
+                {
+                  "id": "novelty",
+                  "label": "Hiệu ứng tập trung ngày đầu",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "Ngoại suy ngay cho hiệu ứng lâu dài",
+                      "note": "Cần đánh giá bền vững."
+                    },
+                    {
+                      "id": "b",
+                      "label": "Kiểm chu kỳ đủ dài và báo novelty",
+                      "note": "Hiệu ứng có thể giảm theo thời gian."
+                    }
+                  ]
+                }
+              ],
+              "analysis": {
+                "kind": "experiment",
+                "early": [
+                  9,
+                  140,
+                  20,
+                  140
+                ],
+                "final": [
+                  210,
+                  3000,
+                  255,
+                  3000
+                ]
+              }
+            },
+            "accepted": {
+              "snapshot": [
+                "final"
+              ],
+              "metric": [
+                "b"
+              ],
+              "events": [
+                "a"
+              ],
+              "novelty": [
+                "b"
+              ]
+            },
+            "solution": {
+              "kind": "decision",
+              "choices": {
+                "snapshot": "final",
+                "metric": "b",
+                "events": "a",
+                "novelty": "b"
+              }
+            },
+            "feedback": "So sánh từng lựa chọn với câu hỏi, bảng số liệu và điều kiện của tình huống."
+          }
+        }
+      ]
+    },
+    {
+      "id": "ab.report.variants",
+      "fixtureRef": "ab.report.fixtures",
+      "variants": [
+        {
+          "id": "ab.report.a",
+          "context": "Dữ liệu đủ cho xấp xỉ z. Mức hữu ích định trước 2 điểm phần trăm.",
+          "solution": "Chênh ước lượng dương, CI còn rộng và điểm ước lượng thấp hơn MDE đề ra. Kiểm thêm guardrail trước khi rollout.",
+          "fields": [
+            {
+              "kind": "number",
+              "id": "diff",
+              "label": "Chênh (điểm %)",
+              "expected": 1.6,
+              "tolerance": 0.01,
+              "feedback": "Lấy hiệu hai conversion rồi nhân 100."
+            },
+            {
+              "kind": "number",
+              "id": "lift",
+              "label": "Lift tương đối (%)",
+              "expected": 26.6667,
+              "tolerance": 0.02,
+              "feedback": "Chia chênh tuyệt đối cho conversion control."
+            },
+            {
+              "kind": "number",
+              "id": "p",
+              "label": "p-value hai phía",
+              "expected": 0.04445,
+              "tolerance": 0.001,
+              "feedback": "Dùng z-test với proportion gộp."
+            },
+            {
+              "kind": "number",
+              "id": "lower",
+              "label": "Cận dưới CI (điểm %)",
+              "expected": 0.0374,
+              "tolerance": 0.015,
+              "feedback": "Đọc thang điểm phần trăm."
+            },
+            {
+              "kind": "number",
+              "id": "upper",
+              "label": "Cận trên CI (điểm %)",
+              "expected": 3.171,
+              "tolerance": 0.015,
+              "feedback": "CI Newcombe cho chênh tuyệt đối."
+            }
+          ],
+          "exercise": {
+            "kind": "decision",
+            "lab": {
+              "kind": "decision",
+              "id": "ab.report.0",
+              "title": "Lập báo cáo kết quả thử nghiệm",
+              "description": "Báo hiệu ứng, uncertainty và giá trị kinh doanh.",
+              "stages": [
+                {
+                  "id": "snapshot",
+                  "label": "Mốc xem kết quả",
+                  "options": [
+                    {
+                      "id": "early",
+                      "label": "Giữa chừng",
+                      "note": "Dùng để theo dõi vận hành theo kế hoạch.",
+                      "effect": {
+                        "kind": "snapshot",
+                        "value": "early"
+                      }
+                    },
+                    {
+                      "id": "final",
+                      "label": "Kết thúc định trước",
+                      "note": "Dùng để báo cáo hiệu ứng và độ bất định.",
+                      "effect": {
+                        "kind": "snapshot",
+                        "value": "final"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "impact",
+                  "label": "Quyết định triển khai",
+                  "options": [
+                    {
+                      "id": "b",
+                      "label": "Mở rộng ngay nếu p < 0,05",
+                      "note": "Một ngưỡng p không đủ cho quyết định."
+                    },
+                    {
+                      "id": "a",
+                      "label": "Đối chiếu MDE, guardrail và caveat trước khi mở rộng",
+                      "note": "Ý nghĩa thống kê tách khỏi giá trị thực tế."
+                    }
+                  ]
+                }
+              ],
+              "analysis": {
+                "kind": "experiment",
+                "early": [
+                  12,
+                  160,
+                  23,
+                  160
+                ],
+                "final": [
+                  120,
+                  2000,
+                  152,
+                  2000
+                ]
+              },
+              "exportTitle": "Báo cáo A/B conversion"
+            },
+            "accepted": {
+              "snapshot": [
+                "final"
+              ],
+              "impact": [
+                "a"
+              ]
+            },
+            "solution": {
+              "kind": "decision",
+              "choices": {
+                "snapshot": "final",
+                "impact": "a"
+              }
+            },
+            "feedback": "So sánh từng lựa chọn với câu hỏi, bảng số liệu và điều kiện của tình huống."
+          }
+        },
+        {
+          "id": "ab.report.b",
+          "context": "Dữ liệu đủ cho xấp xỉ z. Mức hữu ích định trước 2,5 điểm phần trăm.",
+          "solution": "Chênh ước lượng dương, CI còn rộng và điểm ước lượng thấp hơn MDE đề ra. Kiểm thêm guardrail trước khi rollout.",
+          "fields": [
+            {
+              "kind": "number",
+              "id": "diff",
+              "label": "Chênh (điểm %)",
+              "expected": 1.5,
+              "tolerance": 0.01,
+              "feedback": "Lấy hiệu hai conversion rồi nhân 100."
+            },
+            {
+              "kind": "number",
+              "id": "lift",
+              "label": "Lift tương đối (%)",
+              "expected": 21.4286,
+              "tolerance": 0.02,
+              "feedback": "Chia chênh tuyệt đối cho conversion control."
+            },
+            {
+              "kind": "number",
+              "id": "p",
+              "label": "p-value hai phía",
+              "expected": 0.0298,
+              "tolerance": 0.001,
+              "feedback": "Dùng z-test với proportion gộp."
+            },
+            {
+              "kind": "number",
+              "id": "lower",
+              "label": "Cận dưới CI (điểm %)",
+              "expected": 0.146,
+              "tolerance": 0.015,
+              "feedback": "Đọc thang điểm phần trăm."
+            },
+            {
+              "kind": "number",
+              "id": "upper",
+              "label": "Cận trên CI (điểm %)",
+              "expected": 2.8581,
+              "tolerance": 0.015,
+              "feedback": "CI Newcombe cho chênh tuyệt đối."
+            }
+          ],
+          "exercise": {
+            "kind": "decision",
+            "lab": {
+              "kind": "decision",
+              "id": "ab.report.1",
+              "title": "Lập báo cáo kết quả thử nghiệm",
+              "description": "Báo hiệu ứng, uncertainty và giá trị kinh doanh.",
+              "stages": [
+                {
+                  "id": "snapshot",
+                  "label": "Mốc xem kết quả",
+                  "options": [
+                    {
+                      "id": "early",
+                      "label": "Giữa chừng",
+                      "note": "Dùng để theo dõi vận hành theo kế hoạch.",
+                      "effect": {
+                        "kind": "snapshot",
+                        "value": "early"
+                      }
+                    },
+                    {
+                      "id": "final",
+                      "label": "Kết thúc định trước",
+                      "note": "Dùng để báo cáo hiệu ứng và độ bất định.",
+                      "effect": {
+                        "kind": "snapshot",
+                        "value": "final"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "impact",
+                  "label": "Quyết định triển khai",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "Mở rộng ngay nếu p < 0,05",
+                      "note": "Một ngưỡng p không đủ cho quyết định."
+                    },
+                    {
+                      "id": "b",
+                      "label": "Đối chiếu MDE, guardrail và caveat trước khi mở rộng",
+                      "note": "Ý nghĩa thống kê tách khỏi giá trị thực tế."
+                    }
+                  ]
+                }
+              ],
+              "analysis": {
+                "kind": "experiment",
+                "early": [
+                  9,
+                  140,
+                  20,
+                  140
+                ],
+                "final": [
+                  210,
+                  3000,
+                  255,
+                  3000
+                ]
+              },
+              "exportTitle": "Báo cáo A/B conversion"
+            },
+            "accepted": {
+              "snapshot": [
+                "final"
+              ],
+              "impact": [
+                "b"
+              ]
+            },
+            "solution": {
+              "kind": "decision",
+              "choices": {
+                "snapshot": "final",
+                "impact": "b"
+              }
+            },
+            "feedback": "So sánh từng lựa chọn với câu hỏi, bảng số liệu và điều kiện của tình huống."
+          }
+        }
+      ]
+    },
+    {
+      "id": "ab.memo.variants",
+      "fixtureRef": "ab.memo.fixtures",
+      "variants": [
+        {
+          "id": "ab.memo.a",
+          "context": "Thiết kế đã thống nhất tối thiểu 2 điểm % và 14 ngày.",
+          "solution": "Ghi rõ thiết kế và mốc dừng. Dùng conversion theo user và refund rate làm guardrail.",
+          "fields": [],
+          "exercise": {
+            "kind": "decision",
+            "lab": {
+              "kind": "decision",
+              "id": "ab.memo.0",
+              "title": "Lắp memo thử nghiệm",
+              "description": "Định trước các điều kiện rồi tải bản HTML.",
+              "stages": [
+                {
+                  "id": "h0",
+                  "label": "Giả thuyết",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "H0: conversion theo user bằng nhau giữa hai nhánh",
+                      "note": "Định trước đại lượng so sánh."
+                    },
+                    {
+                      "id": "b",
+                      "label": "H0: nhánh thử chắc chắn tăng",
+                      "note": "H0 thường là không khác biệt."
+                    }
+                  ]
+                },
+                {
+                  "id": "unit",
+                  "label": "Đơn vị ngẫu nhiên hóa và phân tích",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "Từng lượt click độc lập",
+                      "note": "Event cùng người có phụ thuộc."
+                    },
+                    {
+                      "id": "b",
+                      "label": "User ổn định trong một nhánh",
+                      "note": "Gộp theo user khi randomize theo user."
+                    }
+                  ]
+                },
+                {
+                  "id": "primary",
+                  "label": "Metric chính",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "User có đơn / user được gán nhánh",
+                      "note": "Mẫu số gắn với đơn vị ngẫu nhiên hóa."
+                    },
+                    {
+                      "id": "b",
+                      "label": "Số đơn thô không có mẫu số",
+                      "note": "Traffic hai nhóm có thể khác."
+                    }
+                  ]
+                },
+                {
+                  "id": "guardrail",
+                  "label": "Guardrail",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "Không cần kiểm tác động phụ",
+                      "note": "Conversion cao có thể kèm nhiều hoàn tiền."
+                    },
+                    {
+                      "id": "b",
+                      "label": "Tỷ lệ hoàn tiền theo nhóm",
+                      "note": "Hoàn tiền phản ánh chất lượng chuyển đổi."
+                    }
+                  ]
+                },
+                {
+                  "id": "mde",
+                  "label": "Mức hiệu ứng tối thiểu",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "2 điểm %",
+                      "note": "MDE là ngưỡng quan trọng đã thống nhất trước, dùng cho tính cỡ mẫu."
+                    },
+                    {
+                      "id": "b",
+                      "label": "Chọn MDE theo kết quả đã xem",
+                      "note": "Viết sau khi xem dữ liệu làm thay đổi mục tiêu."
+                    }
+                  ]
+                },
+                {
+                  "id": "duration",
+                  "label": "Thời lượng đã định trước",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "Đợi đến lần đầu p < 0,05",
+                      "note": "Dừng theo p phát sinh peeking."
+                    },
+                    {
+                      "id": "b",
+                      "label": "14 ngày theo lịch thiết kế",
+                      "note": "Bao phủ chu kỳ theo thiết kế và cỡ mẫu dự kiến."
+                    }
+                  ]
+                },
+                {
+                  "id": "stop",
+                  "label": "Quy tắc dừng",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "Phân tích ở mốc đã định và kiểm guardrail",
+                      "note": "Chỉ xem sớm để quyết định nếu đã thiết kế sequential test."
+                    },
+                    {
+                      "id": "b",
+                      "label": "Dừng bất kỳ lúc nào thấy kết quả thuận lợi",
+                      "note": "Peeking tùy ý thay đổi xác suất dương giả."
+                    }
+                  ]
+                }
+              ],
+              "analysis": {
+                "kind": "experiment",
+                "early": [
+                  12,
+                  160,
+                  23,
+                  160
+                ],
+                "final": [
+                  120,
+                  2000,
+                  152,
+                  2000
+                ]
+              },
+              "exportTitle": "Experiment memo"
+            },
+            "accepted": {
+              "h0": [
+                "a"
+              ],
+              "unit": [
+                "b"
+              ],
+              "primary": [
+                "a"
+              ],
+              "guardrail": [
+                "b"
+              ],
+              "mde": [
+                "a"
+              ],
+              "duration": [
+                "b"
+              ],
+              "stop": [
+                "a"
+              ]
+            },
+            "solution": {
+              "kind": "decision",
+              "choices": {
+                "h0": "a",
+                "unit": "b",
+                "primary": "a",
+                "guardrail": "b",
+                "mde": "a",
+                "duration": "b",
+                "stop": "a"
+              }
+            },
+            "feedback": "So sánh từng lựa chọn với câu hỏi, bảng số liệu và điều kiện của tình huống."
+          }
+        },
+        {
+          "id": "ab.memo.b",
+          "context": "Thiết kế đã thống nhất tối thiểu 2,5 điểm % và 21 ngày.",
+          "solution": "Ghi rõ thiết kế và mốc dừng. Dùng conversion theo user và refund rate làm guardrail.",
+          "fields": [],
+          "exercise": {
+            "kind": "decision",
+            "lab": {
+              "kind": "decision",
+              "id": "ab.memo.1",
+              "title": "Lắp memo thử nghiệm",
+              "description": "Định trước các điều kiện rồi tải bản HTML.",
+              "stages": [
+                {
+                  "id": "h0",
+                  "label": "Giả thuyết",
+                  "options": [
+                    {
+                      "id": "b",
+                      "label": "H0: conversion theo user bằng nhau giữa hai nhánh",
+                      "note": "Định trước đại lượng so sánh."
+                    },
+                    {
+                      "id": "a",
+                      "label": "H0: nhánh thử chắc chắn tăng",
+                      "note": "H0 thường là không khác biệt."
+                    }
+                  ]
+                },
+                {
+                  "id": "unit",
+                  "label": "Đơn vị ngẫu nhiên hóa và phân tích",
+                  "options": [
+                    {
+                      "id": "b",
+                      "label": "Từng lượt click độc lập",
+                      "note": "Event cùng người có phụ thuộc."
+                    },
+                    {
+                      "id": "a",
+                      "label": "User ổn định trong một nhánh",
+                      "note": "Gộp theo user khi randomize theo user."
+                    }
+                  ]
+                },
+                {
+                  "id": "primary",
+                  "label": "Metric chính",
+                  "options": [
+                    {
+                      "id": "b",
+                      "label": "User có đơn / user được gán nhánh",
+                      "note": "Mẫu số gắn với đơn vị ngẫu nhiên hóa."
+                    },
+                    {
+                      "id": "a",
+                      "label": "Số đơn thô không có mẫu số",
+                      "note": "Traffic hai nhóm có thể khác."
+                    }
+                  ]
+                },
+                {
+                  "id": "guardrail",
+                  "label": "Guardrail",
+                  "options": [
+                    {
+                      "id": "b",
+                      "label": "Không cần kiểm tác động phụ",
+                      "note": "Conversion cao có thể kèm nhiều hoàn tiền."
+                    },
+                    {
+                      "id": "a",
+                      "label": "Tỷ lệ hoàn tiền theo nhóm",
+                      "note": "Hoàn tiền phản ánh chất lượng chuyển đổi."
+                    }
+                  ]
+                },
+                {
+                  "id": "mde",
+                  "label": "Mức hiệu ứng tối thiểu",
+                  "options": [
+                    {
+                      "id": "b",
+                      "label": "2,5 điểm %",
+                      "note": "MDE là ngưỡng quan trọng đã thống nhất trước, dùng cho tính cỡ mẫu."
+                    },
+                    {
+                      "id": "a",
+                      "label": "Chọn MDE theo kết quả đã xem",
+                      "note": "Viết sau khi xem dữ liệu làm thay đổi mục tiêu."
+                    }
+                  ]
+                },
+                {
+                  "id": "duration",
+                  "label": "Thời lượng đã định trước",
+                  "options": [
+                    {
+                      "id": "b",
+                      "label": "Đợi đến lần đầu p < 0,05",
+                      "note": "Dừng theo p phát sinh peeking."
+                    },
+                    {
+                      "id": "a",
+                      "label": "21 ngày theo lịch thiết kế",
+                      "note": "Bao phủ chu kỳ theo thiết kế và cỡ mẫu dự kiến."
+                    }
+                  ]
+                },
+                {
+                  "id": "stop",
+                  "label": "Quy tắc dừng",
+                  "options": [
+                    {
+                      "id": "b",
+                      "label": "Phân tích ở mốc đã định và kiểm guardrail",
+                      "note": "Chỉ xem sớm để quyết định nếu đã thiết kế sequential test."
+                    },
+                    {
+                      "id": "a",
+                      "label": "Dừng bất kỳ lúc nào thấy kết quả thuận lợi",
+                      "note": "Peeking tùy ý thay đổi xác suất dương giả."
+                    }
+                  ]
+                }
+              ],
+              "analysis": {
+                "kind": "experiment",
+                "early": [
+                  9,
+                  140,
+                  20,
+                  140
+                ],
+                "final": [
+                  210,
+                  3000,
+                  255,
+                  3000
+                ]
+              },
+              "exportTitle": "Experiment memo"
+            },
+            "accepted": {
+              "h0": [
+                "b"
+              ],
+              "unit": [
+                "a"
+              ],
+              "primary": [
+                "b"
+              ],
+              "guardrail": [
+                "a"
+              ],
+              "mde": [
+                "b"
+              ],
+              "duration": [
+                "a"
+              ],
+              "stop": [
+                "b"
+              ]
+            },
+            "solution": {
+              "kind": "decision",
+              "choices": {
+                "h0": "b",
+                "unit": "a",
+                "primary": "b",
+                "guardrail": "a",
+                "mde": "b",
+                "duration": "a",
+                "stop": "b"
+              }
+            },
+            "feedback": "So sánh từng lựa chọn với câu hỏi, bảng số liệu và điều kiện của tình huống."
+          }
+        }
+      ]
+    }
+  ],
+  "integrity": {
+    "sha256": "1922d365a8e37abcc6ff4b39eb4f47e7f6ca544e95c21fe7c1bbad604f4853c4",
+    "sizeBytes": 22182
+  }
+}

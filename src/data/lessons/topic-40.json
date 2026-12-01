@@ -1,0 +1,1200 @@
+{
+  "lesson": {
+    "schemaVersion": 1,
+    "id": "topic.40",
+    "topicId": 40,
+    "scope": "topic",
+    "status": "review",
+    "revision": 1,
+    "title": "CI/CD cho ML",
+    "objectives": [
+      {
+        "id": "model-ci.concept",
+        "text": "Đặt quality gate theo môi trường."
+      },
+      {
+        "id": "model-ci.tool",
+        "text": "Dùng triggers, needs, test, format và docker build."
+      },
+      {
+        "id": "model-ci.bug",
+        "text": "Giữ cổng dữ liệu/model và phiên bản đã ghim."
+      },
+      {
+        "id": "model-ci.practice",
+        "text": "Chốt trigger PR/main, quality gate, image tag và rollback."
+      }
+    ],
+    "sourceRefs": [
+      {
+        "section": "objective",
+        "itemIndex": 0
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 0
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 1
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 2
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 3
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 4
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 5
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 6
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 0
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 1
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 2
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 0
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 0
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 1
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 2
+      },
+      {
+        "section": "doneCriteria",
+        "itemIndex": 0
+      }
+    ],
+    "sources": [
+      "model-ci.source1"
+    ],
+    "game": {
+      "type": "DECISION_SCENARIO",
+      "scenarioRef": "delivery.gates.0",
+      "objectiveMetricIds": [
+        "evidence"
+      ],
+      "allowMultipleSolutions": true
+    },
+    "challenges": [
+      {
+        "id": "model-ci.concept",
+        "pillar": "essence",
+        "required": true,
+        "prompt": "Phân biệt CI, delivery và deployment",
+        "variantSetId": "model-ci.concept.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "model-ci.concept.fixtures"
+        },
+        "hints": [
+          "Đọc tình huống.",
+          "Xác định điều cần kiểm.",
+          "Đối chiếu với ví dụ trong Khám phá."
+        ]
+      },
+      {
+        "id": "model-ci.tool",
+        "pillar": "tooling",
+        "required": true,
+        "prompt": "Chọn syntax YAML và lệnh kiểm",
+        "variantSetId": "model-ci.tool.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "model-ci.tool.fixtures"
+        },
+        "hints": [
+          "Đọc tình huống.",
+          "Xác định điều cần kiểm.",
+          "Đối chiếu với ví dụ trong Khám phá."
+        ]
+      },
+      {
+        "id": "model-ci.bug",
+        "pillar": "pitfall",
+        "required": true,
+        "prompt": "Phát hiện release thiếu gate hoặc lộ secret",
+        "variantSetId": "model-ci.bug.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "model-ci.bug.fixtures"
+        },
+        "hints": [
+          "Đọc tình huống.",
+          "Xác định điều cần kiểm.",
+          "Đối chiếu với ví dụ trong Khám phá."
+        ]
+      },
+      {
+        "id": "model-ci.practice",
+        "pillar": "practice",
+        "required": true,
+        "prompt": "Hoàn thành workflow và đường rollback",
+        "variantSetId": "model-ci.practice.variants",
+        "validator": {
+          "id": "engine.artifact",
+          "version": 1,
+          "fixtureRef": "model-ci.practice.fixtures"
+        },
+        "hints": [
+          "Tách điều kiện build và kiểm PR.",
+          "Ghim version.",
+          "Xác minh output từ cổng kiểm."
+        ]
+      }
+    ],
+    "coverage": [
+      {
+        "section": "objective",
+        "itemIndex": 0,
+        "competencyId": "model-ci.practice",
+        "challengeIds": [
+          "model-ci.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 0,
+        "competencyId": "model-ci.concept",
+        "challengeIds": [
+          "model-ci.concept",
+          "model-ci.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 1,
+        "competencyId": "model-ci.tool",
+        "challengeIds": [
+          "model-ci.tool",
+          "model-ci.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 2,
+        "competencyId": "model-ci.tool",
+        "challengeIds": [
+          "model-ci.tool",
+          "model-ci.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 3,
+        "competencyId": "model-ci.tool",
+        "challengeIds": [
+          "model-ci.tool",
+          "model-ci.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 4,
+        "competencyId": "model-ci.bug",
+        "challengeIds": [
+          "model-ci.bug",
+          "model-ci.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 5,
+        "competencyId": "model-ci.concept",
+        "challengeIds": [
+          "model-ci.concept",
+          "model-ci.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 6,
+        "competencyId": "model-ci.practice",
+        "challengeIds": [
+          "model-ci.practice"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 0,
+        "competencyId": "model-ci.tool",
+        "challengeIds": [
+          "model-ci.tool"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 1,
+        "competencyId": "model-ci.tool",
+        "challengeIds": [
+          "model-ci.tool",
+          "model-ci.practice"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 2,
+        "competencyId": "model-ci.bug",
+        "challengeIds": [
+          "model-ci.bug"
+        ]
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 0,
+        "competencyId": "model-ci.practice",
+        "challengeIds": [
+          "model-ci.practice"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 0,
+        "competencyId": "model-ci.bug",
+        "challengeIds": [
+          "model-ci.bug",
+          "model-ci.practice"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 1,
+        "competencyId": "model-ci.bug",
+        "challengeIds": [
+          "model-ci.bug"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 2,
+        "competencyId": "model-ci.tool",
+        "challengeIds": [
+          "model-ci.tool",
+          "model-ci.bug"
+        ]
+      },
+      {
+        "section": "doneCriteria",
+        "itemIndex": 0,
+        "competencyId": "model-ci.practice",
+        "challengeIds": [
+          "model-ci.practice"
+        ]
+      }
+    ],
+    "passPolicy": {
+      "requiredPillars": [
+        "essence",
+        "tooling",
+        "pitfall",
+        "practice"
+      ]
+    }
+  },
+  "labs": [
+    {
+      "kind": "decision",
+      "id": "delivery.gates.0",
+      "title": "Lắp CI và build theo commit",
+      "description": "Định nghĩa kiểm PR, build khi vào main và đường rollback. Gói chạy thật trên máy nằm trong labs/local/ops-basics.",
+      "stages": [
+        {
+          "id": "trigger",
+          "label": "Kiểm mọi PR",
+          "options": [
+            {
+              "id": "a",
+              "label": "pull_request chạy install, lint và test",
+              "note": "CI giúp phát hiện lỗi trước merge."
+            },
+            {
+              "id": "b",
+              "label": "Chỉ chạy checks sau khi main đã đổi",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "quality",
+          "label": "Điều kiện promotion",
+          "options": [
+            {
+              "id": "a",
+              "label": "Build nếu lint đạt là đủ",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "b",
+              "label": "Test dữ liệu và model contract trước khi build/release",
+              "note": "ML có thêm phụ thuộc dữ liệu và artifact."
+            }
+          ]
+        },
+        {
+          "id": "build",
+          "label": "Khi push main sau merge",
+          "options": [
+            {
+              "id": "a",
+              "label": "Build image theo commit SHA sau verify",
+              "note": "Version rõ giúp truy vết artifact."
+            },
+            {
+              "id": "b",
+              "label": "Build mọi PR rồi ghi đè latest",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "secrets",
+          "label": "Phạm vi secrets",
+          "options": [
+            {
+              "id": "a",
+              "label": "Chèn token trong YAML",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "b",
+              "label": "Cấp qua environment hoặc secret store theo job cần thiết",
+              "note": "Secrets giữ ngoài source và log."
+            }
+          ]
+        },
+        {
+          "id": "rollback",
+          "label": "Nếu phiên mới lỗi",
+          "options": [
+            {
+              "id": "a",
+              "label": "Khôi phục image digest trước và kiểm health",
+              "note": "Digest xác định phiên bản rollback."
+            },
+            {
+              "id": "b",
+              "label": "Build lại tag latest từ nhánh đang thay đổi",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "kind": "table",
+        "columns": [
+          "Sự kiện",
+          "Job",
+          "Điều kiện"
+        ],
+        "rows": [
+          [
+            "pull request",
+            "verify",
+            "môi trường kiểm riêng"
+          ],
+          [
+            "main",
+            "image",
+            "needs: verify"
+          ],
+          [
+            "rollback",
+            "digest cũ",
+            "health và metric"
+          ]
+        ]
+      },
+      "exportTitle": "Bản đồ cổng CI/CD"
+    },
+    {
+      "kind": "decision",
+      "id": "delivery.gates.1",
+      "title": "Lắp CI và build theo commit",
+      "description": "Định nghĩa kiểm PR, build khi vào main và đường rollback. Gói chạy thật trên máy nằm trong labs/local/ops-basics.",
+      "stages": [
+        {
+          "id": "trigger",
+          "label": "Kiểm mọi PR",
+          "options": [
+            {
+              "id": "a",
+              "label": "pull_request chạy install, lint và test",
+              "note": "CI giúp phát hiện lỗi trước merge."
+            },
+            {
+              "id": "b",
+              "label": "Chỉ chạy checks sau khi main đã đổi",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "quality",
+          "label": "Điều kiện promotion",
+          "options": [
+            {
+              "id": "a",
+              "label": "Build nếu lint đạt là đủ",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "b",
+              "label": "Test dữ liệu và model contract trước khi build/release",
+              "note": "ML có thêm phụ thuộc dữ liệu và artifact."
+            }
+          ]
+        },
+        {
+          "id": "build",
+          "label": "Khi push main sau merge",
+          "options": [
+            {
+              "id": "a",
+              "label": "Build image theo commit SHA sau verify",
+              "note": "Version rõ giúp truy vết artifact."
+            },
+            {
+              "id": "b",
+              "label": "Build mọi PR rồi ghi đè latest",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "secrets",
+          "label": "Phạm vi secrets",
+          "options": [
+            {
+              "id": "a",
+              "label": "Chèn token trong YAML",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "b",
+              "label": "Cấp qua environment hoặc secret store theo job cần thiết",
+              "note": "Secrets giữ ngoài source và log."
+            }
+          ]
+        },
+        {
+          "id": "rollback",
+          "label": "Nếu phiên mới lỗi",
+          "options": [
+            {
+              "id": "a",
+              "label": "Khôi phục image digest trước và kiểm health",
+              "note": "Digest xác định phiên bản rollback."
+            },
+            {
+              "id": "b",
+              "label": "Build lại tag latest từ nhánh đang thay đổi",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "kind": "table",
+        "columns": [
+          "Sự kiện",
+          "Job",
+          "Điều kiện"
+        ],
+        "rows": [
+          [
+            "PR mới",
+            "verify",
+            "lint, test"
+          ],
+          [
+            "push main",
+            "build",
+            "verify đạt"
+          ],
+          [
+            "tag",
+            "release gate",
+            "model/data checks"
+          ]
+        ]
+      },
+      "exportTitle": "Bản đồ cổng CI/CD"
+    }
+  ],
+  "guide": {
+    "intro": "CI dùng kiểm tự động để giữ chất lượng qua PR. Delivery chuẩn bị artifact đã kiểm. Deployment đưa vào môi trường qua cổng phù hợp.",
+    "next": "Lắp workflow và chạy các lệnh tương đương trên máy. Workflow mẫu nằm trong gói local.",
+    "methods": [
+      {
+        "label": "Trigger, steps và jobs",
+        "description": "pull_request chạy kiểm nhanh. push main có thể build image sau verify. Tag hoặc môi trường staging/prod thêm cổng release. YAML khai báo trigger, job, needs và steps."
+      },
+      {
+        "label": "Kiểm code, dữ liệu và model",
+        "description": "Cài dependencies đã ghim, lint/format bằng Ruff hoặc Black, chạy unittest/pytest và kiểm schema/model fixture. Ghim action theo commit để tái tạo run."
+      },
+      {
+        "label": "Artifact, bảo mật và rollback",
+        "description": "Gắn image với commit/tag. Cấp secrets theo quyền cần thiết. Cùng artifact có thể đi qua staging rồi prod. Mỗi release cần dấu vết và đường quay lại digest đã kiểm."
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "model-ci.source1",
+      "publisher": "GitHub Docs",
+      "title": "Workflow syntax for GitHub Actions",
+      "url": "https://docs.github.com/en/actions/using-workflows/workflow-syntax-for-github-actions",
+      "purpose": "Đối chiếu triggers, jobs và dependencies.",
+      "versionScope": "Tài liệu tham chiếu",
+      "retrievedOn": "2026-11-26",
+      "topicIds": [
+        40
+      ],
+      "licenseStatus": "reference_link_only_no_copied_assets",
+      "attribution": "GitHub Docs",
+      "notes": "Đọc sâu tùy chọn."
+    }
+  ],
+  "variantSets": [
+    {
+      "id": "model-ci.concept.variants",
+      "fixtureRef": "model-ci.concept.fixtures",
+      "variants": [
+        {
+          "id": "model-ci.concept.a",
+          "context": "PR đang chờ merge.",
+          "solution": "PR chạy CI. Delivery chuẩn bị phiên bản dùng được. Deployment kích hoạt trên môi trường.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "ci",
+              "label": "Việc diễn ra trên PR",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Install, lint và test"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Tự release prod cho mọi commit PR"
+                }
+              ],
+              "feedback": "Kiểm cần chạy trước khi merge."
+            },
+            {
+              "kind": "choice",
+              "id": "delivery",
+              "label": "Đầu ra của bước delivery",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Ảnh chụp console không có build"
+                },
+                {
+                  "id": "correct",
+                  "label": "Artifact có version và bằng chứng"
+                }
+              ],
+              "feedback": "Artifact giúp triển khai đúng phiên bản."
+            }
+          ]
+        },
+        {
+          "id": "model-ci.concept.b",
+          "context": "Image đã build và đợi quyết định release.",
+          "solution": "PR chạy CI. Delivery chuẩn bị phiên bản dùng được. Deployment kích hoạt trên môi trường.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "ci",
+              "label": "Việc diễn ra trên PR",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Tự release prod cho mọi commit PR"
+                },
+                {
+                  "id": "correct",
+                  "label": "Install, lint và test"
+                }
+              ],
+              "feedback": "Kiểm cần chạy trước khi merge."
+            },
+            {
+              "kind": "choice",
+              "id": "delivery",
+              "label": "Đầu ra của bước delivery",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Artifact có version và bằng chứng"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Ảnh chụp console không có build"
+                }
+              ],
+              "feedback": "Artifact giúp triển khai đúng phiên bản."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "model-ci.tool.variants",
+      "fixtureRef": "model-ci.tool.fixtures",
+      "variants": [
+        {
+          "id": "model-ci.tool.a",
+          "context": "Chỉ build sau verify.",
+          "solution": "needs nối phụ thuộc. test và ruff kiểm mã. docker build gắn tag.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "needs",
+              "label": "Job build chờ verify",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "needs: verify"
+                },
+                {
+                  "id": "wrong",
+                  "label": "env: verify"
+                }
+              ],
+              "feedback": "needs xác định phụ thuộc job."
+            },
+            {
+              "kind": "choice",
+              "id": "lint",
+              "label": "Kiểm code trước build",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "docker logs trước có container"
+                },
+                {
+                  "id": "correct",
+                  "label": "ruff check và pytest/unittest"
+                }
+              ],
+              "feedback": "Lint và test có thể thực hiện trước build."
+            },
+            {
+              "kind": "choice",
+              "id": "tag",
+              "label": "Gắn image với commit",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "docker build -t name:COMMIT ."
+                },
+                {
+                  "id": "wrong",
+                  "label": "Chỉ dùng cùng một latest"
+                }
+              ],
+              "feedback": "Tag chứa commit hỗ trợ truy vết."
+            }
+          ]
+        },
+        {
+          "id": "model-ci.tool.b",
+          "context": "Kiểm chất lượng code trong pull request.",
+          "solution": "needs nối phụ thuộc. test và ruff kiểm mã. docker build gắn tag.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "needs",
+              "label": "Job build chờ verify",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "env: verify"
+                },
+                {
+                  "id": "correct",
+                  "label": "needs: verify"
+                }
+              ],
+              "feedback": "needs xác định phụ thuộc job."
+            },
+            {
+              "kind": "choice",
+              "id": "lint",
+              "label": "Kiểm code trước build",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "ruff check và pytest/unittest"
+                },
+                {
+                  "id": "wrong",
+                  "label": "docker logs trước có container"
+                }
+              ],
+              "feedback": "Lint và test có thể thực hiện trước build."
+            },
+            {
+              "kind": "choice",
+              "id": "tag",
+              "label": "Gắn image với commit",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Chỉ dùng cùng một latest"
+                },
+                {
+                  "id": "correct",
+                  "label": "docker build -t name:COMMIT ."
+                }
+              ],
+              "feedback": "Tag chứa commit hỗ trợ truy vết."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "model-ci.bug.variants",
+      "fixtureRef": "model-ci.bug.fixtures",
+      "variants": [
+        {
+          "id": "model-ci.bug.a",
+          "context": "Unit test đạt nhưng schema đầu vào đổi.",
+          "solution": "Thêm kiểm dữ liệu/model và quản lý credential ở môi trường. Ghim SHA những action trọng yếu.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "data",
+              "label": "Trước release khi schema đổi",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Chạy data/model contract check"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Chỉ tin unit test logic"
+                }
+              ],
+              "feedback": "Unit test có thể không bao phủ raw input production."
+            },
+            {
+              "kind": "choice",
+              "id": "secret",
+              "label": "Cấp token workflow",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Dán token vào YAML"
+                },
+                {
+                  "id": "correct",
+                  "label": "Secret store theo phạm vi job"
+                }
+              ],
+              "feedback": "YAML có thể bị đọc qua source và log."
+            }
+          ]
+        },
+        {
+          "id": "model-ci.bug.b",
+          "context": "Workflow hard-code một token.",
+          "solution": "Thêm kiểm dữ liệu/model và quản lý credential ở môi trường. Ghim SHA những action trọng yếu.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "data",
+              "label": "Trước release khi schema đổi",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Chỉ tin unit test logic"
+                },
+                {
+                  "id": "correct",
+                  "label": "Chạy data/model contract check"
+                }
+              ],
+              "feedback": "Unit test có thể không bao phủ raw input production."
+            },
+            {
+              "kind": "choice",
+              "id": "secret",
+              "label": "Cấp token workflow",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Secret store theo phạm vi job"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Dán token vào YAML"
+                }
+              ],
+              "feedback": "YAML có thể bị đọc qua source và log."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "model-ci.practice.variants",
+      "fixtureRef": "model-ci.practice.fixtures",
+      "variants": [
+        {
+          "id": "model-ci.practice.a",
+          "context": "Thiết kế CI cho dịch vụ ticket.",
+          "solution": "Workflow mẫu được chạy tương đương trên máy bằng lint, test và Docker build. Rollback dùng version cũ và kiểm health.",
+          "fields": [],
+          "exercise": {
+            "kind": "decision",
+            "lab": {
+              "kind": "decision",
+              "id": "delivery.gates.0",
+              "title": "Lắp CI và build theo commit",
+              "description": "Định nghĩa kiểm PR, build khi vào main và đường rollback. Gói chạy thật trên máy nằm trong labs/local/ops-basics.",
+              "stages": [
+                {
+                  "id": "trigger",
+                  "label": "Kiểm mọi PR",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "pull_request chạy install, lint và test",
+                      "note": "CI giúp phát hiện lỗi trước merge."
+                    },
+                    {
+                      "id": "b",
+                      "label": "Chỉ chạy checks sau khi main đã đổi",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    }
+                  ]
+                },
+                {
+                  "id": "quality",
+                  "label": "Điều kiện promotion",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "Build nếu lint đạt là đủ",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    },
+                    {
+                      "id": "b",
+                      "label": "Test dữ liệu và model contract trước khi build/release",
+                      "note": "ML có thêm phụ thuộc dữ liệu và artifact."
+                    }
+                  ]
+                },
+                {
+                  "id": "build",
+                  "label": "Khi push main sau merge",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "Build image theo commit SHA sau verify",
+                      "note": "Version rõ giúp truy vết artifact."
+                    },
+                    {
+                      "id": "b",
+                      "label": "Build mọi PR rồi ghi đè latest",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    }
+                  ]
+                },
+                {
+                  "id": "secrets",
+                  "label": "Phạm vi secrets",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "Chèn token trong YAML",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    },
+                    {
+                      "id": "b",
+                      "label": "Cấp qua environment hoặc secret store theo job cần thiết",
+                      "note": "Secrets giữ ngoài source và log."
+                    }
+                  ]
+                },
+                {
+                  "id": "rollback",
+                  "label": "Nếu phiên mới lỗi",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "Khôi phục image digest trước và kiểm health",
+                      "note": "Digest xác định phiên bản rollback."
+                    },
+                    {
+                      "id": "b",
+                      "label": "Build lại tag latest từ nhánh đang thay đổi",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    }
+                  ]
+                }
+              ],
+              "analysis": {
+                "kind": "table",
+                "columns": [
+                  "Sự kiện",
+                  "Job",
+                  "Điều kiện"
+                ],
+                "rows": [
+                  [
+                    "pull request",
+                    "verify",
+                    "môi trường kiểm riêng"
+                  ],
+                  [
+                    "main",
+                    "image",
+                    "needs: verify"
+                  ],
+                  [
+                    "rollback",
+                    "digest cũ",
+                    "health và metric"
+                  ]
+                ]
+              },
+              "exportTitle": "Bản đồ cổng CI/CD"
+            },
+            "accepted": {
+              "trigger": [
+                "a"
+              ],
+              "quality": [
+                "b"
+              ],
+              "build": [
+                "a"
+              ],
+              "secrets": [
+                "b"
+              ],
+              "rollback": [
+                "a"
+              ]
+            },
+            "solution": {
+              "kind": "decision",
+              "choices": {
+                "trigger": "a",
+                "quality": "b",
+                "build": "a",
+                "secrets": "b",
+                "rollback": "a"
+              }
+            },
+            "feedback": "So sánh từng lựa chọn với câu hỏi, bảng số liệu và điều kiện của tình huống."
+          }
+        },
+        {
+          "id": "model-ci.practice.b",
+          "context": "Thiết kế CI có cổng khi tag release.",
+          "solution": "Workflow mẫu được chạy tương đương trên máy bằng lint, test và Docker build. Rollback dùng version cũ và kiểm health.",
+          "fields": [],
+          "exercise": {
+            "kind": "decision",
+            "lab": {
+              "kind": "decision",
+              "id": "delivery.gates.1",
+              "title": "Lắp CI và build theo commit",
+              "description": "Định nghĩa kiểm PR, build khi vào main và đường rollback. Gói chạy thật trên máy nằm trong labs/local/ops-basics.",
+              "stages": [
+                {
+                  "id": "trigger",
+                  "label": "Kiểm mọi PR",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "pull_request chạy install, lint và test",
+                      "note": "CI giúp phát hiện lỗi trước merge."
+                    },
+                    {
+                      "id": "b",
+                      "label": "Chỉ chạy checks sau khi main đã đổi",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    }
+                  ]
+                },
+                {
+                  "id": "quality",
+                  "label": "Điều kiện promotion",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "Build nếu lint đạt là đủ",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    },
+                    {
+                      "id": "b",
+                      "label": "Test dữ liệu và model contract trước khi build/release",
+                      "note": "ML có thêm phụ thuộc dữ liệu và artifact."
+                    }
+                  ]
+                },
+                {
+                  "id": "build",
+                  "label": "Khi push main sau merge",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "Build image theo commit SHA sau verify",
+                      "note": "Version rõ giúp truy vết artifact."
+                    },
+                    {
+                      "id": "b",
+                      "label": "Build mọi PR rồi ghi đè latest",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    }
+                  ]
+                },
+                {
+                  "id": "secrets",
+                  "label": "Phạm vi secrets",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "Chèn token trong YAML",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    },
+                    {
+                      "id": "b",
+                      "label": "Cấp qua environment hoặc secret store theo job cần thiết",
+                      "note": "Secrets giữ ngoài source và log."
+                    }
+                  ]
+                },
+                {
+                  "id": "rollback",
+                  "label": "Nếu phiên mới lỗi",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "Khôi phục image digest trước và kiểm health",
+                      "note": "Digest xác định phiên bản rollback."
+                    },
+                    {
+                      "id": "b",
+                      "label": "Build lại tag latest từ nhánh đang thay đổi",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    }
+                  ]
+                }
+              ],
+              "analysis": {
+                "kind": "table",
+                "columns": [
+                  "Sự kiện",
+                  "Job",
+                  "Điều kiện"
+                ],
+                "rows": [
+                  [
+                    "PR mới",
+                    "verify",
+                    "lint, test"
+                  ],
+                  [
+                    "push main",
+                    "build",
+                    "verify đạt"
+                  ],
+                  [
+                    "tag",
+                    "release gate",
+                    "model/data checks"
+                  ]
+                ]
+              },
+              "exportTitle": "Bản đồ cổng CI/CD"
+            },
+            "accepted": {
+              "trigger": [
+                "a"
+              ],
+              "quality": [
+                "b"
+              ],
+              "build": [
+                "a"
+              ],
+              "secrets": [
+                "b"
+              ],
+              "rollback": [
+                "a"
+              ]
+            },
+            "solution": {
+              "kind": "decision",
+              "choices": {
+                "trigger": "a",
+                "quality": "b",
+                "build": "a",
+                "secrets": "b",
+                "rollback": "a"
+              }
+            },
+            "feedback": "So sánh từng lựa chọn với câu hỏi, bảng số liệu và điều kiện của tình huống."
+          }
+        }
+      ]
+    }
+  ],
+  "integrity": {
+    "sha256": "ab87153d707b6e327f777d83cce66c5aa436c9b16786f2a0020e97703fd73434",
+    "sizeBytes": 15149
+  }
+}

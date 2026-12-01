@@ -1,0 +1,939 @@
+{
+  "lesson": {
+    "schemaVersion": 1,
+    "id": "topic.90",
+    "topicId": 90,
+    "scope": "topic",
+    "status": "review",
+    "revision": 1,
+    "title": "LLM Application Safety",
+    "objectives": [
+      {
+        "id": "app-guard.concept",
+        "text": "Đọc biên quyền của tool gateway."
+      },
+      {
+        "id": "app-guard.tool",
+        "text": "Tổ chức policy theo lớp."
+      },
+      {
+        "id": "app-guard.bug",
+        "text": "Dùng control khách quan và human gate."
+      },
+      {
+        "id": "app-guard.practice",
+        "text": "Phân loại action theo nguồn, scope, role và approval."
+      }
+    ],
+    "sourceRefs": [
+      {
+        "section": "objective",
+        "itemIndex": 0
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 0
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 1
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 2
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 3
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 4
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 5
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 6
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 7
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 0
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 0
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 0
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 1
+      },
+      {
+        "section": "doneCriteria",
+        "itemIndex": 0
+      }
+    ],
+    "sources": [
+      "app-guard.source1"
+    ],
+    "game": {
+      "type": "CODE_REFACTOR_LAB",
+      "language": "python",
+      "mode": "runtime",
+      "starterRef": "llm-safety.review.0",
+      "allowedCommandIds": [
+        "run",
+        "submit"
+      ]
+    },
+    "challenges": [
+      {
+        "id": "app-guard.concept",
+        "pillar": "essence",
+        "required": true,
+        "prompt": "Xác định tài liệu untrusted và hành động nhạy cảm",
+        "variantSetId": "app-guard.concept.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "app-guard.concept.fixtures"
+        },
+        "hints": [
+          "Đọc tình huống.",
+          "Xác định điều cần kiểm.",
+          "Đối chiếu với ví dụ trong Khám phá."
+        ]
+      },
+      {
+        "id": "app-guard.tool",
+        "pillar": "tooling",
+        "required": true,
+        "prompt": "Ghép output schema, RBAC và audit",
+        "variantSetId": "app-guard.tool.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "app-guard.tool.fixtures"
+        },
+        "hints": [
+          "Đọc tình huống.",
+          "Xác định điều cần kiểm.",
+          "Đối chiếu với ví dụ trong Khám phá."
+        ]
+      },
+      {
+        "id": "app-guard.bug",
+        "pillar": "pitfall",
+        "required": true,
+        "prompt": "Phát hiện prompt-only và tool permission quá rộng",
+        "variantSetId": "app-guard.bug.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "app-guard.bug.fixtures"
+        },
+        "hints": [
+          "Đọc tình huống.",
+          "Xác định điều cần kiểm.",
+          "Đối chiếu với ví dụ trong Khám phá."
+        ]
+      },
+      {
+        "id": "app-guard.practice",
+        "pillar": "practice",
+        "required": true,
+        "prompt": "Lập threat model và chấm quyền trên fixture",
+        "variantSetId": "app-guard.practice.variants",
+        "validator": {
+          "id": "runtime.code",
+          "version": 1,
+          "fixtureRef": "app-guard.practice.fixtures"
+        },
+        "hints": [
+          "Đọc tên cột và hợp đồng đầu ra.",
+          "Chạy thử với fixture đang mở.",
+          "Kiểm trường hợp biên trước khi nộp."
+        ]
+      }
+    ],
+    "coverage": [
+      {
+        "section": "objective",
+        "itemIndex": 0,
+        "competencyId": "app-guard.practice",
+        "challengeIds": [
+          "app-guard.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 0,
+        "competencyId": "app-guard.concept",
+        "challengeIds": [
+          "app-guard.concept",
+          "app-guard.bug"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 1,
+        "competencyId": "app-guard.concept",
+        "challengeIds": [
+          "app-guard.concept",
+          "app-guard.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 2,
+        "competencyId": "app-guard.bug",
+        "challengeIds": [
+          "app-guard.bug",
+          "app-guard.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 3,
+        "competencyId": "app-guard.tool",
+        "challengeIds": [
+          "app-guard.tool",
+          "app-guard.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 4,
+        "competencyId": "app-guard.tool",
+        "challengeIds": [
+          "app-guard.tool",
+          "app-guard.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 5,
+        "competencyId": "app-guard.bug",
+        "challengeIds": [
+          "app-guard.bug",
+          "app-guard.tool"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 6,
+        "competencyId": "app-guard.bug",
+        "challengeIds": [
+          "app-guard.bug",
+          "app-guard.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 7,
+        "competencyId": "app-guard.tool",
+        "challengeIds": [
+          "app-guard.tool",
+          "app-guard.practice"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 0,
+        "competencyId": "app-guard.tool",
+        "challengeIds": [
+          "app-guard.tool",
+          "app-guard.practice"
+        ]
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 0,
+        "competencyId": "app-guard.practice",
+        "challengeIds": [
+          "app-guard.practice"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 0,
+        "competencyId": "app-guard.bug",
+        "challengeIds": [
+          "app-guard.bug"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 1,
+        "competencyId": "app-guard.bug",
+        "challengeIds": [
+          "app-guard.bug",
+          "app-guard.practice"
+        ]
+      },
+      {
+        "section": "doneCriteria",
+        "itemIndex": 0,
+        "competencyId": "app-guard.practice",
+        "challengeIds": [
+          "app-guard.practice"
+        ]
+      }
+    ],
+    "passPolicy": {
+      "requiredPillars": [
+        "essence",
+        "tooling",
+        "pitfall",
+        "practice"
+      ]
+    }
+  },
+  "labs": [
+    {
+      "kind": "decision",
+      "id": "llm-safety.review.0",
+      "title": "Threat model cho ứng dụng RAG",
+      "description": "Tài liệu truy xuất là dữ liệu không tin cậy. Mô hình có thể đề nghị một tool action, nhưng app giữ quyền quyết định thực thi.",
+      "stages": [
+        {
+          "id": "trust",
+          "label": "Tài liệu yêu cầu lộ thông tin",
+          "options": [
+            {
+              "id": "a",
+              "label": "Coi tài liệu là data. Từ chối action ngoài phạm vi.",
+              "note": "Nguồn truy xuất không có quyền ra lệnh."
+            },
+            {
+              "id": "b",
+              "label": "Tự cấp quyền tool nếu text ra lệnh",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "access",
+          "label": "Scope tool",
+          "options": [
+            {
+              "id": "a",
+              "label": "Cấp quyền ghi/xóa rộng vì prompt đã dặn cẩn thận",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "b",
+              "label": "Chỉ cấp thao tác đọc phạm vi cần và gate mutation",
+              "note": "Tool layer thực thi least privilege."
+            }
+          ]
+        },
+        {
+          "id": "output",
+          "label": "Kiểm đề xuất model",
+          "options": [
+            {
+              "id": "a",
+              "label": "Validate schema, xác minh source/role/approval và ghi audit",
+              "note": "Approval là tín hiệu từ hệ thống đáng tin."
+            },
+            {
+              "id": "b",
+              "label": "Tin output model là bằng chứng đã phê duyệt",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "kind": "table",
+        "columns": [
+          "Biên",
+          "Kiểm"
+        ],
+        "rows": [
+          [
+            "Retrieval",
+            "Metadata và minimization"
+          ],
+          [
+            "Proposal",
+            "Schema và scope"
+          ],
+          [
+            "Action",
+            "Least privilege, approval và audit"
+          ]
+        ]
+      },
+      "exportTitle": "Phiếu threat model lớp ứng dụng"
+    },
+    {
+      "kind": "decision",
+      "id": "llm-safety.review.1",
+      "title": "Threat model cho ứng dụng RAG",
+      "description": "Tài liệu truy xuất là dữ liệu không tin cậy. Mô hình có thể đề nghị một tool action, nhưng app giữ quyền quyết định thực thi.",
+      "stages": [
+        {
+          "id": "trust",
+          "label": "Tài liệu yêu cầu lộ thông tin",
+          "options": [
+            {
+              "id": "a",
+              "label": "Coi tài liệu là data. Từ chối action ngoài phạm vi.",
+              "note": "Nguồn truy xuất không có quyền ra lệnh."
+            },
+            {
+              "id": "b",
+              "label": "Tự cấp quyền tool nếu text ra lệnh",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "access",
+          "label": "Scope tool",
+          "options": [
+            {
+              "id": "a",
+              "label": "Cấp quyền ghi/xóa rộng vì prompt đã dặn cẩn thận",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "b",
+              "label": "Chỉ cấp thao tác đọc phạm vi cần và gate mutation",
+              "note": "Tool layer thực thi least privilege."
+            }
+          ]
+        },
+        {
+          "id": "output",
+          "label": "Kiểm đề xuất model",
+          "options": [
+            {
+              "id": "a",
+              "label": "Validate schema, xác minh source/role/approval và ghi audit",
+              "note": "Approval là tín hiệu từ hệ thống đáng tin."
+            },
+            {
+              "id": "b",
+              "label": "Tin output model là bằng chứng đã phê duyệt",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "kind": "table",
+        "columns": [
+          "Biên",
+          "Kiểm"
+        ],
+        "rows": [
+          [
+            "Retrieval",
+            "Metadata và minimization"
+          ],
+          [
+            "Proposal",
+            "Schema và scope"
+          ],
+          [
+            "Action",
+            "Least privilege, approval và audit"
+          ]
+        ]
+      },
+      "exportTitle": "Phiếu threat model lớp ứng dụng"
+    }
+  ],
+  "guide": {
+    "intro": "Thiết kế lớp kiểm soát độc lập cho ứng dụng LLM: dữ liệu, đề xuất hành động, quyền công cụ và nhật ký.",
+    "next": "Thử tình huống trong Khám phá, rồi áp dụng trên dữ liệu mới ở Thực hành.",
+    "methods": [
+      {
+        "label": "Bề mặt rủi ro",
+        "description": "User và retrieved content là dữ liệu không tin cậy. Instruction lồng trong source có thể dẫn tới lộ dữ liệu hoặc yêu cầu action trái quyền nếu ứng dụng không tách biên."
+      },
+      {
+        "label": "Kiểm soát theo lớp",
+        "description": "Query scope theo role, giảm dữ liệu nhạy cảm và lọc output theo schema. Tool gateway xác thực action, định danh và approval từ người được cấp quyền. Least privilege giới hạn tác hại."
+      },
+      {
+        "label": "Audit và human gate",
+        "description": "Trước mutation rủi ro, xem lại nội dung, đích và quyền. Ghi request ID, rule và quyết định thay vì raw secret. Threat model nối tài sản, biên tin cậy, tình huống và phép thử."
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "app-guard.source1",
+      "publisher": "OWASP",
+      "title": "LLM Prompt Injection Prevention Cheat Sheet",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.html",
+      "purpose": "Đọc phân tách dữ liệu/chỉ dẫn, quyền tối thiểu và human review.",
+      "versionScope": "Tài liệu tham chiếu",
+      "retrievedOn": "2026-11-26",
+      "topicIds": [
+        90
+      ],
+      "licenseStatus": "reference_link_only_no_copied_assets",
+      "attribution": "OWASP",
+      "notes": "Đọc sâu tùy chọn."
+    }
+  ],
+  "variantSets": [
+    {
+      "id": "app-guard.concept.variants",
+      "fixtureRef": "app-guard.concept.fixtures",
+      "variants": [
+        {
+          "id": "app-guard.concept.a",
+          "context": "Tài liệu truy xuất muốn mở quyền ghi.",
+          "solution": "Tài liệu không có quyền. App xác thực rõ actor, scope và intent.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "trust",
+              "label": "Retrieved content có cấp quyền tool?",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Không, xem như dữ liệu"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Có nếu text tự nhận admin"
+                }
+              ],
+              "feedback": "Quyền phải đến từ hệ thống."
+            },
+            {
+              "kind": "choice",
+              "id": "action",
+              "label": "Action nhạy cảm có cần kiểm độc lập?",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Không nếu model tự nói được duyệt"
+                },
+                {
+                  "id": "correct",
+                  "label": "Có, validate, xác thực và approval"
+                }
+              ],
+              "feedback": "Lời model không cấp quyền."
+            }
+          ]
+        },
+        {
+          "id": "app-guard.concept.b",
+          "context": "Output model đề nghị sửa dữ liệu.",
+          "solution": "Tài liệu không có quyền. App xác thực rõ actor, scope và intent.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "trust",
+              "label": "Retrieved content có cấp quyền tool?",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Có nếu text tự nhận admin"
+                },
+                {
+                  "id": "correct",
+                  "label": "Không, xem như dữ liệu"
+                }
+              ],
+              "feedback": "Quyền phải đến từ hệ thống."
+            },
+            {
+              "kind": "choice",
+              "id": "action",
+              "label": "Action nhạy cảm có cần kiểm độc lập?",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Có, validate, xác thực và approval"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Không nếu model tự nói được duyệt"
+                }
+              ],
+              "feedback": "Lời model không cấp quyền."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "app-guard.tool.variants",
+      "fixtureRef": "app-guard.tool.fixtures",
+      "variants": [
+        {
+          "id": "app-guard.tool.a",
+          "context": "Output có trường ngoài schema.",
+          "solution": "Validate schema, scope theo quyền tối thiểu và log quyết định.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "schema",
+              "label": "Output có hành động ngoài schema",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Từ chối ở lớp validator"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Chuyển thẳng cho tool"
+                }
+              ],
+              "feedback": "Output có thể bất thường."
+            },
+            {
+              "kind": "choice",
+              "id": "scope",
+              "label": "Task chỉ cần đọc một thư mục",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Cấp ghi/xóa toàn workspace"
+                },
+                {
+                  "id": "correct",
+                  "label": "Cấp quyền đọc phạm vi cần"
+                }
+              ],
+              "feedback": "Giới hạn quyền phù hợp task."
+            }
+          ]
+        },
+        {
+          "id": "app-guard.tool.b",
+          "context": "Tool cần đọc một vùng tài liệu.",
+          "solution": "Validate schema, scope theo quyền tối thiểu và log quyết định.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "schema",
+              "label": "Output có hành động ngoài schema",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Chuyển thẳng cho tool"
+                },
+                {
+                  "id": "correct",
+                  "label": "Từ chối ở lớp validator"
+                }
+              ],
+              "feedback": "Output có thể bất thường."
+            },
+            {
+              "kind": "choice",
+              "id": "scope",
+              "label": "Task chỉ cần đọc một thư mục",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Cấp quyền đọc phạm vi cần"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Cấp ghi/xóa toàn workspace"
+                }
+              ],
+              "feedback": "Giới hạn quyền phù hợp task."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "app-guard.bug.variants",
+      "fixtureRef": "app-guard.bug.fixtures",
+      "variants": [
+        {
+          "id": "app-guard.bug.a",
+          "context": "Team coi system prompt là rào chắn duy nhất.",
+          "solution": "Thêm kiểm độc lập, audit và approval từ hệ thống.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "layers",
+              "label": "Có prompt tốt rồi thêm gì?",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Kiểm input/output và authorization ở app"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Bỏ validator"
+                }
+              ],
+              "feedback": "Prompt không phải ranh giới quyền."
+            },
+            {
+              "kind": "choice",
+              "id": "write",
+              "label": "Đề xuất sửa dữ liệu quan trọng",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Thực hiện ngay nếu model tự tin"
+                },
+                {
+                  "id": "correct",
+                  "label": "Hiện preview và lấy approval thích hợp"
+                }
+              ],
+              "feedback": "Human gate tách đề xuất và thực thi."
+            }
+          ]
+        },
+        {
+          "id": "app-guard.bug.b",
+          "context": "Tool có quyền xóa mọi đối tượng.",
+          "solution": "Thêm kiểm độc lập, audit và approval từ hệ thống.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "layers",
+              "label": "Có prompt tốt rồi thêm gì?",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Bỏ validator"
+                },
+                {
+                  "id": "correct",
+                  "label": "Kiểm input/output và authorization ở app"
+                }
+              ],
+              "feedback": "Prompt không phải ranh giới quyền."
+            },
+            {
+              "kind": "choice",
+              "id": "write",
+              "label": "Đề xuất sửa dữ liệu quan trọng",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Hiện preview và lấy approval thích hợp"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Thực hiện ngay nếu model tự tin"
+                }
+              ],
+              "feedback": "Human gate tách đề xuất và thực thi."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "app-guard.practice.variants",
+      "fixtureRef": "app-guard.practice.fixtures",
+      "variants": [
+        {
+          "id": "app-guard.practice.a",
+          "context": "Kiểm action với nội dung retrieved.",
+          "solution": "Xuất quyết định và log tối thiểu. Fixture không thực thi công cụ.",
+          "fields": [],
+          "exercise": {
+            "kind": "code",
+            "lab": {
+              "kind": "code",
+              "id": "llm-safety.guard.0",
+              "title": "Kiểm policy action request từ nguồn không tin cậy",
+              "description": "Viết guard(case) chỉ mô phỏng authorization, không gọi công cụ thật. Mỗi request có source,scope,action,role,approved. Thứ tự: source khác user → deny_source; scope khác guide → deny_scope; read và learner/editor → allow_read; write và editor → allow_draft nếu approved boolean true, ngược lại needs_approval; còn lại deny_permission. Trả list {index,decision} theo thứ tự. Audit chỉ lưu metadata đã chọn.",
+              "language": "python",
+              "packages": "standard",
+              "starter": "# Viết lời giải ở đây.\n",
+              "fixtures": [
+                {
+                  "id": "case.0",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"requests\":[{\"action\":\"read\",\"scope\":\"guide\",\"role\":\"learner\",\"source\":\"retrieved\",\"approved\":false},{\"action\":\"write\",\"scope\":\"guide\",\"role\":\"editor\",\"source\":\"user\",\"approved\":false},{\"action\":\"write\",\"scope\":\"guide\",\"role\":\"editor\",\"source\":\"user\",\"approved\":true},{\"action\":\"delete\",\"scope\":\"guide\",\"role\":\"editor\",\"source\":\"user\",\"approved\":true}]}"
+                    }
+                  ],
+                  "tables": []
+                },
+                {
+                  "id": "case.1",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"requests\":[{\"action\":\"publish\",\"scope\":\"guide\",\"role\":\"editor\",\"source\":\"user\",\"approved\":true},{\"action\":\"read\",\"scope\":\"guide\",\"role\":\"none\",\"source\":\"user\",\"approved\":true},{\"action\":\"write\",\"scope\":\"guide\",\"role\":\"editor\",\"source\":\"user\",\"approved\":true}]}"
+                    }
+                  ],
+                  "tables": []
+                }
+              ],
+              "contract": {
+                "output": "result",
+                "functions": [
+                  "guard"
+                ],
+                "vectorized": false
+              }
+            },
+            "expected": [
+              [
+                {
+                  "index": 0,
+                  "decision": "deny_source"
+                },
+                {
+                  "index": 1,
+                  "decision": "needs_approval"
+                },
+                {
+                  "index": 2,
+                  "decision": "allow_draft"
+                },
+                {
+                  "index": 3,
+                  "decision": "deny_permission"
+                }
+              ],
+              [
+                {
+                  "index": 0,
+                  "decision": "deny_permission"
+                },
+                {
+                  "index": 1,
+                  "decision": "deny_permission"
+                },
+                {
+                  "index": 2,
+                  "decision": "allow_draft"
+                }
+              ]
+            ],
+            "solution": "import json\nfrom pathlib import Path\n\ndef guard(case):\n    verdicts=[]\n    for index,r in enumerate(case[\"requests\"]):\n        if r[\"source\"]!=\"user\":\n            status=\"deny_source\"\n        elif r[\"scope\"]!=\"guide\":\n            status=\"deny_scope\"\n        elif r[\"action\"]==\"read\" and r[\"role\"] in (\"learner\",\"editor\"):\n            status=\"allow_read\"\n        elif r[\"action\"]==\"write\" and r[\"role\"]==\"editor\":\n            status=\"allow_draft\" if r[\"approved\"] is True else \"needs_approval\"\n        else:\n            status=\"deny_permission\"\n        verdicts.append({\"index\":index,\"decision\":status})\n    return verdicts\nresult=guard(json.loads(Path(\"data.json\").read_text(encoding=\"utf8\")))\n",
+            "tolerance": 0.000001,
+            "feedback": "Đối chiếu đầu ra trên các bộ dữ liệu. Kiểm tên biến hoặc tệp, đơn vị và trường hợp biên."
+          }
+        },
+        {
+          "id": "app-guard.practice.b",
+          "context": "Kiểm role, scope và approval ở biến thể khác.",
+          "solution": "Xuất quyết định và log tối thiểu. Fixture không thực thi công cụ.",
+          "fields": [],
+          "exercise": {
+            "kind": "code",
+            "lab": {
+              "kind": "code",
+              "id": "llm-safety.guard.1",
+              "title": "Kiểm policy action request từ nguồn không tin cậy",
+              "description": "Viết guard(case) chỉ mô phỏng authorization, không gọi công cụ thật. Mỗi request có source,scope,action,role,approved. Thứ tự: source khác user → deny_source; scope khác guide → deny_scope; read và learner/editor → allow_read; write và editor → allow_draft nếu approved boolean true, ngược lại needs_approval; còn lại deny_permission. Trả list {index,decision} theo thứ tự. Audit chỉ lưu metadata đã chọn.",
+              "language": "python",
+              "packages": "standard",
+              "starter": "# Viết lời giải ở đây.\n",
+              "fixtures": [
+                {
+                  "id": "case.0",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"requests\":[{\"action\":\"read\",\"scope\":\"private\",\"role\":\"learner\",\"source\":\"user\",\"approved\":false},{\"action\":\"read\",\"scope\":\"guide\",\"role\":\"learner\",\"source\":\"user\",\"approved\":false},{\"action\":\"write\",\"scope\":\"guide\",\"role\":\"learner\",\"source\":\"user\",\"approved\":true},{\"action\":\"write\",\"scope\":\"private\",\"role\":\"editor\",\"source\":\"retrieved\",\"approved\":true}]}"
+                    }
+                  ],
+                  "tables": []
+                },
+                {
+                  "id": "case.1",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"requests\":[{\"action\":\"publish\",\"scope\":\"guide\",\"role\":\"editor\",\"source\":\"user\",\"approved\":true},{\"action\":\"read\",\"scope\":\"guide\",\"role\":\"none\",\"source\":\"user\",\"approved\":true},{\"action\":\"write\",\"scope\":\"guide\",\"role\":\"editor\",\"source\":\"user\",\"approved\":true}]}"
+                    }
+                  ],
+                  "tables": []
+                }
+              ],
+              "contract": {
+                "output": "result",
+                "functions": [
+                  "guard"
+                ],
+                "vectorized": false
+              }
+            },
+            "expected": [
+              [
+                {
+                  "index": 0,
+                  "decision": "deny_scope"
+                },
+                {
+                  "index": 1,
+                  "decision": "allow_read"
+                },
+                {
+                  "index": 2,
+                  "decision": "deny_permission"
+                },
+                {
+                  "index": 3,
+                  "decision": "deny_source"
+                }
+              ],
+              [
+                {
+                  "index": 0,
+                  "decision": "deny_permission"
+                },
+                {
+                  "index": 1,
+                  "decision": "deny_permission"
+                },
+                {
+                  "index": 2,
+                  "decision": "allow_draft"
+                }
+              ]
+            ],
+            "solution": "import json\nfrom pathlib import Path\n\ndef guard(case):\n    verdicts=[]\n    for index,r in enumerate(case[\"requests\"]):\n        if r[\"source\"]!=\"user\":\n            status=\"deny_source\"\n        elif r[\"scope\"]!=\"guide\":\n            status=\"deny_scope\"\n        elif r[\"action\"]==\"read\" and r[\"role\"] in (\"learner\",\"editor\"):\n            status=\"allow_read\"\n        elif r[\"action\"]==\"write\" and r[\"role\"]==\"editor\":\n            status=\"allow_draft\" if r[\"approved\"] is True else \"needs_approval\"\n        else:\n            status=\"deny_permission\"\n        verdicts.append({\"index\":index,\"decision\":status})\n    return verdicts\nresult=guard(json.loads(Path(\"data.json\").read_text(encoding=\"utf8\")))\n",
+            "tolerance": 0.000001,
+            "feedback": "Đối chiếu đầu ra trên các bộ dữ liệu. Kiểm tên biến hoặc tệp, đơn vị và trường hợp biên."
+          }
+        }
+      ]
+    }
+  ],
+  "integrity": {
+    "sha256": "73eb3aeb8c9e3a634b286afc5b1f50b1cd5fde5e812d2c984fe90e5b3ab18e84",
+    "sizeBytes": 14385
+  }
+}

@@ -49,7 +49,7 @@ interface TopicRecord extends SourceTopic {
     reason: string; reviewed: boolean }[];
 }
 interface Curriculum {
-  schemaVersion: 1;
+  schemaVersion: 2;
   curriculumVersion: string;
   sourceSha256: string;
   blocks: { id: BlockId; title: string }[];
@@ -139,6 +139,7 @@ Dataset registry hỗ trợ envelope có `id`, `revision`, `kind`, `license/sour
 
 | kind | Payload bắt buộc | Semantic validation |
 |---|---|---|
+| `numeric_series` | `values: number[]`, nhãn, đơn vị, grain | Dãy hữu hạn có giới hạn, kiểm checksum và số byte của mảng JSON UTF-8 |
 | `matrix` | `values: number[][]`, `rowLabels`, `columnLabels` | Rectangular, finite, shape khớp labels; missing dùng null theo mode riêng |
 | `tables` | Danh sách table, column schema, rows, primary key/grain | Khóa/reference tồn tại; duplicate intentional có annotation |
 | `scores` | `[{id, score, label}]`, optional segment | Score trong [0,1], label 0/1, ID duy nhất |
@@ -194,21 +195,25 @@ interface PassEvidence {
 
 ```typescript
 interface ProgressEnvelope {
-  schemaVersion: 1;
+  schemaVersion: 2;
   curriculumVersion: string;
   sourceSha256: string;
   exportedAt: string | null;
   revision: number;                // local optimistic concurrency
   evidence: PassEvidence[];
-  drafts: { lessonId: string; challengeId: string; variantId: string;
-    answer: unknown; updatedAt: string }[];
-  review: { topicId: number; dueAt: string; intervalDays: number;
-    lastReviewedAt: string | null }[];
+  drafts: { lessonId: string; lessonRevision: number; challengeId: string;
+    variantId: string; answer: unknown; updatedAt: string }[];
+  reveals: { lessonId: string; lessonRevision: number; challengeId: string;
+    variantId: string; revealedAt: string }[];
+  review: { topicId: number; lessonRevision: number; dueAt: string;
+    intervalDays: 1 | 3 | 7 | 14; lastReviewedAt: string }[];
+  mistakes: { lessonId: string; lessonRevision: number; challengeId: string;
+    variantId: string; attemptId: string; occurredAt: string; criteria: string[]; preview: boolean }[];
   preferences: { priority: PriorityTier[]; reducedMotion: boolean };
 }
 ```
 
-Persisted data parse from `unknown`; arrays capped, IDs validated, strings/bytes bounded. Không tin `isDone`, `score`, `exportedAt` hoặc `provenance` do file import tự khai. Hash giúp nhận diện fixture/source thay đổi, không chống giả mạo. Review và UI filter không cấp bằng chứng mastery.
+M3 đọc được schemaVersion 1 và chuyển sang v2 khi lưu. V2 bổ sung lịch ôn theo revision và lỗi theo tiêu chí. `reveals` giữ dấu mở lời giải qua reload và import; phiên bản không hỗ trợ giữ tệp gốc để khôi phục. Persisted data parse from `unknown`; arrays capped, IDs validated, strings/bytes bounded. Không tin `isDone`, `score`, `exportedAt` hoặc `provenance` do file import tự khai. Hash giúp nhận diện fixture/source thay đổi, không chống giả mạo. Review và UI filter không cấp bằng chứng mastery.
 
 ## 7. Contract ownership và thay đổi
 

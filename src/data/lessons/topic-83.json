@@ -1,0 +1,1008 @@
+{
+  "lesson": {
+    "schemaVersion": 1,
+    "id": "topic.83",
+    "topicId": 83,
+    "scope": "topic",
+    "status": "review",
+    "revision": 1,
+    "title": "Explainability vs Predictive Performance",
+    "objectives": [
+      {
+        "id": "model-choice.concept",
+        "text": "Phân biệt transparent, post-hoc và quan sát AUC."
+      },
+      {
+        "id": "model-choice.tool",
+        "text": "Nối logistic, cây, boosting và SHAP với yêu cầu."
+      },
+      {
+        "id": "model-choice.bug",
+        "text": "Xem mục tiêu vận hành và độ tin cậy."
+      },
+      {
+        "id": "model-choice.practice",
+        "text": "Viết bằng chứng, giới hạn và đề xuất có thể kiểm."
+      }
+    ],
+    "sourceRefs": [
+      {
+        "section": "objective",
+        "itemIndex": 0
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 0
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 1
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 2
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 3
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 4
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 0
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 0
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 0
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 1
+      },
+      {
+        "section": "doneCriteria",
+        "itemIndex": 0
+      }
+    ],
+    "sources": [
+      "model-choice.source1"
+    ],
+    "game": {
+      "type": "DECISION_SCENARIO",
+      "scenarioRef": "tradeoff.memo.0",
+      "objectiveMetricIds": [
+        "evidence"
+      ],
+      "allowMultipleSolutions": true
+    },
+    "challenges": [
+      {
+        "id": "model-choice.concept",
+        "pillar": "essence",
+        "required": true,
+        "prompt": "Đọc trade-off performance và giải thích",
+        "variantSetId": "model-choice.concept.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "model-choice.concept.fixtures"
+        },
+        "hints": [
+          "Đọc tình huống.",
+          "Xác định điều cần kiểm.",
+          "Đối chiếu với ví dụ trong Khám phá."
+        ]
+      },
+      {
+        "id": "model-choice.tool",
+        "pillar": "tooling",
+        "required": true,
+        "prompt": "Chọn công cụ đo và kiểm giải thích",
+        "variantSetId": "model-choice.tool.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "model-choice.tool.fixtures"
+        },
+        "hints": [
+          "Đọc tình huống.",
+          "Xác định điều cần kiểm.",
+          "Đối chiếu với ví dụ trong Khám phá."
+        ]
+      },
+      {
+        "id": "model-choice.bug",
+        "pillar": "pitfall",
+        "required": true,
+        "prompt": "Sửa lựa chọn chỉ vì model phức tạp hơn",
+        "variantSetId": "model-choice.bug.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "model-choice.bug.fixtures"
+        },
+        "hints": [
+          "Đọc tình huống.",
+          "Xác định điều cần kiểm.",
+          "Đối chiếu với ví dụ trong Khám phá."
+        ]
+      },
+      {
+        "id": "model-choice.practice",
+        "pillar": "practice",
+        "required": true,
+        "prompt": "Xuất memo chọn model theo constraint",
+        "variantSetId": "model-choice.practice.variants",
+        "validator": {
+          "id": "engine.artifact",
+          "version": 1,
+          "fixtureRef": "model-choice.practice.fixtures"
+        },
+        "hints": [
+          "Đổi đúng đơn vị AUC.",
+          "Đọc giới hạn latency hoặc giải thích.",
+          "Nêu điều kiện cho thử shadow."
+        ]
+      }
+    ],
+    "coverage": [
+      {
+        "section": "objective",
+        "itemIndex": 0,
+        "competencyId": "model-choice.practice",
+        "challengeIds": [
+          "model-choice.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 0,
+        "competencyId": "model-choice.concept",
+        "challengeIds": [
+          "model-choice.concept",
+          "model-choice.tool"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 1,
+        "competencyId": "model-choice.concept",
+        "challengeIds": [
+          "model-choice.concept",
+          "model-choice.tool"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 2,
+        "competencyId": "model-choice.concept",
+        "challengeIds": [
+          "model-choice.concept",
+          "model-choice.bug",
+          "model-choice.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 3,
+        "competencyId": "model-choice.concept",
+        "challengeIds": [
+          "model-choice.concept",
+          "model-choice.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 4,
+        "competencyId": "model-choice.bug",
+        "challengeIds": [
+          "model-choice.bug",
+          "model-choice.practice"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 0,
+        "competencyId": "model-choice.tool",
+        "challengeIds": [
+          "model-choice.tool",
+          "model-choice.practice"
+        ]
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 0,
+        "competencyId": "model-choice.practice",
+        "challengeIds": [
+          "model-choice.practice"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 0,
+        "competencyId": "model-choice.bug",
+        "challengeIds": [
+          "model-choice.bug",
+          "model-choice.practice"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 1,
+        "competencyId": "model-choice.bug",
+        "challengeIds": [
+          "model-choice.bug",
+          "model-choice.practice"
+        ]
+      },
+      {
+        "section": "doneCriteria",
+        "itemIndex": 0,
+        "competencyId": "model-choice.practice",
+        "challengeIds": [
+          "model-choice.practice"
+        ]
+      }
+    ],
+    "passPolicy": {
+      "requiredPillars": [
+        "essence",
+        "tooling",
+        "pitfall",
+        "practice"
+      ]
+    }
+  },
+  "labs": [
+    {
+      "kind": "decision",
+      "id": "tradeoff.memo.0",
+      "title": "Viết memo chọn model khi chênh AUC nhỏ",
+      "description": "A là boosting và B là logistic. Đội yêu cầu thời gian phản hồi tối đa 45 ms.",
+      "stages": [
+        {
+          "id": "delta",
+          "label": "Độ lớn performance",
+          "options": [
+            {
+              "id": "a",
+              "label": "0,5 điểm phần trăm AUC, cần CI và cùng split",
+              "note": "Chênh 0.005 trên thang 0–1."
+            },
+            {
+              "id": "b",
+              "label": "0,5 AUC, chắc chắn chênh rất lớn",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "interpret",
+          "label": "Loại bằng chứng giải thích",
+          "options": [
+            {
+              "id": "a",
+              "label": "SHAP bảo đảm model minh bạch toàn bộ",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "b",
+              "label": "Hệ số đọc theo đơn vị gốc; SHAP là giải thích post-hoc theo background",
+              "note": "Các phương pháp có điều kiện và giới hạn."
+            }
+          ]
+        },
+        {
+          "id": "ops",
+          "label": "Constraint vận hành",
+          "options": [
+            {
+              "id": "a",
+              "label": "Kiểm latency p95, maintenance, review và chủ sở hữu",
+              "note": "Điểm và triển khai đều cần đạt."
+            },
+            {
+              "id": "b",
+              "label": "Chọn chỉ bằng accuracy không kể quy trình",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "recommend",
+          "label": "Khuyến nghị",
+          "options": [
+            {
+              "id": "a",
+              "label": "Triển khai boosting cho mọi đánh giá vì AUC lớn hơn",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "b",
+              "label": "Chọn logistic B. A vượt 20 ms và hơn 0,5 điểm % AUC.",
+              "note": "So phương án với tiêu chí và delta thực tế."
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "kind": "table",
+        "columns": [
+          "Model",
+          "ROC-AUC",
+          "p95 (ms)",
+          "Giải thích"
+        ],
+        "rows": [
+          [
+            "A boosting",
+            0.825,
+            65,
+            "Post-hoc"
+          ],
+          [
+            "B logistic",
+            0.82,
+            15,
+            "Hệ số + score"
+          ]
+        ]
+      },
+      "exportTitle": "Decision memo model choice"
+    },
+    {
+      "kind": "decision",
+      "id": "tradeoff.memo.1",
+      "title": "Viết memo chọn model khi chênh AUC nhỏ",
+      "description": "A là boosting và B là logistic. Đội yêu cầu mỗi nhãn phải giải thích được theo hệ số và đặc trưng gốc.",
+      "stages": [
+        {
+          "id": "delta",
+          "label": "Độ lớn performance",
+          "options": [
+            {
+              "id": "a",
+              "label": "0,5 điểm phần trăm AUC, cần CI và cùng split",
+              "note": "Chênh 0.005 trên thang 0–1."
+            },
+            {
+              "id": "b",
+              "label": "0,5 AUC, chắc chắn chênh rất lớn",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "interpret",
+          "label": "Loại bằng chứng giải thích",
+          "options": [
+            {
+              "id": "a",
+              "label": "SHAP bảo đảm model minh bạch toàn bộ",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "b",
+              "label": "Hệ số đọc theo đơn vị gốc; SHAP là giải thích post-hoc theo background",
+              "note": "Các phương pháp có điều kiện và giới hạn."
+            }
+          ]
+        },
+        {
+          "id": "ops",
+          "label": "Constraint vận hành",
+          "options": [
+            {
+              "id": "a",
+              "label": "Kiểm latency p95, maintenance, review và chủ sở hữu",
+              "note": "Điểm và triển khai đều cần đạt."
+            },
+            {
+              "id": "b",
+              "label": "Chọn chỉ bằng accuracy không kể quy trình",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "recommend",
+          "label": "Khuyến nghị",
+          "options": [
+            {
+              "id": "a",
+              "label": "Triển khai boosting cho mọi đánh giá vì AUC lớn hơn",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "b",
+              "label": "Giữ logistic B cho luồng cần giải thích, so A trong shadow có guardrail.",
+              "note": "So phương án với tiêu chí và delta thực tế."
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "kind": "table",
+        "columns": [
+          "Model",
+          "ROC-AUC",
+          "p95 (ms)",
+          "Giải thích"
+        ],
+        "rows": [
+          [
+            "A boosting",
+            0.855,
+            22,
+            "Post-hoc"
+          ],
+          [
+            "B logistic",
+            0.85,
+            15,
+            "Hệ số + score"
+          ]
+        ]
+      },
+      "exportTitle": "Decision memo model choice"
+    }
+  ],
+  "guide": {
+    "intro": "Điểm cao hơn có đáng đổi tốc độ, khả năng giải thích và bảo trì không? Quyết định cần người dùng, chi phí và bằng chứng khác nhau theo môi trường.",
+    "next": "Đọc delta AUC, giới hạn, latency và hoàn thành memo cho stakeholder.",
+    "methods": [
+      {
+        "label": "Minh bạch và giải thích",
+        "description": "Mô hình logistic hoặc cây nhỏ có thể kiểm logic global. Mô hình boosting phức tạp thường cần giải thích post-hoc. Local explanation chỉ mô tả một dự đoán."
+      },
+      {
+        "label": "Độ lớn và độ bất định",
+        "description": "So cùng dữ liệu/metric, đọc delta và khoảng bất định. Đổi 0.005 AUC thành 0,5 điểm phần trăm. Xem ngưỡng thực tế bằng risk tolerance, khả năng kiểm và action."
+      },
+      {
+        "label": "Quyết định có điều kiện",
+        "description": "Bài toán rủi ro cao đòi quy trình thẩm định và khả năng giải thích theo yêu cầu của đội chịu trách nhiệm. Báo p95 latency, công bảo trì và điều kiện thử shadow hoặc quay lui."
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "model-choice.source1",
+      "publisher": "scikit-learn",
+      "title": "Inspection",
+      "url": "https://scikit-learn.org/stable/modules/inspection.html",
+      "purpose": "Đối chiếu API và giả định của phương pháp.",
+      "versionScope": "Tài liệu tham chiếu",
+      "retrievedOn": "2026-11-26",
+      "topicIds": [
+        83
+      ],
+      "licenseStatus": "reference_link_only_no_copied_assets",
+      "attribution": "scikit-learn",
+      "notes": "Đọc sâu tùy chọn."
+    }
+  ],
+  "variantSets": [
+    {
+      "id": "model-choice.concept.variants",
+      "fixtureRef": "model-choice.concept.fixtures",
+      "variants": [
+        {
+          "id": "model-choice.concept.a",
+          "context": "A .825 và B .820.",
+          "solution": "Delta là 0,005. Đọc nguồn giải thích và yêu cầu vận hành.",
+          "fields": [
+            {
+              "kind": "number",
+              "id": "delta",
+              "label": "AUC delta theo điểm phần trăm",
+              "expected": 0.5,
+              "tolerance": 0.00001,
+              "feedback": "Hiệu bằng .005 rồi nhân 100."
+            },
+            {
+              "kind": "choice",
+              "id": "local",
+              "label": "Giải thích cho một người dùng",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Chỉ top feature toàn mô hình"
+                },
+                {
+                  "id": "correct",
+                  "label": "Kiểm lý do của dự đoán riêng này"
+                }
+              ],
+              "feedback": "Local giải thích từng trường hợp."
+            }
+          ]
+        },
+        {
+          "id": "model-choice.concept.b",
+          "context": "Một yêu cầu giải thích score từng trường hợp.",
+          "solution": "Delta là 0,005. Đọc nguồn giải thích và yêu cầu vận hành.",
+          "fields": [
+            {
+              "kind": "number",
+              "id": "delta",
+              "label": "AUC delta theo điểm phần trăm",
+              "expected": 0.5,
+              "tolerance": 0.00001,
+              "feedback": "Hiệu bằng .005 rồi nhân 100."
+            },
+            {
+              "kind": "choice",
+              "id": "local",
+              "label": "Giải thích cho một người dùng",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Kiểm lý do của dự đoán riêng này"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Chỉ top feature toàn mô hình"
+                }
+              ],
+              "feedback": "Local giải thích từng trường hợp."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "model-choice.tool.variants",
+      "fixtureRef": "model-choice.tool.fixtures",
+      "variants": [
+        {
+          "id": "model-choice.tool.a",
+          "context": "Cần đọc coefficient cùng đơn vị.",
+          "solution": "Logistic có thể xem coefficient. SHAP hỗ trợ post-hoc. Đọc cả dữ liệu đối chiếu.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "logistic",
+              "label": "Kiểm đơn vị của hệ số",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Map coefficient về feature và scaling"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Đọc coef không ghi đơn vị"
+                }
+              ],
+              "feedback": "Giá trị phụ thuộc biến đổi đầu vào."
+            },
+            {
+              "kind": "choice",
+              "id": "shap",
+              "label": "SHAP cho boosting giúp gì?",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Bảo đảm mọi điểm được giải thích nhân quả"
+                },
+                {
+                  "id": "correct",
+                  "label": "Mô tả attribution theo background"
+                }
+              ],
+              "feedback": "Attribution phụ thuộc mô hình và giả định."
+            }
+          ]
+        },
+        {
+          "id": "model-choice.tool.b",
+          "context": "Cần giải thích score của boosting.",
+          "solution": "Logistic có thể xem coefficient. SHAP hỗ trợ post-hoc. Đọc cả dữ liệu đối chiếu.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "logistic",
+              "label": "Kiểm đơn vị của hệ số",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Đọc coef không ghi đơn vị"
+                },
+                {
+                  "id": "correct",
+                  "label": "Map coefficient về feature và scaling"
+                }
+              ],
+              "feedback": "Giá trị phụ thuộc biến đổi đầu vào."
+            },
+            {
+              "kind": "choice",
+              "id": "shap",
+              "label": "SHAP cho boosting giúp gì?",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Mô tả attribution theo background"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Bảo đảm mọi điểm được giải thích nhân quả"
+                }
+              ],
+              "feedback": "Attribution phụ thuộc mô hình và giả định."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "model-choice.bug.variants",
+      "fixtureRef": "model-choice.bug.fixtures",
+      "variants": [
+        {
+          "id": "model-choice.bug.a",
+          "context": "Model khó giải thích chỉ hơn AUC nhỏ.",
+          "solution": "So delta với CI và constraint. Ghi giới hạn của post-hoc.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "complex",
+              "label": "Khi model A vượt giới hạn latency",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Giữ model đạt constraint hoặc thử shadow sau tối ưu"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Triển khai A vì AUC tốt hơn"
+                }
+              ],
+              "feedback": "Constraint là điều kiện ra quyết định."
+            },
+            {
+              "kind": "choice",
+              "id": "transparency",
+              "label": "Viết về post-hoc",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Gọi là toàn bộ logic minh bạch"
+                },
+                {
+                  "id": "correct",
+                  "label": "Nêu nền so sánh và phạm vi giải thích"
+                }
+              ],
+              "feedback": "Giải thích là một lớp phân tích hành vi model."
+            }
+          ]
+        },
+        {
+          "id": "model-choice.bug.b",
+          "context": "Báo cáo gọi post-hoc là model hoàn toàn minh bạch.",
+          "solution": "So delta với CI và constraint. Ghi giới hạn của post-hoc.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "complex",
+              "label": "Khi model A vượt giới hạn latency",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Triển khai A vì AUC tốt hơn"
+                },
+                {
+                  "id": "correct",
+                  "label": "Giữ model đạt constraint hoặc thử shadow sau tối ưu"
+                }
+              ],
+              "feedback": "Constraint là điều kiện ra quyết định."
+            },
+            {
+              "kind": "choice",
+              "id": "transparency",
+              "label": "Viết về post-hoc",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Nêu nền so sánh và phạm vi giải thích"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Gọi là toàn bộ logic minh bạch"
+                }
+              ],
+              "feedback": "Giải thích là một lớp phân tích hành vi model."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "model-choice.practice.variants",
+      "fixtureRef": "model-choice.practice.fixtures",
+      "variants": [
+        {
+          "id": "model-choice.practice.a",
+          "context": "Chọn trong hệ thống giới hạn p95.",
+          "solution": "Ghi trade-off, bằng chứng, giới hạn và hành động.",
+          "fields": [],
+          "exercise": {
+            "kind": "decision",
+            "lab": {
+              "kind": "decision",
+              "id": "tradeoff.memo.0",
+              "title": "Viết memo chọn model khi chênh AUC nhỏ",
+              "description": "A là boosting và B là logistic. Đội yêu cầu thời gian phản hồi tối đa 45 ms.",
+              "stages": [
+                {
+                  "id": "delta",
+                  "label": "Độ lớn performance",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "0,5 điểm phần trăm AUC, cần CI và cùng split",
+                      "note": "Chênh 0.005 trên thang 0–1."
+                    },
+                    {
+                      "id": "b",
+                      "label": "0,5 AUC, chắc chắn chênh rất lớn",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    }
+                  ]
+                },
+                {
+                  "id": "interpret",
+                  "label": "Loại bằng chứng giải thích",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "SHAP bảo đảm model minh bạch toàn bộ",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    },
+                    {
+                      "id": "b",
+                      "label": "Hệ số đọc theo đơn vị gốc; SHAP là giải thích post-hoc theo background",
+                      "note": "Các phương pháp có điều kiện và giới hạn."
+                    }
+                  ]
+                },
+                {
+                  "id": "ops",
+                  "label": "Constraint vận hành",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "Kiểm latency p95, maintenance, review và chủ sở hữu",
+                      "note": "Điểm và triển khai đều cần đạt."
+                    },
+                    {
+                      "id": "b",
+                      "label": "Chọn chỉ bằng accuracy không kể quy trình",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    }
+                  ]
+                },
+                {
+                  "id": "recommend",
+                  "label": "Khuyến nghị",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "Triển khai boosting cho mọi đánh giá vì AUC lớn hơn",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    },
+                    {
+                      "id": "b",
+                      "label": "Chọn logistic B. A vượt 20 ms và hơn 0,5 điểm % AUC.",
+                      "note": "So phương án với tiêu chí và delta thực tế."
+                    }
+                  ]
+                }
+              ],
+              "analysis": {
+                "kind": "table",
+                "columns": [
+                  "Model",
+                  "ROC-AUC",
+                  "p95 (ms)",
+                  "Giải thích"
+                ],
+                "rows": [
+                  [
+                    "A boosting",
+                    0.825,
+                    65,
+                    "Post-hoc"
+                  ],
+                  [
+                    "B logistic",
+                    0.82,
+                    15,
+                    "Hệ số + score"
+                  ]
+                ]
+              },
+              "exportTitle": "Decision memo model choice"
+            },
+            "accepted": {
+              "delta": [
+                "a"
+              ],
+              "interpret": [
+                "b"
+              ],
+              "ops": [
+                "a"
+              ],
+              "recommend": [
+                "b"
+              ]
+            },
+            "solution": {
+              "kind": "decision",
+              "choices": {
+                "delta": "a",
+                "interpret": "b",
+                "ops": "a",
+                "recommend": "b"
+              }
+            },
+            "feedback": "So sánh từng lựa chọn với câu hỏi, bảng số liệu và điều kiện của tình huống."
+          }
+        },
+        {
+          "id": "model-choice.practice.b",
+          "context": "Chọn trong hệ thống cần giải thích feature gốc.",
+          "solution": "Ghi trade-off, bằng chứng, giới hạn và hành động.",
+          "fields": [],
+          "exercise": {
+            "kind": "decision",
+            "lab": {
+              "kind": "decision",
+              "id": "tradeoff.memo.1",
+              "title": "Viết memo chọn model khi chênh AUC nhỏ",
+              "description": "A là boosting và B là logistic. Đội yêu cầu mỗi nhãn phải giải thích được theo hệ số và đặc trưng gốc.",
+              "stages": [
+                {
+                  "id": "delta",
+                  "label": "Độ lớn performance",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "0,5 điểm phần trăm AUC, cần CI và cùng split",
+                      "note": "Chênh 0.005 trên thang 0–1."
+                    },
+                    {
+                      "id": "b",
+                      "label": "0,5 AUC, chắc chắn chênh rất lớn",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    }
+                  ]
+                },
+                {
+                  "id": "interpret",
+                  "label": "Loại bằng chứng giải thích",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "SHAP bảo đảm model minh bạch toàn bộ",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    },
+                    {
+                      "id": "b",
+                      "label": "Hệ số đọc theo đơn vị gốc; SHAP là giải thích post-hoc theo background",
+                      "note": "Các phương pháp có điều kiện và giới hạn."
+                    }
+                  ]
+                },
+                {
+                  "id": "ops",
+                  "label": "Constraint vận hành",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "Kiểm latency p95, maintenance, review và chủ sở hữu",
+                      "note": "Điểm và triển khai đều cần đạt."
+                    },
+                    {
+                      "id": "b",
+                      "label": "Chọn chỉ bằng accuracy không kể quy trình",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    }
+                  ]
+                },
+                {
+                  "id": "recommend",
+                  "label": "Khuyến nghị",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "Triển khai boosting cho mọi đánh giá vì AUC lớn hơn",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    },
+                    {
+                      "id": "b",
+                      "label": "Giữ logistic B cho luồng cần giải thích, so A trong shadow có guardrail.",
+                      "note": "So phương án với tiêu chí và delta thực tế."
+                    }
+                  ]
+                }
+              ],
+              "analysis": {
+                "kind": "table",
+                "columns": [
+                  "Model",
+                  "ROC-AUC",
+                  "p95 (ms)",
+                  "Giải thích"
+                ],
+                "rows": [
+                  [
+                    "A boosting",
+                    0.855,
+                    22,
+                    "Post-hoc"
+                  ],
+                  [
+                    "B logistic",
+                    0.85,
+                    15,
+                    "Hệ số + score"
+                  ]
+                ]
+              },
+              "exportTitle": "Decision memo model choice"
+            },
+            "accepted": {
+              "delta": [
+                "a"
+              ],
+              "interpret": [
+                "b"
+              ],
+              "ops": [
+                "a"
+              ],
+              "recommend": [
+                "b"
+              ]
+            },
+            "solution": {
+              "kind": "decision",
+              "choices": {
+                "delta": "a",
+                "interpret": "b",
+                "ops": "a",
+                "recommend": "b"
+              }
+            },
+            "feedback": "So sánh từng lựa chọn với câu hỏi, bảng số liệu và điều kiện của tình huống."
+          }
+        }
+      ]
+    }
+  ],
+  "integrity": {
+    "sha256": "016e2661fdff5b2424680681de9526564b90daf4636a5a94de3583417b992d68",
+    "sizeBytes": 13700
+  }
+}

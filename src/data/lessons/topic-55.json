@@ -1,0 +1,1053 @@
+{
+  "lesson": {
+    "schemaVersion": 1,
+    "id": "topic.55",
+    "topicId": 55,
+    "scope": "topic",
+    "status": "review",
+    "revision": 1,
+    "title": "Data Validation",
+    "objectives": [
+      {
+        "id": "quality.rules",
+        "text": "Đọc schema, range, key, cross-field và distribution cùng mức xử lý."
+      },
+      {
+        "id": "quality.api",
+        "text": "Chọn assert, isin, ge/le, is_unique, Pandera và Great Expectations theo nhu cầu."
+      },
+      {
+        "id": "quality.pitfalls",
+        "text": "Đưa kiểm vào runtime và xử lý hợp đồng theo trạng thái."
+      },
+      {
+        "id": "quality.report",
+        "text": "Viết báo cáo deterministic cho dữ liệu hợp lệ và nhiều lỗi."
+      }
+    ],
+    "sourceRefs": [
+      {
+        "section": "objective",
+        "itemIndex": 0
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 0
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 1
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 2
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 3
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 4
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 5
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 0
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 1
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 2
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 0
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 0
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 1
+      },
+      {
+        "section": "doneCriteria",
+        "itemIndex": 0
+      }
+    ],
+    "sources": [
+      "quality.source1"
+    ],
+    "game": {
+      "type": "CODE_REFACTOR_LAB",
+      "language": "python",
+      "mode": "runtime",
+      "starterRef": "quality.policy.0",
+      "allowedCommandIds": ["run", "submit"]
+    },
+    "challenges": [
+      {
+        "id": "quality.rules",
+        "pillar": "essence",
+        "required": true,
+        "prompt": "Phân loại các kiểu rule kiểm dữ liệu",
+        "variantSetId": "quality.rules.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "quality.rules.fixtures"
+        },
+        "hints": [
+          "Xem rule dùng một hay nhiều cột.",
+          "So grain đã cam kết.",
+          "Mức phân bố khác cần xác minh nguyên nhân."
+        ]
+      },
+      {
+        "id": "quality.api",
+        "pillar": "tooling",
+        "required": true,
+        "prompt": "Ghép pandas và công cụ kiểm với rule",
+        "variantSetId": "quality.api.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "quality.api.fixtures"
+        },
+        "hints": [
+          "Dùng phép so vector hóa cho range.",
+          "isin kiểm miền liệt kê.",
+          "Framework giúp quản lý schema hay expectations."
+        ]
+      },
+      {
+        "id": "quality.pitfalls",
+        "pillar": "pitfall",
+        "required": true,
+        "prompt": "Giữ rule thực tế qua mọi batch",
+        "variantSetId": "quality.pitfalls.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "quality.pitfalls.fixtures"
+        },
+        "hints": [
+          "Kiểm đúng nơi nhập dữ liệu.",
+          "Đọc rule theo status.",
+          "Giá trị hiếm có thể hợp lệ."
+        ]
+      },
+      {
+        "id": "quality.report",
+        "pillar": "practice",
+        "required": true,
+        "prompt": "Chạy 10 rule và báo hàng cần cách ly",
+        "variantSetId": "quality.report.variants",
+        "validator": {
+          "id": "runtime.code",
+          "version": 1,
+          "fixtureRef": "quality.report.fixtures"
+        },
+        "hints": [
+          "Chuyển ngày với errors=\"coerce\".",
+          "Đánh dấu mọi key trùng.",
+          "Tổng hợp theo rule và theo dòng."
+        ]
+      }
+    ],
+    "coverage": [
+      {
+        "section": "objective",
+        "itemIndex": 0,
+        "competencyId": "quality.report",
+        "challengeIds": [
+          "quality.report",
+          "quality.pitfalls"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 0,
+        "competencyId": "quality.rules",
+        "challengeIds": [
+          "quality.rules",
+          "quality.report"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 1,
+        "competencyId": "quality.rules",
+        "challengeIds": [
+          "quality.rules",
+          "quality.report"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 2,
+        "competencyId": "quality.rules",
+        "challengeIds": [
+          "quality.rules",
+          "quality.report"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 3,
+        "competencyId": "quality.rules",
+        "challengeIds": [
+          "quality.rules",
+          "quality.report"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 4,
+        "competencyId": "quality.rules",
+        "challengeIds": [
+          "quality.rules",
+          "quality.pitfalls"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 5,
+        "competencyId": "quality.rules",
+        "challengeIds": [
+          "quality.rules",
+          "quality.report"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 0,
+        "competencyId": "quality.api",
+        "challengeIds": [
+          "quality.api"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 1,
+        "competencyId": "quality.api",
+        "challengeIds": [
+          "quality.api",
+          "quality.report"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 2,
+        "competencyId": "quality.api",
+        "challengeIds": [
+          "quality.api"
+        ]
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 0,
+        "competencyId": "quality.report",
+        "challengeIds": [
+          "quality.report"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 0,
+        "competencyId": "quality.pitfalls",
+        "challengeIds": [
+          "quality.pitfalls",
+          "quality.report"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 1,
+        "competencyId": "quality.pitfalls",
+        "challengeIds": [
+          "quality.pitfalls"
+        ]
+      },
+      {
+        "section": "doneCriteria",
+        "itemIndex": 0,
+        "competencyId": "quality.report",
+        "challengeIds": [
+          "quality.report",
+          "quality.pitfalls"
+        ]
+      }
+    ],
+    "passPolicy": {
+      "requiredPillars": [
+        "essence",
+        "tooling",
+        "pitfall",
+        "practice"
+      ]
+    }
+  },
+  "labs": [
+    {
+      "kind": "decision",
+      "id": "quality.policy.0",
+      "title": "Kiểm hợp đồng bảng đơn hàng",
+      "description": "Một batch có đơn chưa thanh toán, mã trùng và thời gian bất thường. Kiểm chính sách theo loại vi phạm.",
+      "stages": [
+        {
+          "id": "key",
+          "label": "Key rỗng hoặc trùng",
+          "options": [
+            {
+              "id": "a",
+              "label": "Fail batch và giữ báo cáo key",
+              "note": "Dòng trùng khiến grain không chắc chắn."
+            },
+            {
+              "id": "b",
+              "label": "Bỏ ngẫu nhiên một bản ghi bị trùng",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "paid",
+          "label": "Ngày thanh toán của pending",
+          "options": [
+            {
+              "id": "a",
+              "label": "Reject mọi null trong paid_at",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "b",
+              "label": "Cho null theo hợp đồng của status pending",
+              "note": "Thông tin chưa phát sinh khi đơn đang chờ."
+            }
+          ]
+        },
+        {
+          "id": "range",
+          "label": "Miền và giá trị bất thường",
+          "options": [
+            {
+              "id": "a",
+              "label": "Quarantine dòng phá rule nghiệp vụ, cảnh báo phân bố lệch theo batch",
+              "note": "Ngoại lệ thực tế khác vi phạm hợp đồng."
+            },
+            {
+              "id": "b",
+              "label": "Loại toàn bộ đơn dương có giá trị cao",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "kind": "table",
+        "columns": [
+          "Rule",
+          "Dòng ví dụ",
+          "Hành động cần kiểm"
+        ],
+        "rows": [
+          [
+            "order_id unique",
+            "A xuất hiện 2 lần",
+            "Grain và trùng key"
+          ],
+          [
+            "paid_at theo status",
+            "pending và null",
+            "Nullability có điều kiện"
+          ],
+          [
+            "Distribution",
+            "median tăng 42%",
+            "Quan sát thay đổi theo batch"
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "decision",
+      "id": "quality.policy.1",
+      "title": "Kiểm hợp đồng bảng đơn hàng",
+      "description": "Một batch có đơn chưa thanh toán, mã trùng và thời gian bất thường. Kiểm chính sách theo loại vi phạm.",
+      "stages": [
+        {
+          "id": "key",
+          "label": "Key rỗng hoặc trùng",
+          "options": [
+            {
+              "id": "b",
+              "label": "Fail batch và giữ báo cáo key",
+              "note": "Dòng trùng khiến grain không chắc chắn."
+            },
+            {
+              "id": "a",
+              "label": "Bỏ ngẫu nhiên một bản ghi bị trùng",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "paid",
+          "label": "Ngày thanh toán của pending",
+          "options": [
+            {
+              "id": "b",
+              "label": "Reject mọi null trong paid_at",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "a",
+              "label": "Cho null theo hợp đồng của status pending",
+              "note": "Thông tin chưa phát sinh khi đơn đang chờ."
+            }
+          ]
+        },
+        {
+          "id": "range",
+          "label": "Miền và giá trị bất thường",
+          "options": [
+            {
+              "id": "b",
+              "label": "Quarantine dòng phá rule nghiệp vụ, cảnh báo phân bố lệch theo batch",
+              "note": "Ngoại lệ thực tế khác vi phạm hợp đồng."
+            },
+            {
+              "id": "a",
+              "label": "Loại toàn bộ đơn dương có giá trị cao",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "kind": "table",
+        "columns": [
+          "Rule",
+          "Dòng ví dụ",
+          "Hành động cần kiểm"
+        ],
+        "rows": [
+          [
+            "order_id unique",
+            "A xuất hiện 2 lần",
+            "Grain và trùng key"
+          ],
+          [
+            "paid_at theo status",
+            "pending và null",
+            "Nullability có điều kiện"
+          ],
+          [
+            "Distribution",
+            "median tăng 42%",
+            "Quan sát thay đổi theo batch"
+          ]
+        ]
+      }
+    }
+  ],
+  "guide": {
+    "intro": "Biến kỳ vọng thành rule có thể chạy trên mỗi batch. Xem lỗi dòng, lỗi grain và cảnh báo phân bố, rồi sinh báo cáo 10 luật trên cặp bảng khách hàng và đơn hàng.",
+    "next": "Thử chọn fail, warn và quarantine, rồi viết kiểm tra trên fixture mới.",
+    "methods": [
+      {
+        "label": "Grain, kiểu và ô trống",
+        "description": "Schema mô tả tên/kiểu cột và nullability. Key duy nhất giúp giữ đúng một dòng mỗi đơn. Kiểm customer nằm trong bảng tham chiếu để tìm khóa ngoại sai."
+      },
+      {
+        "label": "Điều kiện trên một hay nhiều cột",
+        "description": "Range kiểm số tiền. Domain kiểm danh sách trạng thái. Cross-field yêu cầu paid_at cho đơn đã trả tiền và ngày trả không sớm hơn lúc tạo."
+      },
+      {
+        "label": "Tách phản ứng theo mức độ",
+        "description": "Fail batch khi grain hỏng. Quarantine các dòng vi phạm có thể cô lập. Warn khi phân bố thay đổi để người vận hành điều tra, vì thay đổi có thể phản ánh dữ liệu thật. Chạy tự động ở điểm nhận dữ liệu."
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "quality.source1",
+      "publisher": "pandas",
+      "title": "pandas.Series.isin",
+      "url": "https://pandas.pydata.org/docs/reference/api/pandas.Series.isin.html",
+      "purpose": "Đối chiếu kiểm thành viên trong miền cho phép.",
+      "versionScope": "Tài liệu tham chiếu",
+      "retrievedOn": "2026-11-26",
+      "topicIds": [
+        55
+      ],
+      "licenseStatus": "reference_link_only_no_copied_assets",
+      "attribution": "pandas",
+      "notes": "Đọc sâu tùy chọn."
+    }
+  ],
+  "variantSets": [
+    {
+      "id": "quality.rules.variants",
+      "fixtureRef": "quality.rules.fixtures",
+      "variants": [
+        {
+          "id": "quality.rules.a",
+          "context": "Batch order có payment date null dù status paid.",
+          "solution": "Rule phụ thuộc status và date là cross-field. Trùng phá uniqueness. Median đổi là cảnh báo phân bố.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "conditional",
+              "label": "paid_at bắt buộc theo status paid",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Cross-field rule"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Chỉ dtype check"
+                }
+              ],
+              "feedback": "Cần đọc cả hai cột."
+            },
+            {
+              "kind": "choice",
+              "id": "key",
+              "label": "Một order_id xuất hiện hai lần",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Distribution drift"
+                },
+                {
+                  "id": "correct",
+                  "label": "Uniqueness violation"
+                }
+              ],
+              "feedback": "Khóa phải giữ grain mỗi đơn."
+            },
+            {
+              "kind": "choice",
+              "id": "drift",
+              "label": "Median tăng mạnh khi schema và key hợp lệ",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Distribution sanity check"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Chắc chắn vi phạm kiểu dữ liệu"
+                }
+              ],
+              "feedback": "Phân bố đổi chưa xác định liệu batch bất hợp lệ."
+            }
+          ]
+        },
+        {
+          "id": "quality.rules.b",
+          "context": "Batch có khóa trùng và median dịch chuyển.",
+          "solution": "Rule phụ thuộc status và date là cross-field. Trùng phá uniqueness. Median đổi là cảnh báo phân bố.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "conditional",
+              "label": "paid_at bắt buộc theo status paid",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Chỉ dtype check"
+                },
+                {
+                  "id": "correct",
+                  "label": "Cross-field rule"
+                }
+              ],
+              "feedback": "Cần đọc cả hai cột."
+            },
+            {
+              "kind": "choice",
+              "id": "key",
+              "label": "Một order_id xuất hiện hai lần",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Uniqueness violation"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Distribution drift"
+                }
+              ],
+              "feedback": "Khóa phải giữ grain mỗi đơn."
+            },
+            {
+              "kind": "choice",
+              "id": "drift",
+              "label": "Median tăng mạnh khi schema và key hợp lệ",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Chắc chắn vi phạm kiểu dữ liệu"
+                },
+                {
+                  "id": "correct",
+                  "label": "Distribution sanity check"
+                }
+              ],
+              "feedback": "Phân bố đổi chưa xác định liệu batch bất hợp lệ."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "quality.api.variants",
+      "fixtureRef": "quality.api.fixtures",
+      "variants": [
+        {
+          "id": "quality.api.a",
+          "context": "Đưa kiểm tra đơn hàng vào pipeline.",
+          "solution": "Dùng assert cho invariant đơn giản trong test. pandas viết biểu thức theo cột. Pandera và Great Expectations hỗ trợ khai báo kiểm tra.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "domain",
+              "label": "Tìm currency ngoài USD/VND",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "~s.isin([\"USD\", \"VND\"])"
+                },
+                {
+                  "id": "wrong",
+                  "label": "s.ge(0)"
+                }
+              ],
+              "feedback": "isin kiểm tập hợp hợp lệ."
+            },
+            {
+              "kind": "choice",
+              "id": "range",
+              "label": "Kiểm amount từ 0 đến 100",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "s.is_unique"
+                },
+                {
+                  "id": "correct",
+                  "label": "s.ge(0) & s.le(100)"
+                }
+              ],
+              "feedback": "ge/le kiểm hai cận."
+            },
+            {
+              "kind": "choice",
+              "id": "unique",
+              "label": "Kiểm key duy nhất",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "s.is_unique"
+                },
+                {
+                  "id": "wrong",
+                  "label": "s.notna().all()"
+                }
+              ],
+              "feedback": "Có thể không null nhưng vẫn trùng."
+            },
+            {
+              "kind": "choice",
+              "id": "framework",
+              "label": "Quản lý bộ expectations theo phiên bản",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Chỉ lưu screenshot EDA"
+                },
+                {
+                  "id": "correct",
+                  "label": "Pandera hoặc Great Expectations sau khi chọn phạm vi phù hợp"
+                }
+              ],
+              "feedback": "Rule khai báo giúp chạy lặp lại."
+            }
+          ]
+        },
+        {
+          "id": "quality.api.b",
+          "context": "Thêm rule kiểm miền vào data contract.",
+          "solution": "Dùng assert cho invariant đơn giản trong test. pandas viết biểu thức theo cột. Pandera và Great Expectations hỗ trợ khai báo kiểm tra.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "domain",
+              "label": "Tìm currency ngoài USD/VND",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "s.ge(0)"
+                },
+                {
+                  "id": "correct",
+                  "label": "~s.isin([\"USD\", \"VND\"])"
+                }
+              ],
+              "feedback": "isin kiểm tập hợp hợp lệ."
+            },
+            {
+              "kind": "choice",
+              "id": "range",
+              "label": "Kiểm amount từ 0 đến 100",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "s.ge(0) & s.le(100)"
+                },
+                {
+                  "id": "wrong",
+                  "label": "s.is_unique"
+                }
+              ],
+              "feedback": "ge/le kiểm hai cận."
+            },
+            {
+              "kind": "choice",
+              "id": "unique",
+              "label": "Kiểm key duy nhất",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "s.notna().all()"
+                },
+                {
+                  "id": "correct",
+                  "label": "s.is_unique"
+                }
+              ],
+              "feedback": "Có thể không null nhưng vẫn trùng."
+            },
+            {
+              "kind": "choice",
+              "id": "framework",
+              "label": "Quản lý bộ expectations theo phiên bản",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Pandera hoặc Great Expectations sau khi chọn phạm vi phù hợp"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Chỉ lưu screenshot EDA"
+                }
+              ],
+              "feedback": "Rule khai báo giúp chạy lặp lại."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "quality.pitfalls.variants",
+      "fixtureRef": "quality.pitfalls.fixtures",
+      "variants": [
+        {
+          "id": "quality.pitfalls.a",
+          "context": "Dashboard lấy dữ liệu hàng ngày, EDA mới thực hiện lúc đầu.",
+          "solution": "Đặt rule tự động ở biên pipeline. Chỉ yêu cầu paid_at khi status paid. Cảnh báo thay đổi phân bố theo batch.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "automation",
+              "label": "Khi nào chạy bộ kiểm?",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Mỗi batch tại biên pipeline"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Chỉ lúc EDA lần đầu"
+                }
+              ],
+              "feedback": "Một batch mới có thể phá giả định cũ."
+            },
+            {
+              "kind": "choice",
+              "id": "null",
+              "label": "Đơn pending chưa có paid_at",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Quarantine mọi pending"
+                },
+                {
+                  "id": "correct",
+                  "label": "Giữ theo hợp đồng; kiểm null khi paid"
+                }
+              ],
+              "feedback": "Khuyết theo quy trình nghiệp vụ có thể hợp lệ."
+            }
+          ]
+        },
+        {
+          "id": "quality.pitfalls.b",
+          "context": "Rule bỏ mọi đơn chưa có paid_at.",
+          "solution": "Đặt rule tự động ở biên pipeline. Chỉ yêu cầu paid_at khi status paid. Cảnh báo thay đổi phân bố theo batch.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "automation",
+              "label": "Khi nào chạy bộ kiểm?",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Chỉ lúc EDA lần đầu"
+                },
+                {
+                  "id": "correct",
+                  "label": "Mỗi batch tại biên pipeline"
+                }
+              ],
+              "feedback": "Một batch mới có thể phá giả định cũ."
+            },
+            {
+              "kind": "choice",
+              "id": "null",
+              "label": "Đơn pending chưa có paid_at",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Giữ theo hợp đồng; kiểm null khi paid"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Quarantine mọi pending"
+                }
+              ],
+              "feedback": "Khuyết theo quy trình nghiệp vụ có thể hợp lệ."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "quality.report.variants",
+      "fixtureRef": "quality.report.fixtures",
+      "variants": [
+        {
+          "id": "quality.report.a",
+          "context": "Audit các đơn A–C.",
+          "solution": "Báo đủ 10 rule, danh sách chỉ số cách ly và quyết định fail/quarantine/pass. Phân biệt lỗi kiểu và lỗi range.",
+          "fields": [],
+          "exercise": {
+            "kind": "code",
+            "lab": {
+              "kind": "code",
+              "id": "quality.rules.0",
+              "title": "Báo cáo 10 luật cho customer/order",
+              "description": "data.json có customers và rows theo thứ tự key, customer, amount, currency, status, created, paid_at, items. Viết validate_orders(data) bằng pandas. Đếm 10 rule: key rỗng/null hoặc trùng (mọi dòng trùng); customer ngoài customers; amount_type không phải số JSON; amount_range âm trong số hợp lệ; currency ngoài USD/VND; status ngoài pending/paid/returned; created sai hoặc thiếu ngày ISO; paid_time thiếu/sai ngày ở status paid; time_order paid trước created khi hai ngày hợp lệ; items không phải integer dương. Trả counts với key trong đề, quarantine_indices theo chỉ số 0-based, decision fail nếu lỗi key, quarantine nếu còn lỗi, pass khi sạch.",
+              "language": "python",
+              "packages": "pandas",
+              "starter": "# Viết lời giải ở đây.\n",
+              "fixtures": [
+                {
+                  "id": "case.0",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"customers\":[1,2],\"rows\":[[\"A\",1,50,\"USD\",\"paid\",\"2026-01-02\",\"2026-01-03\",1],[\"B\",9,-4,\"JPY\",\"pending\",\"2026-02-30\",\"2026-02-01\",0],[\"A\",2,20,\"VND\",\"bad\",\"2026-01-04\",null,null],[\"C\",1,\"7\",\"USD\",\"paid\",\"2026-01-03\",null,1]]}"
+                    }
+                  ],
+                  "tables": []
+                },
+                {
+                  "id": "case.1",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"customers\":[8,9],\"rows\":[[\"X\",8,13000,\"VND\",\"paid\",\"2026-01-01\",\"2026-01-02\",5],[\"Y\",9,11000,\"VND\",\"pending\",\"2026-01-02\",null,1],[\"Z\",9,3,\"USD\",\"returned\",\"2026-01-02\",\"2026-01-04\",2]]}"
+                    }
+                  ],
+                  "tables": []
+                }
+              ],
+              "contract": {
+                "output": "result",
+                "functions": [
+                  "validate_orders"
+                ],
+                "vectorized": false
+              }
+            },
+            "expected": [
+              {
+                "counts": {
+                  "key": 2,
+                  "customer": 1,
+                  "amount_type": 1,
+                  "amount_range": 1,
+                  "currency": 1,
+                  "status": 1,
+                  "created": 1,
+                  "paid_time": 1,
+                  "time_order": 0,
+                  "items": 2
+                },
+                "quarantine_indices": [
+                  0,
+                  1,
+                  2,
+                  3
+                ],
+                "decision": "fail"
+              },
+              {
+                "counts": {
+                  "key": 0,
+                  "customer": 0,
+                  "amount_type": 0,
+                  "amount_range": 0,
+                  "currency": 0,
+                  "status": 0,
+                  "created": 0,
+                  "paid_time": 0,
+                  "time_order": 0,
+                  "items": 0
+                },
+                "quarantine_indices": [],
+                "decision": "pass"
+              }
+            ],
+            "solution": "import json\nfrom pathlib import Path\nimport pandas as pd\n\ndef validate_orders(data):\n    names = [\"key\", \"customer\", \"amount\", \"currency\", \"status\", \"created\", \"paid_time\", \"items\"]\n    frame = pd.DataFrame(data[\"rows\"], columns=names, dtype=object)\n    created = pd.to_datetime(frame[\"created\"], format=\"%Y-%m-%d\", errors=\"coerce\")\n    paid = pd.to_datetime(frame[\"paid_time\"], format=\"%Y-%m-%d\", errors=\"coerce\")\n    amount = pd.to_numeric(frame[\"amount\"], errors=\"coerce\")\n    amount_type_wrong = ~frame[\"amount\"].map(lambda value: type(value) in (int, float))\n    key = frame[\"key\"]\n    rules = {\n        \"key\": key.isna() | key.eq(\"\") | key.duplicated(keep=False),\n        \"customer\": ~frame[\"customer\"].isin(data[\"customers\"]),\n        \"amount_type\": amount_type_wrong,\n        \"amount_range\": ~amount_type_wrong & ~amount.ge(0),\n        \"currency\": ~frame[\"currency\"].isin([\"USD\", \"VND\"]),\n        \"status\": ~frame[\"status\"].isin([\"pending\", \"paid\", \"returned\"]),\n        \"created\": created.isna(),\n        \"paid_time\": frame[\"status\"].eq(\"paid\") & paid.isna(),\n        \"time_order\": created.notna() & paid.notna() & paid.lt(created),\n        \"items\": ~frame[\"items\"].map(lambda value: type(value) is int and value >= 1),\n    }\n    violations = pd.DataFrame(rules)\n    counts = {rule: int(mask.sum()) for rule, mask in rules.items()}\n    quarantine = violations.index[violations.any(axis=1)].tolist()\n    disposition = \"fail\" if counts[\"key\"] else \"quarantine\" if quarantine else \"pass\"\n    return {\"counts\": counts, \"quarantine_indices\": quarantine, \"decision\": disposition}\n\nresult = validate_orders(json.loads(Path(\"data.json\").read_text(encoding=\"utf8\")))\n",
+            "tolerance": 1e-8,
+            "feedback": "Đối chiếu đầu ra trên các bộ dữ liệu. Kiểm tên biến hoặc tệp, đơn vị và trường hợp biên."
+          }
+        },
+        {
+          "id": "quality.report.b",
+          "context": "Audit các đơn K–L và khóa rỗng.",
+          "solution": "Báo đủ 10 rule, danh sách chỉ số cách ly và quyết định fail/quarantine/pass. Phân biệt lỗi kiểu và lỗi range.",
+          "fields": [],
+          "exercise": {
+            "kind": "code",
+            "lab": {
+              "kind": "code",
+              "id": "quality.rules.1",
+              "title": "Báo cáo 10 luật cho customer/order",
+              "description": "data.json có customers và rows theo thứ tự key, customer, amount, currency, status, created, paid_at, items. Viết validate_orders(data) bằng pandas. Đếm 10 rule: key rỗng/null hoặc trùng (mọi dòng trùng); customer ngoài customers; amount_type không phải số JSON; amount_range âm trong số hợp lệ; currency ngoài USD/VND; status ngoài pending/paid/returned; created sai hoặc thiếu ngày ISO; paid_time thiếu/sai ngày ở status paid; time_order paid trước created khi hai ngày hợp lệ; items không phải integer dương. Trả counts với key trong đề, quarantine_indices theo chỉ số 0-based, decision fail nếu lỗi key, quarantine nếu còn lỗi, pass khi sạch.",
+              "language": "python",
+              "packages": "pandas",
+              "starter": "# Viết lời giải ở đây.\n",
+              "fixtures": [
+                {
+                  "id": "case.0",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"customers\":[4,6],\"rows\":[[\"K\",4,5500,\"VND\",\"paid\",\"2026-03-01\",\"2026-03-02\",3],[\"L\",6,2,\"USD\",\"pending\",\"2026-03-02\",null,1],[\"K\",7,0,\"EUR\",\"returned\",\"2026-03-03\",\"2026-03-01\",2],[\"\",6,null,\"USD\",\"paid\",null,null,-1]]}"
+                    }
+                  ],
+                  "tables": []
+                },
+                {
+                  "id": "case.1",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"customers\":[8,9],\"rows\":[[\"X\",8,13000,\"VND\",\"paid\",\"2026-01-01\",\"2026-01-02\",5],[\"Y\",9,11000,\"VND\",\"pending\",\"2026-01-02\",null,1],[\"Z\",9,3,\"USD\",\"returned\",\"2026-01-02\",\"2026-01-04\",2]]}"
+                    }
+                  ],
+                  "tables": []
+                }
+              ],
+              "contract": {
+                "output": "result",
+                "functions": [
+                  "validate_orders"
+                ],
+                "vectorized": false
+              }
+            },
+            "expected": [
+              {
+                "counts": {
+                  "key": 3,
+                  "customer": 1,
+                  "amount_type": 1,
+                  "amount_range": 0,
+                  "currency": 1,
+                  "status": 0,
+                  "created": 1,
+                  "paid_time": 1,
+                  "time_order": 1,
+                  "items": 1
+                },
+                "quarantine_indices": [
+                  0,
+                  2,
+                  3
+                ],
+                "decision": "fail"
+              },
+              {
+                "counts": {
+                  "key": 0,
+                  "customer": 0,
+                  "amount_type": 0,
+                  "amount_range": 0,
+                  "currency": 0,
+                  "status": 0,
+                  "created": 0,
+                  "paid_time": 0,
+                  "time_order": 0,
+                  "items": 0
+                },
+                "quarantine_indices": [],
+                "decision": "pass"
+              }
+            ],
+            "solution": "import json\nfrom pathlib import Path\nimport pandas as pd\n\ndef validate_orders(data):\n    names = [\"key\", \"customer\", \"amount\", \"currency\", \"status\", \"created\", \"paid_time\", \"items\"]\n    frame = pd.DataFrame(data[\"rows\"], columns=names, dtype=object)\n    created = pd.to_datetime(frame[\"created\"], format=\"%Y-%m-%d\", errors=\"coerce\")\n    paid = pd.to_datetime(frame[\"paid_time\"], format=\"%Y-%m-%d\", errors=\"coerce\")\n    amount = pd.to_numeric(frame[\"amount\"], errors=\"coerce\")\n    amount_type_wrong = ~frame[\"amount\"].map(lambda value: type(value) in (int, float))\n    key = frame[\"key\"]\n    rules = {\n        \"key\": key.isna() | key.eq(\"\") | key.duplicated(keep=False),\n        \"customer\": ~frame[\"customer\"].isin(data[\"customers\"]),\n        \"amount_type\": amount_type_wrong,\n        \"amount_range\": ~amount_type_wrong & ~amount.ge(0),\n        \"currency\": ~frame[\"currency\"].isin([\"USD\", \"VND\"]),\n        \"status\": ~frame[\"status\"].isin([\"pending\", \"paid\", \"returned\"]),\n        \"created\": created.isna(),\n        \"paid_time\": frame[\"status\"].eq(\"paid\") & paid.isna(),\n        \"time_order\": created.notna() & paid.notna() & paid.lt(created),\n        \"items\": ~frame[\"items\"].map(lambda value: type(value) is int and value >= 1),\n    }\n    violations = pd.DataFrame(rules)\n    counts = {rule: int(mask.sum()) for rule, mask in rules.items()}\n    quarantine = violations.index[violations.any(axis=1)].tolist()\n    disposition = \"fail\" if counts[\"key\"] else \"quarantine\" if quarantine else \"pass\"\n    return {\"counts\": counts, \"quarantine_indices\": quarantine, \"decision\": disposition}\n\nresult = validate_orders(json.loads(Path(\"data.json\").read_text(encoding=\"utf8\")))\n",
+            "tolerance": 1e-8,
+            "feedback": "Đối chiếu đầu ra trên các bộ dữ liệu. Kiểm tên biến hoặc tệp, đơn vị và trường hợp biên."
+          }
+        }
+      ]
+    }
+  ],
+  "integrity": {
+    "sha256": "3855a02ffbff97b4c45a4c13b3c79ce32975ae1646d0cfadd9ff9d887ca23ad8",
+    "sizeBytes": 18505
+  }
+}

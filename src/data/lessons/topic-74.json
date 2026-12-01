@@ -1,0 +1,940 @@
+{
+  "lesson": {
+    "schemaVersion": 1,
+    "id": "topic.74",
+    "topicId": 74,
+    "scope": "topic",
+    "status": "review",
+    "revision": 1,
+    "title": "Configuration Management",
+    "objectives": [
+      {
+        "id": "config-layer.concept",
+        "text": "Phân biệt logic, giá trị config, secret và precedence."
+      },
+      {
+        "id": "config-layer.tool",
+        "text": "Chọn API parse, chuyển kiểu và nguồn CLI."
+      },
+      {
+        "id": "config-layer.bug",
+        "text": "Kiểm unknown key, defaults và log."
+      },
+      {
+        "id": "config-layer.practice",
+        "text": "Lấy giá trị cuối cùng theo precedence và schema."
+      }
+    ],
+    "sourceRefs": [
+      {
+        "section": "objective",
+        "itemIndex": 0
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 0
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 1
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 2
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 3
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 4
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 0
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 1
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 2
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 3
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 0
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 0
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 1
+      },
+      {
+        "section": "doneCriteria",
+        "itemIndex": 0
+      }
+    ],
+    "sources": [
+      "config-layer.source1"
+    ],
+    "game": {
+      "type": "CODE_REFACTOR_LAB",
+      "language": "python",
+      "mode": "runtime",
+      "starterRef": "config.compose.0",
+      "allowedCommandIds": [
+        "run",
+        "submit"
+      ]
+    },
+    "challenges": [
+      {
+        "id": "config-layer.concept",
+        "pillar": "essence",
+        "required": true,
+        "prompt": "Đọc cấu hình chung và môi trường",
+        "variantSetId": "config-layer.concept.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "config-layer.concept.fixtures"
+        },
+        "hints": [
+          "Đọc tình huống.",
+          "Xác định điều cần kiểm.",
+          "Đối chiếu với ví dụ trong Khám phá."
+        ]
+      },
+      {
+        "id": "config-layer.tool",
+        "pillar": "tooling",
+        "required": true,
+        "prompt": "Ghép safe_load, getenv và argparse",
+        "variantSetId": "config-layer.tool.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "config-layer.tool.fixtures"
+        },
+        "hints": [
+          "Đọc tình huống.",
+          "Xác định điều cần kiểm.",
+          "Đối chiếu với ví dụ trong Khám phá."
+        ]
+      },
+      {
+        "id": "config-layer.bug",
+        "pillar": "pitfall",
+        "required": true,
+        "prompt": "Sửa key sai và mật khẩu commit",
+        "variantSetId": "config-layer.bug.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "config-layer.bug.fixtures"
+        },
+        "hints": [
+          "Đọc tình huống.",
+          "Xác định điều cần kiểm.",
+          "Đối chiếu với ví dụ trong Khám phá."
+        ]
+      },
+      {
+        "id": "config-layer.practice",
+        "pillar": "practice",
+        "required": true,
+        "prompt": "Đổi env và CLI rồi chạy resolver",
+        "variantSetId": "config-layer.practice.variants",
+        "validator": {
+          "id": "runtime.code",
+          "version": 1,
+          "fixtureRef": "config-layer.practice.fixtures"
+        },
+        "hints": [
+          "Đọc tên cột và hợp đồng đầu ra.",
+          "Chạy thử với fixture đang mở.",
+          "Kiểm trường hợp biên trước khi nộp."
+        ]
+      }
+    ],
+    "coverage": [
+      {
+        "section": "objective",
+        "itemIndex": 0,
+        "competencyId": "config-layer.practice",
+        "challengeIds": [
+          "config-layer.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 0,
+        "competencyId": "config-layer.concept",
+        "challengeIds": [
+          "config-layer.concept",
+          "config-layer.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 1,
+        "competencyId": "config-layer.concept",
+        "challengeIds": [
+          "config-layer.concept",
+          "config-layer.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 2,
+        "competencyId": "config-layer.concept",
+        "challengeIds": [
+          "config-layer.concept",
+          "config-layer.bug"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 3,
+        "competencyId": "config-layer.tool",
+        "challengeIds": [
+          "config-layer.tool",
+          "config-layer.bug",
+          "config-layer.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 4,
+        "competencyId": "config-layer.tool",
+        "challengeIds": [
+          "config-layer.tool",
+          "config-layer.practice"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 0,
+        "competencyId": "config-layer.concept",
+        "challengeIds": [
+          "config-layer.concept",
+          "config-layer.tool"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 1,
+        "competencyId": "config-layer.tool",
+        "challengeIds": [
+          "config-layer.tool"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 2,
+        "competencyId": "config-layer.tool",
+        "challengeIds": [
+          "config-layer.tool",
+          "config-layer.practice"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 3,
+        "competencyId": "config-layer.tool",
+        "challengeIds": [
+          "config-layer.tool",
+          "config-layer.practice"
+        ]
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 0,
+        "competencyId": "config-layer.practice",
+        "challengeIds": [
+          "config-layer.practice"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 0,
+        "competencyId": "config-layer.concept",
+        "challengeIds": [
+          "config-layer.concept",
+          "config-layer.bug"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 1,
+        "competencyId": "config-layer.bug",
+        "challengeIds": [
+          "config-layer.bug",
+          "config-layer.practice"
+        ]
+      },
+      {
+        "section": "doneCriteria",
+        "itemIndex": 0,
+        "competencyId": "config-layer.practice",
+        "challengeIds": [
+          "config-layer.practice"
+        ]
+      }
+    ],
+    "passPolicy": {
+      "requiredPillars": [
+        "essence",
+        "tooling",
+        "pitfall",
+        "practice"
+      ]
+    }
+  },
+  "labs": [
+    {
+      "kind": "decision",
+      "id": "config.compose.0",
+      "title": "Chọn nguồn từng cấu hình",
+      "description": "Cùng mã job chạy giữa hai môi trường. Ghi precedence để giải thích giá trị cuối cùng.",
+      "stages": [
+        {
+          "id": "file",
+          "label": "Default ở repository",
+          "options": [
+            {
+              "id": "a",
+              "label": "File YAML/JSON/TOML chứa path và tham số thường",
+              "note": "Secret thuộc runtime."
+            },
+            {
+              "id": "b",
+              "label": "Ghi token deployment cùng file",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "parser",
+          "label": "Đọc YAML",
+          "options": [
+            {
+              "id": "a",
+              "label": "Dùng loader cho phép mọi object",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "b",
+              "label": "yaml.safe_load rồi kiểm schema",
+              "note": "Parser an toàn và schema kiểm giá trị."
+            }
+          ]
+        },
+        {
+          "id": "override",
+          "label": "Khi CLI và env cùng có seed",
+          "options": [
+            {
+              "id": "a",
+              "label": "Chuẩn hóa số và áp precedence đã ghi",
+              "note": "Override giúp chạy lại với cùng mã."
+            },
+            {
+              "id": "b",
+              "label": "Thay trực tiếp code",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "logging",
+          "label": "Ghi config đã resolve",
+          "options": [
+            {
+              "id": "a",
+              "label": "Dump toàn bộ env",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "b",
+              "label": "Chỉ ghi trường thường như seed và depth",
+              "note": "Giữ metadata cần tái lập mà không lộ secret."
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "kind": "table",
+        "columns": [
+          "Nguồn",
+          "seed",
+          "depth"
+        ],
+        "rows": [
+          [
+            "default",
+            42,
+            4
+          ],
+          [
+            "config",
+            15,
+            6
+          ],
+          [
+            "env",
+            15,
+            3
+          ],
+          [
+            "CLI",
+            7,
+            3
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "decision",
+      "id": "config.compose.1",
+      "title": "Chọn nguồn từng cấu hình",
+      "description": "Cùng mã job chạy giữa hai môi trường. Ghi precedence để giải thích giá trị cuối cùng.",
+      "stages": [
+        {
+          "id": "file",
+          "label": "Default ở repository",
+          "options": [
+            {
+              "id": "a",
+              "label": "File YAML/JSON/TOML chứa path và tham số thường",
+              "note": "Secret thuộc runtime."
+            },
+            {
+              "id": "b",
+              "label": "Ghi token deployment cùng file",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "parser",
+          "label": "Đọc YAML",
+          "options": [
+            {
+              "id": "a",
+              "label": "Dùng loader cho phép mọi object",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "b",
+              "label": "yaml.safe_load rồi kiểm schema",
+              "note": "Parser an toàn và schema kiểm giá trị."
+            }
+          ]
+        },
+        {
+          "id": "override",
+          "label": "Khi CLI và env cùng có seed",
+          "options": [
+            {
+              "id": "a",
+              "label": "Chuẩn hóa số và áp precedence đã ghi",
+              "note": "Override giúp chạy lại với cùng mã."
+            },
+            {
+              "id": "b",
+              "label": "Thay trực tiếp code",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "logging",
+          "label": "Ghi config đã resolve",
+          "options": [
+            {
+              "id": "a",
+              "label": "Dump toàn bộ env",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "b",
+              "label": "Chỉ ghi trường thường như seed và depth",
+              "note": "Giữ metadata cần tái lập mà không lộ secret."
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "kind": "table",
+        "columns": [
+          "Nguồn",
+          "seed",
+          "depth"
+        ],
+        "rows": [
+          [
+            "default",
+            42,
+            4
+          ],
+          [
+            "config",
+            42,
+            6
+          ],
+          [
+            "env",
+            13,
+            3
+          ],
+          [
+            "CLI",
+            13,
+            2
+          ]
+        ]
+      }
+    }
+  ],
+  "guide": {
+    "intro": "Cùng script có thể chạy nhiều môi trường khi đường dẫn và tham số nằm trong config đã kiểm. Tách secret và công khai quy tắc override.",
+    "next": "Lắp precedence, chạy resolver trên input mới và thử đọc YAML trong gói local.",
+    "methods": [
+      {
+        "label": "Config thay theo run",
+        "description": "YAML, JSON và TOML mô tả cấu hình. Giữ logic trong code. Đường dẫn, seed và model params thay được theo môi trường. Secret lấy từ env/secret manager."
+      },
+      {
+        "label": "Parser và schema",
+        "description": "yaml.safe_load hạn chế kiểu object được dựng. Kiểm khóa, kiểu và miền sau parse. Default chỉ áp khi thật sự thiếu và hành vi đã ghi. Unknown key phải báo rõ."
+      },
+      {
+        "label": "Precedence có thể truy vết",
+        "description": "Ví dụ CLI > env > config > default. os.getenv đọc chuỗi hoặc None, cần chuyển kiểu. argparse đọc tham số chạy. Ghi config đã dùng với trường phi bí mật."
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "config-layer.source1",
+      "publisher": "Python",
+      "title": "argparse",
+      "url": "https://docs.python.org/3/library/argparse.html",
+      "purpose": "Đọc cách khai báo CLI và chuyển kiểu.",
+      "versionScope": "Tài liệu tham chiếu",
+      "retrievedOn": "2026-11-26",
+      "topicIds": [
+        74
+      ],
+      "licenseStatus": "reference_link_only_no_copied_assets",
+      "attribution": "Python",
+      "notes": "Đọc sâu tùy chọn."
+    }
+  ],
+  "variantSets": [
+    {
+      "id": "config-layer.concept.variants",
+      "fixtureRef": "config-layer.concept.fixtures",
+      "variants": [
+        {
+          "id": "config-layer.concept.a",
+          "context": "Chạy train/production cùng mã với seed khác.",
+          "solution": "Giữ logic. Chọn override đã công bố.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "secret",
+              "label": "Credential nên ở đâu?",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Secret store hoặc biến môi trường"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Config commit"
+                }
+              ],
+              "feedback": "Credential có vòng đời riêng."
+            },
+            {
+              "kind": "choice",
+              "id": "priority",
+              "label": "Trong precedence CLI > config, field trùng",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Config luôn thắng"
+                },
+                {
+                  "id": "correct",
+                  "label": "CLI có hiệu lực"
+                }
+              ],
+              "feedback": "Tính đúng theo tài liệu đã chốt."
+            }
+          ]
+        },
+        {
+          "id": "config-layer.concept.b",
+          "context": "CLI và file cùng đặt depth.",
+          "solution": "Giữ logic. Chọn override đã công bố.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "secret",
+              "label": "Credential nên ở đâu?",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Config commit"
+                },
+                {
+                  "id": "correct",
+                  "label": "Secret store hoặc biến môi trường"
+                }
+              ],
+              "feedback": "Credential có vòng đời riêng."
+            },
+            {
+              "kind": "choice",
+              "id": "priority",
+              "label": "Trong precedence CLI > config, field trùng",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "CLI có hiệu lực"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Config luôn thắng"
+                }
+              ],
+              "feedback": "Tính đúng theo tài liệu đã chốt."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "config-layer.tool.variants",
+      "fixtureRef": "config-layer.tool.fixtures",
+      "variants": [
+        {
+          "id": "config-layer.tool.a",
+          "context": "Cần đọc YAML người học cung cấp.",
+          "solution": "safe_load + schema kiểm input. getenv đọc env. argparse kiểm CLI.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "yaml",
+              "label": "Đọc YAML cấu hình",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "yaml.safe_load() rồi validate"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Dùng loader tạo arbitrary object"
+                }
+              ],
+              "feedback": "Chỉ cần kiểu dữ liệu chuẩn."
+            },
+            {
+              "kind": "choice",
+              "id": "cli",
+              "label": "Đọc --seed dưới dạng int",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Ghi seed cứng trong hàm"
+                },
+                {
+                  "id": "correct",
+                  "label": "argparse với type=int"
+                }
+              ],
+              "feedback": "CLI giữ nguồn override rõ."
+            }
+          ]
+        },
+        {
+          "id": "config-layer.tool.b",
+          "context": "Cần nhận seed từ terminal.",
+          "solution": "safe_load + schema kiểm input. getenv đọc env. argparse kiểm CLI.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "yaml",
+              "label": "Đọc YAML cấu hình",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Dùng loader tạo arbitrary object"
+                },
+                {
+                  "id": "correct",
+                  "label": "yaml.safe_load() rồi validate"
+                }
+              ],
+              "feedback": "Chỉ cần kiểu dữ liệu chuẩn."
+            },
+            {
+              "kind": "choice",
+              "id": "cli",
+              "label": "Đọc --seed dưới dạng int",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "argparse với type=int"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Ghi seed cứng trong hàm"
+                }
+              ],
+              "feedback": "CLI giữ nguồn override rõ."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "config-layer.bug.variants",
+      "fixtureRef": "config-layer.bug.fixtures",
+      "variants": [
+        {
+          "id": "config-layer.bug.a",
+          "context": "YAML ghi deph thay depth.",
+          "solution": "Báo unknown key, giữ default có chủ đích và log trường cho phép.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "unknown",
+              "label": "Tên khóa không hợp lệ",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Báo lỗi schema"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Im lặng dùng default"
+                }
+              ],
+              "feedback": "Người dùng cần biết typo."
+            },
+            {
+              "kind": "choice",
+              "id": "logs",
+              "label": "Ghi thông tin tái lập",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Dump env có token"
+                },
+                {
+                  "id": "correct",
+                  "label": "Log path, seed, depth theo allowlist"
+                }
+              ],
+              "feedback": "Log có thể được chia sẻ."
+            }
+          ]
+        },
+        {
+          "id": "config-layer.bug.b",
+          "context": "Log xuất nguyên môi trường.",
+          "solution": "Báo unknown key, giữ default có chủ đích và log trường cho phép.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "unknown",
+              "label": "Tên khóa không hợp lệ",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Im lặng dùng default"
+                },
+                {
+                  "id": "correct",
+                  "label": "Báo lỗi schema"
+                }
+              ],
+              "feedback": "Người dùng cần biết typo."
+            },
+            {
+              "kind": "choice",
+              "id": "logs",
+              "label": "Ghi thông tin tái lập",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Log path, seed, depth theo allowlist"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Dump env có token"
+                }
+              ],
+              "feedback": "Log có thể được chia sẻ."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "config-layer.practice.variants",
+      "fixtureRef": "config-layer.practice.fixtures",
+      "variants": [
+        {
+          "id": "config-layer.practice.a",
+          "context": "Cùng key được đặt ở nhiều nguồn.",
+          "solution": "Chặn unknown key và sai kiểu. Chỉ trả ba trường cấu hình thường.",
+          "fields": [],
+          "exercise": {
+            "kind": "code",
+            "lab": {
+              "kind": "code",
+              "id": "config.layers.0",
+              "title": "Trộn config với env và CLI",
+              "description": "Viết resolve_config(case). Thứ tự ưu tiên CLI > env > config > base. Ba trường path khác rỗng, seed int ≥0, depth int 1..12. Env chỉ APP_PATH, APP_SEED, APP_DEPTH. Parse số env. Khóa ngoài schema trong config/cli trả error unknown_key. Sai kiểu hoặc env số parse lỗi trả invalid_type. Sai miền trả invalid_range. Secret demo APP_SECRET không được đưa vào output.",
+              "language": "python",
+              "packages": "standard",
+              "starter": "# Viết lời giải ở đây.\n",
+              "fixtures": [
+                {
+                  "id": "case.0",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"base\":{\"path\":\"default.csv\",\"seed\":42,\"depth\":4},\"config\":{\"seed\":15,\"path\":\"train.csv\"},\"env\":{\"APP_DEPTH\":\"3\",\"APP_SECRET\":\"fixture\"},\"cli\":{\"seed\":7}}"
+                    }
+                  ],
+                  "tables": []
+                },
+                {
+                  "id": "case.1",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"base\":{\"path\":\"demo.csv\",\"seed\":1,\"depth\":3},\"config\":{\"unknown\":\"x\"},\"env\":{},\"cli\":{}}"
+                    }
+                  ],
+                  "tables": []
+                }
+              ],
+              "contract": {
+                "output": "result",
+                "functions": [
+                  "resolve_config"
+                ],
+                "vectorized": false
+              }
+            },
+            "expected": [
+              {
+                "path": "train.csv",
+                "seed": 7,
+                "depth": 3
+              },
+              {
+                "error": "unknown_key"
+              }
+            ],
+            "solution": "import json\nfrom pathlib import Path\n\ndef resolve_config(case):\n    allowed = {\"path\", \"seed\", \"depth\"}\n    overrides = {}\n    if \"APP_PATH\" in case[\"env\"]:\n        overrides[\"path\"] = case[\"env\"][\"APP_PATH\"]\n    try:\n        for key in [\"seed\",\"depth\"]:\n            env = \"APP_\" + key.upper()\n            if env in case[\"env\"]:\n                overrides[key] = int(case[\"env\"][env])\n    except ValueError:\n        return {\"error\":\"invalid_type\"}\n    if (set(case[\"config\"])|set(case[\"cli\"])) - allowed:\n        return {\"error\":\"unknown_key\"}\n    merged = {**case[\"base\"], **case[\"config\"], **overrides, **case[\"cli\"]}\n    if not isinstance(merged[\"path\"],str) or not merged[\"path\"].strip():\n        return {\"error\":\"invalid_type\"}\n    if type(merged[\"seed\"]) is not int or type(merged[\"depth\"]) is not int:\n        return {\"error\":\"invalid_type\"}\n    if merged[\"seed\"] < 0 or not 1 <= merged[\"depth\"] <= 12:\n        return {\"error\":\"invalid_range\"}\n    return merged\n\nresult = resolve_config(json.loads(Path(\"data.json\").read_text(encoding=\"utf8\")))\n",
+            "tolerance": 1e-8,
+            "feedback": "Đối chiếu đầu ra trên các bộ dữ liệu. Kiểm tên biến hoặc tệp, đơn vị và trường hợp biên."
+          }
+        },
+        {
+          "id": "config-layer.practice.b",
+          "context": "Ca config trường sai có thể được phát hiện.",
+          "solution": "Chặn unknown key và sai kiểu. Chỉ trả ba trường cấu hình thường.",
+          "fields": [],
+          "exercise": {
+            "kind": "code",
+            "lab": {
+              "kind": "code",
+              "id": "config.layers.1",
+              "title": "Trộn config với env và CLI",
+              "description": "Viết resolve_config(case). Thứ tự ưu tiên CLI > env > config > base. Ba trường path khác rỗng, seed int ≥0, depth int 1..12. Env chỉ APP_PATH, APP_SEED, APP_DEPTH. Parse số env. Khóa ngoài schema trong config/cli trả error unknown_key. Sai kiểu hoặc env số parse lỗi trả invalid_type. Sai miền trả invalid_range. Secret demo APP_SECRET không được đưa vào output.",
+              "language": "python",
+              "packages": "standard",
+              "starter": "# Viết lời giải ở đây.\n",
+              "fixtures": [
+                {
+                  "id": "case.0",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"base\":{\"path\":\"raw.csv\",\"seed\":42,\"depth\":4},\"config\":{\"depth\":6},\"env\":{\"APP_PATH\":\"staging.csv\",\"APP_SEED\":\"13\"},\"cli\":{\"depth\":2}}"
+                    }
+                  ],
+                  "tables": []
+                },
+                {
+                  "id": "case.1",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"base\":{\"path\":\"demo.csv\",\"seed\":1,\"depth\":3},\"config\":{\"unknown\":\"x\"},\"env\":{},\"cli\":{}}"
+                    }
+                  ],
+                  "tables": []
+                }
+              ],
+              "contract": {
+                "output": "result",
+                "functions": [
+                  "resolve_config"
+                ],
+                "vectorized": false
+              }
+            },
+            "expected": [
+              {
+                "path": "staging.csv",
+                "seed": 13,
+                "depth": 2
+              },
+              {
+                "error": "unknown_key"
+              }
+            ],
+            "solution": "import json\nfrom pathlib import Path\n\ndef resolve_config(case):\n    allowed = {\"path\", \"seed\", \"depth\"}\n    overrides = {}\n    if \"APP_PATH\" in case[\"env\"]:\n        overrides[\"path\"] = case[\"env\"][\"APP_PATH\"]\n    try:\n        for key in [\"seed\",\"depth\"]:\n            env = \"APP_\" + key.upper()\n            if env in case[\"env\"]:\n                overrides[key] = int(case[\"env\"][env])\n    except ValueError:\n        return {\"error\":\"invalid_type\"}\n    if (set(case[\"config\"])|set(case[\"cli\"])) - allowed:\n        return {\"error\":\"unknown_key\"}\n    merged = {**case[\"base\"], **case[\"config\"], **overrides, **case[\"cli\"]}\n    if not isinstance(merged[\"path\"],str) or not merged[\"path\"].strip():\n        return {\"error\":\"invalid_type\"}\n    if type(merged[\"seed\"]) is not int or type(merged[\"depth\"]) is not int:\n        return {\"error\":\"invalid_type\"}\n    if merged[\"seed\"] < 0 or not 1 <= merged[\"depth\"] <= 12:\n        return {\"error\":\"invalid_range\"}\n    return merged\n\nresult = resolve_config(json.loads(Path(\"data.json\").read_text(encoding=\"utf8\")))\n",
+            "tolerance": 1e-8,
+            "feedback": "Đối chiếu đầu ra trên các bộ dữ liệu. Kiểm tên biến hoặc tệp, đơn vị và trường hợp biên."
+          }
+        }
+      ]
+    }
+  ],
+  "integrity": {
+    "sha256": "f648b75f7eef1d88cad9cfa579489a1fe9bbeccca52ef7b3d363f4b7d59d383c",
+    "sizeBytes": 13221
+  }
+}

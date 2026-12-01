@@ -1,0 +1,1054 @@
+{
+  "lesson": {
+    "schemaVersion": 1,
+    "id": "topic.39",
+    "topicId": 39,
+    "scope": "topic",
+    "status": "review",
+    "revision": 1,
+    "title": "Model Monitoring",
+    "objectives": [
+      {
+        "id": "monitor-model.concept",
+        "text": "Xác định tín hiệu phù hợp với nguyên nhân khả dĩ."
+      },
+      {
+        "id": "monitor-model.tool",
+        "text": "Chọn bảng tuần, phân bố và kiểm định thích hợp."
+      },
+      {
+        "id": "monitor-model.bug",
+        "text": "Đặt reference, trả lời ở đúng nhóm, tránh retrain tự động."
+      },
+      {
+        "id": "monitor-model.practice",
+        "text": "Giữ mẫu số cho input, prediction và outcome riêng."
+      }
+    ],
+    "sourceRefs": [
+      {
+        "section": "objective",
+        "itemIndex": 0
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 0
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 1
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 2
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 3
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 4
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 5
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 6
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 0
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 1
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 0
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 0
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 1
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 2
+      },
+      {
+        "section": "doneCriteria",
+        "itemIndex": 0
+      }
+    ],
+    "sources": [
+      "monitor-model.source1"
+    ],
+    "game": {
+      "type": "CODE_REFACTOR_LAB",
+      "language": "python",
+      "mode": "runtime",
+      "starterRef": "monitor.signals.0",
+      "allowedCommandIds": [
+        "run",
+        "submit"
+      ]
+    },
+    "challenges": [
+      {
+        "id": "monitor-model.concept",
+        "pillar": "essence",
+        "required": true,
+        "prompt": "Phân biệt health, data drift và concept drift",
+        "variantSetId": "monitor-model.concept.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "monitor-model.concept.fixtures"
+        },
+        "hints": [
+          "Đọc tình huống.",
+          "Xác định điều cần kiểm.",
+          "Đối chiếu với ví dụ trong Khám phá."
+        ]
+      },
+      {
+        "id": "monitor-model.tool",
+        "pillar": "tooling",
+        "required": true,
+        "prompt": "Chọn reference và phép đo drift",
+        "variantSetId": "monitor-model.tool.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "monitor-model.tool.fixtures"
+        },
+        "hints": [
+          "Đọc tình huống.",
+          "Xác định điều cần kiểm.",
+          "Đối chiếu với ví dụ trong Khám phá."
+        ]
+      },
+      {
+        "id": "monitor-model.bug",
+        "pillar": "pitfall",
+        "required": true,
+        "prompt": "Đọc cảnh báo và chọn điều tra",
+        "variantSetId": "monitor-model.bug.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "monitor-model.bug.fixtures"
+        },
+        "hints": [
+          "Đọc tình huống.",
+          "Xác định điều cần kiểm.",
+          "Đối chiếu với ví dụ trong Khám phá."
+        ]
+      },
+      {
+        "id": "monitor-model.practice",
+        "pillar": "practice",
+        "required": true,
+        "prompt": "Tạo báo cáo tuần có prediction và accuracy",
+        "variantSetId": "monitor-model.practice.variants",
+        "validator": {
+          "id": "runtime.code",
+          "version": 1,
+          "fixtureRef": "monitor-model.practice.fixtures"
+        },
+        "hints": [
+          "Đọc tên cột và hợp đồng đầu ra.",
+          "Chạy thử với fixture đang mở.",
+          "Kiểm trường hợp biên trước khi nộp."
+        ]
+      }
+    ],
+    "coverage": [
+      {
+        "section": "objective",
+        "itemIndex": 0,
+        "competencyId": "monitor-model.practice",
+        "challengeIds": [
+          "monitor-model.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 0,
+        "competencyId": "monitor-model.concept",
+        "challengeIds": [
+          "monitor-model.concept"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 1,
+        "competencyId": "monitor-model.concept",
+        "challengeIds": [
+          "monitor-model.concept",
+          "monitor-model.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 2,
+        "competencyId": "monitor-model.concept",
+        "challengeIds": [
+          "monitor-model.concept",
+          "monitor-model.tool",
+          "monitor-model.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 3,
+        "competencyId": "monitor-model.concept",
+        "challengeIds": [
+          "monitor-model.concept",
+          "monitor-model.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 4,
+        "competencyId": "monitor-model.bug",
+        "challengeIds": [
+          "monitor-model.bug",
+          "monitor-model.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 5,
+        "competencyId": "monitor-model.bug",
+        "challengeIds": [
+          "monitor-model.bug",
+          "monitor-model.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 6,
+        "competencyId": "monitor-model.tool",
+        "challengeIds": [
+          "monitor-model.tool",
+          "monitor-model.practice"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 0,
+        "competencyId": "monitor-model.tool",
+        "challengeIds": [
+          "monitor-model.tool",
+          "monitor-model.practice"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 1,
+        "competencyId": "monitor-model.tool",
+        "challengeIds": [
+          "monitor-model.tool",
+          "monitor-model.practice"
+        ]
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 0,
+        "competencyId": "monitor-model.practice",
+        "challengeIds": [
+          "monitor-model.practice"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 0,
+        "competencyId": "monitor-model.concept",
+        "challengeIds": [
+          "monitor-model.concept",
+          "monitor-model.bug"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 1,
+        "competencyId": "monitor-model.bug",
+        "challengeIds": [
+          "monitor-model.bug"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 2,
+        "competencyId": "monitor-model.bug",
+        "challengeIds": [
+          "monitor-model.bug",
+          "monitor-model.practice"
+        ]
+      },
+      {
+        "section": "doneCriteria",
+        "itemIndex": 0,
+        "competencyId": "monitor-model.practice",
+        "challengeIds": [
+          "monitor-model.practice"
+        ]
+      }
+    ],
+    "passPolicy": {
+      "requiredPillars": [
+        "essence",
+        "tooling",
+        "pitfall",
+        "practice"
+      ]
+    }
+  },
+  "labs": [
+    {
+      "kind": "decision",
+      "id": "monitor.signals.0",
+      "title": "Chọn tín hiệu và hành động khi cảnh báo",
+      "description": "So một tuần vận hành với reference. Nhãn đến trễ và CPU chưa đổi.",
+      "stages": [
+        {
+          "id": "reference",
+          "label": "Mốc theo dõi",
+          "options": [
+            {
+              "id": "a",
+              "label": "Reference ổn định đã ghi thời gian và segment",
+              "note": "Reference giúp hiểu mức biến động kỳ vọng."
+            },
+            {
+              "id": "b",
+              "label": "So với tuần ngẫu nhiên gần nhất",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "signal",
+          "label": "Tỷ lệ feature thiếu tăng",
+          "options": [
+            {
+              "id": "a",
+              "label": "Kết luận concept drift vì CPU không đổi",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "b",
+              "label": "Rà schema và nhánh tạo feature",
+              "note": "Input drift và service health có phép đo riêng."
+            }
+          ]
+        },
+        {
+          "id": "label",
+          "label": "Nhãn chưa đến",
+          "options": [
+            {
+              "id": "a",
+              "label": "Hiện accuracy là chưa có, đọc prediction drift",
+              "note": "Thiếu nhãn không nghĩa sai toàn bộ."
+            },
+            {
+              "id": "b",
+              "label": "Báo accuracy 0",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "runbook",
+          "label": "Sau alert",
+          "options": [
+            {
+              "id": "a",
+              "label": "Tự retrain ngay mọi alert",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "b",
+              "label": "Kiểm chất lượng, sample, slice và mới quyết định xử lý",
+              "note": "Alert chỉ nêu tín hiệu cần điều tra."
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "kind": "table",
+        "columns": [
+          "Kỳ",
+          "Missing",
+          "Prediction dương",
+          "Accuracy có nhãn"
+        ],
+        "rows": [
+          [
+            "ref",
+            0,
+            0.5,
+            1
+          ],
+          [
+            "week",
+            0.5,
+            1,
+            null
+          ]
+        ]
+      },
+      "exportTitle": "Kế hoạch theo dõi model"
+    },
+    {
+      "kind": "decision",
+      "id": "monitor.signals.1",
+      "title": "Chọn tín hiệu và hành động khi cảnh báo",
+      "description": "So một tuần vận hành với reference. Nhãn đến trễ và CPU chưa đổi.",
+      "stages": [
+        {
+          "id": "reference",
+          "label": "Mốc theo dõi",
+          "options": [
+            {
+              "id": "a",
+              "label": "Reference ổn định đã ghi thời gian và segment",
+              "note": "Reference giúp hiểu mức biến động kỳ vọng."
+            },
+            {
+              "id": "b",
+              "label": "So với tuần ngẫu nhiên gần nhất",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "signal",
+          "label": "Tỷ lệ feature thiếu tăng",
+          "options": [
+            {
+              "id": "a",
+              "label": "Kết luận concept drift vì CPU không đổi",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "b",
+              "label": "Rà schema và nhánh tạo feature",
+              "note": "Input drift và service health có phép đo riêng."
+            }
+          ]
+        },
+        {
+          "id": "label",
+          "label": "Nhãn chưa đến",
+          "options": [
+            {
+              "id": "a",
+              "label": "Hiện accuracy là chưa có, đọc prediction drift",
+              "note": "Thiếu nhãn không nghĩa sai toàn bộ."
+            },
+            {
+              "id": "b",
+              "label": "Báo accuracy 0",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "runbook",
+          "label": "Sau alert",
+          "options": [
+            {
+              "id": "a",
+              "label": "Tự retrain ngay mọi alert",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "b",
+              "label": "Kiểm chất lượng, sample, slice và mới quyết định xử lý",
+              "note": "Alert chỉ nêu tín hiệu cần điều tra."
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "kind": "table",
+        "columns": [
+          "Kỳ",
+          "Missing",
+          "Prediction dương",
+          "Accuracy có nhãn"
+        ],
+        "rows": [
+          [
+            "ref",
+            0,
+            0.25,
+            0.75
+          ],
+          [
+            "week",
+            0.25,
+            0.5,
+            null
+          ]
+        ]
+      },
+      "exportTitle": "Kế hoạch theo dõi model"
+    }
+  ],
+  "guide": {
+    "intro": "Theo dõi chất lượng service, input, prediction và hiệu quả khi nhãn đến. Chọn reference, ngưỡng cảnh báo và bước điều tra theo từng tín hiệu.",
+    "next": "Đọc bảng tuần trong Khám phá rồi xuất JSON từ fixture có nhãn đến trễ.",
+    "methods": [
+      {
+        "label": "Service và dữ liệu",
+        "description": "Theo dõi latency, throughput và error rate. Kiểm schema, missing, category ngoài miền và range. PSI so tỷ trọng theo bin và KS so phân bố tích lũy, cần kích thước mẫu và reference phù hợp."
+      },
+      {
+        "label": "Phân biệt tín hiệu drift",
+        "description": "Data drift đổi phân bố input. Prediction drift đổi phân bố đầu ra. Concept drift liên quan quan hệ x–y thay đổi. Phân tích hiệu năng cần nhãn đã đến và mẫu số tương ứng."
+      },
+      {
+        "label": "Theo dõi theo tuần và nhóm",
+        "description": "Ghi kênh, cửa sổ, model version và snapshot. Scheduled job có thể tính bảng từ pandas. Khi trigger, kiểm hạ tầng, nguồn, nhãn và từng segment rồi chọn hành động. Ghi điều kiện retrain riêng."
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "monitor-model.source1",
+      "publisher": "Google Developers",
+      "title": "Rules of Machine Learning",
+      "url": "https://developers.google.com/machine-learning/guides/rules-of-ml",
+      "purpose": "Đối chiếu monitoring, serving skew và dữ liệu.",
+      "versionScope": "Tài liệu tham chiếu",
+      "retrievedOn": "2026-11-26",
+      "topicIds": [
+        39
+      ],
+      "licenseStatus": "reference_link_only_no_copied_assets",
+      "attribution": "Google Developers",
+      "notes": "Đọc sâu tùy chọn."
+    }
+  ],
+  "variantSets": [
+    {
+      "id": "monitor-model.concept.variants",
+      "fixtureRef": "monitor-model.concept.fixtures",
+      "variants": [
+        {
+          "id": "monitor-model.concept.a",
+          "context": "Latency tăng sau thay image.",
+          "solution": "Health là tín hiệu service. Missing là chất lượng input. Hiệu năng cần outcome.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "schema",
+              "label": "Số dòng không có feature",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Input missing rate"
+                },
+                {
+                  "id": "wrong",
+                  "label": "CPU utilization"
+                }
+              ],
+              "feedback": "Theo dõi dữ liệu bên cạnh hạ tầng."
+            },
+            {
+              "kind": "choice",
+              "id": "concept",
+              "label": "Kiểm model sai đi sau khi hành vi thay đổi",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Kết luận từ CPU và latency"
+                },
+                {
+                  "id": "correct",
+                  "label": "Dùng nhãn đã đến, đo hiệu năng theo segment"
+                }
+              ],
+              "feedback": "Quan hệ x–y cần bằng chứng từ outcome."
+            }
+          ]
+        },
+        {
+          "id": "monitor-model.concept.b",
+          "context": "Tỷ lệ thiếu trường tăng theo kênh.",
+          "solution": "Health là tín hiệu service. Missing là chất lượng input. Hiệu năng cần outcome.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "schema",
+              "label": "Số dòng không có feature",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "CPU utilization"
+                },
+                {
+                  "id": "correct",
+                  "label": "Input missing rate"
+                }
+              ],
+              "feedback": "Theo dõi dữ liệu bên cạnh hạ tầng."
+            },
+            {
+              "kind": "choice",
+              "id": "concept",
+              "label": "Kiểm model sai đi sau khi hành vi thay đổi",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Dùng nhãn đã đến, đo hiệu năng theo segment"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Kết luận từ CPU và latency"
+                }
+              ],
+              "feedback": "Quan hệ x–y cần bằng chứng từ outcome."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "monitor-model.tool.variants",
+      "fixtureRef": "monitor-model.tool.fixtures",
+      "variants": [
+        {
+          "id": "monitor-model.tool.a",
+          "context": "Cần so tần suất theo bin qua các tuần.",
+          "solution": "PSI dùng histogram; KS dùng phân bố tích lũy. Accuracy đo tập có nhãn và báo số mẫu.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "distribution",
+              "label": "So hai phân bố số theo tích lũy",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "KS theo điều kiện ứng dụng"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Model accuracy lúc thiếu nhãn"
+                }
+              ],
+              "feedback": "KS so phân bố quan sát."
+            },
+            {
+              "kind": "choice",
+              "id": "label",
+              "label": "Accuracy khi chưa có nhãn",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Accuracy bằng 0"
+                },
+                {
+                  "id": "correct",
+                  "label": "NULL và số labeled bằng 0"
+                }
+              ],
+              "feedback": "Khác dữ liệu chưa có với lỗi thật."
+            }
+          ]
+        },
+        {
+          "id": "monitor-model.tool.b",
+          "context": "Nhãn đang thiếu ở tuần mới.",
+          "solution": "PSI dùng histogram; KS dùng phân bố tích lũy. Accuracy đo tập có nhãn và báo số mẫu.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "distribution",
+              "label": "So hai phân bố số theo tích lũy",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Model accuracy lúc thiếu nhãn"
+                },
+                {
+                  "id": "correct",
+                  "label": "KS theo điều kiện ứng dụng"
+                }
+              ],
+              "feedback": "KS so phân bố quan sát."
+            },
+            {
+              "kind": "choice",
+              "id": "label",
+              "label": "Accuracy khi chưa có nhãn",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "NULL và số labeled bằng 0"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Accuracy bằng 0"
+                }
+              ],
+              "feedback": "Khác dữ liệu chưa có với lỗi thật."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "monitor-model.bug.variants",
+      "fixtureRef": "monitor-model.bug.fixtures",
+      "variants": [
+        {
+          "id": "monitor-model.bug.a",
+          "context": "Một cảnh báo PSI cao trên slice nhỏ.",
+          "solution": "Đọc cỡ mẫu, kiểm nguồn dữ liệu và xu hướng. Chốt hành động qua runbook.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "retrain",
+              "label": "Bước đầu khi drift alert",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Xem nguồn, segment, cỡ mẫu và nhãn"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Retrain ngay với mọi điểm mới"
+                }
+              ],
+              "feedback": "Cần xác định vấn đề nằm ở đâu."
+            },
+            {
+              "kind": "choice",
+              "id": "reference",
+              "label": "Mốc so cho nhóm khác nhau",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Tập tuần tuỳ ý không ghi lại"
+                },
+                {
+                  "id": "correct",
+                  "label": "Reference đã ghi theo thời gian và segment"
+                }
+              ],
+              "feedback": "Để so có thể tái hiện khi alert."
+            }
+          ]
+        },
+        {
+          "id": "monitor-model.bug.b",
+          "context": "CPU ổn nhưng tỷ lệ input lỗi tăng.",
+          "solution": "Đọc cỡ mẫu, kiểm nguồn dữ liệu và xu hướng. Chốt hành động qua runbook.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "retrain",
+              "label": "Bước đầu khi drift alert",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Retrain ngay với mọi điểm mới"
+                },
+                {
+                  "id": "correct",
+                  "label": "Xem nguồn, segment, cỡ mẫu và nhãn"
+                }
+              ],
+              "feedback": "Cần xác định vấn đề nằm ở đâu."
+            },
+            {
+              "kind": "choice",
+              "id": "reference",
+              "label": "Mốc so cho nhóm khác nhau",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Reference đã ghi theo thời gian và segment"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Tập tuần tuỳ ý không ghi lại"
+                }
+              ],
+              "feedback": "Để so có thể tái hiện khi alert."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "monitor-model.practice.variants",
+      "fixtureRef": "monitor-model.practice.fixtures",
+      "variants": [
+        {
+          "id": "monitor-model.practice.a",
+          "context": "Báo cáo kênh có nhãn đến muộn.",
+          "solution": "Giữ accuracy null khi không label và áp alert theo reference.",
+          "fields": [],
+          "exercise": {
+            "kind": "code",
+            "lab": {
+              "kind": "code",
+              "id": "monitor.weekly.0",
+              "title": "Sinh báo cáo monitoring theo tuần",
+              "description": "Viết monitor(case) nhận weeks. Tuần đầu là reference. Với mỗi tuần, trả week, missing_rate, distribution {below_5,at_least_5} chỉ trên x có giá trị, prediction_rate trên mọi hàng, labeled và accuracy chỉ trên label không null. Nếu chưa có label, accuracy=null. alert true khi missing_rate >0.25 hoặc chênh prediction_rate so reference >0.25. Xuất monitor.json.",
+              "language": "python",
+              "packages": "standard",
+              "starter": "# Viết lời giải ở đây.\n",
+              "fixtures": [
+                {
+                  "id": "case.0",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"weeks\":[{\"key\":\"reference\",\"x\":[2,4,8,10],\"predict\":[0,0,1,1],\"label\":[0,0,1,1]},{\"key\":\"week_1\",\"x\":[null,2,3,4],\"predict\":[0,0,1,0],\"label\":[null,0,1,1]},{\"key\":\"week_2\",\"x\":[null,null,8,9],\"predict\":[1,1,1,1],\"label\":[null,null,null,null]}]}"
+                    }
+                  ],
+                  "tables": []
+                },
+                {
+                  "id": "case.1",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"weeks\":[{\"key\":\"reference\",\"x\":[1,2,3,4],\"predict\":[0,0,1,1],\"label\":[0,1,1,1]},{\"key\":\"week_1\",\"x\":[null,null,null,null],\"predict\":[1,0,1,0],\"label\":[1,0,null,null]}]}"
+                    }
+                  ],
+                  "tables": []
+                }
+              ],
+              "contract": {
+                "output": "file",
+                "filename": "monitor.json",
+                "functions": [
+                  "monitor"
+                ],
+                "vectorized": false
+              }
+            },
+            "expected": [
+              [
+                {
+                  "week": "reference",
+                  "missing_rate": 0,
+                  "distribution": {
+                    "below_5": 2,
+                    "at_least_5": 2
+                  },
+                  "prediction_rate": 0.5,
+                  "labeled": 4,
+                  "accuracy": 1,
+                  "alert": false
+                },
+                {
+                  "week": "week_1",
+                  "missing_rate": 0.25,
+                  "distribution": {
+                    "below_5": 3,
+                    "at_least_5": 0
+                  },
+                  "prediction_rate": 0.25,
+                  "labeled": 3,
+                  "accuracy": 0.6666666666666666,
+                  "alert": false
+                },
+                {
+                  "week": "week_2",
+                  "missing_rate": 0.5,
+                  "distribution": {
+                    "below_5": 0,
+                    "at_least_5": 2
+                  },
+                  "prediction_rate": 1,
+                  "labeled": 0,
+                  "accuracy": null,
+                  "alert": true
+                }
+              ],
+              [
+                {
+                  "week": "reference",
+                  "missing_rate": 0,
+                  "distribution": {
+                    "below_5": 4,
+                    "at_least_5": 0
+                  },
+                  "prediction_rate": 0.5,
+                  "labeled": 4,
+                  "accuracy": 0.75,
+                  "alert": false
+                },
+                {
+                  "week": "week_1",
+                  "missing_rate": 1,
+                  "distribution": {
+                    "below_5": 0,
+                    "at_least_5": 0
+                  },
+                  "prediction_rate": 0.5,
+                  "labeled": 2,
+                  "accuracy": 1,
+                  "alert": true
+                }
+              ]
+            ],
+            "solution": "import json\nfrom pathlib import Path\n\ndef monitor(case):\n    report = []\n    reference_rate = sum(case[\"weeks\"][0][\"predict\"]) / len(case[\"weeks\"][0][\"predict\"])\n    for week in case[\"weeks\"]:\n        known = [value for value in week[\"x\"] if value is not None]\n        labeled = [(p,y) for p,y in zip(week[\"predict\"], week[\"label\"]) if y is not None]\n        n = len(week[\"x\"])\n        missing = (n-len(known))/n\n        rate = sum(week[\"predict\"])/n\n        accuracy = sum(p == y for p,y in labeled)/len(labeled) if labeled else None\n        report.append({\"week\": week[\"key\"], \"missing_rate\": missing,\n                       \"distribution\": {\"below_5\": sum(x<5 for x in known), \"at_least_5\": sum(x>=5 for x in known)},\n                       \"prediction_rate\": rate, \"labeled\": len(labeled), \"accuracy\": accuracy,\n                       \"alert\": missing > .25 or abs(rate-reference_rate) > .25})\n    return report\n\ncase = json.loads(Path(\"data.json\").read_text(encoding=\"utf8\"))\nPath(\"monitor.json\").write_text(json.dumps(monitor(case)), encoding=\"utf8\")\n",
+            "tolerance": 1e-8,
+            "feedback": "Đối chiếu đầu ra trên các bộ dữ liệu. Kiểm tên biến hoặc tệp, đơn vị và trường hợp biên."
+          }
+        },
+        {
+          "id": "monitor-model.practice.b",
+          "context": "Báo cáo kênh có missing và prediction rate đổi.",
+          "solution": "Giữ accuracy null khi không label và áp alert theo reference.",
+          "fields": [],
+          "exercise": {
+            "kind": "code",
+            "lab": {
+              "kind": "code",
+              "id": "monitor.weekly.1",
+              "title": "Sinh báo cáo monitoring theo tuần",
+              "description": "Viết monitor(case) nhận weeks. Tuần đầu là reference. Với mỗi tuần, trả week, missing_rate, distribution {below_5,at_least_5} chỉ trên x có giá trị, prediction_rate trên mọi hàng, labeled và accuracy chỉ trên label không null. Nếu chưa có label, accuracy=null. alert true khi missing_rate >0.25 hoặc chênh prediction_rate so reference >0.25. Xuất monitor.json.",
+              "language": "python",
+              "packages": "standard",
+              "starter": "# Viết lời giải ở đây.\n",
+              "fixtures": [
+                {
+                  "id": "case.0",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"weeks\":[{\"key\":\"reference\",\"x\":[1,1,2,3],\"predict\":[0,0,0,1],\"label\":[0,0,1,1]},{\"key\":\"week_1\",\"x\":[2,4,7,10],\"predict\":[0,1,1,1],\"label\":[1,1,1,1]},{\"key\":\"week_2\",\"x\":[4,null,3,2],\"predict\":[1,0,0,1],\"label\":[1,null,0,null]}]}"
+                    }
+                  ],
+                  "tables": []
+                },
+                {
+                  "id": "case.1",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"weeks\":[{\"key\":\"reference\",\"x\":[1,2,3,4],\"predict\":[0,0,1,1],\"label\":[0,1,1,1]},{\"key\":\"week_1\",\"x\":[null,null,null,null],\"predict\":[1,0,1,0],\"label\":[1,0,null,null]}]}"
+                    }
+                  ],
+                  "tables": []
+                }
+              ],
+              "contract": {
+                "output": "file",
+                "filename": "monitor.json",
+                "functions": [
+                  "monitor"
+                ],
+                "vectorized": false
+              }
+            },
+            "expected": [
+              [
+                {
+                  "week": "reference",
+                  "missing_rate": 0,
+                  "distribution": {
+                    "below_5": 4,
+                    "at_least_5": 0
+                  },
+                  "prediction_rate": 0.25,
+                  "labeled": 4,
+                  "accuracy": 0.75,
+                  "alert": false
+                },
+                {
+                  "week": "week_1",
+                  "missing_rate": 0,
+                  "distribution": {
+                    "below_5": 2,
+                    "at_least_5": 2
+                  },
+                  "prediction_rate": 0.75,
+                  "labeled": 4,
+                  "accuracy": 0.75,
+                  "alert": true
+                },
+                {
+                  "week": "week_2",
+                  "missing_rate": 0.25,
+                  "distribution": {
+                    "below_5": 3,
+                    "at_least_5": 0
+                  },
+                  "prediction_rate": 0.5,
+                  "labeled": 2,
+                  "accuracy": 1,
+                  "alert": false
+                }
+              ],
+              [
+                {
+                  "week": "reference",
+                  "missing_rate": 0,
+                  "distribution": {
+                    "below_5": 4,
+                    "at_least_5": 0
+                  },
+                  "prediction_rate": 0.5,
+                  "labeled": 4,
+                  "accuracy": 0.75,
+                  "alert": false
+                },
+                {
+                  "week": "week_1",
+                  "missing_rate": 1,
+                  "distribution": {
+                    "below_5": 0,
+                    "at_least_5": 0
+                  },
+                  "prediction_rate": 0.5,
+                  "labeled": 2,
+                  "accuracy": 1,
+                  "alert": true
+                }
+              ]
+            ],
+            "solution": "import json\nfrom pathlib import Path\n\ndef monitor(case):\n    report = []\n    reference_rate = sum(case[\"weeks\"][0][\"predict\"]) / len(case[\"weeks\"][0][\"predict\"])\n    for week in case[\"weeks\"]:\n        known = [value for value in week[\"x\"] if value is not None]\n        labeled = [(p,y) for p,y in zip(week[\"predict\"], week[\"label\"]) if y is not None]\n        n = len(week[\"x\"])\n        missing = (n-len(known))/n\n        rate = sum(week[\"predict\"])/n\n        accuracy = sum(p == y for p,y in labeled)/len(labeled) if labeled else None\n        report.append({\"week\": week[\"key\"], \"missing_rate\": missing,\n                       \"distribution\": {\"below_5\": sum(x<5 for x in known), \"at_least_5\": sum(x>=5 for x in known)},\n                       \"prediction_rate\": rate, \"labeled\": len(labeled), \"accuracy\": accuracy,\n                       \"alert\": missing > .25 or abs(rate-reference_rate) > .25})\n    return report\n\ncase = json.loads(Path(\"data.json\").read_text(encoding=\"utf8\"))\nPath(\"monitor.json\").write_text(json.dumps(monitor(case)), encoding=\"utf8\")\n",
+            "tolerance": 1e-8,
+            "feedback": "Đối chiếu đầu ra trên các bộ dữ liệu. Kiểm tên biến hoặc tệp, đơn vị và trường hợp biên."
+          }
+        }
+      ]
+    }
+  ],
+  "integrity": {
+    "sha256": "17a970e42005bafb2a2e4d299cc0ab77c2174ff9c7822a19b72c7e2fa7797a68",
+    "sizeBytes": 15731
+  }
+}

@@ -1,0 +1,1175 @@
+{
+  "lesson": {
+    "schemaVersion": 1,
+    "id": "topic.37",
+    "topicId": 37,
+    "scope": "topic",
+    "status": "review",
+    "revision": 1,
+    "title": "Docker",
+    "objectives": [
+      {
+        "id": "container.concept",
+        "text": "Hiểu artifact tĩnh và instance chạy."
+      },
+      {
+        "id": "container.tool",
+        "text": "Chọn lệnh đúng lớp thao tác."
+      },
+      {
+        "id": "container.bug",
+        "text": "Giữ secrets khỏi image và bảo đảm host vào được."
+      },
+      {
+        "id": "container.practice",
+        "text": "Lắp build/run, kiểm /predict, log và dừng."
+      }
+    ],
+    "sourceRefs": [
+      {
+        "section": "objective",
+        "itemIndex": 0
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 0
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 1
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 2
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 3
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 4
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 5
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 6
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 0
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 1
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 2
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 3
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 0
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 0
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 1
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 2
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 3
+      },
+      {
+        "section": "doneCriteria",
+        "itemIndex": 0
+      }
+    ],
+    "sources": [
+      "container.source1"
+    ],
+    "game": {
+      "type": "DECISION_SCENARIO",
+      "scenarioRef": "container.ship.0",
+      "objectiveMetricIds": [
+        "evidence"
+      ],
+      "allowMultipleSolutions": true
+    },
+    "challenges": [
+      {
+        "id": "container.concept",
+        "pillar": "essence",
+        "required": true,
+        "prompt": "Phân biệt image, layer và container",
+        "variantSetId": "container.concept.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "container.concept.fixtures"
+        },
+        "hints": [
+          "Đọc tình huống.",
+          "Xác định điều cần kiểm.",
+          "Đối chiếu với ví dụ trong Khám phá."
+        ]
+      },
+      {
+        "id": "container.tool",
+        "pillar": "tooling",
+        "required": true,
+        "prompt": "Ghép Docker build, run, logs và stop",
+        "variantSetId": "container.tool.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "container.tool.fixtures"
+        },
+        "hints": [
+          "Đọc tình huống.",
+          "Xác định điều cần kiểm.",
+          "Đối chiếu với ví dụ trong Khám phá."
+        ]
+      },
+      {
+        "id": "container.bug",
+        "pillar": "pitfall",
+        "required": true,
+        "prompt": "Phát hiện context dư và bind sai",
+        "variantSetId": "container.bug.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "container.bug.fixtures"
+        },
+        "hints": [
+          "Đọc tình huống.",
+          "Xác định điều cần kiểm.",
+          "Đối chiếu với ví dụ trong Khám phá."
+        ]
+      },
+      {
+        "id": "container.practice",
+        "pillar": "practice",
+        "required": true,
+        "prompt": "Containerize service và kiểm trên host",
+        "variantSetId": "container.practice.variants",
+        "validator": {
+          "id": "engine.artifact",
+          "version": 1,
+          "fixtureRef": "container.practice.fixtures"
+        },
+        "hints": [
+          "Chốt build context.",
+          "Đọc hai đầu port mapping.",
+          "Kiểm HTTP từ host."
+        ]
+      }
+    ],
+    "coverage": [
+      {
+        "section": "objective",
+        "itemIndex": 0,
+        "competencyId": "container.practice",
+        "challengeIds": [
+          "container.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 0,
+        "competencyId": "container.concept",
+        "challengeIds": [
+          "container.concept"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 1,
+        "competencyId": "container.practice",
+        "challengeIds": [
+          "container.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 2,
+        "competencyId": "container.bug",
+        "challengeIds": [
+          "container.bug",
+          "container.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 3,
+        "competencyId": "container.tool",
+        "challengeIds": [
+          "container.tool",
+          "container.bug",
+          "container.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 4,
+        "competencyId": "container.practice",
+        "challengeIds": [
+          "container.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 5,
+        "competencyId": "container.concept",
+        "challengeIds": [
+          "container.concept"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 6,
+        "competencyId": "container.tool",
+        "challengeIds": [
+          "container.tool",
+          "container.practice"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 0,
+        "competencyId": "container.tool",
+        "challengeIds": [
+          "container.tool",
+          "container.practice"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 1,
+        "competencyId": "container.tool",
+        "challengeIds": [
+          "container.tool",
+          "container.practice"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 2,
+        "competencyId": "container.tool",
+        "challengeIds": [
+          "container.tool",
+          "container.practice"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 3,
+        "competencyId": "container.practice",
+        "challengeIds": [
+          "container.practice"
+        ]
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 0,
+        "competencyId": "container.practice",
+        "challengeIds": [
+          "container.practice"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 0,
+        "competencyId": "container.bug",
+        "challengeIds": [
+          "container.bug"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 1,
+        "competencyId": "container.concept",
+        "challengeIds": [
+          "container.concept",
+          "container.practice"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 2,
+        "competencyId": "container.bug",
+        "challengeIds": [
+          "container.bug",
+          "container.practice"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 3,
+        "competencyId": "container.bug",
+        "challengeIds": [
+          "container.bug",
+          "container.practice"
+        ]
+      },
+      {
+        "section": "doneCriteria",
+        "itemIndex": 0,
+        "competencyId": "container.practice",
+        "challengeIds": [
+          "container.practice"
+        ]
+      }
+    ],
+    "passPolicy": {
+      "requiredPillars": [
+        "essence",
+        "tooling",
+        "pitfall",
+        "practice"
+      ]
+    }
+  },
+  "labs": [
+    {
+      "kind": "decision",
+      "id": "container.ship.0",
+      "title": "Lắp image và gọi service từ host",
+      "description": "Chọn lớp build, biến môi trường và ánh xạ cổng cho service predict. Gói chạy thật trên máy nằm trong labs/local/ops-basics.",
+      "stages": [
+        {
+          "id": "build",
+          "label": "Thứ tự layer",
+          "options": [
+            {
+              "id": "a",
+              "label": "COPY requirements rồi RUN pip install rồi COPY app",
+              "note": "Cache dependency tách khỏi thay đổi source."
+            },
+            {
+              "id": "b",
+              "label": "COPY toàn bộ repo và credential rồi mới cài",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "context",
+          "label": "Giới hạn build context",
+          "options": [
+            {
+              "id": "a",
+              "label": "Copy .env và cache cục bộ",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "b",
+              "label": "Dùng .dockerignore chỉ giữ file cần cho build",
+              "note": "File không liên quan không nên đi vào image."
+            }
+          ]
+        },
+        {
+          "id": "port",
+          "label": "Phục vụ từ máy host",
+          "options": [
+            {
+              "id": "a",
+              "label": "App nghe 0.0.0.0 trong container, host bind 127.0.0.1:8080:8000",
+              "note": "Host port và container port là hai phía riêng."
+            },
+            {
+              "id": "b",
+              "label": "App chỉ nghe 127.0.0.1 trong container",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "runtime",
+          "label": "Config và dữ liệu lâu dài",
+          "options": [
+            {
+              "id": "a",
+              "label": "Đưa secret và dữ liệu thay đổi vào layer COPY",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "b",
+              "label": "Truyền env lúc run, dùng volume nếu cần lưu riêng",
+              "note": "Image là mẫu tĩnh. Config runtime và volume có vòng đời khác."
+            }
+          ]
+        },
+        {
+          "id": "test",
+          "label": "Kiểm image và vòng đời",
+          "options": [
+            {
+              "id": "a",
+              "label": "build theo tag, run, đọc logs, gọi health/predict rồi stop",
+              "note": "Cần chạy service qua cổng host."
+            },
+            {
+              "id": "b",
+              "label": "Chỉ coi image build được là xong",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "kind": "table",
+        "columns": [
+          "Mục",
+          "Giá trị"
+        ],
+        "rows": [
+          [
+            "Container port",
+            8000
+          ],
+          [
+            "Host port",
+            8080
+          ],
+          [
+            "Bind host",
+            "127.0.0.1"
+          ]
+        ]
+      },
+      "exportTitle": "Phiếu kiểm image và container"
+    },
+    {
+      "kind": "decision",
+      "id": "container.ship.1",
+      "title": "Lắp image và gọi service từ host",
+      "description": "Chọn lớp build, biến môi trường và ánh xạ cổng cho service predict. Gói chạy thật trên máy nằm trong labs/local/ops-basics.",
+      "stages": [
+        {
+          "id": "build",
+          "label": "Thứ tự layer",
+          "options": [
+            {
+              "id": "a",
+              "label": "COPY requirements rồi RUN pip install rồi COPY app",
+              "note": "Cache dependency tách khỏi thay đổi source."
+            },
+            {
+              "id": "b",
+              "label": "COPY toàn bộ repo và credential rồi mới cài",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "context",
+          "label": "Giới hạn build context",
+          "options": [
+            {
+              "id": "a",
+              "label": "Copy .env và cache cục bộ",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "b",
+              "label": "Dùng .dockerignore chỉ giữ file cần cho build",
+              "note": "File không liên quan không nên đi vào image."
+            }
+          ]
+        },
+        {
+          "id": "port",
+          "label": "Phục vụ từ máy host",
+          "options": [
+            {
+              "id": "a",
+              "label": "App nghe 0.0.0.0 trong container, host bind 127.0.0.1:8081:8000",
+              "note": "Host port và container port là hai phía riêng."
+            },
+            {
+              "id": "b",
+              "label": "App chỉ nghe 127.0.0.1 trong container",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "runtime",
+          "label": "Config và dữ liệu lâu dài",
+          "options": [
+            {
+              "id": "a",
+              "label": "Đưa secret và dữ liệu thay đổi vào layer COPY",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "b",
+              "label": "Truyền env lúc run, dùng volume nếu cần lưu riêng",
+              "note": "Image là mẫu tĩnh. Config runtime và volume có vòng đời khác."
+            }
+          ]
+        },
+        {
+          "id": "test",
+          "label": "Kiểm image và vòng đời",
+          "options": [
+            {
+              "id": "a",
+              "label": "build theo tag, run, đọc logs, gọi health/predict rồi stop",
+              "note": "Cần chạy service qua cổng host."
+            },
+            {
+              "id": "b",
+              "label": "Chỉ coi image build được là xong",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "kind": "table",
+        "columns": [
+          "Mục",
+          "Giá trị"
+        ],
+        "rows": [
+          [
+            "Container port",
+            8000
+          ],
+          [
+            "Host port",
+            8081
+          ],
+          [
+            "Bind host",
+            "127.0.0.1"
+          ]
+        ]
+      },
+      "exportTitle": "Phiếu kiểm image và container"
+    }
+  ],
+  "guide": {
+    "intro": "Image đóng gói mã và dependency thành các layer. Container chạy từ image và có cấu hình, cổng và vòng đời riêng.",
+    "next": "Lắp build/run trong Arena rồi gọi HTTP từ host vào container local.",
+    "methods": [
+      {
+        "label": "Image, container và cache",
+        "description": "FROM chọn base. WORKDIR đặt thư mục. COPY chuyển file từ context. RUN tạo layer cài đặt. CMD hoặc ENTRYPOINT chỉ định lệnh khởi động. Tách layer dependencies để tận dụng cache."
+      },
+      {
+        "label": "Build context và dữ liệu runtime",
+        "description": ".dockerignore loại file không cần khỏi context. Truyền config phi bí mật qua env. Secret cần cơ chế thích hợp theo môi trường. Volume tách dữ liệu bền khỏi vòng đời container."
+      },
+      {
+        "label": "Cổng và vòng đời",
+        "description": "-p host:container ánh xạ cổng. App nghe 0.0.0.0 bên trong để host đến được. Dùng docker images/ps/logs/stop để kiểm instance. Pin digest của base để tái lập."
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "container.source1",
+      "publisher": "Docker",
+      "title": "Build, tag, and publish an image",
+      "url": "https://docs.docker.com/get-started/docker-concepts/building-images/build-tag-and-publish-an-image/",
+      "purpose": "Đối chiếu build context, tag và image lifecycle.",
+      "versionScope": "Tài liệu tham chiếu",
+      "retrievedOn": "2026-11-26",
+      "topicIds": [
+        37
+      ],
+      "licenseStatus": "reference_link_only_no_copied_assets",
+      "attribution": "Docker",
+      "notes": "Đọc sâu tùy chọn."
+    }
+  ],
+  "variantSets": [
+    {
+      "id": "container.concept.variants",
+      "fixtureRef": "container.concept.fixtures",
+      "variants": [
+        {
+          "id": "container.concept.a",
+          "context": "Đổi app code nhưng requirements giữ nguyên.",
+          "solution": "Tận dụng cache layer dependencies. Dữ liệu bền ở volume.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "layer",
+              "label": "Lớp nào dễ dùng lại khi chỉ đổi code?",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Layer cài requirements"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Layer chứa bản source mới"
+                }
+              ],
+              "feedback": "Dependency đứng trước source để reuse cache."
+            },
+            {
+              "kind": "choice",
+              "id": "data",
+              "label": "Giữ dữ liệu ngoài vòng đời container",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Chỉ ghi vào filesystem tạm"
+                },
+                {
+                  "id": "correct",
+                  "label": "Volume hoặc bind mount được chỉ định"
+                }
+              ],
+              "feedback": "Volume quản lý độc lập."
+            }
+          ]
+        },
+        {
+          "id": "container.concept.b",
+          "context": "Dữ liệu phải sống sau khi stop.",
+          "solution": "Tận dụng cache layer dependencies. Dữ liệu bền ở volume.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "layer",
+              "label": "Lớp nào dễ dùng lại khi chỉ đổi code?",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Layer chứa bản source mới"
+                },
+                {
+                  "id": "correct",
+                  "label": "Layer cài requirements"
+                }
+              ],
+              "feedback": "Dependency đứng trước source để reuse cache."
+            },
+            {
+              "kind": "choice",
+              "id": "data",
+              "label": "Giữ dữ liệu ngoài vòng đời container",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Volume hoặc bind mount được chỉ định"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Chỉ ghi vào filesystem tạm"
+                }
+              ],
+              "feedback": "Volume quản lý độc lập."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "container.tool.variants",
+      "fixtureRef": "container.tool.fixtures",
+      "variants": [
+        {
+          "id": "container.tool.a",
+          "context": "Image đã build, cần khởi chạy cổng 8080.",
+          "solution": "docker build tạo image. docker run tạo container. docker logs đọc log và stop dừng container.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "run",
+              "label": "Mở host 8080 đến container 8000",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "docker run -p 127.0.0.1:8080:8000 image"
+                },
+                {
+                  "id": "wrong",
+                  "label": "docker build -p 8080:8000 image"
+                }
+              ],
+              "feedback": "Port xác định khi run."
+            },
+            {
+              "kind": "choice",
+              "id": "view",
+              "label": "Đọc log",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "docker images"
+                },
+                {
+                  "id": "correct",
+                  "label": "docker logs container"
+                }
+              ],
+              "feedback": "images liệt kê image, không chứa runtime logs."
+            }
+          ]
+        },
+        {
+          "id": "container.tool.b",
+          "context": "Cần đọc log container đang chạy.",
+          "solution": "docker build tạo image. docker run tạo container. docker logs đọc log và stop dừng container.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "run",
+              "label": "Mở host 8080 đến container 8000",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "docker build -p 8080:8000 image"
+                },
+                {
+                  "id": "correct",
+                  "label": "docker run -p 127.0.0.1:8080:8000 image"
+                }
+              ],
+              "feedback": "Port xác định khi run."
+            },
+            {
+              "kind": "choice",
+              "id": "view",
+              "label": "Đọc log",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "docker logs container"
+                },
+                {
+                  "id": "wrong",
+                  "label": "docker images"
+                }
+              ],
+              "feedback": "images liệt kê image, không chứa runtime logs."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "container.bug.variants",
+      "fixtureRef": "container.bug.fixtures",
+      "variants": [
+        {
+          "id": "container.bug.a",
+          "context": "Dockerfile COPY toàn repo.",
+          "solution": "Giới hạn context. Bind app bên trong tới 0.0.0.0, host mapping có phạm vi.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "context",
+              "label": "Giữ .env và tệp local ngoài build",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Dùng .dockerignore và COPY có chủ đích"
+                },
+                {
+                  "id": "wrong",
+                  "label": "COPY . rồi xóa secret trong layer khác"
+                }
+              ],
+              "feedback": "Secret có thể đã vào layer dưới."
+            },
+            {
+              "kind": "choice",
+              "id": "bind",
+              "label": "Cho host gọi port đã map",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "App chỉ nghe loopback container"
+                },
+                {
+                  "id": "correct",
+                  "label": "App nghe 0.0.0.0 trong container"
+                }
+              ],
+              "feedback": "Loopback trong container không phải host."
+            }
+          ]
+        },
+        {
+          "id": "container.bug.b",
+          "context": "Service nghe localhost trong container.",
+          "solution": "Giới hạn context. Bind app bên trong tới 0.0.0.0, host mapping có phạm vi.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "context",
+              "label": "Giữ .env và tệp local ngoài build",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "COPY . rồi xóa secret trong layer khác"
+                },
+                {
+                  "id": "correct",
+                  "label": "Dùng .dockerignore và COPY có chủ đích"
+                }
+              ],
+              "feedback": "Secret có thể đã vào layer dưới."
+            },
+            {
+              "kind": "choice",
+              "id": "bind",
+              "label": "Cho host gọi port đã map",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "App nghe 0.0.0.0 trong container"
+                },
+                {
+                  "id": "wrong",
+                  "label": "App chỉ nghe loopback container"
+                }
+              ],
+              "feedback": "Loopback trong container không phải host."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "container.practice.variants",
+      "fixtureRef": "container.practice.fixtures",
+      "variants": [
+        {
+          "id": "container.practice.a",
+          "context": "Dùng host port 8080.",
+          "solution": "Dockerfile xác định image base và layer. Kiểm host loopback bằng request thật.",
+          "fields": [],
+          "exercise": {
+            "kind": "decision",
+            "lab": {
+              "kind": "decision",
+              "id": "container.ship.0",
+              "title": "Lắp image và gọi service từ host",
+              "description": "Chọn lớp build, biến môi trường và ánh xạ cổng cho service predict. Gói chạy thật trên máy nằm trong labs/local/ops-basics.",
+              "stages": [
+                {
+                  "id": "build",
+                  "label": "Thứ tự layer",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "COPY requirements rồi RUN pip install rồi COPY app",
+                      "note": "Cache dependency tách khỏi thay đổi source."
+                    },
+                    {
+                      "id": "b",
+                      "label": "COPY toàn bộ repo và credential rồi mới cài",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    }
+                  ]
+                },
+                {
+                  "id": "context",
+                  "label": "Giới hạn build context",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "Copy .env và cache cục bộ",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    },
+                    {
+                      "id": "b",
+                      "label": "Dùng .dockerignore chỉ giữ file cần cho build",
+                      "note": "File không liên quan không nên đi vào image."
+                    }
+                  ]
+                },
+                {
+                  "id": "port",
+                  "label": "Phục vụ từ máy host",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "App nghe 0.0.0.0 trong container, host bind 127.0.0.1:8080:8000",
+                      "note": "Host port và container port là hai phía riêng."
+                    },
+                    {
+                      "id": "b",
+                      "label": "App chỉ nghe 127.0.0.1 trong container",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    }
+                  ]
+                },
+                {
+                  "id": "runtime",
+                  "label": "Config và dữ liệu lâu dài",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "Đưa secret và dữ liệu thay đổi vào layer COPY",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    },
+                    {
+                      "id": "b",
+                      "label": "Truyền env lúc run, dùng volume nếu cần lưu riêng",
+                      "note": "Image là mẫu tĩnh. Config runtime và volume có vòng đời khác."
+                    }
+                  ]
+                },
+                {
+                  "id": "test",
+                  "label": "Kiểm image và vòng đời",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "build theo tag, run, đọc logs, gọi health/predict rồi stop",
+                      "note": "Cần chạy service qua cổng host."
+                    },
+                    {
+                      "id": "b",
+                      "label": "Chỉ coi image build được là xong",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    }
+                  ]
+                }
+              ],
+              "analysis": {
+                "kind": "table",
+                "columns": [
+                  "Mục",
+                  "Giá trị"
+                ],
+                "rows": [
+                  [
+                    "Container port",
+                    8000
+                  ],
+                  [
+                    "Host port",
+                    8080
+                  ],
+                  [
+                    "Bind host",
+                    "127.0.0.1"
+                  ]
+                ]
+              },
+              "exportTitle": "Phiếu kiểm image và container"
+            },
+            "accepted": {
+              "build": [
+                "a"
+              ],
+              "context": [
+                "b"
+              ],
+              "port": [
+                "a"
+              ],
+              "runtime": [
+                "b"
+              ],
+              "test": [
+                "a"
+              ]
+            },
+            "solution": {
+              "kind": "decision",
+              "choices": {
+                "build": "a",
+                "context": "b",
+                "port": "a",
+                "runtime": "b",
+                "test": "a"
+              }
+            },
+            "feedback": "So sánh từng lựa chọn với câu hỏi, bảng số liệu và điều kiện của tình huống."
+          }
+        },
+        {
+          "id": "container.practice.b",
+          "context": "Dùng host port 8081.",
+          "solution": "Dockerfile xác định image base và layer. Kiểm host loopback bằng request thật.",
+          "fields": [],
+          "exercise": {
+            "kind": "decision",
+            "lab": {
+              "kind": "decision",
+              "id": "container.ship.1",
+              "title": "Lắp image và gọi service từ host",
+              "description": "Chọn lớp build, biến môi trường và ánh xạ cổng cho service predict. Gói chạy thật trên máy nằm trong labs/local/ops-basics.",
+              "stages": [
+                {
+                  "id": "build",
+                  "label": "Thứ tự layer",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "COPY requirements rồi RUN pip install rồi COPY app",
+                      "note": "Cache dependency tách khỏi thay đổi source."
+                    },
+                    {
+                      "id": "b",
+                      "label": "COPY toàn bộ repo và credential rồi mới cài",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    }
+                  ]
+                },
+                {
+                  "id": "context",
+                  "label": "Giới hạn build context",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "Copy .env và cache cục bộ",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    },
+                    {
+                      "id": "b",
+                      "label": "Dùng .dockerignore chỉ giữ file cần cho build",
+                      "note": "File không liên quan không nên đi vào image."
+                    }
+                  ]
+                },
+                {
+                  "id": "port",
+                  "label": "Phục vụ từ máy host",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "App nghe 0.0.0.0 trong container, host bind 127.0.0.1:8081:8000",
+                      "note": "Host port và container port là hai phía riêng."
+                    },
+                    {
+                      "id": "b",
+                      "label": "App chỉ nghe 127.0.0.1 trong container",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    }
+                  ]
+                },
+                {
+                  "id": "runtime",
+                  "label": "Config và dữ liệu lâu dài",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "Đưa secret và dữ liệu thay đổi vào layer COPY",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    },
+                    {
+                      "id": "b",
+                      "label": "Truyền env lúc run, dùng volume nếu cần lưu riêng",
+                      "note": "Image là mẫu tĩnh. Config runtime và volume có vòng đời khác."
+                    }
+                  ]
+                },
+                {
+                  "id": "test",
+                  "label": "Kiểm image và vòng đời",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "build theo tag, run, đọc logs, gọi health/predict rồi stop",
+                      "note": "Cần chạy service qua cổng host."
+                    },
+                    {
+                      "id": "b",
+                      "label": "Chỉ coi image build được là xong",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    }
+                  ]
+                }
+              ],
+              "analysis": {
+                "kind": "table",
+                "columns": [
+                  "Mục",
+                  "Giá trị"
+                ],
+                "rows": [
+                  [
+                    "Container port",
+                    8000
+                  ],
+                  [
+                    "Host port",
+                    8081
+                  ],
+                  [
+                    "Bind host",
+                    "127.0.0.1"
+                  ]
+                ]
+              },
+              "exportTitle": "Phiếu kiểm image và container"
+            },
+            "accepted": {
+              "build": [
+                "a"
+              ],
+              "context": [
+                "b"
+              ],
+              "port": [
+                "a"
+              ],
+              "runtime": [
+                "b"
+              ],
+              "test": [
+                "a"
+              ]
+            },
+            "solution": {
+              "kind": "decision",
+              "choices": {
+                "build": "a",
+                "context": "b",
+                "port": "a",
+                "runtime": "b",
+                "test": "a"
+              }
+            },
+            "feedback": "So sánh từng lựa chọn với câu hỏi, bảng số liệu và điều kiện của tình huống."
+          }
+        }
+      ]
+    }
+  ],
+  "integrity": {
+    "sha256": "ef331a21ca60d13be57ee6e26af252086cca49304871d93151ade6d646bcb5b4",
+    "sizeBytes": 14904
+  }
+}

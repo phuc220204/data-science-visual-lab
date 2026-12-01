@@ -19,8 +19,8 @@ export function LabShell({ children, previewHref }: { children: React.ReactNode;
   const navigation = [
     { label: copy.nav.roadmap, href: '/', icon: BookOpen },
     { label: copy.nav.lab, href: previewHref, icon: FlaskConical },
-    { label: copy.nav.review, icon: RotateCcw },
-    { label: copy.nav.progress, icon: ChartNoAxesCombined },
+    { label: copy.nav.review, href: '/review', icon: RotateCcw },
+    { label: copy.nav.progress, href: '/settings', icon: ChartNoAxesCombined },
   ];
   function navItems(mobile: boolean) {
     return navigation.map(item => {

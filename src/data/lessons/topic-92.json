@@ -1,0 +1,1105 @@
+{
+  "lesson": {
+    "schemaVersion": 1,
+    "id": "topic.92",
+    "topicId": 92,
+    "scope": "topic",
+    "status": "review",
+    "revision": 1,
+    "title": "Stakeholder Communication",
+    "objectives": [
+      {
+        "id": "stakeholder.intake",
+        "text": "Làm rõ action, định nghĩa, thời gian và giới hạn trước đề xuất model."
+      },
+      {
+        "id": "stakeholder.notes",
+        "text": "Ghi phạm vi, lý do, giả định và đường theo dõi."
+      },
+      {
+        "id": "stakeholder.pitfalls",
+        "text": "Giảm phạm vi và làm rõ định nghĩa thay vì hứa rộng."
+      },
+      {
+        "id": "stakeholder.minutes",
+        "text": "Lập scope, metric, deliverable, owner, blocker và nhịp cập nhật."
+      }
+    ],
+    "sourceRefs": [
+      {
+        "section": "objective",
+        "itemIndex": 0
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 0
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 1
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 2
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 3
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 4
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 5
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 6
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 0
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 0
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 0
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 1
+      },
+      {
+        "section": "doneCriteria",
+        "itemIndex": 0
+      }
+    ],
+    "sources": [
+      "stakeholder.source1"
+    ],
+    "game": {
+      "type": "DECISION_SCENARIO",
+      "scenarioRef": "stake.intake.0",
+      "objectiveMetricIds": [
+        "evidence"
+      ],
+      "allowMultipleSolutions": true
+    },
+    "challenges": [
+      {
+        "id": "stakeholder.intake",
+        "pillar": "essence",
+        "required": true,
+        "prompt": "Hỏi đúng người và xác định quyết định",
+        "variantSetId": "stakeholder.intake.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "stakeholder.intake.fixtures"
+        },
+        "hints": [
+          "Tìm người hành động.",
+          "Chốt mốc outcome.",
+          "Capacity quyết định deliverable."
+        ]
+      },
+      {
+        "id": "stakeholder.notes",
+        "pillar": "tooling",
+        "required": true,
+        "prompt": "Lập biên bản, decision log và nhịp cập nhật",
+        "variantSetId": "stakeholder.notes.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "stakeholder.notes.fixtures"
+        },
+        "hints": [
+          "Ghi lựa chọn và căn cứ.",
+          "Ghi ai thực hiện khi nào.",
+          "Phân biệt update định kỳ và báo blocker."
+        ]
+      },
+      {
+        "id": "stakeholder.pitfalls",
+        "pillar": "pitfall",
+        "required": true,
+        "prompt": "Sửa cam kết vượt dữ liệu và thời gian",
+        "variantSetId": "stakeholder.pitfalls.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "stakeholder.pitfalls.fixtures"
+        },
+        "hints": [
+          "Đọc phụ thuộc dữ liệu.",
+          "Xem phần có thể kiểm trong kỳ.",
+          "Không chốt metric khi định nghĩa chưa rõ."
+        ]
+      },
+      {
+        "id": "stakeholder.minutes",
+        "pillar": "practice",
+        "required": true,
+        "prompt": "Hoàn thành intake meeting và biên bản",
+        "variantSetId": "stakeholder.minutes.variants",
+        "validator": {
+          "id": "engine.artifact",
+          "version": 1,
+          "fixtureRef": "stakeholder.minutes.fixtures"
+        },
+        "hints": [
+          "Đặt câu hỏi trước khi chọn giải pháp.",
+          "Nêu phạm vi pilot hẹp.",
+          "Chỉ định mốc khép blocker."
+        ]
+      }
+    ],
+    "coverage": [
+      {
+        "section": "objective",
+        "itemIndex": 0,
+        "competencyId": "stakeholder.minutes",
+        "challengeIds": [
+          "stakeholder.minutes"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 0,
+        "competencyId": "stakeholder.intake",
+        "challengeIds": [
+          "stakeholder.intake",
+          "stakeholder.minutes"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 1,
+        "competencyId": "stakeholder.intake",
+        "challengeIds": [
+          "stakeholder.intake",
+          "stakeholder.pitfalls",
+          "stakeholder.minutes"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 2,
+        "competencyId": "stakeholder.notes",
+        "challengeIds": [
+          "stakeholder.notes",
+          "stakeholder.pitfalls",
+          "stakeholder.minutes"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 3,
+        "competencyId": "stakeholder.intake",
+        "challengeIds": [
+          "stakeholder.intake",
+          "stakeholder.minutes"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 4,
+        "competencyId": "stakeholder.notes",
+        "challengeIds": [
+          "stakeholder.notes",
+          "stakeholder.minutes"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 5,
+        "competencyId": "stakeholder.notes",
+        "challengeIds": [
+          "stakeholder.notes",
+          "stakeholder.pitfalls",
+          "stakeholder.minutes"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 6,
+        "competencyId": "stakeholder.minutes",
+        "challengeIds": [
+          "stakeholder.minutes"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 0,
+        "competencyId": "stakeholder.notes",
+        "challengeIds": [
+          "stakeholder.notes",
+          "stakeholder.minutes"
+        ]
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 0,
+        "competencyId": "stakeholder.minutes",
+        "challengeIds": [
+          "stakeholder.minutes"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 0,
+        "competencyId": "stakeholder.intake",
+        "challengeIds": [
+          "stakeholder.intake",
+          "stakeholder.pitfalls"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 1,
+        "competencyId": "stakeholder.notes",
+        "challengeIds": [
+          "stakeholder.notes",
+          "stakeholder.pitfalls"
+        ]
+      },
+      {
+        "section": "doneCriteria",
+        "itemIndex": 0,
+        "competencyId": "stakeholder.minutes",
+        "challengeIds": [
+          "stakeholder.minutes"
+        ]
+      }
+    ],
+    "passPolicy": {
+      "requiredPillars": [
+        "essence",
+        "tooling",
+        "pitfall",
+        "practice"
+      ]
+    }
+  },
+  "labs": [
+    {
+      "kind": "decision",
+      "id": "stake.intake.0",
+      "title": "Biên bản intake dự án churn",
+      "description": "Stakeholder mở đầu bằng “dự đoán khách churn”. Lead giữ chân thuê bao chỉ có 50 cuộc gọi mỗi tuần. Đặt câu hỏi và chốt phạm vi thử nghiệm.",
+      "stages": [
+        {
+          "id": "discovery",
+          "label": "Câu hỏi khám phá",
+          "options": [
+            {
+              "id": "a",
+              "label": "Ai chọn hành động gì, vào lúc nào, và capacity bao nhiêu? Đại diện trả lời: Lead giữ chân thuê bao, Thứ Hai trước 10 giờ.",
+              "note": "Đầu ra được thiết kế quanh hành động thực sự."
+            },
+            {
+              "id": "b",
+              "label": "Bạn muốn dùng XGBoost hay neural network?",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "definition",
+          "label": "Chốt định nghĩa",
+          "options": [
+            {
+              "id": "a",
+              "label": "Dùng chữ churn theo cảm nhận của mỗi team",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "b",
+              "label": "Xác nhận churn: Không gia hạn trong 30 ngày. Ghi mốc tính và đối tượng có thể can thiệp.",
+              "note": "Một định nghĩa nhất quán giữ cách đo có thể kiểm."
+            }
+          ]
+        },
+        {
+          "id": "scope",
+          "label": "Phạm vi và tiêu chí",
+          "options": [
+            {
+              "id": "a",
+              "label": "Pilot danh sách theo tuần. Deliverable: Danh sách 50 thuê bao có lý do ưu tiên và baseline rõ. Đo precision theo capacity trước thử nghiệm can thiệp.",
+              "note": "Scope giảm theo constraint. Metric đánh giá đầu ra hẹp."
+            },
+            {
+              "id": "b",
+              "label": "Cam kết hệ thống realtime toàn bộ trước khi đánh giá dữ liệu",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "owner",
+          "label": "Decision owner",
+          "options": [
+            {
+              "id": "a",
+              "label": "Mọi thành viên có thể đổi target mà không ghi lại",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "b",
+              "label": "Lead giữ chân ký duyệt scope và định nghĩa",
+              "note": "Ghi một người chịu trách nhiệm liên hệ và xác nhận."
+            }
+          ]
+        },
+        {
+          "id": "risk",
+          "label": "Rủi ro và assumption log",
+          "options": [
+            {
+              "id": "a",
+              "label": "Billing chưa cung cấp timestamp gia hạn. Ghi owner, ảnh hưởng, hạn xác minh và phương án nếu chậm.",
+              "note": "Báo chặn sớm cho phép đổi scope hoặc timeline."
+            },
+            {
+              "id": "b",
+              "label": "Giữ blocker đến buổi demo cuối",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "update",
+          "label": "Cadence và bước kế tiếp",
+          "options": [
+            {
+              "id": "a",
+              "label": "Chỉ nhắn khi hoàn tất model",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "b",
+              "label": "Cập nhật hàng tuần. Báo ngay khi blocker đổi thời điểm hoặc chất lượng. Xác nhận nguồn dữ liệu ở mốc kế tiếp.",
+              "note": "Nhịp đều và escalation theo sự kiện giúp quản lý kỳ vọng."
+            }
+          ]
+        }
+      ],
+      "exportTitle": "Biên bản intake và decision log"
+    },
+    {
+      "kind": "decision",
+      "id": "stake.intake.1",
+      "title": "Biên bản intake dự án churn",
+      "description": "Stakeholder mở đầu bằng “dự đoán khách churn”. Lead Customer Success chỉ có 20 lượt hỗ trợ mỗi tuần. Đặt câu hỏi và chốt phạm vi thử nghiệm.",
+      "stages": [
+        {
+          "id": "discovery",
+          "label": "Câu hỏi khám phá",
+          "options": [
+            {
+              "id": "b",
+              "label": "Ai chọn hành động gì, vào lúc nào, và capacity bao nhiêu? Đại diện trả lời: Lead Customer Success, Thứ Tư trước khi xếp lịch.",
+              "note": "Đầu ra được thiết kế quanh hành động thực sự."
+            },
+            {
+              "id": "a",
+              "label": "Bạn muốn dùng XGBoost hay neural network?",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "definition",
+          "label": "Chốt định nghĩa",
+          "options": [
+            {
+              "id": "b",
+              "label": "Dùng chữ churn theo cảm nhận của mỗi team",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "a",
+              "label": "Xác nhận churn: Không dùng sản phẩm trong 21 ngày ở tài khoản còn hợp đồng. Ghi mốc tính và đối tượng có thể can thiệp.",
+              "note": "Một định nghĩa nhất quán giữ cách đo có thể kiểm."
+            }
+          ]
+        },
+        {
+          "id": "scope",
+          "label": "Phạm vi và tiêu chí",
+          "options": [
+            {
+              "id": "b",
+              "label": "Pilot danh sách theo tuần. Deliverable: Danh sách 20 tài khoản đủ điều kiện và phiếu hướng dẫn sử dụng. Đo precision theo capacity trước thử nghiệm can thiệp.",
+              "note": "Scope giảm theo constraint. Metric đánh giá đầu ra hẹp."
+            },
+            {
+              "id": "a",
+              "label": "Cam kết hệ thống realtime toàn bộ trước khi đánh giá dữ liệu",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "owner",
+          "label": "Decision owner",
+          "options": [
+            {
+              "id": "b",
+              "label": "Mọi thành viên có thể đổi target mà không ghi lại",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "a",
+              "label": "Lead Customer Success duyệt định nghĩa và cách đo",
+              "note": "Ghi một người chịu trách nhiệm liên hệ và xác nhận."
+            }
+          ]
+        },
+        {
+          "id": "risk",
+          "label": "Rủi ro và assumption log",
+          "options": [
+            {
+              "id": "b",
+              "label": "Bảng usage chưa tách sự kiện tự động khỏi hoạt động thật. Ghi owner, ảnh hưởng, hạn xác minh và phương án nếu chậm.",
+              "note": "Báo chặn sớm cho phép đổi scope hoặc timeline."
+            },
+            {
+              "id": "a",
+              "label": "Giữ blocker đến buổi demo cuối",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "update",
+          "label": "Cadence và bước kế tiếp",
+          "options": [
+            {
+              "id": "b",
+              "label": "Chỉ nhắn khi hoàn tất model",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "a",
+              "label": "Cập nhật hàng tuần. Báo ngay khi blocker đổi thời điểm hoặc chất lượng. Xác nhận nguồn dữ liệu ở mốc kế tiếp.",
+              "note": "Nhịp đều và escalation theo sự kiện giúp quản lý kỳ vọng."
+            }
+          ]
+        }
+      ],
+      "exportTitle": "Biên bản intake và decision log"
+    }
+  ],
+  "guide": {
+    "intro": "Mô phỏng buổi tiếp nhận yêu cầu churn. Hỏi để tìm quyết định thực tế, rồi ghi scope, metric, người chốt, blocker, nhịp cập nhật và bước kế tiếp.",
+    "next": "Diễn tập hai cuộc intake và xuất biên bản cho một bên liên quan.",
+    "methods": [
+      {
+        "label": "Discovery làm rõ quyết định",
+        "description": "Hỏi ai sẽ sử dụng, vào lúc nào, họ làm được gì và bị giới hạn bởi nguồn lực nào. Ví dụ, đội có 50 lượt gọi một tuần cần danh sách ưu tiên, lý do và tiêu chí dùng."
+      },
+      {
+        "label": "Một định nghĩa có người chịu trách nhiệm",
+        "description": "Cùng thống nhất event nào tính churn, cửa sổ dự đoán, population và phép đo. Ghi phạm vi, deliverable và decision owner. Khi deadline ngắn, thu hẹp phạm vi để giữ kiểm chứng cho phần chính."
+      },
+      {
+        "label": "Nêu rủi ro trong lúc còn đổi được kế hoạch",
+        "description": "Risk log có giả định, bằng chứng cần lấy, owner, hạn và phương án. Cập nhật nhịp định trước và báo blocker có ảnh hưởng ngay khi biết. Chốt một bước tiếp theo với thời gian."
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "stakeholder.source1",
+      "publisher": "GOV.UK Service Manual",
+      "title": "How the discovery phase works",
+      "url": "https://www.gov.uk/service-manual/agile-delivery/how-the-discovery-phase-works",
+      "purpose": "Đối chiếu bước làm rõ vấn đề, nhu cầu, ràng buộc và scope.",
+      "versionScope": "Tài liệu tham chiếu",
+      "retrievedOn": "2026-11-26",
+      "topicIds": [
+        92
+      ],
+      "licenseStatus": "reference_link_only_no_copied_assets",
+      "attribution": "GOV.UK Service Manual",
+      "notes": "Đọc sâu tùy chọn."
+    }
+  ],
+  "variantSets": [
+    {
+      "id": "stakeholder.intake.variants",
+      "fixtureRef": "stakeholder.intake.fixtures",
+      "variants": [
+        {
+          "id": "stakeholder.intake.a",
+          "context": "Đội giữ chân yêu cầu dự đoán churn.",
+          "solution": "Hỏi ai quyết định, khi nào, hành động gì và churn được định nghĩa thế nào với mục tiêu này.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "question",
+              "label": "Câu hỏi có ích lúc đầu",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Ai cần ra quyết định gì và có bao nhiêu lượt hỗ trợ?"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Dùng API của mô hình nào?"
+                }
+              ],
+              "feedback": "Yêu cầu kỹ thuật có thể chưa nêu business decision."
+            },
+            {
+              "kind": "choice",
+              "id": "owner",
+              "label": "Người chốt phạm vi",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Người làm notebook có thể đổi định nghĩa bất kỳ"
+                },
+                {
+                  "id": "correct",
+                  "label": "Lead giữ chân thuê bao"
+                }
+              ],
+              "feedback": "Decision owner gắn với người chịu kết quả."
+            }
+          ]
+        },
+        {
+          "id": "stakeholder.intake.b",
+          "context": "Đội thành công khách hàng muốn dashboard churn.",
+          "solution": "Hỏi ai quyết định, khi nào, hành động gì và churn được định nghĩa thế nào với mục tiêu này.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "question",
+              "label": "Câu hỏi có ích lúc đầu",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Dùng API của mô hình nào?"
+                },
+                {
+                  "id": "correct",
+                  "label": "Ai cần ra quyết định gì và có bao nhiêu lượt hỗ trợ?"
+                }
+              ],
+              "feedback": "Yêu cầu kỹ thuật có thể chưa nêu business decision."
+            },
+            {
+              "kind": "choice",
+              "id": "owner",
+              "label": "Người chốt phạm vi",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Lead Customer Success"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Người làm notebook có thể đổi định nghĩa bất kỳ"
+                }
+              ],
+              "feedback": "Decision owner gắn với người chịu kết quả."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stakeholder.notes.variants",
+      "fixtureRef": "stakeholder.notes.fixtures",
+      "variants": [
+        {
+          "id": "stakeholder.notes.a",
+          "context": "Stakeholder đổi giới hạn từ 100 còn 50 lượt.",
+          "solution": "Decision log ghi điều chỉnh, lý do và người duyệt. Risk log ghi blocker, ảnh hưởng, trách nhiệm và thời điểm kiểm lại.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "log",
+              "label": "Khi capacity thay đổi",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Ghi quyết định và điều chỉnh metric top K, owner xác nhận"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Chỉ sửa bảng im lặng"
+                }
+              ],
+              "feedback": "Người đọc cần truy được lý do metric đổi."
+            },
+            {
+              "kind": "choice",
+              "id": "cadence",
+              "label": "Khi blocker có thể trễ deadline",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Đợi cuối dự án mới báo"
+                },
+                {
+                  "id": "correct",
+                  "label": "Báo ảnh hưởng ngay và theo dõi ở update thường kỳ"
+                }
+              ],
+              "feedback": "Báo sớm mở đường đổi scope."
+            }
+          ]
+        },
+        {
+          "id": "stakeholder.notes.b",
+          "context": "Data engineer chưa thể xác nhận timestamp outcome.",
+          "solution": "Decision log ghi điều chỉnh, lý do và người duyệt. Risk log ghi blocker, ảnh hưởng, trách nhiệm và thời điểm kiểm lại.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "log",
+              "label": "Khi capacity thay đổi",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Chỉ sửa bảng im lặng"
+                },
+                {
+                  "id": "correct",
+                  "label": "Ghi quyết định và điều chỉnh metric top K, owner xác nhận"
+                }
+              ],
+              "feedback": "Người đọc cần truy được lý do metric đổi."
+            },
+            {
+              "kind": "choice",
+              "id": "cadence",
+              "label": "Khi blocker có thể trễ deadline",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Báo ảnh hưởng ngay và theo dõi ở update thường kỳ"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Đợi cuối dự án mới báo"
+                }
+              ],
+              "feedback": "Báo sớm mở đường đổi scope."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stakeholder.pitfalls.variants",
+      "fixtureRef": "stakeholder.pitfalls.fixtures",
+      "variants": [
+        {
+          "id": "stakeholder.pitfalls.a",
+          "context": "Team chưa nhận outcome nhưng bên yêu cầu muốn full API tuần tới.",
+          "solution": "Báo blocker, giao deliverable hẹp và tách phụ thuộc. Xác nhận định nghĩa trước khi tính metric.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "scope",
+              "label": "Giữ chất lượng với thời hạn ngắn",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Chốt pilot hẹp có dữ liệu và ghi phần còn phụ thuộc"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Cam kết realtime đầy đủ dù chưa có nhãn"
+                }
+              ],
+              "feedback": "Scope hẹp cho phép giữ validation."
+            },
+            {
+              "kind": "choice",
+              "id": "definition",
+              "label": "Chốt cách tính churn",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Dùng hai định nghĩa chung một biểu đồ"
+                },
+                {
+                  "id": "correct",
+                  "label": "Ghi event, horizon, eligibility và owner duyệt"
+                }
+              ],
+              "feedback": "Một metric cần hợp đồng nhất quán."
+            }
+          ]
+        },
+        {
+          "id": "stakeholder.pitfalls.b",
+          "context": "Team không thống nhất paid churn hay usage churn.",
+          "solution": "Báo blocker, giao deliverable hẹp và tách phụ thuộc. Xác nhận định nghĩa trước khi tính metric.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "scope",
+              "label": "Giữ chất lượng với thời hạn ngắn",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Cam kết realtime đầy đủ dù chưa có nhãn"
+                },
+                {
+                  "id": "correct",
+                  "label": "Chốt pilot hẹp có dữ liệu và ghi phần còn phụ thuộc"
+                }
+              ],
+              "feedback": "Scope hẹp cho phép giữ validation."
+            },
+            {
+              "kind": "choice",
+              "id": "definition",
+              "label": "Chốt cách tính churn",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Ghi event, horizon, eligibility và owner duyệt"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Dùng hai định nghĩa chung một biểu đồ"
+                }
+              ],
+              "feedback": "Một metric cần hợp đồng nhất quán."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stakeholder.minutes.variants",
+      "fixtureRef": "stakeholder.minutes.fixtures",
+      "variants": [
+        {
+          "id": "stakeholder.minutes.a",
+          "context": "Tiếp nhận yêu cầu churn của đội thuê bao.",
+          "solution": "Căn mốc và capacity với người hành động. Xuất biên bản có rủi ro và bước xác minh tiếp theo.",
+          "fields": [],
+          "exercise": {
+            "kind": "decision",
+            "lab": {
+              "kind": "decision",
+              "id": "stake.intake.0",
+              "title": "Biên bản intake dự án churn",
+              "description": "Stakeholder mở đầu bằng “dự đoán khách churn”. Lead giữ chân thuê bao chỉ có 50 cuộc gọi mỗi tuần. Đặt câu hỏi và chốt phạm vi thử nghiệm.",
+              "stages": [
+                {
+                  "id": "discovery",
+                  "label": "Câu hỏi khám phá",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "Ai chọn hành động gì, vào lúc nào, và capacity bao nhiêu? Đại diện trả lời: Lead giữ chân thuê bao, Thứ Hai trước 10 giờ.",
+                      "note": "Đầu ra được thiết kế quanh hành động thực sự."
+                    },
+                    {
+                      "id": "b",
+                      "label": "Bạn muốn dùng XGBoost hay neural network?",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    }
+                  ]
+                },
+                {
+                  "id": "definition",
+                  "label": "Chốt định nghĩa",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "Dùng chữ churn theo cảm nhận của mỗi team",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    },
+                    {
+                      "id": "b",
+                      "label": "Xác nhận churn: Không gia hạn trong 30 ngày. Ghi mốc tính và đối tượng có thể can thiệp.",
+                      "note": "Một định nghĩa nhất quán giữ cách đo có thể kiểm."
+                    }
+                  ]
+                },
+                {
+                  "id": "scope",
+                  "label": "Phạm vi và tiêu chí",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "Pilot danh sách theo tuần. Deliverable: Danh sách 50 thuê bao có lý do ưu tiên và baseline rõ. Đo precision theo capacity trước thử nghiệm can thiệp.",
+                      "note": "Scope giảm theo constraint. Metric đánh giá đầu ra hẹp."
+                    },
+                    {
+                      "id": "b",
+                      "label": "Cam kết hệ thống realtime toàn bộ trước khi đánh giá dữ liệu",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    }
+                  ]
+                },
+                {
+                  "id": "owner",
+                  "label": "Decision owner",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "Mọi thành viên có thể đổi target mà không ghi lại",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    },
+                    {
+                      "id": "b",
+                      "label": "Lead giữ chân ký duyệt scope và định nghĩa",
+                      "note": "Ghi một người chịu trách nhiệm liên hệ và xác nhận."
+                    }
+                  ]
+                },
+                {
+                  "id": "risk",
+                  "label": "Rủi ro và assumption log",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "Billing chưa cung cấp timestamp gia hạn. Ghi owner, ảnh hưởng, hạn xác minh và phương án nếu chậm.",
+                      "note": "Báo chặn sớm cho phép đổi scope hoặc timeline."
+                    },
+                    {
+                      "id": "b",
+                      "label": "Giữ blocker đến buổi demo cuối",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    }
+                  ]
+                },
+                {
+                  "id": "update",
+                  "label": "Cadence và bước kế tiếp",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "Chỉ nhắn khi hoàn tất model",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    },
+                    {
+                      "id": "b",
+                      "label": "Cập nhật hàng tuần. Báo ngay khi blocker đổi thời điểm hoặc chất lượng. Xác nhận nguồn dữ liệu ở mốc kế tiếp.",
+                      "note": "Nhịp đều và escalation theo sự kiện giúp quản lý kỳ vọng."
+                    }
+                  ]
+                }
+              ],
+              "exportTitle": "Biên bản intake và decision log"
+            },
+            "accepted": {
+              "discovery": [
+                "a"
+              ],
+              "definition": [
+                "b"
+              ],
+              "scope": [
+                "a"
+              ],
+              "owner": [
+                "b"
+              ],
+              "risk": [
+                "a"
+              ],
+              "update": [
+                "b"
+              ]
+            },
+            "solution": {
+              "kind": "decision",
+              "choices": {
+                "discovery": "a",
+                "definition": "b",
+                "scope": "a",
+                "owner": "b",
+                "risk": "a",
+                "update": "b"
+              }
+            },
+            "feedback": "So sánh từng lựa chọn với câu hỏi, bảng số liệu và điều kiện của tình huống."
+          }
+        },
+        {
+          "id": "stakeholder.minutes.b",
+          "context": "Tiếp nhận yêu cầu churn của Customer Success.",
+          "solution": "Căn mốc và capacity với người hành động. Xuất biên bản có rủi ro và bước xác minh tiếp theo.",
+          "fields": [],
+          "exercise": {
+            "kind": "decision",
+            "lab": {
+              "kind": "decision",
+              "id": "stake.intake.1",
+              "title": "Biên bản intake dự án churn",
+              "description": "Stakeholder mở đầu bằng “dự đoán khách churn”. Lead Customer Success chỉ có 20 lượt hỗ trợ mỗi tuần. Đặt câu hỏi và chốt phạm vi thử nghiệm.",
+              "stages": [
+                {
+                  "id": "discovery",
+                  "label": "Câu hỏi khám phá",
+                  "options": [
+                    {
+                      "id": "b",
+                      "label": "Ai chọn hành động gì, vào lúc nào, và capacity bao nhiêu? Đại diện trả lời: Lead Customer Success, Thứ Tư trước khi xếp lịch.",
+                      "note": "Đầu ra được thiết kế quanh hành động thực sự."
+                    },
+                    {
+                      "id": "a",
+                      "label": "Bạn muốn dùng XGBoost hay neural network?",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    }
+                  ]
+                },
+                {
+                  "id": "definition",
+                  "label": "Chốt định nghĩa",
+                  "options": [
+                    {
+                      "id": "b",
+                      "label": "Dùng chữ churn theo cảm nhận của mỗi team",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    },
+                    {
+                      "id": "a",
+                      "label": "Xác nhận churn: Không dùng sản phẩm trong 21 ngày ở tài khoản còn hợp đồng. Ghi mốc tính và đối tượng có thể can thiệp.",
+                      "note": "Một định nghĩa nhất quán giữ cách đo có thể kiểm."
+                    }
+                  ]
+                },
+                {
+                  "id": "scope",
+                  "label": "Phạm vi và tiêu chí",
+                  "options": [
+                    {
+                      "id": "b",
+                      "label": "Pilot danh sách theo tuần. Deliverable: Danh sách 20 tài khoản đủ điều kiện và phiếu hướng dẫn sử dụng. Đo precision theo capacity trước thử nghiệm can thiệp.",
+                      "note": "Scope giảm theo constraint. Metric đánh giá đầu ra hẹp."
+                    },
+                    {
+                      "id": "a",
+                      "label": "Cam kết hệ thống realtime toàn bộ trước khi đánh giá dữ liệu",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    }
+                  ]
+                },
+                {
+                  "id": "owner",
+                  "label": "Decision owner",
+                  "options": [
+                    {
+                      "id": "b",
+                      "label": "Mọi thành viên có thể đổi target mà không ghi lại",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    },
+                    {
+                      "id": "a",
+                      "label": "Lead Customer Success duyệt định nghĩa và cách đo",
+                      "note": "Ghi một người chịu trách nhiệm liên hệ và xác nhận."
+                    }
+                  ]
+                },
+                {
+                  "id": "risk",
+                  "label": "Rủi ro và assumption log",
+                  "options": [
+                    {
+                      "id": "b",
+                      "label": "Bảng usage chưa tách sự kiện tự động khỏi hoạt động thật. Ghi owner, ảnh hưởng, hạn xác minh và phương án nếu chậm.",
+                      "note": "Báo chặn sớm cho phép đổi scope hoặc timeline."
+                    },
+                    {
+                      "id": "a",
+                      "label": "Giữ blocker đến buổi demo cuối",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    }
+                  ]
+                },
+                {
+                  "id": "update",
+                  "label": "Cadence và bước kế tiếp",
+                  "options": [
+                    {
+                      "id": "b",
+                      "label": "Chỉ nhắn khi hoàn tất model",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    },
+                    {
+                      "id": "a",
+                      "label": "Cập nhật hàng tuần. Báo ngay khi blocker đổi thời điểm hoặc chất lượng. Xác nhận nguồn dữ liệu ở mốc kế tiếp.",
+                      "note": "Nhịp đều và escalation theo sự kiện giúp quản lý kỳ vọng."
+                    }
+                  ]
+                }
+              ],
+              "exportTitle": "Biên bản intake và decision log"
+            },
+            "accepted": {
+              "discovery": [
+                "b"
+              ],
+              "definition": [
+                "a"
+              ],
+              "scope": [
+                "b"
+              ],
+              "owner": [
+                "a"
+              ],
+              "risk": [
+                "b"
+              ],
+              "update": [
+                "a"
+              ]
+            },
+            "solution": {
+              "kind": "decision",
+              "choices": {
+                "discovery": "b",
+                "definition": "a",
+                "scope": "b",
+                "owner": "a",
+                "risk": "b",
+                "update": "a"
+              }
+            },
+            "feedback": "So sánh từng lựa chọn với câu hỏi, bảng số liệu và điều kiện của tình huống."
+          }
+        }
+      ]
+    }
+  ],
+  "integrity": {
+    "sha256": "0f525cf82b28e40ab2eccf61969b389755b9db98ea17929caa34b921662402ef",
+    "sizeBytes": 19363
+  }
+}

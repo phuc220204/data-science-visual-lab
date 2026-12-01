@@ -1,0 +1,9 @@
+-r api-requirements.txt
+httpx==0.28.1
+requests==2.32.5
+SQLAlchemy==2.0.43
+pandas==2.3.2
+PyYAML==6.0.4
+mlflow-skinny==3.4.0
+pyspark==4.0.1
+prefect==3.4.19

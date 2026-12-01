@@ -1,0 +1,1047 @@
+{
+  "lesson": {
+    "schemaVersion": 1,
+    "id": "topic.53",
+    "topicId": 53,
+    "scope": "topic",
+    "status": "review",
+    "revision": 1,
+    "title": "Uncertainty",
+    "objectives": [
+      {
+        "id": "prediction-uncertainty.concept",
+        "text": "Phân biệt mean và outcome mới."
+      },
+      {
+        "id": "prediction-uncertainty.tool",
+        "text": "Ghép quantile, bootstrap, statsmodels."
+      },
+      {
+        "id": "prediction-uncertainty.bug",
+        "text": "Kiểm OOD và assumptions."
+      },
+      {
+        "id": "prediction-uncertainty.practice",
+        "text": "Tạo interval từ residual và đo trên test."
+      }
+    ],
+    "sourceRefs": [
+      {
+        "section": "objective",
+        "itemIndex": 0
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 0
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 1
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 2
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 3
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 4
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 5
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 0
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 1
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 2
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 0
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 0
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 1
+      },
+      {
+        "section": "doneCriteria",
+        "itemIndex": 0
+      }
+    ],
+    "sources": [
+      "prediction-uncertainty.source1"
+    ],
+    "game": {
+      "type": "CODE_REFACTOR_LAB",
+      "language": "python",
+      "mode": "runtime",
+      "starterRef": "uncertainty.read.0",
+      "allowedCommandIds": [
+        "run",
+        "submit"
+      ]
+    },
+    "challenges": [
+      {
+        "id": "prediction-uncertainty.concept",
+        "pillar": "essence",
+        "required": true,
+        "prompt": "Đọc interval theo mục đích",
+        "variantSetId": "prediction-uncertainty.concept.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "prediction-uncertainty.concept.fixtures"
+        },
+        "hints": [
+          "Đọc tình huống.",
+          "Xác định điều cần kiểm.",
+          "Đối chiếu với ví dụ trong Khám phá."
+        ]
+      },
+      {
+        "id": "prediction-uncertainty.tool",
+        "pillar": "tooling",
+        "required": true,
+        "prompt": "Chọn API và phép kiểm coverage",
+        "variantSetId": "prediction-uncertainty.tool.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "prediction-uncertainty.tool.fixtures"
+        },
+        "hints": [
+          "Đọc tình huống.",
+          "Xác định điều cần kiểm.",
+          "Đối chiếu với ví dụ trong Khám phá."
+        ]
+      },
+      {
+        "id": "prediction-uncertainty.bug",
+        "pillar": "pitfall",
+        "required": true,
+        "prompt": "Chặn trình bày quá chắc chắn",
+        "variantSetId": "prediction-uncertainty.bug.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "prediction-uncertainty.bug.fixtures"
+        },
+        "hints": [
+          "Đọc tình huống.",
+          "Xác định điều cần kiểm.",
+          "Đối chiếu với ví dụ trong Khám phá."
+        ]
+      },
+      {
+        "id": "prediction-uncertainty.practice",
+        "pillar": "practice",
+        "required": true,
+        "prompt": "Báo point forecast, khoảng 80/95% và coverage",
+        "variantSetId": "prediction-uncertainty.practice.variants",
+        "validator": {
+          "id": "runtime.code",
+          "version": 1,
+          "fixtureRef": "prediction-uncertainty.practice.fixtures"
+        },
+        "hints": [
+          "Đọc tên cột và hợp đồng đầu ra.",
+          "Chạy thử với fixture đang mở.",
+          "Kiểm trường hợp biên trước khi nộp."
+        ]
+      }
+    ],
+    "coverage": [
+      {
+        "section": "objective",
+        "itemIndex": 0,
+        "competencyId": "prediction-uncertainty.practice",
+        "challengeIds": [
+          "prediction-uncertainty.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 0,
+        "competencyId": "prediction-uncertainty.concept",
+        "challengeIds": [
+          "prediction-uncertainty.concept",
+          "prediction-uncertainty.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 1,
+        "competencyId": "prediction-uncertainty.concept",
+        "challengeIds": [
+          "prediction-uncertainty.concept"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 2,
+        "competencyId": "prediction-uncertainty.tool",
+        "challengeIds": [
+          "prediction-uncertainty.tool",
+          "prediction-uncertainty.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 3,
+        "competencyId": "prediction-uncertainty.tool",
+        "challengeIds": [
+          "prediction-uncertainty.tool"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 4,
+        "competencyId": "prediction-uncertainty.concept",
+        "challengeIds": [
+          "prediction-uncertainty.concept",
+          "prediction-uncertainty.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 5,
+        "competencyId": "prediction-uncertainty.bug",
+        "challengeIds": [
+          "prediction-uncertainty.bug"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 0,
+        "competencyId": "prediction-uncertainty.tool",
+        "challengeIds": [
+          "prediction-uncertainty.tool"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 1,
+        "competencyId": "prediction-uncertainty.tool",
+        "challengeIds": [
+          "prediction-uncertainty.tool"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 2,
+        "competencyId": "prediction-uncertainty.tool",
+        "challengeIds": [
+          "prediction-uncertainty.tool",
+          "prediction-uncertainty.practice"
+        ]
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 0,
+        "competencyId": "prediction-uncertainty.practice",
+        "challengeIds": [
+          "prediction-uncertainty.practice"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 0,
+        "competencyId": "prediction-uncertainty.concept",
+        "challengeIds": [
+          "prediction-uncertainty.concept",
+          "prediction-uncertainty.bug"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 1,
+        "competencyId": "prediction-uncertainty.bug",
+        "challengeIds": [
+          "prediction-uncertainty.bug",
+          "prediction-uncertainty.practice"
+        ]
+      },
+      {
+        "section": "doneCriteria",
+        "itemIndex": 0,
+        "competencyId": "prediction-uncertainty.practice",
+        "challengeIds": [
+          "prediction-uncertainty.practice"
+        ]
+      }
+    ],
+    "passPolicy": {
+      "requiredPillars": [
+        "essence",
+        "tooling",
+        "pitfall",
+        "practice"
+      ]
+    }
+  },
+  "labs": [
+    {
+      "kind": "decision",
+      "id": "uncertainty.read.0",
+      "title": "Đọc interval và coverage",
+      "description": "Cùng dự báo điểm có thể kèm khoảng rộng/hẹp khác nhau. Ghi mẫu nào nằm trong khoảng.",
+      "stages": [
+        {
+          "id": "target",
+          "label": "Dự báo một quan sát mới",
+          "options": [
+            {
+              "id": "a",
+              "label": "Dùng prediction interval",
+              "note": "Mean và outcome mới có nguồn biến động khác nhau."
+            },
+            {
+              "id": "b",
+              "label": "Đọc khoảng confidence của mean như khoảng quan sát",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "coverage",
+          "label": "Coverage holdout thấp hơn mức danh nghĩa",
+          "options": [
+            {
+              "id": "a",
+              "label": "Hứa khoảng đúng cho mọi người",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "b",
+              "label": "Kiểm calibration, shift và cỡ mẫu",
+              "note": "Coverage là tỷ lệ dưới điều kiện của phép đo."
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "kind": "table",
+        "columns": [
+          "Điểm",
+          "Cận dưới",
+          "Cận trên",
+          "Thực tế"
+        ],
+        "rows": [
+          [
+            2,
+            -1,
+            5,
+            2
+          ],
+          [
+            5,
+            2,
+            8,
+            7
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "decision",
+      "id": "uncertainty.read.1",
+      "title": "Đọc interval và coverage",
+      "description": "Cùng dự báo điểm có thể kèm khoảng rộng/hẹp khác nhau. Ghi mẫu nào nằm trong khoảng.",
+      "stages": [
+        {
+          "id": "target",
+          "label": "Dự báo một quan sát mới",
+          "options": [
+            {
+              "id": "a",
+              "label": "Dùng prediction interval",
+              "note": "Mean và outcome mới có nguồn biến động khác nhau."
+            },
+            {
+              "id": "b",
+              "label": "Đọc khoảng confidence của mean như khoảng quan sát",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "coverage",
+          "label": "Coverage holdout thấp hơn mức danh nghĩa",
+          "options": [
+            {
+              "id": "a",
+              "label": "Hứa khoảng đúng cho mọi người",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "b",
+              "label": "Kiểm calibration, shift và cỡ mẫu",
+              "note": "Coverage là tỷ lệ dưới điều kiện của phép đo."
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "kind": "table",
+        "columns": [
+          "Điểm",
+          "Cận dưới",
+          "Cận trên",
+          "Thực tế"
+        ],
+        "rows": [
+          [
+            16,
+            13,
+            19,
+            17
+          ],
+          [
+            20,
+            17,
+            23,
+            16
+          ]
+        ]
+      }
+    }
+  ],
+  "guide": {
+    "intro": "Dự báo điểm cần bổ sung khoảng và bằng chứng coverage khi quyết định có rủi ro.",
+    "next": "Thử tình huống trong Khám phá, rồi áp dụng trên dữ liệu mới ở Thực hành.",
+    "methods": [
+      {
+        "label": "Tham số, outcome và nguồn bất định",
+        "description": "Confidence interval cho đại lượng cần ước lượng. Prediction interval cho outcome mới. Aleatoric mô tả nhiễu dữ liệu; epistemic liên quan phần chưa biết của mô hình."
+      },
+      {
+        "label": "Xây khoảng dự báo",
+        "description": "Statsmodels có prediction intervals theo giả định model. QuantileRegressor hoặc GradientBoosting quantile ước lượng quantile điều kiện. Bootstrap tạo biến động từ mẫu. Lab dùng split conformal residual với calibration độc lập."
+      },
+      {
+        "label": "Coverage và OOD",
+        "description": "Đo tỷ lệ outcome thật nằm trong khoảng trên tập giữ riêng và kèm độ rộng. Khi phân bố đổi hoặc điểm ngoài miền, kiểm coverage theo nhóm và nêu giới hạn."
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "prediction-uncertainty.source1",
+      "publisher": "scikit-learn",
+      "title": "Metrics and scoring",
+      "url": "https://scikit-learn.org/stable/modules/model_evaluation.html",
+      "purpose": "Đối chiếu API và giả định của phương pháp.",
+      "versionScope": "Tài liệu tham chiếu",
+      "retrievedOn": "2026-11-26",
+      "topicIds": [
+        53
+      ],
+      "licenseStatus": "reference_link_only_no_copied_assets",
+      "attribution": "scikit-learn",
+      "notes": "Đọc sâu tùy chọn."
+    }
+  ],
+  "variantSets": [
+    {
+      "id": "prediction-uncertainty.concept.variants",
+      "fixtureRef": "prediction-uncertainty.concept.fixtures",
+      "variants": [
+        {
+          "id": "prediction-uncertainty.concept.a",
+          "context": "Cần dự báo demand một ngày.",
+          "solution": "Prediction interval cho outcome, CI cho đại lượng.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "target",
+              "label": "Khoảng cho một ngày mới",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Prediction interval"
+                },
+                {
+                  "id": "wrong",
+                  "label": "CI chỉ cho trung bình"
+                }
+              ],
+              "feedback": "Outcome mới có thêm biến động."
+            },
+            {
+              "kind": "choice",
+              "id": "noise",
+              "label": "Nhiễu cố hữu trong outcome",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Chỉ epistemic"
+                },
+                {
+                  "id": "correct",
+                  "label": "Aleatoric"
+                }
+              ],
+              "feedback": "Một phần nhiễu tồn tại dù model tốt hơn."
+            }
+          ]
+        },
+        {
+          "id": "prediction-uncertainty.concept.b",
+          "context": "Cần uncertainty của mean demand.",
+          "solution": "Prediction interval cho outcome, CI cho đại lượng.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "target",
+              "label": "Khoảng cho một ngày mới",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "CI chỉ cho trung bình"
+                },
+                {
+                  "id": "correct",
+                  "label": "Prediction interval"
+                }
+              ],
+              "feedback": "Outcome mới có thêm biến động."
+            },
+            {
+              "kind": "choice",
+              "id": "noise",
+              "label": "Nhiễu cố hữu trong outcome",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Aleatoric"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Chỉ epistemic"
+                }
+              ],
+              "feedback": "Một phần nhiễu tồn tại dù model tốt hơn."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "prediction-uncertainty.tool.variants",
+      "fixtureRef": "prediction-uncertainty.tool.fixtures",
+      "variants": [
+        {
+          "id": "prediction-uncertainty.tool.a",
+          "context": "Cần dự báo percentile .1 và .9.",
+          "solution": "Quantile regression cho percentile. Coverage đếm in-range.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "quantile",
+              "label": "Ước lượng conditional quantile",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "QuantileRegressor"
+                },
+                {
+                  "id": "wrong",
+                  "label": "DummyClassifier"
+                }
+              ],
+              "feedback": "Quantile regression dự báo phân vị."
+            },
+            {
+              "kind": "choice",
+              "id": "coverage",
+              "label": "Coverage thực nghiệm",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Trung bình độ rộng"
+                },
+                {
+                  "id": "correct",
+                  "label": "Số outcome nằm trong khoảng / số outcome có nhãn"
+                }
+              ],
+              "feedback": "Coverage và width khác vai trò."
+            }
+          ]
+        },
+        {
+          "id": "prediction-uncertainty.tool.b",
+          "context": "Cần kiểm độ phủ khoảng.",
+          "solution": "Quantile regression cho percentile. Coverage đếm in-range.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "quantile",
+              "label": "Ước lượng conditional quantile",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "DummyClassifier"
+                },
+                {
+                  "id": "correct",
+                  "label": "QuantileRegressor"
+                }
+              ],
+              "feedback": "Quantile regression dự báo phân vị."
+            },
+            {
+              "kind": "choice",
+              "id": "coverage",
+              "label": "Coverage thực nghiệm",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Số outcome nằm trong khoảng / số outcome có nhãn"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Trung bình độ rộng"
+                }
+              ],
+              "feedback": "Coverage và width khác vai trò."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "prediction-uncertainty.bug.variants",
+      "fixtureRef": "prediction-uncertainty.bug.fixtures",
+      "variants": [
+        {
+          "id": "prediction-uncertainty.bug.a",
+          "context": "Khoảng rất hẹp vì giả định sai.",
+          "solution": "Đọc độ phủ ngoài mẫu và điều tra shift.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "confidence",
+              "label": "Khi interval hẹp nhưng coverage thấp",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Rà giả định và kiểm lại calibration"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Tuyên bố đảm bảo vì khoảng hẹp"
+                }
+              ],
+              "feedback": "Độ rộng nhỏ chưa nói đúng coverage."
+            },
+            {
+              "kind": "choice",
+              "id": "shift",
+              "label": "Point ngoài miền train",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Giữ bảo đảm chung vô điều kiện"
+                },
+                {
+                  "id": "correct",
+                  "label": "Đánh dấu giới hạn và kiểm segment"
+                }
+              ],
+              "feedback": "Shift có thể phá giả định exchangeability."
+            }
+          ]
+        },
+        {
+          "id": "prediction-uncertainty.bug.b",
+          "context": "Dữ liệu mới khác hình dạng input.",
+          "solution": "Đọc độ phủ ngoài mẫu và điều tra shift.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "confidence",
+              "label": "Khi interval hẹp nhưng coverage thấp",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Tuyên bố đảm bảo vì khoảng hẹp"
+                },
+                {
+                  "id": "correct",
+                  "label": "Rà giả định và kiểm lại calibration"
+                }
+              ],
+              "feedback": "Độ rộng nhỏ chưa nói đúng coverage."
+            },
+            {
+              "kind": "choice",
+              "id": "shift",
+              "label": "Point ngoài miền train",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Đánh dấu giới hạn và kiểm segment"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Giữ bảo đảm chung vô điều kiện"
+                }
+              ],
+              "feedback": "Shift có thể phá giả định exchangeability."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "prediction-uncertainty.practice.variants",
+      "fixtureRef": "prediction-uncertainty.practice.fixtures",
+      "variants": [
+        {
+          "id": "prediction-uncertainty.practice.a",
+          "context": "Dự báo series A.",
+          "solution": "Fit radius trên calibration, sau đó kiểm coverage và độ rộng.",
+          "fields": [],
+          "exercise": {
+            "kind": "code",
+            "lab": {
+              "kind": "code",
+              "id": "uncertainty.coverage.0",
+              "title": "Tạo 80% và 95% prediction intervals",
+              "description": "Viết intervals(case). residuals là y−predict trên calibration giữ riêng. Sort abs residual. Với q=.8 và .95, dùng phần tử thứ ceil((n+1)q) theo 1-based. bounds=point±radius. Báo point, intervals theo khóa \"80\",\"95\" → radius,bounds,coverage (tỷ lệ truth trong bounds kể cả biên),width=2radius. Fixture đủ n. Giả định trao đổi được của split conformal cần kiểm.",
+              "language": "python",
+              "packages": "standard",
+              "starter": "# Viết lời giải ở đây.\n",
+              "fixtures": [
+                {
+                  "id": "case.0",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"residuals\":[-2,-1,0,1,2,3,4,-2,-1,0,1,2,3,4,-2,-1,0,1,2,3,4,-2],\"predict\":[2,5,6,8],\"truth\":[2,7,17,9]}"
+                    }
+                  ],
+                  "tables": []
+                },
+                {
+                  "id": "case.1",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"residuals\":[-1,0,1,2,3,4,-1,0,1,2,3,4,-1,0,1,2,3,4,-1,0],\"predict\":[4,6,10],\"truth\":[9,3,12]}"
+                    }
+                  ],
+                  "tables": []
+                }
+              ],
+              "contract": {
+                "output": "result",
+                "functions": [
+                  "intervals"
+                ],
+                "vectorized": false
+              }
+            },
+            "expected": [
+              {
+                "point": [
+                  2,
+                  5,
+                  6,
+                  8
+                ],
+                "intervals": {
+                  "80": {
+                    "radius": 3,
+                    "bounds": [
+                      [
+                        -1,
+                        5
+                      ],
+                      [
+                        2,
+                        8
+                      ],
+                      [
+                        3,
+                        9
+                      ],
+                      [
+                        5,
+                        11
+                      ]
+                    ],
+                    "coverage": 0.75,
+                    "width": 6
+                  },
+                  "95": {
+                    "radius": 4,
+                    "bounds": [
+                      [
+                        -2,
+                        6
+                      ],
+                      [
+                        1,
+                        9
+                      ],
+                      [
+                        2,
+                        10
+                      ],
+                      [
+                        4,
+                        12
+                      ]
+                    ],
+                    "coverage": 0.75,
+                    "width": 8
+                  }
+                }
+              },
+              {
+                "point": [
+                  4,
+                  6,
+                  10
+                ],
+                "intervals": {
+                  "80": {
+                    "radius": 3,
+                    "bounds": [
+                      [
+                        1,
+                        7
+                      ],
+                      [
+                        3,
+                        9
+                      ],
+                      [
+                        7,
+                        13
+                      ]
+                    ],
+                    "coverage": 0.6666666666666666,
+                    "width": 6
+                  },
+                  "95": {
+                    "radius": 4,
+                    "bounds": [
+                      [
+                        0,
+                        8
+                      ],
+                      [
+                        2,
+                        10
+                      ],
+                      [
+                        6,
+                        14
+                      ]
+                    ],
+                    "coverage": 0.6666666666666666,
+                    "width": 8
+                  }
+                }
+              }
+            ],
+            "solution": "import json\nfrom pathlib import Path\nfrom math import ceil\n\ndef intervals(case):\n    errors=sorted(map(abs,case[\"residuals\"]))\n    points=case[\"predict\"]\n    n=len(errors)\n    result={}\n    for q in (.8,.95):\n        radius=errors[ceil((n+1)*q)-1]\n        bounds=[[p-radius,p+radius] for p in points]\n        hit=sum(lo<=y<=hi for (lo,hi),y in zip(bounds,case[\"truth\"]))\n        result[str(round(100*q))]={\"radius\":radius,\"bounds\":bounds,\"coverage\":hit/len(points),\n                                  \"width\":2*radius}\n    return {\"point\":points,\"intervals\":result}\nresult=intervals(json.loads(Path(\"data.json\").read_text(encoding=\"utf8\")))\n",
+            "tolerance": 0.000001,
+            "feedback": "Đối chiếu đầu ra trên các bộ dữ liệu. Kiểm tên biến hoặc tệp, đơn vị và trường hợp biên."
+          }
+        },
+        {
+          "id": "prediction-uncertainty.practice.b",
+          "context": "Dự báo ngoài mức biến động ban đầu B.",
+          "solution": "Fit radius trên calibration, sau đó kiểm coverage và độ rộng.",
+          "fields": [],
+          "exercise": {
+            "kind": "code",
+            "lab": {
+              "kind": "code",
+              "id": "uncertainty.coverage.1",
+              "title": "Tạo 80% và 95% prediction intervals",
+              "description": "Viết intervals(case). residuals là y−predict trên calibration giữ riêng. Sort abs residual. Với q=.8 và .95, dùng phần tử thứ ceil((n+1)q) theo 1-based. bounds=point±radius. Báo point, intervals theo khóa \"80\",\"95\" → radius,bounds,coverage (tỷ lệ truth trong bounds kể cả biên),width=2radius. Fixture đủ n. Giả định trao đổi được của split conformal cần kiểm.",
+              "language": "python",
+              "packages": "standard",
+              "starter": "# Viết lời giải ở đây.\n",
+              "fixtures": [
+                {
+                  "id": "case.0",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"residuals\":[-4,-3,-2,-1,0,1,2,3,4,-4,-3,-2,-1,0,1,2,3,4,-4,-3,-2,-1,0,1],\"predict\":[16,20,23,24],\"truth\":[17,16,28,25]}"
+                    }
+                  ],
+                  "tables": []
+                },
+                {
+                  "id": "case.1",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"residuals\":[-1,0,1,2,3,4,-1,0,1,2,3,4,-1,0,1,2,3,4,-1,0],\"predict\":[4,6,10],\"truth\":[9,3,12]}"
+                    }
+                  ],
+                  "tables": []
+                }
+              ],
+              "contract": {
+                "output": "result",
+                "functions": [
+                  "intervals"
+                ],
+                "vectorized": false
+              }
+            },
+            "expected": [
+              {
+                "point": [
+                  16,
+                  20,
+                  23,
+                  24
+                ],
+                "intervals": {
+                  "80": {
+                    "radius": 4,
+                    "bounds": [
+                      [
+                        12,
+                        20
+                      ],
+                      [
+                        16,
+                        24
+                      ],
+                      [
+                        19,
+                        27
+                      ],
+                      [
+                        20,
+                        28
+                      ]
+                    ],
+                    "coverage": 0.75,
+                    "width": 8
+                  },
+                  "95": {
+                    "radius": 4,
+                    "bounds": [
+                      [
+                        12,
+                        20
+                      ],
+                      [
+                        16,
+                        24
+                      ],
+                      [
+                        19,
+                        27
+                      ],
+                      [
+                        20,
+                        28
+                      ]
+                    ],
+                    "coverage": 0.75,
+                    "width": 8
+                  }
+                }
+              },
+              {
+                "point": [
+                  4,
+                  6,
+                  10
+                ],
+                "intervals": {
+                  "80": {
+                    "radius": 3,
+                    "bounds": [
+                      [
+                        1,
+                        7
+                      ],
+                      [
+                        3,
+                        9
+                      ],
+                      [
+                        7,
+                        13
+                      ]
+                    ],
+                    "coverage": 0.6666666666666666,
+                    "width": 6
+                  },
+                  "95": {
+                    "radius": 4,
+                    "bounds": [
+                      [
+                        0,
+                        8
+                      ],
+                      [
+                        2,
+                        10
+                      ],
+                      [
+                        6,
+                        14
+                      ]
+                    ],
+                    "coverage": 0.6666666666666666,
+                    "width": 8
+                  }
+                }
+              }
+            ],
+            "solution": "import json\nfrom pathlib import Path\nfrom math import ceil\n\ndef intervals(case):\n    errors=sorted(map(abs,case[\"residuals\"]))\n    points=case[\"predict\"]\n    n=len(errors)\n    result={}\n    for q in (.8,.95):\n        radius=errors[ceil((n+1)*q)-1]\n        bounds=[[p-radius,p+radius] for p in points]\n        hit=sum(lo<=y<=hi for (lo,hi),y in zip(bounds,case[\"truth\"]))\n        result[str(round(100*q))]={\"radius\":radius,\"bounds\":bounds,\"coverage\":hit/len(points),\n                                  \"width\":2*radius}\n    return {\"point\":points,\"intervals\":result}\nresult=intervals(json.loads(Path(\"data.json\").read_text(encoding=\"utf8\")))\n",
+            "tolerance": 0.000001,
+            "feedback": "Đối chiếu đầu ra trên các bộ dữ liệu. Kiểm tên biến hoặc tệp, đơn vị và trường hợp biên."
+          }
+        }
+      ]
+    }
+  ],
+  "integrity": {
+    "sha256": "560f5baf33125b8f709efa23545d073837712f0909159986bd7f10feca31d0ce",
+    "sizeBytes": 12147
+  }
+}

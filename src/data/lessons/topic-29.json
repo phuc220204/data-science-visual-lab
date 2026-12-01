@@ -1,0 +1,1187 @@
+{
+  "lesson": {
+    "schemaVersion": 1,
+    "id": "topic.29",
+    "topicId": 29,
+    "scope": "topic",
+    "status": "review",
+    "revision": 1,
+    "title": "Deep Learning và PyTorch",
+    "objectives": [
+      {
+        "id": "neural.concept",
+        "text": "Phân biệt forward, backward và cập nhật."
+      },
+      {
+        "id": "neural.tool",
+        "text": "Chọn module, loss, optimizer, mode và checkpoint."
+      },
+      {
+        "id": "neural.bug",
+        "text": "Giữ validation đúng và tránh model thừa."
+      },
+      {
+        "id": "neural.practice",
+        "text": "Làm kiểm thử số học trước khi chạy MLP local."
+      }
+    ],
+    "sourceRefs": [
+      {
+        "section": "objective",
+        "itemIndex": 0
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 0
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 1
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 2
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 3
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 4
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 5
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 6
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 7
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 0
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 1
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 2
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 3
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 4
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 5
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 6
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 0
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 0
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 1
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 2
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 3
+      },
+      {
+        "section": "doneCriteria",
+        "itemIndex": 0
+      }
+    ],
+    "sources": [
+      "neural.source1"
+    ],
+    "game": {
+      "type": "CODE_REFACTOR_LAB",
+      "language": "python",
+      "mode": "runtime",
+      "starterRef": "neural.loop.0",
+      "allowedCommandIds": [
+        "run",
+        "submit"
+      ]
+    },
+    "challenges": [
+      {
+        "id": "neural.concept",
+        "pillar": "essence",
+        "required": true,
+        "prompt": "Đọc neuron, loss, batch và epoch",
+        "variantSetId": "neural.concept.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "neural.concept.fixtures"
+        },
+        "hints": [
+          "Đọc tình huống.",
+          "Xác định điều cần kiểm.",
+          "Đối chiếu với ví dụ trong Khám phá."
+        ]
+      },
+      {
+        "id": "neural.tool",
+        "pillar": "tooling",
+        "required": true,
+        "prompt": "Ghép PyTorch API theo bước",
+        "variantSetId": "neural.tool.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "neural.tool.fixtures"
+        },
+        "hints": [
+          "Đọc tình huống.",
+          "Xác định điều cần kiểm.",
+          "Đối chiếu với ví dụ trong Khám phá."
+        ]
+      },
+      {
+        "id": "neural.bug",
+        "pillar": "pitfall",
+        "required": true,
+        "prompt": "Sửa eval, gradient, normalize và lựa chọn baseline",
+        "variantSetId": "neural.bug.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "neural.bug.fixtures"
+        },
+        "hints": [
+          "Đọc tình huống.",
+          "Xác định điều cần kiểm.",
+          "Đối chiếu với ví dụ trong Khám phá."
+        ]
+      },
+      {
+        "id": "neural.practice",
+        "pillar": "practice",
+        "required": true,
+        "prompt": "Tính gradient batch và cập nhật tham số",
+        "variantSetId": "neural.practice.variants",
+        "validator": {
+          "id": "runtime.code",
+          "version": 1,
+          "fixtureRef": "neural.practice.fixtures"
+        },
+        "hints": [
+          "Đọc tên cột và hợp đồng đầu ra.",
+          "Chạy thử với fixture đang mở.",
+          "Kiểm trường hợp biên trước khi nộp."
+        ]
+      }
+    ],
+    "coverage": [
+      {
+        "section": "objective",
+        "itemIndex": 0,
+        "competencyId": "neural.tool",
+        "challengeIds": [
+          "neural.tool",
+          "neural.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 0,
+        "competencyId": "neural.concept",
+        "challengeIds": [
+          "neural.concept",
+          "neural.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 1,
+        "competencyId": "neural.concept",
+        "challengeIds": [
+          "neural.concept",
+          "neural.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 2,
+        "competencyId": "neural.concept",
+        "challengeIds": [
+          "neural.concept",
+          "neural.tool",
+          "neural.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 3,
+        "competencyId": "neural.concept",
+        "challengeIds": [
+          "neural.concept",
+          "neural.tool"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 4,
+        "competencyId": "neural.concept",
+        "challengeIds": [
+          "neural.concept",
+          "neural.bug"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 5,
+        "competencyId": "neural.tool",
+        "challengeIds": [
+          "neural.tool",
+          "neural.bug"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 6,
+        "competencyId": "neural.tool",
+        "challengeIds": [
+          "neural.tool"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 7,
+        "competencyId": "neural.concept",
+        "challengeIds": [
+          "neural.concept"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 0,
+        "competencyId": "neural.tool",
+        "challengeIds": [
+          "neural.tool"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 1,
+        "competencyId": "neural.tool",
+        "challengeIds": [
+          "neural.tool"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 2,
+        "competencyId": "neural.tool",
+        "challengeIds": [
+          "neural.tool"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 3,
+        "competencyId": "neural.tool",
+        "challengeIds": [
+          "neural.tool"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 4,
+        "competencyId": "neural.tool",
+        "challengeIds": [
+          "neural.tool",
+          "neural.practice"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 5,
+        "competencyId": "neural.tool",
+        "challengeIds": [
+          "neural.tool",
+          "neural.bug"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 6,
+        "competencyId": "neural.tool",
+        "challengeIds": [
+          "neural.tool"
+        ]
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 0,
+        "competencyId": "neural.practice",
+        "challengeIds": [
+          "neural.practice",
+          "neural.tool"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 0,
+        "competencyId": "neural.bug",
+        "challengeIds": [
+          "neural.bug"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 1,
+        "competencyId": "neural.bug",
+        "challengeIds": [
+          "neural.bug"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 2,
+        "competencyId": "neural.bug",
+        "challengeIds": [
+          "neural.bug"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 3,
+        "competencyId": "neural.bug",
+        "challengeIds": [
+          "neural.bug"
+        ]
+      },
+      {
+        "section": "doneCriteria",
+        "itemIndex": 0,
+        "competencyId": "neural.tool",
+        "challengeIds": [
+          "neural.tool",
+          "neural.practice"
+        ]
+      }
+    ],
+    "passPolicy": {
+      "requiredPillars": [
+        "essence",
+        "tooling",
+        "pitfall",
+        "practice"
+      ]
+    }
+  },
+  "labs": [
+    {
+      "kind": "decision",
+      "id": "neural.loop.0",
+      "title": "Chốt vòng huấn luyện và validation",
+      "description": "MLP phân lớp có dropout. Chọn thứ tự tính và nơi lưu checkpoint tốt nhất.",
+      "stages": [
+        {
+          "id": "train",
+          "label": "Thứ tự bước huấn luyện",
+          "options": [
+            {
+              "id": "a",
+              "label": "train → zero_grad → forward → loss → backward → step",
+              "note": "Update cần gradient hiện tại."
+            },
+            {
+              "id": "b",
+              "label": "step → backward → forward",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "eval",
+          "label": "Đo validation",
+          "options": [
+            {
+              "id": "a",
+              "label": "Chỉ eval() để tắt gradient",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "b",
+              "label": "model.eval() cùng inference_mode()",
+              "note": "Mode và autograd là điều khiển riêng."
+            }
+          ]
+        },
+        {
+          "id": "save",
+          "label": "Review đường học",
+          "options": [
+            {
+              "id": "a",
+              "label": "Dừng sớm theo validation loss, lưu state_dict và transform",
+              "note": "Validation theo dõi khả năng tổng quát."
+            },
+            {
+              "id": "b",
+              "label": "Lưu epoch cuối theo train accuracy",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "kind": "table",
+        "columns": [
+          "Epoch",
+          "Train loss",
+          "Validation loss"
+        ],
+        "rows": [
+          [
+            1,
+            0.7,
+            0.72
+          ],
+          [
+            2,
+            0.59,
+            0.61
+          ],
+          [
+            3,
+            0.44,
+            0.64
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "decision",
+      "id": "neural.loop.1",
+      "title": "Chốt vòng huấn luyện và validation",
+      "description": "MLP phân lớp có dropout. Chọn thứ tự tính và nơi lưu checkpoint tốt nhất.",
+      "stages": [
+        {
+          "id": "train",
+          "label": "Thứ tự bước huấn luyện",
+          "options": [
+            {
+              "id": "a",
+              "label": "train → zero_grad → forward → loss → backward → step",
+              "note": "Update cần gradient hiện tại."
+            },
+            {
+              "id": "b",
+              "label": "step → backward → forward",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "eval",
+          "label": "Đo validation",
+          "options": [
+            {
+              "id": "a",
+              "label": "Chỉ eval() để tắt gradient",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "b",
+              "label": "model.eval() cùng inference_mode()",
+              "note": "Mode và autograd là điều khiển riêng."
+            }
+          ]
+        },
+        {
+          "id": "save",
+          "label": "Review đường học",
+          "options": [
+            {
+              "id": "a",
+              "label": "Dừng sớm theo validation loss, lưu state_dict và transform",
+              "note": "Validation theo dõi khả năng tổng quát."
+            },
+            {
+              "id": "b",
+              "label": "Lưu epoch cuối theo train accuracy",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "kind": "table",
+        "columns": [
+          "Epoch",
+          "Train loss",
+          "Validation loss"
+        ],
+        "rows": [
+          [
+            1,
+            0.7,
+            0.71
+          ],
+          [
+            2,
+            0.61,
+            0.65
+          ],
+          [
+            3,
+            0.51,
+            0.67
+          ]
+        ]
+      }
+    }
+  ],
+  "guide": {
+    "intro": "Theo dõi từ forward, loss đến gradient và optimizer. Tính một bước trong Arena rồi chạy MLP PyTorch hoàn chỉnh có validation và checkpoint tại máy.",
+    "next": "Chọn thứ tự training loop, tính một batch rồi chạy MLP local với seed khác.",
+    "methods": [
+      {
+        "label": "Neuron và forward",
+        "description": "Neuron lấy tổng có trọng số cộng bias rồi qua activation. MLP nối nn.Linear và ReLU. CNN dùng vùng cục bộ, RNN đọc tuần tự, Transformer dùng attention."
+      },
+      {
+        "label": "Gradient và loop",
+        "description": "Dataset/DataLoader tạo batch. Epoch đi qua tập huấn luyện. Forward tạo logits và loss. zero_grad xóa gradient cũ, backward tích gradient và step cập nhật. SGD dùng gradient trực tiếp, Adam/AdamW theo moment và cách regularization riêng."
+      },
+      {
+        "label": "Validation, checkpoint và baseline",
+        "description": "CrossEntropyLoss nhận logits và nhãn lớp. Dùng model.train() khi học, eval() đổi dropout và inference_mode() tắt theo dõi gradient. Chuẩn hóa bằng thống kê train. Dừng sớm theo validation, torch.save/load state_dict và so holdout với đường chuẩn."
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "neural.source1",
+      "publisher": "PyTorch",
+      "title": "Optimizing Model Parameters",
+      "url": "https://docs.pytorch.org/tutorials/beginner/basics/optimization_tutorial.html",
+      "purpose": "Đối chiếu training loop, optimizer và validation.",
+      "versionScope": "Tài liệu tham chiếu",
+      "retrievedOn": "2026-11-26",
+      "topicIds": [
+        29
+      ],
+      "licenseStatus": "reference_link_only_no_copied_assets",
+      "attribution": "PyTorch",
+      "notes": "Đọc sâu tùy chọn."
+    }
+  ],
+  "variantSets": [
+    {
+      "id": "neural.concept.variants",
+      "fixtureRef": "neural.concept.fixtures",
+      "variants": [
+        {
+          "id": "neural.concept.a",
+          "context": "MLP trả logits cho một batch.",
+          "solution": "Forward tạo logits. Backward tích gradient. Update sau gradient. Chênh train/validation gợi ý overfitting.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "backward",
+              "label": "Bước tính gradient từ loss",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "loss.backward()"
+                },
+                {
+                  "id": "wrong",
+                  "label": "optimizer.step() trước loss"
+                }
+              ],
+              "feedback": "Gradient phải có trước update."
+            },
+            {
+              "kind": "choice",
+              "id": "epoch",
+              "label": "Một lượt qua tập train",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Một learning rate"
+                },
+                {
+                  "id": "correct",
+                  "label": "Một epoch"
+                }
+              ],
+              "feedback": "Mỗi epoch có nhiều batch."
+            },
+            {
+              "kind": "choice",
+              "id": "architecture",
+              "label": "Mô hình dùng self-attention",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Transformer"
+                },
+                {
+                  "id": "wrong",
+                  "label": "MLP một lớp luôn có attention"
+                }
+              ],
+              "feedback": "Attention là cơ chế chính của Transformer."
+            }
+          ]
+        },
+        {
+          "id": "neural.concept.b",
+          "context": "Validation loss tăng dù train loss giảm.",
+          "solution": "Forward tạo logits. Backward tích gradient. Update sau gradient. Chênh train/validation gợi ý overfitting.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "backward",
+              "label": "Bước tính gradient từ loss",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "optimizer.step() trước loss"
+                },
+                {
+                  "id": "correct",
+                  "label": "loss.backward()"
+                }
+              ],
+              "feedback": "Gradient phải có trước update."
+            },
+            {
+              "kind": "choice",
+              "id": "epoch",
+              "label": "Một lượt qua tập train",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Một epoch"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Một learning rate"
+                }
+              ],
+              "feedback": "Mỗi epoch có nhiều batch."
+            },
+            {
+              "kind": "choice",
+              "id": "architecture",
+              "label": "Mô hình dùng self-attention",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "MLP một lớp luôn có attention"
+                },
+                {
+                  "id": "correct",
+                  "label": "Transformer"
+                }
+              ],
+              "feedback": "Attention là cơ chế chính của Transformer."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "neural.tool.variants",
+      "fixtureRef": "neural.tool.fixtures",
+      "variants": [
+        {
+          "id": "neural.tool.a",
+          "context": "Classifier hai lớp có dropout.",
+          "solution": "Dùng Dataset/DataLoader, nn.Module, CrossEntropyLoss và optimizer. Eval tách gradient context. Lưu state_dict.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "loss",
+              "label": "Hai lớp và logits thô",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "nn.CrossEntropyLoss"
+                },
+                {
+                  "id": "wrong",
+                  "label": "MSELoss với softmax không có nhãn hợp lệ"
+                }
+              ],
+              "feedback": "CrossEntropyLoss nhận logits và class index."
+            },
+            {
+              "kind": "choice",
+              "id": "optimizer",
+              "label": "Cập nhật tham số sau backward",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "optimizer.zero_grad()"
+                },
+                {
+                  "id": "correct",
+                  "label": "optimizer.step()"
+                }
+              ],
+              "feedback": "step cập nhật, zero_grad xóa gradient."
+            },
+            {
+              "kind": "choice",
+              "id": "batch",
+              "label": "Nhóm mẫu và xáo dữ liệu train",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "DataLoader cho Dataset"
+                },
+                {
+                  "id": "wrong",
+                  "label": "torch.load cho mọi batch"
+                }
+              ],
+              "feedback": "DataLoader điều phối batch."
+            },
+            {
+              "kind": "choice",
+              "id": "checkpoint",
+              "label": "Lưu và nạp trọng số",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Chỉ lưu train loss"
+                },
+                {
+                  "id": "correct",
+                  "label": "torch.save(model.state_dict(),...) rồi load_state_dict"
+                }
+              ],
+              "feedback": "Cần trọng số và schema đầu vào."
+            }
+          ]
+        },
+        {
+          "id": "neural.tool.b",
+          "context": "Cần dự đoán lại sau khi nạp checkpoint.",
+          "solution": "Dùng Dataset/DataLoader, nn.Module, CrossEntropyLoss và optimizer. Eval tách gradient context. Lưu state_dict.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "loss",
+              "label": "Hai lớp và logits thô",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "MSELoss với softmax không có nhãn hợp lệ"
+                },
+                {
+                  "id": "correct",
+                  "label": "nn.CrossEntropyLoss"
+                }
+              ],
+              "feedback": "CrossEntropyLoss nhận logits và class index."
+            },
+            {
+              "kind": "choice",
+              "id": "optimizer",
+              "label": "Cập nhật tham số sau backward",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "optimizer.step()"
+                },
+                {
+                  "id": "wrong",
+                  "label": "optimizer.zero_grad()"
+                }
+              ],
+              "feedback": "step cập nhật, zero_grad xóa gradient."
+            },
+            {
+              "kind": "choice",
+              "id": "batch",
+              "label": "Nhóm mẫu và xáo dữ liệu train",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "torch.load cho mọi batch"
+                },
+                {
+                  "id": "correct",
+                  "label": "DataLoader cho Dataset"
+                }
+              ],
+              "feedback": "DataLoader điều phối batch."
+            },
+            {
+              "kind": "choice",
+              "id": "checkpoint",
+              "label": "Lưu và nạp trọng số",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "torch.save(model.state_dict(),...) rồi load_state_dict"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Chỉ lưu train loss"
+                }
+              ],
+              "feedback": "Cần trọng số và schema đầu vào."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "neural.bug.variants",
+      "fixtureRef": "neural.bug.fixtures",
+      "variants": [
+        {
+          "id": "neural.bug.a",
+          "context": "Validation bật dropout.",
+          "solution": "Đặt eval, ngắt gradient, fit scaler trên train và so baseline. Dừng sớm trên validation.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "mode",
+              "label": "Chấm validation khi có dropout",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "model.eval() và torch.inference_mode()"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Chỉ torch.no_grad() rồi giữ train()"
+                }
+              ],
+              "feedback": "No-grad không thay dropout mode."
+            },
+            {
+              "kind": "choice",
+              "id": "normalize",
+              "label": "Fit mean và scale ở đâu?",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Ghép test vào"
+                },
+                {
+                  "id": "correct",
+                  "label": "Chỉ train"
+                }
+              ],
+              "feedback": "Test mô phỏng dữ liệu chưa gặp."
+            },
+            {
+              "kind": "choice",
+              "id": "baseline",
+              "label": "Dữ liệu nhỏ và heuristic tốt",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Đo baseline trước khi tăng độ phức tạp"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Luôn chọn MLP lớn hơn"
+                }
+              ],
+              "feedback": "Model cần đem lại lợi ích đo được."
+            }
+          ]
+        },
+        {
+          "id": "neural.bug.b",
+          "context": "Dữ liệu ít và heuristic đang đủ tốt.",
+          "solution": "Đặt eval, ngắt gradient, fit scaler trên train và so baseline. Dừng sớm trên validation.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "mode",
+              "label": "Chấm validation khi có dropout",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Chỉ torch.no_grad() rồi giữ train()"
+                },
+                {
+                  "id": "correct",
+                  "label": "model.eval() và torch.inference_mode()"
+                }
+              ],
+              "feedback": "No-grad không thay dropout mode."
+            },
+            {
+              "kind": "choice",
+              "id": "normalize",
+              "label": "Fit mean và scale ở đâu?",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Chỉ train"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Ghép test vào"
+                }
+              ],
+              "feedback": "Test mô phỏng dữ liệu chưa gặp."
+            },
+            {
+              "kind": "choice",
+              "id": "baseline",
+              "label": "Dữ liệu nhỏ và heuristic tốt",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Luôn chọn MLP lớn hơn"
+                },
+                {
+                  "id": "correct",
+                  "label": "Đo baseline trước khi tăng độ phức tạp"
+                }
+              ],
+              "feedback": "Model cần đem lại lợi ích đo được."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "neural.practice.variants",
+      "fixtureRef": "neural.practice.fixtures",
+      "variants": [
+        {
+          "id": "neural.practice.a",
+          "context": "Tính bước SGD cho batch int/float A.",
+          "solution": "Kiểm xác suất, loss, gradient, weight và bias sau update. Sau đó chạy companion PyTorch với early stopping và xác nhận logits sau nạp.",
+          "fields": [],
+          "exercise": {
+            "kind": "code",
+            "lab": {
+              "kind": "code",
+              "id": "neural.gradient.0",
+              "title": "Tính forward, loss và một bước SGD",
+              "description": "Viết train_one_batch(case). Tính sigmoid(w·x+b) từng hàng. BCE trung bình = −mean(y log p+(1−y)log(1−p)). Gradient w theo j = mean((p−y)*x_j), gradient bias = mean(p−y). Trả before, loss, grad, grad_bias, weight cập nhật w − lr×grad và bias cập nhật tương tự. Lab này dùng Python chuẩn để quan sát một bước. Gói kiểm thực hành trên máy ở labs/local/model-practice.",
+              "language": "python",
+              "packages": "standard",
+              "starter": "# Viết lời giải ở đây.\n",
+              "fixtures": [
+                {
+                  "id": "case.0",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"w\":[0.1,0.4],\"bias\":0.2,\"x\":[[1,2],[2,0],[0,1]],\"y\":[1,0,1],\"lr\":0.1}"
+                    }
+                  ],
+                  "tables": []
+                },
+                {
+                  "id": "case.1",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"w\":[1.2,-0.4],\"bias\":0.05,\"x\":[[1,1],[0,3],[2,2]],\"y\":[1,0,1],\"lr\":0.03}"
+                    }
+                  ],
+                  "tables": []
+                }
+              ],
+              "contract": {
+                "output": "result",
+                "functions": [
+                  "train_one_batch"
+                ],
+                "vectorized": false
+              }
+            },
+            "expected": [
+              {
+                "before": [
+                  0.7502601055951177,
+                  0.598687660112452,
+                  0.6456563062257954
+                ],
+                "loss": 0.5459461760004231,
+                "grad": [
+                  0.31587847527334056,
+                  -0.28460782752798974
+                ],
+                "grad_bias": -0.0017986426888783047,
+                "weight": [
+                  0.06841215247266594,
+                  0.428460782752799
+                ],
+                "bias": 0.20017986426888784
+              },
+              {
+                "before": [
+                  0.7005671424739729,
+                  0.24048908305088887,
+                  0.8388910504234147
+                ],
+                "loss": 0.2688733630145089,
+                "grad": [
+                  -0.2072169188930659,
+                  0.03327216415782297
+                ],
+                "grad_bias": -0.07335090801724117,
+                "weight": [
+                  1.2062165075667919,
+                  -0.4009981649247347
+                ],
+                "bias": 0.052200527240517235
+              }
+            ],
+            "solution": "import json\nimport math\nfrom pathlib import Path\n\ndef train_one_batch(case):\n    x, y, w, bias = case[\"x\"], case[\"y\"], case[\"w\"], case[\"bias\"]\n    def prob(row):\n        return 1.0 / (1.0 + math.exp(-(sum(a*b for a, b in zip(row, w)) + bias)))\n    p = [prob(row) for row in x]\n    n = len(y)\n    loss = -sum(label*math.log(score)+(1-label)*math.log1p(-score)\n                for score, label in zip(p, y))/n\n    gradient = [sum((p[i]-y[i])*x[i][j] for i in range(n))/n for j in range(len(w))]\n    gradient_bias = sum(score-label for score, label in zip(p, y))/n\n    lr = case[\"lr\"]\n    return {\"before\": p, \"loss\": loss, \"grad\": gradient, \"grad_bias\": gradient_bias,\n            \"weight\": [value-lr*g for value, g in zip(w, gradient)], \"bias\": bias-lr*gradient_bias}\n\nresult = train_one_batch(json.loads(Path(\"data.json\").read_text(encoding=\"utf8\")))\n",
+            "tolerance": 1e-8,
+            "feedback": "Đối chiếu đầu ra trên các bộ dữ liệu. Kiểm tên biến hoặc tệp, đơn vị và trường hợp biên."
+          }
+        },
+        {
+          "id": "neural.practice.b",
+          "context": "Tính bước SGD cho batch B.",
+          "solution": "Kiểm xác suất, loss, gradient, weight và bias sau update. Sau đó chạy companion PyTorch với early stopping và xác nhận logits sau nạp.",
+          "fields": [],
+          "exercise": {
+            "kind": "code",
+            "lab": {
+              "kind": "code",
+              "id": "neural.gradient.1",
+              "title": "Tính forward, loss và một bước SGD",
+              "description": "Viết train_one_batch(case). Tính sigmoid(w·x+b) từng hàng. BCE trung bình = −mean(y log p+(1−y)log(1−p)). Gradient w theo j = mean((p−y)*x_j), gradient bias = mean(p−y). Trả before, loss, grad, grad_bias, weight cập nhật w − lr×grad và bias cập nhật tương tự. Lab này dùng Python chuẩn để quan sát một bước. Gói kiểm thực hành trên máy ở labs/local/model-practice.",
+              "language": "python",
+              "packages": "standard",
+              "starter": "# Viết lời giải ở đây.\n",
+              "fixtures": [
+                {
+                  "id": "case.0",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"w\":[-0.3,0.7],\"bias\":-0.1,\"x\":[[2,1],[1,4],[0,1]],\"y\":[1,1,0],\"lr\":0.08}"
+                    }
+                  ],
+                  "tables": []
+                },
+                {
+                  "id": "case.1",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"w\":[1.2,-0.4],\"bias\":0.05,\"x\":[[1,1],[0,3],[2,2]],\"y\":[1,0,1],\"lr\":0.03}"
+                    }
+                  ],
+                  "tables": []
+                }
+              ],
+              "contract": {
+                "output": "result",
+                "functions": [
+                  "train_one_batch"
+                ],
+                "vectorized": false
+              }
+            },
+            "expected": [
+              {
+                "before": [
+                  0.5,
+                  0.9168273035060777,
+                  0.6456563062257954
+                ],
+                "loss": 0.6058237610665935,
+                "grad": [
+                  -0.36105756549797413,
+                  -0.062344826583297985
+                ],
+                "grad_bias": 0.020827869910624353,
+                "weight": [
+                  -0.27111539476016205,
+                  0.7049875861266638
+                ],
+                "bias": -0.10166622959284996
+              },
+              {
+                "before": [
+                  0.7005671424739729,
+                  0.24048908305088887,
+                  0.8388910504234147
+                ],
+                "loss": 0.2688733630145089,
+                "grad": [
+                  -0.2072169188930659,
+                  0.03327216415782297
+                ],
+                "grad_bias": -0.07335090801724117,
+                "weight": [
+                  1.2062165075667919,
+                  -0.4009981649247347
+                ],
+                "bias": 0.052200527240517235
+              }
+            ],
+            "solution": "import json\nimport math\nfrom pathlib import Path\n\ndef train_one_batch(case):\n    x, y, w, bias = case[\"x\"], case[\"y\"], case[\"w\"], case[\"bias\"]\n    def prob(row):\n        return 1.0 / (1.0 + math.exp(-(sum(a*b for a, b in zip(row, w)) + bias)))\n    p = [prob(row) for row in x]\n    n = len(y)\n    loss = -sum(label*math.log(score)+(1-label)*math.log1p(-score)\n                for score, label in zip(p, y))/n\n    gradient = [sum((p[i]-y[i])*x[i][j] for i in range(n))/n for j in range(len(w))]\n    gradient_bias = sum(score-label for score, label in zip(p, y))/n\n    lr = case[\"lr\"]\n    return {\"before\": p, \"loss\": loss, \"grad\": gradient, \"grad_bias\": gradient_bias,\n            \"weight\": [value-lr*g for value, g in zip(w, gradient)], \"bias\": bias-lr*gradient_bias}\n\nresult = train_one_batch(json.loads(Path(\"data.json\").read_text(encoding=\"utf8\")))\n",
+            "tolerance": 1e-8,
+            "feedback": "Đối chiếu đầu ra trên các bộ dữ liệu. Kiểm tên biến hoặc tệp, đơn vị và trường hợp biên."
+          }
+        }
+      ]
+    }
+  ],
+  "integrity": {
+    "sha256": "6708677d5f88da0aea2287c91e7c64e265ca64e7973651617dd8186c99d14394",
+    "sizeBytes": 15439
+  }
+}

@@ -1,0 +1,1230 @@
+{
+  "lesson": {
+    "schemaVersion": 1,
+    "id": "topic.26",
+    "topicId": 26,
+    "scope": "topic",
+    "status": "review",
+    "revision": 1,
+    "title": "Model Interpretability",
+    "objectives": [
+      {
+        "id": "interpret.concept",
+        "text": "Phân biệt hệ số, permutation, PDP và một dự đoán."
+      },
+      {
+        "id": "interpret.tool",
+        "text": "Chọn thuộc tính model, permutation, PDP và SHAP."
+      },
+      {
+        "id": "interpret.bug",
+        "text": "Giữ attribution đúng phạm vi model."
+      },
+      {
+        "id": "interpret.practice",
+        "text": "Tính decomposition tuyến tính và mean |SHAP|."
+      }
+    ],
+    "sourceRefs": [
+      {
+        "section": "objective",
+        "itemIndex": 0
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 0
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 1
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 2
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 3
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 4
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 5
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 6
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 0
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 1
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 2
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 3
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 0
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 0
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 1
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 2
+      },
+      {
+        "section": "doneCriteria",
+        "itemIndex": 0
+      }
+    ],
+    "sources": [
+      "interpret.source1",
+      "interpret.source2"
+    ],
+    "game": {
+      "type": "CODE_REFACTOR_LAB",
+      "language": "python",
+      "mode": "runtime",
+      "starterRef": "explain.story.0",
+      "allowedCommandIds": [
+        "run",
+        "submit"
+      ]
+    },
+    "challenges": [
+      {
+        "id": "interpret.concept",
+        "pillar": "essence",
+        "required": true,
+        "prompt": "Đọc giải thích global và local",
+        "variantSetId": "interpret.concept.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "interpret.concept.fixtures"
+        },
+        "hints": [
+          "Đọc tình huống.",
+          "Xác định điều cần kiểm.",
+          "Đối chiếu với ví dụ trong Khám phá."
+        ]
+      },
+      {
+        "id": "interpret.tool",
+        "pillar": "tooling",
+        "required": true,
+        "prompt": "Ghép API và phép đo interpretation",
+        "variantSetId": "interpret.tool.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "interpret.tool.fixtures"
+        },
+        "hints": [
+          "Đọc tình huống.",
+          "Xác định điều cần kiểm.",
+          "Đối chiếu với ví dụ trong Khám phá."
+        ]
+      },
+      {
+        "id": "interpret.bug",
+        "pillar": "pitfall",
+        "required": true,
+        "prompt": "Kiểm high-cardinality, proxy và causal claim",
+        "variantSetId": "interpret.bug.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "interpret.bug.fixtures"
+        },
+        "hints": [
+          "Đọc tình huống.",
+          "Xác định điều cần kiểm.",
+          "Đối chiếu với ví dụ trong Khám phá."
+        ]
+      },
+      {
+        "id": "interpret.practice",
+        "pillar": "practice",
+        "required": true,
+        "prompt": "Giải thích năm đúng/sai và đối chiếu background",
+        "variantSetId": "interpret.practice.variants",
+        "validator": {
+          "id": "runtime.code",
+          "version": 1,
+          "fixtureRef": "interpret.practice.fixtures"
+        },
+        "hints": [
+          "Đọc tên cột và hợp đồng đầu ra.",
+          "Chạy thử với fixture đang mở.",
+          "Kiểm trường hợp biên trước khi nộp."
+        ]
+      }
+    ],
+    "coverage": [
+      {
+        "section": "objective",
+        "itemIndex": 0,
+        "competencyId": "interpret.concept",
+        "challengeIds": [
+          "interpret.concept",
+          "interpret.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 0,
+        "competencyId": "interpret.concept",
+        "challengeIds": [
+          "interpret.concept",
+          "interpret.tool"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 1,
+        "competencyId": "interpret.tool",
+        "challengeIds": [
+          "interpret.tool",
+          "interpret.bug"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 2,
+        "competencyId": "interpret.tool",
+        "challengeIds": [
+          "interpret.tool",
+          "interpret.bug"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 3,
+        "competencyId": "interpret.concept",
+        "challengeIds": [
+          "interpret.concept",
+          "interpret.tool"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 4,
+        "competencyId": "interpret.concept",
+        "challengeIds": [
+          "interpret.concept",
+          "interpret.tool",
+          "interpret.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 5,
+        "competencyId": "interpret.concept",
+        "challengeIds": [
+          "interpret.concept",
+          "interpret.bug"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 6,
+        "competencyId": "interpret.bug",
+        "challengeIds": [
+          "interpret.bug",
+          "interpret.practice"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 0,
+        "competencyId": "interpret.tool",
+        "challengeIds": [
+          "interpret.tool"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 1,
+        "competencyId": "interpret.tool",
+        "challengeIds": [
+          "interpret.tool"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 2,
+        "competencyId": "interpret.tool",
+        "challengeIds": [
+          "interpret.tool"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 3,
+        "competencyId": "interpret.tool",
+        "challengeIds": [
+          "interpret.tool",
+          "interpret.practice"
+        ]
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 0,
+        "competencyId": "interpret.practice",
+        "challengeIds": [
+          "interpret.practice"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 0,
+        "competencyId": "interpret.bug",
+        "challengeIds": [
+          "interpret.bug",
+          "interpret.practice"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 1,
+        "competencyId": "interpret.bug",
+        "challengeIds": [
+          "interpret.bug"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 2,
+        "competencyId": "interpret.bug",
+        "challengeIds": [
+          "interpret.bug",
+          "interpret.practice"
+        ]
+      },
+      {
+        "section": "doneCriteria",
+        "itemIndex": 0,
+        "competencyId": "interpret.concept",
+        "challengeIds": [
+          "interpret.concept",
+          "interpret.practice"
+        ]
+      }
+    ],
+    "passPolicy": {
+      "requiredPillars": [
+        "essence",
+        "tooling",
+        "pitfall",
+        "practice"
+      ]
+    }
+  },
+  "labs": [
+    {
+      "kind": "decision",
+      "id": "explain.story.0",
+      "title": "Đọc global và local attribution",
+      "description": "Các cột lag, priority và backlog đều tính lúc intake. Một cột bị chuẩn hóa nên cần ghi đơn vị trước khi diễn giải.",
+      "stages": [
+        {
+          "id": "global",
+          "label": "Mức độ model dựa vào đặc trưng",
+          "options": [
+            {
+              "id": "a",
+              "label": "So coefficient có đơn vị và permutation trên holdout",
+              "note": "Permutation đo độ nhạy của model trên tập đo."
+            },
+            {
+              "id": "b",
+              "label": "Đọc chỉ số impurity của ID là tác động thật",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "local",
+          "label": "Một dự đoán score cao",
+          "options": [
+            {
+              "id": "a",
+              "label": "Chỉ nhìn mean |SHAP| cho từng người",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "b",
+              "label": "So SHAP dương/âm với baseline và row input",
+              "note": "Local attribution có hướng riêng cho mỗi dự đoán."
+            }
+          ]
+        },
+        {
+          "id": "stability",
+          "label": "Hai biến gần như trùng thông tin",
+          "options": [
+            {
+              "id": "a",
+              "label": "Kiểm nhiều fold/background và ghi tương quan",
+              "note": "Sự thay đổi importance có thể do proxy và cách masking."
+            },
+            {
+              "id": "b",
+              "label": "Đọc PHI như causal lift",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "kind": "table",
+        "columns": [
+          "Đặc trưng",
+          "Giá trị",
+          "Giá trị nền"
+        ],
+        "rows": [
+          [
+            "lag",
+            1,
+            1.75
+          ],
+          [
+            "priority",
+            1,
+            0.5
+          ],
+          [
+            "backlog",
+            1,
+            2
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "decision",
+      "id": "explain.story.1",
+      "title": "Đọc global và local attribution",
+      "description": "Các cột lag, priority và backlog đều tính lúc intake. Một cột bị chuẩn hóa nên cần ghi đơn vị trước khi diễn giải.",
+      "stages": [
+        {
+          "id": "global",
+          "label": "Mức độ model dựa vào đặc trưng",
+          "options": [
+            {
+              "id": "a",
+              "label": "So coefficient có đơn vị và permutation trên holdout",
+              "note": "Permutation đo độ nhạy của model trên tập đo."
+            },
+            {
+              "id": "b",
+              "label": "Đọc chỉ số impurity của ID là tác động thật",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "local",
+          "label": "Một dự đoán score cao",
+          "options": [
+            {
+              "id": "a",
+              "label": "Chỉ nhìn mean |SHAP| cho từng người",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "b",
+              "label": "So SHAP dương/âm với baseline và row input",
+              "note": "Local attribution có hướng riêng cho mỗi dự đoán."
+            }
+          ]
+        },
+        {
+          "id": "stability",
+          "label": "Hai biến gần như trùng thông tin",
+          "options": [
+            {
+              "id": "a",
+              "label": "Kiểm nhiều fold/background và ghi tương quan",
+              "note": "Sự thay đổi importance có thể do proxy và cách masking."
+            },
+            {
+              "id": "b",
+              "label": "Đọc PHI như causal lift",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "kind": "table",
+        "columns": [
+          "Đặc trưng",
+          "Giá trị",
+          "Giá trị nền"
+        ],
+        "rows": [
+          [
+            "lag",
+            3,
+            1.75
+          ],
+          [
+            "priority",
+            0,
+            0.5
+          ],
+          [
+            "backlog",
+            3,
+            2
+          ]
+        ]
+      }
+    }
+  ],
+  "guide": {
+    "intro": "Giải thích model ở mức tổng thể và từng dự đoán. So hệ số, permutation và SHAP, rồi đối chiếu phục vụ quyết định theo đơn vị thật.",
+    "next": "Đọc bảng background, tính năm dự đoán và so độ ổn định. Có thể đối chiếu bằng thư viện SHAP trong gói local.",
+    "methods": [
+      {
+        "label": "Global insight theo thang đo",
+        "description": "coef_ cho hướng và độ lớn trên thang feature đang dùng. feature_importances_ dựa impurity có thể thiên về cột nhiều điểm chia. Permutation importance đo điểm giảm khi xáo cột trên holdout."
+      },
+      {
+        "label": "Partial dependence và giải thích hàng cụ thể",
+        "description": "PartialDependenceDisplay tổng hợp dự đoán khi thay giá trị. Với biến tương quan, tổ hợp tạo ra có thể ít gặp. SHAP waterfall giải thích một dự đoán từ base. Bar tổng hợp mean |SHAP|, beeswarm giữ dấu và phân bố."
+      },
+      {
+        "label": "Giới hạn và ổn định",
+        "description": "Ghi output scale và background. Đọc positivity trên logit khác thay đổi xác suất. Map cột transformed về khái niệm gốc. So nhiều fold hoặc background và tránh suy nguyên nhân từ attribution."
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "interpret.source1",
+      "publisher": "SHAP",
+      "title": "shap.Explainer",
+      "url": "https://shap.readthedocs.io/en/latest/generated/shap.Explainer.html",
+      "purpose": "Đối chiếu vai trò model và tập background.",
+      "versionScope": "Tài liệu tham chiếu",
+      "retrievedOn": "2026-11-26",
+      "topicIds": [
+        26
+      ],
+      "licenseStatus": "reference_link_only_no_copied_assets",
+      "attribution": "SHAP",
+      "notes": "Đọc sâu tùy chọn."
+    },
+    {
+      "id": "interpret.source2",
+      "publisher": "scikit-learn",
+      "title": "Permutation feature importance",
+      "url": "https://scikit-learn.org/stable/modules/permutation_importance.html",
+      "purpose": "Đối chiếu API và giả định của phương pháp.",
+      "versionScope": "Tài liệu tham chiếu",
+      "retrievedOn": "2026-11-26",
+      "topicIds": [
+        26
+      ],
+      "licenseStatus": "reference_link_only_no_copied_assets",
+      "attribution": "scikit-learn",
+      "notes": "Đọc sâu tùy chọn."
+    }
+  ],
+  "variantSets": [
+    {
+      "id": "interpret.concept.variants",
+      "fixtureRef": "interpret.concept.fixtures",
+      "variants": [
+        {
+          "id": "interpret.concept.a",
+          "context": "Đọc model nói chung.",
+          "solution": "Global nói về nhiều mẫu. Local giải thích score của một hàng với background.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "local",
+              "label": "Biểu đồ cho từng dự đoán",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "SHAP waterfall"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Chỉ biểu đồ mean |SHAP|"
+                }
+              ],
+              "feedback": "Waterfall phân rã riêng một score."
+            },
+            {
+              "kind": "choice",
+              "id": "pdp",
+              "label": "Cách đọc partial dependence",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Tác động nhân quả đã được can thiệp thật"
+                },
+                {
+                  "id": "correct",
+                  "label": "Dự đoán trung bình khi thay giá trị feature"
+                }
+              ],
+              "feedback": "PDP dựng input giả lập qua model."
+            }
+          ]
+        },
+        {
+          "id": "interpret.concept.b",
+          "context": "Đọc tại sao ticket cụ thể được đánh dấu.",
+          "solution": "Global nói về nhiều mẫu. Local giải thích score của một hàng với background.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "local",
+              "label": "Biểu đồ cho từng dự đoán",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Chỉ biểu đồ mean |SHAP|"
+                },
+                {
+                  "id": "correct",
+                  "label": "SHAP waterfall"
+                }
+              ],
+              "feedback": "Waterfall phân rã riêng một score."
+            },
+            {
+              "kind": "choice",
+              "id": "pdp",
+              "label": "Cách đọc partial dependence",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Dự đoán trung bình khi thay giá trị feature"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Tác động nhân quả đã được can thiệp thật"
+                }
+              ],
+              "feedback": "PDP dựng input giả lập qua model."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "interpret.tool.variants",
+      "fixtureRef": "interpret.tool.fixtures",
+      "variants": [
+        {
+          "id": "interpret.tool.a",
+          "context": "Cần đo score giảm sau xáo cột.",
+          "solution": "permutation_importance làm xáo input. SHAP beeswarm xem phân bố và dấu. PartialDependenceDisplay đọc phản ứng trung bình.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "permute",
+              "label": "Đo độ nhạy khi xáo cột validation",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "permutation_importance()"
+                },
+                {
+                  "id": "wrong",
+                  "label": "model.feature_importances_ mặc định"
+                }
+              ],
+              "feedback": "Permutation chạy lại metric sau xáo."
+            },
+            {
+              "kind": "choice",
+              "id": "beeswarm",
+              "label": "Xem phân bố contribution global",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "shap.plots.waterfall() cho mọi hàng đồng thời"
+                },
+                {
+                  "id": "correct",
+                  "label": "shap.plots.beeswarm()"
+                }
+              ],
+              "feedback": "Beeswarm tóm nhiều mẫu."
+            },
+            {
+              "kind": "choice",
+              "id": "coef",
+              "label": "Đọc hệ số của linear estimator",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "model.coef_"
+                },
+                {
+                  "id": "wrong",
+                  "label": "model.feature_importances_"
+                }
+              ],
+              "feedback": "Linear estimator lưu coef_."
+            }
+          ]
+        },
+        {
+          "id": "interpret.tool.b",
+          "context": "Cần xem dấu contribution theo độ lớn feature.",
+          "solution": "permutation_importance làm xáo input. SHAP beeswarm xem phân bố và dấu. PartialDependenceDisplay đọc phản ứng trung bình.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "permute",
+              "label": "Đo độ nhạy khi xáo cột validation",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "model.feature_importances_ mặc định"
+                },
+                {
+                  "id": "correct",
+                  "label": "permutation_importance()"
+                }
+              ],
+              "feedback": "Permutation chạy lại metric sau xáo."
+            },
+            {
+              "kind": "choice",
+              "id": "beeswarm",
+              "label": "Xem phân bố contribution global",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "shap.plots.beeswarm()"
+                },
+                {
+                  "id": "wrong",
+                  "label": "shap.plots.waterfall() cho mọi hàng đồng thời"
+                }
+              ],
+              "feedback": "Beeswarm tóm nhiều mẫu."
+            },
+            {
+              "kind": "choice",
+              "id": "coef",
+              "label": "Đọc hệ số của linear estimator",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "model.feature_importances_"
+                },
+                {
+                  "id": "correct",
+                  "label": "model.coef_"
+                }
+              ],
+              "feedback": "Linear estimator lưu coef_."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "interpret.bug.variants",
+      "fixtureRef": "interpret.bug.fixtures",
+      "variants": [
+        {
+          "id": "interpret.bug.a",
+          "context": "ID đứng đầu impurity importance.",
+          "solution": "Kiểm held-out permutation. Map đặc trưng về nguồn, ghi unit và điều kiện background.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "bias",
+              "label": "Kiểm cột ID có impurity cao",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Kiểm trên holdout rồi đọc quan hệ nghiệp vụ"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Kết luận ID là yếu tố gây outcome"
+                }
+              ],
+              "feedback": "Importance chỉ nói cách model dùng input."
+            },
+            {
+              "kind": "choice",
+              "id": "meaning",
+              "label": "Giải thích cột đã chuẩn hóa",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Gọi contribution là causal lift"
+                },
+                {
+                  "id": "correct",
+                  "label": "Map về cột gốc và ghi đơn vị hoặc mức phân nhóm"
+                }
+              ],
+              "feedback": "Một phép giải thích model không xác nhận nhân quả."
+            }
+          ]
+        },
+        {
+          "id": "interpret.bug.b",
+          "context": "Một cột transformed khó hiểu và có proxy tương quan.",
+          "solution": "Kiểm held-out permutation. Map đặc trưng về nguồn, ghi unit và điều kiện background.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "bias",
+              "label": "Kiểm cột ID có impurity cao",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Kết luận ID là yếu tố gây outcome"
+                },
+                {
+                  "id": "correct",
+                  "label": "Kiểm trên holdout rồi đọc quan hệ nghiệp vụ"
+                }
+              ],
+              "feedback": "Importance chỉ nói cách model dùng input."
+            },
+            {
+              "kind": "choice",
+              "id": "meaning",
+              "label": "Giải thích cột đã chuẩn hóa",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Map về cột gốc và ghi đơn vị hoặc mức phân nhóm"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Gọi contribution là causal lift"
+                }
+              ],
+              "feedback": "Một phép giải thích model không xác nhận nhân quả."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "interpret.practice.variants",
+      "fixtureRef": "interpret.practice.fixtures",
+      "variants": [
+        {
+          "id": "interpret.practice.a",
+          "context": "So score của năm dòng ticket.",
+          "solution": "Kiểm base + tổng attribution bằng score. Đối chiếu giá trị input với background.",
+          "fields": [],
+          "exercise": {
+            "kind": "code",
+            "lab": {
+              "kind": "code",
+              "id": "explain.linear.0",
+              "title": "Giải thích năm dự đoán trên logit scale",
+              "description": "Viết explain_predictions(case). Với mô hình tuyến tính trên thang logit và background masking độc lập, base = intercept + w·mean(background). Mỗi hàng review gồm ba đặc trưng và nhãn. SHAP tuyến tính là w_j×(x_j−mean_j), score = base + tổng SHAP, prediction là 1 khi score ≥0. Trả base, review gồm {shap,score,prediction,correct}, mean_abs_shap theo cột và background_mean. Gói local cho đối chiếu bằng shap.Explainer.",
+              "language": "python",
+              "packages": "standard",
+              "starter": "# Viết lời giải ở đây.\n",
+              "fixtures": [
+                {
+                  "id": "case.0",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"weights\":[1.3,-0.9,1.1],\"intercept\":-0.5,\"background\":[[1,0,2],[2,1,1],[3,0,1],[1,1,4]],\"review\":[[0,0,1,0],[2,0,2,1],[1,1,0,1],[3,0,3,1],[1,1,1,0]]}"
+                    }
+                  ],
+                  "tables": []
+                },
+                {
+                  "id": "case.1",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"weights\":[1.1,-1.2,2.1],\"intercept\":-1,\"background\":[[0,0,2],[4,1,1],[2,0,3],[1,1,2]],\"review\":[[0,0,1,0],[2,0,2,1],[0,1,0,1],[4,0,0,1],[1,1,1,0]]}"
+                    }
+                  ],
+                  "tables": []
+                }
+              ],
+              "contract": {
+                "output": "result",
+                "functions": [
+                  "explain_predictions"
+                ],
+                "vectorized": false
+              }
+            },
+            "expected": [
+              {
+                "base": 3.5250000000000004,
+                "review": [
+                  {
+                    "shap": [
+                      -2.275,
+                      0.45,
+                      -1.1
+                    ],
+                    "score": 0.6000000000000005,
+                    "prediction": 1,
+                    "correct": false
+                  },
+                  {
+                    "shap": [
+                      0.325,
+                      0.45,
+                      0
+                    ],
+                    "score": 4.300000000000001,
+                    "prediction": 1,
+                    "correct": true
+                  },
+                  {
+                    "shap": [
+                      -0.9750000000000001,
+                      -0.45,
+                      -2.2
+                    ],
+                    "score": -0.10000000000000009,
+                    "prediction": 0,
+                    "correct": false
+                  },
+                  {
+                    "shap": [
+                      1.625,
+                      0.45,
+                      1.1
+                    ],
+                    "score": 6.700000000000001,
+                    "prediction": 1,
+                    "correct": true
+                  },
+                  {
+                    "shap": [
+                      -0.9750000000000001,
+                      -0.45,
+                      -1.1
+                    ],
+                    "score": 1,
+                    "prediction": 1,
+                    "correct": false
+                  }
+                ],
+                "mean_abs_shap": [
+                  1.235,
+                  0.45,
+                  1.1
+                ],
+                "background_mean": [
+                  1.75,
+                  0.5,
+                  2
+                ]
+              },
+              {
+                "base": 4.525,
+                "review": [
+                  {
+                    "shap": [
+                      -1.9250000000000003,
+                      0.6,
+                      -2.1
+                    ],
+                    "score": 1.1,
+                    "prediction": 1,
+                    "correct": false
+                  },
+                  {
+                    "shap": [
+                      0.275,
+                      0.6,
+                      0
+                    ],
+                    "score": 5.4,
+                    "prediction": 1,
+                    "correct": true
+                  },
+                  {
+                    "shap": [
+                      -1.9250000000000003,
+                      -0.6,
+                      -4.2
+                    ],
+                    "score": -2.2,
+                    "prediction": 0,
+                    "correct": false
+                  },
+                  {
+                    "shap": [
+                      2.475,
+                      0.6,
+                      -4.2
+                    ],
+                    "score": 3.4000000000000004,
+                    "prediction": 1,
+                    "correct": true
+                  },
+                  {
+                    "shap": [
+                      -0.8250000000000001,
+                      -0.6,
+                      -2.1
+                    ],
+                    "score": 1,
+                    "prediction": 1,
+                    "correct": false
+                  }
+                ],
+                "mean_abs_shap": [
+                  1.485,
+                  0.6,
+                  2.52
+                ],
+                "background_mean": [
+                  1.75,
+                  0.5,
+                  2
+                ]
+              }
+            ],
+            "solution": "import json\nfrom pathlib import Path\nfrom statistics import mean\n\ndef explain_predictions(case):\n    center = [mean(column) for column in zip(*case[\"background\"])]\n    weights = case[\"weights\"]\n    base = case[\"intercept\"] + sum(coef * avg for coef, avg in zip(weights, center))\n    report = []\n    for row in case[\"review\"]:\n        shap = [coef * (value - avg) for coef, value, avg in zip(weights, row[:-1], center)]\n        score = base + sum(shap)\n        prediction = int(score >= 0)\n        report.append({\"shap\": shap, \"score\": score, \"prediction\": prediction,\n                       \"correct\": prediction == row[-1]})\n    contribution = [mean(abs(row[\"shap\"][j]) for row in report) for j in range(len(center))]\n    return {\"base\": base, \"review\": report, \"mean_abs_shap\": contribution, \"background_mean\": center}\n\nresult = explain_predictions(json.loads(Path(\"data.json\").read_text(encoding=\"utf8\")))\n",
+            "tolerance": 1e-8,
+            "feedback": "Đối chiếu đầu ra trên các bộ dữ liệu. Kiểm tên biến hoặc tệp, đơn vị và trường hợp biên."
+          }
+        },
+        {
+          "id": "interpret.practice.b",
+          "context": "So score của năm dòng ở môi trường khác.",
+          "solution": "Kiểm base + tổng attribution bằng score. Đối chiếu giá trị input với background.",
+          "fields": [],
+          "exercise": {
+            "kind": "code",
+            "lab": {
+              "kind": "code",
+              "id": "explain.linear.1",
+              "title": "Giải thích năm dự đoán trên logit scale",
+              "description": "Viết explain_predictions(case). Với mô hình tuyến tính trên thang logit và background masking độc lập, base = intercept + w·mean(background). Mỗi hàng review gồm ba đặc trưng và nhãn. SHAP tuyến tính là w_j×(x_j−mean_j), score = base + tổng SHAP, prediction là 1 khi score ≥0. Trả base, review gồm {shap,score,prediction,correct}, mean_abs_shap theo cột và background_mean. Gói local cho đối chiếu bằng shap.Explainer.",
+              "language": "python",
+              "packages": "standard",
+              "starter": "# Viết lời giải ở đây.\n",
+              "fixtures": [
+                {
+                  "id": "case.0",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"weights\":[0.7,-1.4,0.9],\"intercept\":-2,\"background\":[[1,0,1],[2,1,3],[3,0,2],[1,1,2]],\"review\":[[1,0,0,0],[2,0,2,1],[2,1,0,1],[3,0,3,1],[1,1,1,0]]}"
+                    }
+                  ],
+                  "tables": []
+                },
+                {
+                  "id": "case.1",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"weights\":[1.1,-1.2,2.1],\"intercept\":-1,\"background\":[[0,0,2],[4,1,1],[2,0,3],[1,1,2]],\"review\":[[0,0,1,0],[2,0,2,1],[0,1,0,1],[4,0,0,1],[1,1,1,0]]}"
+                    }
+                  ],
+                  "tables": []
+                }
+              ],
+              "contract": {
+                "output": "result",
+                "functions": [
+                  "explain_predictions"
+                ],
+                "vectorized": false
+              }
+            },
+            "expected": [
+              {
+                "base": 0.3250000000000002,
+                "review": [
+                  {
+                    "shap": [
+                      -0.5249999999999999,
+                      0.7,
+                      -1.8
+                    ],
+                    "score": -1.2999999999999998,
+                    "prediction": 0,
+                    "correct": true
+                  },
+                  {
+                    "shap": [
+                      0.175,
+                      0.7,
+                      0
+                    ],
+                    "score": 1.2000000000000002,
+                    "prediction": 1,
+                    "correct": true
+                  },
+                  {
+                    "shap": [
+                      0.175,
+                      -0.7,
+                      -1.8
+                    ],
+                    "score": -2,
+                    "prediction": 0,
+                    "correct": false
+                  },
+                  {
+                    "shap": [
+                      0.875,
+                      0.7,
+                      0.9
+                    ],
+                    "score": 2.8000000000000003,
+                    "prediction": 1,
+                    "correct": true
+                  },
+                  {
+                    "shap": [
+                      -0.5249999999999999,
+                      -0.7,
+                      -0.9
+                    ],
+                    "score": -1.7999999999999998,
+                    "prediction": 0,
+                    "correct": true
+                  }
+                ],
+                "mean_abs_shap": [
+                  0.45499999999999996,
+                  0.7,
+                  1.08
+                ],
+                "background_mean": [
+                  1.75,
+                  0.5,
+                  2
+                ]
+              },
+              {
+                "base": 4.525,
+                "review": [
+                  {
+                    "shap": [
+                      -1.9250000000000003,
+                      0.6,
+                      -2.1
+                    ],
+                    "score": 1.1,
+                    "prediction": 1,
+                    "correct": false
+                  },
+                  {
+                    "shap": [
+                      0.275,
+                      0.6,
+                      0
+                    ],
+                    "score": 5.4,
+                    "prediction": 1,
+                    "correct": true
+                  },
+                  {
+                    "shap": [
+                      -1.9250000000000003,
+                      -0.6,
+                      -4.2
+                    ],
+                    "score": -2.2,
+                    "prediction": 0,
+                    "correct": false
+                  },
+                  {
+                    "shap": [
+                      2.475,
+                      0.6,
+                      -4.2
+                    ],
+                    "score": 3.4000000000000004,
+                    "prediction": 1,
+                    "correct": true
+                  },
+                  {
+                    "shap": [
+                      -0.8250000000000001,
+                      -0.6,
+                      -2.1
+                    ],
+                    "score": 1,
+                    "prediction": 1,
+                    "correct": false
+                  }
+                ],
+                "mean_abs_shap": [
+                  1.485,
+                  0.6,
+                  2.52
+                ],
+                "background_mean": [
+                  1.75,
+                  0.5,
+                  2
+                ]
+              }
+            ],
+            "solution": "import json\nfrom pathlib import Path\nfrom statistics import mean\n\ndef explain_predictions(case):\n    center = [mean(column) for column in zip(*case[\"background\"])]\n    weights = case[\"weights\"]\n    base = case[\"intercept\"] + sum(coef * avg for coef, avg in zip(weights, center))\n    report = []\n    for row in case[\"review\"]:\n        shap = [coef * (value - avg) for coef, value, avg in zip(weights, row[:-1], center)]\n        score = base + sum(shap)\n        prediction = int(score >= 0)\n        report.append({\"shap\": shap, \"score\": score, \"prediction\": prediction,\n                       \"correct\": prediction == row[-1]})\n    contribution = [mean(abs(row[\"shap\"][j]) for row in report) for j in range(len(center))]\n    return {\"base\": base, \"review\": report, \"mean_abs_shap\": contribution, \"background_mean\": center}\n\nresult = explain_predictions(json.loads(Path(\"data.json\").read_text(encoding=\"utf8\")))\n",
+            "tolerance": 1e-8,
+            "feedback": "Đối chiếu đầu ra trên các bộ dữ liệu. Kiểm tên biến hoặc tệp, đơn vị và trường hợp biên."
+          }
+        }
+      ]
+    }
+  ],
+  "integrity": {
+    "sha256": "eedc86c23ce54f2b70b3944b4cdf238afc9430a21a8eb10a1fb30c07dea85606",
+    "sizeBytes": 16134
+  }
+}

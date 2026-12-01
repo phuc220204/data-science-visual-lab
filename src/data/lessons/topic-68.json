@@ -1,0 +1,1265 @@
+{
+  "lesson": {
+    "schemaVersion": 1,
+    "id": "topic.68",
+    "topicId": 68,
+    "scope": "topic",
+    "status": "review",
+    "revision": 1,
+    "title": "Data Warehouse và Data Modeling",
+    "objectives": [
+      {
+        "id": "warehouse.concept",
+        "text": "Phân biệt OLTP/OLAP và schema phân tích."
+      },
+      {
+        "id": "warehouse.tool",
+        "text": "Chọn khóa join và cách đếm đúng."
+      },
+      {
+        "id": "warehouse.bug",
+        "text": "Rà grain, uniqueness và measure."
+      },
+      {
+        "id": "warehouse.practice",
+        "text": "Tổng theo month/category từ fact item và dimension unique."
+      }
+    ],
+    "sourceRefs": [
+      {
+        "section": "objective",
+        "itemIndex": 0
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 0
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 1
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 2
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 3
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 4
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 5
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 6
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 0
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 0
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 0
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 1
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 2
+      },
+      {
+        "section": "doneCriteria",
+        "itemIndex": 0
+      }
+    ],
+    "sources": [
+      "warehouse.source1"
+    ],
+    "game": {
+      "type": "CODE_REFACTOR_LAB",
+      "language": "sql",
+      "mode": "runtime",
+      "starterRef": "warehouse.keys.0",
+      "allowedCommandIds": [
+        "run",
+        "submit"
+      ]
+    },
+    "challenges": [
+      {
+        "id": "warehouse.concept",
+        "pillar": "essence",
+        "required": true,
+        "prompt": "Đọc fact, dimension và grain",
+        "variantSetId": "warehouse.concept.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "warehouse.concept.fixtures"
+        },
+        "hints": [
+          "Đọc tình huống.",
+          "Xác định điều cần kiểm.",
+          "Đối chiếu với ví dụ trong Khám phá."
+        ]
+      },
+      {
+        "id": "warehouse.tool",
+        "pillar": "tooling",
+        "required": true,
+        "prompt": "Ghép khóa, DDL và aggregate",
+        "variantSetId": "warehouse.tool.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "warehouse.tool.fixtures"
+        },
+        "hints": [
+          "Đọc tình huống.",
+          "Xác định điều cần kiểm.",
+          "Đối chiếu với ví dụ trong Khám phá."
+        ]
+      },
+      {
+        "id": "warehouse.bug",
+        "pillar": "pitfall",
+        "required": true,
+        "prompt": "Tìm nguyên nhân nhân số dòng fact",
+        "variantSetId": "warehouse.bug.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "warehouse.bug.fixtures"
+        },
+        "hints": [
+          "Đọc tình huống.",
+          "Xác định điều cần kiểm.",
+          "Đối chiếu với ví dụ trong Khám phá."
+        ]
+      },
+      {
+        "id": "warehouse.practice",
+        "pillar": "practice",
+        "required": true,
+        "prompt": "Chạy query star schema để kiểm tổng",
+        "variantSetId": "warehouse.practice.variants",
+        "validator": {
+          "id": "runtime.code",
+          "version": 1,
+          "fixtureRef": "warehouse.practice.fixtures"
+        },
+        "hints": [
+          "Đọc tên cột và hợp đồng đầu ra.",
+          "Chạy thử với fixture đang mở.",
+          "Kiểm trường hợp biên trước khi nộp."
+        ]
+      }
+    ],
+    "coverage": [
+      {
+        "section": "objective",
+        "itemIndex": 0,
+        "competencyId": "warehouse.practice",
+        "challengeIds": [
+          "warehouse.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 0,
+        "competencyId": "warehouse.concept",
+        "challengeIds": [
+          "warehouse.concept"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 1,
+        "competencyId": "warehouse.concept",
+        "challengeIds": [
+          "warehouse.concept"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 2,
+        "competencyId": "warehouse.concept",
+        "challengeIds": [
+          "warehouse.concept",
+          "warehouse.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 3,
+        "competencyId": "warehouse.concept",
+        "challengeIds": [
+          "warehouse.concept"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 4,
+        "competencyId": "warehouse.concept",
+        "challengeIds": [
+          "warehouse.concept",
+          "warehouse.bug",
+          "warehouse.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 5,
+        "competencyId": "warehouse.tool",
+        "challengeIds": [
+          "warehouse.tool",
+          "warehouse.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 6,
+        "competencyId": "warehouse.tool",
+        "challengeIds": [
+          "warehouse.tool",
+          "warehouse.bug"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 0,
+        "competencyId": "warehouse.tool",
+        "challengeIds": [
+          "warehouse.tool",
+          "warehouse.practice"
+        ]
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 0,
+        "competencyId": "warehouse.practice",
+        "challengeIds": [
+          "warehouse.practice"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 0,
+        "competencyId": "warehouse.concept",
+        "challengeIds": [
+          "warehouse.concept",
+          "warehouse.bug"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 1,
+        "competencyId": "warehouse.bug",
+        "challengeIds": [
+          "warehouse.bug",
+          "warehouse.practice"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 2,
+        "competencyId": "warehouse.bug",
+        "challengeIds": [
+          "warehouse.bug",
+          "warehouse.practice"
+        ]
+      },
+      {
+        "section": "doneCriteria",
+        "itemIndex": 0,
+        "competencyId": "warehouse.practice",
+        "challengeIds": [
+          "warehouse.practice"
+        ]
+      }
+    ],
+    "passPolicy": {
+      "requiredPillars": [
+        "essence",
+        "tooling",
+        "pitfall",
+        "practice"
+      ]
+    }
+  },
+  "labs": [
+    {
+      "kind": "decision",
+      "id": "warehouse.keys.0",
+      "title": "Thiết kế star schema theo grain",
+      "description": "Mỗi giỏ có nhiều dòng sản phẩm. Chọn grain và khóa để tổng tiền đóng góp đúng một lần.",
+      "stages": [
+        {
+          "id": "grain",
+          "label": "Fact order item",
+          "options": [
+            {
+              "id": "a",
+              "label": "Một dòng cho mỗi order_item_id",
+              "note": "Measure quantity và unit_price cùng grain."
+            },
+            {
+              "id": "b",
+              "label": "Ghép dòng tổng đơn và item trong cùng fact",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "keys",
+          "label": "Dimension product",
+          "options": [
+            {
+              "id": "a",
+              "label": "Join tên category có trùng",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "b",
+              "label": "Unique trên surrogate key, fact giữ foreign key",
+              "note": "Join dimension phải nhiều về một."
+            }
+          ]
+        },
+        {
+          "id": "history",
+          "label": "Giá trị dimension đổi theo thời gian",
+          "options": [
+            {
+              "id": "a",
+              "label": "SCD2 tạo record theo version và map fact sang version đúng",
+              "note": "Version phải chọn theo as-of hoặc surrogate key."
+            },
+            {
+              "id": "b",
+              "label": "Lấy mọi version với natural key duy nhất",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "kind": "table",
+        "columns": [
+          "Bảng",
+          "Grain",
+          "Khóa"
+        ],
+        "rows": [
+          [
+            "fact_order_items",
+            "mỗi dòng sản phẩm trong đơn",
+            "order_item_id"
+          ],
+          [
+            "dim_product",
+            "mỗi version sản phẩm",
+            "product_key"
+          ],
+          [
+            "dim_store",
+            "mỗi thực thể",
+            "date_key hoặc store_key"
+          ]
+        ]
+      },
+      "exportTitle": "Thiết kế star schema"
+    },
+    {
+      "kind": "decision",
+      "id": "warehouse.keys.1",
+      "title": "Thiết kế star schema theo grain",
+      "description": "Mỗi giỏ có nhiều dòng sản phẩm. Chọn grain và khóa để tổng tiền đóng góp đúng một lần.",
+      "stages": [
+        {
+          "id": "grain",
+          "label": "Fact order item",
+          "options": [
+            {
+              "id": "a",
+              "label": "Một dòng cho mỗi order_item_id",
+              "note": "Measure quantity và unit_price cùng grain."
+            },
+            {
+              "id": "b",
+              "label": "Ghép dòng tổng đơn và item trong cùng fact",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "keys",
+          "label": "Dimension product",
+          "options": [
+            {
+              "id": "a",
+              "label": "Join tên category có trùng",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "b",
+              "label": "Unique trên surrogate key, fact giữ foreign key",
+              "note": "Join dimension phải nhiều về một."
+            }
+          ]
+        },
+        {
+          "id": "history",
+          "label": "Giá trị dimension đổi theo thời gian",
+          "options": [
+            {
+              "id": "a",
+              "label": "SCD2 tạo record theo version và map fact sang version đúng",
+              "note": "Version phải chọn theo as-of hoặc surrogate key."
+            },
+            {
+              "id": "b",
+              "label": "Lấy mọi version với natural key duy nhất",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "kind": "table",
+        "columns": [
+          "Bảng",
+          "Grain",
+          "Khóa"
+        ],
+        "rows": [
+          [
+            "fact_order_items",
+            "mỗi dòng sản phẩm trong đơn",
+            "order_item_id"
+          ],
+          [
+            "dim_product",
+            "mỗi version sản phẩm",
+            "product_key"
+          ],
+          [
+            "dim_date",
+            "mỗi thực thể",
+            "date_key hoặc store_key"
+          ]
+        ]
+      },
+      "exportTitle": "Thiết kế star schema"
+    }
+  ],
+  "guide": {
+    "intro": "Kho phân tích cần grain và khóa rõ trước khi viết aggregate. Thiết kế fact item và dimension, rồi đối chiếu tổng trên SQLite.",
+    "next": "Lắp schema, sau đó chạy tổng tiền trên hai fact có đơn nhiều dòng.",
+    "methods": [
+      {
+        "label": "Từ giao dịch sang phân tích",
+        "description": "OLTP ưu tiên thao tác giao dịch ngắn và consistency. OLAP phục vụ aggregate. Warehouse tích hợp dữ liệu phân tích, mart phục vụ một chủ đề, lake có thể giữ dữ liệu thô/nhiều định dạng."
+      },
+      {
+        "label": "Fact, dimension và grain",
+        "description": "Fact chứa phép đo ở grain cố định. Dimension mô tả ngữ cảnh. Star join trực tiếp từ fact tới dimension, snowflake tách thêm cấp chuẩn hóa. Khóa thay thế giúp ghi version và phân biệt với natural key."
+      },
+      {
+        "label": "Giữ lịch sử đúng",
+        "description": "SCD1 ghi đè thuộc tính, SCD2 tạo phiên bản. Dùng foreign key của version tương ứng hoặc điều kiện thời gian. Kiểm dimension unique trước join và chỉ cộng measure đúng grain."
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "warehouse.source1",
+      "publisher": "SQLite",
+      "title": "Foreign Key Support",
+      "url": "https://www.sqlite.org/foreignkeys.html",
+      "purpose": "Đối chiếu child key và điều kiện unique của parent key.",
+      "versionScope": "Tài liệu tham chiếu",
+      "retrievedOn": "2026-11-26",
+      "topicIds": [
+        68
+      ],
+      "licenseStatus": "reference_link_only_no_copied_assets",
+      "attribution": "SQLite",
+      "notes": "Đọc sâu tùy chọn."
+    }
+  ],
+  "variantSets": [
+    {
+      "id": "warehouse.concept.variants",
+      "fixtureRef": "warehouse.concept.fixtures",
+      "variants": [
+        {
+          "id": "warehouse.concept.a",
+          "context": "Báo cáo doanh thu theo sản phẩm.",
+          "solution": "Fact giữ grain item. Kho OLAP phục vụ tổng hợp.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "grain",
+              "label": "Grain để tổng quantity theo product",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Một order item"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Một order tổng có nhiều category"
+                }
+              ],
+              "feedback": "Measure quantity gắn với dòng hàng."
+            },
+            {
+              "kind": "choice",
+              "id": "olap",
+              "label": "Phân tích tổng hợp nhiều kỳ",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Bảng checkout giao dịch ưu tiên writer"
+                },
+                {
+                  "id": "correct",
+                  "label": "OLAP data warehouse/mart"
+                }
+              ],
+              "feedback": "OLAP phục vụ phép đo và nhóm."
+            }
+          ]
+        },
+        {
+          "id": "warehouse.concept.b",
+          "context": "Hệ thống checkout nhận nhiều thay đổi ngắn.",
+          "solution": "Fact giữ grain item. Kho OLAP phục vụ tổng hợp.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "grain",
+              "label": "Grain để tổng quantity theo product",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Một order tổng có nhiều category"
+                },
+                {
+                  "id": "correct",
+                  "label": "Một order item"
+                }
+              ],
+              "feedback": "Measure quantity gắn với dòng hàng."
+            },
+            {
+              "kind": "choice",
+              "id": "olap",
+              "label": "Phân tích tổng hợp nhiều kỳ",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "OLAP data warehouse/mart"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Bảng checkout giao dịch ưu tiên writer"
+                }
+              ],
+              "feedback": "OLAP phục vụ phép đo và nhóm."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "warehouse.tool.variants",
+      "fixtureRef": "warehouse.tool.fixtures",
+      "variants": [
+        {
+          "id": "warehouse.tool.a",
+          "context": "Order có hai dòng cùng category.",
+          "solution": "COUNT DISTINCT theo order. Join version theo surrogate key.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "count",
+              "label": "Số đơn đóng góp trong mỗi nhóm",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "COUNT(DISTINCT order_id)"
+                },
+                {
+                  "id": "wrong",
+                  "label": "COUNT(*) trong fact item"
+                }
+              ],
+              "feedback": "Nhiều item có thể thuộc cùng đơn."
+            },
+            {
+              "kind": "choice",
+              "id": "surrogate",
+              "label": "Khóa dimension có version",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Join tên sản phẩm bất kỳ"
+                },
+                {
+                  "id": "correct",
+                  "label": "Surrogate key tương ứng version"
+                }
+              ],
+              "feedback": "Key version giúp tránh fan-out."
+            }
+          ]
+        },
+        {
+          "id": "warehouse.tool.b",
+          "context": "Dimension có hai phiên bản cùng natural key.",
+          "solution": "COUNT DISTINCT theo order. Join version theo surrogate key.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "count",
+              "label": "Số đơn đóng góp trong mỗi nhóm",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "COUNT(*) trong fact item"
+                },
+                {
+                  "id": "correct",
+                  "label": "COUNT(DISTINCT order_id)"
+                }
+              ],
+              "feedback": "Nhiều item có thể thuộc cùng đơn."
+            },
+            {
+              "kind": "choice",
+              "id": "surrogate",
+              "label": "Khóa dimension có version",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Surrogate key tương ứng version"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Join tên sản phẩm bất kỳ"
+                }
+              ],
+              "feedback": "Key version giúp tránh fan-out."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "warehouse.bug.variants",
+      "fixtureRef": "warehouse.bug.fixtures",
+      "variants": [
+        {
+          "id": "warehouse.bug.a",
+          "context": "Join dimension có key lặp.",
+          "solution": "Khóa dimension unique theo join, tách grain và kiểm số dòng.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "fanout",
+              "label": "Join làm fact item tăng ngoài dự kiến",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Kiểm duplicate trên key dimension và điều kiện join"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Chia tổng đôi cho mọi batch"
+                }
+              ],
+              "feedback": "Hệ số nhân có thể thay đổi."
+            },
+            {
+              "kind": "choice",
+              "id": "grain",
+              "label": "Hai loại row tổng và detail",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Cộng cả hai"
+                },
+                {
+                  "id": "correct",
+                  "label": "Lưu ở fact khác hoặc aggregate từ cùng grain"
+                }
+              ],
+              "feedback": "Mixed grain gây double-count."
+            }
+          ]
+        },
+        {
+          "id": "warehouse.bug.b",
+          "context": "Fact giữ đồng thời dòng tổng đơn và item.",
+          "solution": "Khóa dimension unique theo join, tách grain và kiểm số dòng.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "fanout",
+              "label": "Join làm fact item tăng ngoài dự kiến",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Chia tổng đôi cho mọi batch"
+                },
+                {
+                  "id": "correct",
+                  "label": "Kiểm duplicate trên key dimension và điều kiện join"
+                }
+              ],
+              "feedback": "Hệ số nhân có thể thay đổi."
+            },
+            {
+              "kind": "choice",
+              "id": "grain",
+              "label": "Hai loại row tổng và detail",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Lưu ở fact khác hoặc aggregate từ cùng grain"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Cộng cả hai"
+                }
+              ],
+              "feedback": "Mixed grain gây double-count."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "warehouse.practice.variants",
+      "fixtureRef": "warehouse.practice.fixtures",
+      "variants": [
+        {
+          "id": "warehouse.practice.a",
+          "context": "Tổng cho hai tháng theo category.",
+          "solution": "Giữ một dòng mỗi item, đếm DISTINCT cho số đơn và kiểm sum.",
+          "fields": [],
+          "exercise": {
+            "kind": "code",
+            "lab": {
+              "kind": "code",
+              "id": "warehouse.star.0",
+              "title": "Tổng hợp fact đúng grain",
+              "description": "Mỗi dòng fact_order_items là một order item, item unique. dim_product unique theo product và dim_order_date unique theo order_id. Trả month,category,số order_id phân biệt trong nhóm,số order item,tổng quantity×unit_price. Xếp month rồi category. Số order giữa category không cộng lại thành tổng order.",
+              "language": "sql",
+              "starter": "-- Viết một truy vấn SELECT hoặc WITH.\n",
+              "fixtures": [
+                {
+                  "id": "case.0",
+                  "files": [],
+                  "tables": [
+                    {
+                      "name": "fact_order_items",
+                      "columns": [
+                        {
+                          "name": "item",
+                          "type": "INTEGER"
+                        },
+                        {
+                          "name": "order_id",
+                          "type": "TEXT"
+                        },
+                        {
+                          "name": "product",
+                          "type": "INTEGER"
+                        },
+                        {
+                          "name": "quantity",
+                          "type": "INTEGER"
+                        },
+                        {
+                          "name": "unit_price",
+                          "type": "INTEGER"
+                        }
+                      ],
+                      "rows": [
+                        [
+                          1,
+                          "o1",
+                          1,
+                          2,
+                          30
+                        ],
+                        [
+                          2,
+                          "o1",
+                          2,
+                          1,
+                          20
+                        ],
+                        [
+                          3,
+                          "o2",
+                          1,
+                          1,
+                          30
+                        ]
+                      ]
+                    },
+                    {
+                      "name": "dim_product",
+                      "columns": [
+                        {
+                          "name": "product",
+                          "type": "INTEGER"
+                        },
+                        {
+                          "name": "category",
+                          "type": "TEXT"
+                        }
+                      ],
+                      "rows": [
+                        [
+                          1,
+                          "tools"
+                        ],
+                        [
+                          2,
+                          "paper"
+                        ]
+                      ]
+                    },
+                    {
+                      "name": "dim_order_date",
+                      "columns": [
+                        {
+                          "name": "order_id",
+                          "type": "TEXT"
+                        },
+                        {
+                          "name": "month",
+                          "type": "TEXT"
+                        }
+                      ],
+                      "rows": [
+                        [
+                          "o1",
+                          "2026-01"
+                        ],
+                        [
+                          "o2",
+                          "2026-02"
+                        ]
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "case.1",
+                  "files": [],
+                  "tables": [
+                    {
+                      "name": "fact_order_items",
+                      "columns": [
+                        {
+                          "name": "item",
+                          "type": "INTEGER"
+                        },
+                        {
+                          "name": "order_id",
+                          "type": "TEXT"
+                        },
+                        {
+                          "name": "product",
+                          "type": "INTEGER"
+                        },
+                        {
+                          "name": "quantity",
+                          "type": "INTEGER"
+                        },
+                        {
+                          "name": "unit_price",
+                          "type": "INTEGER"
+                        }
+                      ],
+                      "rows": [
+                        [
+                          1,
+                          "p",
+                          6,
+                          2,
+                          10
+                        ]
+                      ]
+                    },
+                    {
+                      "name": "dim_product",
+                      "columns": [
+                        {
+                          "name": "product",
+                          "type": "INTEGER"
+                        },
+                        {
+                          "name": "category",
+                          "type": "TEXT"
+                        }
+                      ],
+                      "rows": [
+                        [
+                          6,
+                          "dry"
+                        ]
+                      ]
+                    },
+                    {
+                      "name": "dim_order_date",
+                      "columns": [
+                        {
+                          "name": "order_id",
+                          "type": "TEXT"
+                        },
+                        {
+                          "name": "month",
+                          "type": "TEXT"
+                        }
+                      ],
+                      "rows": [
+                        [
+                          "p",
+                          "2026-01"
+                        ]
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "contract": {
+                "withWindow": false,
+                "ordered": true
+              }
+            },
+            "expected": [
+              [
+                [
+                  "2026-01",
+                  "paper",
+                  1,
+                  1,
+                  20
+                ],
+                [
+                  "2026-01",
+                  "tools",
+                  1,
+                  1,
+                  60
+                ],
+                [
+                  "2026-02",
+                  "tools",
+                  1,
+                  1,
+                  30
+                ]
+              ],
+              [
+                [
+                  "2026-01",
+                  "dry",
+                  1,
+                  1,
+                  20
+                ]
+              ]
+            ],
+            "solution": "SELECT d.month, p.category, COUNT(DISTINCT f.order_id) AS order_count,\n        COUNT(*) AS item_count, SUM(f.quantity*f.unit_price) AS revenue\n FROM fact_order_items f JOIN dim_product p ON f.product=p.product\n JOIN dim_order_date d ON d.order_id=f.order_id\n GROUP BY d.month,p.category ORDER BY d.month,p.category",
+            "tolerance": 1e-8,
+            "feedback": "Kiểm grain, cột và thứ tự yêu cầu. Thử trên dữ liệu có tháng trống, khóa trùng hoặc NULL."
+          }
+        },
+        {
+          "id": "warehouse.practice.b",
+          "context": "Tổng khi nhiều item cùng product trong một đơn.",
+          "solution": "Giữ một dòng mỗi item, đếm DISTINCT cho số đơn và kiểm sum.",
+          "fields": [],
+          "exercise": {
+            "kind": "code",
+            "lab": {
+              "kind": "code",
+              "id": "warehouse.star.1",
+              "title": "Tổng hợp fact đúng grain",
+              "description": "Mỗi dòng fact_order_items là một order item, item unique. dim_product unique theo product và dim_order_date unique theo order_id. Trả month,category,số order_id phân biệt trong nhóm,số order item,tổng quantity×unit_price. Xếp month rồi category. Số order giữa category không cộng lại thành tổng order.",
+              "language": "sql",
+              "starter": "-- Viết một truy vấn SELECT hoặc WITH.\n",
+              "fixtures": [
+                {
+                  "id": "case.0",
+                  "files": [],
+                  "tables": [
+                    {
+                      "name": "fact_order_items",
+                      "columns": [
+                        {
+                          "name": "item",
+                          "type": "INTEGER"
+                        },
+                        {
+                          "name": "order_id",
+                          "type": "TEXT"
+                        },
+                        {
+                          "name": "product",
+                          "type": "INTEGER"
+                        },
+                        {
+                          "name": "quantity",
+                          "type": "INTEGER"
+                        },
+                        {
+                          "name": "unit_price",
+                          "type": "INTEGER"
+                        }
+                      ],
+                      "rows": [
+                        [
+                          1,
+                          "a1",
+                          3,
+                          2,
+                          15
+                        ],
+                        [
+                          2,
+                          "a1",
+                          3,
+                          1,
+                          15
+                        ],
+                        [
+                          3,
+                          "a2",
+                          4,
+                          4,
+                          12
+                        ],
+                        [
+                          4,
+                          "a3",
+                          3,
+                          1,
+                          15
+                        ]
+                      ]
+                    },
+                    {
+                      "name": "dim_product",
+                      "columns": [
+                        {
+                          "name": "product",
+                          "type": "INTEGER"
+                        },
+                        {
+                          "name": "category",
+                          "type": "TEXT"
+                        }
+                      ],
+                      "rows": [
+                        [
+                          3,
+                          "home"
+                        ],
+                        [
+                          4,
+                          "fruit"
+                        ]
+                      ]
+                    },
+                    {
+                      "name": "dim_order_date",
+                      "columns": [
+                        {
+                          "name": "order_id",
+                          "type": "TEXT"
+                        },
+                        {
+                          "name": "month",
+                          "type": "TEXT"
+                        }
+                      ],
+                      "rows": [
+                        [
+                          "a1",
+                          "2026-03"
+                        ],
+                        [
+                          "a2",
+                          "2026-03"
+                        ],
+                        [
+                          "a3",
+                          "2026-04"
+                        ]
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "case.1",
+                  "files": [],
+                  "tables": [
+                    {
+                      "name": "fact_order_items",
+                      "columns": [
+                        {
+                          "name": "item",
+                          "type": "INTEGER"
+                        },
+                        {
+                          "name": "order_id",
+                          "type": "TEXT"
+                        },
+                        {
+                          "name": "product",
+                          "type": "INTEGER"
+                        },
+                        {
+                          "name": "quantity",
+                          "type": "INTEGER"
+                        },
+                        {
+                          "name": "unit_price",
+                          "type": "INTEGER"
+                        }
+                      ],
+                      "rows": [
+                        [
+                          1,
+                          "p",
+                          6,
+                          2,
+                          10
+                        ]
+                      ]
+                    },
+                    {
+                      "name": "dim_product",
+                      "columns": [
+                        {
+                          "name": "product",
+                          "type": "INTEGER"
+                        },
+                        {
+                          "name": "category",
+                          "type": "TEXT"
+                        }
+                      ],
+                      "rows": [
+                        [
+                          6,
+                          "dry"
+                        ]
+                      ]
+                    },
+                    {
+                      "name": "dim_order_date",
+                      "columns": [
+                        {
+                          "name": "order_id",
+                          "type": "TEXT"
+                        },
+                        {
+                          "name": "month",
+                          "type": "TEXT"
+                        }
+                      ],
+                      "rows": [
+                        [
+                          "p",
+                          "2026-01"
+                        ]
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "contract": {
+                "withWindow": false,
+                "ordered": true
+              }
+            },
+            "expected": [
+              [
+                [
+                  "2026-03",
+                  "fruit",
+                  1,
+                  1,
+                  48
+                ],
+                [
+                  "2026-03",
+                  "home",
+                  1,
+                  2,
+                  45
+                ],
+                [
+                  "2026-04",
+                  "home",
+                  1,
+                  1,
+                  15
+                ]
+              ],
+              [
+                [
+                  "2026-01",
+                  "dry",
+                  1,
+                  1,
+                  20
+                ]
+              ]
+            ],
+            "solution": "SELECT d.month, p.category, COUNT(DISTINCT f.order_id) AS order_count,\n        COUNT(*) AS item_count, SUM(f.quantity*f.unit_price) AS revenue\n FROM fact_order_items f JOIN dim_product p ON f.product=p.product\n JOIN dim_order_date d ON d.order_id=f.order_id\n GROUP BY d.month,p.category ORDER BY d.month,p.category",
+            "tolerance": 1e-8,
+            "feedback": "Kiểm grain, cột và thứ tự yêu cầu. Thử trên dữ liệu có tháng trống, khóa trùng hoặc NULL."
+          }
+        }
+      ]
+    }
+  ],
+  "integrity": {
+    "sha256": "6a516ef28d89191738a3afd7d82d342e99a8f7357fb0e02ee69a2fbb00513bd8",
+    "sizeBytes": 13019
+  }
+}

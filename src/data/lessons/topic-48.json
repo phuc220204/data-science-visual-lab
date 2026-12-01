@@ -1,0 +1,897 @@
+{
+  "lesson": {
+    "schemaVersion": 1,
+    "id": "topic.48",
+    "topicId": 48,
+    "scope": "topic",
+    "status": "review",
+    "revision": 1,
+    "title": "Monte Carlo và Simulation",
+    "objectives": [
+      {
+        "id": "mc-simulation.concept",
+        "text": "Chọn nguồn ngẫu nhiên phù hợp."
+      },
+      {
+        "id": "mc-simulation.tool",
+        "text": "Ghi seed và mốc đuôi."
+      },
+      {
+        "id": "mc-simulation.bug",
+        "text": "Nêu uncertainty do model lẫn mô phỏng."
+      },
+      {
+        "id": "mc-simulation.practice",
+        "text": "Đo 10.000 profit scenarios và median bootstrap."
+      }
+    ],
+    "sourceRefs": [
+      {
+        "section": "objective",
+        "itemIndex": 0
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 0
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 1
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 2
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 3
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 4
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 5
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 0
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 1
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 2
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 0
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 1
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 0
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 1
+      },
+      {
+        "section": "doneCriteria",
+        "itemIndex": 0
+      }
+    ],
+    "sources": [
+      "mc-simulation.source1"
+    ],
+    "game": {
+      "type": "CODE_REFACTOR_LAB",
+      "language": "python",
+      "mode": "runtime",
+      "starterRef": "simulation.sensitivity.0",
+      "allowedCommandIds": [
+        "run",
+        "submit"
+      ]
+    },
+    "challenges": [
+      {
+        "id": "mc-simulation.concept",
+        "pillar": "essence",
+        "required": true,
+        "prompt": "Phân biệt simulation và bootstrap",
+        "variantSetId": "mc-simulation.concept.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "mc-simulation.concept.fixtures"
+        },
+        "hints": [
+          "Đọc tình huống.",
+          "Xác định điều cần kiểm.",
+          "Đối chiếu với ví dụ trong Khám phá."
+        ]
+      },
+      {
+        "id": "mc-simulation.tool",
+        "pillar": "tooling",
+        "required": true,
+        "prompt": "Chọn default_rng và percentile",
+        "variantSetId": "mc-simulation.tool.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "mc-simulation.tool.fixtures"
+        },
+        "hints": [
+          "Đọc tình huống.",
+          "Xác định điều cần kiểm.",
+          "Đối chiếu với ví dụ trong Khám phá."
+        ]
+      },
+      {
+        "id": "mc-simulation.bug",
+        "pillar": "pitfall",
+        "required": true,
+        "prompt": "Rà giả định và số lẻ khi kết quả dao động",
+        "variantSetId": "mc-simulation.bug.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "mc-simulation.bug.fixtures"
+        },
+        "hints": [
+          "Đọc tình huống.",
+          "Xác định điều cần kiểm.",
+          "Đối chiếu với ví dụ trong Khám phá."
+        ]
+      },
+      {
+        "id": "mc-simulation.practice",
+        "pillar": "practice",
+        "required": true,
+        "prompt": "Báo rủi ro mô phỏng và bootstrap CI",
+        "variantSetId": "mc-simulation.practice.variants",
+        "validator": {
+          "id": "runtime.code",
+          "version": 1,
+          "fixtureRef": "mc-simulation.practice.fixtures"
+        },
+        "hints": [
+          "Đọc tên cột và hợp đồng đầu ra.",
+          "Chạy thử với fixture đang mở.",
+          "Kiểm trường hợp biên trước khi nộp."
+        ]
+      }
+    ],
+    "coverage": [
+      {
+        "section": "objective",
+        "itemIndex": 0,
+        "competencyId": "mc-simulation.practice",
+        "challengeIds": [
+          "mc-simulation.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 0,
+        "competencyId": "mc-simulation.concept",
+        "challengeIds": [
+          "mc-simulation.concept",
+          "mc-simulation.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 1,
+        "competencyId": "mc-simulation.concept",
+        "challengeIds": [
+          "mc-simulation.concept",
+          "mc-simulation.bug"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 2,
+        "competencyId": "mc-simulation.concept",
+        "challengeIds": [
+          "mc-simulation.concept",
+          "mc-simulation.tool",
+          "mc-simulation.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 3,
+        "competencyId": "mc-simulation.concept",
+        "challengeIds": [
+          "mc-simulation.concept",
+          "mc-simulation.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 4,
+        "competencyId": "mc-simulation.bug",
+        "challengeIds": [
+          "mc-simulation.bug",
+          "mc-simulation.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 5,
+        "competencyId": "mc-simulation.tool",
+        "challengeIds": [
+          "mc-simulation.tool",
+          "mc-simulation.practice"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 0,
+        "competencyId": "mc-simulation.tool",
+        "challengeIds": [
+          "mc-simulation.tool",
+          "mc-simulation.practice"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 1,
+        "competencyId": "mc-simulation.tool",
+        "challengeIds": [
+          "mc-simulation.tool",
+          "mc-simulation.practice"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 2,
+        "competencyId": "mc-simulation.practice",
+        "challengeIds": [
+          "mc-simulation.practice"
+        ]
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 0,
+        "competencyId": "mc-simulation.practice",
+        "challengeIds": [
+          "mc-simulation.practice"
+        ]
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 1,
+        "competencyId": "mc-simulation.practice",
+        "challengeIds": [
+          "mc-simulation.practice"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 0,
+        "competencyId": "mc-simulation.bug",
+        "challengeIds": [
+          "mc-simulation.bug"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 1,
+        "competencyId": "mc-simulation.bug",
+        "challengeIds": [
+          "mc-simulation.bug",
+          "mc-simulation.practice"
+        ]
+      },
+      {
+        "section": "doneCriteria",
+        "itemIndex": 0,
+        "competencyId": "mc-simulation.practice",
+        "challengeIds": [
+          "mc-simulation.practice"
+        ]
+      }
+    ],
+    "passPolicy": {
+      "requiredPillars": [
+        "essence",
+        "tooling",
+        "pitfall",
+        "practice"
+      ]
+    }
+  },
+  "labs": [
+    {
+      "kind": "decision",
+      "id": "simulation.sensitivity.0",
+      "title": "Thay assumption và đọc đuôi",
+      "description": "Kiểm xác suất lỗ và percentile khi mean demand thay đổi.",
+      "stages": [
+        {
+          "id": "n",
+          "label": "Tăng số lần giả lập",
+          "options": [
+            {
+              "id": "a",
+              "label": "Giảm dao động Monte Carlo, giữ nguyên giả định model",
+              "note": "Sampling error và model error là hai nguồn khác nhau."
+            },
+            {
+              "id": "b",
+              "label": "Tự sửa giả định demand sai",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "risk",
+          "label": "Đọc rủi ro downside",
+          "options": [
+            {
+              "id": "a",
+              "label": "Chỉ báo mean",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "b",
+              "label": "Báo loss rate và percentile thấp",
+              "note": "Đuôi phân bố có thể quyết định vận hành."
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "kind": "table",
+        "columns": [
+          "Kịch bản",
+          "Demand λ",
+          "Giá",
+          "Chi phí"
+        ],
+        "rows": [
+          [
+            "A",
+            55,
+            8,
+            360
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "decision",
+      "id": "simulation.sensitivity.1",
+      "title": "Thay assumption và đọc đuôi",
+      "description": "Kiểm xác suất lỗ và percentile khi mean demand thay đổi.",
+      "stages": [
+        {
+          "id": "n",
+          "label": "Tăng số lần giả lập",
+          "options": [
+            {
+              "id": "a",
+              "label": "Giảm dao động Monte Carlo, giữ nguyên giả định model",
+              "note": "Sampling error và model error là hai nguồn khác nhau."
+            },
+            {
+              "id": "b",
+              "label": "Tự sửa giả định demand sai",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "risk",
+          "label": "Đọc rủi ro downside",
+          "options": [
+            {
+              "id": "a",
+              "label": "Chỉ báo mean",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "b",
+              "label": "Báo loss rate và percentile thấp",
+              "note": "Đuôi phân bố có thể quyết định vận hành."
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "kind": "table",
+        "columns": [
+          "Kịch bản",
+          "Demand λ",
+          "Giá",
+          "Chi phí"
+        ],
+        "rows": [
+          [
+            "B",
+            35,
+            13,
+            470
+          ]
+        ]
+      }
+    }
+  ],
+  "guide": {
+    "intro": "Mô phỏng lợi nhuận có bất định đầu vào và bootstrap median từ mẫu quan sát. Báo phân bố, percentile và giả định.",
+    "next": "Thử tình huống trong Khám phá, rồi áp dụng trên dữ liệu mới ở Thực hành.",
+    "methods": [
+      {
+        "label": "Monte Carlo từ mô hình",
+        "description": "Sinh nhiều mẫu từ phân bố đã nêu. LLN giúp trung bình mô phỏng ổn định với n lớn. Dùng seed để tái chạy, vẫn kiểm giả định phân bố và độ nhạy."
+      },
+      {
+        "label": "Bootstrap từ quan sát",
+        "description": "Bootstrap lấy mẫu có hoàn lại từ dữ liệu có sẵn và tính thống kê trên mỗi lượt. Assumptions phụ thuộc dữ liệu gốc và tính độc lập của đơn vị."
+      },
+      {
+        "label": "Đọc percentile và tail risk",
+        "description": "Mean không nói xác suất lỗ. Đưa percentile 5/50/95 và loss rate. Thay scenario để đo độ nhạy, tránh ghi độ chính xác quá mức."
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "mc-simulation.source1",
+      "publisher": "SciPy",
+      "title": "Statistical functions",
+      "url": "https://docs.scipy.org/doc/scipy/reference/stats.html",
+      "purpose": "Đối chiếu entropy và các phân phối thống kê.",
+      "versionScope": "Tài liệu tham chiếu",
+      "retrievedOn": "2026-11-26",
+      "topicIds": [
+        48
+      ],
+      "licenseStatus": "reference_link_only_no_copied_assets",
+      "attribution": "SciPy",
+      "notes": "Đọc sâu tùy chọn."
+    }
+  ],
+  "variantSets": [
+    {
+      "id": "mc-simulation.concept.variants",
+      "fixtureRef": "mc-simulation.concept.fixtures",
+      "variants": [
+        {
+          "id": "mc-simulation.concept.a",
+          "context": "Demand có mô hình Poisson.",
+          "solution": "Monte Carlo sinh theo phân bố giả định. Bootstrap lấy lại dữ liệu.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "model",
+              "label": "Sinh nhu cầu có λ",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "rng.poisson(λ)"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Resample nhãn prediction"
+                }
+              ],
+              "feedback": "Poisson tạo số đếm theo giả định."
+            },
+            {
+              "kind": "choice",
+              "id": "boot",
+              "label": "Bootstrap median",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Lấy hết mỗi quan sát một lần"
+                },
+                {
+                  "id": "correct",
+                  "label": "Lấy lại cùng cỡ có hoàn lại"
+                }
+              ],
+              "feedback": "Có hoàn lại tạo dao động mẫu."
+            }
+          ]
+        },
+        {
+          "id": "mc-simulation.concept.b",
+          "context": "Chỉ có mẫu delay đã quan sát.",
+          "solution": "Monte Carlo sinh theo phân bố giả định. Bootstrap lấy lại dữ liệu.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "model",
+              "label": "Sinh nhu cầu có λ",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Resample nhãn prediction"
+                },
+                {
+                  "id": "correct",
+                  "label": "rng.poisson(λ)"
+                }
+              ],
+              "feedback": "Poisson tạo số đếm theo giả định."
+            },
+            {
+              "kind": "choice",
+              "id": "boot",
+              "label": "Bootstrap median",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Lấy lại cùng cỡ có hoàn lại"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Lấy hết mỗi quan sát một lần"
+                }
+              ],
+              "feedback": "Có hoàn lại tạo dao động mẫu."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mc-simulation.tool.variants",
+      "fixtureRef": "mc-simulation.tool.fixtures",
+      "variants": [
+        {
+          "id": "mc-simulation.tool.a",
+          "context": "Sinh cùng scenario để đối chiếu.",
+          "solution": "Dùng default_rng(seed), gọi phương pháp và percentile có chủ đích.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "seed",
+              "label": "Tái lập chuỗi random",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "np.random.default_rng(seed)"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Dùng thời gian hệ thống tùy lượt"
+                }
+              ],
+              "feedback": "Seed cho phép tái hiện."
+            },
+            {
+              "kind": "choice",
+              "id": "tail",
+              "label": "Tóm downside profit",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Chỉ mean profit"
+                },
+                {
+                  "id": "correct",
+                  "label": "5th percentile và loss rate"
+                }
+              ],
+              "feedback": "Mean không cho phần đuôi."
+            }
+          ]
+        },
+        {
+          "id": "mc-simulation.tool.b",
+          "context": "Báo tail risk.",
+          "solution": "Dùng default_rng(seed), gọi phương pháp và percentile có chủ đích.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "seed",
+              "label": "Tái lập chuỗi random",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Dùng thời gian hệ thống tùy lượt"
+                },
+                {
+                  "id": "correct",
+                  "label": "np.random.default_rng(seed)"
+                }
+              ],
+              "feedback": "Seed cho phép tái hiện."
+            },
+            {
+              "kind": "choice",
+              "id": "tail",
+              "label": "Tóm downside profit",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "5th percentile và loss rate"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Chỉ mean profit"
+                }
+              ],
+              "feedback": "Mean không cho phần đuôi."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mc-simulation.bug.variants",
+      "fixtureRef": "mc-simulation.bug.fixtures",
+      "variants": [
+        {
+          "id": "mc-simulation.bug.a",
+          "context": "Chỉ chạy 20 scenario rồi ghi 8 số lẻ.",
+          "solution": "Tăng n, báo độ chính xác phù hợp và kiểm các scenario.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "precision",
+              "label": "Monte Carlo n nhỏ",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Thử nhiều lượt hơn và ghi giới hạn"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Báo nhiều chữ số cho có vẻ chính xác"
+                }
+              ],
+              "feedback": "Ít mẫu làm nhiễu ước lượng."
+            },
+            {
+              "kind": "choice",
+              "id": "validate",
+              "label": "Demand distribution chưa kiểm",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Tăng N để sửa giả định"
+                },
+                {
+                  "id": "correct",
+                  "label": "So phân bố thật và chạy sensitivity"
+                }
+              ],
+              "feedback": "N lớn giảm nhiễu lấy mẫu chứ không sửa phân bố."
+            }
+          ]
+        },
+        {
+          "id": "mc-simulation.bug.b",
+          "context": "Đổi distribution không so thực tế.",
+          "solution": "Tăng n, báo độ chính xác phù hợp và kiểm các scenario.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "precision",
+              "label": "Monte Carlo n nhỏ",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Báo nhiều chữ số cho có vẻ chính xác"
+                },
+                {
+                  "id": "correct",
+                  "label": "Thử nhiều lượt hơn và ghi giới hạn"
+                }
+              ],
+              "feedback": "Ít mẫu làm nhiễu ước lượng."
+            },
+            {
+              "kind": "choice",
+              "id": "validate",
+              "label": "Demand distribution chưa kiểm",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "So phân bố thật và chạy sensitivity"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Tăng N để sửa giả định"
+                }
+              ],
+              "feedback": "N lớn giảm nhiễu lấy mẫu chứ không sửa phân bố."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mc-simulation.practice.variants",
+      "fixtureRef": "mc-simulation.practice.fixtures",
+      "variants": [
+        {
+          "id": "mc-simulation.practice.a",
+          "context": "Mô phỏng nhu cầu cao hơn chi phí.",
+          "solution": "Giữ đúng thứ tự RNG và nêu rõ kết quả thuộc giả định Poisson.",
+          "fields": [],
+          "exercise": {
+            "kind": "code",
+            "lab": {
+              "kind": "code",
+              "id": "simulation.profit.0",
+              "title": "Mô phỏng 10.000 kịch bản và bootstrap median",
+              "description": "Viết simulate(case). Dùng đúng một np.random.default_rng(seed), trước tiên 10.000 Poisson(demand), profit=price*demand−cost. Sau đó choice(delays,size=(2000,len(delays)),replace=True) và median mỗi hàng. Trả profit_mean, profit_percentiles [5,50,95], loss_rate profit<0, bootstrap_ci percentile [2.5,97.5].",
+              "language": "python",
+              "packages": "numpy",
+              "starter": "# Viết lời giải ở đây.\n",
+              "fixtures": [
+                {
+                  "id": "case.0",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"seed\":3,\"demand\":55,\"price\":8,\"cost\":360,\"delays\":[1,3,5,7,11,15]}"
+                    }
+                  ],
+                  "tables": []
+                },
+                {
+                  "id": "case.1",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"seed\":8,\"demand\":10,\"price\":7,\"cost\":75,\"delays\":[1,2,8,10,12]}"
+                    }
+                  ],
+                  "tables": []
+                }
+              ],
+              "contract": {
+                "output": "result",
+                "functions": [
+                  "simulate"
+                ],
+                "vectorized": false
+              }
+            },
+            "expected": [
+              {
+                "profit_mean": 80.3592,
+                "profit_percentiles": [
+                  -16,
+                  80,
+                  184
+                ],
+                "loss_rate": 0.0762,
+                "bootstrap_ci": [
+                  2,
+                  13
+                ]
+              },
+              {
+                "profit_mean": -4.7963,
+                "profit_percentiles": [
+                  -40,
+                  -5,
+                  30
+                ],
+                "loss_rate": 0.5801,
+                "bootstrap_ci": [
+                  1,
+                  12
+                ]
+              }
+            ],
+            "solution": "import json\nfrom pathlib import Path\nimport numpy as np\n\ndef simulate(case):\n    rng=np.random.default_rng(case[\"seed\"])\n    demand=rng.poisson(case[\"demand\"],size=10000)\n    profit=case[\"price\"]*demand-case[\"cost\"]\n    values=np.array(case[\"delays\"])\n    sample=rng.choice(values,size=(2000,len(values)),replace=True)\n    return {\"profit_mean\":float(profit.mean()),\"profit_percentiles\":np.percentile(profit,[5,50,95]).tolist(),\n            \"loss_rate\":float(np.mean(profit<0)),\"bootstrap_ci\":np.percentile(np.median(sample,axis=1),[2.5,97.5]).tolist()}\nresult=simulate(json.loads(Path(\"data.json\").read_text(encoding=\"utf8\")))\n",
+            "tolerance": 0.000001,
+            "feedback": "Đối chiếu đầu ra trên các bộ dữ liệu. Kiểm tên biến hoặc tệp, đơn vị và trường hợp biên."
+          }
+        },
+        {
+          "id": "mc-simulation.practice.b",
+          "context": "Mô phỏng trường hợp có nguy cơ lỗ cao.",
+          "solution": "Giữ đúng thứ tự RNG và nêu rõ kết quả thuộc giả định Poisson.",
+          "fields": [],
+          "exercise": {
+            "kind": "code",
+            "lab": {
+              "kind": "code",
+              "id": "simulation.profit.1",
+              "title": "Mô phỏng 10.000 kịch bản và bootstrap median",
+              "description": "Viết simulate(case). Dùng đúng một np.random.default_rng(seed), trước tiên 10.000 Poisson(demand), profit=price*demand−cost. Sau đó choice(delays,size=(2000,len(delays)),replace=True) và median mỗi hàng. Trả profit_mean, profit_percentiles [5,50,95], loss_rate profit<0, bootstrap_ci percentile [2.5,97.5].",
+              "language": "python",
+              "packages": "numpy",
+              "starter": "# Viết lời giải ở đây.\n",
+              "fixtures": [
+                {
+                  "id": "case.0",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"seed\":6,\"demand\":35,\"price\":13,\"cost\":470,\"delays\":[2,2,4,8,13,19]}"
+                    }
+                  ],
+                  "tables": []
+                },
+                {
+                  "id": "case.1",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"seed\":8,\"demand\":10,\"price\":7,\"cost\":75,\"delays\":[1,2,8,10,12]}"
+                    }
+                  ],
+                  "tables": []
+                }
+              ],
+              "contract": {
+                "output": "result",
+                "functions": [
+                  "simulate"
+                ],
+                "vectorized": false
+              }
+            },
+            "expected": [
+              {
+                "profit_mean": -16.1375,
+                "profit_percentiles": [
+                  -132,
+                  -15,
+                  115
+                ],
+                "loss_rate": 0.6164,
+                "bootstrap_ci": [
+                  2,
+                  16
+                ]
+              },
+              {
+                "profit_mean": -4.7963,
+                "profit_percentiles": [
+                  -40,
+                  -5,
+                  30
+                ],
+                "loss_rate": 0.5801,
+                "bootstrap_ci": [
+                  1,
+                  12
+                ]
+              }
+            ],
+            "solution": "import json\nfrom pathlib import Path\nimport numpy as np\n\ndef simulate(case):\n    rng=np.random.default_rng(case[\"seed\"])\n    demand=rng.poisson(case[\"demand\"],size=10000)\n    profit=case[\"price\"]*demand-case[\"cost\"]\n    values=np.array(case[\"delays\"])\n    sample=rng.choice(values,size=(2000,len(values)),replace=True)\n    return {\"profit_mean\":float(profit.mean()),\"profit_percentiles\":np.percentile(profit,[5,50,95]).tolist(),\n            \"loss_rate\":float(np.mean(profit<0)),\"bootstrap_ci\":np.percentile(np.median(sample,axis=1),[2.5,97.5]).tolist()}\nresult=simulate(json.loads(Path(\"data.json\").read_text(encoding=\"utf8\")))\n",
+            "tolerance": 0.000001,
+            "feedback": "Đối chiếu đầu ra trên các bộ dữ liệu. Kiểm tên biến hoặc tệp, đơn vị và trường hợp biên."
+          }
+        }
+      ]
+    }
+  ],
+  "integrity": {
+    "sha256": "8d5f90bc3f3a96c44d8e5dd32927c0557be0a0f23fdbf7860dbf8a7c4baf2273",
+    "sizeBytes": 11093
+  }
+}

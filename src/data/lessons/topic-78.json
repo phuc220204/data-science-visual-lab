@@ -1,0 +1,1134 @@
+{
+  "lesson": {
+    "schemaVersion": 1,
+    "id": "topic.78",
+    "topicId": 78,
+    "scope": "topic",
+    "status": "review",
+    "revision": 1,
+    "title": "Documentation",
+    "objectives": [
+      {
+        "id": "project-docs.concept",
+        "text": "Tìm vấn đề, phương pháp, bằng chứng và giới hạn."
+      },
+      {
+        "id": "project-docs.tool",
+        "text": "Ghép tài liệu theo đối tượng sử dụng."
+      },
+      {
+        "id": "project-docs.bug",
+        "text": "Tìm chỗ không thể chạy hoặc kiểm kết quả."
+      },
+      {
+        "id": "project-docs.practice",
+        "text": "Lắp đủ hướng dẫn, liên kết bằng chứng và giới hạn."
+      }
+    ],
+    "sourceRefs": [
+      {
+        "section": "objective",
+        "itemIndex": 0
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 0
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 1
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 2
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 3
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 4
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 5
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 0
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 1
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 0
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 0
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 1
+      },
+      {
+        "section": "doneCriteria",
+        "itemIndex": 0
+      }
+    ],
+    "sources": [
+      "project-docs.source1"
+    ],
+    "game": {
+      "type": "DECISION_SCENARIO",
+      "scenarioRef": "docs.recipe.0",
+      "objectiveMetricIds": [
+        "evidence"
+      ],
+      "allowMultipleSolutions": true
+    },
+    "challenges": [
+      {
+        "id": "project-docs.concept",
+        "pillar": "essence",
+        "required": true,
+        "prompt": "Kiểm README trả lời nhu cầu người mới",
+        "variantSetId": "project-docs.concept.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "project-docs.concept.fixtures"
+        },
+        "hints": [
+          "Đọc tình huống.",
+          "Xác định điều cần kiểm.",
+          "Đối chiếu với ví dụ trong Khám phá."
+        ]
+      },
+      {
+        "id": "project-docs.tool",
+        "pillar": "tooling",
+        "required": true,
+        "prompt": "Đặt Markdown, docstring và card đúng chỗ",
+        "variantSetId": "project-docs.tool.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "project-docs.tool.fixtures"
+        },
+        "hints": [
+          "Đọc tình huống.",
+          "Xác định điều cần kiểm.",
+          "Đối chiếu với ví dụ trong Khám phá."
+        ]
+      },
+      {
+        "id": "project-docs.bug",
+        "pillar": "pitfall",
+        "required": true,
+        "prompt": "Rà tài liệu thiếu nguồn và giới hạn",
+        "variantSetId": "project-docs.bug.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "project-docs.bug.fixtures"
+        },
+        "hints": [
+          "Đọc tình huống.",
+          "Xác định điều cần kiểm.",
+          "Đối chiếu với ví dụ trong Khám phá."
+        ]
+      },
+      {
+        "id": "project-docs.practice",
+        "pillar": "practice",
+        "required": true,
+        "prompt": "Hoàn thiện README có thể thực hiện",
+        "variantSetId": "project-docs.practice.variants",
+        "validator": {
+          "id": "engine.artifact",
+          "version": 1,
+          "fixtureRef": "project-docs.practice.fixtures"
+        },
+        "hints": [
+          "Đọc đối tượng và hành động.",
+          "Tìm file, lệnh và output.",
+          "Gắn điều kiện với dữ liệu."
+        ]
+      }
+    ],
+    "coverage": [
+      {
+        "section": "objective",
+        "itemIndex": 0,
+        "competencyId": "project-docs.practice",
+        "challengeIds": [
+          "project-docs.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 0,
+        "competencyId": "project-docs.concept",
+        "challengeIds": [
+          "project-docs.concept",
+          "project-docs.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 1,
+        "competencyId": "project-docs.concept",
+        "challengeIds": [
+          "project-docs.concept",
+          "project-docs.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 2,
+        "competencyId": "project-docs.practice",
+        "challengeIds": [
+          "project-docs.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 3,
+        "competencyId": "project-docs.practice",
+        "challengeIds": [
+          "project-docs.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 4,
+        "competencyId": "project-docs.tool",
+        "challengeIds": [
+          "project-docs.tool",
+          "project-docs.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 5,
+        "competencyId": "project-docs.tool",
+        "challengeIds": [
+          "project-docs.tool",
+          "project-docs.practice"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 0,
+        "competencyId": "project-docs.tool",
+        "challengeIds": [
+          "project-docs.tool",
+          "project-docs.practice"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 1,
+        "competencyId": "project-docs.tool",
+        "challengeIds": [
+          "project-docs.tool",
+          "project-docs.practice"
+        ]
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 0,
+        "competencyId": "project-docs.practice",
+        "challengeIds": [
+          "project-docs.practice"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 0,
+        "competencyId": "project-docs.bug",
+        "challengeIds": [
+          "project-docs.bug"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 1,
+        "competencyId": "project-docs.bug",
+        "challengeIds": [
+          "project-docs.bug",
+          "project-docs.practice"
+        ]
+      },
+      {
+        "section": "doneCriteria",
+        "itemIndex": 0,
+        "competencyId": "project-docs.practice",
+        "challengeIds": [
+          "project-docs.practice"
+        ]
+      }
+    ],
+    "passPolicy": {
+      "requiredPillars": [
+        "essence",
+        "tooling",
+        "pitfall",
+        "practice"
+      ]
+    }
+  },
+  "labs": [
+    {
+      "kind": "decision",
+      "id": "docs.recipe.0",
+      "title": "Lắp README để người khác chạy lại",
+      "description": "Xếp hàng ticket hỗ trợ. Dự án Python đi kèm nằm trong labs/local/queue-capstone.",
+      "stages": [
+        {
+          "id": "problem",
+          "label": "Vấn đề và quyết định",
+          "options": [
+            {
+              "id": "a",
+              "label": "Xếp hàng ticket hỗ trợ tại thời điểm đầu vào khả dụng",
+              "note": "Giải thích người dùng và quyết định."
+            },
+            {
+              "id": "b",
+              "label": "Tên dự án và huy hiệu duy nhất",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "data",
+          "label": "Dữ liệu và quyền dùng",
+          "options": [
+            {
+              "id": "a",
+              "label": "Không có nguồn và cách dùng",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "b",
+              "label": "14 ticket tổng hợp do nhóm tạo, khoanh phạm vi mô phỏng, nhãn SLA đến sau",
+              "note": "Nguồn, cách thu và điều kiện dùng phải tìm được."
+            }
+          ]
+        },
+        {
+          "id": "commands",
+          "label": "Cài và chạy",
+          "options": [
+            {
+              "id": "a",
+              "label": "Từ thư mục project, dùng môi trường Python đã ghi. Chạy python -m queue_lab.train queue-model.local.json",
+              "note": "Lệnh, thư mục và môi trường giúp tái hiện."
+            },
+            {
+              "id": "b",
+              "label": "Chỉ ghi \"run train\"",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "layout",
+          "label": "Cấu trúc và interface",
+          "options": [
+            {
+              "id": "a",
+              "label": "Chỉ liệt kê mọi file sinh ra",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "b",
+              "label": "queue_lab/data.py, features.py, train.py, evaluate.py, predict.py và api.py",
+              "note": "Điểm vào và vai trò thư mục giúp đọc mã."
+            }
+          ]
+        },
+        {
+          "id": "result",
+          "label": "Bằng chứng và giới hạn",
+          "options": [
+            {
+              "id": "a",
+              "label": "Ứng viên chi phí 4, heuristic 6 và dummy 9 trên 6 ticket giữ riêng. Cỡ mẫu nhỏ và chưa đo hiệu quả can thiệp.",
+              "note": "Kết quả cần mốc so, split và giới hạn."
+            },
+            {
+              "id": "b",
+              "label": "Công bố accuracy cao nhất mà thiếu tập đối chiếu",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "cards",
+          "label": "Tài liệu tham chiếu gần mã",
+          "options": [
+            {
+              "id": "a",
+              "label": "Dồn mọi giải thích vào tên biến ngắn",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "b",
+              "label": "Docstring mô tả contract. Model card tóm use case và kênh lỗi. Data card ghi provenance.",
+              "note": "Đặt thông tin ở nơi người dùng cần tìm."
+            }
+          ]
+        }
+      ],
+      "exportTitle": "README dự án · hướng dẫn tái lập"
+    },
+    {
+      "kind": "decision",
+      "id": "docs.recipe.1",
+      "title": "Lắp README để người khác chạy lại",
+      "description": "Báo nguy cơ trễ đơn tại lúc tiếp nhận. dispatch_lab là tên dự án mô phỏng trong đề.",
+      "stages": [
+        {
+          "id": "problem",
+          "label": "Vấn đề và quyết định",
+          "options": [
+            {
+              "id": "a",
+              "label": "Báo nguy cơ trễ đơn tại lúc tiếp nhận tại thời điểm đầu vào khả dụng",
+              "note": "Giải thích người dùng và quyết định."
+            },
+            {
+              "id": "b",
+              "label": "Tên dự án và huy hiệu duy nhất",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "data",
+          "label": "Dữ liệu và quyền dùng",
+          "options": [
+            {
+              "id": "a",
+              "label": "Không có nguồn và cách dùng",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "b",
+              "label": "Fixture checkout tổng hợp do nhóm tạo, một dòng mỗi đơn, công bố điều khoản dùng lại trong README",
+              "note": "Nguồn, cách thu và điều kiện dùng phải tìm được."
+            }
+          ]
+        },
+        {
+          "id": "commands",
+          "label": "Cài và chạy",
+          "options": [
+            {
+              "id": "a",
+              "label": "Từ thư mục project, dùng môi trường Python đã ghi. Chạy python -m dispatch_lab.train dispatch-model.local.json",
+              "note": "Lệnh, thư mục và môi trường giúp tái hiện."
+            },
+            {
+              "id": "b",
+              "label": "Chỉ ghi \"run train\"",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "layout",
+          "label": "Cấu trúc và interface",
+          "options": [
+            {
+              "id": "a",
+              "label": "Chỉ liệt kê mọi file sinh ra",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "b",
+              "label": "dispatch_lab/ cho package, configs/ cho cấu hình, tests/ cho kiểm thử",
+              "note": "Điểm vào và vai trò thư mục giúp đọc mã."
+            }
+          ]
+        },
+        {
+          "id": "result",
+          "label": "Bằng chứng và giới hạn",
+          "options": [
+            {
+              "id": "a",
+              "label": "Error cost giảm từ 12 xuống 9 trên 25 đơn giữ riêng. Chỉ hai khu vực, có dao động theo tuần.",
+              "note": "Kết quả cần mốc so, split và giới hạn."
+            },
+            {
+              "id": "b",
+              "label": "Công bố accuracy cao nhất mà thiếu tập đối chiếu",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "cards",
+          "label": "Tài liệu tham chiếu gần mã",
+          "options": [
+            {
+              "id": "a",
+              "label": "Dồn mọi giải thích vào tên biến ngắn",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "b",
+              "label": "Docstring mô tả contract. Model card tóm use case và kênh lỗi. Data card ghi provenance.",
+              "note": "Đặt thông tin ở nơi người dùng cần tìm."
+            }
+          ]
+        }
+      ],
+      "exportTitle": "README dự án · hướng dẫn tái lập"
+    }
+  ],
+  "guide": {
+    "intro": "Một người mới cần hiểu bài toán, biết chạy lệnh nào và tự kiểm kết quả. Lắp README có nguồn, cấu trúc, bằng chứng và giới hạn.",
+    "next": "Xuất bản nháp README, rồi kiểm lệnh ở thư mục local cho bài queue.",
+    "methods": [
+      {
+        "label": "README phục vụ người mới",
+        "description": "Mở đầu bằng vấn đề, ai dùng và quyết định. Ghi cài đặt, thư mục chạy, lệnh tái lập, đầu ra mong đợi, cấu trúc mã và kết quả."
+      },
+      {
+        "label": "Trình bày theo nhiệm vụ",
+        "description": "Dùng heading Markdown để đọc nhanh và khối mã cho lệnh. Docstring ghi mục đích, input, output và lỗi quan trọng của hàm."
+      },
+      {
+        "label": "Nguồn, bằng chứng và phạm vi",
+        "description": "Ghi source, giấy phép hoặc điều khoản nếu có, cách tạo fixture và giới hạn. Model card nêu use case và hành vi theo nhóm. Data card tóm nguồn, schema, bias và quyền sử dụng."
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "project-docs.source1",
+      "publisher": "PyPA",
+      "title": "Src layout vs flat layout",
+      "url": "https://packaging.python.org/en/latest/discussions/src-layout-vs-flat-layout/",
+      "purpose": "Đối chiếu cách tổ chức và import package.",
+      "versionScope": "Tài liệu tham chiếu",
+      "retrievedOn": "2026-11-26",
+      "topicIds": [
+        78
+      ],
+      "licenseStatus": "reference_link_only_no_copied_assets",
+      "attribution": "PyPA",
+      "notes": "Đọc sâu tùy chọn."
+    }
+  ],
+  "variantSets": [
+    {
+      "id": "project-docs.concept.variants",
+      "fixtureRef": "project-docs.concept.fixtures",
+      "variants": [
+        {
+          "id": "project-docs.concept.a",
+          "context": "Người mới clone repo lần đầu.",
+          "solution": "README ghi quyết định, cấu trúc và cách tái lập. Số đo đi cùng baseline và phạm vi.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "setup",
+              "label": "Thông tin trước lệnh train",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Môi trường, thư mục và input"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Chỉ tên model"
+                }
+              ],
+              "feedback": "Người mới cần đủ điều kiện để chạy."
+            },
+            {
+              "kind": "choice",
+              "id": "metrics",
+              "label": "Đọc kết quả",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Một accuracy không ngữ cảnh"
+                },
+                {
+                  "id": "correct",
+                  "label": "Metric, split, baseline, giới hạn"
+                }
+              ],
+              "feedback": "Cần biết phép đo đến từ đâu."
+            }
+          ]
+        },
+        {
+          "id": "project-docs.concept.b",
+          "context": "Reviewer cần diễn giải số đo.",
+          "solution": "README ghi quyết định, cấu trúc và cách tái lập. Số đo đi cùng baseline và phạm vi.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "setup",
+              "label": "Thông tin trước lệnh train",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Chỉ tên model"
+                },
+                {
+                  "id": "correct",
+                  "label": "Môi trường, thư mục và input"
+                }
+              ],
+              "feedback": "Người mới cần đủ điều kiện để chạy."
+            },
+            {
+              "kind": "choice",
+              "id": "metrics",
+              "label": "Đọc kết quả",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Metric, split, baseline, giới hạn"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Một accuracy không ngữ cảnh"
+                }
+              ],
+              "feedback": "Cần biết phép đo đến từ đâu."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "project-docs.tool.variants",
+      "fixtureRef": "project-docs.tool.fixtures",
+      "variants": [
+        {
+          "id": "project-docs.tool.a",
+          "context": "Thêm hướng dẫn chạy lệnh.",
+          "solution": "README dùng Markdown. Docstring gần API. Card mô tả dữ liệu hoặc mô hình.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "commands",
+              "label": "Đặt lệnh nhiều dòng",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Khối mã Markdown"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Ảnh chụp terminal duy nhất"
+                }
+              ],
+              "feedback": "Khối mã dễ đọc và sao chép."
+            },
+            {
+              "kind": "choice",
+              "id": "contract",
+              "label": "Đặt contract của hàm",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Chỉ trong ảnh quy trình"
+                },
+                {
+                  "id": "correct",
+                  "label": "Docstring ngay trong hàm"
+                }
+              ],
+              "feedback": "Docstring truy cập được từ source và công cụ."
+            },
+            {
+              "kind": "choice",
+              "id": "card",
+              "label": "Ghi nguồn và phạm vi dữ liệu",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Data card"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Chỉ commit ID"
+                }
+              ],
+              "feedback": "Card mô tả dữ liệu và điều kiện dùng."
+            }
+          ]
+        },
+        {
+          "id": "project-docs.tool.b",
+          "context": "Cần mô tả lỗi khi gọi hàm.",
+          "solution": "README dùng Markdown. Docstring gần API. Card mô tả dữ liệu hoặc mô hình.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "commands",
+              "label": "Đặt lệnh nhiều dòng",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Ảnh chụp terminal duy nhất"
+                },
+                {
+                  "id": "correct",
+                  "label": "Khối mã Markdown"
+                }
+              ],
+              "feedback": "Khối mã dễ đọc và sao chép."
+            },
+            {
+              "kind": "choice",
+              "id": "contract",
+              "label": "Đặt contract của hàm",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Docstring ngay trong hàm"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Chỉ trong ảnh quy trình"
+                }
+              ],
+              "feedback": "Docstring truy cập được từ source và công cụ."
+            },
+            {
+              "kind": "choice",
+              "id": "card",
+              "label": "Ghi nguồn và phạm vi dữ liệu",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Chỉ commit ID"
+                },
+                {
+                  "id": "correct",
+                  "label": "Data card"
+                }
+              ],
+              "feedback": "Card mô tả dữ liệu và điều kiện dùng."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "project-docs.bug.variants",
+      "fixtureRef": "project-docs.bug.fixtures",
+      "variants": [
+        {
+          "id": "project-docs.bug.a",
+          "context": "README chỉ có title và accuracy.",
+          "solution": "Thêm lệnh chạy, kết quả kiểm, nguồn, quyền dùng và giới hạn.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "missing",
+              "label": "Phần cần bổ sung để tái lập",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Lệnh, môi trường, input, baseline và kết quả dự kiến"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Thêm ảnh chụp đẹp hơn"
+                }
+              ],
+              "feedback": "Cần từng bước và bằng chứng."
+            },
+            {
+              "kind": "choice",
+              "id": "source",
+              "label": "Nguồn chưa rõ quyền dùng",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Tự gắn giấy phép từ tên file"
+                },
+                {
+                  "id": "correct",
+                  "label": "Ghi provenance và xác minh điều kiện dùng"
+                }
+              ],
+              "feedback": "Quyền dùng phải có cơ sở."
+            }
+          ]
+        },
+        {
+          "id": "project-docs.bug.b",
+          "context": "Dataset mới chưa ghi cách thu thập.",
+          "solution": "Thêm lệnh chạy, kết quả kiểm, nguồn, quyền dùng và giới hạn.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "missing",
+              "label": "Phần cần bổ sung để tái lập",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Thêm ảnh chụp đẹp hơn"
+                },
+                {
+                  "id": "correct",
+                  "label": "Lệnh, môi trường, input, baseline và kết quả dự kiến"
+                }
+              ],
+              "feedback": "Cần từng bước và bằng chứng."
+            },
+            {
+              "kind": "choice",
+              "id": "source",
+              "label": "Nguồn chưa rõ quyền dùng",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Ghi provenance và xác minh điều kiện dùng"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Tự gắn giấy phép từ tên file"
+                }
+              ],
+              "feedback": "Quyền dùng phải có cơ sở."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "project-docs.practice.variants",
+      "fixtureRef": "project-docs.practice.fixtures",
+      "variants": [
+        {
+          "id": "project-docs.practice.a",
+          "context": "Lắp README cho queue capstone.",
+          "solution": "Hướng dẫn cần đủ quyết định, nguồn, lệnh, cấu trúc, kết quả và giới hạn.",
+          "fields": [],
+          "exercise": {
+            "kind": "decision",
+            "lab": {
+              "kind": "decision",
+              "id": "docs.recipe.0",
+              "title": "Lắp README để người khác chạy lại",
+              "description": "Xếp hàng ticket hỗ trợ. Dự án Python đi kèm nằm trong labs/local/queue-capstone.",
+              "stages": [
+                {
+                  "id": "problem",
+                  "label": "Vấn đề và quyết định",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "Xếp hàng ticket hỗ trợ tại thời điểm đầu vào khả dụng",
+                      "note": "Giải thích người dùng và quyết định."
+                    },
+                    {
+                      "id": "b",
+                      "label": "Tên dự án và huy hiệu duy nhất",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    }
+                  ]
+                },
+                {
+                  "id": "data",
+                  "label": "Dữ liệu và quyền dùng",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "Không có nguồn và cách dùng",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    },
+                    {
+                      "id": "b",
+                      "label": "14 ticket tổng hợp do nhóm tạo, khoanh phạm vi mô phỏng, nhãn SLA đến sau",
+                      "note": "Nguồn, cách thu và điều kiện dùng phải tìm được."
+                    }
+                  ]
+                },
+                {
+                  "id": "commands",
+                  "label": "Cài và chạy",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "Từ thư mục project, dùng môi trường Python đã ghi. Chạy python -m queue_lab.train queue-model.local.json",
+                      "note": "Lệnh, thư mục và môi trường giúp tái hiện."
+                    },
+                    {
+                      "id": "b",
+                      "label": "Chỉ ghi \"run train\"",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    }
+                  ]
+                },
+                {
+                  "id": "layout",
+                  "label": "Cấu trúc và interface",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "Chỉ liệt kê mọi file sinh ra",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    },
+                    {
+                      "id": "b",
+                      "label": "queue_lab/data.py, features.py, train.py, evaluate.py, predict.py và api.py",
+                      "note": "Điểm vào và vai trò thư mục giúp đọc mã."
+                    }
+                  ]
+                },
+                {
+                  "id": "result",
+                  "label": "Bằng chứng và giới hạn",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "Ứng viên chi phí 4, heuristic 6 và dummy 9 trên 6 ticket giữ riêng. Cỡ mẫu nhỏ và chưa đo hiệu quả can thiệp.",
+                      "note": "Kết quả cần mốc so, split và giới hạn."
+                    },
+                    {
+                      "id": "b",
+                      "label": "Công bố accuracy cao nhất mà thiếu tập đối chiếu",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    }
+                  ]
+                },
+                {
+                  "id": "cards",
+                  "label": "Tài liệu tham chiếu gần mã",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "Dồn mọi giải thích vào tên biến ngắn",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    },
+                    {
+                      "id": "b",
+                      "label": "Docstring mô tả contract. Model card tóm use case và kênh lỗi. Data card ghi provenance.",
+                      "note": "Đặt thông tin ở nơi người dùng cần tìm."
+                    }
+                  ]
+                }
+              ],
+              "exportTitle": "README dự án · hướng dẫn tái lập"
+            },
+            "accepted": {
+              "problem": [
+                "a"
+              ],
+              "data": [
+                "b"
+              ],
+              "commands": [
+                "a"
+              ],
+              "layout": [
+                "b"
+              ],
+              "result": [
+                "a"
+              ],
+              "cards": [
+                "b"
+              ]
+            },
+            "solution": {
+              "kind": "decision",
+              "choices": {
+                "problem": "a",
+                "data": "b",
+                "commands": "a",
+                "layout": "b",
+                "result": "a",
+                "cards": "b"
+              }
+            },
+            "feedback": "So sánh từng lựa chọn với câu hỏi, bảng số liệu và điều kiện của tình huống."
+          }
+        },
+        {
+          "id": "project-docs.practice.b",
+          "context": "Lắp README cho dự án dispatch mô phỏng.",
+          "solution": "Hướng dẫn cần đủ quyết định, nguồn, lệnh, cấu trúc, kết quả và giới hạn.",
+          "fields": [],
+          "exercise": {
+            "kind": "decision",
+            "lab": {
+              "kind": "decision",
+              "id": "docs.recipe.1",
+              "title": "Lắp README để người khác chạy lại",
+              "description": "Báo nguy cơ trễ đơn tại lúc tiếp nhận. dispatch_lab là tên dự án mô phỏng trong đề.",
+              "stages": [
+                {
+                  "id": "problem",
+                  "label": "Vấn đề và quyết định",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "Báo nguy cơ trễ đơn tại lúc tiếp nhận tại thời điểm đầu vào khả dụng",
+                      "note": "Giải thích người dùng và quyết định."
+                    },
+                    {
+                      "id": "b",
+                      "label": "Tên dự án và huy hiệu duy nhất",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    }
+                  ]
+                },
+                {
+                  "id": "data",
+                  "label": "Dữ liệu và quyền dùng",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "Không có nguồn và cách dùng",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    },
+                    {
+                      "id": "b",
+                      "label": "Fixture checkout tổng hợp do nhóm tạo, một dòng mỗi đơn, công bố điều khoản dùng lại trong README",
+                      "note": "Nguồn, cách thu và điều kiện dùng phải tìm được."
+                    }
+                  ]
+                },
+                {
+                  "id": "commands",
+                  "label": "Cài và chạy",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "Từ thư mục project, dùng môi trường Python đã ghi. Chạy python -m dispatch_lab.train dispatch-model.local.json",
+                      "note": "Lệnh, thư mục và môi trường giúp tái hiện."
+                    },
+                    {
+                      "id": "b",
+                      "label": "Chỉ ghi \"run train\"",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    }
+                  ]
+                },
+                {
+                  "id": "layout",
+                  "label": "Cấu trúc và interface",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "Chỉ liệt kê mọi file sinh ra",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    },
+                    {
+                      "id": "b",
+                      "label": "dispatch_lab/ cho package, configs/ cho cấu hình, tests/ cho kiểm thử",
+                      "note": "Điểm vào và vai trò thư mục giúp đọc mã."
+                    }
+                  ]
+                },
+                {
+                  "id": "result",
+                  "label": "Bằng chứng và giới hạn",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "Error cost giảm từ 12 xuống 9 trên 25 đơn giữ riêng. Chỉ hai khu vực, có dao động theo tuần.",
+                      "note": "Kết quả cần mốc so, split và giới hạn."
+                    },
+                    {
+                      "id": "b",
+                      "label": "Công bố accuracy cao nhất mà thiếu tập đối chiếu",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    }
+                  ]
+                },
+                {
+                  "id": "cards",
+                  "label": "Tài liệu tham chiếu gần mã",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "Dồn mọi giải thích vào tên biến ngắn",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    },
+                    {
+                      "id": "b",
+                      "label": "Docstring mô tả contract. Model card tóm use case và kênh lỗi. Data card ghi provenance.",
+                      "note": "Đặt thông tin ở nơi người dùng cần tìm."
+                    }
+                  ]
+                }
+              ],
+              "exportTitle": "README dự án · hướng dẫn tái lập"
+            },
+            "accepted": {
+              "problem": [
+                "a"
+              ],
+              "data": [
+                "b"
+              ],
+              "commands": [
+                "a"
+              ],
+              "layout": [
+                "b"
+              ],
+              "result": [
+                "a"
+              ],
+              "cards": [
+                "b"
+              ]
+            },
+            "solution": {
+              "kind": "decision",
+              "choices": {
+                "problem": "a",
+                "data": "b",
+                "commands": "a",
+                "layout": "b",
+                "result": "a",
+                "cards": "b"
+              }
+            },
+            "feedback": "So sánh từng lựa chọn với câu hỏi, bảng số liệu và điều kiện của tình huống."
+          }
+        }
+      ]
+    }
+  ],
+  "integrity": {
+    "sha256": "b55f342d054a5d70afa37da5ef556f00d021f489046e5f208f762d9b3c56a16b",
+    "sizeBytes": 17453
+  }
+}

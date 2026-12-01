@@ -1,0 +1,1022 @@
+{
+  "lesson": {
+    "schemaVersion": 1,
+    "id": "topic.81",
+    "topicId": 81,
+    "scope": "topic",
+    "status": "review",
+    "revision": 1,
+    "title": "Learning Curve",
+    "objectives": [
+      {
+        "id": "learning-curve.concept",
+        "text": "Chọn hướng thử từ pattern learning curve."
+      },
+      {
+        "id": "learning-curve.tool",
+        "text": "Lặp điều kiện thay số mẫu train."
+      },
+      {
+        "id": "learning-curve.bug",
+        "text": "Kiểm comparability và tính lặp lại."
+      },
+      {
+        "id": "learning-curve.practice",
+        "text": "Tính điểm theo ba cỡ mẫu và độ lệch validation."
+      }
+    ],
+    "sourceRefs": [
+      {
+        "section": "objective",
+        "itemIndex": 0
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 0
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 1
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 2
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 3
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 0
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 0
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 0
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 1
+      },
+      {
+        "section": "doneCriteria",
+        "itemIndex": 0
+      }
+    ],
+    "sources": [
+      "learning-curve.source1"
+    ],
+    "game": {
+      "type": "CODE_REFACTOR_LAB",
+      "language": "python",
+      "mode": "runtime",
+      "starterRef": "learning.pattern.0",
+      "allowedCommandIds": [
+        "run",
+        "submit"
+      ]
+    },
+    "challenges": [
+      {
+        "id": "learning-curve.concept",
+        "pillar": "essence",
+        "required": true,
+        "prompt": "Đọc khoảng cách bias và variance",
+        "variantSetId": "learning-curve.concept.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "learning-curve.concept.fixtures"
+        },
+        "hints": [
+          "Đọc tình huống.",
+          "Xác định điều cần kiểm.",
+          "Đối chiếu với ví dụ trong Khám phá."
+        ]
+      },
+      {
+        "id": "learning-curve.tool",
+        "pillar": "tooling",
+        "required": true,
+        "prompt": "Chọn learning_curve, scorer và CV",
+        "variantSetId": "learning-curve.tool.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "learning-curve.tool.fixtures"
+        },
+        "hints": [
+          "Đọc tình huống.",
+          "Xác định điều cần kiểm.",
+          "Đối chiếu với ví dụ trong Khám phá."
+        ]
+      },
+      {
+        "id": "learning-curve.bug",
+        "pillar": "pitfall",
+        "required": true,
+        "prompt": "Sửa sai khi so khác metric hoặc một seed",
+        "variantSetId": "learning-curve.bug.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "learning-curve.bug.fixtures"
+        },
+        "hints": [
+          "Đọc tình huống.",
+          "Xác định điều cần kiểm.",
+          "Đối chiếu với ví dụ trong Khám phá."
+        ]
+      },
+      {
+        "id": "learning-curve.practice",
+        "pillar": "practice",
+        "required": true,
+        "prompt": "So learning curve của hai họ model",
+        "variantSetId": "learning-curve.practice.variants",
+        "validator": {
+          "id": "runtime.code",
+          "version": 1,
+          "fixtureRef": "learning-curve.practice.fixtures"
+        },
+        "hints": [
+          "Đọc tên cột và hợp đồng đầu ra.",
+          "Chạy thử với fixture đang mở.",
+          "Kiểm trường hợp biên trước khi nộp."
+        ]
+      }
+    ],
+    "coverage": [
+      {
+        "section": "objective",
+        "itemIndex": 0,
+        "competencyId": "learning-curve.practice",
+        "challengeIds": [
+          "learning-curve.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 0,
+        "competencyId": "learning-curve.concept",
+        "challengeIds": [
+          "learning-curve.concept",
+          "learning-curve.tool",
+          "learning-curve.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 1,
+        "competencyId": "learning-curve.concept",
+        "challengeIds": [
+          "learning-curve.concept"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 2,
+        "competencyId": "learning-curve.concept",
+        "challengeIds": [
+          "learning-curve.concept",
+          "learning-curve.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 3,
+        "competencyId": "learning-curve.tool",
+        "challengeIds": [
+          "learning-curve.tool",
+          "learning-curve.bug",
+          "learning-curve.practice"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 0,
+        "competencyId": "learning-curve.tool",
+        "challengeIds": [
+          "learning-curve.tool",
+          "learning-curve.practice"
+        ]
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 0,
+        "competencyId": "learning-curve.practice",
+        "challengeIds": [
+          "learning-curve.practice"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 0,
+        "competencyId": "learning-curve.bug",
+        "challengeIds": [
+          "learning-curve.bug"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 1,
+        "competencyId": "learning-curve.bug",
+        "challengeIds": [
+          "learning-curve.bug",
+          "learning-curve.practice"
+        ]
+      },
+      {
+        "section": "doneCriteria",
+        "itemIndex": 0,
+        "competencyId": "learning-curve.practice",
+        "challengeIds": [
+          "learning-curve.practice"
+        ]
+      }
+    ],
+    "passPolicy": {
+      "requiredPillars": [
+        "essence",
+        "tooling",
+        "pitfall",
+        "practice"
+      ]
+    }
+  },
+  "labs": [
+    {
+      "kind": "decision",
+      "id": "learning.pattern.0",
+      "title": "Chẩn đoán khi tăng số mẫu",
+      "description": "So khoảng cách train–validation và độ nghiêng cuối đường. Gói labs/local/model-practice tạo chart thật.",
+      "stages": [
+        {
+          "id": "gap",
+          "label": "Train cao và validation còn tăng",
+          "options": [
+            {
+              "id": "a",
+              "label": "Thử thêm mẫu cùng phân bố hoặc giảm variance",
+              "note": "Khoảng cách có thể giảm khi có thêm data."
+            },
+            {
+              "id": "b",
+              "label": "Kết luận chắc chắn cần model phức tạp hơn",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "plateau",
+          "label": "Cả hai đường cùng thấp và phẳng",
+          "options": [
+            {
+              "id": "a",
+              "label": "Nói chắc chắn chỉ cần thêm data",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "b",
+              "label": "Kiểm feature/capacity trước khi chỉ tăng data",
+              "note": "Biểu hiện phù hợp bias cao, cần kiểm nguyên nhân."
+            }
+          ]
+        },
+        {
+          "id": "variance",
+          "label": "Kết quả dao động giữa fold",
+          "options": [
+            {
+              "id": "a",
+              "label": "Hiện trung bình cùng độ lệch chuẩn",
+              "note": "Nêu uncertainty qua fold."
+            },
+            {
+              "id": "b",
+              "label": "Chọn seed thuận lợi nhất",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "kind": "table",
+        "columns": [
+          "Train n",
+          "Train",
+          "Validation",
+          "SD"
+        ],
+        "rows": [
+          [
+            30,
+            0.98,
+            0.63,
+            0.09
+          ],
+          [
+            60,
+            0.96,
+            0.7,
+            0.06
+          ],
+          [
+            90,
+            0.93,
+            0.77,
+            0.05
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "decision",
+      "id": "learning.pattern.1",
+      "title": "Chẩn đoán khi tăng số mẫu",
+      "description": "So khoảng cách train–validation và độ nghiêng cuối đường. Gói labs/local/model-practice tạo chart thật.",
+      "stages": [
+        {
+          "id": "gap",
+          "label": "Train cao và validation còn tăng",
+          "options": [
+            {
+              "id": "a",
+              "label": "Thử thêm mẫu cùng phân bố hoặc giảm variance",
+              "note": "Khoảng cách có thể giảm khi có thêm data."
+            },
+            {
+              "id": "b",
+              "label": "Kết luận chắc chắn cần model phức tạp hơn",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "plateau",
+          "label": "Cả hai đường cùng thấp và phẳng",
+          "options": [
+            {
+              "id": "a",
+              "label": "Nói chắc chắn chỉ cần thêm data",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "b",
+              "label": "Kiểm feature/capacity trước khi chỉ tăng data",
+              "note": "Biểu hiện phù hợp bias cao, cần kiểm nguyên nhân."
+            }
+          ]
+        },
+        {
+          "id": "variance",
+          "label": "Kết quả dao động giữa fold",
+          "options": [
+            {
+              "id": "a",
+              "label": "Hiện trung bình cùng độ lệch chuẩn",
+              "note": "Nêu uncertainty qua fold."
+            },
+            {
+              "id": "b",
+              "label": "Chọn seed thuận lợi nhất",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "kind": "table",
+        "columns": [
+          "Train n",
+          "Train",
+          "Validation",
+          "SD"
+        ],
+        "rows": [
+          [
+            30,
+            0.71,
+            0.61,
+            0.08
+          ],
+          [
+            60,
+            0.69,
+            0.64,
+            0.05
+          ],
+          [
+            90,
+            0.68,
+            0.66,
+            0.04
+          ]
+        ]
+      }
+    }
+  ],
+  "guide": {
+    "intro": "Learning curve thay kích thước train. Khoảng cách train–validation và độ dốc giúp quyết định thu thêm dữ liệu hay đổi model.",
+    "next": "Đọc bảng theo kích thước train rồi sinh curve và vẽ bằng gói local.",
+    "methods": [
+      {
+        "label": "Giữ cùng thước đo",
+        "description": "learning_curve thay số mẫu train. Dùng cùng scoring ở train/validation. Giữ tập đánh giá của mỗi fold tách khỏi fit."
+      },
+      {
+        "label": "Bias và variance",
+        "description": "Cả hai đường thấp và gần nhau có thể là bias. Train cao, validation thấp gợi ý variance. Nếu validation còn tăng, thêm dữ liệu cùng phân bố có thể giúp."
+      },
+      {
+        "label": "Đọc uncertainty",
+        "description": "Đường trung bình cùng SD qua fold mô tả dao động. Dùng nhiều split có quy tắc. Theo dõi leakage, shift và cỡ mẫu khi đưa khuyến nghị."
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "learning-curve.source1",
+      "publisher": "scikit-learn",
+      "title": "Validation curves: plotting scores",
+      "url": "https://scikit-learn.org/stable/modules/learning_curve.html",
+      "purpose": "Đối chiếu API và giả định của phương pháp.",
+      "versionScope": "Tài liệu tham chiếu",
+      "retrievedOn": "2026-11-26",
+      "topicIds": [
+        81
+      ],
+      "licenseStatus": "reference_link_only_no_copied_assets",
+      "attribution": "scikit-learn",
+      "notes": "Đọc sâu tùy chọn."
+    }
+  ],
+  "variantSets": [
+    {
+      "id": "learning-curve.concept.variants",
+      "fixtureRef": "learning-curve.concept.fixtures",
+      "variants": [
+        {
+          "id": "learning-curve.concept.a",
+          "context": "Train cao và validation thấp nhưng còn dốc lên.",
+          "solution": "Gap lớn gợi ý variance. Cả hai thấp có thể kiểm bias và feature.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "gap",
+              "label": "Khi gap lớn và validation còn tăng",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Đo lợi ích từ thêm data hoặc regularization"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Khẳng định cần tăng complexity"
+                }
+              ],
+              "feedback": "Mẫu mới có thể giảm variance."
+            },
+            {
+              "kind": "choice",
+              "id": "plateau",
+              "label": "Khi cả hai đường thấp và phẳng",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Thu thêm gấp chục mẫu trong mọi trường hợp"
+                },
+                {
+                  "id": "correct",
+                  "label": "Kiểm feature, capacity và hợp đồng dữ liệu"
+                }
+              ],
+              "feedback": "Bias cao có thể không giải bằng data cùng loại."
+            }
+          ]
+        },
+        {
+          "id": "learning-curve.concept.b",
+          "context": "Cả hai đường hội tụ ở điểm thấp.",
+          "solution": "Gap lớn gợi ý variance. Cả hai thấp có thể kiểm bias và feature.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "gap",
+              "label": "Khi gap lớn và validation còn tăng",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Khẳng định cần tăng complexity"
+                },
+                {
+                  "id": "correct",
+                  "label": "Đo lợi ích từ thêm data hoặc regularization"
+                }
+              ],
+              "feedback": "Mẫu mới có thể giảm variance."
+            },
+            {
+              "kind": "choice",
+              "id": "plateau",
+              "label": "Khi cả hai đường thấp và phẳng",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Kiểm feature, capacity và hợp đồng dữ liệu"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Thu thêm gấp chục mẫu trong mọi trường hợp"
+                }
+              ],
+              "feedback": "Bias cao có thể không giải bằng data cùng loại."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "learning-curve.tool.variants",
+      "fixtureRef": "learning-curve.tool.fixtures",
+      "variants": [
+        {
+          "id": "learning-curve.tool.a",
+          "context": "Cần so điểm ở nhiều train_sizes.",
+          "solution": "Dùng learning_curve và scorer thống nhất, báo mean/SD theo fold.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "api",
+              "label": "Sweep theo số mẫu train",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "sklearn.model_selection.learning_curve()"
+                },
+                {
+                  "id": "wrong",
+                  "label": "validation_curve() sweep max_depth"
+                }
+              ],
+              "feedback": "Learning curve thay train size."
+            },
+            {
+              "kind": "choice",
+              "id": "summary",
+              "label": "Nêu uncertainty của curve",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Chỉ vẽ một số tốt nhất"
+                },
+                {
+                  "id": "correct",
+                  "label": "Vẽ band SD across folds cùng mean"
+                }
+              ],
+              "feedback": "Band phản ánh biến động phép đo."
+            }
+          ]
+        },
+        {
+          "id": "learning-curve.tool.b",
+          "context": "Muốn show độ biến động.",
+          "solution": "Dùng learning_curve và scorer thống nhất, báo mean/SD theo fold.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "api",
+              "label": "Sweep theo số mẫu train",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "validation_curve() sweep max_depth"
+                },
+                {
+                  "id": "correct",
+                  "label": "sklearn.model_selection.learning_curve()"
+                }
+              ],
+              "feedback": "Learning curve thay train size."
+            },
+            {
+              "kind": "choice",
+              "id": "summary",
+              "label": "Nêu uncertainty của curve",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Vẽ band SD across folds cùng mean"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Chỉ vẽ một số tốt nhất"
+                }
+              ],
+              "feedback": "Band phản ánh biến động phép đo."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "learning-curve.bug.variants",
+      "fixtureRef": "learning-curve.bug.fixtures",
+      "variants": [
+        {
+          "id": "learning-curve.bug.a",
+          "context": "Train là accuracy, validation là F1.",
+          "solution": "Dùng chung metric và chạy nhiều fold/seed có quy tắc.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "metric",
+              "label": "So gap trực tiếp",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Dùng cùng metric train và validation"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Lấy hiệu accuracy − F1"
+                }
+              ],
+              "feedback": "Hai phép đo khác quy ước."
+            },
+            {
+              "kind": "choice",
+              "id": "repeat",
+              "label": "Giảm ảnh hưởng một split",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Chọn kết quả trông thuyết phục"
+                },
+                {
+                  "id": "correct",
+                  "label": "Dùng CV có lặp và báo SD"
+                }
+              ],
+              "feedback": "Thử lặp đo biến động."
+            }
+          ]
+        },
+        {
+          "id": "learning-curve.bug.b",
+          "context": "Kết luận dựa duy nhất một split.",
+          "solution": "Dùng chung metric và chạy nhiều fold/seed có quy tắc.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "metric",
+              "label": "So gap trực tiếp",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Lấy hiệu accuracy − F1"
+                },
+                {
+                  "id": "correct",
+                  "label": "Dùng cùng metric train và validation"
+                }
+              ],
+              "feedback": "Hai phép đo khác quy ước."
+            },
+            {
+              "kind": "choice",
+              "id": "repeat",
+              "label": "Giảm ảnh hưởng một split",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Dùng CV có lặp và báo SD"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Chọn kết quả trông thuyết phục"
+                }
+              ],
+              "feedback": "Thử lặp đo biến động."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "learning-curve.practice.variants",
+      "fixtureRef": "learning-curve.practice.fixtures",
+      "variants": [
+        {
+          "id": "learning-curve.practice.a",
+          "context": "Dùng seed 13.",
+          "solution": "Cùng CV và metric, đổi cỡ train và đọc gap. Gói local vẽ hai đường cùng band.",
+          "fields": [],
+          "exercise": {
+            "kind": "code",
+            "lab": {
+              "kind": "code",
+              "id": "learning.data.0",
+              "title": "Đo learning curve của logistic và boosted tree",
+              "description": "Viết measure_curve(case). Tạo make_classification(n_samples=65,n_features=case.features,n_informative=3,n_redundant=1,class_sep=0.9,flip_y=.08,random_state=case.seed). So scaler+logistic(max_iter=300) và GradientBoostingClassifier(n_estimators=10,max_depth=2,random_state=9). Dùng RepeatedStratifiedKFold(3×2,random_state=5), train_sizes [.5,.75,1], balanced_accuracy, shuffle=True, random_state=6. Trả linear và boosted → sizes, train mean, validation mean, validation_sd ddof=0.",
+              "language": "python",
+              "packages": "sklearn",
+              "starter": "# Viết lời giải ở đây.\n",
+              "fixtures": [
+                {
+                  "id": "case.0",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"seed\":13,\"features\":5}"
+                    }
+                  ],
+                  "tables": []
+                },
+                {
+                  "id": "case.1",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"seed\":15,\"features\":5}"
+                    }
+                  ],
+                  "tables": []
+                }
+              ],
+              "contract": {
+                "output": "result",
+                "functions": [
+                  "measure_curve"
+                ],
+                "vectorized": false
+              }
+            },
+            "expected": [
+              {
+                "linear": {
+                  "sizes": [
+                    21,
+                    32,
+                    43
+                  ],
+                  "train": [
+                    0.8531986531986532,
+                    0.880929980465584,
+                    0.8962842712842712
+                  ],
+                  "validation": [
+                    0.8083333333333335,
+                    0.8484848484848485,
+                    0.8939393939393939
+                  ],
+                  "validation_sd": [
+                    0.09122734696236907,
+                    0.09340021216619661,
+                    0.0934002121661966
+                  ]
+                },
+                "boosted": {
+                  "sizes": [
+                    21,
+                    32,
+                    43
+                  ],
+                  "train": [
+                    0.9601851851851854,
+                    0.9523367241633496,
+                    0.9659090909090912
+                  ],
+                  "validation": [
+                    0.737121212121212,
+                    0.8257575757575758,
+                    0.8393939393939395
+                  ],
+                  "validation_sd": [
+                    0.1242170151401224,
+                    0.12967608158048252,
+                    0.1221554204287659
+                  ]
+                }
+              },
+              {
+                "linear": {
+                  "sizes": [
+                    21,
+                    32,
+                    43
+                  ],
+                  "train": [
+                    0.6857235357235357,
+                    0.7602795284780579,
+                    0.7448859715164063
+                  ],
+                  "validation": [
+                    0.6,
+                    0.688510101010101,
+                    0.7369949494949496
+                  ],
+                  "validation_sd": [
+                    0.04000353902311702,
+                    0.05516347527289452,
+                    0.07304017372555602
+                  ]
+                },
+                "boosted": {
+                  "sizes": [
+                    21,
+                    32,
+                    43
+                  ],
+                  "train": [
+                    0.9215608465608466,
+                    0.9134424603174605,
+                    0.9065883995231822
+                  ],
+                  "validation": [
+                    0.5910353535353536,
+                    0.6316919191919191,
+                    0.6315656565656566
+                  ],
+                  "validation_sd": [
+                    0.05471777051154505,
+                    0.06454144820085532,
+                    0.08334557608263114
+                  ]
+                }
+              }
+            ],
+            "solution": "import json\nfrom pathlib import Path\nimport numpy as np\nfrom sklearn.datasets import make_classification\nfrom sklearn.ensemble import GradientBoostingClassifier\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.model_selection import RepeatedStratifiedKFold, learning_curve\nfrom sklearn.pipeline import make_pipeline\nfrom sklearn.preprocessing import StandardScaler\n\ndef measure_curve(case):\n    x,y = make_classification(n_samples=65,n_features=case[\"features\"],n_informative=3,n_redundant=1,\n                             class_sep=0.9,flip_y=.08,random_state=case[\"seed\"])\n    split = RepeatedStratifiedKFold(n_splits=3,n_repeats=2,random_state=5)\n    models = {\"linear\":make_pipeline(StandardScaler(),LogisticRegression(max_iter=300)),\n              \"boosted\":GradientBoostingClassifier(n_estimators=10,max_depth=2,random_state=9)}\n    result = {}\n    for name,model in models.items():\n        sizes,train,valid = learning_curve(model,x,y,train_sizes=[.5,.75,1.0],cv=split,\n                    scoring=\"balanced_accuracy\",shuffle=True,random_state=6,error_score=\"raise\")\n        result[name] = {\"sizes\":sizes.tolist(),\"train\":train.mean(axis=1).tolist(),\n                        \"validation\":valid.mean(axis=1).tolist(),\"validation_sd\":np.std(valid,axis=1).tolist()}\n    return result\n\nresult = measure_curve(json.loads(Path(\"data.json\").read_text(encoding=\"utf8\")))\n",
+            "tolerance": 0.000001,
+            "feedback": "Đối chiếu đầu ra trên các bộ dữ liệu. Kiểm tên biến hoặc tệp, đơn vị và trường hợp biên."
+          }
+        },
+        {
+          "id": "learning-curve.practice.b",
+          "context": "Dùng seed 14.",
+          "solution": "Cùng CV và metric, đổi cỡ train và đọc gap. Gói local vẽ hai đường cùng band.",
+          "fields": [],
+          "exercise": {
+            "kind": "code",
+            "lab": {
+              "kind": "code",
+              "id": "learning.data.1",
+              "title": "Đo learning curve của logistic và boosted tree",
+              "description": "Viết measure_curve(case). Tạo make_classification(n_samples=65,n_features=case.features,n_informative=3,n_redundant=1,class_sep=0.9,flip_y=.08,random_state=case.seed). So scaler+logistic(max_iter=300) và GradientBoostingClassifier(n_estimators=10,max_depth=2,random_state=9). Dùng RepeatedStratifiedKFold(3×2,random_state=5), train_sizes [.5,.75,1], balanced_accuracy, shuffle=True, random_state=6. Trả linear và boosted → sizes, train mean, validation mean, validation_sd ddof=0.",
+              "language": "python",
+              "packages": "sklearn",
+              "starter": "# Viết lời giải ở đây.\n",
+              "fixtures": [
+                {
+                  "id": "case.0",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"seed\":14,\"features\":5}"
+                    }
+                  ],
+                  "tables": []
+                },
+                {
+                  "id": "case.1",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"seed\":15,\"features\":5}"
+                    }
+                  ],
+                  "tables": []
+                }
+              ],
+              "contract": {
+                "output": "result",
+                "functions": [
+                  "measure_curve"
+                ],
+                "vectorized": false
+              }
+            },
+            "expected": [
+              {
+                "linear": {
+                  "sizes": [
+                    21,
+                    32,
+                    43
+                  ],
+                  "train": [
+                    0.6980639730639732,
+                    0.740359477124183,
+                    0.7455008156095112
+                  ],
+                  "validation": [
+                    0.6744949494949495,
+                    0.6824494949494949,
+                    0.7032828282828283
+                  ],
+                  "validation_sd": [
+                    0.09654328065847988,
+                    0.059262920881862136,
+                    0.028965648182197396
+                  ]
+                },
+                "boosted": {
+                  "sizes": [
+                    21,
+                    32,
+                    43
+                  ],
+                  "train": [
+                    0.9569444444444445,
+                    0.924910519763461,
+                    0.8746737561954953
+                  ],
+                  "validation": [
+                    0.6320707070707071,
+                    0.6430555555555556,
+                    0.7061868686868688
+                  ],
+                  "validation_sd": [
+                    0.0896393509768259,
+                    0.12303118676184904,
+                    0.03370550004967458
+                  ]
+                }
+              },
+              {
+                "linear": {
+                  "sizes": [
+                    21,
+                    32,
+                    43
+                  ],
+                  "train": [
+                    0.6857235357235357,
+                    0.7602795284780579,
+                    0.7448859715164063
+                  ],
+                  "validation": [
+                    0.6,
+                    0.688510101010101,
+                    0.7369949494949496
+                  ],
+                  "validation_sd": [
+                    0.04000353902311702,
+                    0.05516347527289452,
+                    0.07304017372555602
+                  ]
+                },
+                "boosted": {
+                  "sizes": [
+                    21,
+                    32,
+                    43
+                  ],
+                  "train": [
+                    0.9215608465608466,
+                    0.9134424603174605,
+                    0.9065883995231822
+                  ],
+                  "validation": [
+                    0.5910353535353536,
+                    0.6316919191919191,
+                    0.6315656565656566
+                  ],
+                  "validation_sd": [
+                    0.05471777051154505,
+                    0.06454144820085532,
+                    0.08334557608263114
+                  ]
+                }
+              }
+            ],
+            "solution": "import json\nfrom pathlib import Path\nimport numpy as np\nfrom sklearn.datasets import make_classification\nfrom sklearn.ensemble import GradientBoostingClassifier\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.model_selection import RepeatedStratifiedKFold, learning_curve\nfrom sklearn.pipeline import make_pipeline\nfrom sklearn.preprocessing import StandardScaler\n\ndef measure_curve(case):\n    x,y = make_classification(n_samples=65,n_features=case[\"features\"],n_informative=3,n_redundant=1,\n                             class_sep=0.9,flip_y=.08,random_state=case[\"seed\"])\n    split = RepeatedStratifiedKFold(n_splits=3,n_repeats=2,random_state=5)\n    models = {\"linear\":make_pipeline(StandardScaler(),LogisticRegression(max_iter=300)),\n              \"boosted\":GradientBoostingClassifier(n_estimators=10,max_depth=2,random_state=9)}\n    result = {}\n    for name,model in models.items():\n        sizes,train,valid = learning_curve(model,x,y,train_sizes=[.5,.75,1.0],cv=split,\n                    scoring=\"balanced_accuracy\",shuffle=True,random_state=6,error_score=\"raise\")\n        result[name] = {\"sizes\":sizes.tolist(),\"train\":train.mean(axis=1).tolist(),\n                        \"validation\":valid.mean(axis=1).tolist(),\"validation_sd\":np.std(valid,axis=1).tolist()}\n    return result\n\nresult = measure_curve(json.loads(Path(\"data.json\").read_text(encoding=\"utf8\")))\n",
+            "tolerance": 0.000001,
+            "feedback": "Đối chiếu đầu ra trên các bộ dữ liệu. Kiểm tên biến hoặc tệp, đơn vị và trường hợp biên."
+          }
+        }
+      ]
+    }
+  ],
+  "integrity": {
+    "sha256": "aa4764aa96b71df3967bff77f08223ef334a2b39e0d94726292688f55a9e0db9",
+    "sizeBytes": 15532
+  }
+}

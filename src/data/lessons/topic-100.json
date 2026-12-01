@@ -1,0 +1,1194 @@
+{
+  "lesson": {
+    "schemaVersion": 1,
+    "id": "topic.100",
+    "topicId": 100,
+    "scope": "topic",
+    "status": "review",
+    "revision": 1,
+    "title": "System Design cho Machine Learning",
+    "objectives": [
+      {
+        "id": "ml-system.concept",
+        "text": "Chọn kiến trúc theo nhu cầu ra quyết định."
+      },
+      {
+        "id": "ml-system.tool",
+        "text": "Dùng checklist để phát hiện mắt xích thiếu."
+      },
+      {
+        "id": "ml-system.bug",
+        "text": "Sửa thiết kế vượt phạm vi hoặc bỏ dependency."
+      },
+      {
+        "id": "ml-system.practice",
+        "text": "Lắp luồng data đến monitor và vạch rõ chi phí, SLO, fallback."
+      }
+    ],
+    "sourceRefs": [
+      {
+        "section": "objective",
+        "itemIndex": 0
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 0
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 1
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 2
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 3
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 4
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 5
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 6
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 7
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 8
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 9
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 10
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 11
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 0
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 0
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 0
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 1
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 2
+      },
+      {
+        "section": "doneCriteria",
+        "itemIndex": 0
+      }
+    ],
+    "sources": [
+      "ml-system.source1"
+    ],
+    "game": {
+      "type": "DECISION_SCENARIO",
+      "scenarioRef": "system.review.0",
+      "objectiveMetricIds": [
+        "evidence"
+      ],
+      "allowMultipleSolutions": true
+    },
+    "challenges": [
+      {
+        "id": "ml-system.concept",
+        "pillar": "essence",
+        "required": true,
+        "prompt": "Phân biệt batch, online và độ trễ",
+        "variantSetId": "ml-system.concept.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "ml-system.concept.fixtures"
+        },
+        "hints": [
+          "Đọc tình huống.",
+          "Xác định điều cần kiểm.",
+          "Đối chiếu với ví dụ trong Khám phá."
+        ]
+      },
+      {
+        "id": "ml-system.tool",
+        "pillar": "tooling",
+        "required": true,
+        "prompt": "Ghép SLO, registry, cache và monitoring",
+        "variantSetId": "ml-system.tool.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "ml-system.tool.fixtures"
+        },
+        "hints": [
+          "Đọc tình huống.",
+          "Xác định điều cần kiểm.",
+          "Đối chiếu với ví dụ trong Khám phá."
+        ]
+      },
+      {
+        "id": "ml-system.bug",
+        "pillar": "pitfall",
+        "required": true,
+        "prompt": "Bắt thiếu data, monitoring và fallback",
+        "variantSetId": "ml-system.bug.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "ml-system.bug.fixtures"
+        },
+        "hints": [
+          "Đọc tình huống.",
+          "Xác định điều cần kiểm.",
+          "Đối chiếu với ví dụ trong Khám phá."
+        ]
+      },
+      {
+        "id": "ml-system.practice",
+        "pillar": "practice",
+        "required": true,
+        "prompt": "Thiết kế batch và online cùng điều kiện failure",
+        "variantSetId": "ml-system.practice.variants",
+        "validator": {
+          "id": "engine.artifact",
+          "version": 1,
+          "fixtureRef": "ml-system.practice.fixtures"
+        },
+        "hints": [
+          "Đọc yêu cầu latency và số lần scoring.",
+          "Đặt version, quyền truy cập và fallback.",
+          "Ghi label feedback và cách kiểm."
+        ]
+      }
+    ],
+    "coverage": [
+      {
+        "section": "objective",
+        "itemIndex": 0,
+        "competencyId": "ml-system.practice",
+        "challengeIds": [
+          "ml-system.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 0,
+        "competencyId": "ml-system.concept",
+        "challengeIds": [
+          "ml-system.concept",
+          "ml-system.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 1,
+        "competencyId": "ml-system.concept",
+        "challengeIds": [
+          "ml-system.concept",
+          "ml-system.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 2,
+        "competencyId": "ml-system.tool",
+        "challengeIds": [
+          "ml-system.tool",
+          "ml-system.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 3,
+        "competencyId": "ml-system.tool",
+        "challengeIds": [
+          "ml-system.tool",
+          "ml-system.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 4,
+        "competencyId": "ml-system.tool",
+        "challengeIds": [
+          "ml-system.tool",
+          "ml-system.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 5,
+        "competencyId": "ml-system.tool",
+        "challengeIds": [
+          "ml-system.tool",
+          "ml-system.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 6,
+        "competencyId": "ml-system.bug",
+        "challengeIds": [
+          "ml-system.bug",
+          "ml-system.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 7,
+        "competencyId": "ml-system.tool",
+        "challengeIds": [
+          "ml-system.tool",
+          "ml-system.bug",
+          "ml-system.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 8,
+        "competencyId": "ml-system.bug",
+        "challengeIds": [
+          "ml-system.bug",
+          "ml-system.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 9,
+        "competencyId": "ml-system.bug",
+        "challengeIds": [
+          "ml-system.bug",
+          "ml-system.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 10,
+        "competencyId": "ml-system.tool",
+        "challengeIds": [
+          "ml-system.tool",
+          "ml-system.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 11,
+        "competencyId": "ml-system.concept",
+        "challengeIds": [
+          "ml-system.concept",
+          "ml-system.tool",
+          "ml-system.practice"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 0,
+        "competencyId": "ml-system.tool",
+        "challengeIds": [
+          "ml-system.tool",
+          "ml-system.practice"
+        ]
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 0,
+        "competencyId": "ml-system.practice",
+        "challengeIds": [
+          "ml-system.practice"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 0,
+        "competencyId": "ml-system.bug",
+        "challengeIds": [
+          "ml-system.bug",
+          "ml-system.practice"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 1,
+        "competencyId": "ml-system.bug",
+        "challengeIds": [
+          "ml-system.bug"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 2,
+        "competencyId": "ml-system.bug",
+        "challengeIds": [
+          "ml-system.bug",
+          "ml-system.practice"
+        ]
+      },
+      {
+        "section": "doneCriteria",
+        "itemIndex": 0,
+        "competencyId": "ml-system.practice",
+        "challengeIds": [
+          "ml-system.practice"
+        ]
+      }
+    ],
+    "passPolicy": {
+      "requiredPillars": [
+        "essence",
+        "tooling",
+        "pitfall",
+        "practice"
+      ]
+    }
+  },
+  "labs": [
+    {
+      "kind": "decision",
+      "id": "system.review.0",
+      "title": "Thiết kế kiến trúc ML theo SLO",
+      "description": "Tình huống churn batch hằng ngày, tải 100.000 tài khoản mỗi đêm. Hoàn tất trước 06:00.",
+      "stages": [
+        {
+          "id": "service",
+          "label": "Luồng inference",
+          "options": [
+            {
+              "id": "a",
+              "label": "Batch đọc snapshot, file scoring có version, đội retention lấy danh sách",
+              "note": "Kiến trúc bám thời điểm quyết định."
+            },
+            {
+              "id": "b",
+              "label": "Một model endpoint bất kể yêu cầu latency hay batch",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "features",
+          "label": "Data và version",
+          "options": [
+            {
+              "id": "a",
+              "label": "Train dùng dữ liệu tương lai và online dùng biến đổi riêng",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "b",
+              "label": "Đồng bộ feature registry, point-in-time và artifact version",
+              "note": "Hợp đồng chung giảm skew."
+            }
+          ]
+        },
+        {
+          "id": "scale",
+          "label": "Tải, cache và chi phí",
+          "options": [
+            {
+              "id": "a",
+              "label": "Ước lượng throughput, latency, TTL và chi phí theo tải đo",
+              "note": "Capacity cần số liệu và giới hạn."
+            },
+            {
+              "id": "b",
+              "label": "Dựng cluster tối đa trước pilot",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "fallback",
+          "label": "Xử lý failure",
+          "options": [
+            {
+              "id": "a",
+              "label": "Trả lỗi ngầm hoặc score bừa khi dependencies down",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "b",
+              "label": "Giữ kết quả ngày trước có nhãn stale và cảnh báo nếu pipeline fail",
+              "note": "Fallback có owner và telemetry."
+            }
+          ]
+        },
+        {
+          "id": "feedback",
+          "label": "Kiểm quyền, tín hiệu và retrain",
+          "options": [
+            {
+              "id": "a",
+              "label": "Least privilege, log request/model ID, monitor data, lấy feedback label rồi cân retrain",
+              "note": "Tín hiệu, label delay và access có quy trình riêng."
+            },
+            {
+              "id": "b",
+              "label": "Cho client đọc raw feature và tự retrain trên mọi drift",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "kind": "table",
+        "columns": [
+          "Yêu cầu",
+          "Ngân sách"
+        ],
+        "rows": [
+          [
+            "Tải",
+            "100.000 tài khoản mỗi đêm"
+          ],
+          [
+            "SLO",
+            "Hoàn tất trước 06:00"
+          ],
+          [
+            "Fallback",
+            "Giữ kết quả ngày trước có nhãn stale và cảnh báo nếu pipeline fail"
+          ]
+        ]
+      },
+      "exportTitle": "Architecture decision và runbook"
+    },
+    {
+      "kind": "decision",
+      "id": "system.review.1",
+      "title": "Thiết kế kiến trúc ML theo SLO",
+      "description": "Tình huống fraud online mô phỏng, tải 120 yêu cầu/giây. p95 90 ms đã đo ở môi trường thử.",
+      "stages": [
+        {
+          "id": "service",
+          "label": "Luồng inference",
+          "options": [
+            {
+              "id": "a",
+              "label": "API gọi online feature cache có TTL, model phục vụ mỗi request",
+              "note": "Kiến trúc bám thời điểm quyết định."
+            },
+            {
+              "id": "b",
+              "label": "Một model endpoint bất kể yêu cầu latency hay batch",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "features",
+          "label": "Data và version",
+          "options": [
+            {
+              "id": "a",
+              "label": "Train dùng dữ liệu tương lai và online dùng biến đổi riêng",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "b",
+              "label": "Đồng bộ feature registry, point-in-time và artifact version",
+              "note": "Hợp đồng chung giảm skew."
+            }
+          ]
+        },
+        {
+          "id": "scale",
+          "label": "Tải, cache và chi phí",
+          "options": [
+            {
+              "id": "a",
+              "label": "Ước lượng throughput, latency, TTL và chi phí theo tải đo",
+              "note": "Capacity cần số liệu và giới hạn."
+            },
+            {
+              "id": "b",
+              "label": "Dựng cluster tối đa trước pilot",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "fallback",
+          "label": "Xử lý failure",
+          "options": [
+            {
+              "id": "a",
+              "label": "Trả lỗi ngầm hoặc score bừa khi dependencies down",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "b",
+              "label": "Timeout fallback sang rule giới hạn và đẩy case nghi ngờ cho review",
+              "note": "Fallback có owner và telemetry."
+            }
+          ]
+        },
+        {
+          "id": "feedback",
+          "label": "Kiểm quyền, tín hiệu và retrain",
+          "options": [
+            {
+              "id": "a",
+              "label": "Least privilege, log request/model ID, monitor data, lấy feedback label rồi cân retrain",
+              "note": "Tín hiệu, label delay và access có quy trình riêng."
+            },
+            {
+              "id": "b",
+              "label": "Cho client đọc raw feature và tự retrain trên mọi drift",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "kind": "table",
+        "columns": [
+          "Yêu cầu",
+          "Ngân sách"
+        ],
+        "rows": [
+          [
+            "Tải",
+            "120 yêu cầu/giây"
+          ],
+          [
+            "SLO",
+            "p95 90 ms đã đo ở môi trường thử"
+          ],
+          [
+            "Fallback",
+            "Timeout fallback sang rule giới hạn và đẩy case nghi ngờ cho review"
+          ]
+        ]
+      },
+      "exportTitle": "Architecture decision và runbook"
+    }
+  ],
+  "guide": {
+    "intro": "Thiết kế hai hệ thống từ dữ liệu tới hành động. Dùng SLO để quyết định batch/online, chịu tải, độ tin cậy và chi phí.",
+    "next": "Thử tình huống trong Khám phá, rồi áp dụng trên dữ liệu mới ở Thực hành.",
+    "methods": [
+      {
+        "label": "Inference theo thời điểm cần",
+        "description": "Batch bám lịch hoặc window cho danh sách lớn. Online có client/API, feature retrieval, model service và latency budget. Registry lưu artifact/version có owner."
+      },
+      {
+        "label": "Độ trễ, tải và fallback",
+        "description": "Phân bổ budget cho feature, predict, mạng và reserve. Cache có TTL và scope. Mở rộng theo throughput đo được. Nếu model/dependency xuống, dùng quy tắc dự phòng hoặc báo stale có kiểm."
+      },
+      {
+        "label": "Vòng phản hồi",
+        "description": "Hạn chế quyền đọc feature và quyền phát hành. Log request/run ID, model version và tín hiệu. Thu label đến trễ, kiểm drift theo nhóm, quyết định retrain và version rollback."
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "ml-system.source1",
+      "publisher": "Google Developers",
+      "title": "Rules of Machine Learning",
+      "url": "https://developers.google.com/machine-learning/guides/rules-of-ml",
+      "purpose": "Đối chiếu hạ tầng dự đoán và monitoring.",
+      "versionScope": "Tài liệu tham chiếu",
+      "retrievedOn": "2026-11-26",
+      "topicIds": [
+        100
+      ],
+      "licenseStatus": "reference_link_only_no_copied_assets",
+      "attribution": "Google Developers",
+      "notes": "Đọc sâu tùy chọn."
+    }
+  ],
+  "variantSets": [
+    {
+      "id": "ml-system.concept.variants",
+      "fixtureRef": "ml-system.concept.fixtures",
+      "variants": [
+        {
+          "id": "ml-system.concept.a",
+          "context": "Đội churn gọi danh sách mỗi sáng.",
+          "solution": "Batch hợp danh sách theo kỳ. Online phục vụ quyết định tức thời.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "inference",
+              "label": "Danh sách chỉ dùng mỗi sáng",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Batch lịch chạy rõ"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Online mỗi event cho mọi người"
+                }
+              ],
+              "feedback": "Batch giữ phức tạp phù hợp."
+            },
+            {
+              "kind": "choice",
+              "id": "online",
+              "label": "Yêu cầu quyết định trong 90ms",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Chờ tổng hợp cuối ngày"
+                },
+                {
+                  "id": "correct",
+                  "label": "Online predict có latency budget"
+                }
+              ],
+              "feedback": "Xử lý khi request tới."
+            }
+          ]
+        },
+        {
+          "id": "ml-system.concept.b",
+          "context": "API cần quyết định khi giao dịch tới.",
+          "solution": "Batch hợp danh sách theo kỳ. Online phục vụ quyết định tức thời.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "inference",
+              "label": "Danh sách chỉ dùng mỗi sáng",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Online mỗi event cho mọi người"
+                },
+                {
+                  "id": "correct",
+                  "label": "Batch lịch chạy rõ"
+                }
+              ],
+              "feedback": "Batch giữ phức tạp phù hợp."
+            },
+            {
+              "kind": "choice",
+              "id": "online",
+              "label": "Yêu cầu quyết định trong 90ms",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Online predict có latency budget"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Chờ tổng hợp cuối ngày"
+                }
+              ],
+              "feedback": "Xử lý khi request tới."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ml-system.tool.variants",
+      "fixtureRef": "ml-system.tool.fixtures",
+      "variants": [
+        {
+          "id": "ml-system.tool.a",
+          "context": "Feature service có độ trễ biến động.",
+          "solution": "Chốt TTL, timeout và fallback. Registry/version dùng cho rollback.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "latency",
+              "label": "Đo latency cho SLO",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "p95 cùng throughput và điều kiện tải"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Chỉ mean của ví dụ nhanh"
+                }
+              ],
+              "feedback": "Tail latency ảnh hưởng người dùng."
+            },
+            {
+              "kind": "choice",
+              "id": "version",
+              "label": "Chọn version rollback",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Luôn build từ HEAD hiện tại"
+                },
+                {
+                  "id": "correct",
+                  "label": "Artifact immutable đã xác minh"
+                }
+              ],
+              "feedback": "Registry giữ lịch sử và provenance."
+            }
+          ]
+        },
+        {
+          "id": "ml-system.tool.b",
+          "context": "Model mới cần quay lại nếu lỗi.",
+          "solution": "Chốt TTL, timeout và fallback. Registry/version dùng cho rollback.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "latency",
+              "label": "Đo latency cho SLO",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Chỉ mean của ví dụ nhanh"
+                },
+                {
+                  "id": "correct",
+                  "label": "p95 cùng throughput và điều kiện tải"
+                }
+              ],
+              "feedback": "Tail latency ảnh hưởng người dùng."
+            },
+            {
+              "kind": "choice",
+              "id": "version",
+              "label": "Chọn version rollback",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Artifact immutable đã xác minh"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Luôn build từ HEAD hiện tại"
+                }
+              ],
+              "feedback": "Registry giữ lịch sử và provenance."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ml-system.bug.variants",
+      "fixtureRef": "ml-system.bug.fixtures",
+      "variants": [
+        {
+          "id": "ml-system.bug.a",
+          "context": "Mô hình online không có feature service budget.",
+          "solution": "Tính feature/serving/monitoring chung, chốt đường lỗi.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "components",
+              "label": "Mở rộng sơ đồ chỉ có model",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Thêm dữ liệu, feature, observability và feedback"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Thêm GPU ngay"
+                }
+              ],
+              "feedback": "Data và monitoring là phần của hệ."
+            },
+            {
+              "kind": "choice",
+              "id": "failure",
+              "label": "Xử lý feature timeout",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Bịa feature mặc định không log"
+                },
+                {
+                  "id": "correct",
+                  "label": "Fallback có giới hạn, cảnh báo và đo tác động"
+                }
+              ],
+              "feedback": "Cần minh bạch trạng thái suy giảm."
+            }
+          ]
+        },
+        {
+          "id": "ml-system.bug.b",
+          "context": "Model service lỗi và caller không biết đường dự phòng.",
+          "solution": "Tính feature/serving/monitoring chung, chốt đường lỗi.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "components",
+              "label": "Mở rộng sơ đồ chỉ có model",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Thêm GPU ngay"
+                },
+                {
+                  "id": "correct",
+                  "label": "Thêm dữ liệu, feature, observability và feedback"
+                }
+              ],
+              "feedback": "Data và monitoring là phần của hệ."
+            },
+            {
+              "kind": "choice",
+              "id": "failure",
+              "label": "Xử lý feature timeout",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Fallback có giới hạn, cảnh báo và đo tác động"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Bịa feature mặc định không log"
+                }
+              ],
+              "feedback": "Cần minh bạch trạng thái suy giảm."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ml-system.practice.variants",
+      "fixtureRef": "ml-system.practice.fixtures",
+      "variants": [
+        {
+          "id": "ml-system.practice.a",
+          "context": "Thiết kế churn batch hằng ngày.",
+          "solution": "Đề cương đủ client, feature, inference, artifact, SLO, cache, quyền, monitoring và retraining.",
+          "fields": [],
+          "exercise": {
+            "kind": "decision",
+            "lab": {
+              "kind": "decision",
+              "id": "system.review.0",
+              "title": "Thiết kế kiến trúc ML theo SLO",
+              "description": "Tình huống churn batch hằng ngày, tải 100.000 tài khoản mỗi đêm. Hoàn tất trước 06:00.",
+              "stages": [
+                {
+                  "id": "service",
+                  "label": "Luồng inference",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "Batch đọc snapshot, file scoring có version, đội retention lấy danh sách",
+                      "note": "Kiến trúc bám thời điểm quyết định."
+                    },
+                    {
+                      "id": "b",
+                      "label": "Một model endpoint bất kể yêu cầu latency hay batch",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    }
+                  ]
+                },
+                {
+                  "id": "features",
+                  "label": "Data và version",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "Train dùng dữ liệu tương lai và online dùng biến đổi riêng",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    },
+                    {
+                      "id": "b",
+                      "label": "Đồng bộ feature registry, point-in-time và artifact version",
+                      "note": "Hợp đồng chung giảm skew."
+                    }
+                  ]
+                },
+                {
+                  "id": "scale",
+                  "label": "Tải, cache và chi phí",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "Ước lượng throughput, latency, TTL và chi phí theo tải đo",
+                      "note": "Capacity cần số liệu và giới hạn."
+                    },
+                    {
+                      "id": "b",
+                      "label": "Dựng cluster tối đa trước pilot",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    }
+                  ]
+                },
+                {
+                  "id": "fallback",
+                  "label": "Xử lý failure",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "Trả lỗi ngầm hoặc score bừa khi dependencies down",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    },
+                    {
+                      "id": "b",
+                      "label": "Giữ kết quả ngày trước có nhãn stale và cảnh báo nếu pipeline fail",
+                      "note": "Fallback có owner và telemetry."
+                    }
+                  ]
+                },
+                {
+                  "id": "feedback",
+                  "label": "Kiểm quyền, tín hiệu và retrain",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "Least privilege, log request/model ID, monitor data, lấy feedback label rồi cân retrain",
+                      "note": "Tín hiệu, label delay và access có quy trình riêng."
+                    },
+                    {
+                      "id": "b",
+                      "label": "Cho client đọc raw feature và tự retrain trên mọi drift",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    }
+                  ]
+                }
+              ],
+              "analysis": {
+                "kind": "table",
+                "columns": [
+                  "Yêu cầu",
+                  "Ngân sách"
+                ],
+                "rows": [
+                  [
+                    "Tải",
+                    "100.000 tài khoản mỗi đêm"
+                  ],
+                  [
+                    "SLO",
+                    "Hoàn tất trước 06:00"
+                  ],
+                  [
+                    "Fallback",
+                    "Giữ kết quả ngày trước có nhãn stale và cảnh báo nếu pipeline fail"
+                  ]
+                ]
+              },
+              "exportTitle": "Architecture decision và runbook"
+            },
+            "accepted": {
+              "service": [
+                "a"
+              ],
+              "features": [
+                "b"
+              ],
+              "scale": [
+                "a"
+              ],
+              "fallback": [
+                "b"
+              ],
+              "feedback": [
+                "a"
+              ]
+            },
+            "solution": {
+              "kind": "decision",
+              "choices": {
+                "service": "a",
+                "features": "b",
+                "scale": "a",
+                "fallback": "b",
+                "feedback": "a"
+              }
+            },
+            "feedback": "So sánh từng lựa chọn với câu hỏi, bảng số liệu và điều kiện của tình huống."
+          }
+        },
+        {
+          "id": "ml-system.practice.b",
+          "context": "Thiết kế fraud online mô phỏng.",
+          "solution": "Đề cương đủ client, feature, inference, artifact, SLO, cache, quyền, monitoring và retraining.",
+          "fields": [],
+          "exercise": {
+            "kind": "decision",
+            "lab": {
+              "kind": "decision",
+              "id": "system.review.1",
+              "title": "Thiết kế kiến trúc ML theo SLO",
+              "description": "Tình huống fraud online mô phỏng, tải 120 yêu cầu/giây. p95 90 ms đã đo ở môi trường thử.",
+              "stages": [
+                {
+                  "id": "service",
+                  "label": "Luồng inference",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "API gọi online feature cache có TTL, model phục vụ mỗi request",
+                      "note": "Kiến trúc bám thời điểm quyết định."
+                    },
+                    {
+                      "id": "b",
+                      "label": "Một model endpoint bất kể yêu cầu latency hay batch",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    }
+                  ]
+                },
+                {
+                  "id": "features",
+                  "label": "Data và version",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "Train dùng dữ liệu tương lai và online dùng biến đổi riêng",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    },
+                    {
+                      "id": "b",
+                      "label": "Đồng bộ feature registry, point-in-time và artifact version",
+                      "note": "Hợp đồng chung giảm skew."
+                    }
+                  ]
+                },
+                {
+                  "id": "scale",
+                  "label": "Tải, cache và chi phí",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "Ước lượng throughput, latency, TTL và chi phí theo tải đo",
+                      "note": "Capacity cần số liệu và giới hạn."
+                    },
+                    {
+                      "id": "b",
+                      "label": "Dựng cluster tối đa trước pilot",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    }
+                  ]
+                },
+                {
+                  "id": "fallback",
+                  "label": "Xử lý failure",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "Trả lỗi ngầm hoặc score bừa khi dependencies down",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    },
+                    {
+                      "id": "b",
+                      "label": "Timeout fallback sang rule giới hạn và đẩy case nghi ngờ cho review",
+                      "note": "Fallback có owner và telemetry."
+                    }
+                  ]
+                },
+                {
+                  "id": "feedback",
+                  "label": "Kiểm quyền, tín hiệu và retrain",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "Least privilege, log request/model ID, monitor data, lấy feedback label rồi cân retrain",
+                      "note": "Tín hiệu, label delay và access có quy trình riêng."
+                    },
+                    {
+                      "id": "b",
+                      "label": "Cho client đọc raw feature và tự retrain trên mọi drift",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    }
+                  ]
+                }
+              ],
+              "analysis": {
+                "kind": "table",
+                "columns": [
+                  "Yêu cầu",
+                  "Ngân sách"
+                ],
+                "rows": [
+                  [
+                    "Tải",
+                    "120 yêu cầu/giây"
+                  ],
+                  [
+                    "SLO",
+                    "p95 90 ms đã đo ở môi trường thử"
+                  ],
+                  [
+                    "Fallback",
+                    "Timeout fallback sang rule giới hạn và đẩy case nghi ngờ cho review"
+                  ]
+                ]
+              },
+              "exportTitle": "Architecture decision và runbook"
+            },
+            "accepted": {
+              "service": [
+                "a"
+              ],
+              "features": [
+                "b"
+              ],
+              "scale": [
+                "a"
+              ],
+              "fallback": [
+                "b"
+              ],
+              "feedback": [
+                "a"
+              ]
+            },
+            "solution": {
+              "kind": "decision",
+              "choices": {
+                "service": "a",
+                "features": "b",
+                "scale": "a",
+                "fallback": "b",
+                "feedback": "a"
+              }
+            },
+            "feedback": "So sánh từng lựa chọn với câu hỏi, bảng số liệu và điều kiện của tình huống."
+          }
+        }
+      ]
+    }
+  ],
+  "integrity": {
+    "sha256": "4779f2a0357ccfc369b0faf5b5175cad2a1272de2c865a02abbc1439e4e30a2c",
+    "sizeBytes": 15777
+  }
+}

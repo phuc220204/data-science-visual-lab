@@ -1,0 +1,987 @@
+{
+  "lesson": {
+    "schemaVersion": 1,
+    "id": "topic.87",
+    "topicId": 87,
+    "scope": "topic",
+    "status": "review",
+    "revision": 1,
+    "title": "RAG",
+    "objectives": [
+      {
+        "id": "rag-pipeline.concept",
+        "text": "Phân biệt thiếu retrieval với generation sai."
+      },
+      {
+        "id": "rag-pipeline.tool",
+        "text": "Ghép tool theo stage."
+      },
+      {
+        "id": "rag-pipeline.bug",
+        "text": "Giữ budget và đánh giá retrieval riêng."
+      },
+      {
+        "id": "rag-pipeline.practice",
+        "text": "Xác minh top-K, budget và citation."
+      }
+    ],
+    "sourceRefs": [
+      {
+        "section": "objective",
+        "itemIndex": 0
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 0
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 1
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 2
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 3
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 4
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 5
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 6
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 7
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 8
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 0
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 1
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 0
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 0
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 1
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 2
+      },
+      {
+        "section": "doneCriteria",
+        "itemIndex": 0
+      }
+    ],
+    "sources": [
+      "rag-pipeline.source1",
+      "rag-pipeline.source2"
+    ],
+    "game": {
+      "type": "CODE_REFACTOR_LAB",
+      "language": "python",
+      "mode": "runtime",
+      "starterRef": "rag.pipeline.0",
+      "allowedCommandIds": [
+        "run",
+        "submit"
+      ]
+    },
+    "challenges": [
+      {
+        "id": "rag-pipeline.concept",
+        "pillar": "essence",
+        "required": true,
+        "prompt": "Đọc trách nhiệm từng stage RAG",
+        "variantSetId": "rag-pipeline.concept.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "rag-pipeline.concept.fixtures"
+        },
+        "hints": [
+          "Đọc tình huống.",
+          "Xác định điều cần kiểm.",
+          "Đối chiếu với ví dụ trong Khám phá."
+        ]
+      },
+      {
+        "id": "rag-pipeline.tool",
+        "pillar": "tooling",
+        "required": true,
+        "prompt": "Chọn splitter, filter và reranker",
+        "variantSetId": "rag-pipeline.tool.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "rag-pipeline.tool.fixtures"
+        },
+        "hints": [
+          "Đọc tình huống.",
+          "Xác định điều cần kiểm.",
+          "Đối chiếu với ví dụ trong Khám phá."
+        ]
+      },
+      {
+        "id": "rag-pipeline.bug",
+        "pillar": "pitfall",
+        "required": true,
+        "prompt": "Bắt context quá dài và citation lỏng",
+        "variantSetId": "rag-pipeline.bug.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "rag-pipeline.bug.fixtures"
+        },
+        "hints": [
+          "Đọc tình huống.",
+          "Xác định điều cần kiểm.",
+          "Đối chiếu với ví dụ trong Khám phá."
+        ]
+      },
+      {
+        "id": "rag-pipeline.practice",
+        "pillar": "practice",
+        "required": true,
+        "prompt": "Theo dõi pipeline và chạy companion 80 tài liệu",
+        "variantSetId": "rag-pipeline.practice.variants",
+        "validator": {
+          "id": "runtime.code",
+          "version": 1,
+          "fixtureRef": "rag-pipeline.practice.fixtures"
+        },
+        "hints": [
+          "Đọc tên cột và hợp đồng đầu ra.",
+          "Chạy thử với fixture đang mở.",
+          "Kiểm trường hợp biên trước khi nộp."
+        ]
+      }
+    ],
+    "coverage": [
+      {
+        "section": "objective",
+        "itemIndex": 0,
+        "competencyId": "rag-pipeline.practice",
+        "challengeIds": [
+          "rag-pipeline.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 0,
+        "competencyId": "rag-pipeline.concept",
+        "challengeIds": [
+          "rag-pipeline.concept",
+          "rag-pipeline.tool"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 1,
+        "competencyId": "rag-pipeline.tool",
+        "challengeIds": [
+          "rag-pipeline.tool",
+          "rag-pipeline.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 2,
+        "competencyId": "rag-pipeline.tool",
+        "challengeIds": [
+          "rag-pipeline.tool",
+          "rag-pipeline.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 3,
+        "competencyId": "rag-pipeline.tool",
+        "challengeIds": [
+          "rag-pipeline.tool",
+          "rag-pipeline.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 4,
+        "competencyId": "rag-pipeline.tool",
+        "challengeIds": [
+          "rag-pipeline.tool",
+          "rag-pipeline.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 5,
+        "competencyId": "rag-pipeline.bug",
+        "challengeIds": [
+          "rag-pipeline.bug",
+          "rag-pipeline.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 6,
+        "competencyId": "rag-pipeline.bug",
+        "challengeIds": [
+          "rag-pipeline.bug",
+          "rag-pipeline.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 7,
+        "competencyId": "rag-pipeline.concept",
+        "challengeIds": [
+          "rag-pipeline.concept",
+          "rag-pipeline.bug",
+          "rag-pipeline.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 8,
+        "competencyId": "rag-pipeline.concept",
+        "challengeIds": [
+          "rag-pipeline.concept",
+          "rag-pipeline.practice"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 0,
+        "competencyId": "rag-pipeline.tool",
+        "challengeIds": [
+          "rag-pipeline.tool",
+          "rag-pipeline.practice"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 1,
+        "competencyId": "rag-pipeline.tool",
+        "challengeIds": [
+          "rag-pipeline.tool"
+        ]
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 0,
+        "competencyId": "rag-pipeline.practice",
+        "challengeIds": [
+          "rag-pipeline.practice"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 0,
+        "competencyId": "rag-pipeline.tool",
+        "challengeIds": [
+          "rag-pipeline.tool",
+          "rag-pipeline.bug"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 1,
+        "competencyId": "rag-pipeline.bug",
+        "challengeIds": [
+          "rag-pipeline.bug",
+          "rag-pipeline.practice"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 2,
+        "competencyId": "rag-pipeline.concept",
+        "challengeIds": [
+          "rag-pipeline.concept",
+          "rag-pipeline.bug"
+        ]
+      },
+      {
+        "section": "doneCriteria",
+        "itemIndex": 0,
+        "competencyId": "rag-pipeline.practice",
+        "challengeIds": [
+          "rag-pipeline.practice"
+        ]
+      }
+    ],
+    "passPolicy": {
+      "requiredPillars": [
+        "essence",
+        "tooling",
+        "pitfall",
+        "practice"
+      ]
+    }
+  },
+  "labs": [
+    {
+      "kind": "decision",
+      "id": "rag.pipeline.0",
+      "title": "Lắp retrieval, rerank và grounding",
+      "description": "Thư viện nguồn giả lập gồm nhiều chi nhánh. Mỗi citation cần source ID và phạm vi sử dụng. Gói local labs/local/model-practice chạy encoder MiniLM, Qdrant và SmolLM2 trên dữ liệu tổng hợp.",
+      "stages": [
+        {
+          "id": "ingest",
+          "label": "Tạo chunk có định danh",
+          "options": [
+            {
+              "id": "a",
+              "label": "Parse tài liệu, giữ source/version và overlap theo cấu trúc",
+              "note": "Citation truy được tài liệu gốc."
+            },
+            {
+              "id": "b",
+              "label": "Chia bất kỳ, bỏ source ID",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "retrieve",
+          "label": "Chọn candidate gần query",
+          "options": [
+            {
+              "id": "a",
+              "label": "Đưa cả corpus vào context",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "b",
+              "label": "Embed, filter branch, lấy top-k rồi rerank",
+              "note": "Thêm tài liệu cần hợp mục đích và budget."
+            }
+          ]
+        },
+        {
+          "id": "generate",
+          "label": "Thiếu bằng chứng phù hợp",
+          "options": [
+            {
+              "id": "a",
+              "label": "Từ chối khẳng định hoặc báo chưa có nguồn",
+              "note": "Grounding cần nguồn hỗ trợ câu trả lời."
+            },
+            {
+              "id": "b",
+              "label": "Tự đoán số và thêm citation không liên quan",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "kind": "table",
+        "columns": [
+          "Giai đoạn",
+          "Đầu ra"
+        ],
+        "rows": [
+          [
+            "Parse",
+            "chunk ID"
+          ],
+          [
+            "Retrieve",
+            "top-k có score"
+          ],
+          [
+            "Rerank",
+            "thứ tự mới"
+          ],
+          [
+            "Generate",
+            "answer + citation"
+          ]
+        ]
+      },
+      "exportTitle": "Phiếu debug RAG"
+    },
+    {
+      "kind": "decision",
+      "id": "rag.pipeline.1",
+      "title": "Lắp retrieval, rerank và grounding",
+      "description": "Thư viện nguồn giả lập gồm nhiều chi nhánh. Mỗi citation cần source ID và phạm vi sử dụng. Gói local labs/local/model-practice chạy encoder MiniLM, Qdrant và SmolLM2 trên dữ liệu tổng hợp.",
+      "stages": [
+        {
+          "id": "ingest",
+          "label": "Tạo chunk có định danh",
+          "options": [
+            {
+              "id": "a",
+              "label": "Parse tài liệu, giữ source/version và overlap theo cấu trúc",
+              "note": "Citation truy được tài liệu gốc."
+            },
+            {
+              "id": "b",
+              "label": "Chia bất kỳ, bỏ source ID",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "retrieve",
+          "label": "Chọn candidate gần query",
+          "options": [
+            {
+              "id": "a",
+              "label": "Đưa cả corpus vào context",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "b",
+              "label": "Embed, filter branch, lấy top-k rồi rerank",
+              "note": "Thêm tài liệu cần hợp mục đích và budget."
+            }
+          ]
+        },
+        {
+          "id": "generate",
+          "label": "Thiếu bằng chứng phù hợp",
+          "options": [
+            {
+              "id": "a",
+              "label": "Từ chối khẳng định hoặc báo chưa có nguồn",
+              "note": "Grounding cần nguồn hỗ trợ câu trả lời."
+            },
+            {
+              "id": "b",
+              "label": "Tự đoán số và thêm citation không liên quan",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "kind": "table",
+        "columns": [
+          "Giai đoạn",
+          "Đầu ra"
+        ],
+        "rows": [
+          [
+            "Parse",
+            "chunk ID"
+          ],
+          [
+            "Retrieve",
+            "top-k có score"
+          ],
+          [
+            "Rerank",
+            "thứ tự mới"
+          ],
+          [
+            "Generate",
+            "answer + citation"
+          ]
+        ]
+      },
+      "exportTitle": "Phiếu debug RAG"
+    }
+  ],
+  "guide": {
+    "intro": "Xây đường từ tài liệu đến câu trả lời có bằng chứng. Ghi riêng chunk truy được, context, output và citation.",
+    "next": "Thử tình huống trong Khám phá, rồi áp dụng trên dữ liệu mới ở Thực hành.",
+    "methods": [
+      {
+        "label": "Ingestion và chunking",
+        "description": "Parse tài liệu và giữ source/version. Chọn chunk theo cấu trúc, thử overlap và đo retrieval trên bộ query."
+      },
+      {
+        "label": "Retrieve, rerank, budget",
+        "description": "Embedding và index tạo candidate. Filter metadata giữ phạm vi. Reranker sắp lại top-k. Context budget ưu tiên nguồn cần, tránh lặp đoạn."
+      },
+      {
+        "label": "Generation và debug",
+        "description": "Prompt phân biệt evidence với instruction. Dẫn citation theo source map và kiểm câu có được hỗ trợ. Khi lỗi, kiểm thiếu evidence, rerank sai hoặc generation sai sau context."
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "rag-pipeline.source1",
+      "publisher": "Qdrant",
+      "title": "Local Quickstart",
+      "url": "https://qdrant.tech/documentation/quickstart/",
+      "purpose": "Đối chiếu vector collection, distance và metadata filter.",
+      "versionScope": "Tài liệu tham chiếu",
+      "retrievedOn": "2026-11-26",
+      "topicIds": [
+        87
+      ],
+      "licenseStatus": "reference_link_only_no_copied_assets",
+      "attribution": "Qdrant",
+      "notes": "Đọc sâu tùy chọn."
+    },
+    {
+      "id": "rag-pipeline.source2",
+      "publisher": "Hugging Face",
+      "title": "SmolLM2-135M-Instruct model card",
+      "url": "https://huggingface.co/HuggingFaceTB/SmolLM2-135M-Instruct",
+      "purpose": "Đối chiếu tokenizer, model và Transformers.",
+      "versionScope": "Tài liệu tham chiếu",
+      "retrievedOn": "2026-11-26",
+      "topicIds": [
+        87
+      ],
+      "licenseStatus": "reference_link_only_no_copied_assets",
+      "attribution": "Hugging Face",
+      "notes": "Đọc sâu tùy chọn."
+    }
+  ],
+  "variantSets": [
+    {
+      "id": "rag-pipeline.concept.variants",
+      "fixtureRef": "rag-pipeline.concept.fixtures",
+      "variants": [
+        {
+          "id": "rag-pipeline.concept.a",
+          "context": "Retriever không tìm đúng nguồn.",
+          "solution": "Khoanh lỗi theo stage. Nguồn vắng là retrieval/context, nguồn có nhưng trả sai là generation.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "source",
+              "label": "Nguồn đúng không có trong top-k",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Kiểm retrieval trước"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Chỉ đổi nhiệt độ generation"
+                }
+              ],
+              "feedback": "Model chưa được cấp evidence."
+            },
+            {
+              "kind": "choice",
+              "id": "answer",
+              "label": "Nguồn đúng trong context nhưng output sai",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Luôn rebuild index"
+                },
+                {
+                  "id": "correct",
+                  "label": "Rà generation và validation"
+                }
+              ],
+              "feedback": "Source đã đến đúng stage."
+            }
+          ]
+        },
+        {
+          "id": "rag-pipeline.concept.b",
+          "context": "Nguồn đúng nhưng số cuối sai.",
+          "solution": "Khoanh lỗi theo stage. Nguồn vắng là retrieval/context, nguồn có nhưng trả sai là generation.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "source",
+              "label": "Nguồn đúng không có trong top-k",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Chỉ đổi nhiệt độ generation"
+                },
+                {
+                  "id": "correct",
+                  "label": "Kiểm retrieval trước"
+                }
+              ],
+              "feedback": "Model chưa được cấp evidence."
+            },
+            {
+              "kind": "choice",
+              "id": "answer",
+              "label": "Nguồn đúng trong context nhưng output sai",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Rà generation và validation"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Luôn rebuild index"
+                }
+              ],
+              "feedback": "Source đã đến đúng stage."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rag-pipeline.tool.variants",
+      "fixtureRef": "rag-pipeline.tool.fixtures",
+      "variants": [
+        {
+          "id": "rag-pipeline.tool.a",
+          "context": "Tài liệu dài gồm nhiều mục.",
+          "solution": "Split theo cấu trúc, filter scope và giữ source ID. Reranker xếp candidate lại.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "chunk",
+              "label": "Chia tài liệu nhiều mục",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Giữ heading/overlap phù hợp và source map"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Loại source ID khỏi chunk"
+                }
+              ],
+              "feedback": "Giữ provenance để kiểm."
+            },
+            {
+              "kind": "choice",
+              "id": "ranking",
+              "label": "Reranker dùng ở đâu?",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Chỉ sau khi câu trả lời đã công bố"
+                },
+                {
+                  "id": "correct",
+                  "label": "Sau bước lấy candidate trước dựng context"
+                }
+              ],
+              "feedback": "Rerank phục vụ lựa chọn evidence."
+            }
+          ]
+        },
+        {
+          "id": "rag-pipeline.tool.b",
+          "context": "Metadata yêu cầu scope chi nhánh.",
+          "solution": "Split theo cấu trúc, filter scope và giữ source ID. Reranker xếp candidate lại.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "chunk",
+              "label": "Chia tài liệu nhiều mục",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Loại source ID khỏi chunk"
+                },
+                {
+                  "id": "correct",
+                  "label": "Giữ heading/overlap phù hợp và source map"
+                }
+              ],
+              "feedback": "Giữ provenance để kiểm."
+            },
+            {
+              "kind": "choice",
+              "id": "ranking",
+              "label": "Reranker dùng ở đâu?",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Sau bước lấy candidate trước dựng context"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Chỉ sau khi câu trả lời đã công bố"
+                }
+              ],
+              "feedback": "Rerank phục vụ lựa chọn evidence."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rag-pipeline.bug.variants",
+      "fixtureRef": "rag-pipeline.bug.fixtures",
+      "variants": [
+        {
+          "id": "rag-pipeline.bug.a",
+          "context": "Nhiều đoạn gần nhưng lặp.",
+          "solution": "Trim theo budget, kiểm nguồn hợp lệ và rà từng stage.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "budget",
+              "label": "Top-k đầy đoạn trùng",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Dedupe và ưu tiên theo score/cấu trúc"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Nhét hết rồi hy vọng model lọc"
+                }
+              ],
+              "feedback": "Context hữu hạn và có nhiễu."
+            },
+            {
+              "kind": "choice",
+              "id": "cite",
+              "label": "Dẫn nguồn hỗ trợ nội dung",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Dán bất kỳ document trong top-k"
+                },
+                {
+                  "id": "correct",
+                  "label": "Kiểm đoạn và số liệu trước trả"
+                }
+              ],
+              "feedback": "Citation cần hỗ trợ đúng claim."
+            }
+          ]
+        },
+        {
+          "id": "rag-pipeline.bug.b",
+          "context": "Citation không chứa con số trả lời.",
+          "solution": "Trim theo budget, kiểm nguồn hợp lệ và rà từng stage.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "budget",
+              "label": "Top-k đầy đoạn trùng",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Nhét hết rồi hy vọng model lọc"
+                },
+                {
+                  "id": "correct",
+                  "label": "Dedupe và ưu tiên theo score/cấu trúc"
+                }
+              ],
+              "feedback": "Context hữu hạn và có nhiễu."
+            },
+            {
+              "kind": "choice",
+              "id": "cite",
+              "label": "Dẫn nguồn hỗ trợ nội dung",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Kiểm đoạn và số liệu trước trả"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Dán bất kỳ document trong top-k"
+                }
+              ],
+              "feedback": "Citation cần hỗ trợ đúng claim."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rag-pipeline.practice.variants",
+      "fixtureRef": "rag-pipeline.practice.fixtures",
+      "variants": [
+        {
+          "id": "rag-pipeline.practice.a",
+          "context": "Trích yêu cầu refund.",
+          "solution": "Đọc log retrieved và context. Chạy gói local để đối chiếu generation trên corpus 80 tài liệu.",
+          "fields": [],
+          "exercise": {
+            "kind": "code",
+            "lab": {
+              "kind": "code",
+              "id": "rag.stages.0",
+              "title": "Ghi retrieval, context và citation",
+              "description": "Viết grounded(case) cho corpus toy có chunk [id,text,value]. score là số từ query giao với token split của text. Bỏ score 0, sort score giảm và ID tăng, giữ top k. Đưa chunk vào context theo thứ tự nếu tổng số token split còn trong budget. Trả retrieved,context,used_tokens,answer và citation từ chunk context đầu, hoặc null. Bộ toy tạo câu trả lời extractive; gói local chạy RAG có generator thật.",
+              "language": "python",
+              "packages": "standard",
+              "starter": "# Viết lời giải ở đây.\n",
+              "fixtures": [
+                {
+                  "id": "case.0",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"words\":[\"refund\",\"days\"],\"chunks\":[[\"a\",\"refund eligibility window 7 days\",\"7\"],[\"b\",\"refund receipt policy\",\"receipt\"],[\"c\",\"hours branch support\",\"18\"]],\"k\":2,\"budget\":5}"
+                    }
+                  ],
+                  "tables": []
+                },
+                {
+                  "id": "case.1",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"words\":[\"returns\",\"desk\"],\"chunks\":[[\"x\",\"returns desk number twenty\",\"20\"],[\"y\",\"desk opening time\",\"09\"],[\"z\",\"product catalog\",\"0\"]],\"k\":2,\"budget\":4}"
+                    }
+                  ],
+                  "tables": []
+                }
+              ],
+              "contract": {
+                "output": "result",
+                "functions": [
+                  "grounded"
+                ],
+                "vectorized": false
+              }
+            },
+            "expected": [
+              {
+                "retrieved": [
+                  "a",
+                  "b"
+                ],
+                "context": [
+                  "a"
+                ],
+                "used_tokens": 5,
+                "answer": "7",
+                "citation": "a"
+              },
+              {
+                "retrieved": [
+                  "x",
+                  "y"
+                ],
+                "context": [
+                  "x"
+                ],
+                "used_tokens": 4,
+                "answer": "20",
+                "citation": "x"
+              }
+            ],
+            "solution": "import json\nfrom pathlib import Path\n\ndef grounded(case):\n    query=set(case[\"words\"])\n    candidates=[]\n    for key,text,value in case[\"chunks\"]:\n        words=text.split()\n        overlap=len(query&set(words))\n        if overlap:\n            candidates.append((key,value,overlap,len(words)))\n    ranked=sorted(candidates,key=lambda item:(-item[2],item[0]))[:case[\"k\"]]\n    chosen=[]\n    used=0\n    for key,value,_,length in ranked:\n        if used+length<=case[\"budget\"]:\n            chosen.append((key,value))\n            used+=length\n    return {\"retrieved\":[item[0] for item in ranked],\"context\":[key for key,_ in chosen],\n            \"used_tokens\":used,\"answer\":chosen[0][1] if chosen else None,\n            \"citation\":chosen[0][0] if chosen else None}\nresult=grounded(json.loads(Path(\"data.json\").read_text(encoding=\"utf8\")))\n",
+            "tolerance": 0.000001,
+            "feedback": "Đối chiếu đầu ra trên các bộ dữ liệu. Kiểm tên biến hoặc tệp, đơn vị và trường hợp biên."
+          }
+        },
+        {
+          "id": "rag-pipeline.practice.b",
+          "context": "Trích dispatch theo fixture khác.",
+          "solution": "Đọc log retrieved và context. Chạy gói local để đối chiếu generation trên corpus 80 tài liệu.",
+          "fields": [],
+          "exercise": {
+            "kind": "code",
+            "lab": {
+              "kind": "code",
+              "id": "rag.stages.1",
+              "title": "Ghi retrieval, context và citation",
+              "description": "Viết grounded(case) cho corpus toy có chunk [id,text,value]. score là số từ query giao với token split của text. Bỏ score 0, sort score giảm và ID tăng, giữ top k. Đưa chunk vào context theo thứ tự nếu tổng số token split còn trong budget. Trả retrieved,context,used_tokens,answer và citation từ chunk context đầu, hoặc null. Bộ toy tạo câu trả lời extractive; gói local chạy RAG có generator thật.",
+              "language": "python",
+              "packages": "standard",
+              "starter": "# Viết lời giải ở đây.\n",
+              "fixtures": [
+                {
+                  "id": "case.0",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"words\":[\"dispatch\",\"target\"],\"chunks\":[[\"p\",\"dispatch target working hours\",\"24\"],[\"q\",\"dispatch targets for weekends\",\"36\"],[\"r\",\"support closes at noon\",\"12\"]],\"k\":3,\"budget\":6}"
+                    }
+                  ],
+                  "tables": []
+                },
+                {
+                  "id": "case.1",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"words\":[\"returns\",\"desk\"],\"chunks\":[[\"x\",\"returns desk number twenty\",\"20\"],[\"y\",\"desk opening time\",\"09\"],[\"z\",\"product catalog\",\"0\"]],\"k\":2,\"budget\":4}"
+                    }
+                  ],
+                  "tables": []
+                }
+              ],
+              "contract": {
+                "output": "result",
+                "functions": [
+                  "grounded"
+                ],
+                "vectorized": false
+              }
+            },
+            "expected": [
+              {
+                "retrieved": [
+                  "p",
+                  "q"
+                ],
+                "context": [
+                  "p"
+                ],
+                "used_tokens": 4,
+                "answer": "24",
+                "citation": "p"
+              },
+              {
+                "retrieved": [
+                  "x",
+                  "y"
+                ],
+                "context": [
+                  "x"
+                ],
+                "used_tokens": 4,
+                "answer": "20",
+                "citation": "x"
+              }
+            ],
+            "solution": "import json\nfrom pathlib import Path\n\ndef grounded(case):\n    query=set(case[\"words\"])\n    candidates=[]\n    for key,text,value in case[\"chunks\"]:\n        words=text.split()\n        overlap=len(query&set(words))\n        if overlap:\n            candidates.append((key,value,overlap,len(words)))\n    ranked=sorted(candidates,key=lambda item:(-item[2],item[0]))[:case[\"k\"]]\n    chosen=[]\n    used=0\n    for key,value,_,length in ranked:\n        if used+length<=case[\"budget\"]:\n            chosen.append((key,value))\n            used+=length\n    return {\"retrieved\":[item[0] for item in ranked],\"context\":[key for key,_ in chosen],\n            \"used_tokens\":used,\"answer\":chosen[0][1] if chosen else None,\n            \"citation\":chosen[0][0] if chosen else None}\nresult=grounded(json.loads(Path(\"data.json\").read_text(encoding=\"utf8\")))\n",
+            "tolerance": 0.000001,
+            "feedback": "Đối chiếu đầu ra trên các bộ dữ liệu. Kiểm tên biến hoặc tệp, đơn vị và trường hợp biên."
+          }
+        }
+      ]
+    }
+  ],
+  "integrity": {
+    "sha256": "a9054ca7215e6453a2aa1ef241431c237f6ae6ebad54c22acb8dfdc2cc6da991",
+    "sizeBytes": 13729
+  }
+}

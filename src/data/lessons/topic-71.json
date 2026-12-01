@@ -1,0 +1,973 @@
+{
+  "lesson": {
+    "schemaVersion": 1,
+    "id": "topic.71",
+    "topicId": 71,
+    "scope": "topic",
+    "status": "review",
+    "revision": 1,
+    "title": "Batch vs Streaming",
+    "objectives": [
+      {
+        "id": "stream-windows.concept",
+        "text": "Tách yêu cầu latency và timeline validation."
+      },
+      {
+        "id": "stream-windows.tool",
+        "text": "Phân biệt APIs và thành phần stream."
+      },
+      {
+        "id": "stream-windows.bug",
+        "text": "Giữ SLO, state và dedupe."
+      },
+      {
+        "id": "stream-windows.practice",
+        "text": "Đếm event hợp lệ và ghi late/duplicate."
+      }
+    ],
+    "sourceRefs": [
+      {
+        "section": "objective",
+        "itemIndex": 0
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 0
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 1
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 2
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 3
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 4
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 5
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 6
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 0
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 0
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 0
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 1
+      },
+      {
+        "section": "doneCriteria",
+        "itemIndex": 0
+      }
+    ],
+    "sources": [
+      "stream-windows.source1"
+    ],
+    "game": {
+      "type": "CODE_REFACTOR_LAB",
+      "language": "python",
+      "mode": "runtime",
+      "starterRef": "stream.choice.0",
+      "allowedCommandIds": [
+        "run",
+        "submit"
+      ]
+    },
+    "challenges": [
+      {
+        "id": "stream-windows.concept",
+        "pillar": "essence",
+        "required": true,
+        "prompt": "Chọn batch hay stream",
+        "variantSetId": "stream-windows.concept.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "stream-windows.concept.fixtures"
+        },
+        "hints": [
+          "Đọc tình huống.",
+          "Xác định điều cần kiểm.",
+          "Đối chiếu với ví dụ trong Khám phá."
+        ]
+      },
+      {
+        "id": "stream-windows.tool",
+        "pillar": "tooling",
+        "required": true,
+        "prompt": "Chọn event time, window và watermark",
+        "variantSetId": "stream-windows.tool.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "stream-windows.tool.fixtures"
+        },
+        "hints": [
+          "Đọc tình huống.",
+          "Xác định điều cần kiểm.",
+          "Đối chiếu với ví dụ trong Khám phá."
+        ]
+      },
+      {
+        "id": "stream-windows.bug",
+        "pillar": "pitfall",
+        "required": true,
+        "prompt": "Bắt lựa chọn vì xu hướng và late event",
+        "variantSetId": "stream-windows.bug.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "stream-windows.bug.fixtures"
+        },
+        "hints": [
+          "Đọc tình huống.",
+          "Xác định điều cần kiểm.",
+          "Đối chiếu với ví dụ trong Khám phá."
+        ]
+      },
+      {
+        "id": "stream-windows.practice",
+        "pillar": "practice",
+        "required": true,
+        "prompt": "Tạo bucket event time có dedupe",
+        "variantSetId": "stream-windows.practice.variants",
+        "validator": {
+          "id": "runtime.code",
+          "version": 1,
+          "fixtureRef": "stream-windows.practice.fixtures"
+        },
+        "hints": [
+          "Đọc tên cột và hợp đồng đầu ra.",
+          "Chạy thử với fixture đang mở.",
+          "Kiểm trường hợp biên trước khi nộp."
+        ]
+      }
+    ],
+    "coverage": [
+      {
+        "section": "objective",
+        "itemIndex": 0,
+        "competencyId": "stream-windows.practice",
+        "challengeIds": [
+          "stream-windows.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 0,
+        "competencyId": "stream-windows.concept",
+        "challengeIds": [
+          "stream-windows.concept"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 1,
+        "competencyId": "stream-windows.concept",
+        "challengeIds": [
+          "stream-windows.concept"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 2,
+        "competencyId": "stream-windows.concept",
+        "challengeIds": [
+          "stream-windows.concept",
+          "stream-windows.tool",
+          "stream-windows.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 3,
+        "competencyId": "stream-windows.tool",
+        "challengeIds": [
+          "stream-windows.tool",
+          "stream-windows.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 4,
+        "competencyId": "stream-windows.tool",
+        "challengeIds": [
+          "stream-windows.tool",
+          "stream-windows.bug",
+          "stream-windows.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 5,
+        "competencyId": "stream-windows.bug",
+        "challengeIds": [
+          "stream-windows.bug",
+          "stream-windows.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 6,
+        "competencyId": "stream-windows.tool",
+        "challengeIds": [
+          "stream-windows.tool"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 0,
+        "competencyId": "stream-windows.tool",
+        "challengeIds": [
+          "stream-windows.tool",
+          "stream-windows.practice"
+        ]
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 0,
+        "competencyId": "stream-windows.concept",
+        "challengeIds": [
+          "stream-windows.concept",
+          "stream-windows.practice"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 0,
+        "competencyId": "stream-windows.concept",
+        "challengeIds": [
+          "stream-windows.concept",
+          "stream-windows.bug"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 1,
+        "competencyId": "stream-windows.tool",
+        "challengeIds": [
+          "stream-windows.tool",
+          "stream-windows.bug",
+          "stream-windows.practice"
+        ]
+      },
+      {
+        "section": "doneCriteria",
+        "itemIndex": 0,
+        "competencyId": "stream-windows.practice",
+        "challengeIds": [
+          "stream-windows.practice"
+        ]
+      }
+    ],
+    "passPolicy": {
+      "requiredPillars": [
+        "essence",
+        "tooling",
+        "pitfall",
+        "practice"
+      ]
+    }
+  },
+  "labs": [
+    {
+      "kind": "decision",
+      "id": "stream.choice.0",
+      "title": "Chọn stream hay batch theo SLO",
+      "description": "Đội báo cáo cần một file doanh thu mỗi sáng.",
+      "stages": [
+        {
+          "id": "latency",
+          "label": "Chọn loại xử lý",
+          "options": [
+            {
+              "id": "a",
+              "label": "Batch hằng ngày phù hợp",
+              "note": "Chọn theo độ trễ thực tế."
+            },
+            {
+              "id": "b",
+              "label": "Streaming bắt buộc cho mọi báo cáo",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "clock",
+          "label": "Event đến không theo thứ tự",
+          "options": [
+            {
+              "id": "a",
+              "label": "Dùng thời điểm xử lý để thay mọi event time",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "b",
+              "label": "Dùng event time, watermark và hướng xử lý late",
+              "note": "Hai loại clock trả câu hỏi khác nhau."
+            }
+          ]
+        },
+        {
+          "id": "delivery",
+          "label": "At-least-once",
+          "options": [
+            {
+              "id": "a",
+              "label": "Dedupe và sink idempotent theo key",
+              "note": "Retry có thể phát lại event."
+            },
+            {
+              "id": "b",
+              "label": "Giả định event tới duy nhất một lần",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "kind": "table",
+        "columns": [
+          "Arrival",
+          "ID",
+          "Event time"
+        ],
+        "rows": [
+          [
+            1,
+            "a",
+            1
+          ],
+          [
+            2,
+            "b",
+            6
+          ],
+          [
+            3,
+            "a",
+            1
+          ],
+          [
+            4,
+            "c",
+            2
+          ],
+          [
+            5,
+            "d",
+            11
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "decision",
+      "id": "stream.choice.1",
+      "title": "Chọn stream hay batch theo SLO",
+      "description": "Một cảnh báo rủi ro giả lập cần phản ứng trong vài giây.",
+      "stages": [
+        {
+          "id": "latency",
+          "label": "Chọn loại xử lý",
+          "options": [
+            {
+              "id": "a",
+              "label": "Streaming có window phù hợp",
+              "note": "Chọn theo độ trễ thực tế."
+            },
+            {
+              "id": "b",
+              "label": "Chờ batch qua đêm",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "clock",
+          "label": "Event đến không theo thứ tự",
+          "options": [
+            {
+              "id": "a",
+              "label": "Dùng thời điểm xử lý để thay mọi event time",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "b",
+              "label": "Dùng event time, watermark và hướng xử lý late",
+              "note": "Hai loại clock trả câu hỏi khác nhau."
+            }
+          ]
+        },
+        {
+          "id": "delivery",
+          "label": "At-least-once",
+          "options": [
+            {
+              "id": "a",
+              "label": "Dedupe và sink idempotent theo key",
+              "note": "Retry có thể phát lại event."
+            },
+            {
+              "id": "b",
+              "label": "Giả định event tới duy nhất một lần",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "kind": "table",
+        "columns": [
+          "Arrival",
+          "ID",
+          "Event time"
+        ],
+        "rows": [
+          [
+            1,
+            "q",
+            1
+          ],
+          [
+            2,
+            "r",
+            5
+          ],
+          [
+            3,
+            "s",
+            8
+          ],
+          [
+            4,
+            "q",
+            1
+          ],
+          [
+            5,
+            "t",
+            12
+          ]
+        ]
+      }
+    }
+  ],
+  "guide": {
+    "intro": "So báo cáo batch và cảnh báo online theo latency, consistency và cost. Theo dõi thứ tự đến và event time.",
+    "next": "Thử tình huống trong Khám phá, rồi áp dụng trên dữ liệu mới ở Thực hành.",
+    "methods": [
+      {
+        "label": "Batch và streaming",
+        "description": "Batch xử lý tập giới hạn mỗi lịch. Streaming xử lý luồng liên tục, thêm state và giới hạn độ trễ. Kafka có thể lưu event log, Spark Structured Streaming biểu diễn xử lý luồng bằng DataFrame."
+      },
+      {
+        "label": "Clock, window và late",
+        "description": "Event time ghi thời điểm sự kiện. Processing time ghi lúc xử lý. Window gộp theo mốc. Watermark định khoảng trễ chấp nhận và cách giải phóng state."
+      },
+      {
+        "label": "Delivery semantics",
+        "description": "At-least-once có thể phát lại. Đảm bảo exactly-once kết quả cần phối hợp source/state/sink hoặc idempotency. Ghi policy late data và chi phí consumer."
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "stream-windows.source1",
+      "publisher": "Apache Spark",
+      "title": "Structured Streaming",
+      "url": "https://spark.apache.org/docs/4.0.1/streaming/apis-on-dataframes-and-datasets.html",
+      "purpose": "Đối chiếu event-time windows và watermark.",
+      "versionScope": "Tài liệu tham chiếu",
+      "retrievedOn": "2026-11-26",
+      "topicIds": [
+        71
+      ],
+      "licenseStatus": "reference_link_only_no_copied_assets",
+      "attribution": "Apache Spark",
+      "notes": "Đọc sâu tùy chọn."
+    }
+  ],
+  "variantSets": [
+    {
+      "id": "stream-windows.concept.variants",
+      "fixtureRef": "stream-windows.concept.fixtures",
+      "variants": [
+        {
+          "id": "stream-windows.concept.a",
+          "context": "Báo cáo trước 8 giờ sáng.",
+          "solution": "Batch phù hợp báo cáo cố định, stream phù hợp latency ngắn.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "daily",
+              "label": "Báo cáo mỗi ngày",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Batch định lịch"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Bắt buộc stream"
+                }
+              ],
+              "feedback": "Latency hằng ngày đủ cho batch."
+            },
+            {
+              "kind": "choice",
+              "id": "alerts",
+              "label": "Cảnh báo vài giây",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Chờ batch đêm"
+                },
+                {
+                  "id": "correct",
+                  "label": "Stream/online pipeline"
+                }
+              ],
+              "feedback": "Cần xử lý khi event đến."
+            }
+          ]
+        },
+        {
+          "id": "stream-windows.concept.b",
+          "context": "Cảnh báo cần dưới 5 giây.",
+          "solution": "Batch phù hợp báo cáo cố định, stream phù hợp latency ngắn.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "daily",
+              "label": "Báo cáo mỗi ngày",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Bắt buộc stream"
+                },
+                {
+                  "id": "correct",
+                  "label": "Batch định lịch"
+                }
+              ],
+              "feedback": "Latency hằng ngày đủ cho batch."
+            },
+            {
+              "kind": "choice",
+              "id": "alerts",
+              "label": "Cảnh báo vài giây",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Stream/online pipeline"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Chờ batch đêm"
+                }
+              ],
+              "feedback": "Cần xử lý khi event đến."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stream-windows.tool.variants",
+      "fixtureRef": "stream-windows.tool.fixtures",
+      "variants": [
+        {
+          "id": "stream-windows.tool.a",
+          "context": "Event trễ hơn mốc xử lý.",
+          "solution": "Gom theo event time nếu đo thời điểm thật. Tumbling window tạo bucket không chồng.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "clock",
+              "label": "Thời điểm sự kiện ghi ở nguồn",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Event time"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Processing time"
+                }
+              ],
+              "feedback": "Source timestamp là mốc khác lúc consumer chạy."
+            },
+            {
+              "kind": "choice",
+              "id": "window",
+              "label": "Các cửa sổ 5 phút rời nhau",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Window không có mốc"
+                },
+                {
+                  "id": "correct",
+                  "label": "Tumbling windows"
+                }
+              ],
+              "feedback": "Tumbling tạo khoảng không chồng."
+            }
+          ]
+        },
+        {
+          "id": "stream-windows.tool.b",
+          "context": "Muốn nhóm một bucket mỗi 5 phút.",
+          "solution": "Gom theo event time nếu đo thời điểm thật. Tumbling window tạo bucket không chồng.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "clock",
+              "label": "Thời điểm sự kiện ghi ở nguồn",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Processing time"
+                },
+                {
+                  "id": "correct",
+                  "label": "Event time"
+                }
+              ],
+              "feedback": "Source timestamp là mốc khác lúc consumer chạy."
+            },
+            {
+              "kind": "choice",
+              "id": "window",
+              "label": "Các cửa sổ 5 phút rời nhau",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Tumbling windows"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Window không có mốc"
+                }
+              ],
+              "feedback": "Tumbling tạo khoảng không chồng."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stream-windows.bug.variants",
+      "fixtureRef": "stream-windows.bug.fixtures",
+      "variants": [
+        {
+          "id": "stream-windows.bug.a",
+          "context": "Lượt đến lặp sau retry.",
+          "solution": "At-least-once cần dedupe. Chọn batch khi đủ.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "atleast",
+              "label": "Xử lý event trùng",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Dedupe theo key và sink idempotent"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Append mọi lần"
+                }
+              ],
+              "feedback": "Retry có thể phát lại."
+            },
+            {
+              "kind": "choice",
+              "id": "tradeoff",
+              "label": "Chi phí stream cho báo cáo daily",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Chọn mặc định stream"
+                },
+                {
+                  "id": "correct",
+                  "label": "Chọn batch nếu đáp ứng yêu cầu"
+                }
+              ],
+              "feedback": "Giảm state và vận hành nếu không cần latency."
+            }
+          ]
+        },
+        {
+          "id": "stream-windows.bug.b",
+          "context": "Luồng report không cần realtime.",
+          "solution": "At-least-once cần dedupe. Chọn batch khi đủ.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "atleast",
+              "label": "Xử lý event trùng",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Append mọi lần"
+                },
+                {
+                  "id": "correct",
+                  "label": "Dedupe theo key và sink idempotent"
+                }
+              ],
+              "feedback": "Retry có thể phát lại."
+            },
+            {
+              "kind": "choice",
+              "id": "tradeoff",
+              "label": "Chi phí stream cho báo cáo daily",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Chọn batch nếu đáp ứng yêu cầu"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Chọn mặc định stream"
+                }
+              ],
+              "feedback": "Giảm state và vận hành nếu không cần latency."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stream-windows.practice.variants",
+      "fixtureRef": "stream-windows.practice.fixtures",
+      "variants": [
+        {
+          "id": "stream-windows.practice.a",
+          "context": "Replay có event đến trễ.",
+          "solution": "Dùng event time để bucket và ghi rõ policy lệch.",
+          "fields": [],
+          "exercise": {
+            "kind": "code",
+            "lab": {
+              "kind": "code",
+              "id": "stream.window.0",
+              "title": "Gom window theo event time và watermark",
+              "description": "Viết windows(case). events [id,event_time] theo thứ tự đến. Dedupe toàn lượt theo id. Watermark dùng max_event_time−lateness trước event mới, drop event có time nhỏ hơn watermark. Chia tumbling window theo start=floor(time/size)×size. Trả windows [start,count] tăng, late và duplicates theo thứ tự thấy. Dedup toàn lượt là giả định demo; production cần TTL/state.",
+              "language": "python",
+              "packages": "standard",
+              "starter": "# Viết lời giải ở đây.\n",
+              "fixtures": [
+                {
+                  "id": "case.0",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"events\":[[\"a\",1],[\"b\",6],[\"a\",1],[\"c\",2],[\"d\",11],[\"e\",7]],\"size\":5,\"lateness\":3}"
+                    }
+                  ],
+                  "tables": []
+                },
+                {
+                  "id": "case.1",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"events\":[[\"w\",3],[\"x\",4],[\"x\",4],[\"y\",13],[\"z\",2]],\"size\":5,\"lateness\":2}"
+                    }
+                  ],
+                  "tables": []
+                }
+              ],
+              "contract": {
+                "output": "result",
+                "functions": [
+                  "windows"
+                ],
+                "vectorized": false
+              }
+            },
+            "expected": [
+              {
+                "windows": [
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    5,
+                    1
+                  ],
+                  [
+                    10,
+                    1
+                  ]
+                ],
+                "late": [
+                  "c",
+                  "e"
+                ],
+                "duplicates": [
+                  "a"
+                ]
+              },
+              {
+                "windows": [
+                  [
+                    0,
+                    2
+                  ],
+                  [
+                    10,
+                    1
+                  ]
+                ],
+                "late": [
+                  "z"
+                ],
+                "duplicates": [
+                  "x"
+                ]
+              }
+            ],
+            "solution": "import json\nfrom pathlib import Path\nfrom collections import Counter\n\ndef windows(case):\n    counts=Counter()\n    seen=set()\n    late=[]\n    duplicates=[]\n    greatest=None\n    for key,t in case[\"events\"]:\n        if key in seen:\n            duplicates.append(key)\n            continue\n        seen.add(key)\n        if greatest is not None and t<greatest-case[\"lateness\"]:\n            late.append(key)\n            continue\n        greatest=t if greatest is None else max(greatest,t)\n        counts[t//case[\"size\"]*case[\"size\"]]+=1\n    return {\"windows\":[[k,counts[k]] for k in sorted(counts)],\"late\":late,\"duplicates\":duplicates}\nresult=windows(json.loads(Path(\"data.json\").read_text(encoding=\"utf8\")))\n",
+            "tolerance": 0.000001,
+            "feedback": "Đối chiếu đầu ra trên các bộ dữ liệu. Kiểm tên biến hoặc tệp, đơn vị và trường hợp biên."
+          }
+        },
+        {
+          "id": "stream-windows.practice.b",
+          "context": "Replay có watermark và duplicate khác.",
+          "solution": "Dùng event time để bucket và ghi rõ policy lệch.",
+          "fields": [],
+          "exercise": {
+            "kind": "code",
+            "lab": {
+              "kind": "code",
+              "id": "stream.window.1",
+              "title": "Gom window theo event time và watermark",
+              "description": "Viết windows(case). events [id,event_time] theo thứ tự đến. Dedupe toàn lượt theo id. Watermark dùng max_event_time−lateness trước event mới, drop event có time nhỏ hơn watermark. Chia tumbling window theo start=floor(time/size)×size. Trả windows [start,count] tăng, late và duplicates theo thứ tự thấy. Dedup toàn lượt là giả định demo; production cần TTL/state.",
+              "language": "python",
+              "packages": "standard",
+              "starter": "# Viết lời giải ở đây.\n",
+              "fixtures": [
+                {
+                  "id": "case.0",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"events\":[[\"q\",1],[\"r\",5],[\"s\",8],[\"q\",1],[\"t\",12],[\"v\",9]],\"size\":4,\"lateness\":4}"
+                    }
+                  ],
+                  "tables": []
+                },
+                {
+                  "id": "case.1",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"events\":[[\"w\",3],[\"x\",4],[\"x\",4],[\"y\",13],[\"z\",2]],\"size\":5,\"lateness\":2}"
+                    }
+                  ],
+                  "tables": []
+                }
+              ],
+              "contract": {
+                "output": "result",
+                "functions": [
+                  "windows"
+                ],
+                "vectorized": false
+              }
+            },
+            "expected": [
+              {
+                "windows": [
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    4,
+                    1
+                  ],
+                  [
+                    8,
+                    2
+                  ],
+                  [
+                    12,
+                    1
+                  ]
+                ],
+                "late": [],
+                "duplicates": [
+                  "q"
+                ]
+              },
+              {
+                "windows": [
+                  [
+                    0,
+                    2
+                  ],
+                  [
+                    10,
+                    1
+                  ]
+                ],
+                "late": [
+                  "z"
+                ],
+                "duplicates": [
+                  "x"
+                ]
+              }
+            ],
+            "solution": "import json\nfrom pathlib import Path\nfrom collections import Counter\n\ndef windows(case):\n    counts=Counter()\n    seen=set()\n    late=[]\n    duplicates=[]\n    greatest=None\n    for key,t in case[\"events\"]:\n        if key in seen:\n            duplicates.append(key)\n            continue\n        seen.add(key)\n        if greatest is not None and t<greatest-case[\"lateness\"]:\n            late.append(key)\n            continue\n        greatest=t if greatest is None else max(greatest,t)\n        counts[t//case[\"size\"]*case[\"size\"]]+=1\n    return {\"windows\":[[k,counts[k]] for k in sorted(counts)],\"late\":late,\"duplicates\":duplicates}\nresult=windows(json.loads(Path(\"data.json\").read_text(encoding=\"utf8\")))\n",
+            "tolerance": 0.000001,
+            "feedback": "Đối chiếu đầu ra trên các bộ dữ liệu. Kiểm tên biến hoặc tệp, đơn vị và trường hợp biên."
+          }
+        }
+      ]
+    }
+  ],
+  "integrity": {
+    "sha256": "1fb7a72c7f034c854db0e5d02c1845abce614b25e15d24f18ef82b750d68622e",
+    "sizeBytes": 11696
+  }
+}

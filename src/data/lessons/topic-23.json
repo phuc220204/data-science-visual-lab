@@ -1,0 +1,1112 @@
+{
+  "lesson": {
+    "schemaVersion": 1,
+    "id": "topic.23",
+    "topicId": 23,
+    "scope": "topic",
+    "status": "review",
+    "revision": 1,
+    "title": "Imbalanced Data",
+    "objectives": [
+      {
+        "id": "imb.prior",
+        "text": "Phân biệt prevalence, ranking, threshold và cost-sensitive learning."
+      },
+      {
+        "id": "imb.tools",
+        "text": "Chọn theo thao tác và ràng buộc dữ liệu."
+      },
+      {
+        "id": "imb.pitfall",
+        "text": "Giữ đánh giá sạch và chứng minh miền nội suy."
+      },
+      {
+        "id": "imb.fit",
+        "text": "So khoảng cách, cost và threshold qua outputs cố định, không thay held."
+      }
+    ],
+    "sourceRefs": [
+      {
+        "section": "objective",
+        "itemIndex": 0
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 0
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 1
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 2
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 3
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 4
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 5
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 6
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 0
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 1
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 2
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 3
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 4
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 0
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 0
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 1
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 2
+      },
+      {
+        "section": "doneCriteria",
+        "itemIndex": 0
+      }
+    ],
+    "sources": [
+      "imb.source1",
+      "imb.source2"
+    ],
+    "game": {
+      "type": "CODE_REFACTOR_LAB",
+      "language": "python",
+      "mode": "runtime",
+      "starterRef": "imb.demo",
+      "allowedCommandIds": [
+        "run",
+        "submit"
+      ]
+    },
+    "challenges": [
+      {
+        "id": "imb.prior",
+        "pillar": "essence",
+        "required": true,
+        "prompt": "Đọc tỷ lệ lớp, AP và F1",
+        "variantSetId": "imb.prior.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "imb.prior.fixtures"
+        },
+        "hints": [
+          "Xem số mẫu dương.",
+          "AP đo từ score.",
+          "F1 đổi theo threshold."
+        ]
+      },
+      {
+        "id": "imb.tools",
+        "pillar": "tooling",
+        "required": true,
+        "prompt": "Ghép sampler, class weight và pipeline",
+        "variantSetId": "imb.tools.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "imb.tools.fixtures"
+        },
+        "hints": [
+          "Over/under thay số dòng huấn luyện.",
+          "SMOTE nội suy.",
+          "Sampler phải chạy trong train fold."
+        ]
+      },
+      {
+        "id": "imb.pitfall",
+        "pillar": "pitfall",
+        "required": true,
+        "prompt": "Chặn resampling trước split, sai metric và nội suy vô nghĩa",
+        "variantSetId": "imb.pitfall.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "imb.pitfall.fixtures"
+        },
+        "hints": [
+          "Chỉ nội suy dữ liệu phù hợp.",
+          "Đọc metric lớp dương.",
+          "Held giữ nguyên phân bố thật."
+        ]
+      },
+      {
+        "id": "imb.fit",
+        "pillar": "practice",
+        "required": true,
+        "prompt": "Chạy ba phương án trên cùng stratified CV",
+        "variantSetId": "imb.fit.variants",
+        "validator": {
+          "id": "runtime.code",
+          "version": 1,
+          "fixtureRef": "imb.fit.fixtures"
+        },
+        "hints": [
+          "Dùng cùng fold.",
+          "Sinh synthetic từ train.",
+          "Ngưỡng 0,35 đã định trước cho nhánh cut."
+        ]
+      }
+    ],
+    "coverage": [
+      {
+        "section": "objective",
+        "itemIndex": 0,
+        "competencyId": "imb.fit",
+        "challengeIds": [
+          "imb.fit",
+          "imb.prior",
+          "imb.pitfall"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 0,
+        "competencyId": "imb.prior",
+        "challengeIds": [
+          "imb.prior"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 1,
+        "competencyId": "imb.prior",
+        "challengeIds": [
+          "imb.prior",
+          "imb.fit"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 2,
+        "competencyId": "imb.tools",
+        "challengeIds": [
+          "imb.tools"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 3,
+        "competencyId": "imb.tools",
+        "challengeIds": [
+          "imb.tools",
+          "imb.fit"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 4,
+        "competencyId": "imb.tools",
+        "challengeIds": [
+          "imb.tools",
+          "imb.fit"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 5,
+        "competencyId": "imb.prior",
+        "challengeIds": [
+          "imb.prior",
+          "imb.fit"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 6,
+        "competencyId": "imb.pitfall",
+        "challengeIds": [
+          "imb.pitfall",
+          "imb.fit"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 0,
+        "competencyId": "imb.tools",
+        "challengeIds": [
+          "imb.tools"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 1,
+        "competencyId": "imb.tools",
+        "challengeIds": [
+          "imb.tools"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 2,
+        "competencyId": "imb.tools",
+        "challengeIds": [
+          "imb.tools",
+          "imb.fit"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 3,
+        "competencyId": "imb.tools",
+        "challengeIds": [
+          "imb.tools",
+          "imb.fit"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 4,
+        "competencyId": "imb.tools",
+        "challengeIds": [
+          "imb.tools",
+          "imb.pitfall"
+        ]
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 0,
+        "competencyId": "imb.fit",
+        "challengeIds": [
+          "imb.fit"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 0,
+        "competencyId": "imb.pitfall",
+        "challengeIds": [
+          "imb.pitfall",
+          "imb.fit"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 1,
+        "competencyId": "imb.pitfall",
+        "challengeIds": [
+          "imb.pitfall"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 2,
+        "competencyId": "imb.pitfall",
+        "challengeIds": [
+          "imb.pitfall"
+        ]
+      },
+      {
+        "section": "doneCriteria",
+        "itemIndex": 0,
+        "competencyId": "imb.fit",
+        "challengeIds": [
+          "imb.fit",
+          "imb.prior",
+          "imb.pitfall"
+        ]
+      }
+    ],
+    "passPolicy": {
+      "requiredPillars": [
+        "essence",
+        "tooling",
+        "pitfall",
+        "practice"
+      ]
+    }
+  },
+  "labs": [
+    {
+      "kind": "code",
+      "id": "imb.demo",
+      "title": "So class weight, nội suy SMOTE và ngưỡng cố định",
+      "description": "data.json gồm [hai feature số, nhãn]. StratifiedKFold(3, shuffle=True, random_state=7). Dùng LogisticRegression(max_iter=300). weighted dùng class_weight=\"balanced\"; smote dùng phiên bản minh họa với k=1 và nội suy giữa điểm giữa mỗi điểm thiểu số với hàng xóm khác gần nhất, xoay vòng đủ cân bằng trong train. cut dùng model mặc định với ngưỡng cố định 0,35. Hai nhánh đầu ngưỡng 0,5. result chứa weighted, smote, cut → [AP, F1] theo từng fold, làm tròn bốn chữ số.",
+      "language": "python",
+      "packages": "sklearn",
+      "starter": "import json\nimport numpy as np\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.metrics import average_precision_score, f1_score\nfrom sklearn.model_selection import StratifiedKFold\nfrom sklearn.neighbors import NearestNeighbors\ndata = np.array(json.load(open(\"data.json\", encoding=\"utf8\")))\nx, y = data[:, :2], data[:, 2].astype(int)\nresult = {\"weighted\": [], \"smote\": [], \"cut\": []}\ndef smote_train(x, y):\n    minority = x[y == 1]\n    nearest = NearestNeighbors(n_neighbors=2).fit(minority).kneighbors(minority, return_distance=False)\n    count = max(0, int(sum(y == 0) - sum(y == 1)))\n    synthetic = []\n    for j in range(count):\n        i = j % len(minority)\n        candidates = [k for k in nearest[i] if k != i]\n        k = candidates[0]\n        synthetic.append((minority[i] + minority[k]) / 2)\n    return (np.vstack([x, synthetic]), np.r_[y, np.ones(count, dtype=int)]) if count else (x, y)\ndef report(name, model, a, b):\n    scores = model.predict_proba(a)[:, 1]\n    result[name].append([round(float(average_precision_score(b, scores)), 4),\n                         round(float(f1_score(b, scores >= (0.35 if name == \"cut\" else 0.5), zero_division=0)), 4)])\nfor train, held in StratifiedKFold(3, shuffle=True, random_state=7).split(x, y):\n    xt, yt = x[train], y[train]\n    xs, ys = smote_train(xt, yt)\n    report(\"weighted\", LogisticRegression(class_weight=\"balanced\", max_iter=300).fit(xt, yt), x[held], y[held])\n    report(\"smote\", LogisticRegression(max_iter=300).fit(xs, ys), x[held], y[held])\n    report(\"cut\", LogisticRegression(max_iter=300).fit(xt, yt), x[held], y[held])\n",
+      "fixtures": [
+        {
+          "id": "case.0",
+          "files": [
+            {
+              "name": "data.json",
+              "text": "[[8,6,1],[11,9,0],[18,1,0],[6,6,0],[13,11,0],[1,3,0],[8,8,0],[15,0,0],[7,7,1],[10,10,0],[17,2,0],[5,7,0],[12,12,0],[4,6,1],[7,9,0],[14,1,0],[6,8,1],[9,11,0],[16,3,0],[4,8,0],[11,0,0],[18,5,0],[6,10,0],[13,2,0],[5,9,1],[8,12,0],[19,6,1],[3,9,0],[10,1,0],[17,6,0],[5,11,0],[12,3,0],[4,10,1],[7,0,0],[14,5,0],[2,10,0],[9,2,0],[16,7,0],[4,12,0],[15,6,1],[22,11,1],[6,1,0],[13,6,0],[1,11,0],[8,3,0],[15,8,0],[3,0,0],[10,5,0],[21,12,1],[5,2,0],[12,7,0],[0,12,0],[11,6,1],[14,9,0]]"
+            }
+          ],
+          "tables": []
+        },
+        {
+          "id": "case.1",
+          "files": [
+            {
+              "name": "data.json",
+              "text": "[[9,7,1],[12,10,0],[0,2,0],[7,7,0],[14,12,0],[2,4,0],[9,9,0],[16,1,0],[8,8,1],[11,11,0],[18,3,0],[6,8,0],[13,0,0],[5,7,1],[8,10,0],[15,2,0],[7,9,1],[10,12,0],[17,4,0],[5,9,0],[12,1,0],[0,6,0],[7,11,0],[14,3,0],[6,10,1],[9,0,0],[20,7,1],[4,10,0],[11,2,0],[18,7,0],[6,12,0],[13,4,0],[5,11,1],[8,1,0],[15,6,0],[3,11,0],[10,3,0],[17,8,0],[5,0,0],[16,7,1],[4,12,1],[7,2,0],[14,7,0],[2,12,0],[9,4,0],[16,9,0],[4,1,0],[11,6,0],[22,13,1],[6,3,0],[13,8,0],[1,0,0],[12,7,1],[15,10,0]]"
+            }
+          ],
+          "tables": []
+        }
+      ],
+      "contract": {
+        "output": "result",
+        "functions": [],
+        "vectorized": false
+      }
+    }
+  ],
+  "guide": {
+    "intro": "So ba cách phản ứng với lớp hiếm trên cùng CV. Quan sát chênh lệch AP, F1 và chi phí khi đổi điểm hoạt động.",
+    "next": "Chạy minh họa rồi xem AP và F1 theo từng fold.",
+    "methods": [
+      {
+        "label": "Đường chuẩn theo tỷ lệ lớp",
+        "description": "Báo support và precision/recall. Accuracy của phương án toàn âm không đo khả năng bắt dương."
+      },
+      {
+        "label": "Thay dữ liệu hoặc loss",
+        "description": "Over/under thay tần suất train. SMOTE nội suy trong lân cận thiểu số. ADASYN nhấn vùng khó. Class weights đổi loss, threshold đổi quyết định sau score."
+      },
+      {
+        "label": "Giữ phạm vi train",
+        "description": "Sampler nằm bên trong mỗi train fold. Kiểm dữ liệu categorical, group và thời gian trước khi nội suy."
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "imb.source1",
+      "publisher": "scikit-learn",
+      "title": "Scikit-learn user guide",
+      "url": "https://scikit-learn.org/stable/user_guide.html",
+      "purpose": "Đối chiếu ngữ nghĩa estimator, split, pipeline và phép đo.",
+      "versionScope": "Tài liệu tham chiếu",
+      "retrievedOn": "2026-11-26",
+      "topicIds": [
+        23
+      ],
+      "licenseStatus": "reference_link_only_no_copied_assets",
+      "attribution": "scikit-learn",
+      "notes": "Đọc sâu tùy chọn."
+    },
+    {
+      "id": "imb.source2",
+      "publisher": "imbalanced-learn",
+      "title": "Imbalanced-learn user guide",
+      "url": "https://imbalanced-learn.org/stable/user_guide.html",
+      "purpose": "Đọc sâu về SMOTE, ADASYN và pipeline sampler.",
+      "versionScope": "Tài liệu tham chiếu",
+      "retrievedOn": "2026-11-26",
+      "topicIds": [
+        23
+      ],
+      "licenseStatus": "reference_link_only_no_copied_assets",
+      "attribution": "imbalanced-learn",
+      "notes": "Đọc sâu tùy chọn."
+    }
+  ],
+  "variantSets": [
+    {
+      "id": "imb.prior.variants",
+      "fixtureRef": "imb.prior.fixtures",
+      "variants": [
+        {
+          "id": "imb.prior.a",
+          "context": "5/100 giao dịch dương.",
+          "solution": "So prevalence và recall của baseline toàn âm. Dùng AP cho ranking, F1 tại điểm cắt đã định.",
+          "fields": [
+            {
+              "kind": "number",
+              "id": "prevalence",
+              "label": "Tỷ lệ lớp dương",
+              "expected": 0.05,
+              "tolerance": 0.0001,
+              "feedback": "Chia số dương cho tổng số dòng."
+            },
+            {
+              "kind": "choice",
+              "id": "rank",
+              "label": "Chất lượng xếp hạng cho lớp hiếm",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Average precision, kèm prevalence"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Chỉ accuracy"
+                }
+              ],
+              "feedback": "Accuracy có thể cao khi luôn dự đoán âm."
+            },
+            {
+              "kind": "choice",
+              "id": "weight",
+              "label": "Class weight đổi gì?",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Số dòng gốc tự nhân lên"
+                },
+                {
+                  "id": "correct",
+                  "label": "Trọng số từng lỗi trong huấn luyện"
+                }
+              ],
+              "feedback": "Class weight đổi loss."
+            }
+          ]
+        },
+        {
+          "id": "imb.prior.b",
+          "context": "12/200 khách dương.",
+          "solution": "So prevalence và recall của baseline toàn âm. Dùng AP cho ranking, F1 tại điểm cắt đã định.",
+          "fields": [
+            {
+              "kind": "number",
+              "id": "prevalence",
+              "label": "Tỷ lệ lớp dương",
+              "expected": 0.06,
+              "tolerance": 0.0001,
+              "feedback": "Chia số dương cho tổng số dòng."
+            },
+            {
+              "kind": "choice",
+              "id": "rank",
+              "label": "Chất lượng xếp hạng cho lớp hiếm",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Chỉ accuracy"
+                },
+                {
+                  "id": "correct",
+                  "label": "Average precision, kèm prevalence"
+                }
+              ],
+              "feedback": "Accuracy có thể cao khi luôn dự đoán âm."
+            },
+            {
+              "kind": "choice",
+              "id": "weight",
+              "label": "Class weight đổi gì?",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Trọng số từng lỗi trong huấn luyện"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Số dòng gốc tự nhân lên"
+                }
+              ],
+              "feedback": "Class weight đổi loss."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "imb.tools.variants",
+      "fixtureRef": "imb.tools.fixtures",
+      "variants": [
+        {
+          "id": "imb.tools.a",
+          "context": "Nhóm muốn resample trong CV.",
+          "solution": "value_counts báo tỷ lệ. RandomOverSampler/RandomUnderSampler thay số dòng. SMOTE/ADASYN sinh mẫu theo lân cận và phải đặt trong pipeline.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "count",
+              "label": "Đọc phân bố lớp",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "y.value_counts(normalize=True)"
+                },
+                {
+                  "id": "wrong",
+                  "label": "predict_proba(y)"
+                }
+              ],
+              "feedback": "value_counts trả tỷ lệ."
+            },
+            {
+              "kind": "choice",
+              "id": "sampler",
+              "label": "Nội suy điểm thiểu số",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "RandomUnderSampler()"
+                },
+                {
+                  "id": "correct",
+                  "label": "SMOTE()"
+                }
+              ],
+              "feedback": "Under-sampling bớt dòng."
+            },
+            {
+              "kind": "choice",
+              "id": "pipe",
+              "label": "Giữ sampler chỉ fit train fold",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "imblearn.pipeline.Pipeline"
+                },
+                {
+                  "id": "wrong",
+                  "label": "resample toàn dataset rồi tạo splitter"
+                }
+              ],
+              "feedback": "Không đưa điểm synthetic từ held vào train."
+            },
+            {
+              "kind": "choice",
+              "id": "weight",
+              "label": "Cân loss theo số mẫu lớp",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "threshold=\"balanced\""
+                },
+                {
+                  "id": "correct",
+                  "label": "class_weight=\"balanced\""
+                }
+              ],
+              "feedback": "Trọng số là tham số huấn luyện."
+            }
+          ]
+        },
+        {
+          "id": "imb.tools.b",
+          "context": "Nhóm cần cost-sensitive model.",
+          "solution": "value_counts báo tỷ lệ. RandomOverSampler/RandomUnderSampler thay số dòng. SMOTE/ADASYN sinh mẫu theo lân cận và phải đặt trong pipeline.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "count",
+              "label": "Đọc phân bố lớp",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "predict_proba(y)"
+                },
+                {
+                  "id": "correct",
+                  "label": "y.value_counts(normalize=True)"
+                }
+              ],
+              "feedback": "value_counts trả tỷ lệ."
+            },
+            {
+              "kind": "choice",
+              "id": "sampler",
+              "label": "Nội suy điểm thiểu số",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "SMOTE()"
+                },
+                {
+                  "id": "wrong",
+                  "label": "RandomUnderSampler()"
+                }
+              ],
+              "feedback": "Under-sampling bớt dòng."
+            },
+            {
+              "kind": "choice",
+              "id": "pipe",
+              "label": "Giữ sampler chỉ fit train fold",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "resample toàn dataset rồi tạo splitter"
+                },
+                {
+                  "id": "correct",
+                  "label": "imblearn.pipeline.Pipeline"
+                }
+              ],
+              "feedback": "Không đưa điểm synthetic từ held vào train."
+            },
+            {
+              "kind": "choice",
+              "id": "weight",
+              "label": "Cân loss theo số mẫu lớp",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "class_weight=\"balanced\""
+                },
+                {
+                  "id": "wrong",
+                  "label": "threshold=\"balanced\""
+                }
+              ],
+              "feedback": "Trọng số là tham số huấn luyện."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "imb.pitfall.variants",
+      "fixtureRef": "imb.pitfall.fixtures",
+      "variants": [
+        {
+          "id": "imb.pitfall.a",
+          "context": "Cột mã vùng nominal và timestamp.",
+          "solution": "Fit sampler bên trong train. Không giả định mã vùng là số liên tục. Đánh giá bằng metric phù hợp lớp hiếm.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "scope",
+              "label": "Khi đo CV",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Chỉ resample train của fold"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Resample trước CV"
+                }
+              ],
+              "feedback": "Synthetic từ dữ liệu giữ riêng làm nhiễu đánh giá."
+            },
+            {
+              "kind": "choice",
+              "id": "category",
+              "label": "Nội suy mã danh mục",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Lấy trung bình mã nominal"
+                },
+                {
+                  "id": "correct",
+                  "label": "Dùng phương pháp phù hợp miền hoặc class weights"
+                }
+              ],
+              "feedback": "Giá trị giữa hai mã thường vô nghĩa."
+            },
+            {
+              "kind": "choice",
+              "id": "metric",
+              "label": "Đánh giá lớp hiếm",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Xem AP, precision/recall và chi phí"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Chỉ tối ưu accuracy"
+                }
+              ],
+              "feedback": "Accuracy có thể bỏ hẳn lớp hiếm."
+            }
+          ]
+        },
+        {
+          "id": "imb.pitfall.b",
+          "context": "Tập kiểm tra bị SMOTE chung với train.",
+          "solution": "Fit sampler bên trong train. Không giả định mã vùng là số liên tục. Đánh giá bằng metric phù hợp lớp hiếm.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "scope",
+              "label": "Khi đo CV",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Resample trước CV"
+                },
+                {
+                  "id": "correct",
+                  "label": "Chỉ resample train của fold"
+                }
+              ],
+              "feedback": "Synthetic từ dữ liệu giữ riêng làm nhiễu đánh giá."
+            },
+            {
+              "kind": "choice",
+              "id": "category",
+              "label": "Nội suy mã danh mục",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Dùng phương pháp phù hợp miền hoặc class weights"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Lấy trung bình mã nominal"
+                }
+              ],
+              "feedback": "Giá trị giữa hai mã thường vô nghĩa."
+            },
+            {
+              "kind": "choice",
+              "id": "metric",
+              "label": "Đánh giá lớp hiếm",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Chỉ tối ưu accuracy"
+                },
+                {
+                  "id": "correct",
+                  "label": "Xem AP, precision/recall và chi phí"
+                }
+              ],
+              "feedback": "Accuracy có thể bỏ hẳn lớp hiếm."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "imb.fit.variants",
+      "fixtureRef": "imb.fit.fixtures",
+      "variants": [
+        {
+          "id": "imb.fit.a",
+          "context": "So ba cách trên bảng mới. Nội suy này dùng quy tắc midpoint cố định để tái lập.",
+          "solution": "Báo AP/F1 từng fold và phân biệt đặc trưng được học với ngưỡng quyết định.",
+          "fields": [],
+          "exercise": {
+            "kind": "code",
+            "lab": {
+              "kind": "code",
+              "id": "imb.fit.0",
+              "title": "So class weight, nội suy SMOTE và ngưỡng cố định",
+              "description": "data.json gồm [hai feature số, nhãn]. StratifiedKFold(3, shuffle=True, random_state=7). Dùng LogisticRegression(max_iter=300). weighted dùng class_weight=\"balanced\"; smote dùng phiên bản minh họa với k=1 và nội suy giữa điểm giữa mỗi điểm thiểu số với hàng xóm khác gần nhất, xoay vòng đủ cân bằng trong train. cut dùng model mặc định với ngưỡng cố định 0,35. Hai nhánh đầu ngưỡng 0,5. result chứa weighted, smote, cut → [AP, F1] theo từng fold, làm tròn bốn chữ số.",
+              "language": "python",
+              "packages": "sklearn",
+              "starter": "import json\nimport numpy as np\nfrom sklearn.model_selection import StratifiedKFold\n",
+              "fixtures": [
+                {
+                  "id": "case.0",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "[[4,2,1],[7,5,0],[14,10,0],[2,2,0],[9,7,0],[16,12,0],[4,4,0],[11,9,0],[22,3,1],[6,6,0],[13,11,0],[1,3,0],[8,8,0],[19,2,1],[3,5,0],[10,10,0],[21,4,1],[5,7,0],[12,12,0],[0,4,0],[7,9,0],[14,1,0],[2,6,0],[9,11,0],[20,5,1],[4,8,0],[15,2,1],[18,5,0],[6,10,0],[13,2,0],[1,7,0],[8,12,0],[19,6,1],[3,9,0],[10,1,0],[17,6,0],[5,11,0],[12,3,0],[0,8,0],[11,2,1],[18,7,1],[2,10,0],[9,2,0],[16,7,0],[4,12,0],[11,4,0],[18,9,0],[6,1,0],[17,8,1],[1,11,0],[8,3,0],[15,8,0],[7,2,1],[10,5,0]]"
+                    }
+                  ],
+                  "tables": []
+                },
+                {
+                  "id": "case.1",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "[[5,3,1],[8,6,0],[15,11,0],[3,3,0],[10,8,0],[17,0,0],[5,5,0],[12,10,0],[4,4,1],[7,7,0],[14,12,0],[2,4,0],[9,9,0],[20,3,1],[4,6,0],[11,11,0],[22,5,1],[6,8,0],[13,0,0],[1,5,0],[8,10,0],[15,2,0],[3,7,0],[10,12,0],[21,6,1],[5,9,0],[16,3,1],[0,6,0],[7,11,0],[14,3,0],[2,8,0],[9,0,0],[20,7,1],[4,10,0],[11,2,0],[18,7,0],[6,12,0],[13,4,0],[1,9,0],[12,3,1],[19,8,1],[3,11,0],[10,3,0],[17,8,0],[5,0,0],[12,5,0],[0,10,0],[7,2,0],[18,9,1],[2,12,0],[9,4,0],[16,9,0],[8,3,1],[11,6,0]]"
+                    }
+                  ],
+                  "tables": []
+                }
+              ],
+              "contract": {
+                "output": "result",
+                "functions": [],
+                "vectorized": false
+              }
+            },
+            "expected": [
+              {
+                "weighted": [
+                  [
+                    0.95,
+                    0.5333
+                  ],
+                  [
+                    0.7333,
+                    0.6667
+                  ],
+                  [
+                    0.6095,
+                    0.2857
+                  ]
+                ],
+                "smote": [
+                  [
+                    0.95,
+                    0.5333
+                  ],
+                  [
+                    0.7333,
+                    0.6667
+                  ],
+                  [
+                    0.6095,
+                    0.3333
+                  ]
+                ],
+                "cut": [
+                  [
+                    0.95,
+                    0.7273
+                  ],
+                  [
+                    0.7333,
+                    0.6667
+                  ],
+                  [
+                    0.6429,
+                    0.3333
+                  ]
+                ]
+              },
+              {
+                "weighted": [
+                  [
+                    0.8875,
+                    0.5333
+                  ],
+                  [
+                    0.4271,
+                    0.3636
+                  ],
+                  [
+                    0.6429,
+                    0.5714
+                  ]
+                ],
+                "smote": [
+                  [
+                    0.8042,
+                    0.5333
+                  ],
+                  [
+                    0.4271,
+                    0.4
+                  ],
+                  [
+                    0.6429,
+                    0.5714
+                  ]
+                ],
+                "cut": [
+                  [
+                    0.8929,
+                    0.75
+                  ],
+                  [
+                    0.4519,
+                    0.4444
+                  ],
+                  [
+                    0.7667,
+                    0.6667
+                  ]
+                ]
+              }
+            ],
+            "solution": "import json\nimport numpy as np\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.metrics import average_precision_score, f1_score\nfrom sklearn.model_selection import StratifiedKFold\nfrom sklearn.neighbors import NearestNeighbors\ndata = np.array(json.load(open(\"data.json\", encoding=\"utf8\")))\nx, y = data[:, :2], data[:, 2].astype(int)\nresult = {\"weighted\": [], \"smote\": [], \"cut\": []}\ndef smote_train(x, y):\n    minority = x[y == 1]\n    nearest = NearestNeighbors(n_neighbors=2).fit(minority).kneighbors(minority, return_distance=False)\n    count = max(0, int(sum(y == 0) - sum(y == 1)))\n    synthetic = []\n    for j in range(count):\n        i = j % len(minority)\n        candidates = [k for k in nearest[i] if k != i]\n        k = candidates[0]\n        synthetic.append((minority[i] + minority[k]) / 2)\n    return (np.vstack([x, synthetic]), np.r_[y, np.ones(count, dtype=int)]) if count else (x, y)\ndef report(name, model, a, b):\n    scores = model.predict_proba(a)[:, 1]\n    result[name].append([round(float(average_precision_score(b, scores)), 4),\n                         round(float(f1_score(b, scores >= (0.35 if name == \"cut\" else 0.5), zero_division=0)), 4)])\nfor train, held in StratifiedKFold(3, shuffle=True, random_state=7).split(x, y):\n    xt, yt = x[train], y[train]\n    xs, ys = smote_train(xt, yt)\n    report(\"weighted\", LogisticRegression(class_weight=\"balanced\", max_iter=300).fit(xt, yt), x[held], y[held])\n    report(\"smote\", LogisticRegression(max_iter=300).fit(xs, ys), x[held], y[held])\n    report(\"cut\", LogisticRegression(max_iter=300).fit(xt, yt), x[held], y[held])\n",
+            "tolerance": 0.00011,
+            "feedback": "Đối chiếu đầu ra trên các bộ dữ liệu. Kiểm tên biến hoặc tệp, đơn vị và trường hợp biên."
+          }
+        },
+        {
+          "id": "imb.fit.b",
+          "context": "So ba cách trên bảng mới. Nội suy này dùng quy tắc midpoint cố định để tái lập.",
+          "solution": "Báo AP/F1 từng fold và phân biệt đặc trưng được học với ngưỡng quyết định.",
+          "fields": [],
+          "exercise": {
+            "kind": "code",
+            "lab": {
+              "kind": "code",
+              "id": "imb.fit.1",
+              "title": "So class weight, nội suy SMOTE và ngưỡng cố định",
+              "description": "data.json gồm [hai feature số, nhãn]. StratifiedKFold(3, shuffle=True, random_state=7). Dùng LogisticRegression(max_iter=300). weighted dùng class_weight=\"balanced\"; smote dùng phiên bản minh họa với k=1 và nội suy giữa điểm giữa mỗi điểm thiểu số với hàng xóm khác gần nhất, xoay vòng đủ cân bằng trong train. cut dùng model mặc định với ngưỡng cố định 0,35. Hai nhánh đầu ngưỡng 0,5. result chứa weighted, smote, cut → [AP, F1] theo từng fold, làm tròn bốn chữ số.",
+              "language": "python",
+              "packages": "sklearn",
+              "starter": "import json\nimport numpy as np\nfrom sklearn.model_selection import StratifiedKFold\n",
+              "fixtures": [
+                {
+                  "id": "case.0",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "[[6,4,1],[9,7,0],[16,12,0],[4,4,0],[11,9,0],[18,1,0],[6,6,0],[13,11,0],[5,5,1],[8,8,0],[15,0,0],[3,5,0],[10,10,0],[21,4,1],[5,7,0],[12,12,0],[4,6,1],[7,9,0],[14,1,0],[2,6,0],[9,11,0],[16,3,0],[4,8,0],[11,0,0],[22,7,1],[6,10,0],[17,4,1],[1,7,0],[8,12,0],[15,4,0],[3,9,0],[10,1,0],[21,8,1],[5,11,0],[12,3,0],[0,8,0],[7,0,0],[14,5,0],[2,10,0],[13,4,1],[20,9,1],[4,12,0],[11,4,0],[18,9,0],[6,1,0],[13,6,0],[1,11,0],[8,3,0],[19,10,1],[3,0,0],[10,5,0],[17,10,0],[9,4,1],[12,7,0]]"
+                    }
+                  ],
+                  "tables": []
+                },
+                {
+                  "id": "case.1",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "[[7,5,1],[10,8,0],[17,0,0],[5,5,0],[12,10,0],[0,2,0],[7,7,0],[14,12,0],[6,6,1],[9,9,0],[16,1,0],[4,6,0],[11,11,0],[22,5,1],[6,8,0],[13,0,0],[5,7,1],[8,10,0],[15,2,0],[3,7,0],[10,12,0],[17,4,0],[5,9,0],[12,1,0],[4,8,1],[7,11,0],[18,5,1],[2,8,0],[9,0,0],[16,5,0],[4,10,0],[11,2,0],[22,9,1],[6,12,0],[13,4,0],[1,9,0],[8,1,0],[15,6,0],[3,11,0],[14,5,1],[21,10,1],[5,0,0],[12,5,0],[0,10,0],[7,2,0],[14,7,0],[2,12,0],[9,4,0],[20,11,1],[4,1,0],[11,6,0],[18,11,0],[10,5,1],[13,8,0]]"
+                    }
+                  ],
+                  "tables": []
+                }
+              ],
+              "contract": {
+                "output": "result",
+                "functions": [],
+                "vectorized": false
+              }
+            },
+            "expected": [
+              {
+                "weighted": [
+                  [
+                    0.6786,
+                    0.4
+                  ],
+                  [
+                    0.6603,
+                    0.4
+                  ],
+                  [
+                    0.7576,
+                    0.5
+                  ]
+                ],
+                "smote": [
+                  [
+                    0.6381,
+                    0.375
+                  ],
+                  [
+                    0.5769,
+                    0.4
+                  ],
+                  [
+                    0.7576,
+                    0.5
+                  ]
+                ],
+                "cut": [
+                  [
+                    0.6738,
+                    0.4444
+                  ],
+                  [
+                    0.6548,
+                    0.4
+                  ],
+                  [
+                    0.75,
+                    0.8
+                  ]
+                ]
+              },
+              {
+                "weighted": [
+                  [
+                    0.4744,
+                    0.3636
+                  ],
+                  [
+                    0.6292,
+                    0.2857
+                  ],
+                  [
+                    0.6222,
+                    0.3636
+                  ]
+                ],
+                "smote": [
+                  [
+                    0.4744,
+                    0.3636
+                  ],
+                  [
+                    0.6292,
+                    0.2857
+                  ],
+                  [
+                    0.6222,
+                    0.3636
+                  ]
+                ],
+                "cut": [
+                  [
+                    0.4625,
+                    0.4
+                  ],
+                  [
+                    0.6292,
+                    0.5714
+                  ],
+                  [
+                    0.627,
+                    0.6667
+                  ]
+                ]
+              }
+            ],
+            "solution": "import json\nimport numpy as np\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.metrics import average_precision_score, f1_score\nfrom sklearn.model_selection import StratifiedKFold\nfrom sklearn.neighbors import NearestNeighbors\ndata = np.array(json.load(open(\"data.json\", encoding=\"utf8\")))\nx, y = data[:, :2], data[:, 2].astype(int)\nresult = {\"weighted\": [], \"smote\": [], \"cut\": []}\ndef smote_train(x, y):\n    minority = x[y == 1]\n    nearest = NearestNeighbors(n_neighbors=2).fit(minority).kneighbors(minority, return_distance=False)\n    count = max(0, int(sum(y == 0) - sum(y == 1)))\n    synthetic = []\n    for j in range(count):\n        i = j % len(minority)\n        candidates = [k for k in nearest[i] if k != i]\n        k = candidates[0]\n        synthetic.append((minority[i] + minority[k]) / 2)\n    return (np.vstack([x, synthetic]), np.r_[y, np.ones(count, dtype=int)]) if count else (x, y)\ndef report(name, model, a, b):\n    scores = model.predict_proba(a)[:, 1]\n    result[name].append([round(float(average_precision_score(b, scores)), 4),\n                         round(float(f1_score(b, scores >= (0.35 if name == \"cut\" else 0.5), zero_division=0)), 4)])\nfor train, held in StratifiedKFold(3, shuffle=True, random_state=7).split(x, y):\n    xt, yt = x[train], y[train]\n    xs, ys = smote_train(xt, yt)\n    report(\"weighted\", LogisticRegression(class_weight=\"balanced\", max_iter=300).fit(xt, yt), x[held], y[held])\n    report(\"smote\", LogisticRegression(max_iter=300).fit(xs, ys), x[held], y[held])\n    report(\"cut\", LogisticRegression(max_iter=300).fit(xt, yt), x[held], y[held])\n",
+            "tolerance": 0.00011,
+            "feedback": "Đối chiếu đầu ra trên các bộ dữ liệu. Kiểm tên biến hoặc tệp, đơn vị và trường hợp biên."
+          }
+        }
+      ]
+    }
+  ],
+  "integrity": {
+    "sha256": "430d0e803785ee62d6180ca8a2de637eff6c229b6de14cd116b569815ccd33f0",
+    "sizeBytes": 19296
+  }
+}

@@ -1,0 +1,1728 @@
+{
+  "lesson": {
+    "schemaVersion": 1,
+    "id": "topic.51",
+    "topicId": 51,
+    "scope": "topic",
+    "status": "review",
+    "revision": 1,
+    "title": "Threshold Tuning",
+    "objectives": [
+      {
+        "id": "threshold.boundary",
+        "text": "Ngưỡng đổi điểm thành nhãn. Precision dùng các dự đoán dương; sensitivity và specificity dùng nhãn thật."
+      },
+      {
+        "id": "threshold.curves",
+        "text": "Dùng xác suất của lớp dương để vẽ precision-recall và ROC qua nhiều ngưỡng."
+      },
+      {
+        "id": "threshold.pitfall",
+        "text": "Chọn ngưỡng theo mục tiêu và ràng buộc trên validation. Test giữ cho đánh giá sau khi đã khóa quy tắc."
+      },
+      {
+        "id": "threshold.cost",
+        "text": "Lập bảng chi phí trên validation, lọc theo quota, khóa ngưỡng tối ưu và báo cáo test giữ riêng."
+      }
+    ],
+    "sourceRefs": [
+      {
+        "section": "objective",
+        "itemIndex": 0
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 0
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 1
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 2
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 3
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 4
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 5
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 6
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 0
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 1
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 2
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 0
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 0
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 1
+      },
+      {
+        "section": "doneCriteria",
+        "itemIndex": 0
+      }
+    ],
+    "sources": [
+      "sklearn.threshold",
+      "google.threshold"
+    ],
+    "game": {
+      "type": "PARAMETER_SIMULATOR",
+      "datasetRef": "fraud-review-0",
+      "simulationId": "threshold_cost",
+      "controls": [
+        {
+          "id": "threshold",
+          "label": "Ngưỡng",
+          "min": 0,
+          "max": 1,
+          "step": 0.01,
+          "initial": 0.5
+        }
+      ]
+    },
+    "challenges": [
+      {
+        "id": "threshold.boundary",
+        "pillar": "essence",
+        "required": true,
+        "prompt": "Đọc ma trận nhầm lẫn tại ngưỡng",
+        "variantSetId": "threshold.boundary.variants",
+        "validator": {
+          "id": "engine.artifact",
+          "version": 1,
+          "fixtureRef": "threshold.boundary.fixtures"
+        },
+        "hints": [
+          "So score với ngưỡng bằng >=.",
+          "Mỗi tỷ lệ có mẫu số riêng.",
+          "Đọc đúng validation trước khi mở test."
+        ]
+      },
+      {
+        "id": "threshold.curves",
+        "pillar": "tooling",
+        "required": true,
+        "prompt": "Đọc xác suất và hai họ đường cong",
+        "variantSetId": "threshold.curves.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "threshold.curves.fixtures"
+        },
+        "hints": [
+          "Kiểm thứ tự lớp của mô hình.",
+          "ROC dùng FPR và TPR.",
+          "PR dùng recall và precision."
+        ]
+      },
+      {
+        "id": "threshold.pitfall",
+        "pillar": "pitfall",
+        "required": true,
+        "prompt": "Tách chọn ngưỡng khỏi đánh giá cuối",
+        "variantSetId": "threshold.pitfall.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "threshold.pitfall.fixtures"
+        },
+        "hints": [
+          "Giữ vai trò của từng tập dữ liệu.",
+          "F1 và chi phí là hai tiêu chí khác nhau.",
+          "Ghi mẫu số và theo dõi nhóm hoặc kỳ."
+        ]
+      },
+      {
+        "id": "threshold.cost",
+        "pillar": "practice",
+        "required": true,
+        "prompt": "Chọn ngưỡng fraud theo chi phí và quota",
+        "variantSetId": "threshold.cost.variants",
+        "validator": {
+          "id": "engine.artifact",
+          "version": 1,
+          "fixtureRef": "threshold.cost.fixtures"
+        },
+        "hints": [
+          "Duyệt các điểm cắt trong bảng.",
+          "Loại ngưỡng vượt quota trước khi so chi phí.",
+          "Giữ ngưỡng đã chọn khi mở test."
+        ]
+      }
+    ],
+    "coverage": [
+      {
+        "section": "objective",
+        "itemIndex": 0,
+        "competencyId": "threshold.boundary",
+        "challengeIds": [
+          "threshold.boundary",
+          "threshold.cost"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 0,
+        "competencyId": "threshold.boundary",
+        "challengeIds": [
+          "threshold.boundary"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 1,
+        "competencyId": "threshold.boundary",
+        "challengeIds": [
+          "threshold.boundary",
+          "threshold.curves"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 2,
+        "competencyId": "threshold.boundary",
+        "challengeIds": [
+          "threshold.boundary"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 3,
+        "competencyId": "threshold.cost",
+        "challengeIds": [
+          "threshold.cost"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 4,
+        "competencyId": "threshold.cost",
+        "challengeIds": [
+          "threshold.cost"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 5,
+        "competencyId": "threshold.cost",
+        "challengeIds": [
+          "threshold.cost",
+          "threshold.pitfall"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 6,
+        "competencyId": "threshold.pitfall",
+        "challengeIds": [
+          "threshold.pitfall",
+          "threshold.cost"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 0,
+        "competencyId": "threshold.curves",
+        "challengeIds": [
+          "threshold.curves"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 1,
+        "competencyId": "threshold.curves",
+        "challengeIds": [
+          "threshold.curves"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 2,
+        "competencyId": "threshold.curves",
+        "challengeIds": [
+          "threshold.curves",
+          "threshold.boundary"
+        ]
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 0,
+        "competencyId": "threshold.cost",
+        "challengeIds": [
+          "threshold.cost"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 0,
+        "competencyId": "threshold.pitfall",
+        "challengeIds": [
+          "threshold.pitfall"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 1,
+        "competencyId": "threshold.pitfall",
+        "challengeIds": [
+          "threshold.pitfall",
+          "threshold.cost"
+        ]
+      },
+      {
+        "section": "doneCriteria",
+        "itemIndex": 0,
+        "competencyId": "threshold.cost",
+        "challengeIds": [
+          "threshold.cost",
+          "threshold.boundary",
+          "threshold.pitfall"
+        ]
+      }
+    ],
+    "passPolicy": {
+      "requiredPillars": [
+        "essence",
+        "tooling",
+        "pitfall",
+        "practice"
+      ]
+    }
+  },
+  "labs": [
+    {
+      "kind": "threshold",
+      "id": "fraud-review-0",
+      "title": "Ngưỡng và chi phí theo quota",
+      "description": "Các điểm fraud là dữ liệu mô phỏng. Mọi giao dịch có score bằng ngưỡng đều được cảnh báo. Đối chiếu chi phí và số cảnh báo trước khi mở test.",
+      "validation": [
+        {
+          "id": "v1",
+          "score": 0.9,
+          "actual": 1,
+          "segment": "Ứng dụng",
+          "period": "Tuần 1"
+        },
+        {
+          "id": "v2",
+          "score": 0.8,
+          "actual": 0,
+          "segment": "Tại quầy",
+          "period": "Tuần 1"
+        },
+        {
+          "id": "v3",
+          "score": 0.7,
+          "actual": 1,
+          "segment": "Ứng dụng",
+          "period": "Tuần 1"
+        },
+        {
+          "id": "v4",
+          "score": 0.4,
+          "actual": 0,
+          "segment": "Tại quầy",
+          "period": "Tuần 2"
+        },
+        {
+          "id": "v5",
+          "score": 0.3,
+          "actual": 1,
+          "segment": "Ứng dụng",
+          "period": "Tuần 2"
+        },
+        {
+          "id": "v6",
+          "score": 0.1,
+          "actual": 0,
+          "segment": "Tại quầy",
+          "period": "Tuần 2"
+        }
+      ],
+      "test": [
+        {
+          "id": "t1",
+          "score": 0.9,
+          "actual": 1,
+          "segment": "Ứng dụng",
+          "period": "Tuần 1"
+        },
+        {
+          "id": "t2",
+          "score": 0.8,
+          "actual": 0,
+          "segment": "Tại quầy",
+          "period": "Tuần 1"
+        },
+        {
+          "id": "t3",
+          "score": 0.7,
+          "actual": 0,
+          "segment": "Ứng dụng",
+          "period": "Tuần 1"
+        },
+        {
+          "id": "t4",
+          "score": 0.4,
+          "actual": 1,
+          "segment": "Tại quầy",
+          "period": "Tuần 2"
+        },
+        {
+          "id": "t5",
+          "score": 0.3,
+          "actual": 1,
+          "segment": "Ứng dụng",
+          "period": "Tuần 2"
+        },
+        {
+          "id": "t6",
+          "score": 0.1,
+          "actual": 0,
+          "segment": "Tại quầy",
+          "period": "Tuần 2"
+        }
+      ],
+      "capacity": 4,
+      "costs": {
+        "fp": 1,
+        "fn": 5
+      },
+      "initial": 0.5
+    },
+    {
+      "kind": "threshold",
+      "id": "fraud-review-1",
+      "title": "Ngưỡng và chi phí theo quota",
+      "description": "Các điểm fraud là dữ liệu mô phỏng. Mọi giao dịch có score bằng ngưỡng đều được cảnh báo. Đối chiếu chi phí và số cảnh báo trước khi mở test.",
+      "validation": [
+        {
+          "id": "v1",
+          "score": 0.95,
+          "actual": 1,
+          "segment": "Ứng dụng",
+          "period": "Tuần 1"
+        },
+        {
+          "id": "v2",
+          "score": 0.8,
+          "actual": 0,
+          "segment": "Tại quầy",
+          "period": "Tuần 1"
+        },
+        {
+          "id": "v3",
+          "score": 0.75,
+          "actual": 1,
+          "segment": "Ứng dụng",
+          "period": "Tuần 1"
+        },
+        {
+          "id": "v4",
+          "score": 0.55,
+          "actual": 0,
+          "segment": "Tại quầy",
+          "period": "Tuần 1"
+        },
+        {
+          "id": "v5",
+          "score": 0.35,
+          "actual": 1,
+          "segment": "Ứng dụng",
+          "period": "Tuần 2"
+        },
+        {
+          "id": "v6",
+          "score": 0.2,
+          "actual": 0,
+          "segment": "Tại quầy",
+          "period": "Tuần 2"
+        },
+        {
+          "id": "v7",
+          "score": 0.15,
+          "actual": 0,
+          "segment": "Ứng dụng",
+          "period": "Tuần 2"
+        },
+        {
+          "id": "v8",
+          "score": 0.05,
+          "actual": 1,
+          "segment": "Tại quầy",
+          "period": "Tuần 2"
+        }
+      ],
+      "test": [
+        {
+          "id": "t1",
+          "score": 0.95,
+          "actual": 1,
+          "segment": "Ứng dụng",
+          "period": "Tuần 1"
+        },
+        {
+          "id": "t2",
+          "score": 0.8,
+          "actual": 1,
+          "segment": "Tại quầy",
+          "period": "Tuần 1"
+        },
+        {
+          "id": "t3",
+          "score": 0.75,
+          "actual": 0,
+          "segment": "Ứng dụng",
+          "period": "Tuần 1"
+        },
+        {
+          "id": "t4",
+          "score": 0.55,
+          "actual": 0,
+          "segment": "Tại quầy",
+          "period": "Tuần 1"
+        },
+        {
+          "id": "t5",
+          "score": 0.35,
+          "actual": 1,
+          "segment": "Ứng dụng",
+          "period": "Tuần 2"
+        },
+        {
+          "id": "t6",
+          "score": 0.2,
+          "actual": 1,
+          "segment": "Tại quầy",
+          "period": "Tuần 2"
+        },
+        {
+          "id": "t7",
+          "score": 0.15,
+          "actual": 0,
+          "segment": "Ứng dụng",
+          "period": "Tuần 2"
+        },
+        {
+          "id": "t8",
+          "score": 0.05,
+          "actual": 0,
+          "segment": "Tại quầy",
+          "period": "Tuần 2"
+        }
+      ],
+      "capacity": 5,
+      "costs": {
+        "fp": 1,
+        "fn": 5
+      },
+      "initial": 0.5
+    }
+  ],
+  "guide": {
+    "intro": "Bạn có một đội rà soát giao dịch với quota mỗi ca. Chọn một ngưỡng để giữ chi phí thấp và báo cáo kết quả tách biệt trên dữ liệu giữ riêng.",
+    "next": "Thử hai ngưỡng để so chi phí và số cảnh báo. Sau đó chọn trên bộ dữ liệu mới ở phần Thực hành.",
+    "methods": [
+      {
+        "label": "Từ điểm sang quyết định",
+        "description": "Score bằng ngưỡng được tính là dương trong bài này. Đối chiếu TP/FP/FN/TN với bảng thô."
+      },
+      {
+        "label": "Chi phí và quota",
+        "description": "Chi phí tổng là FP×chi phí FP cộng FN×chi phí FN. Giữ ngưỡng thỏa quota rồi chọn chi phí thấp nhất."
+      },
+      {
+        "label": "Giữ test riêng",
+        "description": "Khóa ngưỡng từ validation, báo cáo trên test và xem độ ổn định theo nhóm/thời gian cùng số quan sát."
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "sklearn.threshold",
+      "title": "scikit-learn · Tuning the decision threshold",
+      "publisher": "scikit-learn",
+      "url": "https://scikit-learn.org/stable/modules/classification_threshold.html",
+      "purpose": "Chọn ngưỡng theo metric và tách dữ liệu đo.",
+      "versionScope": "1.9.1",
+      "retrievedOn": "2026-11-25",
+      "topicIds": [
+        51
+      ],
+      "licenseStatus": "reference_link_only_no_copied_assets",
+      "attribution": "scikit-learn",
+      "notes": "Đối chiếu quy ước. Dữ liệu học tập do dự án tạo."
+    },
+    {
+      "id": "google.threshold",
+      "title": "Google ML Crash Course · Thresholds",
+      "publisher": "Google",
+      "url": "https://developers.google.com/machine-learning/crash-course/classification/thresholding",
+      "purpose": "Đọc ngưỡng và bốn ô confusion matrix.",
+      "versionScope": "ML Crash Course",
+      "retrievedOn": "2026-11-25",
+      "topicIds": [
+        51
+      ],
+      "licenseStatus": "reference_link_only_no_copied_assets",
+      "attribution": "Google",
+      "notes": "Đối chiếu quy ước. Dữ liệu học tập do dự án tạo."
+    }
+  ],
+  "variantSets": [
+    {
+      "id": "threshold.boundary.variants",
+      "fixtureRef": "threshold.boundary.fixtures",
+      "variants": [
+        {
+          "id": "threshold.boundary.a",
+          "context": "Trên validation, chọn ngưỡng 0,50, đọc ma trận rồi khóa ngưỡng. Điền precision, sensitivity và specificity đến hai chữ số thập phân.",
+          "solution": "Validation có TP=2, FP=1, FN=1, TN=2. Ba tỷ lệ đều xấp xỉ 0,67.",
+          "fields": [
+            {
+              "kind": "number",
+              "id": "tp",
+              "label": "TP trên validation",
+              "expected": 2,
+              "feedback": "Đếm nhãn dương có điểm ít nhất bằng ngưỡng.",
+              "tolerance": 0
+            },
+            {
+              "kind": "number",
+              "id": "fp",
+              "label": "FP trên validation",
+              "expected": 1,
+              "feedback": "Đếm nhãn âm bị cảnh báo.",
+              "tolerance": 0
+            },
+            {
+              "kind": "number",
+              "id": "fn",
+              "label": "FN trên validation",
+              "expected": 1,
+              "feedback": "Đếm nhãn dương bị bỏ qua.",
+              "tolerance": 0
+            },
+            {
+              "kind": "number",
+              "id": "tn",
+              "label": "TN trên validation",
+              "expected": 2,
+              "feedback": "Đếm nhãn âm không được cảnh báo.",
+              "tolerance": 0
+            },
+            {
+              "kind": "number",
+              "id": "precision",
+              "label": "Precision trên validation",
+              "expected": 0.67,
+              "feedback": "Dùng TP/(TP+FP).",
+              "tolerance": 0.005
+            },
+            {
+              "kind": "number",
+              "id": "sensitivity",
+              "label": "Sensitivity trên validation",
+              "expected": 0.67,
+              "feedback": "Dùng TP/(TP+FN).",
+              "tolerance": 0.005
+            },
+            {
+              "kind": "number",
+              "id": "specificity",
+              "label": "Specificity trên validation",
+              "expected": 0.67,
+              "feedback": "Dùng TN/(TN+FP).",
+              "tolerance": 0.005
+            }
+          ],
+          "exercise": {
+            "kind": "threshold",
+            "lab": {
+              "kind": "threshold",
+              "id": "fraud-matrix-0",
+              "title": "Chọn ngưỡng từ validation",
+              "description": "Các điểm fraud là dữ liệu mô phỏng. Mọi giao dịch có score bằng ngưỡng đều được cảnh báo. Đối chiếu chi phí và số cảnh báo trước khi mở test.",
+              "validation": [
+                {
+                  "id": "v1",
+                  "score": 0.9,
+                  "actual": 1,
+                  "segment": "Ứng dụng",
+                  "period": "Tuần 1"
+                },
+                {
+                  "id": "v2",
+                  "score": 0.8,
+                  "actual": 0,
+                  "segment": "Tại quầy",
+                  "period": "Tuần 1"
+                },
+                {
+                  "id": "v3",
+                  "score": 0.7,
+                  "actual": 1,
+                  "segment": "Ứng dụng",
+                  "period": "Tuần 1"
+                },
+                {
+                  "id": "v4",
+                  "score": 0.4,
+                  "actual": 0,
+                  "segment": "Tại quầy",
+                  "period": "Tuần 2"
+                },
+                {
+                  "id": "v5",
+                  "score": 0.3,
+                  "actual": 1,
+                  "segment": "Ứng dụng",
+                  "period": "Tuần 2"
+                },
+                {
+                  "id": "v6",
+                  "score": 0.1,
+                  "actual": 0,
+                  "segment": "Tại quầy",
+                  "period": "Tuần 2"
+                }
+              ],
+              "test": [
+                {
+                  "id": "t1",
+                  "score": 0.9,
+                  "actual": 1,
+                  "segment": "Ứng dụng",
+                  "period": "Tuần 1"
+                },
+                {
+                  "id": "t2",
+                  "score": 0.8,
+                  "actual": 0,
+                  "segment": "Tại quầy",
+                  "period": "Tuần 1"
+                },
+                {
+                  "id": "t3",
+                  "score": 0.7,
+                  "actual": 0,
+                  "segment": "Ứng dụng",
+                  "period": "Tuần 1"
+                },
+                {
+                  "id": "t4",
+                  "score": 0.4,
+                  "actual": 1,
+                  "segment": "Tại quầy",
+                  "period": "Tuần 2"
+                },
+                {
+                  "id": "t5",
+                  "score": 0.3,
+                  "actual": 1,
+                  "segment": "Ứng dụng",
+                  "period": "Tuần 2"
+                },
+                {
+                  "id": "t6",
+                  "score": 0.1,
+                  "actual": 0,
+                  "segment": "Tại quầy",
+                  "period": "Tuần 2"
+                }
+              ],
+              "capacity": 4,
+              "costs": {
+                "fp": 1,
+                "fn": 5
+              },
+              "initial": 0.9
+            },
+            "goal": {
+              "kind": "report",
+              "anchor": 0.5
+            },
+            "solution": {
+              "kind": "threshold",
+              "value": 0.5,
+              "locked": true
+            },
+            "feedback": "Ngưỡng phải tái tạo các dự đoán ở điểm cắt cần báo cáo. Hãy khóa ngưỡng trước khi xác nhận."
+          }
+        },
+        {
+          "id": "threshold.boundary.b",
+          "context": "Trên validation, chọn ngưỡng 0,55, đọc ma trận rồi khóa ngưỡng. Điền precision, sensitivity và specificity đến hai chữ số thập phân.",
+          "solution": "Validation có TP=2, FP=2, FN=2, TN=2. Ba tỷ lệ đều là 0,50.",
+          "fields": [
+            {
+              "kind": "number",
+              "id": "tp",
+              "label": "TP trên validation",
+              "expected": 2,
+              "feedback": "Đếm nhãn dương có điểm ít nhất bằng ngưỡng.",
+              "tolerance": 0
+            },
+            {
+              "kind": "number",
+              "id": "fp",
+              "label": "FP trên validation",
+              "expected": 2,
+              "feedback": "Đếm nhãn âm bị cảnh báo.",
+              "tolerance": 0
+            },
+            {
+              "kind": "number",
+              "id": "fn",
+              "label": "FN trên validation",
+              "expected": 2,
+              "feedback": "Đếm nhãn dương bị bỏ qua.",
+              "tolerance": 0
+            },
+            {
+              "kind": "number",
+              "id": "tn",
+              "label": "TN trên validation",
+              "expected": 2,
+              "feedback": "Đếm nhãn âm không được cảnh báo.",
+              "tolerance": 0
+            },
+            {
+              "kind": "number",
+              "id": "precision",
+              "label": "Precision trên validation",
+              "expected": 0.5,
+              "feedback": "Dùng TP/(TP+FP).",
+              "tolerance": 0.005
+            },
+            {
+              "kind": "number",
+              "id": "sensitivity",
+              "label": "Sensitivity trên validation",
+              "expected": 0.5,
+              "feedback": "Dùng TP/(TP+FN).",
+              "tolerance": 0.005
+            },
+            {
+              "kind": "number",
+              "id": "specificity",
+              "label": "Specificity trên validation",
+              "expected": 0.5,
+              "feedback": "Dùng TN/(TN+FP).",
+              "tolerance": 0.005
+            }
+          ],
+          "exercise": {
+            "kind": "threshold",
+            "lab": {
+              "kind": "threshold",
+              "id": "fraud-matrix-1",
+              "title": "Chọn ngưỡng từ validation",
+              "description": "Các điểm fraud là dữ liệu mô phỏng. Mọi giao dịch có score bằng ngưỡng đều được cảnh báo. Đối chiếu chi phí và số cảnh báo trước khi mở test.",
+              "validation": [
+                {
+                  "id": "v1",
+                  "score": 0.95,
+                  "actual": 1,
+                  "segment": "Ứng dụng",
+                  "period": "Tuần 1"
+                },
+                {
+                  "id": "v2",
+                  "score": 0.8,
+                  "actual": 0,
+                  "segment": "Tại quầy",
+                  "period": "Tuần 1"
+                },
+                {
+                  "id": "v3",
+                  "score": 0.75,
+                  "actual": 1,
+                  "segment": "Ứng dụng",
+                  "period": "Tuần 1"
+                },
+                {
+                  "id": "v4",
+                  "score": 0.55,
+                  "actual": 0,
+                  "segment": "Tại quầy",
+                  "period": "Tuần 1"
+                },
+                {
+                  "id": "v5",
+                  "score": 0.35,
+                  "actual": 1,
+                  "segment": "Ứng dụng",
+                  "period": "Tuần 2"
+                },
+                {
+                  "id": "v6",
+                  "score": 0.2,
+                  "actual": 0,
+                  "segment": "Tại quầy",
+                  "period": "Tuần 2"
+                },
+                {
+                  "id": "v7",
+                  "score": 0.15,
+                  "actual": 0,
+                  "segment": "Ứng dụng",
+                  "period": "Tuần 2"
+                },
+                {
+                  "id": "v8",
+                  "score": 0.05,
+                  "actual": 1,
+                  "segment": "Tại quầy",
+                  "period": "Tuần 2"
+                }
+              ],
+              "test": [
+                {
+                  "id": "t1",
+                  "score": 0.95,
+                  "actual": 1,
+                  "segment": "Ứng dụng",
+                  "period": "Tuần 1"
+                },
+                {
+                  "id": "t2",
+                  "score": 0.8,
+                  "actual": 1,
+                  "segment": "Tại quầy",
+                  "period": "Tuần 1"
+                },
+                {
+                  "id": "t3",
+                  "score": 0.75,
+                  "actual": 0,
+                  "segment": "Ứng dụng",
+                  "period": "Tuần 1"
+                },
+                {
+                  "id": "t4",
+                  "score": 0.55,
+                  "actual": 0,
+                  "segment": "Tại quầy",
+                  "period": "Tuần 1"
+                },
+                {
+                  "id": "t5",
+                  "score": 0.35,
+                  "actual": 1,
+                  "segment": "Ứng dụng",
+                  "period": "Tuần 2"
+                },
+                {
+                  "id": "t6",
+                  "score": 0.2,
+                  "actual": 1,
+                  "segment": "Tại quầy",
+                  "period": "Tuần 2"
+                },
+                {
+                  "id": "t7",
+                  "score": 0.15,
+                  "actual": 0,
+                  "segment": "Ứng dụng",
+                  "period": "Tuần 2"
+                },
+                {
+                  "id": "t8",
+                  "score": 0.05,
+                  "actual": 0,
+                  "segment": "Tại quầy",
+                  "period": "Tuần 2"
+                }
+              ],
+              "capacity": 5,
+              "costs": {
+                "fp": 1,
+                "fn": 5
+              },
+              "initial": 0.95
+            },
+            "goal": {
+              "kind": "report",
+              "anchor": 0.55
+            },
+            "solution": {
+              "kind": "threshold",
+              "value": 0.55,
+              "locked": true
+            },
+            "feedback": "Ngưỡng phải tái tạo các dự đoán ở điểm cắt cần báo cáo. Hãy khóa ngưỡng trước khi xác nhận."
+          }
+        }
+      ]
+    },
+    {
+      "id": "threshold.curves.variants",
+      "fixtureRef": "threshold.curves.fixtures",
+      "variants": [
+        {
+          "id": "threshold.curves.a",
+          "context": "Chọn công cụ để chuyển đầu ra mô hình thành điểm, đường cong và nhãn dự đoán.",
+          "solution": "Đọc xác suất cột dương, dùng đúng họ đường cong và áp quy tắc >= để xuất nhãn.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "probability",
+              "label": "Lấy xác suất lớp dương",
+              "expected": "proba",
+              "options": [
+                {
+                  "id": "proba",
+                  "label": "predict_proba() và chọn cột của lớp dương"
+                },
+                {
+                  "id": "predict",
+                  "label": "predict() để lấy trực tiếp xác suất"
+                },
+                {
+                  "id": "fit",
+                  "label": "fit() để lấy xác suất"
+                }
+              ],
+              "feedback": "Kiểm mục tiêu và tập dữ liệu được dùng ở bước này."
+            },
+            {
+              "kind": "choice",
+              "id": "pr",
+              "label": "Hàm tạo điểm precision-recall",
+              "expected": "pr",
+              "options": [
+                {
+                  "id": "roc",
+                  "label": "roc_curve()"
+                },
+                {
+                  "id": "pr",
+                  "label": "precision_recall_curve()"
+                },
+                {
+                  "id": "label",
+                  "label": "predict()"
+                }
+              ],
+              "feedback": "Kiểm mục tiêu và tập dữ liệu được dùng ở bước này."
+            },
+            {
+              "kind": "choice",
+              "id": "roc",
+              "label": "Hàm tạo TPR/FPR",
+              "expected": "roc",
+              "options": [
+                {
+                  "id": "pr",
+                  "label": "precision_recall_curve()"
+                },
+                {
+                  "id": "roc",
+                  "label": "roc_curve()"
+                },
+                {
+                  "id": "labels",
+                  "label": "confusion_matrix() tại một ngưỡng"
+                }
+              ],
+              "feedback": "Kiểm mục tiêu và tập dữ liệu được dùng ở bước này."
+            },
+            {
+              "kind": "choice",
+              "id": "label",
+              "label": "Quy tắc tạo nhãn trong lab",
+              "expected": "ge",
+              "options": [
+                {
+                  "id": "gt",
+                  "label": "(y_prob > t).astype(int)"
+                },
+                {
+                  "id": "ge",
+                  "label": "(y_prob >= t).astype(int)"
+                },
+                {
+                  "id": "le",
+                  "label": "(y_prob <= t).astype(int)"
+                }
+              ],
+              "feedback": "Kiểm mục tiêu và tập dữ liệu được dùng ở bước này."
+            }
+          ]
+        },
+        {
+          "id": "threshold.curves.b",
+          "context": "Sắp xếp công cụ khi kiểm lại một mô hình đã train. Quy ước dự đoán dương khi score bằng hoặc vượt ngưỡng.",
+          "solution": "Đọc xác suất cột dương, dùng đúng họ đường cong và áp quy tắc >= để xuất nhãn.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "probability",
+              "label": "Lấy xác suất lớp dương",
+              "expected": "proba",
+              "options": [
+                {
+                  "id": "proba",
+                  "label": "predict_proba() và chọn cột của lớp dương"
+                },
+                {
+                  "id": "predict",
+                  "label": "predict() để lấy trực tiếp xác suất"
+                },
+                {
+                  "id": "fit",
+                  "label": "fit() để lấy xác suất"
+                }
+              ],
+              "feedback": "Kiểm mục tiêu và tập dữ liệu được dùng ở bước này."
+            },
+            {
+              "kind": "choice",
+              "id": "pr",
+              "label": "Hàm tạo điểm precision-recall",
+              "expected": "pr",
+              "options": [
+                {
+                  "id": "roc",
+                  "label": "roc_curve()"
+                },
+                {
+                  "id": "pr",
+                  "label": "precision_recall_curve()"
+                },
+                {
+                  "id": "label",
+                  "label": "predict()"
+                }
+              ],
+              "feedback": "Kiểm mục tiêu và tập dữ liệu được dùng ở bước này."
+            },
+            {
+              "kind": "choice",
+              "id": "roc",
+              "label": "Hàm tạo TPR/FPR",
+              "expected": "roc",
+              "options": [
+                {
+                  "id": "pr",
+                  "label": "precision_recall_curve()"
+                },
+                {
+                  "id": "roc",
+                  "label": "roc_curve()"
+                },
+                {
+                  "id": "labels",
+                  "label": "confusion_matrix() tại một ngưỡng"
+                }
+              ],
+              "feedback": "Kiểm mục tiêu và tập dữ liệu được dùng ở bước này."
+            },
+            {
+              "kind": "choice",
+              "id": "label",
+              "label": "Quy tắc tạo nhãn trong lab",
+              "expected": "ge",
+              "options": [
+                {
+                  "id": "gt",
+                  "label": "(y_prob > t).astype(int)"
+                },
+                {
+                  "id": "ge",
+                  "label": "(y_prob >= t).astype(int)"
+                },
+                {
+                  "id": "le",
+                  "label": "(y_prob <= t).astype(int)"
+                }
+              ],
+              "feedback": "Kiểm mục tiêu và tập dữ liệu được dùng ở bước này."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "threshold.pitfall.variants",
+      "fixtureRef": "threshold.pitfall.fixtures",
+      "variants": [
+        {
+          "id": "threshold.pitfall.a",
+          "context": "Báo cáo đề xuất dò ngưỡng trên test, chọn theo F1 và bỏ qua một nhóm có ít cảnh báo.",
+          "solution": "Dùng validation để chọn theo quota và chi phí. Khóa ngưỡng để đọc test. Đọc chỉ số thiếu mẫu số một cách trung thực.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "partition",
+              "label": "Dùng tập nào để chọn ngưỡng",
+              "expected": "validation",
+              "options": [
+                {
+                  "id": "validation",
+                  "label": "Validation, giữ test cho báo cáo cuối"
+                },
+                {
+                  "id": "test",
+                  "label": "Test, vì nhãn sẵn và chính xác"
+                },
+                {
+                  "id": "all",
+                  "label": "Gộp validation và test trước khi dò ngưỡng"
+                }
+              ],
+              "feedback": "Kiểm mục tiêu và tập dữ liệu được dùng ở bước này."
+            },
+            {
+              "kind": "choice",
+              "id": "objective",
+              "label": "Cách chọn khi FN đắt hơn FP và quota hạn chế",
+              "expected": "business",
+              "options": [
+                {
+                  "id": "business",
+                  "label": "Loại ngưỡng vượt quota, rồi so chi phí trong số còn lại"
+                },
+                {
+                  "id": "f1",
+                  "label": "Luôn chọn F1 cao nhất"
+                },
+                {
+                  "id": "half",
+                  "label": "Luôn dùng ngưỡng 0,5"
+                }
+              ],
+              "feedback": "Kiểm mục tiêu và tập dữ liệu được dùng ở bước này."
+            },
+            {
+              "kind": "choice",
+              "id": "empty",
+              "label": "Precision khi không có cảnh báo",
+              "expected": "undefined",
+              "options": [
+                {
+                  "id": "undefined",
+                  "label": "Không xác định vì TP+FP bằng 0"
+                },
+                {
+                  "id": "one",
+                  "label": "Luôn bằng 1"
+                },
+                {
+                  "id": "zero",
+                  "label": "Mọi trường hợp đều bằng 0"
+                }
+              ],
+              "feedback": "Kiểm mục tiêu và tập dữ liệu được dùng ở bước này."
+            },
+            {
+              "kind": "choice",
+              "id": "groups",
+              "label": "Đo độ ổn định khi phân bố thay đổi",
+              "expected": "report",
+              "options": [
+                {
+                  "id": "report",
+                  "label": "Giữ ngưỡng, so chỉ số theo nhóm/thời gian và xem cỡ mẫu"
+                },
+                {
+                  "id": "retune",
+                  "label": "Tối ưu lại từng nhóm trực tiếp trên test"
+                },
+                {
+                  "id": "hide",
+                  "label": "Bỏ phân nhóm để tránh chênh lệch"
+                }
+              ],
+              "feedback": "Kiểm mục tiêu và tập dữ liệu được dùng ở bước này."
+            }
+          ]
+        },
+        {
+          "id": "threshold.pitfall.b",
+          "context": "Nhóm muốn chọn ngưỡng có F1 cao nhất dù quota thấp và xem test nhiều lần để điều chỉnh.",
+          "solution": "Dùng validation để chọn theo quota và chi phí. Khóa ngưỡng để đọc test. Đọc chỉ số thiếu mẫu số một cách trung thực.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "partition",
+              "label": "Dùng tập nào để chọn ngưỡng",
+              "expected": "validation",
+              "options": [
+                {
+                  "id": "validation",
+                  "label": "Validation, giữ test cho báo cáo cuối"
+                },
+                {
+                  "id": "test",
+                  "label": "Test, vì nhãn sẵn và chính xác"
+                },
+                {
+                  "id": "all",
+                  "label": "Gộp validation và test trước khi dò ngưỡng"
+                }
+              ],
+              "feedback": "Kiểm mục tiêu và tập dữ liệu được dùng ở bước này."
+            },
+            {
+              "kind": "choice",
+              "id": "objective",
+              "label": "Cách chọn khi FN đắt hơn FP và quota hạn chế",
+              "expected": "business",
+              "options": [
+                {
+                  "id": "business",
+                  "label": "Loại ngưỡng vượt quota, rồi so chi phí trong số còn lại"
+                },
+                {
+                  "id": "f1",
+                  "label": "Luôn chọn F1 cao nhất"
+                },
+                {
+                  "id": "half",
+                  "label": "Luôn dùng ngưỡng 0,5"
+                }
+              ],
+              "feedback": "Kiểm mục tiêu và tập dữ liệu được dùng ở bước này."
+            },
+            {
+              "kind": "choice",
+              "id": "empty",
+              "label": "Precision khi không có cảnh báo",
+              "expected": "undefined",
+              "options": [
+                {
+                  "id": "undefined",
+                  "label": "Không xác định vì TP+FP bằng 0"
+                },
+                {
+                  "id": "one",
+                  "label": "Luôn bằng 1"
+                },
+                {
+                  "id": "zero",
+                  "label": "Mọi trường hợp đều bằng 0"
+                }
+              ],
+              "feedback": "Kiểm mục tiêu và tập dữ liệu được dùng ở bước này."
+            },
+            {
+              "kind": "choice",
+              "id": "groups",
+              "label": "Đo độ ổn định khi phân bố thay đổi",
+              "expected": "report",
+              "options": [
+                {
+                  "id": "report",
+                  "label": "Giữ ngưỡng, so chỉ số theo nhóm/thời gian và xem cỡ mẫu"
+                },
+                {
+                  "id": "retune",
+                  "label": "Tối ưu lại từng nhóm trực tiếp trên test"
+                },
+                {
+                  "id": "hide",
+                  "label": "Bỏ phân nhóm để tránh chênh lệch"
+                }
+              ],
+              "feedback": "Kiểm mục tiêu và tập dữ liệu được dùng ở bước này."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "threshold.cost.variants",
+      "fixtureRef": "threshold.cost.fixtures",
+      "variants": [
+        {
+          "id": "threshold.cost.a",
+          "context": "Lập bảng theo ngưỡng. Mỗi FN tốn 5, mỗi FP tốn 1. Quota tối đa 4 cảnh báo trên validation. Chọn ngưỡng chi phí thấp nhất rồi khóa để đọc test.",
+          "solution": "Ngưỡng 0,70 có 3 cảnh báo trên validation và chi phí 6. Test giữ nguyên ngưỡng có TP=1, FP=2, FN=2 nên chi phí 12.",
+          "fields": [
+            {
+              "kind": "number",
+              "id": "validation-cost",
+              "label": "Chi phí validation tại ngưỡng tối ưu",
+              "expected": 6,
+              "feedback": "Tính FP×1 + FN×5, rồi xét quota.",
+              "tolerance": 0
+            },
+            {
+              "kind": "number",
+              "id": "test-fn",
+              "label": "Số FN trên test giữ riêng",
+              "expected": 2,
+              "feedback": "Đọc hàng FN trong ma trận sau khi khóa ngưỡng.",
+              "tolerance": 0
+            },
+            {
+              "kind": "number",
+              "id": "test-cost",
+              "label": "Chi phí trên test giữ riêng",
+              "expected": 12,
+              "feedback": "Giữ cùng ma trận chi phí của validation.",
+              "tolerance": 0
+            },
+            {
+              "kind": "choice",
+              "id": "tradeoff",
+              "label": "Báo cáo khi một kỳ có rất ít giao dịch",
+              "expected": "volume",
+              "options": [
+                {
+                  "id": "volume",
+                  "label": "Ghi số giao dịch và tỷ lệ theo cùng ngưỡng"
+                },
+                {
+                  "id": "retune",
+                  "label": "Đổi ngưỡng theo test của kỳ rồi báo như cũ"
+                },
+                {
+                  "id": "hide",
+                  "label": "Bỏ dòng của kỳ có dữ liệu ít"
+                }
+              ],
+              "feedback": "Kiểm mục tiêu và tập dữ liệu được dùng ở bước này."
+            }
+          ],
+          "exercise": {
+            "kind": "threshold",
+            "lab": {
+              "kind": "threshold",
+              "id": "fraud-transfer-0",
+              "title": "Chọn ngưỡng từ validation",
+              "description": "Các điểm fraud là dữ liệu mô phỏng. Mọi giao dịch có score bằng ngưỡng đều được cảnh báo. Đối chiếu chi phí và số cảnh báo trước khi mở test.",
+              "validation": [
+                {
+                  "id": "v1",
+                  "score": 0.9,
+                  "actual": 1,
+                  "segment": "Ứng dụng",
+                  "period": "Tuần 1"
+                },
+                {
+                  "id": "v2",
+                  "score": 0.8,
+                  "actual": 0,
+                  "segment": "Tại quầy",
+                  "period": "Tuần 1"
+                },
+                {
+                  "id": "v3",
+                  "score": 0.7,
+                  "actual": 1,
+                  "segment": "Ứng dụng",
+                  "period": "Tuần 1"
+                },
+                {
+                  "id": "v4",
+                  "score": 0.4,
+                  "actual": 0,
+                  "segment": "Tại quầy",
+                  "period": "Tuần 2"
+                },
+                {
+                  "id": "v5",
+                  "score": 0.3,
+                  "actual": 1,
+                  "segment": "Ứng dụng",
+                  "period": "Tuần 2"
+                },
+                {
+                  "id": "v6",
+                  "score": 0.1,
+                  "actual": 0,
+                  "segment": "Tại quầy",
+                  "period": "Tuần 2"
+                }
+              ],
+              "test": [
+                {
+                  "id": "t1",
+                  "score": 0.9,
+                  "actual": 1,
+                  "segment": "Ứng dụng",
+                  "period": "Tuần 1"
+                },
+                {
+                  "id": "t2",
+                  "score": 0.8,
+                  "actual": 0,
+                  "segment": "Tại quầy",
+                  "period": "Tuần 1"
+                },
+                {
+                  "id": "t3",
+                  "score": 0.7,
+                  "actual": 0,
+                  "segment": "Ứng dụng",
+                  "period": "Tuần 1"
+                },
+                {
+                  "id": "t4",
+                  "score": 0.4,
+                  "actual": 1,
+                  "segment": "Tại quầy",
+                  "period": "Tuần 2"
+                },
+                {
+                  "id": "t5",
+                  "score": 0.3,
+                  "actual": 1,
+                  "segment": "Ứng dụng",
+                  "period": "Tuần 2"
+                },
+                {
+                  "id": "t6",
+                  "score": 0.1,
+                  "actual": 0,
+                  "segment": "Tại quầy",
+                  "period": "Tuần 2"
+                }
+              ],
+              "capacity": 4,
+              "costs": {
+                "fp": 1,
+                "fn": 5
+              },
+              "initial": 0.9
+            },
+            "goal": {
+              "kind": "cost"
+            },
+            "solution": {
+              "kind": "threshold",
+              "value": 0.7,
+              "locked": true
+            },
+            "feedback": "Chọn một điểm cắt có chi phí validation thấp nhất trong quota, rồi khóa ngưỡng."
+          }
+        },
+        {
+          "id": "threshold.cost.b",
+          "context": "Lập bảng theo ngưỡng. Mỗi FN tốn 5, mỗi FP tốn 1. Quota tối đa 5 cảnh báo trên validation. Chọn ngưỡng chi phí thấp nhất rồi khóa để đọc test.",
+          "solution": "Ngưỡng 0,35 có 5 cảnh báo trên validation và chi phí 7. Test giữ nguyên ngưỡng có TP=3, FP=2, FN=1 nên chi phí 7.",
+          "fields": [
+            {
+              "kind": "number",
+              "id": "validation-cost",
+              "label": "Chi phí validation tại ngưỡng tối ưu",
+              "expected": 7,
+              "feedback": "Tính FP×1 + FN×5, rồi xét quota.",
+              "tolerance": 0
+            },
+            {
+              "kind": "number",
+              "id": "test-fn",
+              "label": "Số FN trên test giữ riêng",
+              "expected": 1,
+              "feedback": "Đọc hàng FN trong ma trận sau khi khóa ngưỡng.",
+              "tolerance": 0
+            },
+            {
+              "kind": "number",
+              "id": "test-cost",
+              "label": "Chi phí trên test giữ riêng",
+              "expected": 7,
+              "feedback": "Giữ cùng ma trận chi phí của validation.",
+              "tolerance": 0
+            },
+            {
+              "kind": "choice",
+              "id": "tradeoff",
+              "label": "Báo cáo khi một kỳ có rất ít giao dịch",
+              "expected": "volume",
+              "options": [
+                {
+                  "id": "volume",
+                  "label": "Ghi số giao dịch và tỷ lệ theo cùng ngưỡng"
+                },
+                {
+                  "id": "retune",
+                  "label": "Đổi ngưỡng theo test của kỳ rồi báo như cũ"
+                },
+                {
+                  "id": "hide",
+                  "label": "Bỏ dòng của kỳ có dữ liệu ít"
+                }
+              ],
+              "feedback": "Kiểm mục tiêu và tập dữ liệu được dùng ở bước này."
+            }
+          ],
+          "exercise": {
+            "kind": "threshold",
+            "lab": {
+              "kind": "threshold",
+              "id": "fraud-transfer-1",
+              "title": "Chọn ngưỡng từ validation",
+              "description": "Các điểm fraud là dữ liệu mô phỏng. Mọi giao dịch có score bằng ngưỡng đều được cảnh báo. Đối chiếu chi phí và số cảnh báo trước khi mở test.",
+              "validation": [
+                {
+                  "id": "v1",
+                  "score": 0.95,
+                  "actual": 1,
+                  "segment": "Ứng dụng",
+                  "period": "Tuần 1"
+                },
+                {
+                  "id": "v2",
+                  "score": 0.8,
+                  "actual": 0,
+                  "segment": "Tại quầy",
+                  "period": "Tuần 1"
+                },
+                {
+                  "id": "v3",
+                  "score": 0.75,
+                  "actual": 1,
+                  "segment": "Ứng dụng",
+                  "period": "Tuần 1"
+                },
+                {
+                  "id": "v4",
+                  "score": 0.55,
+                  "actual": 0,
+                  "segment": "Tại quầy",
+                  "period": "Tuần 1"
+                },
+                {
+                  "id": "v5",
+                  "score": 0.35,
+                  "actual": 1,
+                  "segment": "Ứng dụng",
+                  "period": "Tuần 2"
+                },
+                {
+                  "id": "v6",
+                  "score": 0.2,
+                  "actual": 0,
+                  "segment": "Tại quầy",
+                  "period": "Tuần 2"
+                },
+                {
+                  "id": "v7",
+                  "score": 0.15,
+                  "actual": 0,
+                  "segment": "Ứng dụng",
+                  "period": "Tuần 2"
+                },
+                {
+                  "id": "v8",
+                  "score": 0.05,
+                  "actual": 1,
+                  "segment": "Tại quầy",
+                  "period": "Tuần 2"
+                }
+              ],
+              "test": [
+                {
+                  "id": "t1",
+                  "score": 0.95,
+                  "actual": 1,
+                  "segment": "Ứng dụng",
+                  "period": "Tuần 1"
+                },
+                {
+                  "id": "t2",
+                  "score": 0.8,
+                  "actual": 1,
+                  "segment": "Tại quầy",
+                  "period": "Tuần 1"
+                },
+                {
+                  "id": "t3",
+                  "score": 0.75,
+                  "actual": 0,
+                  "segment": "Ứng dụng",
+                  "period": "Tuần 1"
+                },
+                {
+                  "id": "t4",
+                  "score": 0.55,
+                  "actual": 0,
+                  "segment": "Tại quầy",
+                  "period": "Tuần 1"
+                },
+                {
+                  "id": "t5",
+                  "score": 0.35,
+                  "actual": 1,
+                  "segment": "Ứng dụng",
+                  "period": "Tuần 2"
+                },
+                {
+                  "id": "t6",
+                  "score": 0.2,
+                  "actual": 1,
+                  "segment": "Tại quầy",
+                  "period": "Tuần 2"
+                },
+                {
+                  "id": "t7",
+                  "score": 0.15,
+                  "actual": 0,
+                  "segment": "Ứng dụng",
+                  "period": "Tuần 2"
+                },
+                {
+                  "id": "t8",
+                  "score": 0.05,
+                  "actual": 0,
+                  "segment": "Tại quầy",
+                  "period": "Tuần 2"
+                }
+              ],
+              "capacity": 5,
+              "costs": {
+                "fp": 1,
+                "fn": 5
+              },
+              "initial": 0.95
+            },
+            "goal": {
+              "kind": "cost"
+            },
+            "solution": {
+              "kind": "threshold",
+              "value": 0.35,
+              "locked": true
+            },
+            "feedback": "Chọn một điểm cắt có chi phí validation thấp nhất trong quota, rồi khóa ngưỡng."
+          }
+        }
+      ]
+    }
+  ],
+  "integrity": {
+    "sha256": "12721ce217366179dc5a7a45d5e686f0e14fa6a6e8d98fee314e597d8b9eb4ee",
+    "sizeBytes": 22950
+  }
+}

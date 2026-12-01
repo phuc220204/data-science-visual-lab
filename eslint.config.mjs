@@ -11,6 +11,8 @@ const eslintConfig = [
       "build/**",
       "dist/**",
       "out/**",
+      "public/runtime-assets/3*/**",
+      "public/runtime-assets/monaco/**",
       "next-env.d.ts",
     ],
   },

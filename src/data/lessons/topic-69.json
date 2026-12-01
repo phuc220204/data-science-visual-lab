@@ -1,0 +1,1031 @@
+{
+  "lesson": {
+    "schemaVersion": 1,
+    "id": "topic.69",
+    "topicId": 69,
+    "scope": "topic",
+    "status": "review",
+    "revision": 1,
+    "title": "ETL và ELT",
+    "objectives": [
+      {
+        "id": "incremental.concept",
+        "text": "Chọn độ chi tiết theo nhu cầu."
+      },
+      {
+        "id": "incremental.tool",
+        "text": "Ghép phép merge, staging và kiểm dữ liệu."
+      },
+      {
+        "id": "incremental.bug",
+        "text": "Chặn watermark vượt qua dữ liệu và bảo toàn raw."
+      },
+      {
+        "id": "incremental.practice",
+        "text": "Giữ watermark, xử lý upsert/delete và audit số applied."
+      }
+    ],
+    "sourceRefs": [
+      {
+        "section": "objective",
+        "itemIndex": 0
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 0
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 1
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 2
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 3
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 4
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 5
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 6
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 0
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 0
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 0
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 1
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 2
+      },
+      {
+        "section": "doneCriteria",
+        "itemIndex": 0
+      }
+    ],
+    "sources": [
+      "incremental.source1"
+    ],
+    "game": {
+      "type": "CODE_REFACTOR_LAB",
+      "language": "python",
+      "mode": "runtime",
+      "starterRef": "etl.checkpoint.0",
+      "allowedCommandIds": [
+        "run",
+        "submit"
+      ]
+    },
+    "challenges": [
+      {
+        "id": "incremental.concept",
+        "pillar": "essence",
+        "required": true,
+        "prompt": "Phân biệt ETL, ELT, full load và CDC",
+        "variantSetId": "incremental.concept.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "incremental.concept.fixtures"
+        },
+        "hints": [
+          "Đọc tình huống.",
+          "Xác định điều cần kiểm.",
+          "Đối chiếu với ví dụ trong Khám phá."
+        ]
+      },
+      {
+        "id": "incremental.tool",
+        "pillar": "tooling",
+        "required": true,
+        "prompt": "Chọn SQL/Python/Spark theo bước",
+        "variantSetId": "incremental.tool.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "incremental.tool.fixtures"
+        },
+        "hints": [
+          "Đọc tình huống.",
+          "Xác định điều cần kiểm.",
+          "Đối chiếu với ví dụ trong Khám phá."
+        ]
+      },
+      {
+        "id": "incremental.bug",
+        "pillar": "pitfall",
+        "required": true,
+        "prompt": "Sửa rerun và dữ liệu đến trễ",
+        "variantSetId": "incremental.bug.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "incremental.bug.fixtures"
+        },
+        "hints": [
+          "Đọc tình huống.",
+          "Xác định điều cần kiểm.",
+          "Đối chiếu với ví dụ trong Khám phá."
+        ]
+      },
+      {
+        "id": "incremental.practice",
+        "pillar": "practice",
+        "required": true,
+        "prompt": "Chạy batch incremental và chứng minh rerun an toàn",
+        "variantSetId": "incremental.practice.variants",
+        "validator": {
+          "id": "runtime.code",
+          "version": 1,
+          "fixtureRef": "incremental.practice.fixtures"
+        },
+        "hints": [
+          "Đọc tên cột và hợp đồng đầu ra.",
+          "Chạy thử với fixture đang mở.",
+          "Kiểm trường hợp biên trước khi nộp."
+        ]
+      }
+    ],
+    "coverage": [
+      {
+        "section": "objective",
+        "itemIndex": 0,
+        "competencyId": "incremental.practice",
+        "challengeIds": [
+          "incremental.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 0,
+        "competencyId": "incremental.concept",
+        "challengeIds": [
+          "incremental.concept"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 1,
+        "competencyId": "incremental.concept",
+        "challengeIds": [
+          "incremental.concept"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 2,
+        "competencyId": "incremental.concept",
+        "challengeIds": [
+          "incremental.concept",
+          "incremental.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 3,
+        "competencyId": "incremental.tool",
+        "challengeIds": [
+          "incremental.tool",
+          "incremental.bug"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 4,
+        "competencyId": "incremental.bug",
+        "challengeIds": [
+          "incremental.bug",
+          "incremental.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 5,
+        "competencyId": "incremental.bug",
+        "challengeIds": [
+          "incremental.bug"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 6,
+        "competencyId": "incremental.tool",
+        "challengeIds": [
+          "incremental.tool",
+          "incremental.bug",
+          "incremental.practice"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 0,
+        "competencyId": "incremental.tool",
+        "challengeIds": [
+          "incremental.tool",
+          "incremental.practice"
+        ]
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 0,
+        "competencyId": "incremental.practice",
+        "challengeIds": [
+          "incremental.practice"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 0,
+        "competencyId": "incremental.bug",
+        "challengeIds": [
+          "incremental.bug",
+          "incremental.practice"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 1,
+        "competencyId": "incremental.bug",
+        "challengeIds": [
+          "incremental.bug"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 2,
+        "competencyId": "incremental.tool",
+        "challengeIds": [
+          "incremental.tool",
+          "incremental.bug"
+        ]
+      },
+      {
+        "section": "doneCriteria",
+        "itemIndex": 0,
+        "competencyId": "incremental.practice",
+        "challengeIds": [
+          "incremental.practice"
+        ]
+      }
+    ],
+    "passPolicy": {
+      "requiredPillars": [
+        "essence",
+        "tooling",
+        "pitfall",
+        "practice"
+      ]
+    }
+  },
+  "labs": [
+    {
+      "kind": "decision",
+      "id": "etl.checkpoint.0",
+      "title": "Lắp staging, watermark và rerun",
+      "description": "Đơn hàng đồng bộ mỗi ngày. Một batch retry và một cập nhật đến trễ cần cách xử lý khác nhau.",
+      "stages": [
+        {
+          "id": "source",
+          "label": "Lưu raw snapshot",
+          "options": [
+            {
+              "id": "a",
+              "label": "Giữ định danh nguồn, lịch chạy và staging",
+              "note": "Raw hỗ trợ tái lập khi logic đổi."
+            },
+            {
+              "id": "b",
+              "label": "Transform trực tiếp vào bảng chính rồi bỏ input",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "incremental",
+          "label": "Giữ watermark cùng target",
+          "options": [
+            {
+              "id": "a",
+              "label": "Tăng watermark trước merge",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "b",
+              "label": "Merge theo khóa và commit watermark sau khi validate",
+              "note": "Watermark đi trước có thể làm bỏ qua dữ liệu."
+            }
+          ]
+        },
+        {
+          "id": "retry",
+          "label": "Chạy lại đúng batch",
+          "options": [
+            {
+              "id": "a",
+              "label": "Upsert theo key và idempotent watermark",
+              "note": "Replay không được tạo duplicate."
+            },
+            {
+              "id": "b",
+              "label": "Append tất cả vào fact",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "late",
+          "label": "Bản ghi đến sau nhưng thời gian cũ",
+          "options": [
+            {
+              "id": "a",
+              "label": "Bỏ mọi dữ liệu cũ dù cần sửa",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "b",
+              "label": "Backfill hoặc cửa sổ lookback có dedupe",
+              "note": "Dùng đường xử lý late data có kiểm."
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "kind": "table",
+        "columns": [
+          "Giai đoạn",
+          "Bằng chứng"
+        ],
+        "rows": [
+          [
+            "Raw",
+            "batch_id + checksum"
+          ],
+          [
+            "Staging",
+            "Kiểm schema/key"
+          ],
+          [
+            "Target",
+            "warehouse.orders"
+          ],
+          [
+            "Checkpoint",
+            "watermark time,key"
+          ]
+        ]
+      },
+      "exportTitle": "Thiết kế incremental orders"
+    },
+    {
+      "kind": "decision",
+      "id": "etl.checkpoint.1",
+      "title": "Lắp staging, watermark và rerun",
+      "description": "Đơn hàng đồng bộ mỗi ngày. Một batch retry và một cập nhật đến trễ cần cách xử lý khác nhau.",
+      "stages": [
+        {
+          "id": "source",
+          "label": "Lưu raw snapshot",
+          "options": [
+            {
+              "id": "a",
+              "label": "Giữ định danh nguồn, lịch chạy và staging",
+              "note": "Raw hỗ trợ tái lập khi logic đổi."
+            },
+            {
+              "id": "b",
+              "label": "Transform trực tiếp vào bảng chính rồi bỏ input",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "incremental",
+          "label": "Giữ watermark cùng target",
+          "options": [
+            {
+              "id": "a",
+              "label": "Tăng watermark trước merge",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "b",
+              "label": "Merge theo khóa và commit watermark sau khi validate",
+              "note": "Watermark đi trước có thể làm bỏ qua dữ liệu."
+            }
+          ]
+        },
+        {
+          "id": "retry",
+          "label": "Chạy lại đúng batch",
+          "options": [
+            {
+              "id": "a",
+              "label": "Upsert theo key và idempotent watermark",
+              "note": "Replay không được tạo duplicate."
+            },
+            {
+              "id": "b",
+              "label": "Append tất cả vào fact",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "late",
+          "label": "Bản ghi đến sau nhưng thời gian cũ",
+          "options": [
+            {
+              "id": "a",
+              "label": "Bỏ mọi dữ liệu cũ dù cần sửa",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "b",
+              "label": "Backfill hoặc cửa sổ lookback có dedupe",
+              "note": "Dùng đường xử lý late data có kiểm."
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "kind": "table",
+        "columns": [
+          "Giai đoạn",
+          "Bằng chứng"
+        ],
+        "rows": [
+          [
+            "Raw",
+            "batch_id + checksum"
+          ],
+          [
+            "Staging",
+            "Kiểm schema/key"
+          ],
+          [
+            "Target",
+            "orders_daily"
+          ],
+          [
+            "Checkpoint",
+            "watermark time,key"
+          ]
+        ]
+      },
+      "exportTitle": "Thiết kế incremental orders"
+    }
+  ],
+  "guide": {
+    "intro": "Thiết kế luồng orders có staging, watermark, kiểm schema và chạy lại an toàn. Tái hiện CDC nhỏ để thấy update và delete thay đổi target.",
+    "next": "Xem rerun trong Khám phá và chạy merge trên replay Python.",
+    "methods": [
+      {
+        "label": "ETL và ELT",
+        "description": "ETL chuẩn hóa trước khi load đích. ELT load raw vào warehouse rồi transform ở đó. Tách staging để kiểm dữ liệu và giữ phép biến đổi tập trung."
+      },
+      {
+        "label": "Full, incremental và CDC",
+        "description": "Full load đọc toàn nguồn. Incremental lấy phần thay đổi theo watermark hoặc log sequence. CDC biểu diễn insert/update/delete. Watermark ghép giúp phân biệt event chung timestamp theo hợp đồng nguồn."
+      },
+      {
+        "label": "Idempotency, backfill và data checks",
+        "description": "Merge theo khóa để rerun có cùng kết quả. Cập nhật checkpoint sau kiểm và commit cùng target khi hệ thống hỗ trợ. Backfill dùng tham số ngày hoặc snapshot xác định. Chạy kiểm schema/range/key qua mỗi stage."
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "incremental.source1",
+      "publisher": "PostgreSQL",
+      "title": "INSERT",
+      "url": "https://www.postgresql.org/docs/current/sql-insert.html",
+      "purpose": "Đối chiếu khái niệm upsert và điều kiện conflict.",
+      "versionScope": "Tài liệu tham chiếu",
+      "retrievedOn": "2026-11-26",
+      "topicIds": [
+        69
+      ],
+      "licenseStatus": "reference_link_only_no_copied_assets",
+      "attribution": "PostgreSQL",
+      "notes": "Đọc sâu tùy chọn."
+    }
+  ],
+  "variantSets": [
+    {
+      "id": "incremental.concept.variants",
+      "fixtureRef": "incremental.concept.fixtures",
+      "variants": [
+        {
+          "id": "incremental.concept.a",
+          "context": "Raw load vào warehouse rồi SQL biến đổi.",
+          "solution": "Load trước transform là ELT. CDC ghi các thay đổi bao gồm delete.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "elt",
+              "label": "Load raw trước rồi transform trong warehouse",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "ELT"
+                },
+                {
+                  "id": "wrong",
+                  "label": "ETL theo thứ tự gốc"
+                }
+              ],
+              "feedback": "L đứng trước T."
+            },
+            {
+              "kind": "choice",
+              "id": "cdc",
+              "label": "Đưa delete từ source vào target",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Incremental chỉ lấy bảng hiện hành rồi append"
+                },
+                {
+                  "id": "correct",
+                  "label": "CDC theo log thay đổi"
+                }
+              ],
+              "feedback": "Tombstone hoặc sự kiện delete cần được xử lý."
+            }
+          ]
+        },
+        {
+          "id": "incremental.concept.b",
+          "context": "Nguồn có delete cần cập nhật target.",
+          "solution": "Load trước transform là ELT. CDC ghi các thay đổi bao gồm delete.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "elt",
+              "label": "Load raw trước rồi transform trong warehouse",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "ETL theo thứ tự gốc"
+                },
+                {
+                  "id": "correct",
+                  "label": "ELT"
+                }
+              ],
+              "feedback": "L đứng trước T."
+            },
+            {
+              "kind": "choice",
+              "id": "cdc",
+              "label": "Đưa delete từ source vào target",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "CDC theo log thay đổi"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Incremental chỉ lấy bảng hiện hành rồi append"
+                }
+              ],
+              "feedback": "Tombstone hoặc sự kiện delete cần được xử lý."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "incremental.tool.variants",
+      "fixtureRef": "incremental.tool.fixtures",
+      "variants": [
+        {
+          "id": "incremental.tool.a",
+          "context": "Target cần merge theo order_id.",
+          "solution": "SQL có phù hợp cho merge và transform. Python/Spark áp khi thao tác ngoài nguồn hoặc phân tán.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "merge",
+              "label": "Replay không thêm trùng orders",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Upsert theo khóa order_id"
+                },
+                {
+                  "id": "wrong",
+                  "label": "INSERT append mọi dòng"
+                }
+              ],
+              "feedback": "Upsert tìm và cập nhật hàng hiện có."
+            },
+            {
+              "kind": "choice",
+              "id": "audit",
+              "label": "Kiểm trước khi promote staging",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Chỉ kiểm task chạy xong"
+                },
+                {
+                  "id": "correct",
+                  "label": "Kiểm uniqueness, schema, phạm vi và số hàng"
+                }
+              ],
+              "feedback": "Pipeline chạy chưa bảo đảm data đúng."
+            }
+          ]
+        },
+        {
+          "id": "incremental.tool.b",
+          "context": "Warehouse đã có raw snapshot.",
+          "solution": "SQL có phù hợp cho merge và transform. Python/Spark áp khi thao tác ngoài nguồn hoặc phân tán.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "merge",
+              "label": "Replay không thêm trùng orders",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "INSERT append mọi dòng"
+                },
+                {
+                  "id": "correct",
+                  "label": "Upsert theo khóa order_id"
+                }
+              ],
+              "feedback": "Upsert tìm và cập nhật hàng hiện có."
+            },
+            {
+              "kind": "choice",
+              "id": "audit",
+              "label": "Kiểm trước khi promote staging",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Kiểm uniqueness, schema, phạm vi và số hàng"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Chỉ kiểm task chạy xong"
+                }
+              ],
+              "feedback": "Pipeline chạy chưa bảo đảm data đúng."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "incremental.bug.variants",
+      "fixtureRef": "incremental.bug.fixtures",
+      "variants": [
+        {
+          "id": "incremental.bug.a",
+          "context": "Job chết sau khi ghi một phần.",
+          "solution": "Commit target, checkpoint nhất quán. Giữ snapshot và backfill có dedupe.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "checkpoint",
+              "label": "Khi nào tiến checkpoint?",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Khi đã ghi và xác minh cùng batch"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Trước khi bắt đầu load"
+                }
+              ],
+              "feedback": "Checkpoint trước commit có thể bỏ dữ liệu."
+            },
+            {
+              "kind": "choice",
+              "id": "late",
+              "label": "Event đến muộn",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Bỏ mặc mọi event trễ"
+                },
+                {
+                  "id": "correct",
+                  "label": "Backfill/lookback với merge"
+                }
+              ],
+              "feedback": "Target có thể thiếu cập nhật quan trọng."
+            }
+          ]
+        },
+        {
+          "id": "incremental.bug.b",
+          "context": "Một đơn đến trễ hơn watermark theo event time.",
+          "solution": "Commit target, checkpoint nhất quán. Giữ snapshot và backfill có dedupe.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "checkpoint",
+              "label": "Khi nào tiến checkpoint?",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Trước khi bắt đầu load"
+                },
+                {
+                  "id": "correct",
+                  "label": "Khi đã ghi và xác minh cùng batch"
+                }
+              ],
+              "feedback": "Checkpoint trước commit có thể bỏ dữ liệu."
+            },
+            {
+              "kind": "choice",
+              "id": "late",
+              "label": "Event đến muộn",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Backfill/lookback với merge"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Bỏ mặc mọi event trễ"
+                }
+              ],
+              "feedback": "Target có thể thiếu cập nhật quan trọng."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "incremental.practice.variants",
+      "fixtureRef": "incremental.practice.fixtures",
+      "variants": [
+        {
+          "id": "incremental.practice.a",
+          "context": "Replay cùng batch trước một delete.",
+          "solution": "Chỉ tiến watermark khi xử lý event, replay cho số applied bằng 0 nếu không có event mới.",
+          "fields": [],
+          "exercise": {
+            "kind": "code",
+            "lab": {
+              "kind": "code",
+              "id": "etl.incremental.0",
+              "title": "Merge incremental với watermark ghép",
+              "description": "Viết merge_batches(data). Mỗi event [time,key,op,amount] có cặp (time,key) unique theo source log. Sắp batch tăng theo cặp này. Xử lý chỉ event sau watermark, ban đầu (0,0). upsert ghi amount theo key, delete bỏ key nếu có. Tiến watermark sau event. Trả audit mỗi batch ({applied,watermark,rows}) và target list [key,amount] tăng. Giả định log source tới đúng thứ tự qua batch ngoài replay; backfill đi đường riêng.",
+              "language": "python",
+              "packages": "standard",
+              "starter": "# Viết lời giải ở đây.\n",
+              "fixtures": [
+                {
+                  "id": "case.0",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"batches\":[[[1,1,\"upsert\",14],[1,2,\"upsert\",20]],[[1,1,\"upsert\",14],[1,2,\"upsert\",20]],[[2,2,\"delete\",null],[2,3,\"upsert\",35]]]}"
+                    }
+                  ],
+                  "tables": []
+                },
+                {
+                  "id": "case.1",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"batches\":[[[1,5,\"upsert\",100],[2,5,\"delete\",null]],[[2,5,\"delete\",null]]]}"
+                    }
+                  ],
+                  "tables": []
+                }
+              ],
+              "contract": {
+                "output": "result",
+                "functions": [
+                  "merge_batches"
+                ],
+                "vectorized": false
+              }
+            },
+            "expected": [
+              {
+                "audit": [
+                  {
+                    "applied": 2,
+                    "watermark": [
+                      1,
+                      2
+                    ],
+                    "rows": 2
+                  },
+                  {
+                    "applied": 0,
+                    "watermark": [
+                      1,
+                      2
+                    ],
+                    "rows": 2
+                  },
+                  {
+                    "applied": 2,
+                    "watermark": [
+                      2,
+                      3
+                    ],
+                    "rows": 2
+                  }
+                ],
+                "target": [
+                  [
+                    1,
+                    14
+                  ],
+                  [
+                    3,
+                    35
+                  ]
+                ]
+              },
+              {
+                "audit": [
+                  {
+                    "applied": 2,
+                    "watermark": [
+                      2,
+                      5
+                    ],
+                    "rows": 0
+                  },
+                  {
+                    "applied": 0,
+                    "watermark": [
+                      2,
+                      5
+                    ],
+                    "rows": 0
+                  }
+                ],
+                "target": []
+              }
+            ],
+            "solution": "import json\nfrom pathlib import Path\n\ndef merge_batches(data):\n    watermark = (0,0)\n    target = {}\n    audit = []\n    for batch in data[\"batches\"]:\n        applied = 0\n        for time, key, change, amount in sorted(batch, key=lambda row:tuple(row[:2])):\n            if (time,key) <= watermark:\n                continue\n            if change == \"upsert\":\n                target[key] = amount\n            else:\n                target.pop(key, None)\n            watermark = (time,key)\n            applied += 1\n        audit.append({\"applied\":applied,\"watermark\":list(watermark),\"rows\":len(target)})\n    return {\"audit\":audit,\"target\":[[key, amount] for key, amount in sorted(target.items())]}\n\nresult = merge_batches(json.loads(Path(\"data.json\").read_text(encoding=\"utf8\")))\n",
+            "tolerance": 1e-8,
+            "feedback": "Đối chiếu đầu ra trên các bộ dữ liệu. Kiểm tên biến hoặc tệp, đơn vị và trường hợp biên."
+          }
+        },
+        {
+          "id": "incremental.practice.b",
+          "context": "Replay một key rồi cập nhật key khác.",
+          "solution": "Chỉ tiến watermark khi xử lý event, replay cho số applied bằng 0 nếu không có event mới.",
+          "fields": [],
+          "exercise": {
+            "kind": "code",
+            "lab": {
+              "kind": "code",
+              "id": "etl.incremental.1",
+              "title": "Merge incremental với watermark ghép",
+              "description": "Viết merge_batches(data). Mỗi event [time,key,op,amount] có cặp (time,key) unique theo source log. Sắp batch tăng theo cặp này. Xử lý chỉ event sau watermark, ban đầu (0,0). upsert ghi amount theo key, delete bỏ key nếu có. Tiến watermark sau event. Trả audit mỗi batch ({applied,watermark,rows}) và target list [key,amount] tăng. Giả định log source tới đúng thứ tự qua batch ngoài replay; backfill đi đường riêng.",
+              "language": "python",
+              "packages": "standard",
+              "starter": "# Viết lời giải ở đây.\n",
+              "fixtures": [
+                {
+                  "id": "case.0",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"batches\":[[[1,4,\"upsert\",8],[2,4,\"upsert\",19]],[[2,4,\"upsert\",19],[3,1,\"upsert\",12]],[[3,2,\"upsert\",33],[4,1,\"delete\",null]]]}"
+                    }
+                  ],
+                  "tables": []
+                },
+                {
+                  "id": "case.1",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"batches\":[[[1,5,\"upsert\",100],[2,5,\"delete\",null]],[[2,5,\"delete\",null]]]}"
+                    }
+                  ],
+                  "tables": []
+                }
+              ],
+              "contract": {
+                "output": "result",
+                "functions": [
+                  "merge_batches"
+                ],
+                "vectorized": false
+              }
+            },
+            "expected": [
+              {
+                "audit": [
+                  {
+                    "applied": 2,
+                    "watermark": [
+                      2,
+                      4
+                    ],
+                    "rows": 1
+                  },
+                  {
+                    "applied": 1,
+                    "watermark": [
+                      3,
+                      1
+                    ],
+                    "rows": 2
+                  },
+                  {
+                    "applied": 2,
+                    "watermark": [
+                      4,
+                      1
+                    ],
+                    "rows": 2
+                  }
+                ],
+                "target": [
+                  [
+                    2,
+                    33
+                  ],
+                  [
+                    4,
+                    19
+                  ]
+                ]
+              },
+              {
+                "audit": [
+                  {
+                    "applied": 2,
+                    "watermark": [
+                      2,
+                      5
+                    ],
+                    "rows": 0
+                  },
+                  {
+                    "applied": 0,
+                    "watermark": [
+                      2,
+                      5
+                    ],
+                    "rows": 0
+                  }
+                ],
+                "target": []
+              }
+            ],
+            "solution": "import json\nfrom pathlib import Path\n\ndef merge_batches(data):\n    watermark = (0,0)\n    target = {}\n    audit = []\n    for batch in data[\"batches\"]:\n        applied = 0\n        for time, key, change, amount in sorted(batch, key=lambda row:tuple(row[:2])):\n            if (time,key) <= watermark:\n                continue\n            if change == \"upsert\":\n                target[key] = amount\n            else:\n                target.pop(key, None)\n            watermark = (time,key)\n            applied += 1\n        audit.append({\"applied\":applied,\"watermark\":list(watermark),\"rows\":len(target)})\n    return {\"audit\":audit,\"target\":[[key, amount] for key, amount in sorted(target.items())]}\n\nresult = merge_batches(json.loads(Path(\"data.json\").read_text(encoding=\"utf8\")))\n",
+            "tolerance": 1e-8,
+            "feedback": "Đối chiếu đầu ra trên các bộ dữ liệu. Kiểm tên biến hoặc tệp, đơn vị và trường hợp biên."
+          }
+        }
+      ]
+    }
+  ],
+  "integrity": {
+    "sha256": "67bf965691db4a649da4d5e0bdcdeccfce1be7fc469ad6d91649a7ff95125a85",
+    "sizeBytes": 13949
+  }
+}

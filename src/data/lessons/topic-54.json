@@ -1,0 +1,1063 @@
+{
+  "lesson": {
+    "schemaVersion": 1,
+    "id": "topic.54",
+    "topicId": 54,
+    "scope": "topic",
+    "status": "review",
+    "revision": 1,
+    "title": "Data Sampling",
+    "objectives": [
+      {
+        "id": "sampling.design",
+        "text": "Phân biệt random, stratified, cluster, systematic và convenience theo frame."
+      },
+      {
+        "id": "sampling.api",
+        "text": "Phân biệt sample ngẫu nhiên các hàng và split giữ tỷ lệ nhãn."
+      },
+      {
+        "id": "sampling.bias",
+        "text": "Phân biệt convenience, non-response và survivorship với lệch tỷ lệ nhãn nội bộ."
+      },
+      {
+        "id": "sampling.weights",
+        "text": "Tính trọng số tầng và tỷ lệ population từ dữ liệu nhiều vùng."
+      }
+    ],
+    "sourceRefs": [
+      {
+        "section": "objective",
+        "itemIndex": 0
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 0
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 1
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 2
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 3
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 4
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 0
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 1
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 0
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 0
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 1
+      },
+      {
+        "section": "doneCriteria",
+        "itemIndex": 0
+      }
+    ],
+    "sources": [
+      "sampling.source1",
+      "sampling.source2"
+    ],
+    "game": {
+      "type": "PARAMETER_SIMULATOR",
+      "datasetRef": "sampling.frame.0",
+      "simulationId": "sampling",
+      "controls": [
+        {
+          "id": "display",
+          "label": "Tình huống",
+          "min": 0,
+          "max": 1,
+          "step": 1,
+          "initial": 0
+        }
+      ]
+    },
+    "challenges": [
+      {
+        "id": "sampling.design",
+        "pillar": "essence",
+        "required": true,
+        "prompt": "Chọn thiết kế và đọc nguy cơ mất nhóm",
+        "variantSetId": "sampling.design.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "sampling.design.fixtures"
+        },
+        "hints": [
+          "Kiểm cách chọn nhóm.",
+          "Lấy cụm chọn đơn vị cụm trước.",
+          "Systematic cần điểm bắt đầu ngẫu nhiên."
+        ]
+      },
+      {
+        "id": "sampling.api",
+        "pillar": "tooling",
+        "required": true,
+        "prompt": "Dùng API cho lấy mẫu và chia dữ liệu",
+        "variantSetId": "sampling.api.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "sampling.api.fixtures"
+        },
+        "hints": [
+          "Xác định số dòng hay tỷ lệ test.",
+          "Giữ seed để lặp lại.",
+          "API không thêm người vắng trong frame."
+        ]
+      },
+      {
+        "id": "sampling.bias",
+        "pillar": "pitfall",
+        "required": true,
+        "prompt": "Chẩn đoán frame và phản hồi lệch",
+        "variantSetId": "sampling.bias.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "sampling.bias.fixtures"
+        },
+        "hints": [
+          "So danh sách với population.",
+          "So người được mời với người trả lời.",
+          "Theo dõi ai rời hệ thống trước mốc thu thập."
+        ]
+      },
+      {
+        "id": "sampling.weights",
+        "pillar": "practice",
+        "required": true,
+        "prompt": "Thiết kế và báo ước lượng có trọng số",
+        "variantSetId": "sampling.weights.variants",
+        "validator": {
+          "id": "runtime.code",
+          "version": 1,
+          "fixtureRef": "sampling.weights.fixtures"
+        },
+        "hints": [
+          "So N_h và n_h theo từng tầng.",
+          "Tính tỷ lệ tầng riêng.",
+          "Chuẩn hóa tổng theo tổng dân số."
+        ]
+      }
+    ],
+    "coverage": [
+      {
+        "section": "objective",
+        "itemIndex": 0,
+        "competencyId": "sampling.bias",
+        "challengeIds": [
+          "sampling.bias",
+          "sampling.weights"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 0,
+        "competencyId": "sampling.design",
+        "challengeIds": [
+          "sampling.design"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 1,
+        "competencyId": "sampling.design",
+        "challengeIds": [
+          "sampling.design",
+          "sampling.bias"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 2,
+        "competencyId": "sampling.bias",
+        "challengeIds": [
+          "sampling.bias"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 3,
+        "competencyId": "sampling.design",
+        "challengeIds": [
+          "sampling.design",
+          "sampling.weights"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 4,
+        "competencyId": "sampling.weights",
+        "challengeIds": [
+          "sampling.weights"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 0,
+        "competencyId": "sampling.api",
+        "challengeIds": [
+          "sampling.api",
+          "sampling.weights"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 1,
+        "competencyId": "sampling.api",
+        "challengeIds": [
+          "sampling.api"
+        ]
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 0,
+        "competencyId": "sampling.design",
+        "challengeIds": [
+          "sampling.design",
+          "sampling.weights"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 0,
+        "competencyId": "sampling.design",
+        "challengeIds": [
+          "sampling.design",
+          "sampling.bias"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 1,
+        "competencyId": "sampling.bias",
+        "challengeIds": [
+          "sampling.bias"
+        ]
+      },
+      {
+        "section": "doneCriteria",
+        "itemIndex": 0,
+        "competencyId": "sampling.bias",
+        "challengeIds": [
+          "sampling.bias",
+          "sampling.weights"
+        ]
+      }
+    ],
+    "passPolicy": {
+      "requiredPillars": [
+        "essence",
+        "tooling",
+        "pitfall",
+        "practice"
+      ]
+    }
+  },
+  "labs": [
+    {
+      "kind": "decision",
+      "id": "sampling.frame.0",
+      "title": "Thiết kế mẫu nhiều vùng",
+      "description": "Population có ba nhóm. Nhóm nhỏ ít xuất hiện trong kênh trực tuyến. Tìm xem tỷ lệ trả lời khác nhau theo vùng có làm lệch tỷ lệ gộp không.",
+      "stages": [
+        {
+          "id": "frame",
+          "label": "Sampling frame",
+          "options": [
+            {
+              "id": "a",
+              "label": "Danh sách toàn population kèm vùng và trạng thái liên lạc",
+              "note": "Frame phải bao gồm nhóm cần suy rộng."
+            },
+            {
+              "id": "b",
+              "label": "Danh sách người tự đăng ký online",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "allocation",
+          "label": "Lấy mẫu",
+          "options": [
+            {
+              "id": "a",
+              "label": "Dùng chung một nhóm dễ liên hệ",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "b",
+              "label": "Chọn ngẫu nhiên trong từng vùng, lấy nhiều hơn theo tỷ lệ ở vùng nhỏ",
+              "note": "Phân tầng giữ đại diện từng vùng. Oversampling tăng thông tin về vùng nhỏ."
+            }
+          ]
+        },
+        {
+          "id": "weight",
+          "label": "Ước lượng toàn population",
+          "options": [
+            {
+              "id": "a",
+              "label": "Gộp tỷ lệ tầng theo tỷ trọng dân số",
+              "note": "Đóng góp của tầng phụ thuộc tỷ trọng population."
+            },
+            {
+              "id": "b",
+              "label": "Cộng đều các phản hồi sau khi lấy dư vùng nhỏ",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "missing",
+          "label": "Không trả lời",
+          "options": [
+            {
+              "id": "a",
+              "label": "Bỏ người không trả lời khỏi cả population",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "b",
+              "label": "Ghi tỷ lệ phản hồi riêng và kiểm bias trong từng vùng",
+              "note": "Không trả lời có thể tương quan với kết quả cần đo."
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "kind": "table",
+        "columns": [
+          "Vùng",
+          "N",
+          "Số phản hồi",
+          "Có trả lời 1"
+        ],
+        "rows": [
+          [
+            "north",
+            800,
+            8,
+            5
+          ],
+          [
+            "south",
+            150,
+            6,
+            4
+          ],
+          [
+            "island",
+            50,
+            5,
+            5
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "decision",
+      "id": "sampling.frame.1",
+      "title": "Thiết kế mẫu nhiều vùng",
+      "description": "Population có ba nhóm. Nhóm nhỏ ít xuất hiện trong kênh trực tuyến. Tìm xem tỷ lệ trả lời khác nhau theo vùng có làm lệch tỷ lệ gộp không.",
+      "stages": [
+        {
+          "id": "frame",
+          "label": "Sampling frame",
+          "options": [
+            {
+              "id": "b",
+              "label": "Danh sách toàn population kèm vùng và trạng thái liên lạc",
+              "note": "Frame phải bao gồm nhóm cần suy rộng."
+            },
+            {
+              "id": "a",
+              "label": "Danh sách người tự đăng ký online",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "allocation",
+          "label": "Lấy mẫu",
+          "options": [
+            {
+              "id": "b",
+              "label": "Dùng chung một nhóm dễ liên hệ",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "a",
+              "label": "Chọn ngẫu nhiên trong từng vùng, lấy nhiều hơn theo tỷ lệ ở vùng nhỏ",
+              "note": "Phân tầng giữ đại diện từng vùng. Oversampling tăng thông tin về vùng nhỏ."
+            }
+          ]
+        },
+        {
+          "id": "weight",
+          "label": "Ước lượng toàn population",
+          "options": [
+            {
+              "id": "b",
+              "label": "Gộp tỷ lệ tầng theo tỷ trọng dân số",
+              "note": "Đóng góp của tầng phụ thuộc tỷ trọng population."
+            },
+            {
+              "id": "a",
+              "label": "Cộng đều các phản hồi sau khi lấy dư vùng nhỏ",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "missing",
+          "label": "Không trả lời",
+          "options": [
+            {
+              "id": "b",
+              "label": "Bỏ người không trả lời khỏi cả population",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "a",
+              "label": "Ghi tỷ lệ phản hồi riêng và kiểm bias trong từng vùng",
+              "note": "Không trả lời có thể tương quan với kết quả cần đo."
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "kind": "table",
+        "columns": [
+          "Vùng",
+          "N",
+          "Số phản hồi",
+          "Có trả lời 1"
+        ],
+        "rows": [
+          [
+            "urban",
+            600,
+            6,
+            3
+          ],
+          [
+            "rural",
+            300,
+            6,
+            4
+          ],
+          [
+            "remote",
+            100,
+            5,
+            5
+          ]
+        ]
+      }
+    }
+  ],
+  "guide": {
+    "intro": "Phân biệt population, danh sách lấy mẫu và những người thật sự trả lời. Xem ba tầng có kích thước và tỷ lệ khác nhau, rồi tính ước lượng với trọng số.",
+    "next": "Lập thiết kế mẫu trong Khám phá. Dùng thực hành Python để tính lại tỷ lệ cho population khác.",
+    "methods": [
+      {
+        "label": "Ai có thể xuất hiện trong mẫu?",
+        "description": "Lấy ngẫu nhiên đơn trên frame đầy đủ tạo cơ hội bằng nhau. Lấy phân tầng chọn trong từng tầng. Lấy cụm chọn cụm rồi khảo sát trong cụm. Lấy hệ thống chọn mỗi k phần tử từ điểm bắt đầu ngẫu nhiên, nhạy với chu kỳ sắp xếp."
+      },
+      {
+        "label": "Tỷ lệ nguồn và tỷ lệ mẫu",
+        "description": "Mẫu thuận tiện có thể bỏ cả nhóm. Survivorship chỉ nhìn đối tượng còn lại. Non-response bỏ người không trả lời. Chia train/test từ cùng frame không sửa bias của frame."
+      },
+      {
+        "label": "Lấy dư và cân trọng số",
+        "description": "Lấy thêm từ tầng ít người giúp đo riêng tầng. Với xác suất chọn đồng đều trong từng tầng, mỗi đáp viên đại diện N_h/n_h đơn vị nếu bỏ qua không trả lời. Oversampling lớp trong ML phục vụ huấn luyện và phải nằm trong train."
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "sampling.source1",
+      "publisher": "pandas",
+      "title": "pandas.DataFrame.sample",
+      "url": "https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.sample.html",
+      "purpose": "Đối chiếu sample có seed và không hoàn lại.",
+      "versionScope": "Tài liệu tham chiếu",
+      "retrievedOn": "2026-11-26",
+      "topicIds": [
+        54
+      ],
+      "licenseStatus": "reference_link_only_no_copied_assets",
+      "attribution": "pandas",
+      "notes": "Đọc sâu tùy chọn."
+    },
+    {
+      "id": "sampling.source2",
+      "publisher": "scikit-learn",
+      "title": "Scikit-learn user guide",
+      "url": "https://scikit-learn.org/stable/user_guide.html",
+      "purpose": "Đối chiếu ngữ nghĩa estimator, split, pipeline và phép đo.",
+      "versionScope": "Tài liệu tham chiếu",
+      "retrievedOn": "2026-11-26",
+      "topicIds": [
+        54
+      ],
+      "licenseStatus": "reference_link_only_no_copied_assets",
+      "attribution": "scikit-learn",
+      "notes": "Đọc sâu tùy chọn."
+    }
+  ],
+  "variantSets": [
+    {
+      "id": "sampling.design.variants",
+      "fixtureRef": "sampling.design.fixtures",
+      "variants": [
+        {
+          "id": "sampling.design.a",
+          "context": "Cần đo riêng vùng thưa người.",
+          "solution": "Phân tầng chọn trong mọi vùng. Lấy cụm chọn một số cụm. Systematic có nguy cơ khớp chu kỳ. Mẫu thuận tiện khó suy rộng.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "stratify",
+              "label": "Cần mẫu ở tất cả các vùng",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Phân tầng và chọn ngẫu nhiên trong từng vùng"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Chỉ khảo sát ba cụm dễ đến"
+                }
+              ],
+              "feedback": "Phân tầng giữ từng vùng mục tiêu."
+            },
+            {
+              "kind": "choice",
+              "id": "cluster",
+              "label": "Chọn ngẫu nhiên trường rồi khảo sát trong trường",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Ngẫu nhiên đơn từng học sinh toàn vùng"
+                },
+                {
+                  "id": "correct",
+                  "label": "Lấy mẫu cụm"
+                }
+              ],
+              "feedback": "Trường là đơn vị lấy mẫu ở bước đầu."
+            },
+            {
+              "kind": "choice",
+              "id": "regular",
+              "label": "Chọn mỗi k sau điểm bắt đầu ngẫu nhiên",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Systematic sampling"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Convenience sampling"
+                }
+              ],
+              "feedback": "Bước nhảy cố định theo danh sách."
+            },
+            {
+              "kind": "choice",
+              "id": "simple",
+              "label": "Mọi cá thể có xác suất bằng nhau trên frame đầy đủ",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Khảo sát ai bấm vào link trước"
+                },
+                {
+                  "id": "correct",
+                  "label": "Simple random sampling"
+                }
+              ],
+              "feedback": "Tự đăng ký tạo cơ hội tham gia khác nhau."
+            }
+          ]
+        },
+        {
+          "id": "sampling.design.b",
+          "context": "Danh sách có thể được sắp theo thứ tự ca làm.",
+          "solution": "Phân tầng chọn trong mọi vùng. Lấy cụm chọn một số cụm. Systematic có nguy cơ khớp chu kỳ. Mẫu thuận tiện khó suy rộng.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "stratify",
+              "label": "Cần mẫu ở tất cả các vùng",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Chỉ khảo sát ba cụm dễ đến"
+                },
+                {
+                  "id": "correct",
+                  "label": "Phân tầng và chọn ngẫu nhiên trong từng vùng"
+                }
+              ],
+              "feedback": "Phân tầng giữ từng vùng mục tiêu."
+            },
+            {
+              "kind": "choice",
+              "id": "cluster",
+              "label": "Chọn ngẫu nhiên trường rồi khảo sát trong trường",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Lấy mẫu cụm"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Ngẫu nhiên đơn từng học sinh toàn vùng"
+                }
+              ],
+              "feedback": "Trường là đơn vị lấy mẫu ở bước đầu."
+            },
+            {
+              "kind": "choice",
+              "id": "regular",
+              "label": "Chọn mỗi k sau điểm bắt đầu ngẫu nhiên",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Convenience sampling"
+                },
+                {
+                  "id": "correct",
+                  "label": "Systematic sampling"
+                }
+              ],
+              "feedback": "Bước nhảy cố định theo danh sách."
+            },
+            {
+              "kind": "choice",
+              "id": "simple",
+              "label": "Mọi cá thể có xác suất bằng nhau trên frame đầy đủ",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Simple random sampling"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Khảo sát ai bấm vào link trước"
+                }
+              ],
+              "feedback": "Tự đăng ký tạo cơ hội tham gia khác nhau."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sampling.api.variants",
+      "fixtureRef": "sampling.api.fixtures",
+      "variants": [
+        {
+          "id": "sampling.api.a",
+          "context": "Lấy 30 dòng khác nhau từ bảng phản hồi.",
+          "solution": "Dùng DataFrame.sample để lấy dòng. train_test_split(..., stratify=y) giữ tương đối phân bố nhãn có sẵn.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "sample",
+              "label": "Lấy 30 dòng tái hiện được",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "df.sample(n=30, replace=False, random_state=42)"
+                },
+                {
+                  "id": "wrong",
+                  "label": "df.head(30)"
+                }
+              ],
+              "feedback": "head lấy thứ tự đầu bảng."
+            },
+            {
+              "kind": "choice",
+              "id": "split",
+              "label": "Giữ tỷ lệ nhãn khi chia ngẫu nhiên",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "train_test_split(X, y, shuffle=False)"
+                },
+                {
+                  "id": "correct",
+                  "label": "train_test_split(X, y, stratify=y)"
+                }
+              ],
+              "feedback": "stratify dùng nhãn phân bổ hai tập."
+            }
+          ]
+        },
+        {
+          "id": "sampling.api.b",
+          "context": "Chia tập phân lớp giữ tỷ lệ tần suất tương đối.",
+          "solution": "Dùng DataFrame.sample để lấy dòng. train_test_split(..., stratify=y) giữ tương đối phân bố nhãn có sẵn.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "sample",
+              "label": "Lấy 30 dòng tái hiện được",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "df.head(30)"
+                },
+                {
+                  "id": "correct",
+                  "label": "df.sample(n=30, replace=False, random_state=42)"
+                }
+              ],
+              "feedback": "head lấy thứ tự đầu bảng."
+            },
+            {
+              "kind": "choice",
+              "id": "split",
+              "label": "Giữ tỷ lệ nhãn khi chia ngẫu nhiên",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "train_test_split(X, y, stratify=y)"
+                },
+                {
+                  "id": "wrong",
+                  "label": "train_test_split(X, y, shuffle=False)"
+                }
+              ],
+              "feedback": "stratify dùng nhãn phân bổ hai tập."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sampling.bias.variants",
+      "fixtureRef": "sampling.bias.fixtures",
+      "variants": [
+        {
+          "id": "sampling.bias.a",
+          "context": "Chỉ còn khách có tài khoản đang hoạt động trong khảo sát hài lòng.",
+          "solution": "Chỉ xem khách còn hoạt động gây survivorship. Mời đủ nhưng phản hồi khác là non-response. Chia tập không sửa lệch frame.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "missing",
+              "label": "Nguồn sai lệch trong tình huống",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Survivorship bias"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Sai do random seed"
+                }
+              ],
+              "feedback": "Xác định đối tượng mất khỏi frame hay không trả lời sau khi mời."
+            },
+            {
+              "kind": "choice",
+              "id": "held",
+              "label": "Train/test cùng một nguồn tự đăng ký",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Test độc lập tự loại selection bias"
+                },
+                {
+                  "id": "correct",
+                  "label": "Cả hai có thể cùng lệch frame"
+                }
+              ],
+              "feedback": "Chia dữ liệu không bổ sung nhóm vắng."
+            }
+          ]
+        },
+        {
+          "id": "sampling.bias.b",
+          "context": "Tất cả vùng được mời nhưng một vùng ít trả lời hơn.",
+          "solution": "Chỉ xem khách còn hoạt động gây survivorship. Mời đủ nhưng phản hồi khác là non-response. Chia tập không sửa lệch frame.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "missing",
+              "label": "Nguồn sai lệch trong tình huống",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Survivorship bias"
+                },
+                {
+                  "id": "correct",
+                  "label": "Non-response bias"
+                }
+              ],
+              "feedback": "Xác định đối tượng mất khỏi frame hay không trả lời sau khi mời."
+            },
+            {
+              "kind": "choice",
+              "id": "held",
+              "label": "Train/test cùng một nguồn tự đăng ký",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Cả hai có thể cùng lệch frame"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Test độc lập tự loại selection bias"
+                }
+              ],
+              "feedback": "Chia dữ liệu không bổ sung nhóm vắng."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sampling.weights.variants",
+      "fixtureRef": "sampling.weights.fixtures",
+      "variants": [
+        {
+          "id": "sampling.weights.a",
+          "context": "Vùng island được lấy dư để ước lượng riêng.",
+          "solution": "Báo số mẫu, N_h/n_h và rate trong mỗi tầng. Gộp rate theo dân số, giữ ghi chú về giả định phản hồi.",
+          "fields": [],
+          "exercise": {
+            "kind": "code",
+            "lab": {
+              "kind": "code",
+              "id": "sampling.weights.0",
+              "title": "Tính tỷ lệ có trọng số phân tầng",
+              "description": "Mỗi phần tử strata là [tên, N_h, n_h, observed]. observed chứa phản hồi 0/1 hoàn chỉnh của fixture. Dùng pandas DataFrame.sample(n=n_h, replace=False, random_state=42) để tái hiện chọn dòng trong mỗi tầng. Viết weighted_report(data), kết quả gồm groups theo tên tầng → {count, weight: N_h/n_h, rate} và weighted_rate = tổng N_h × rate_h chia tổng N_h. Fixture có đúng n_h phản hồi mỗi nhóm nên seed chỉ kiểm quy trình. Phân tích thăm dò giả định mẫu mỗi tầng đại diện tầng đó.",
+              "language": "python",
+              "packages": "pandas",
+              "starter": "# Viết lời giải ở đây.\n",
+              "fixtures": [
+                {
+                  "id": "case.0",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"strata\":[[\"north\",800,8,[1,1,1,1,1,0,0,0]],[\"south\",150,6,[1,1,1,1,0,0]],[\"island\",50,5,[1,1,1,1,1]]]}"
+                    }
+                  ],
+                  "tables": []
+                },
+                {
+                  "id": "case.1",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"strata\":[[\"east\",500,5,[1,1,0,0,0]],[\"west\",350,5,[1,1,1,0,0]],[\"coast\",150,5,[1,1,1,1,0]]]}"
+                    }
+                  ],
+                  "tables": []
+                }
+              ],
+              "contract": {
+                "output": "result",
+                "functions": [
+                  "weighted_report"
+                ],
+                "vectorized": false
+              }
+            },
+            "expected": [
+              {
+                "groups": {
+                  "north": {
+                    "count": 8,
+                    "weight": 100,
+                    "rate": 0.625
+                  },
+                  "south": {
+                    "count": 6,
+                    "weight": 25,
+                    "rate": 0.6666666666666666
+                  },
+                  "island": {
+                    "count": 5,
+                    "weight": 10,
+                    "rate": 1
+                  }
+                },
+                "weighted_rate": 0.65
+              },
+              {
+                "groups": {
+                  "east": {
+                    "count": 5,
+                    "weight": 100,
+                    "rate": 0.4
+                  },
+                  "west": {
+                    "count": 5,
+                    "weight": 70,
+                    "rate": 0.6
+                  },
+                  "coast": {
+                    "count": 5,
+                    "weight": 30,
+                    "rate": 0.8
+                  }
+                },
+                "weighted_rate": 0.53
+              }
+            ],
+            "solution": "import json\nfrom pathlib import Path\nimport pandas as pd\n\ndef weighted_report(data):\n    report = {}\n    total_population = 0\n    estimate = 0.0\n    for key, population, sample_count, observed in data[\"strata\"]:\n        frame = pd.DataFrame({\"answer\": observed})\n        sample = frame.sample(n=sample_count, replace=False, random_state=42)\n        rate = float(sample[\"answer\"].mean())\n        report[key] = {\"count\": len(sample), \"weight\": population / sample_count, \"rate\": rate}\n        total_population += population\n        estimate += population * rate\n    return {\"groups\": report, \"weighted_rate\": estimate / total_population}\n\nresult = weighted_report(json.loads(Path(\"data.json\").read_text(encoding=\"utf8\")))\n",
+            "tolerance": 1e-8,
+            "feedback": "Đối chiếu đầu ra trên các bộ dữ liệu. Kiểm tên biến hoặc tệp, đơn vị và trường hợp biên."
+          }
+        },
+        {
+          "id": "sampling.weights.b",
+          "context": "Vùng remote được lấy dư để ước lượng riêng.",
+          "solution": "Báo số mẫu, N_h/n_h và rate trong mỗi tầng. Gộp rate theo dân số, giữ ghi chú về giả định phản hồi.",
+          "fields": [],
+          "exercise": {
+            "kind": "code",
+            "lab": {
+              "kind": "code",
+              "id": "sampling.weights.1",
+              "title": "Tính tỷ lệ có trọng số phân tầng",
+              "description": "Mỗi phần tử strata là [tên, N_h, n_h, observed]. observed chứa phản hồi 0/1 hoàn chỉnh của fixture. Dùng pandas DataFrame.sample(n=n_h, replace=False, random_state=42) để tái hiện chọn dòng trong mỗi tầng. Viết weighted_report(data), kết quả gồm groups theo tên tầng → {count, weight: N_h/n_h, rate} và weighted_rate = tổng N_h × rate_h chia tổng N_h. Fixture có đúng n_h phản hồi mỗi nhóm nên seed chỉ kiểm quy trình. Phân tích thăm dò giả định mẫu mỗi tầng đại diện tầng đó.",
+              "language": "python",
+              "packages": "pandas",
+              "starter": "# Viết lời giải ở đây.\n",
+              "fixtures": [
+                {
+                  "id": "case.0",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"strata\":[[\"urban\",600,6,[1,1,1,0,0,0]],[\"rural\",300,6,[1,1,1,1,0,0]],[\"remote\",100,5,[1,1,1,1,1]]]}"
+                    }
+                  ],
+                  "tables": []
+                },
+                {
+                  "id": "case.1",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"strata\":[[\"east\",500,5,[1,1,0,0,0]],[\"west\",350,5,[1,1,1,0,0]],[\"coast\",150,5,[1,1,1,1,0]]]}"
+                    }
+                  ],
+                  "tables": []
+                }
+              ],
+              "contract": {
+                "output": "result",
+                "functions": [
+                  "weighted_report"
+                ],
+                "vectorized": false
+              }
+            },
+            "expected": [
+              {
+                "groups": {
+                  "urban": {
+                    "count": 6,
+                    "weight": 100,
+                    "rate": 0.5
+                  },
+                  "rural": {
+                    "count": 6,
+                    "weight": 50,
+                    "rate": 0.6666666666666666
+                  },
+                  "remote": {
+                    "count": 5,
+                    "weight": 20,
+                    "rate": 1
+                  }
+                },
+                "weighted_rate": 0.6
+              },
+              {
+                "groups": {
+                  "east": {
+                    "count": 5,
+                    "weight": 100,
+                    "rate": 0.4
+                  },
+                  "west": {
+                    "count": 5,
+                    "weight": 70,
+                    "rate": 0.6
+                  },
+                  "coast": {
+                    "count": 5,
+                    "weight": 30,
+                    "rate": 0.8
+                  }
+                },
+                "weighted_rate": 0.53
+              }
+            ],
+            "solution": "import json\nfrom pathlib import Path\nimport pandas as pd\n\ndef weighted_report(data):\n    report = {}\n    total_population = 0\n    estimate = 0.0\n    for key, population, sample_count, observed in data[\"strata\"]:\n        frame = pd.DataFrame({\"answer\": observed})\n        sample = frame.sample(n=sample_count, replace=False, random_state=42)\n        rate = float(sample[\"answer\"].mean())\n        report[key] = {\"count\": len(sample), \"weight\": population / sample_count, \"rate\": rate}\n        total_population += population\n        estimate += population * rate\n    return {\"groups\": report, \"weighted_rate\": estimate / total_population}\n\nresult = weighted_report(json.loads(Path(\"data.json\").read_text(encoding=\"utf8\")))\n",
+            "tolerance": 1e-8,
+            "feedback": "Đối chiếu đầu ra trên các bộ dữ liệu. Kiểm tên biến hoặc tệp, đơn vị và trường hợp biên."
+          }
+        }
+      ]
+    }
+  ],
+  "integrity": {
+    "sha256": "a7e8e3d12c522b2efea24b6c27c17b87a2f74d12f7e77ce3e14a665dd29b538f",
+    "sizeBytes": 16388
+  }
+}

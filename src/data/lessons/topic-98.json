@@ -1,0 +1,872 @@
+{
+  "lesson": {
+    "schemaVersion": 1,
+    "id": "topic.98",
+    "topicId": 98,
+    "scope": "topic",
+    "status": "review",
+    "revision": 1,
+    "title": "Statistical vs Practical Significance",
+    "objectives": [
+      {
+        "id": "practical.reading",
+        "text": "Phân biệt p-value, chênh lệch, CI và ngưỡng ý nghĩa thực tế."
+      },
+      {
+        "id": "practical.tools",
+        "text": "Kết hợp kiểm hai tỷ lệ, Cohen h, CI và contribution margin."
+      },
+      {
+        "id": "practical.pitfalls",
+        "text": "Ghi giới hạn của kết quả n lớn hoặc CI còn gồm nhiều khả năng."
+      },
+      {
+        "id": "practical.impact",
+        "text": "Tính giá trị ròng ở ước lượng và hai cận trước khi khuyến nghị."
+      }
+    ],
+    "sourceRefs": [
+      {
+        "section": "objective",
+        "itemIndex": 0
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 0
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 1
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 2
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 3
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 4
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 5
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 0
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 1
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 0
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 0
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 1
+      },
+      {
+        "section": "doneCriteria",
+        "itemIndex": 0
+      }
+    ],
+    "sources": [
+      "practical.source1"
+    ],
+    "game": {
+      "type": "PARAMETER_SIMULATOR",
+      "datasetRef": "practical.decision.0",
+      "simulationId": "ab_test",
+      "controls": [
+        {
+          "id": "display",
+          "label": "Tình huống",
+          "min": 0,
+          "max": 1,
+          "step": 1,
+          "initial": 0
+        }
+      ]
+    },
+    "challenges": [
+      {
+        "id": "practical.reading",
+        "pillar": "essence",
+        "required": true,
+        "prompt": "Đọc ý nghĩa thống kê và độ lớn tuyệt đối",
+        "variantSetId": "practical.reading.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "practical.reading.fixtures"
+        },
+        "hints": [
+          "Viết lift dạng tỷ lệ.",
+          "So điểm % với percent tương đối.",
+          "Lấy ngưỡng trước khi xem kết quả."
+        ]
+      },
+      {
+        "id": "practical.tools",
+        "pillar": "tooling",
+        "required": true,
+        "prompt": "Chọn phép tính thống kê và giá trị ròng",
+        "variantSetId": "practical.tools.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "practical.tools.fixtures"
+        },
+        "hints": [
+          "p-value có thể dùng SE gộp dưới H₀.",
+          "Đổi điểm % về tỷ lệ trước nhân volume.",
+          "Dùng margin theo mỗi conversion."
+        ]
+      },
+      {
+        "id": "practical.pitfalls",
+        "pillar": "pitfall",
+        "required": true,
+        "prompt": "Sửa kết luận quá mạnh từ p-value",
+        "variantSetId": "practical.pitfalls.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "practical.pitfalls.fixtures"
+        },
+        "hints": [
+          "p nhỏ không mô tả lợi ích ròng.",
+          "p lớn không bằng hiệu ứng 0.",
+          "Xem có hiệu ứng đáng làm nằm trong CI không."
+        ]
+      },
+      {
+        "id": "practical.impact",
+        "pillar": "practice",
+        "required": true,
+        "prompt": "Tính hiệu ứng, khoảng và impact trên fixture",
+        "variantSetId": "practical.impact.variants",
+        "validator": {
+          "id": "runtime.code",
+          "version": 1,
+          "fixtureRef": "practical.impact.fixtures"
+        },
+        "hints": [
+          "Chạy điều kiện null với SE gộp.",
+          "CI dùng sai số không gộp.",
+          "Đổi lift về tỷ lệ trước nhân tiền."
+        ]
+      }
+    ],
+    "coverage": [
+      {
+        "section": "objective",
+        "itemIndex": 0,
+        "competencyId": "practical.reading",
+        "challengeIds": [
+          "practical.reading",
+          "practical.pitfalls",
+          "practical.impact"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 0,
+        "competencyId": "practical.reading",
+        "challengeIds": [
+          "practical.reading",
+          "practical.tools",
+          "practical.pitfalls"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 1,
+        "competencyId": "practical.reading",
+        "challengeIds": [
+          "practical.reading",
+          "practical.tools",
+          "practical.impact"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 2,
+        "competencyId": "practical.reading",
+        "challengeIds": [
+          "practical.reading",
+          "practical.impact"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 3,
+        "competencyId": "practical.reading",
+        "challengeIds": [
+          "practical.reading",
+          "practical.impact"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 4,
+        "competencyId": "practical.tools",
+        "challengeIds": [
+          "practical.tools",
+          "practical.impact"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 5,
+        "competencyId": "practical.reading",
+        "challengeIds": [
+          "practical.reading",
+          "practical.pitfalls"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 0,
+        "competencyId": "practical.tools",
+        "challengeIds": [
+          "practical.tools",
+          "practical.impact"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 1,
+        "competencyId": "practical.tools",
+        "challengeIds": [
+          "practical.tools",
+          "practical.impact"
+        ]
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 0,
+        "competencyId": "practical.impact",
+        "challengeIds": [
+          "practical.impact"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 0,
+        "competencyId": "practical.pitfalls",
+        "challengeIds": [
+          "practical.pitfalls"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 1,
+        "competencyId": "practical.pitfalls",
+        "challengeIds": [
+          "practical.pitfalls"
+        ]
+      },
+      {
+        "section": "doneCriteria",
+        "itemIndex": 0,
+        "competencyId": "practical.reading",
+        "challengeIds": [
+          "practical.reading",
+          "practical.pitfalls",
+          "practical.impact"
+        ]
+      }
+    ],
+    "passPolicy": {
+      "requiredPillars": [
+        "essence",
+        "tooling",
+        "pitfall",
+        "practice"
+      ]
+    }
+  },
+  "labs": [
+    {
+      "kind": "decision",
+      "id": "practical.decision.0",
+      "title": "Quyết định từ khoảng tin cậy",
+      "description": "Mức cải thiện nhỏ nhất đáng làm là 0.2 điểm %. Đọc ước lượng và CI, rồi kiểm chi phí ở điều kiện triển khai.",
+      "stages": [
+        {
+          "id": "magnitude",
+          "label": "Độ lớn tuyệt đối",
+          "options": [
+            {
+              "id": "a",
+              "label": "+0,05 điểm % từ 10% lên 10,05%",
+              "note": "Điểm phần trăm là phần trăm của hiệu tỷ lệ."
+            },
+            {
+              "id": "b",
+              "label": "+5 điểm %",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "risk",
+          "label": "Quyết định hiện tại",
+          "options": [
+            {
+              "id": "a",
+              "label": "Triển khai liền vì p nhỏ",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "b",
+              "label": "Chưa triển khai. Hiệu ứng nhỏ hơn mức tối thiểu và không bù chi phí.",
+              "note": "Kiểm vị trí cả khoảng so với ngưỡng thực tế và giá trị ròng."
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "kind": "experiment",
+        "early": [
+          800000,
+          8000000,
+          804000,
+          8000000
+        ],
+        "final": [
+          800000,
+          8000000,
+          804000,
+          8000000
+        ]
+      }
+    },
+    {
+      "kind": "decision",
+      "id": "practical.decision.1",
+      "title": "Quyết định từ khoảng tin cậy",
+      "description": "Mức cải thiện nhỏ nhất đáng làm là 0.8 điểm %. Đọc ước lượng và CI, rồi kiểm chi phí ở điều kiện triển khai.",
+      "stages": [
+        {
+          "id": "magnitude",
+          "label": "Độ lớn tuyệt đối",
+          "options": [
+            {
+              "id": "b",
+              "label": "+1 điểm % từ 12% lên 13%",
+              "note": "Điểm phần trăm là phần trăm của hiệu tỷ lệ."
+            },
+            {
+              "id": "a",
+              "label": "+1% tương đối",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "risk",
+          "label": "Quyết định hiện tại",
+          "options": [
+            {
+              "id": "b",
+              "label": "Kết luận bằng 0 vì p lớn",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "a",
+              "label": "Thu thêm bằng chứng nếu chi phí cho phép. Khoảng vẫn gồm hiệu ứng không đáng làm.",
+              "note": "Kiểm vị trí cả khoảng so với ngưỡng thực tế và giá trị ròng."
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "kind": "experiment",
+        "early": [
+          240,
+          2000,
+          260,
+          2000
+        ],
+        "final": [
+          240,
+          2000,
+          260,
+          2000
+        ]
+      }
+    }
+  ],
+  "guide": {
+    "intro": "Một chênh lệch rõ về thống kê vẫn có thể không bù chi phí. Dùng +0,05 điểm phần trăm trong mẫu lớn để đối chiếu p-value, hiệu ứng, khoảng tin cậy và tiền thu thêm.",
+    "next": "So hai kết luận ở Khám phá, rồi dùng Python tính impact với hai cỡ mẫu.",
+    "methods": [
+      {
+        "label": "Hiệu ứng và p-value trả lời hai câu hỏi",
+        "description": "p-value đo xác suất thấy kết quả ít nhất cũng cực đoan như quan sát nếu H₀ và giả định kiểm định đúng. Chênh tuyệt đối đo thay đổi conversion. Cohen h chuẩn hóa bằng 2 × chênh arcsin căn của hai tỷ lệ. N lớn có thể làm p nhỏ cho chênh nhỏ."
+      },
+      {
+        "label": "Kiểm chuẩn hóa và khoảng",
+        "description": "Với hai mẫu độc lập đủ số success/failure, p gộp bằng tổng success chia tổng n. z = chênh tỷ lệ chia căn của p gộp × (1 − p gộp) × (1/n₁ + 1/n₂). Tính Wald CI từ SE riêng của hai tỷ lệ. Bảng Khám phá dùng Newcombe để so cách đọc CI."
+      },
+      {
+        "label": "Đặt ngưỡng và tính giá trị ròng",
+        "description": "Chốt minimum important difference trước khi đọc kết quả. Với lift d dạng tỷ lệ, gross = d × lượt đủ điều kiện × contribution margin. Trừ chi phí để ra net và áp cùng công thức lên hai đầu CI. Nếu CI còn đè lên ngưỡng quyết định thì cần ghi sự bất định."
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "practical.source1",
+      "publisher": "NIST",
+      "title": "Two-sample test for proportions",
+      "url": "https://www.itl.nist.gov/div898/handbook/prc/section3/prc33.htm",
+      "purpose": "Đối chiếu pooled z khi so hai tỷ lệ độc lập.",
+      "versionScope": "Tài liệu tham chiếu",
+      "retrievedOn": "2026-11-26",
+      "topicIds": [
+        98
+      ],
+      "licenseStatus": "reference_link_only_no_copied_assets",
+      "attribution": "NIST",
+      "notes": "Đọc sâu tùy chọn."
+    }
+  ],
+  "variantSets": [
+    {
+      "id": "practical.reading.variants",
+      "fixtureRef": "practical.reading.fixtures",
+      "variants": [
+        {
+          "id": "practical.reading.a",
+          "context": "Tỷ lệ 10,00% lên 10,05% khi n hàng triệu.",
+          "solution": "Hiệu ứng A là 0,05 điểm %, B là 1 điểm %. p nhỏ có thể do SE nhỏ. CI mô tả độ bất định của chênh.",
+          "fields": [
+            {
+              "kind": "number",
+              "id": "diff",
+              "label": "Chênh tuyệt đối (điểm %)",
+              "expected": 0.05,
+              "tolerance": 0.00001,
+              "feedback": "Lấy phần trăm nhóm B trừ phần trăm nhóm A."
+            },
+            {
+              "kind": "choice",
+              "id": "mide",
+              "label": "Minimum important difference thể hiện gì?",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Ngưỡng p-value chọn sau thí nghiệm"
+                },
+                {
+                  "id": "correct",
+                  "label": "Mức thay đổi nhỏ nhất có ý nghĩa vận hành"
+                }
+              ],
+              "feedback": "Ngưỡng thực tế do chi phí và tác động định trước."
+            }
+          ]
+        },
+        {
+          "id": "practical.reading.b",
+          "context": "Tỷ lệ 12% lên 13% khi n nhỏ hơn.",
+          "solution": "Hiệu ứng A là 0,05 điểm %, B là 1 điểm %. p nhỏ có thể do SE nhỏ. CI mô tả độ bất định của chênh.",
+          "fields": [
+            {
+              "kind": "number",
+              "id": "diff",
+              "label": "Chênh tuyệt đối (điểm %)",
+              "expected": 1,
+              "tolerance": 0.00001,
+              "feedback": "Lấy phần trăm nhóm B trừ phần trăm nhóm A."
+            },
+            {
+              "kind": "choice",
+              "id": "mide",
+              "label": "Minimum important difference thể hiện gì?",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Mức thay đổi nhỏ nhất có ý nghĩa vận hành"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Ngưỡng p-value chọn sau thí nghiệm"
+                }
+              ],
+              "feedback": "Ngưỡng thực tế do chi phí và tác động định trước."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "practical.tools.variants",
+      "fixtureRef": "practical.tools.fixtures",
+      "variants": [
+        {
+          "id": "practical.tools.a",
+          "context": "Cần tính tác động net từ +0,05 điểm %.",
+          "solution": "Dùng z-test khi đáp ứng giả định, Cohen h đo độ lớn chuẩn hóa. Với +0,05 điểm %, lấy 0,0005 nhân volume và margin, rồi trừ chi phí.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "effect",
+              "label": "Phép đo độ lớn chuẩn hóa chênh hai tỷ lệ",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Cohen h"
+                },
+                {
+                  "id": "wrong",
+                  "label": "p-value"
+                }
+              ],
+              "feedback": "h biến đổi tỷ lệ trước lấy hiệu."
+            },
+            {
+              "kind": "choice",
+              "id": "money",
+              "label": "Tính giá trị ròng theo mỗi lượt đủ điều kiện",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Lift theo điểm % × tổng doanh thu hiện có"
+                },
+                {
+                  "id": "correct",
+                  "label": "Lift dạng tỷ lệ × volume × contribution margin − chi phí"
+                }
+              ],
+              "feedback": "Dùng hệ số nhất quán và lợi ích trên một chuyển đổi."
+            }
+          ]
+        },
+        {
+          "id": "practical.tools.b",
+          "context": "Cần kiểm nếu cận dưới không bù chi phí.",
+          "solution": "Dùng z-test khi đáp ứng giả định, Cohen h đo độ lớn chuẩn hóa. Với +0,05 điểm %, lấy 0,0005 nhân volume và margin, rồi trừ chi phí.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "effect",
+              "label": "Phép đo độ lớn chuẩn hóa chênh hai tỷ lệ",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "p-value"
+                },
+                {
+                  "id": "correct",
+                  "label": "Cohen h"
+                }
+              ],
+              "feedback": "h biến đổi tỷ lệ trước lấy hiệu."
+            },
+            {
+              "kind": "choice",
+              "id": "money",
+              "label": "Tính giá trị ròng theo mỗi lượt đủ điều kiện",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Lift dạng tỷ lệ × volume × contribution margin − chi phí"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Lift theo điểm % × tổng doanh thu hiện có"
+                }
+              ],
+              "feedback": "Dùng hệ số nhất quán và lợi ích trên một chuyển đổi."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "practical.pitfalls.variants",
+      "fixtureRef": "practical.pitfalls.fixtures",
+      "variants": [
+        {
+          "id": "practical.pitfalls.a",
+          "context": "p < 0,01 nhưng CI nằm dưới ngưỡng quan trọng.",
+          "solution": "Báo độ lớn, CI và tiền ròng. Nếu khoảng rộng, nêu hiệu ứng đáng kể vẫn có thể xảy ra.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "report",
+              "label": "Diễn giải kết quả trong tình huống",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Hiệu ứng có tín hiệu nhưng quá nhỏ so tiêu chí thực tế"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Cứ triển khai vì p nhỏ"
+                }
+              ],
+              "feedback": "Nối magnitude và khoảng với quyết định."
+            },
+            {
+              "kind": "choice",
+              "id": "reporting",
+              "label": "Báo cáo nên có gì?",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Chỉ ghi dấu sao cạnh p-value"
+                },
+                {
+                  "id": "correct",
+                  "label": "Ước lượng, CI và hệ quả cho ngưỡng quyết định"
+                }
+              ],
+              "feedback": "Người đọc cần biết độ lớn và chi phí."
+            }
+          ]
+        },
+        {
+          "id": "practical.pitfalls.b",
+          "context": "p > 0,05 với CI vừa gồm tác hại vừa gồm cải thiện.",
+          "solution": "Báo độ lớn, CI và tiền ròng. Nếu khoảng rộng, nêu hiệu ứng đáng kể vẫn có thể xảy ra.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "report",
+              "label": "Diễn giải kết quả trong tình huống",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Đã chứng minh effect bằng 0"
+                },
+                {
+                  "id": "correct",
+                  "label": "Bằng chứng chưa đủ để loại cải thiện hoặc tác hại"
+                }
+              ],
+              "feedback": "Nối magnitude và khoảng với quyết định."
+            },
+            {
+              "kind": "choice",
+              "id": "reporting",
+              "label": "Báo cáo nên có gì?",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Ước lượng, CI và hệ quả cho ngưỡng quyết định"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Chỉ ghi dấu sao cạnh p-value"
+                }
+              ],
+              "feedback": "Người đọc cần biết độ lớn và chi phí."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "practical.impact.variants",
+      "fixtureRef": "practical.impact.fixtures",
+      "variants": [
+        {
+          "id": "practical.impact.a",
+          "context": "Thử nghiệm 16 triệu quan sát và +0,05 điểm %.",
+          "solution": "So cận dưới với minimum important difference và tiền ròng. p-value là thông tin bổ sung.",
+          "fields": [],
+          "exercise": {
+            "kind": "code",
+            "lab": {
+              "kind": "code",
+              "id": "practical.evidence.0",
+              "title": "Tính độ lớn, CI và tác động kinh doanh",
+              "description": "Viết summarize_effect(case). q−p là chênh conversion tuyệt đối. lift_pp và mide_pp theo điểm %. Dùng z-test hai phía với SE gộp như hướng dẫn. CI 95% Wald dùng SE riêng của hai tỷ lệ và z=1.959963984540054. Cohen h = 2 × (asin(sqrt(q)) − asin(sqrt(p))). net(d) = d × annual_visits × margin − cost. Trả lift_pp, p_value, cohen_h, ci_pp:[low, high] theo điểm %, mide_pp, net_point, net_ci:[low, high] theo tiền, interesting (cận dưới ≥ mide và net cận dưới > 0). Dữ liệu đủ số ca cho xấp xỉ. Không làm tròn trước khi tính.",
+              "language": "python",
+              "packages": "standard",
+              "starter": "# Viết lời giải ở đây.\n",
+              "fixtures": [
+                {
+                  "id": "case.0",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"control_success\":800000,\"control_n\":8000000,\"treatment_success\":804000,\"treatment_n\":8000000,\"annual_visits\":1200000,\"margin\":6,\"cost\":8000,\"mide\":0.002}"
+                    }
+                  ],
+                  "tables": []
+                },
+                {
+                  "id": "case.1",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"control_success\":750,\"control_n\":7500,\"treatment_success\":750,\"treatment_n\":7500,\"annual_visits\":200000,\"margin\":5,\"cost\":4000,\"mide\":0.002}"
+                    }
+                  ],
+                  "tables": []
+                }
+              ],
+              "contract": {
+                "output": "result",
+                "functions": [
+                  "summarize_effect"
+                ],
+                "vectorized": false
+              }
+            },
+            "expected": [
+              {
+                "lift_pp": 0.050000000000000044,
+                "p_value": 0.0008695928969318485,
+                "cohen_h": 0.0016648196864103015,
+                "ci_pp": [
+                  0.02056791268682017,
+                  0.07943208731317991
+                ],
+                "mide_pp": 0.2,
+                "net_point": -4399.999999999996,
+                "net_ci": [
+                  -6519.110286548947,
+                  -2280.889713451046
+                ],
+                "interesting": false
+              },
+              {
+                "lift_pp": 0,
+                "p_value": 1,
+                "cohen_h": 0,
+                "ci_pp": [
+                  -0.960182335271062,
+                  0.960182335271062
+                ],
+                "mide_pp": 0.2,
+                "net_point": -4000,
+                "net_ci": [
+                  -13601.82335271062,
+                  5601.82335271062
+                ],
+                "interesting": false
+              }
+            ],
+            "solution": "import json\nimport math\nfrom pathlib import Path\n\ndef summarize_effect(case):\n    a, n = case[\"control_success\"], case[\"control_n\"]\n    b, m = case[\"treatment_success\"], case[\"treatment_n\"]\n    p, q = a / n, b / m\n    difference = q - p\n    combined = (a + b) / (n + m)\n    pooled_se = math.sqrt(combined * (1 - combined) * (1 / n + 1 / m))\n    p_value = math.erfc(abs(difference / pooled_se) / math.sqrt(2))\n    se = math.sqrt(p * (1 - p) / n + q * (1 - q) / m)\n    low, high = difference - 1.959963984540054 * se, difference + 1.959963984540054 * se\n    h = 2 * (math.asin(math.sqrt(q)) - math.asin(math.sqrt(p)))\n    multiplier = case[\"annual_visits\"] * case[\"margin\"]\n    net = lambda lift: lift * multiplier - case[\"cost\"]\n    return {\"lift_pp\": difference * 100, \"p_value\": p_value, \"cohen_h\": h,\n            \"ci_pp\": [low * 100, high * 100], \"mide_pp\": case[\"mide\"] * 100,\n            \"net_point\": net(difference), \"net_ci\": [net(low), net(high)],\n            \"interesting\": low >= case[\"mide\"] and net(low) > 0}\n\nresult = summarize_effect(json.loads(Path(\"data.json\").read_text(encoding=\"utf8\")))\n",
+            "tolerance": 0.000001,
+            "feedback": "Đối chiếu đầu ra trên các bộ dữ liệu. Kiểm tên biến hoặc tệp, đơn vị và trường hợp biên."
+          }
+        },
+        {
+          "id": "practical.impact.b",
+          "context": "Thử nghiệm 4.000 quan sát và +1 điểm %.",
+          "solution": "So cận dưới với minimum important difference và tiền ròng. p-value là thông tin bổ sung.",
+          "fields": [],
+          "exercise": {
+            "kind": "code",
+            "lab": {
+              "kind": "code",
+              "id": "practical.evidence.1",
+              "title": "Tính độ lớn, CI và tác động kinh doanh",
+              "description": "Viết summarize_effect(case). q−p là chênh conversion tuyệt đối. lift_pp và mide_pp theo điểm %. Dùng z-test hai phía với SE gộp như hướng dẫn. CI 95% Wald dùng SE riêng của hai tỷ lệ và z=1.959963984540054. Cohen h = 2 × (asin(sqrt(q)) − asin(sqrt(p))). net(d) = d × annual_visits × margin − cost. Trả lift_pp, p_value, cohen_h, ci_pp:[low, high] theo điểm %, mide_pp, net_point, net_ci:[low, high] theo tiền, interesting (cận dưới ≥ mide và net cận dưới > 0). Dữ liệu đủ số ca cho xấp xỉ. Không làm tròn trước khi tính.",
+              "language": "python",
+              "packages": "standard",
+              "starter": "# Viết lời giải ở đây.\n",
+              "fixtures": [
+                {
+                  "id": "case.0",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"control_success\":240,\"control_n\":2000,\"treatment_success\":260,\"treatment_n\":2000,\"annual_visits\":120000,\"margin\":4,\"cost\":3600,\"mide\":0.008}"
+                    }
+                  ],
+                  "tables": []
+                },
+                {
+                  "id": "case.1",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"control_success\":750,\"control_n\":7500,\"treatment_success\":750,\"treatment_n\":7500,\"annual_visits\":200000,\"margin\":5,\"cost\":4000,\"mide\":0.002}"
+                    }
+                  ],
+                  "tables": []
+                }
+              ],
+              "contract": {
+                "output": "result",
+                "functions": [
+                  "summarize_effect"
+                ],
+                "vectorized": false
+              }
+            },
+            "expected": [
+              {
+                "lift_pp": 1.0000000000000009,
+                "p_value": 0.3389798439791216,
+                "cohen_h": 0.03024275667390597,
+                "ci_pp": [
+                  -1.0495451252482884,
+                  3.04954512524829
+                ],
+                "mide_pp": 0.8,
+                "net_point": 1200.0000000000045,
+                "net_ci": [
+                  -8637.816601191786,
+                  11037.816601191793
+                ],
+                "interesting": false
+              },
+              {
+                "lift_pp": 0,
+                "p_value": 1,
+                "cohen_h": 0,
+                "ci_pp": [
+                  -0.960182335271062,
+                  0.960182335271062
+                ],
+                "mide_pp": 0.2,
+                "net_point": -4000,
+                "net_ci": [
+                  -13601.82335271062,
+                  5601.82335271062
+                ],
+                "interesting": false
+              }
+            ],
+            "solution": "import json\nimport math\nfrom pathlib import Path\n\ndef summarize_effect(case):\n    a, n = case[\"control_success\"], case[\"control_n\"]\n    b, m = case[\"treatment_success\"], case[\"treatment_n\"]\n    p, q = a / n, b / m\n    difference = q - p\n    combined = (a + b) / (n + m)\n    pooled_se = math.sqrt(combined * (1 - combined) * (1 / n + 1 / m))\n    p_value = math.erfc(abs(difference / pooled_se) / math.sqrt(2))\n    se = math.sqrt(p * (1 - p) / n + q * (1 - q) / m)\n    low, high = difference - 1.959963984540054 * se, difference + 1.959963984540054 * se\n    h = 2 * (math.asin(math.sqrt(q)) - math.asin(math.sqrt(p)))\n    multiplier = case[\"annual_visits\"] * case[\"margin\"]\n    net = lambda lift: lift * multiplier - case[\"cost\"]\n    return {\"lift_pp\": difference * 100, \"p_value\": p_value, \"cohen_h\": h,\n            \"ci_pp\": [low * 100, high * 100], \"mide_pp\": case[\"mide\"] * 100,\n            \"net_point\": net(difference), \"net_ci\": [net(low), net(high)],\n            \"interesting\": low >= case[\"mide\"] and net(low) > 0}\n\nresult = summarize_effect(json.loads(Path(\"data.json\").read_text(encoding=\"utf8\")))\n",
+            "tolerance": 0.000001,
+            "feedback": "Đối chiếu đầu ra trên các bộ dữ liệu. Kiểm tên biến hoặc tệp, đơn vị và trường hợp biên."
+          }
+        }
+      ]
+    }
+  ],
+  "integrity": {
+    "sha256": "d433d82e05464774a9b236931354f698be3a88d5254849ffc46b6f4539784526",
+    "sizeBytes": 14659
+  }
+}

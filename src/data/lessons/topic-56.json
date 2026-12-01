@@ -1,0 +1,1078 @@
+{
+  "lesson": {
+    "schemaVersion": 1,
+    "id": "topic.56",
+    "topicId": 56,
+    "scope": "topic",
+    "status": "review",
+    "revision": 1,
+    "title": "Data Governance",
+    "objectives": [
+      {
+        "id": "governance.concept",
+        "text": "Ghép vai trò với hành động."
+      },
+      {
+        "id": "governance.tool",
+        "text": "Dùng bản đồ và metadata để xử lý sự cố."
+      },
+      {
+        "id": "governance.bug",
+        "text": "Rà copy, access và retention."
+      },
+      {
+        "id": "governance.practice",
+        "text": "Tạo đường dẫn từ nguồn tới output kèm trách nhiệm."
+      }
+    ],
+    "sourceRefs": [
+      {
+        "section": "objective",
+        "itemIndex": 0
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 0
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 1
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 2
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 3
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 4
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 5
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 6
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 0
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 0
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 0
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 1
+      },
+      {
+        "section": "doneCriteria",
+        "itemIndex": 0
+      }
+    ],
+    "sources": [
+      "governance.source1"
+    ],
+    "game": {
+      "type": "DECISION_SCENARIO",
+      "scenarioRef": "governance.map.0",
+      "objectiveMetricIds": [
+        "evidence"
+      ],
+      "allowMultipleSolutions": true
+    },
+    "challenges": [
+      {
+        "id": "governance.concept",
+        "pillar": "essence",
+        "required": true,
+        "prompt": "Định vị owner, steward và catalog",
+        "variantSetId": "governance.concept.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "governance.concept.fixtures"
+        },
+        "hints": [
+          "Đọc tình huống.",
+          "Xác định điều cần kiểm.",
+          "Đối chiếu với ví dụ trong Khám phá."
+        ]
+      },
+      {
+        "id": "governance.tool",
+        "pillar": "tooling",
+        "required": true,
+        "prompt": "Đọc lineage và reference data",
+        "variantSetId": "governance.tool.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "governance.tool.fixtures"
+        },
+        "hints": [
+          "Đọc tình huống.",
+          "Xác định điều cần kiểm.",
+          "Đối chiếu với ví dụ trong Khám phá."
+        ]
+      },
+      {
+        "id": "governance.bug",
+        "pillar": "pitfall",
+        "required": true,
+        "prompt": "Chặn nhiều nguồn sự thật và mở quyền rộng",
+        "variantSetId": "governance.bug.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "governance.bug.fixtures"
+        },
+        "hints": [
+          "Đọc tình huống.",
+          "Xác định điều cần kiểm.",
+          "Đối chiếu với ví dụ trong Khám phá."
+        ]
+      },
+      {
+        "id": "governance.practice",
+        "pillar": "practice",
+        "required": true,
+        "prompt": "Vẽ lineage và xuất phiếu quản trị",
+        "variantSetId": "governance.practice.variants",
+        "validator": {
+          "id": "engine.artifact",
+          "version": 1,
+          "fixtureRef": "governance.practice.fixtures"
+        },
+        "hints": [
+          "Ghi source và definition.",
+          "Chốt refresh/action khi dữ liệu sai.",
+          "Ghi access/retention."
+        ]
+      }
+    ],
+    "coverage": [
+      {
+        "section": "objective",
+        "itemIndex": 0,
+        "competencyId": "governance.practice",
+        "challengeIds": [
+          "governance.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 0,
+        "competencyId": "governance.concept",
+        "challengeIds": [
+          "governance.concept"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 1,
+        "competencyId": "governance.concept",
+        "challengeIds": [
+          "governance.concept",
+          "governance.tool",
+          "governance.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 2,
+        "competencyId": "governance.tool",
+        "challengeIds": [
+          "governance.tool",
+          "governance.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 3,
+        "competencyId": "governance.concept",
+        "challengeIds": [
+          "governance.concept",
+          "governance.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 4,
+        "competencyId": "governance.bug",
+        "challengeIds": [
+          "governance.bug",
+          "governance.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 5,
+        "competencyId": "governance.bug",
+        "challengeIds": [
+          "governance.bug",
+          "governance.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 6,
+        "competencyId": "governance.tool",
+        "challengeIds": [
+          "governance.tool"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 0,
+        "competencyId": "governance.tool",
+        "challengeIds": [
+          "governance.tool",
+          "governance.practice"
+        ]
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 0,
+        "competencyId": "governance.practice",
+        "challengeIds": [
+          "governance.practice"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 0,
+        "competencyId": "governance.concept",
+        "challengeIds": [
+          "governance.concept",
+          "governance.bug"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 1,
+        "competencyId": "governance.bug",
+        "challengeIds": [
+          "governance.bug",
+          "governance.practice"
+        ]
+      },
+      {
+        "section": "doneCriteria",
+        "itemIndex": 0,
+        "competencyId": "governance.practice",
+        "challengeIds": [
+          "governance.practice"
+        ]
+      }
+    ],
+    "passPolicy": {
+      "requiredPillars": [
+        "essence",
+        "tooling",
+        "pitfall",
+        "practice"
+      ]
+    }
+  },
+  "labs": [
+    {
+      "kind": "decision",
+      "id": "governance.map.0",
+      "title": "Lắp lineage và owner",
+      "description": "Bảng nguồn thay đổi định nghĩa kênh. Chọn nơi xác nhận thay đổi và đường truy vết. Ca features đơn hàng.",
+      "stages": [
+        {
+          "id": "source",
+          "label": "Nguồn authoritative",
+          "options": [
+            {
+              "id": "a",
+              "label": "Bảng được owner xác nhận, có định nghĩa và lịch refresh",
+              "note": "Catalog cần dẫn nguồn chính."
+            },
+            {
+              "id": "b",
+              "label": "CSV copy bởi bất kỳ người đọc",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "transform",
+          "label": "Thay định nghĩa output",
+          "options": [
+            {
+              "id": "a",
+              "label": "Sửa nameless query ngoài quy trình",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "b",
+              "label": "Cập nhật lineage và phiên bản transformation",
+              "note": "Cần truy từ output về dữ liệu gốc."
+            }
+          ]
+        },
+        {
+          "id": "owner",
+          "label": "Chịu trách nhiệm chất lượng",
+          "options": [
+            {
+              "id": "a",
+              "label": "Owner chịu quyết định, steward quản lý metadata và xử lý tín hiệu",
+              "note": "Vai trò rõ giảm thời gian khi lỗi."
+            },
+            {
+              "id": "b",
+              "label": "Chuyển việc cho toàn bộ người dùng",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "retention",
+          "label": "Vòng đời và quyền",
+          "options": [
+            {
+              "id": "a",
+              "label": "Giữ bản copy vô thời hạn",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "b",
+              "label": "Cấp theo vai trò, theo dõi retention với owner và nhật ký",
+              "note": "Copy tạo lineage và quyền phụ cần quản lý."
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "kind": "table",
+        "columns": [
+          "Bước",
+          "Tài sản",
+          "Owner"
+        ],
+        "rows": [
+          [
+            "Source",
+            "order.events",
+            "Đội nguồn"
+          ],
+          [
+            "Transform",
+            "daily normalization",
+            "Data engineering"
+          ],
+          [
+            "Feature",
+            "As-of snapshot",
+            "Đội ML"
+          ],
+          [
+            "Output",
+            "batch model",
+            "Đội vận hành"
+          ]
+        ]
+      },
+      "exportTitle": "Phiếu lineage và data owner"
+    },
+    {
+      "kind": "decision",
+      "id": "governance.map.1",
+      "title": "Lắp lineage và owner",
+      "description": "Bảng nguồn thay đổi định nghĩa kênh. Chọn nơi xác nhận thay đổi và đường truy vết. Ca báo cáo ticket.",
+      "stages": [
+        {
+          "id": "source",
+          "label": "Nguồn authoritative",
+          "options": [
+            {
+              "id": "a",
+              "label": "Bảng được owner xác nhận, có định nghĩa và lịch refresh",
+              "note": "Catalog cần dẫn nguồn chính."
+            },
+            {
+              "id": "b",
+              "label": "CSV copy bởi bất kỳ người đọc",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "transform",
+          "label": "Thay định nghĩa output",
+          "options": [
+            {
+              "id": "a",
+              "label": "Sửa nameless query ngoài quy trình",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "b",
+              "label": "Cập nhật lineage và phiên bản transformation",
+              "note": "Cần truy từ output về dữ liệu gốc."
+            }
+          ]
+        },
+        {
+          "id": "owner",
+          "label": "Chịu trách nhiệm chất lượng",
+          "options": [
+            {
+              "id": "a",
+              "label": "Owner chịu quyết định, steward quản lý metadata và xử lý tín hiệu",
+              "note": "Vai trò rõ giảm thời gian khi lỗi."
+            },
+            {
+              "id": "b",
+              "label": "Chuyển việc cho toàn bộ người dùng",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "retention",
+          "label": "Vòng đời và quyền",
+          "options": [
+            {
+              "id": "a",
+              "label": "Giữ bản copy vô thời hạn",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "b",
+              "label": "Cấp theo vai trò, theo dõi retention với owner và nhật ký",
+              "note": "Copy tạo lineage và quyền phụ cần quản lý."
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "kind": "table",
+        "columns": [
+          "Bước",
+          "Tài sản",
+          "Owner"
+        ],
+        "rows": [
+          [
+            "Source",
+            "support.events",
+            "Đội nguồn"
+          ],
+          [
+            "Transform",
+            "daily normalization",
+            "Data engineering"
+          ],
+          [
+            "Feature",
+            "As-of snapshot",
+            "Đội ML"
+          ],
+          [
+            "Output",
+            "dashboard SLA",
+            "Đội vận hành"
+          ]
+        ]
+      },
+      "exportTitle": "Phiếu lineage và data owner"
+    }
+  ],
+  "guide": {
+    "intro": "Truy ngược một KPI hoặc feature về nguồn, thời điểm làm mới, quyền truy cập và người chịu trách nhiệm.",
+    "next": "Thử tình huống trong Khám phá, rồi áp dụng trên dữ liệu mới ở Thực hành.",
+    "methods": [
+      {
+        "label": "Owner và steward",
+        "description": "Owner quyết định định nghĩa, truy cập và chất lượng. Steward duy trì metadata, catalog và điều phối xử lý lỗi."
+      },
+      {
+        "label": "Lineage và dữ liệu tham chiếu",
+        "description": "Lineage mô tả nguồn, transformation và consumer. Master/reference data đưa code vùng và category về định nghĩa chung. Catalog ghi provenance, schema và refresh."
+      },
+      {
+        "label": "Vòng đời",
+        "description": "Giữ access theo vai trò, ghi retention và xác minh xóa bản sao. Một nguồn có thẩm quyền giúp nhóm dùng định nghĩa nhất quán."
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "governance.source1",
+      "publisher": "NIST",
+      "title": "Privacy Framework",
+      "url": "https://www.nist.gov/privacy-framework",
+      "purpose": "Đọc vai trò quản trị vòng đời và quyền dữ liệu.",
+      "versionScope": "Tài liệu tham chiếu",
+      "retrievedOn": "2026-11-26",
+      "topicIds": [
+        56
+      ],
+      "licenseStatus": "reference_link_only_no_copied_assets",
+      "attribution": "NIST",
+      "notes": "Đọc sâu tùy chọn."
+    }
+  ],
+  "variantSets": [
+    {
+      "id": "governance.concept.variants",
+      "fixtureRef": "governance.concept.fixtures",
+      "variants": [
+        {
+          "id": "governance.concept.a",
+          "context": "Dashboard lỗi định nghĩa revenue.",
+          "solution": "Owner quyết định định nghĩa, steward giữ metadata dễ tra.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "owner",
+              "label": "Ai xác nhận định nghĩa canonical?",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Data owner"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Bất kỳ người xem"
+                }
+              ],
+              "feedback": "Owner chịu trách nhiệm."
+            },
+            {
+              "kind": "choice",
+              "id": "refresh",
+              "label": "Tìm chu kỳ cập nhật ở đâu?",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Tên file export gần nhất"
+                },
+                {
+                  "id": "correct",
+                  "label": "Catalog metadata và lineage"
+                }
+              ],
+              "feedback": "Metadata ghi refresh ổn định."
+            }
+          ]
+        },
+        {
+          "id": "governance.concept.b",
+          "context": "Đội mới cần biết refresh.",
+          "solution": "Owner quyết định định nghĩa, steward giữ metadata dễ tra.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "owner",
+              "label": "Ai xác nhận định nghĩa canonical?",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Bất kỳ người xem"
+                },
+                {
+                  "id": "correct",
+                  "label": "Data owner"
+                }
+              ],
+              "feedback": "Owner chịu trách nhiệm."
+            },
+            {
+              "kind": "choice",
+              "id": "refresh",
+              "label": "Tìm chu kỳ cập nhật ở đâu?",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Catalog metadata và lineage"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Tên file export gần nhất"
+                }
+              ],
+              "feedback": "Metadata ghi refresh ổn định."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "governance.tool.variants",
+      "fixtureRef": "governance.tool.fixtures",
+      "variants": [
+        {
+          "id": "governance.tool.a",
+          "context": "Category mapping đổi.",
+          "solution": "Tra version reference và theo dõi upstream/downstream.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "lookup",
+              "label": "Nguồn ánh xạ vùng chuẩn",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Reference/master data có owner"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Workbook cá nhân không ghi nguồn"
+                }
+              ],
+              "feedback": "Reference giữ định nghĩa thống nhất."
+            },
+            {
+              "kind": "choice",
+              "id": "lineage",
+              "label": "Từ KPI truy về bảng gốc",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Tìm file có tên giống KPI"
+                },
+                {
+                  "id": "correct",
+                  "label": "Theo lineage transform và version"
+                }
+              ],
+              "feedback": "Lineage liên kết data assets."
+            }
+          ]
+        },
+        {
+          "id": "governance.tool.b",
+          "context": "Feature phát sinh lệch dashboard.",
+          "solution": "Tra version reference và theo dõi upstream/downstream.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "lookup",
+              "label": "Nguồn ánh xạ vùng chuẩn",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Workbook cá nhân không ghi nguồn"
+                },
+                {
+                  "id": "correct",
+                  "label": "Reference/master data có owner"
+                }
+              ],
+              "feedback": "Reference giữ định nghĩa thống nhất."
+            },
+            {
+              "kind": "choice",
+              "id": "lineage",
+              "label": "Từ KPI truy về bảng gốc",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Theo lineage transform và version"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Tìm file có tên giống KPI"
+                }
+              ],
+              "feedback": "Lineage liên kết data assets."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "governance.bug.variants",
+      "fixtureRef": "governance.bug.fixtures",
+      "variants": [
+        {
+          "id": "governance.bug.a",
+          "context": "Ba bản copy có số khác nhau.",
+          "solution": "Chốt authoritative source và quản lý bản sao.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "truth",
+              "label": "Khi ba workbook có định nghĩa khác",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Xác nhận source và owner rồi hợp nhất cách tham chiếu"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Chọn file nhiều dòng hơn"
+                }
+              ],
+              "feedback": "Số dòng không chứng minh nguồn chuẩn."
+            },
+            {
+              "kind": "choice",
+              "id": "access",
+              "label": "Quản lý bản sao có dữ liệu hạn chế",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Mở quyền toàn đội vô hạn"
+                },
+                {
+                  "id": "correct",
+                  "label": "Kiểm access, retention và xóa theo mục đích"
+                }
+              ],
+              "feedback": "Vòng đời áp dụng cả bản sao."
+            }
+          ]
+        },
+        {
+          "id": "governance.bug.b",
+          "context": "Một bản copy không có chính sách xóa.",
+          "solution": "Chốt authoritative source và quản lý bản sao.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "truth",
+              "label": "Khi ba workbook có định nghĩa khác",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Chọn file nhiều dòng hơn"
+                },
+                {
+                  "id": "correct",
+                  "label": "Xác nhận source và owner rồi hợp nhất cách tham chiếu"
+                }
+              ],
+              "feedback": "Số dòng không chứng minh nguồn chuẩn."
+            },
+            {
+              "kind": "choice",
+              "id": "access",
+              "label": "Quản lý bản sao có dữ liệu hạn chế",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Kiểm access, retention và xóa theo mục đích"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Mở quyền toàn đội vô hạn"
+                }
+              ],
+              "feedback": "Vòng đời áp dụng cả bản sao."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "governance.practice.variants",
+      "fixtureRef": "governance.practice.fixtures",
+      "variants": [
+        {
+          "id": "governance.practice.a",
+          "context": "Rà feature orders.",
+          "solution": "Phiếu nối source, transform, feature và output, kèm owner, refresh và retention.",
+          "fields": [],
+          "exercise": {
+            "kind": "decision",
+            "lab": {
+              "kind": "decision",
+              "id": "governance.map.0",
+              "title": "Lắp lineage và owner",
+              "description": "Bảng nguồn thay đổi định nghĩa kênh. Chọn nơi xác nhận thay đổi và đường truy vết. Ca features đơn hàng.",
+              "stages": [
+                {
+                  "id": "source",
+                  "label": "Nguồn authoritative",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "Bảng được owner xác nhận, có định nghĩa và lịch refresh",
+                      "note": "Catalog cần dẫn nguồn chính."
+                    },
+                    {
+                      "id": "b",
+                      "label": "CSV copy bởi bất kỳ người đọc",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    }
+                  ]
+                },
+                {
+                  "id": "transform",
+                  "label": "Thay định nghĩa output",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "Sửa nameless query ngoài quy trình",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    },
+                    {
+                      "id": "b",
+                      "label": "Cập nhật lineage và phiên bản transformation",
+                      "note": "Cần truy từ output về dữ liệu gốc."
+                    }
+                  ]
+                },
+                {
+                  "id": "owner",
+                  "label": "Chịu trách nhiệm chất lượng",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "Owner chịu quyết định, steward quản lý metadata và xử lý tín hiệu",
+                      "note": "Vai trò rõ giảm thời gian khi lỗi."
+                    },
+                    {
+                      "id": "b",
+                      "label": "Chuyển việc cho toàn bộ người dùng",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    }
+                  ]
+                },
+                {
+                  "id": "retention",
+                  "label": "Vòng đời và quyền",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "Giữ bản copy vô thời hạn",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    },
+                    {
+                      "id": "b",
+                      "label": "Cấp theo vai trò, theo dõi retention với owner và nhật ký",
+                      "note": "Copy tạo lineage và quyền phụ cần quản lý."
+                    }
+                  ]
+                }
+              ],
+              "analysis": {
+                "kind": "table",
+                "columns": [
+                  "Bước",
+                  "Tài sản",
+                  "Owner"
+                ],
+                "rows": [
+                  [
+                    "Source",
+                    "order.events",
+                    "Đội nguồn"
+                  ],
+                  [
+                    "Transform",
+                    "daily normalization",
+                    "Data engineering"
+                  ],
+                  [
+                    "Feature",
+                    "As-of snapshot",
+                    "Đội ML"
+                  ],
+                  [
+                    "Output",
+                    "batch model",
+                    "Đội vận hành"
+                  ]
+                ]
+              },
+              "exportTitle": "Phiếu lineage và data owner"
+            },
+            "accepted": {
+              "source": [
+                "a"
+              ],
+              "transform": [
+                "b"
+              ],
+              "owner": [
+                "a"
+              ],
+              "retention": [
+                "b"
+              ]
+            },
+            "solution": {
+              "kind": "decision",
+              "choices": {
+                "source": "a",
+                "transform": "b",
+                "owner": "a",
+                "retention": "b"
+              }
+            },
+            "feedback": "So sánh từng lựa chọn với câu hỏi, bảng số liệu và điều kiện của tình huống."
+          }
+        },
+        {
+          "id": "governance.practice.b",
+          "context": "Rà dashboard ticket.",
+          "solution": "Phiếu nối source, transform, feature và output, kèm owner, refresh và retention.",
+          "fields": [],
+          "exercise": {
+            "kind": "decision",
+            "lab": {
+              "kind": "decision",
+              "id": "governance.map.1",
+              "title": "Lắp lineage và owner",
+              "description": "Bảng nguồn thay đổi định nghĩa kênh. Chọn nơi xác nhận thay đổi và đường truy vết. Ca báo cáo ticket.",
+              "stages": [
+                {
+                  "id": "source",
+                  "label": "Nguồn authoritative",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "Bảng được owner xác nhận, có định nghĩa và lịch refresh",
+                      "note": "Catalog cần dẫn nguồn chính."
+                    },
+                    {
+                      "id": "b",
+                      "label": "CSV copy bởi bất kỳ người đọc",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    }
+                  ]
+                },
+                {
+                  "id": "transform",
+                  "label": "Thay định nghĩa output",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "Sửa nameless query ngoài quy trình",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    },
+                    {
+                      "id": "b",
+                      "label": "Cập nhật lineage và phiên bản transformation",
+                      "note": "Cần truy từ output về dữ liệu gốc."
+                    }
+                  ]
+                },
+                {
+                  "id": "owner",
+                  "label": "Chịu trách nhiệm chất lượng",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "Owner chịu quyết định, steward quản lý metadata và xử lý tín hiệu",
+                      "note": "Vai trò rõ giảm thời gian khi lỗi."
+                    },
+                    {
+                      "id": "b",
+                      "label": "Chuyển việc cho toàn bộ người dùng",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    }
+                  ]
+                },
+                {
+                  "id": "retention",
+                  "label": "Vòng đời và quyền",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "Giữ bản copy vô thời hạn",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    },
+                    {
+                      "id": "b",
+                      "label": "Cấp theo vai trò, theo dõi retention với owner và nhật ký",
+                      "note": "Copy tạo lineage và quyền phụ cần quản lý."
+                    }
+                  ]
+                }
+              ],
+              "analysis": {
+                "kind": "table",
+                "columns": [
+                  "Bước",
+                  "Tài sản",
+                  "Owner"
+                ],
+                "rows": [
+                  [
+                    "Source",
+                    "support.events",
+                    "Đội nguồn"
+                  ],
+                  [
+                    "Transform",
+                    "daily normalization",
+                    "Data engineering"
+                  ],
+                  [
+                    "Feature",
+                    "As-of snapshot",
+                    "Đội ML"
+                  ],
+                  [
+                    "Output",
+                    "dashboard SLA",
+                    "Đội vận hành"
+                  ]
+                ]
+              },
+              "exportTitle": "Phiếu lineage và data owner"
+            },
+            "accepted": {
+              "source": [
+                "a"
+              ],
+              "transform": [
+                "b"
+              ],
+              "owner": [
+                "a"
+              ],
+              "retention": [
+                "b"
+              ]
+            },
+            "solution": {
+              "kind": "decision",
+              "choices": {
+                "source": "a",
+                "transform": "b",
+                "owner": "a",
+                "retention": "b"
+              }
+            },
+            "feedback": "So sánh từng lựa chọn với câu hỏi, bảng số liệu và điều kiện của tình huống."
+          }
+        }
+      ]
+    }
+  ],
+  "integrity": {
+    "sha256": "cc8d2582fe4b6069d1181a91e0f075865f9afb4652951ab3de7cdd36d168c354",
+    "sizeBytes": 13720
+  }
+}

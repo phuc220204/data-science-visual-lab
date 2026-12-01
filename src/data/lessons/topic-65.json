@@ -1,0 +1,950 @@
+{
+  "lesson": {
+    "schemaVersion": 1,
+    "id": "topic.65",
+    "topicId": 65,
+    "scope": "topic",
+    "status": "review",
+    "revision": 1,
+    "title": "Recommender Systems",
+    "objectives": [
+      {
+        "id": "recommend-ranking.concept",
+        "text": "Hiểu dữ liệu dùng trong ranking."
+      },
+      {
+        "id": "recommend-ranking.tool",
+        "text": "Dùng API và công thức đúng."
+      },
+      {
+        "id": "recommend-ranking.bug",
+        "text": "Không fit từ holdout interaction."
+      },
+      {
+        "id": "recommend-ranking.practice",
+        "text": "Đo candidate list và metric trên truth giữ riêng."
+      }
+    ],
+    "sourceRefs": [
+      {
+        "section": "objective",
+        "itemIndex": 0
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 0
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 1
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 2
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 3
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 4
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 5
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 6
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 7
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 0
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 1
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 2
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 0
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 0
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 1
+      },
+      {
+        "section": "doneCriteria",
+        "itemIndex": 0
+      }
+    ],
+    "sources": [
+      "recommend-ranking.source1"
+    ],
+    "game": {
+      "type": "CODE_REFACTOR_LAB",
+      "language": "python",
+      "mode": "runtime",
+      "starterRef": "recommend.cut.0",
+      "allowedCommandIds": [
+        "run",
+        "submit"
+      ]
+    },
+    "challenges": [
+      {
+        "id": "recommend-ranking.concept",
+        "pillar": "essence",
+        "required": true,
+        "prompt": "Phân biệt content và collaborative",
+        "variantSetId": "recommend-ranking.concept.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "recommend-ranking.concept.fixtures"
+        },
+        "hints": [
+          "Đọc tình huống.",
+          "Xác định điều cần kiểm.",
+          "Đối chiếu với ví dụ trong Khám phá."
+        ]
+      },
+      {
+        "id": "recommend-ranking.tool",
+        "pillar": "tooling",
+        "required": true,
+        "prompt": "Ghép TF-IDF, cosine và top-K metric",
+        "variantSetId": "recommend-ranking.tool.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "recommend-ranking.tool.fixtures"
+        },
+        "hints": [
+          "Đọc tình huống.",
+          "Xác định điều cần kiểm.",
+          "Đối chiếu với ví dụ trong Khám phá."
+        ]
+      },
+      {
+        "id": "recommend-ranking.bug",
+        "pillar": "pitfall",
+        "required": true,
+        "prompt": "Sửa temporal leakage và metric sai mục tiêu",
+        "variantSetId": "recommend-ranking.bug.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "recommend-ranking.bug.fixtures"
+        },
+        "hints": [
+          "Đọc tình huống.",
+          "Xác định điều cần kiểm.",
+          "Đối chiếu với ví dụ trong Khám phá."
+        ]
+      },
+      {
+        "id": "recommend-ranking.practice",
+        "pillar": "practice",
+        "required": true,
+        "prompt": "Xếp top-k và so popularity",
+        "variantSetId": "recommend-ranking.practice.variants",
+        "validator": {
+          "id": "runtime.code",
+          "version": 1,
+          "fixtureRef": "recommend-ranking.practice.fixtures"
+        },
+        "hints": [
+          "Đọc tên cột và hợp đồng đầu ra.",
+          "Chạy thử với fixture đang mở.",
+          "Kiểm trường hợp biên trước khi nộp."
+        ]
+      }
+    ],
+    "coverage": [
+      {
+        "section": "objective",
+        "itemIndex": 0,
+        "competencyId": "recommend-ranking.practice",
+        "challengeIds": [
+          "recommend-ranking.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 0,
+        "competencyId": "recommend-ranking.concept",
+        "challengeIds": [
+          "recommend-ranking.concept",
+          "recommend-ranking.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 1,
+        "competencyId": "recommend-ranking.concept",
+        "challengeIds": [
+          "recommend-ranking.concept"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 2,
+        "competencyId": "recommend-ranking.concept",
+        "challengeIds": [
+          "recommend-ranking.concept"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 3,
+        "competencyId": "recommend-ranking.concept",
+        "challengeIds": [
+          "recommend-ranking.concept"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 4,
+        "competencyId": "recommend-ranking.concept",
+        "challengeIds": [
+          "recommend-ranking.concept",
+          "recommend-ranking.tool"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 5,
+        "competencyId": "recommend-ranking.concept",
+        "challengeIds": [
+          "recommend-ranking.concept"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 6,
+        "competencyId": "recommend-ranking.concept",
+        "challengeIds": [
+          "recommend-ranking.concept",
+          "recommend-ranking.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 7,
+        "competencyId": "recommend-ranking.tool",
+        "challengeIds": [
+          "recommend-ranking.tool",
+          "recommend-ranking.bug",
+          "recommend-ranking.practice"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 0,
+        "competencyId": "recommend-ranking.tool",
+        "challengeIds": [
+          "recommend-ranking.tool",
+          "recommend-ranking.practice"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 1,
+        "competencyId": "recommend-ranking.concept",
+        "challengeIds": [
+          "recommend-ranking.concept",
+          "recommend-ranking.tool"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 2,
+        "competencyId": "recommend-ranking.tool",
+        "challengeIds": [
+          "recommend-ranking.tool",
+          "recommend-ranking.practice"
+        ]
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 0,
+        "competencyId": "recommend-ranking.practice",
+        "challengeIds": [
+          "recommend-ranking.practice"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 0,
+        "competencyId": "recommend-ranking.bug",
+        "challengeIds": [
+          "recommend-ranking.bug",
+          "recommend-ranking.practice"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 1,
+        "competencyId": "recommend-ranking.bug",
+        "challengeIds": [
+          "recommend-ranking.bug"
+        ]
+      },
+      {
+        "section": "doneCriteria",
+        "itemIndex": 0,
+        "competencyId": "recommend-ranking.practice",
+        "challengeIds": [
+          "recommend-ranking.practice"
+        ]
+      }
+    ],
+    "passPolicy": {
+      "requiredPillars": [
+        "essence",
+        "tooling",
+        "pitfall",
+        "practice"
+      ]
+    }
+  },
+  "labs": [
+    {
+      "kind": "decision",
+      "id": "recommend.cut.0",
+      "title": "Lắp candidate và đánh giá đúng thời gian",
+      "description": "Sản phẩm hiển thị một danh sách top K. Loại hàng user đã tương tác nếu mục tiêu khám phá.",
+      "stages": [
+        {
+          "id": "split",
+          "label": "Giữ lượt tương tác sau cutoff",
+          "options": [
+            {
+              "id": "a",
+              "label": "Dùng làm truth để đánh giá cuối",
+              "note": "Profile thuộc thông tin trước cutoff."
+            },
+            {
+              "id": "b",
+              "label": "Dùng luôn tất cả lượt để dựng profile",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "cold",
+          "label": "User mới chưa có history",
+          "options": [
+            {
+              "id": "a",
+              "label": "Tính cosine với vector toàn 0 rồi gọi cá nhân hóa",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "b",
+              "label": "Popularity hoặc hỏi sở thích ban đầu",
+              "note": "Cold start cần fallback có ý nghĩa."
+            }
+          ]
+        },
+        {
+          "id": "metric",
+          "label": "Đánh giá một trang top 5",
+          "options": [
+            {
+              "id": "a",
+              "label": "Precision@5, Recall@5 và NDCG@5",
+              "note": "Metric ranking phù hợp bề mặt sử dụng."
+            },
+            {
+              "id": "b",
+              "label": "Chỉ RMSE rating",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "kind": "table",
+        "columns": [
+          "Item",
+          "Vai trò"
+        ],
+        "rows": [
+          [
+            "a",
+            "History trước split"
+          ],
+          [
+            "c",
+            "Holdout liên quan"
+          ],
+          [
+            "b",
+            "Popular baseline"
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "decision",
+      "id": "recommend.cut.1",
+      "title": "Lắp candidate và đánh giá đúng thời gian",
+      "description": "Sản phẩm hiển thị một danh sách top K. Loại hàng user đã tương tác nếu mục tiêu khám phá.",
+      "stages": [
+        {
+          "id": "split",
+          "label": "Giữ lượt tương tác sau cutoff",
+          "options": [
+            {
+              "id": "a",
+              "label": "Dùng làm truth để đánh giá cuối",
+              "note": "Profile thuộc thông tin trước cutoff."
+            },
+            {
+              "id": "b",
+              "label": "Dùng luôn tất cả lượt để dựng profile",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "cold",
+          "label": "User mới chưa có history",
+          "options": [
+            {
+              "id": "a",
+              "label": "Tính cosine với vector toàn 0 rồi gọi cá nhân hóa",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "b",
+              "label": "Popularity hoặc hỏi sở thích ban đầu",
+              "note": "Cold start cần fallback có ý nghĩa."
+            }
+          ]
+        },
+        {
+          "id": "metric",
+          "label": "Đánh giá một trang top 5",
+          "options": [
+            {
+              "id": "a",
+              "label": "Precision@5, Recall@5 và NDCG@5",
+              "note": "Metric ranking phù hợp bề mặt sử dụng."
+            },
+            {
+              "id": "b",
+              "label": "Chỉ RMSE rating",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "kind": "table",
+        "columns": [
+          "Item",
+          "Vai trò"
+        ],
+        "rows": [
+          [
+            "p",
+            "History trước split"
+          ],
+          [
+            "r",
+            "Holdout liên quan"
+          ],
+          [
+            "s",
+            "Popular baseline"
+          ]
+        ]
+      }
+    }
+  ],
+  "guide": {
+    "intro": "Tạo top-K từ mô tả item và so popularity trên cùng cắt thời gian. Tránh nhìn tương tác tương lai khi tạo profile.",
+    "next": "Thử tình huống trong Khám phá, rồi áp dụng trên dữ liệu mới ở Thực hành.",
+    "methods": [
+      {
+        "label": "Content và collaborative",
+        "description": "Content-based dùng mô tả item. Collaborative dùng hành vi user-item, có thể theo user hoặc item similarity. Matrix factorization/SVD tìm latent factors."
+      },
+      {
+        "label": "Tín hiệu và cold start",
+        "description": "Explicit như rating. Implicit như click/mua có thể bị ảnh hưởng bởi item nào đã được hiển thị. User/item mới dùng popularity hoặc metadata."
+      },
+      {
+        "label": "Đo trước khi hiển thị",
+        "description": "Dựng history trước cutoff và truth sau cutoff. Precision@K đo độ liên quan trong top K, recall đo bao phủ truth. MAP và NDCG tính vị trí theo quy ước."
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "recommend-ranking.source1",
+      "publisher": "scikit-learn",
+      "title": "Metrics and scoring",
+      "url": "https://scikit-learn.org/stable/modules/model_evaluation.html",
+      "purpose": "Đối chiếu API và giả định của phương pháp.",
+      "versionScope": "Tài liệu tham chiếu",
+      "retrievedOn": "2026-11-26",
+      "topicIds": [
+        65
+      ],
+      "licenseStatus": "reference_link_only_no_copied_assets",
+      "attribution": "scikit-learn",
+      "notes": "Đọc sâu tùy chọn."
+    }
+  ],
+  "variantSets": [
+    {
+      "id": "recommend-ranking.concept.variants",
+      "fixtureRef": "recommend-ranking.concept.fixtures",
+      "variants": [
+        {
+          "id": "recommend-ranking.concept.a",
+          "context": "Item mới chưa có rating nhưng có mô tả.",
+          "solution": "Content dùng mô tả, CF dùng hành vi, cold start cần fallback.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "new",
+              "label": "Item mới có metadata",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Content-based"
+                },
+                {
+                  "id": "wrong",
+                  "label": "User rating similarity đủ ngay"
+                }
+              ],
+              "feedback": "Metadata dùng được trước history."
+            },
+            {
+              "kind": "choice",
+              "id": "feedback",
+              "label": "Click thuộc loại nào?",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Explicit rating"
+                },
+                {
+                  "id": "correct",
+                  "label": "Implicit feedback"
+                }
+              ],
+              "feedback": "Click là hành vi, không phải điểm người dùng khai báo."
+            }
+          ]
+        },
+        {
+          "id": "recommend-ranking.concept.b",
+          "context": "User có chuỗi tương tác từ lâu.",
+          "solution": "Content dùng mô tả, CF dùng hành vi, cold start cần fallback.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "new",
+              "label": "Item mới có metadata",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "User rating similarity đủ ngay"
+                },
+                {
+                  "id": "correct",
+                  "label": "Content-based"
+                }
+              ],
+              "feedback": "Metadata dùng được trước history."
+            },
+            {
+              "kind": "choice",
+              "id": "feedback",
+              "label": "Click thuộc loại nào?",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Implicit feedback"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Explicit rating"
+                }
+              ],
+              "feedback": "Click là hành vi, không phải điểm người dùng khai báo."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "recommend-ranking.tool.variants",
+      "fixtureRef": "recommend-ranking.tool.fixtures",
+      "variants": [
+        {
+          "id": "recommend-ranking.tool.a",
+          "context": "Xếp mô tả gần history.",
+          "solution": "TF-IDF cosine cho content. Precision .4, recall .5.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "content",
+              "label": "So độ gần mô tả sparse",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "TfidfVectorizer + cosine_similarity"
+                },
+                {
+                  "id": "wrong",
+                  "label": "RMSE trên token"
+                }
+              ],
+              "feedback": "Cosine đo độ gần vector."
+            },
+            {
+              "kind": "number",
+              "id": "recall",
+              "label": "Recall khi trúng 2 trên 4 truth",
+              "expected": 0.5,
+              "tolerance": 0,
+              "feedback": "Chia số trúng cho số liên quan."
+            }
+          ]
+        },
+        {
+          "id": "recommend-ranking.tool.b",
+          "context": "Top 5 trúng 2 item trong truth có 4 item.",
+          "solution": "TF-IDF cosine cho content. Precision .4, recall .5.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "content",
+              "label": "So độ gần mô tả sparse",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "RMSE trên token"
+                },
+                {
+                  "id": "correct",
+                  "label": "TfidfVectorizer + cosine_similarity"
+                }
+              ],
+              "feedback": "Cosine đo độ gần vector."
+            },
+            {
+              "kind": "number",
+              "id": "recall",
+              "label": "Recall khi trúng 2 trên 4 truth",
+              "expected": 0.5,
+              "tolerance": 0,
+              "feedback": "Chia số trúng cho số liên quan."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "recommend-ranking.bug.variants",
+      "fixtureRef": "recommend-ranking.bug.fixtures",
+      "variants": [
+        {
+          "id": "recommend-ranking.bug.a",
+          "context": "Random split mua hàng tạo history biết tương lai.",
+          "solution": "Chia theo thời gian và dùng ranking metrics.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "time",
+              "label": "History dùng khoảng nào?",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Trước cutoff"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Toàn bộ user events"
+                }
+              ],
+              "feedback": "Chấm sau cutoff giả lập tương lai."
+            },
+            {
+              "kind": "choice",
+              "id": "metric",
+              "label": "Tối ưu thứ tự item phù hợp",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Chỉ RMSE rating"
+                },
+                {
+                  "id": "correct",
+                  "label": "NDCG/Precision/Recall@K"
+                }
+              ],
+              "feedback": "Ranking cần xét top positions."
+            }
+          ]
+        },
+        {
+          "id": "recommend-ranking.bug.b",
+          "context": "Bề mặt top-K chỉ báo rating RMSE.",
+          "solution": "Chia theo thời gian và dùng ranking metrics.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "time",
+              "label": "History dùng khoảng nào?",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Toàn bộ user events"
+                },
+                {
+                  "id": "correct",
+                  "label": "Trước cutoff"
+                }
+              ],
+              "feedback": "Chấm sau cutoff giả lập tương lai."
+            },
+            {
+              "kind": "choice",
+              "id": "metric",
+              "label": "Tối ưu thứ tự item phù hợp",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "NDCG/Precision/Recall@K"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Chỉ RMSE rating"
+                }
+              ],
+              "feedback": "Ranking cần xét top positions."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "recommend-ranking.practice.variants",
+      "fixtureRef": "recommend-ranking.practice.fixtures",
+      "variants": [
+        {
+          "id": "recommend-ranking.practice.a",
+          "context": "Gợi ý khóa tập.",
+          "solution": "Loại seen, fit biểu diễn từ catalog có tại cutoff và dùng truth khi chấm.",
+          "fields": [],
+          "exercise": {
+            "kind": "code",
+            "lab": {
+              "kind": "code",
+              "id": "recommend.topk.0",
+              "title": "Xếp hạng content-based trên holdout thời gian",
+              "description": "Viết ranking(case). Item descriptions đã có ở cutoff. Vectorize TF-IDF. Mỗi candidate chưa seen xếp theo cosine trung bình với seen, hòa chọn ID tăng. Fallback khi seen rỗng là popular list từ train. Trả content và popular -> items top k, precision hits/k, recall hits/|truth| hoặc null. truth chỉ dùng để chấm.",
+              "language": "python",
+              "packages": "sklearn",
+              "starter": "# Viết lời giải ở đây.\n",
+              "fixtures": [
+                {
+                  "id": "case.0",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"items\":[[\"a\",\"basic yoga recovery\"],[\"b\",\"strength upper body\"],[\"c\",\"yoga stretch recovery\"],[\"d\",\"strength dumbbell body\"],[\"e\",\"mobility warmup start\"]],\"seen\":[\"a\"],\"truth\":[\"c\",\"e\"],\"popular\":[\"b\",\"d\",\"c\",\"e\",\"a\"],\"k\":2}"
+                    }
+                  ],
+                  "tables": []
+                },
+                {
+                  "id": "case.1",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"items\":[[\"x\",\"tech intro python\"],[\"y\",\"pandas python data\"],[\"z\",\"excel finance report\"],[\"w\",\"statistics data science\"]],\"seen\":[\"x\"],\"truth\":[\"y\"],\"popular\":[\"z\",\"y\",\"w\",\"x\"],\"k\":2}"
+                    }
+                  ],
+                  "tables": []
+                }
+              ],
+              "contract": {
+                "output": "result",
+                "functions": [
+                  "ranking"
+                ],
+                "vectorized": false
+              }
+            },
+            "expected": [
+              {
+                "content": {
+                  "items": [
+                    "c",
+                    "b"
+                  ],
+                  "precision": 0.5,
+                  "recall": 0.5
+                },
+                "popular": {
+                  "items": [
+                    "b",
+                    "d"
+                  ],
+                  "precision": 0,
+                  "recall": 0
+                }
+              },
+              {
+                "content": {
+                  "items": [
+                    "y",
+                    "w"
+                  ],
+                  "precision": 0.5,
+                  "recall": 1
+                },
+                "popular": {
+                  "items": [
+                    "z",
+                    "y"
+                  ],
+                  "precision": 0.5,
+                  "recall": 1
+                }
+              }
+            ],
+            "solution": "import json\nfrom pathlib import Path\nfrom sklearn.feature_extraction.text import TfidfVectorizer\nfrom sklearn.metrics.pairwise import cosine_similarity\n\ndef ranking(case):\n    ids,desc=zip(*case[\"items\"])\n    matrix=TfidfVectorizer().fit_transform(desc)\n    seen=set(case[\"seen\"])\n    truth=set(case[\"truth\"])\n    existing=[ids.index(key) for key in seen]\n    k=case[\"k\"]\n    if existing:\n        similarity=cosine_similarity(matrix, matrix[existing]).mean(axis=1)\n        content=sorted((key for key in ids if key not in seen),key=lambda key:(-similarity[ids.index(key)],key))[:k]\n    else:\n        content=[key for key in case[\"popular\"] if key not in seen][:k]\n    popular=[key for key in case[\"popular\"] if key not in seen][:k]\n    def measure(keys):\n        hits=len(set(keys)&truth)\n        return {\"items\":keys,\"precision\":hits/k,\"recall\":hits/len(truth) if truth else None}\n    return {\"content\":measure(content),\"popular\":measure(popular)}\nresult=ranking(json.loads(Path(\"data.json\").read_text(encoding=\"utf8\")))\n",
+            "tolerance": 0.000001,
+            "feedback": "Đối chiếu đầu ra trên các bộ dữ liệu. Kiểm tên biến hoặc tệp, đơn vị và trường hợp biên."
+          }
+        },
+        {
+          "id": "recommend-ranking.practice.b",
+          "context": "Gợi ý dụng cụ xe.",
+          "solution": "Loại seen, fit biểu diễn từ catalog có tại cutoff và dùng truth khi chấm.",
+          "fields": [],
+          "exercise": {
+            "kind": "code",
+            "lab": {
+              "kind": "code",
+              "id": "recommend.topk.1",
+              "title": "Xếp hạng content-based trên holdout thời gian",
+              "description": "Viết ranking(case). Item descriptions đã có ở cutoff. Vectorize TF-IDF. Mỗi candidate chưa seen xếp theo cosine trung bình với seen, hòa chọn ID tăng. Fallback khi seen rỗng là popular list từ train. Trả content và popular -> items top k, precision hits/k, recall hits/|truth| hoặc null. truth chỉ dùng để chấm.",
+              "language": "python",
+              "packages": "sklearn",
+              "starter": "# Viết lời giải ở đây.\n",
+              "fixtures": [
+                {
+                  "id": "case.0",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"items\":[[\"p\",\"budget road bike\"],[\"q\",\"gravel racing bike\"],[\"r\",\"budget road gear\"],[\"s\",\"gravel adventure kit\"],[\"t\",\"urban road commute\"]],\"seen\":[\"p\"],\"truth\":[\"r\"],\"popular\":[\"s\",\"q\",\"r\",\"t\",\"p\"],\"k\":2}"
+                    }
+                  ],
+                  "tables": []
+                },
+                {
+                  "id": "case.1",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"items\":[[\"x\",\"tech intro python\"],[\"y\",\"pandas python data\"],[\"z\",\"excel finance report\"],[\"w\",\"statistics data science\"]],\"seen\":[\"x\"],\"truth\":[\"y\"],\"popular\":[\"z\",\"y\",\"w\",\"x\"],\"k\":2}"
+                    }
+                  ],
+                  "tables": []
+                }
+              ],
+              "contract": {
+                "output": "result",
+                "functions": [
+                  "ranking"
+                ],
+                "vectorized": false
+              }
+            },
+            "expected": [
+              {
+                "content": {
+                  "items": [
+                    "r",
+                    "q"
+                  ],
+                  "precision": 0.5,
+                  "recall": 1
+                },
+                "popular": {
+                  "items": [
+                    "s",
+                    "q"
+                  ],
+                  "precision": 0,
+                  "recall": 0
+                }
+              },
+              {
+                "content": {
+                  "items": [
+                    "y",
+                    "w"
+                  ],
+                  "precision": 0.5,
+                  "recall": 1
+                },
+                "popular": {
+                  "items": [
+                    "z",
+                    "y"
+                  ],
+                  "precision": 0.5,
+                  "recall": 1
+                }
+              }
+            ],
+            "solution": "import json\nfrom pathlib import Path\nfrom sklearn.feature_extraction.text import TfidfVectorizer\nfrom sklearn.metrics.pairwise import cosine_similarity\n\ndef ranking(case):\n    ids,desc=zip(*case[\"items\"])\n    matrix=TfidfVectorizer().fit_transform(desc)\n    seen=set(case[\"seen\"])\n    truth=set(case[\"truth\"])\n    existing=[ids.index(key) for key in seen]\n    k=case[\"k\"]\n    if existing:\n        similarity=cosine_similarity(matrix, matrix[existing]).mean(axis=1)\n        content=sorted((key for key in ids if key not in seen),key=lambda key:(-similarity[ids.index(key)],key))[:k]\n    else:\n        content=[key for key in case[\"popular\"] if key not in seen][:k]\n    popular=[key for key in case[\"popular\"] if key not in seen][:k]\n    def measure(keys):\n        hits=len(set(keys)&truth)\n        return {\"items\":keys,\"precision\":hits/k,\"recall\":hits/len(truth) if truth else None}\n    return {\"content\":measure(content),\"popular\":measure(popular)}\nresult=ranking(json.loads(Path(\"data.json\").read_text(encoding=\"utf8\")))\n",
+            "tolerance": 0.000001,
+            "feedback": "Đối chiếu đầu ra trên các bộ dữ liệu. Kiểm tên biến hoặc tệp, đơn vị và trường hợp biên."
+          }
+        }
+      ]
+    }
+  ],
+  "integrity": {
+    "sha256": "572c7d157b8b2c03c472e7209e4e480528176a0c9d060b0d1d2aa8e20323c391",
+    "sizeBytes": 13082
+  }
+}

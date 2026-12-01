@@ -1,0 +1,1122 @@
+{
+  "lesson": {
+    "schemaVersion": 1,
+    "id": "topic.18",
+    "topicId": 18,
+    "scope": "topic",
+    "status": "review",
+    "revision": 1,
+    "title": "Model Evaluation",
+    "objectives": [
+      {
+        "id": "eval.regression",
+        "text": "Tự đọc MAE, MSE/RMSE, R² và hạn chế MAPE."
+      },
+      {
+        "id": "eval.tooling",
+        "text": "Ghép API đánh giá với loại kết quả và cách gộp nhiều lớp."
+      },
+      {
+        "id": "eval.pitfall",
+        "text": "Sửa lựa chọn metric sau khi xem, MAPE gần 0, accuracy lệch và ROC-AUC dùng sai."
+      },
+      {
+        "id": "eval.card",
+        "text": "Báo confusion, overall, theo segment và ngưỡng vận hành."
+      }
+    ],
+    "sourceRefs": [
+      {
+        "section": "objective",
+        "itemIndex": 0
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 0
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 1
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 2
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 3
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 4
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 5
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 0
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 1
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 2
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 0
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 0
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 1
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 2
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 3
+      },
+      {
+        "section": "doneCriteria",
+        "itemIndex": 0
+      }
+    ],
+    "sources": [
+      "eval.source1"
+    ],
+    "game": {
+      "type": "PARAMETER_SIMULATOR",
+      "datasetRef": "eval.demo",
+      "simulationId": "threshold_cost",
+      "controls": [
+        {
+          "id": "display",
+          "label": "Tình huống",
+          "min": 0,
+          "max": 1,
+          "step": 1,
+          "initial": 0
+        }
+      ]
+    },
+    "challenges": [
+      {
+        "id": "eval.regression",
+        "pillar": "essence",
+        "required": true,
+        "prompt": "So sai số hồi quy và đơn vị",
+        "variantSetId": "eval.regression.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "eval.regression.fixtures"
+        },
+        "hints": [
+          "Lấy thực tế trừ dự đoán.",
+          "RMSE lấy căn của trung bình bình phương.",
+          "MAPE chia theo target."
+        ]
+      },
+      {
+        "id": "eval.tooling",
+        "pillar": "tooling",
+        "required": true,
+        "prompt": "Chọn hàm và cách gộp metric",
+        "variantSetId": "eval.tooling.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "eval.tooling.fixtures"
+        },
+        "hints": [
+          "Scores cần cho AUC.",
+          "Macro cân các lớp như nhau.",
+          "Weighted dùng support."
+        ]
+      },
+      {
+        "id": "eval.pitfall",
+        "pillar": "pitfall",
+        "required": true,
+        "prompt": "Phát hiện kết luận lạc quan",
+        "variantSetId": "eval.pitfall.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "eval.pitfall.fixtures"
+        },
+        "hints": [
+          "Chốt metric theo nhu cầu trước.",
+          "Accuracy có thể cao khi không bắt dương.",
+          "Đọc điểm hoạt động riêng."
+        ]
+      },
+      {
+        "id": "eval.card",
+        "pillar": "practice",
+        "required": true,
+        "prompt": "Lập model card có đánh giá từng nhóm",
+        "variantSetId": "eval.card.variants",
+        "validator": {
+          "id": "engine.artifact",
+          "version": 1,
+          "fixtureRef": "eval.card.fixtures"
+        },
+        "hints": [
+          "Chốt ngưỡng trong yêu cầu.",
+          "Đếm theo dấu >=.",
+          "Giải thích chi phí từng lỗi."
+        ]
+      }
+    ],
+    "coverage": [
+      {
+        "section": "objective",
+        "itemIndex": 0,
+        "competencyId": "eval.card",
+        "challengeIds": [
+          "eval.card",
+          "eval.pitfall"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 0,
+        "competencyId": "eval.regression",
+        "challengeIds": [
+          "eval.regression"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 1,
+        "competencyId": "eval.card",
+        "challengeIds": [
+          "eval.card"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 2,
+        "competencyId": "eval.tooling",
+        "challengeIds": [
+          "eval.tooling",
+          "eval.card"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 3,
+        "competencyId": "eval.tooling",
+        "challengeIds": [
+          "eval.tooling"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 4,
+        "competencyId": "eval.pitfall",
+        "challengeIds": [
+          "eval.pitfall",
+          "eval.card"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 5,
+        "competencyId": "eval.card",
+        "challengeIds": [
+          "eval.card"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 0,
+        "competencyId": "eval.regression",
+        "challengeIds": [
+          "eval.regression",
+          "eval.tooling"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 1,
+        "competencyId": "eval.tooling",
+        "challengeIds": [
+          "eval.tooling",
+          "eval.card"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 2,
+        "competencyId": "eval.tooling",
+        "challengeIds": [
+          "eval.tooling",
+          "eval.card"
+        ]
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 0,
+        "competencyId": "eval.card",
+        "challengeIds": [
+          "eval.card"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 0,
+        "competencyId": "eval.pitfall",
+        "challengeIds": [
+          "eval.pitfall"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 1,
+        "competencyId": "eval.regression",
+        "challengeIds": [
+          "eval.regression"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 2,
+        "competencyId": "eval.pitfall",
+        "challengeIds": [
+          "eval.pitfall",
+          "eval.card"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 3,
+        "competencyId": "eval.pitfall",
+        "challengeIds": [
+          "eval.pitfall",
+          "eval.card"
+        ]
+      },
+      {
+        "section": "doneCriteria",
+        "itemIndex": 0,
+        "competencyId": "eval.card",
+        "challengeIds": [
+          "eval.card",
+          "eval.pitfall"
+        ]
+      }
+    ],
+    "passPolicy": {
+      "requiredPillars": [
+        "essence",
+        "tooling",
+        "pitfall",
+        "practice"
+      ]
+    }
+  },
+  "labs": [
+    {
+      "kind": "decision",
+      "id": "eval.demo",
+      "title": "So ngưỡng trên bộ điểm minh họa",
+      "description": "Đổi điểm cắt và xem FP/FN.",
+      "stages": [
+        {
+          "id": "cut",
+          "label": "Ngưỡng báo cáo đã khóa",
+          "options": [
+            {
+              "id": "a",
+              "label": "Ngưỡng 0.5",
+              "note": "Tính eligibility đúng theo >=.",
+              "effect": {
+                "kind": "score-cut",
+                "value": 0.5
+              }
+            },
+            {
+              "id": "b",
+              "label": "Ngưỡng 0.4",
+              "note": "Đổi ngưỡng sẽ đổi FP/FN nên cần báo rõ.",
+              "effect": {
+                "kind": "score-cut",
+                "value": 0.4
+              }
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "kind": "classification-audit",
+        "costs": {
+          "fp": 1,
+          "fn": 3
+        },
+        "rows": [
+          {
+            "id": "d0",
+            "score": 0.91,
+            "actual": 1,
+            "segment": "Quay lại",
+            "period": "Đợt 1"
+          },
+          {
+            "id": "d1",
+            "score": 0.75,
+            "actual": 0,
+            "segment": "Mới",
+            "period": "Đợt 1"
+          },
+          {
+            "id": "d2",
+            "score": 0.52,
+            "actual": 0,
+            "segment": "Quay lại",
+            "period": "Đợt 1"
+          },
+          {
+            "id": "d3",
+            "score": 0.41,
+            "actual": 1,
+            "segment": "Mới",
+            "period": "Đợt 1"
+          },
+          {
+            "id": "d4",
+            "score": 0.34,
+            "actual": 0,
+            "segment": "Quay lại",
+            "period": "Đợt 1"
+          },
+          {
+            "id": "d5",
+            "score": 0.12,
+            "actual": 0,
+            "segment": "Mới",
+            "period": "Đợt 1"
+          }
+        ]
+      }
+    }
+  ],
+  "guide": {
+    "intro": "Dùng cùng bộ điểm để đọc xếp hạng và quyết định tại ngưỡng. Mở từng nhóm để phát hiện lỗi mà chỉ số chung có thể che.",
+    "next": "Đổi ngưỡng ở Khám phá, rồi lập model card trên bộ điểm mới.",
+    "methods": [
+      {
+        "label": "Hai lớp kết quả",
+        "description": "ROC-AUC đo thứ hạng qua các cặp dương/âm. AP tóm tắt precision theo các bước recall. Confusion matrix phụ thuộc ngưỡng."
+      },
+      {
+        "label": "Hồi quy và đơn vị",
+        "description": "MAE cùng đơn vị với target, RMSE phạt sai số lớn hơn. MAPE gặp vấn đề khi target gần 0."
+      },
+      {
+        "label": "Báo theo nhóm",
+        "description": "Micro gom counts, macro trung bình lớp, weighted cân theo support. Báo cả n, chi phí và chỉ số theo segment."
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "eval.source1",
+      "publisher": "scikit-learn",
+      "title": "Scikit-learn user guide",
+      "url": "https://scikit-learn.org/stable/user_guide.html",
+      "purpose": "Đối chiếu ngữ nghĩa estimator, split, pipeline và phép đo.",
+      "versionScope": "Tài liệu tham chiếu",
+      "retrievedOn": "2026-11-26",
+      "topicIds": [
+        18
+      ],
+      "licenseStatus": "reference_link_only_no_copied_assets",
+      "attribution": "scikit-learn",
+      "notes": "Đọc sâu tùy chọn."
+    }
+  ],
+  "variantSets": [
+    {
+      "id": "eval.regression.variants",
+      "fixtureRef": "eval.regression.fixtures",
+      "variants": [
+        {
+          "id": "eval.regression.a",
+          "context": "Hai residual bằng −2 và 4. Có target 0.",
+          "solution": "MAE trung bình độ lớn lỗi. RMSE lớn với lỗi xa. R² so với mean, MAPE có mẫu số theo target.",
+          "fields": [
+            {
+              "kind": "number",
+              "id": "mae",
+              "label": "MAE",
+              "expected": 3,
+              "tolerance": 0.0001,
+              "feedback": "Lấy trung bình trị tuyệt đối."
+            },
+            {
+              "kind": "number",
+              "id": "rmse",
+              "label": "RMSE",
+              "expected": 3.1622776601683795,
+              "tolerance": 0.001,
+              "feedback": "Lấy căn của trung bình bình phương."
+            },
+            {
+              "kind": "choice",
+              "id": "zero",
+              "label": "MAPE với target 0",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Có mẫu số bằng 0 và không dùng trực tiếp"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Luôn cho số phần trăm hợp lệ"
+                }
+              ],
+              "feedback": "Chọn metric không phụ thuộc phép chia cho 0."
+            }
+          ]
+        },
+        {
+          "id": "eval.regression.b",
+          "context": "Hai residual bằng 1 và −3. Có target 0.",
+          "solution": "MAE trung bình độ lớn lỗi. RMSE lớn với lỗi xa. R² so với mean, MAPE có mẫu số theo target.",
+          "fields": [
+            {
+              "kind": "number",
+              "id": "mae",
+              "label": "MAE",
+              "expected": 2,
+              "tolerance": 0.0001,
+              "feedback": "Lấy trung bình trị tuyệt đối."
+            },
+            {
+              "kind": "number",
+              "id": "rmse",
+              "label": "RMSE",
+              "expected": 2.23606797749979,
+              "tolerance": 0.001,
+              "feedback": "Lấy căn của trung bình bình phương."
+            },
+            {
+              "kind": "choice",
+              "id": "zero",
+              "label": "MAPE với target 0",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Luôn cho số phần trăm hợp lệ"
+                },
+                {
+                  "id": "correct",
+                  "label": "Có mẫu số bằng 0 và không dùng trực tiếp"
+                }
+              ],
+              "feedback": "Chọn metric không phụ thuộc phép chia cho 0."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "eval.tooling.variants",
+      "fixtureRef": "eval.tooling.fixtures",
+      "variants": [
+        {
+          "id": "eval.tooling.a",
+          "context": "Đánh giá phân lớp ba nhóm.",
+          "solution": "Truyền score cho đường cong. Macro xem mỗi lớp một phiếu. Dùng root_mean_squared_error với hồi quy.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "ranking",
+              "label": "Đường Precision–Recall",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "precision_recall_curve(y_true, score)"
+                },
+                {
+                  "id": "wrong",
+                  "label": "confusion_matrix(y_true, score)"
+                }
+              ],
+              "feedback": "Confusion matrix cần lớp rời rạc."
+            },
+            {
+              "kind": "choice",
+              "id": "classes",
+              "label": "Mỗi lớp có trọng lượng bằng nhau",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "average=\"weighted\""
+                },
+                {
+                  "id": "correct",
+                  "label": "average=\"macro\""
+                }
+              ],
+              "feedback": "Weighted dựa số mẫu từng lớp."
+            },
+            {
+              "kind": "choice",
+              "id": "rmse",
+              "label": "Sai số hồi quy cùng đơn vị",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "root_mean_squared_error(y_true, prediction)"
+                },
+                {
+                  "id": "wrong",
+                  "label": "accuracy_score(y_true, prediction)"
+                }
+              ],
+              "feedback": "Accuracy là tỷ lệ nhãn dự đoán đúng."
+            }
+          ]
+        },
+        {
+          "id": "eval.tooling.b",
+          "context": "Đánh giá phân lớp lệch và một mô hình hồi quy.",
+          "solution": "Truyền score cho đường cong. Macro xem mỗi lớp một phiếu. Dùng root_mean_squared_error với hồi quy.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "ranking",
+              "label": "Đường Precision–Recall",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "confusion_matrix(y_true, score)"
+                },
+                {
+                  "id": "correct",
+                  "label": "precision_recall_curve(y_true, score)"
+                }
+              ],
+              "feedback": "Confusion matrix cần lớp rời rạc."
+            },
+            {
+              "kind": "choice",
+              "id": "classes",
+              "label": "Mỗi lớp có trọng lượng bằng nhau",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "average=\"macro\""
+                },
+                {
+                  "id": "wrong",
+                  "label": "average=\"weighted\""
+                }
+              ],
+              "feedback": "Weighted dựa số mẫu từng lớp."
+            },
+            {
+              "kind": "choice",
+              "id": "rmse",
+              "label": "Sai số hồi quy cùng đơn vị",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "accuracy_score(y_true, prediction)"
+                },
+                {
+                  "id": "correct",
+                  "label": "root_mean_squared_error(y_true, prediction)"
+                }
+              ],
+              "feedback": "Accuracy là tỷ lệ nhãn dự đoán đúng."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "eval.pitfall.variants",
+      "fixtureRef": "eval.pitfall.fixtures",
+      "variants": [
+        {
+          "id": "eval.pitfall.a",
+          "context": "AUC tốt nhưng nhóm cảnh báo bỏ sót nhiều.",
+          "solution": "Định trước primary metric và quota. Dùng confusion/segment ở operating point thay vì chỉ nhìn AUC hoặc accuracy.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "selection",
+              "label": "Chọn metric",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Chốt trước theo yêu cầu nghiệp vụ"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Chọn metric cao nhất sau khi thử"
+                }
+              ],
+              "feedback": "Chọn sau khi xem tạo thiên lệch."
+            },
+            {
+              "kind": "choice",
+              "id": "operation",
+              "label": "AUC tốt nhưng recall thấp ở quota",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Công bố AUC rồi bỏ quota"
+                },
+                {
+                  "id": "correct",
+                  "label": "Kiểm PR và confusion tại operating point"
+                }
+              ],
+              "feedback": "AUC tích hợp qua nhiều ngưỡng."
+            }
+          ]
+        },
+        {
+          "id": "eval.pitfall.b",
+          "context": "Accuracy cao trong tập hiếm lớp dương.",
+          "solution": "Định trước primary metric và quota. Dùng confusion/segment ở operating point thay vì chỉ nhìn AUC hoặc accuracy.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "selection",
+              "label": "Chọn metric",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Chọn metric cao nhất sau khi thử"
+                },
+                {
+                  "id": "correct",
+                  "label": "Chốt trước theo yêu cầu nghiệp vụ"
+                }
+              ],
+              "feedback": "Chọn sau khi xem tạo thiên lệch."
+            },
+            {
+              "kind": "choice",
+              "id": "operation",
+              "label": "AUC tốt nhưng recall thấp ở quota",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Kiểm PR và confusion tại operating point"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Công bố AUC rồi bỏ quota"
+                }
+              ],
+              "feedback": "AUC tích hợp qua nhiều ngưỡng."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "eval.card.variants",
+      "fixtureRef": "eval.card.fixtures",
+      "variants": [
+        {
+          "id": "eval.card.a",
+          "context": "Báo cáo dùng ngưỡng vận hành 0.5 cho bộ kết quả giữ riêng.",
+          "solution": "Đếm TP/FP/FN/TN theo ngưỡng đã khóa, tính theo nhóm rồi báo giới hạn mẫu.",
+          "fields": [
+            {
+              "kind": "number",
+              "id": "tp",
+              "label": "TP toàn bộ",
+              "expected": 2,
+              "tolerance": 0,
+              "feedback": "TP vừa dự đoán dương vừa thật dương."
+            },
+            {
+              "kind": "number",
+              "id": "fn",
+              "label": "FN toàn bộ",
+              "expected": 1,
+              "tolerance": 0,
+              "feedback": "FN bị bỏ sót dưới ngưỡng."
+            }
+          ],
+          "exercise": {
+            "kind": "decision",
+            "lab": {
+              "kind": "decision",
+              "id": "eval.card.0",
+              "title": "Model card phân lớp",
+              "description": "Đọc overall metrics và hai nhóm. Chọn metric với chi phí đã nêu.",
+              "stages": [
+                {
+                  "id": "cut",
+                  "label": "Ngưỡng báo cáo đã khóa",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "Ngưỡng 0.5",
+                      "note": "Tính eligibility đúng theo >=.",
+                      "effect": {
+                        "kind": "score-cut",
+                        "value": 0.5
+                      }
+                    },
+                    {
+                      "id": "b",
+                      "label": "Ngưỡng 0.4",
+                      "note": "Đổi ngưỡng sẽ đổi FP/FN nên cần báo rõ.",
+                      "effect": {
+                        "kind": "score-cut",
+                        "value": 0.4
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "primary",
+                  "label": "Mục tiêu chính",
+                  "options": [
+                    {
+                      "id": "b",
+                      "label": "Accuracy đơn lẻ",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    },
+                    {
+                      "id": "a",
+                      "label": "Recall tại quota cùng chi phí FN",
+                      "note": "Bỏ sót có giá cao, quota giới hạn dự đoán dương."
+                    }
+                  ]
+                },
+                {
+                  "id": "slice",
+                  "label": "Theo dõi ngoài overall",
+                  "options": [
+                    {
+                      "id": "b",
+                      "label": "Báo TP/FP/FN/TN và recall từng nhóm",
+                      "note": "Nhóm ít mẫu cần n và caveat."
+                    },
+                    {
+                      "id": "a",
+                      "label": "Bỏ qua nhóm ít quan sát",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    }
+                  ]
+                },
+                {
+                  "id": "ranking",
+                  "label": "Đọc ROC-AUC và AP",
+                  "options": [
+                    {
+                      "id": "b",
+                      "label": "AUC cao là đủ để triển khai mọi ngưỡng",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    },
+                    {
+                      "id": "a",
+                      "label": "AP đọc chất lượng phát hiện dương theo ranking; xem cả mức precision tại operating point",
+                      "note": "Ranking và chất lượng tại ngưỡng khác nhau."
+                    }
+                  ]
+                }
+              ],
+              "analysis": {
+                "kind": "classification-audit",
+                "costs": {
+                  "fp": 1,
+                  "fn": 4
+                },
+                "rows": [
+                  {
+                    "id": "a0",
+                    "score": 0.9,
+                    "actual": 1,
+                    "segment": "Quay lại",
+                    "period": "Đợt 1"
+                  },
+                  {
+                    "id": "a1",
+                    "score": 0.8,
+                    "actual": 0,
+                    "segment": "Mới",
+                    "period": "Đợt 1"
+                  },
+                  {
+                    "id": "a2",
+                    "score": 0.55,
+                    "actual": 1,
+                    "segment": "Quay lại",
+                    "period": "Đợt 1"
+                  },
+                  {
+                    "id": "a3",
+                    "score": 0.45,
+                    "actual": 1,
+                    "segment": "Mới",
+                    "period": "Đợt 1"
+                  },
+                  {
+                    "id": "a4",
+                    "score": 0.23,
+                    "actual": 0,
+                    "segment": "Quay lại",
+                    "period": "Đợt 1"
+                  },
+                  {
+                    "id": "a5",
+                    "score": 0.11,
+                    "actual": 0,
+                    "segment": "Mới",
+                    "period": "Đợt 1"
+                  }
+                ]
+              },
+              "exportTitle": "Model card · đánh giá phân lớp"
+            },
+            "accepted": {
+              "cut": [
+                "a"
+              ],
+              "primary": [
+                "a"
+              ],
+              "slice": [
+                "b"
+              ],
+              "ranking": [
+                "a"
+              ]
+            },
+            "solution": {
+              "kind": "decision",
+              "choices": {
+                "cut": "a",
+                "primary": "a",
+                "slice": "b",
+                "ranking": "a"
+              }
+            },
+            "feedback": "So sánh từng lựa chọn với câu hỏi, bảng số liệu và điều kiện của tình huống."
+          }
+        },
+        {
+          "id": "eval.card.b",
+          "context": "Báo cáo dùng ngưỡng vận hành 0.4 cho bộ kết quả giữ riêng.",
+          "solution": "Đếm TP/FP/FN/TN theo ngưỡng đã khóa, tính theo nhóm rồi báo giới hạn mẫu.",
+          "fields": [
+            {
+              "kind": "number",
+              "id": "tp",
+              "label": "TP toàn bộ",
+              "expected": 2,
+              "tolerance": 0,
+              "feedback": "TP vừa dự đoán dương vừa thật dương."
+            },
+            {
+              "kind": "number",
+              "id": "fn",
+              "label": "FN toàn bộ",
+              "expected": 1,
+              "tolerance": 0,
+              "feedback": "FN bị bỏ sót dưới ngưỡng."
+            }
+          ],
+          "exercise": {
+            "kind": "decision",
+            "lab": {
+              "kind": "decision",
+              "id": "eval.card.1",
+              "title": "Model card phân lớp",
+              "description": "Đọc overall metrics và hai nhóm. Chọn metric với chi phí đã nêu.",
+              "stages": [
+                {
+                  "id": "cut",
+                  "label": "Ngưỡng báo cáo đã khóa",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "Ngưỡng 0.4",
+                      "note": "Tính eligibility đúng theo >=.",
+                      "effect": {
+                        "kind": "score-cut",
+                        "value": 0.4
+                      }
+                    },
+                    {
+                      "id": "b",
+                      "label": "Ngưỡng 0.6",
+                      "note": "Đổi ngưỡng sẽ đổi FP/FN nên cần báo rõ.",
+                      "effect": {
+                        "kind": "score-cut",
+                        "value": 0.6
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "primary",
+                  "label": "Mục tiêu chính",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "Accuracy đơn lẻ",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    },
+                    {
+                      "id": "b",
+                      "label": "Recall tại quota cùng chi phí FN",
+                      "note": "Bỏ sót có giá cao, quota giới hạn dự đoán dương."
+                    }
+                  ]
+                },
+                {
+                  "id": "slice",
+                  "label": "Theo dõi ngoài overall",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "Báo TP/FP/FN/TN và recall từng nhóm",
+                      "note": "Nhóm ít mẫu cần n và caveat."
+                    },
+                    {
+                      "id": "b",
+                      "label": "Bỏ qua nhóm ít quan sát",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    }
+                  ]
+                },
+                {
+                  "id": "ranking",
+                  "label": "Đọc ROC-AUC và AP",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "AUC cao là đủ để triển khai mọi ngưỡng",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    },
+                    {
+                      "id": "b",
+                      "label": "AP đọc chất lượng phát hiện dương theo ranking; xem cả mức precision tại operating point",
+                      "note": "Ranking và chất lượng tại ngưỡng khác nhau."
+                    }
+                  ]
+                }
+              ],
+              "analysis": {
+                "kind": "classification-audit",
+                "costs": {
+                  "fp": 2,
+                  "fn": 5
+                },
+                "rows": [
+                  {
+                    "id": "b0",
+                    "score": 0.95,
+                    "actual": 0,
+                    "segment": "Quay lại",
+                    "period": "Đợt 1"
+                  },
+                  {
+                    "id": "b1",
+                    "score": 0.81,
+                    "actual": 1,
+                    "segment": "Mới",
+                    "period": "Đợt 1"
+                  },
+                  {
+                    "id": "b2",
+                    "score": 0.67,
+                    "actual": 1,
+                    "segment": "Quay lại",
+                    "period": "Đợt 1"
+                  },
+                  {
+                    "id": "b3",
+                    "score": 0.49,
+                    "actual": 0,
+                    "segment": "Mới",
+                    "period": "Đợt 1"
+                  },
+                  {
+                    "id": "b4",
+                    "score": 0.31,
+                    "actual": 1,
+                    "segment": "Quay lại",
+                    "period": "Đợt 1"
+                  },
+                  {
+                    "id": "b5",
+                    "score": 0.17,
+                    "actual": 0,
+                    "segment": "Mới",
+                    "period": "Đợt 1"
+                  }
+                ]
+              },
+              "exportTitle": "Model card · đánh giá phân lớp"
+            },
+            "accepted": {
+              "cut": [
+                "a"
+              ],
+              "primary": [
+                "b"
+              ],
+              "slice": [
+                "a"
+              ],
+              "ranking": [
+                "b"
+              ]
+            },
+            "solution": {
+              "kind": "decision",
+              "choices": {
+                "cut": "a",
+                "primary": "b",
+                "slice": "a",
+                "ranking": "b"
+              }
+            },
+            "feedback": "So sánh từng lựa chọn với câu hỏi, bảng số liệu và điều kiện của tình huống."
+          }
+        }
+      ]
+    }
+  ],
+  "integrity": {
+    "sha256": "b3e379dd712caa9755699095bc8d7d95c07a2939e37c1c3ee6df4ff6d3970ed3",
+    "sizeBytes": 12652
+  }
+}

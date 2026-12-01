@@ -7,29 +7,40 @@
     "npm": ">=11.0.0"
   },
   "scripts": {
+    "runtime:prepare": "node scripts/prepare-runtime.mjs",
+    "predev": "npm run runtime:prepare",
     "dev": "next dev",
+    "prebuild": "npm run runtime:prepare",
+    "pretest:e2e": "npm run runtime:prepare",
     "build": "npm run validate-content && next build",
     "start": "next start",
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
     "build:content": "tsx scripts/build-content.ts",
     "validate-content": "tsx scripts/validate-content.ts",
-    "test": "vitest run"
+    "test": "vitest run",
+    "test:e2e": "node scripts/run-e2e.mjs"
   },
   "dependencies": {
+    "@xyflow/react": "13.0.3",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "framer-motion": "14.14.0",
     "lucide-react": "^1.73.0",
+    "monaco-editor": "0.58.0",
     "next": "16.4.6",
+    "pyodide": "314.0.8",
     "react": "19.3.1",
     "react-dom": "19.3.1",
+    "recharts": "3.11.1",
     "server-only": "^0.0.1",
     "tailwind-merge": "^2.6.1",
-    "zod": "^4.6.7"
+    "zod": "^4.6.7",
+    "zustand": "5.1.0"
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3.3.7",
+    "@playwright/test": "1.65.1",
     "@types/node": "^24.19.2",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",

@@ -1,0 +1,1042 @@
+{
+  "lesson": {
+    "schemaVersion": 1,
+    "id": "topic.15",
+    "topicId": 15,
+    "scope": "topic",
+    "status": "review",
+    "revision": 1,
+    "title": "Machine Learning Fundamentals",
+    "objectives": [
+      {
+        "id": "ml.targets",
+        "text": "Phân biệt supervised, regression, classification và clustering."
+      },
+      {
+        "id": "ml.api",
+        "text": "Phân vai train_test_split, fit, predict, predict_proba và score."
+      },
+      {
+        "id": "ml.diagnose",
+        "text": "Phân biệt bias/variance, độ tổng quát và sai do tune trên test."
+      },
+      {
+        "id": "ml.frame",
+        "text": "Định nghĩa target, unit, split, metric và baseline từ tình huống mới."
+      }
+    ],
+    "sourceRefs": [
+      {
+        "section": "objective",
+        "itemIndex": 0
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 0
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 1
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 2
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 3
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 4
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 5
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 6
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 7
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 0
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 1
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 0
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 0
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 1
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 2
+      },
+      {
+        "section": "doneCriteria",
+        "itemIndex": 0
+      }
+    ],
+    "sources": [
+      "ml.source1"
+    ],
+    "game": {
+      "type": "DECISION_SCENARIO",
+      "scenarioRef": "ml.frame.2",
+      "objectiveMetricIds": [
+        "evidence"
+      ],
+      "allowMultipleSolutions": true
+    },
+    "challenges": [
+      {
+        "id": "ml.targets",
+        "pillar": "essence",
+        "required": true,
+        "prompt": "Nhận diện target, loại bài toán và grain",
+        "variantSetId": "ml.targets.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "ml.targets.fixtures"
+        },
+        "hints": [
+          "Tìm nhãn trước.",
+          "Nhìn đơn vị đầu ra.",
+          "Một dòng đại diện đúng một dự đoán."
+        ]
+      },
+      {
+        "id": "ml.api",
+        "pillar": "tooling",
+        "required": true,
+        "prompt": "Chọn API theo vai trò",
+        "variantSetId": "ml.api.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "ml.api.fixtures"
+        },
+        "hints": [
+          "Split trước khi học.",
+          "Fit chỉ nhận train.",
+          "Probability có thể dùng chọn ngưỡng."
+        ]
+      },
+      {
+        "id": "ml.diagnose",
+        "pillar": "pitfall",
+        "required": true,
+        "prompt": "Tách dấu hiệu overfit khỏi đánh giá sai",
+        "variantSetId": "ml.diagnose.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "ml.diagnose.fixtures"
+        },
+        "hints": [
+          "Xem train và validation cùng lúc.",
+          "Kết quả train cao chưa đảm bảo generalization.",
+          "Giữ test ngoài mọi quyết định."
+        ]
+      },
+      {
+        "id": "ml.frame",
+        "pillar": "practice",
+        "required": true,
+        "prompt": "Xuất thiết kế bài toán và đối chiếu baseline",
+        "variantSetId": "ml.frame.variants",
+        "validator": {
+          "id": "engine.artifact",
+          "version": 1,
+          "fixtureRef": "ml.frame.fixtures"
+        },
+        "hints": [
+          "Đọc thời điểm dự đoán.",
+          "Gắn metric với quyết định.",
+          "Giữ test ngoài vòng chọn."
+        ]
+      }
+    ],
+    "coverage": [
+      {
+        "section": "objective",
+        "itemIndex": 0,
+        "competencyId": "ml.frame",
+        "challengeIds": [
+          "ml.frame",
+          "ml.diagnose"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 0,
+        "competencyId": "ml.targets",
+        "challengeIds": [
+          "ml.targets"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 1,
+        "competencyId": "ml.targets",
+        "challengeIds": [
+          "ml.targets"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 2,
+        "competencyId": "ml.targets",
+        "challengeIds": [
+          "ml.targets",
+          "ml.frame"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 3,
+        "competencyId": "ml.api",
+        "challengeIds": [
+          "ml.api",
+          "ml.frame"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 4,
+        "competencyId": "ml.api",
+        "challengeIds": [
+          "ml.api"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 5,
+        "competencyId": "ml.diagnose",
+        "challengeIds": [
+          "ml.diagnose"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 6,
+        "competencyId": "ml.diagnose",
+        "challengeIds": [
+          "ml.diagnose"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 7,
+        "competencyId": "ml.frame",
+        "challengeIds": [
+          "ml.frame"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 0,
+        "competencyId": "ml.api",
+        "challengeIds": [
+          "ml.api",
+          "ml.frame"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 1,
+        "competencyId": "ml.api",
+        "challengeIds": [
+          "ml.api"
+        ]
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 0,
+        "competencyId": "ml.frame",
+        "challengeIds": [
+          "ml.frame"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 0,
+        "competencyId": "ml.frame",
+        "challengeIds": [
+          "ml.frame"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 1,
+        "competencyId": "ml.diagnose",
+        "challengeIds": [
+          "ml.diagnose"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 2,
+        "competencyId": "ml.diagnose",
+        "challengeIds": [
+          "ml.diagnose",
+          "ml.frame"
+        ]
+      },
+      {
+        "section": "doneCriteria",
+        "itemIndex": 0,
+        "competencyId": "ml.frame",
+        "challengeIds": [
+          "ml.frame",
+          "ml.diagnose"
+        ]
+      }
+    ],
+    "passPolicy": {
+      "requiredPillars": [
+        "essence",
+        "tooling",
+        "pitfall",
+        "practice"
+      ]
+    }
+  },
+  "labs": [
+    {
+      "kind": "decision",
+      "id": "ml.frame.2",
+      "title": "Bản thiết kế thử nghiệm",
+      "description": "Bối cảnh phát hiện hoàn trả. Định nghĩa bài toán trước khi chọn thuật toán.",
+      "stages": [
+        {
+          "id": "unit",
+          "label": "Grain và thời điểm",
+          "options": [
+            {
+              "id": "a",
+              "label": "Một sản phẩm đã mua",
+              "note": "Đơn vị mẫu phải gắn thời điểm đưa ra quyết định."
+            },
+            {
+              "id": "b",
+              "label": "Một hàng cho mỗi nhóm bất kỳ",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "target",
+          "label": "Target",
+          "options": [
+            {
+              "id": "a",
+              "label": "Mọi cột phát sinh sau quyết định",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "b",
+              "label": "Sản phẩm bị trả trong 14 ngày",
+              "note": "Target có thể được quan sát trễ và chỉ dùng làm nhãn."
+            }
+          ]
+        },
+        {
+          "id": "split",
+          "label": "Train, validation và test",
+          "options": [
+            {
+              "id": "a",
+              "label": "Theo thời điểm mua",
+              "note": "Train trước validation, test giữ riêng cho báo cáo cuối."
+            },
+            {
+              "id": "b",
+              "label": "Trộn cả quá khứ và tương lai khi dữ liệu dùng tuần tới",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "metric",
+          "label": "Chỉ số chính",
+          "options": [
+            {
+              "id": "a",
+              "label": "Accuracy cho mọi target",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "b",
+              "label": "Chi phí FN/FP tại ngưỡng",
+              "note": "Chỉ số phải phản ánh lỗi có chi phí hoặc đơn vị liên quan."
+            }
+          ]
+        },
+        {
+          "id": "baseline",
+          "label": "Baseline",
+          "options": [
+            {
+              "id": "a",
+              "label": "Tỷ lệ trả hàng quan sát trên train",
+              "note": "Baseline đơn giản định mức so sánh trước khi thử model."
+            },
+            {
+              "id": "b",
+              "label": "Chọn mô hình phức tạp theo điểm test",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        }
+      ],
+      "exportTitle": "Bản thiết kế thử nghiệm ML"
+    }
+  ],
+  "guide": {
+    "intro": "Xác định đơn vị dự đoán, nhãn và cách đo trước khi huấn luyện. So hai bài toán có cùng dữ liệu vận hành nhưng mục tiêu khác nhau.",
+    "next": "Lắp bản thiết kế trong Khám phá, rồi viết thiết kế mới ở Thực hành.",
+    "methods": [
+      {
+        "label": "Có nhãn hay chưa",
+        "description": "Supervised dùng nhãn để học. Classification dự đoán lớp, regression dự đoán lượng liên tục, clustering tìm nhóm khi chưa có nhãn."
+      },
+      {
+        "label": "Tách dữ liệu theo thời điểm và đơn vị",
+        "description": "Train dùng để fit. Validation dùng để chọn. Test đo lần cuối trên dữ liệu giữ riêng."
+      },
+      {
+        "label": "Đặt đường chuẩn trước",
+        "description": "Dùng quy tắc đơn giản gắn với chi phí. So train và validation để tìm dấu hiệu underfit hoặc overfit."
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "ml.source1",
+      "publisher": "scikit-learn",
+      "title": "Scikit-learn user guide",
+      "url": "https://scikit-learn.org/stable/user_guide.html",
+      "purpose": "Đối chiếu ngữ nghĩa estimator, split, pipeline và phép đo.",
+      "versionScope": "Tài liệu tham chiếu",
+      "retrievedOn": "2026-11-26",
+      "topicIds": [
+        15
+      ],
+      "licenseStatus": "reference_link_only_no_copied_assets",
+      "attribution": "scikit-learn",
+      "notes": "Đọc sâu tùy chọn."
+    }
+  ],
+  "variantSets": [
+    {
+      "id": "ml.targets.variants",
+      "fixtureRef": "ml.targets.fixtures",
+      "variants": [
+        {
+          "id": "ml.targets.a",
+          "context": "Hệ thống báo có giao trễ, dự đoán số kiện và chia phân khúc chưa có nhãn.",
+          "solution": "Nhãn có/không là phân lớp. Lượng liên tục là hồi quy. Nhóm chưa có nhãn là clustering.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "category",
+              "label": "Nhãn có/không",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Classification"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Regression"
+                }
+              ],
+              "feedback": "Nhãn có hai lớp."
+            },
+            {
+              "kind": "choice",
+              "id": "quantity",
+              "label": "Lượng liên tục",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Clustering"
+                },
+                {
+                  "id": "correct",
+                  "label": "Regression"
+                }
+              ],
+              "feedback": "Mục tiêu là một đại lượng."
+            },
+            {
+              "kind": "choice",
+              "id": "group",
+              "label": "Phân nhóm chưa có nhãn",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Clustering"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Supervised classification"
+                }
+              ],
+              "feedback": "Clustering tìm nhóm theo đặc trưng."
+            }
+          ]
+        },
+        {
+          "id": "ml.targets.b",
+          "context": "Ứng dụng dự đoán khách rời bỏ, tổng chi và nhóm hành vi.",
+          "solution": "Nhãn có/không là phân lớp. Lượng liên tục là hồi quy. Nhóm chưa có nhãn là clustering.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "category",
+              "label": "Nhãn có/không",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Regression"
+                },
+                {
+                  "id": "correct",
+                  "label": "Classification"
+                }
+              ],
+              "feedback": "Nhãn có hai lớp."
+            },
+            {
+              "kind": "choice",
+              "id": "quantity",
+              "label": "Lượng liên tục",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Regression"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Clustering"
+                }
+              ],
+              "feedback": "Mục tiêu là một đại lượng."
+            },
+            {
+              "kind": "choice",
+              "id": "group",
+              "label": "Phân nhóm chưa có nhãn",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Supervised classification"
+                },
+                {
+                  "id": "correct",
+                  "label": "Clustering"
+                }
+              ],
+              "feedback": "Clustering tìm nhóm theo đặc trưng."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ml.api.variants",
+      "fixtureRef": "ml.api.fixtures",
+      "variants": [
+        {
+          "id": "ml.api.a",
+          "context": "Chọn quy trình cho phân lớp.",
+          "solution": "Chia tập trước. Fit trên train, dùng predict cho nhãn, predict_proba khi estimator hỗ trợ. score phụ thuộc estimator.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "split",
+              "label": "Tách dữ liệu độc lập",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "train_test_split() nếu dòng IID"
+                },
+                {
+                  "id": "wrong",
+                  "label": "fit() trên toàn bộ dữ liệu"
+                }
+              ],
+              "feedback": "Dữ liệu thời gian/nhóm cần splitter phù hợp."
+            },
+            {
+              "kind": "choice",
+              "id": "fit",
+              "label": "Ước lượng mô hình",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "predict(X_train, y_train)"
+                },
+                {
+                  "id": "correct",
+                  "label": "fit(X_train, y_train)"
+                }
+              ],
+              "feedback": "predict sinh đầu ra cho mẫu."
+            },
+            {
+              "kind": "choice",
+              "id": "scores",
+              "label": "Lấy xác suất lớp",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "predict_proba(X) nếu hỗ trợ"
+                },
+                {
+                  "id": "wrong",
+                  "label": "predict(X) mặc định"
+                }
+              ],
+              "feedback": "predict thường trả lớp."
+            }
+          ]
+        },
+        {
+          "id": "ml.api.b",
+          "context": "Chọn quy trình cho một đợt huấn luyện tiếp.",
+          "solution": "Chia tập trước. Fit trên train, dùng predict cho nhãn, predict_proba khi estimator hỗ trợ. score phụ thuộc estimator.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "split",
+              "label": "Tách dữ liệu độc lập",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "fit() trên toàn bộ dữ liệu"
+                },
+                {
+                  "id": "correct",
+                  "label": "train_test_split() nếu dòng IID"
+                }
+              ],
+              "feedback": "Dữ liệu thời gian/nhóm cần splitter phù hợp."
+            },
+            {
+              "kind": "choice",
+              "id": "fit",
+              "label": "Ước lượng mô hình",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "fit(X_train, y_train)"
+                },
+                {
+                  "id": "wrong",
+                  "label": "predict(X_train, y_train)"
+                }
+              ],
+              "feedback": "predict sinh đầu ra cho mẫu."
+            },
+            {
+              "kind": "choice",
+              "id": "scores",
+              "label": "Lấy xác suất lớp",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "predict(X) mặc định"
+                },
+                {
+                  "id": "correct",
+                  "label": "predict_proba(X) nếu hỗ trợ"
+                }
+              ],
+              "feedback": "predict thường trả lớp."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ml.diagnose.variants",
+      "fixtureRef": "ml.diagnose.fixtures",
+      "variants": [
+        {
+          "id": "ml.diagnose.a",
+          "context": "Train tốt, validation yếu.",
+          "solution": "Train tốt và validation yếu gợi ý overfit. Hai kết quả đều yếu có thể do underfit. Test dùng cuối.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "diagnosis",
+              "label": "Dấu hiệu đầu tiên",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Có thể overfit"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Chắc chắn underfit"
+                }
+              ],
+              "feedback": "So chênh train–validation và độ phức tạp."
+            },
+            {
+              "kind": "choice",
+              "id": "held",
+              "label": "Đánh giá cuối",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Tune đến khi test cao nhất"
+                },
+                {
+                  "id": "correct",
+                  "label": "Khóa lựa chọn trước khi đọc test"
+                }
+              ],
+              "feedback": "Tune qua test làm kết quả lạc quan."
+            }
+          ]
+        },
+        {
+          "id": "ml.diagnose.b",
+          "context": "Cả train và validation cùng yếu.",
+          "solution": "Train tốt và validation yếu gợi ý overfit. Hai kết quả đều yếu có thể do underfit. Test dùng cuối.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "diagnosis",
+              "label": "Dấu hiệu đầu tiên",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Chắc chắn overfit"
+                },
+                {
+                  "id": "correct",
+                  "label": "Có thể underfit"
+                }
+              ],
+              "feedback": "So chênh train–validation và độ phức tạp."
+            },
+            {
+              "kind": "choice",
+              "id": "held",
+              "label": "Đánh giá cuối",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Khóa lựa chọn trước khi đọc test"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Tune đến khi test cao nhất"
+                }
+              ],
+              "feedback": "Tune qua test làm kết quả lạc quan."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ml.frame.variants",
+      "fixtureRef": "ml.frame.fixtures",
+      "variants": [
+        {
+          "id": "ml.frame.a",
+          "context": "Hãy lắp bản thiết kế triage giao hàng rồi tải bản HTML.",
+          "solution": "Đầu ra cần đủ target, unit, split, metric và baseline có căn cứ.",
+          "fields": [],
+          "exercise": {
+            "kind": "decision",
+            "lab": {
+              "kind": "decision",
+              "id": "ml.frame.0",
+              "title": "Bản thiết kế thử nghiệm",
+              "description": "Bối cảnh triage giao hàng. Định nghĩa bài toán trước khi chọn thuật toán.",
+              "stages": [
+                {
+                  "id": "unit",
+                  "label": "Grain và thời điểm",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "Một đơn tại lúc xác nhận",
+                      "note": "Đơn vị mẫu phải gắn thời điểm đưa ra quyết định."
+                    },
+                    {
+                      "id": "b",
+                      "label": "Một hàng cho mỗi nhóm bất kỳ",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    }
+                  ]
+                },
+                {
+                  "id": "target",
+                  "label": "Target",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "Mọi cột phát sinh sau quyết định",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    },
+                    {
+                      "id": "b",
+                      "label": "Đơn giao trễ hơn cam kết",
+                      "note": "Target có thể được quan sát trễ và chỉ dùng làm nhãn."
+                    }
+                  ]
+                },
+                {
+                  "id": "split",
+                  "label": "Train, validation và test",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "Theo thời gian đặt đơn",
+                      "note": "Train trước validation, test giữ riêng cho báo cáo cuối."
+                    },
+                    {
+                      "id": "b",
+                      "label": "Trộn cả quá khứ và tương lai khi dữ liệu dùng tuần tới",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    }
+                  ]
+                },
+                {
+                  "id": "metric",
+                  "label": "Chỉ số chính",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "Accuracy cho mọi target",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    },
+                    {
+                      "id": "b",
+                      "label": "Recall dương tại hạn mức gọi trước",
+                      "note": "Chỉ số phải phản ánh lỗi có chi phí hoặc đơn vị liên quan."
+                    }
+                  ]
+                },
+                {
+                  "id": "baseline",
+                  "label": "Baseline",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "Ưu tiên tuyến có tỷ lệ trễ cao ghi nhận từ train",
+                      "note": "Baseline đơn giản định mức so sánh trước khi thử model."
+                    },
+                    {
+                      "id": "b",
+                      "label": "Chọn mô hình phức tạp theo điểm test",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    }
+                  ]
+                }
+              ],
+              "exportTitle": "Bản thiết kế thử nghiệm ML"
+            },
+            "accepted": {
+              "unit": [
+                "a"
+              ],
+              "target": [
+                "b"
+              ],
+              "split": [
+                "a"
+              ],
+              "metric": [
+                "b"
+              ],
+              "baseline": [
+                "a"
+              ]
+            },
+            "solution": {
+              "kind": "decision",
+              "choices": {
+                "unit": "a",
+                "target": "b",
+                "split": "a",
+                "metric": "b",
+                "baseline": "a"
+              }
+            },
+            "feedback": "So sánh từng lựa chọn với câu hỏi, bảng số liệu và điều kiện của tình huống."
+          }
+        },
+        {
+          "id": "ml.frame.b",
+          "context": "Hãy lắp bản thiết kế dự báo nhu cầu rồi tải bản HTML.",
+          "solution": "Đầu ra cần đủ target, unit, split, metric và baseline có căn cứ.",
+          "fields": [],
+          "exercise": {
+            "kind": "decision",
+            "lab": {
+              "kind": "decision",
+              "id": "ml.frame.1",
+              "title": "Bản thiết kế thử nghiệm",
+              "description": "Bối cảnh dự báo nhu cầu. Định nghĩa bài toán trước khi chọn thuật toán.",
+              "stages": [
+                {
+                  "id": "unit",
+                  "label": "Grain và thời điểm",
+                  "options": [
+                    {
+                      "id": "b",
+                      "label": "Một cửa hàng tại tuần lập dự báo",
+                      "note": "Đơn vị mẫu phải gắn thời điểm đưa ra quyết định."
+                    },
+                    {
+                      "id": "a",
+                      "label": "Một hàng cho mỗi nhóm bất kỳ",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    }
+                  ]
+                },
+                {
+                  "id": "target",
+                  "label": "Target",
+                  "options": [
+                    {
+                      "id": "b",
+                      "label": "Mọi cột phát sinh sau quyết định",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    },
+                    {
+                      "id": "a",
+                      "label": "Số đơn tuần tới của một cửa hàng",
+                      "note": "Target có thể được quan sát trễ và chỉ dùng làm nhãn."
+                    }
+                  ]
+                },
+                {
+                  "id": "split",
+                  "label": "Train, validation và test",
+                  "options": [
+                    {
+                      "id": "b",
+                      "label": "Theo thứ tự tuần quan sát",
+                      "note": "Train trước validation, test giữ riêng cho báo cáo cuối."
+                    },
+                    {
+                      "id": "a",
+                      "label": "Trộn cả quá khứ và tương lai khi dữ liệu dùng tuần tới",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    }
+                  ]
+                },
+                {
+                  "id": "metric",
+                  "label": "Chỉ số chính",
+                  "options": [
+                    {
+                      "id": "b",
+                      "label": "Accuracy cho mọi target",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    },
+                    {
+                      "id": "a",
+                      "label": "MAE tính bằng số đơn",
+                      "note": "Chỉ số phải phản ánh lỗi có chi phí hoặc đơn vị liên quan."
+                    }
+                  ]
+                },
+                {
+                  "id": "baseline",
+                  "label": "Baseline",
+                  "options": [
+                    {
+                      "id": "b",
+                      "label": "Số đơn cùng cửa hàng ở tuần trước",
+                      "note": "Baseline đơn giản định mức so sánh trước khi thử model."
+                    },
+                    {
+                      "id": "a",
+                      "label": "Chọn mô hình phức tạp theo điểm test",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    }
+                  ]
+                }
+              ],
+              "exportTitle": "Bản thiết kế thử nghiệm ML"
+            },
+            "accepted": {
+              "unit": [
+                "b"
+              ],
+              "target": [
+                "a"
+              ],
+              "split": [
+                "b"
+              ],
+              "metric": [
+                "a"
+              ],
+              "baseline": [
+                "b"
+              ]
+            },
+            "solution": {
+              "kind": "decision",
+              "choices": {
+                "unit": "b",
+                "target": "a",
+                "split": "b",
+                "metric": "a",
+                "baseline": "b"
+              }
+            },
+            "feedback": "So sánh từng lựa chọn với câu hỏi, bảng số liệu và điều kiện của tình huống."
+          }
+        }
+      ]
+    }
+  ],
+  "integrity": {
+    "sha256": "530ccbc7086e17ff88fe175582faea73546ad575988179ceca86f79d6f1d9472",
+    "sizeBytes": 12816
+  }
+}

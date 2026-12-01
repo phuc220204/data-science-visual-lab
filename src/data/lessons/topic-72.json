@@ -1,0 +1,943 @@
+{
+  "lesson": {
+    "schemaVersion": 1,
+    "id": "topic.72",
+    "topicId": 72,
+    "scope": "topic",
+    "status": "review",
+    "revision": 1,
+    "title": "Feature Store",
+    "objectives": [
+      {
+        "id": "feature-store.concept",
+        "text": "Chọn store đúng use case."
+      },
+      {
+        "id": "feature-store.tool",
+        "text": "Đọc hai mốc và TTL."
+      },
+      {
+        "id": "feature-store.bug",
+        "text": "Giữ logic và cutoff tương thích."
+      },
+      {
+        "id": "feature-store.practice",
+        "text": "Tính feature theo cửa sổ và availability."
+      }
+    ],
+    "sourceRefs": [
+      {
+        "section": "objective",
+        "itemIndex": 0
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 0
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 1
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 2
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 3
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 4
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 5
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 0
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 0
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 0
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 1
+      },
+      {
+        "section": "doneCriteria",
+        "itemIndex": 0
+      }
+    ],
+    "sources": [
+      "feature-store.source1"
+    ],
+    "game": {
+      "type": "CODE_REFACTOR_LAB",
+      "language": "python",
+      "mode": "runtime",
+      "starterRef": "features.lookup.0",
+      "allowedCommandIds": [
+        "run",
+        "submit"
+      ]
+    },
+    "challenges": [
+      {
+        "id": "feature-store.concept",
+        "pillar": "essence",
+        "required": true,
+        "prompt": "Đọc offline, online và registry",
+        "variantSetId": "feature-store.concept.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "feature-store.concept.fixtures"
+        },
+        "hints": [
+          "Đọc tình huống.",
+          "Xác định điều cần kiểm.",
+          "Đối chiếu với ví dụ trong Khám phá."
+        ]
+      },
+      {
+        "id": "feature-store.tool",
+        "pillar": "tooling",
+        "required": true,
+        "prompt": "Ghép as-of join và freshness check",
+        "variantSetId": "feature-store.tool.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "feature-store.tool.fixtures"
+        },
+        "hints": [
+          "Đọc tình huống.",
+          "Xác định điều cần kiểm.",
+          "Đối chiếu với ví dụ trong Khám phá."
+        ]
+      },
+      {
+        "id": "feature-store.bug",
+        "pillar": "pitfall",
+        "required": true,
+        "prompt": "Sửa future feature và training-serving skew",
+        "variantSetId": "feature-store.bug.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "feature-store.bug.fixtures"
+        },
+        "hints": [
+          "Đọc tình huống.",
+          "Xác định điều cần kiểm.",
+          "Đối chiếu với ví dụ trong Khám phá."
+        ]
+      },
+      {
+        "id": "feature-store.practice",
+        "pillar": "practice",
+        "required": true,
+        "prompt": "Point-in-time join cho last_30d_orders",
+        "variantSetId": "feature-store.practice.variants",
+        "validator": {
+          "id": "runtime.code",
+          "version": 1,
+          "fixtureRef": "feature-store.practice.fixtures"
+        },
+        "hints": [
+          "Đọc tên cột và hợp đồng đầu ra.",
+          "Chạy thử với fixture đang mở.",
+          "Kiểm trường hợp biên trước khi nộp."
+        ]
+      }
+    ],
+    "coverage": [
+      {
+        "section": "objective",
+        "itemIndex": 0,
+        "competencyId": "feature-store.practice",
+        "challengeIds": [
+          "feature-store.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 0,
+        "competencyId": "feature-store.concept",
+        "challengeIds": [
+          "feature-store.concept"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 1,
+        "competencyId": "feature-store.concept",
+        "challengeIds": [
+          "feature-store.concept"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 2,
+        "competencyId": "feature-store.tool",
+        "challengeIds": [
+          "feature-store.tool",
+          "feature-store.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 3,
+        "competencyId": "feature-store.tool",
+        "challengeIds": [
+          "feature-store.tool",
+          "feature-store.bug",
+          "feature-store.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 4,
+        "competencyId": "feature-store.concept",
+        "challengeIds": [
+          "feature-store.concept",
+          "feature-store.tool"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 5,
+        "competencyId": "feature-store.bug",
+        "challengeIds": [
+          "feature-store.bug",
+          "feature-store.practice"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 0,
+        "competencyId": "feature-store.concept",
+        "challengeIds": [
+          "feature-store.concept",
+          "feature-store.tool"
+        ]
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 0,
+        "competencyId": "feature-store.practice",
+        "challengeIds": [
+          "feature-store.practice"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 0,
+        "competencyId": "feature-store.bug",
+        "challengeIds": [
+          "feature-store.bug",
+          "feature-store.practice"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 1,
+        "competencyId": "feature-store.bug",
+        "challengeIds": [
+          "feature-store.bug",
+          "feature-store.practice"
+        ]
+      },
+      {
+        "section": "doneCriteria",
+        "itemIndex": 0,
+        "competencyId": "feature-store.practice",
+        "challengeIds": [
+          "feature-store.practice"
+        ]
+      }
+    ],
+    "passPolicy": {
+      "requiredPillars": [
+        "essence",
+        "tooling",
+        "pitfall",
+        "practice"
+      ]
+    }
+  },
+  "labs": [
+    {
+      "kind": "decision",
+      "id": "features.lookup.0",
+      "title": "Kiểm offline/online cùng hợp đồng",
+      "description": "Lắp event time, availability và cửa sổ để sinh feature như lúc ra quyết định.",
+      "stages": [
+        {
+          "id": "time",
+          "label": "Huấn luyện tại mốc lịch sử",
+          "options": [
+            {
+              "id": "a",
+              "label": "Chỉ dùng event trước mốc và đã tới hệ thống",
+              "note": "Point-in-time cần đúng cả event/availability."
+            },
+            {
+              "id": "b",
+              "label": "Lấy bản ghi ngày hôm nay rồi join vào mọi mốc",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "serving",
+          "label": "Online feature thiếu hoặc cũ",
+          "options": [
+            {
+              "id": "a",
+              "label": "Điền số ngẫu nhiên mà không đánh dấu",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "b",
+              "label": "Gắn TTL/freshness và policy fallback",
+              "note": "Feature registry ghi cách dùng và trạng thái."
+            }
+          ]
+        },
+        {
+          "id": "version",
+          "label": "Offline và online khác công thức",
+          "options": [
+            {
+              "id": "a",
+              "label": "Dùng logic/contract cùng version và kiểm parity",
+              "note": "Consistency kiểm trực tiếp feature."
+            },
+            {
+              "id": "b",
+              "label": "Cố chỉnh threshold để che skew",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "kind": "table",
+        "columns": [
+          "User",
+          "Event time",
+          "Available time"
+        ],
+        "rows": [
+          [
+            "u",
+            21,
+            22
+          ],
+          [
+            "u",
+            25,
+            29
+          ],
+          [
+            "u",
+            49,
+            51
+          ],
+          [
+            "u",
+            53,
+            53
+          ],
+          [
+            "v",
+            30,
+            31
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "decision",
+      "id": "features.lookup.1",
+      "title": "Kiểm offline/online cùng hợp đồng",
+      "description": "Lắp event time, availability và cửa sổ để sinh feature như lúc ra quyết định.",
+      "stages": [
+        {
+          "id": "time",
+          "label": "Huấn luyện tại mốc lịch sử",
+          "options": [
+            {
+              "id": "a",
+              "label": "Chỉ dùng event trước mốc và đã tới hệ thống",
+              "note": "Point-in-time cần đúng cả event/availability."
+            },
+            {
+              "id": "b",
+              "label": "Lấy bản ghi ngày hôm nay rồi join vào mọi mốc",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "serving",
+          "label": "Online feature thiếu hoặc cũ",
+          "options": [
+            {
+              "id": "a",
+              "label": "Điền số ngẫu nhiên mà không đánh dấu",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "b",
+              "label": "Gắn TTL/freshness và policy fallback",
+              "note": "Feature registry ghi cách dùng và trạng thái."
+            }
+          ]
+        },
+        {
+          "id": "version",
+          "label": "Offline và online khác công thức",
+          "options": [
+            {
+              "id": "a",
+              "label": "Dùng logic/contract cùng version và kiểm parity",
+              "note": "Consistency kiểm trực tiếp feature."
+            },
+            {
+              "id": "b",
+              "label": "Cố chỉnh threshold để che skew",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "kind": "table",
+        "columns": [
+          "User",
+          "Event time",
+          "Available time"
+        ],
+        "rows": [
+          [
+            "a",
+            0,
+            0
+          ],
+          [
+            "a",
+            17,
+            21
+          ],
+          [
+            "a",
+            25,
+            28
+          ],
+          [
+            "a",
+            28,
+            33
+          ],
+          [
+            "b",
+            32,
+            32
+          ]
+        ]
+      }
+    }
+  ],
+  "guide": {
+    "intro": "Feature store giữ định nghĩa, lịch sử và truy xuất nhanh của feature. Tập trung vào feature đếm đơn 30 ngày tại mốc dự đoán.",
+    "next": "Thử tình huống trong Khám phá, rồi áp dụng trên dữ liệu mới ở Thực hành.",
+    "methods": [
+      {
+        "label": "Registry và store",
+        "description": "Registry ghi definition, entity key, owner và version. Offline store hỗ trợ join lịch sử. Online store phục vụ độ trễ thấp với cập nhật mới nhất theo thời gian."
+      },
+      {
+        "label": "Point-in-time correctness",
+        "description": "Dùng cửa sổ event-time và mốc feature đã biết. Bản ghi tới muộn không được dùng để dựng lại quyết định đã qua theo giả định lúc đó."
+      },
+      {
+        "label": "Consistency và freshness",
+        "description": "Dùng cùng phép biến đổi hoặc kiểm parity. Monitor TTL, null, giá trị mặc định và feature version. Feast dùng feature views và registry để tổ chức định nghĩa."
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "feature-store.source1",
+      "publisher": "Feast",
+      "title": "Point-in-time joins",
+      "url": "https://docs.feast.dev/getting-started/concepts/point-in-time-joins",
+      "purpose": "Đối chiếu retrieval lịch sử theo entity timestamp.",
+      "versionScope": "Tài liệu tham chiếu",
+      "retrievedOn": "2026-11-26",
+      "topicIds": [
+        72
+      ],
+      "licenseStatus": "reference_link_only_no_copied_assets",
+      "attribution": "Feast",
+      "notes": "Đọc sâu tùy chọn."
+    }
+  ],
+  "variantSets": [
+    {
+      "id": "feature-store.concept.variants",
+      "fixtureRef": "feature-store.concept.fixtures",
+      "variants": [
+        {
+          "id": "feature-store.concept.a",
+          "context": "Cần đặc trưng lịch sử để train.",
+          "solution": "Offline join theo mốc lịch sử. Online tra phục vụ nhanh.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "offline",
+              "label": "Dùng cho huấn luyện theo lịch sử",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Offline store"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Chỉ online lookup mới nhất"
+                }
+              ],
+              "feedback": "Lịch sử cần point-in-time join."
+            },
+            {
+              "kind": "choice",
+              "id": "registry",
+              "label": "Nơi ghi định nghĩa cùng version",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Trace lỗi HTTP duy nhất"
+                },
+                {
+                  "id": "correct",
+                  "label": "Feature registry"
+                }
+              ],
+              "feedback": "Registry hỗ trợ hợp đồng dùng lại."
+            }
+          ]
+        },
+        {
+          "id": "feature-store.concept.b",
+          "context": "API cần một giá trị mới nhất nhanh.",
+          "solution": "Offline join theo mốc lịch sử. Online tra phục vụ nhanh.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "offline",
+              "label": "Dùng cho huấn luyện theo lịch sử",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Chỉ online lookup mới nhất"
+                },
+                {
+                  "id": "correct",
+                  "label": "Offline store"
+                }
+              ],
+              "feedback": "Lịch sử cần point-in-time join."
+            },
+            {
+              "kind": "choice",
+              "id": "registry",
+              "label": "Nơi ghi định nghĩa cùng version",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Feature registry"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Trace lỗi HTTP duy nhất"
+                }
+              ],
+              "feedback": "Registry hỗ trợ hợp đồng dùng lại."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "feature-store.tool.variants",
+      "fixtureRef": "feature-store.tool.fixtures",
+      "variants": [
+        {
+          "id": "feature-store.tool.a",
+          "context": "Order xảy ra trước but arrived after cutoff.",
+          "solution": "Availability phải tới cutoff. TTL theo policy.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "available",
+              "label": "Order tới sau as_of",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Loại khỏi feature tại as_of"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Đếm vì event xảy ra sớm"
+                }
+              ],
+              "feedback": "Hệ thống chưa biết event tại mốc."
+            },
+            {
+              "kind": "choice",
+              "id": "ttl",
+              "label": "Feature quá tuổi tối đa",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Trả tiếp không nhãn"
+                },
+                {
+                  "id": "correct",
+                  "label": "Cảnh báo hoặc fallback theo policy"
+                }
+              ],
+              "feedback": "Freshness cần thấy trong output."
+            }
+          ]
+        },
+        {
+          "id": "feature-store.tool.b",
+          "context": "Feature online cũ ngoài SLA.",
+          "solution": "Availability phải tới cutoff. TTL theo policy.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "available",
+              "label": "Order tới sau as_of",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Đếm vì event xảy ra sớm"
+                },
+                {
+                  "id": "correct",
+                  "label": "Loại khỏi feature tại as_of"
+                }
+              ],
+              "feedback": "Hệ thống chưa biết event tại mốc."
+            },
+            {
+              "kind": "choice",
+              "id": "ttl",
+              "label": "Feature quá tuổi tối đa",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Cảnh báo hoặc fallback theo policy"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Trả tiếp không nhãn"
+                }
+              ],
+              "feedback": "Freshness cần thấy trong output."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "feature-store.bug.variants",
+      "fixtureRef": "feature-store.bug.fixtures",
+      "variants": [
+        {
+          "id": "feature-store.bug.a",
+          "context": "Offline dùng lượng đơn tới cuối ngày.",
+          "solution": "Loại future event và đồng bộ hợp đồng/logic.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "future",
+              "label": "Giữ đơn sau mốc predict?",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Không, chỉ giữ trong cửa sổ trước mốc"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Có nếu dữ liệu đã đọc hôm nay"
+                }
+              ],
+              "feedback": "Tránh leakage."
+            },
+            {
+              "kind": "choice",
+              "id": "skew",
+              "label": "Cùng tên nhưng logic khác",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Chỉ đổi tên model"
+                },
+                {
+                  "id": "correct",
+                  "label": "Kiểm parity cùng feature version"
+                }
+              ],
+              "feedback": "Skew là khác biệt giá trị dùng cho train/serve."
+            }
+          ]
+        },
+        {
+          "id": "feature-store.bug.b",
+          "context": "Online feature logic tính khác train.",
+          "solution": "Loại future event và đồng bộ hợp đồng/logic.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "future",
+              "label": "Giữ đơn sau mốc predict?",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Có nếu dữ liệu đã đọc hôm nay"
+                },
+                {
+                  "id": "correct",
+                  "label": "Không, chỉ giữ trong cửa sổ trước mốc"
+                }
+              ],
+              "feedback": "Tránh leakage."
+            },
+            {
+              "kind": "choice",
+              "id": "skew",
+              "label": "Cùng tên nhưng logic khác",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Kiểm parity cùng feature version"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Chỉ đổi tên model"
+                }
+              ],
+              "feedback": "Skew là khác biệt giá trị dùng cho train/serve."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "feature-store.practice.variants",
+      "fixtureRef": "feature-store.practice.fixtures",
+      "variants": [
+        {
+          "id": "feature-store.practice.a",
+          "context": "Đơn tới muộn trong kỳ A.",
+          "solution": "Giữ mốc từng hàng, cùng entity và không nhìn dữ liệu tương lai.",
+          "fields": [],
+          "exercise": {
+            "kind": "code",
+            "lab": {
+              "kind": "code",
+              "id": "features.asof.0",
+              "title": "Tạo last_30d_orders theo hai mốc",
+              "description": "Viết materialize(case). requests [user,as_of]. rows [user,event_time,available_time] (mỗi dòng một đơn). Chỉ đếm cùng user với as_of−30 <= event_time < as_of và available_time<=as_of. Trả user,as_of,last_30d_orders,last_order (event_time gần nhất hoặc null) theo request order. Dữ liệu đã có hôm nay vẫn có thể chưa biết ở mốc cũ.",
+              "language": "python",
+              "packages": "standard",
+              "starter": "# Viết lời giải ở đây.\n",
+              "fixtures": [
+                {
+                  "id": "case.0",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"requests\":[[\"u\",50],[\"v\",52],[\"u\",62]],\"rows\":[[\"u\",21,22],[\"u\",25,29],[\"u\",49,51],[\"u\",53,53],[\"v\",30,31],[\"v\",40,60]]}"
+                    }
+                  ],
+                  "tables": []
+                },
+                {
+                  "id": "case.1",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"requests\":[[\"x\",20],[\"y\",22]],\"rows\":[[\"x\",10,25],[\"x\",21,21],[\"y\",2,4]]}"
+                    }
+                  ],
+                  "tables": []
+                }
+              ],
+              "contract": {
+                "output": "result",
+                "functions": [
+                  "materialize"
+                ],
+                "vectorized": false
+              }
+            },
+            "expected": [
+              [
+                {
+                  "user": "u",
+                  "as_of": 50,
+                  "last_30d_orders": 2,
+                  "last_order": 25
+                },
+                {
+                  "user": "v",
+                  "as_of": 52,
+                  "last_30d_orders": 1,
+                  "last_order": 30
+                },
+                {
+                  "user": "u",
+                  "as_of": 62,
+                  "last_30d_orders": 2,
+                  "last_order": 53
+                }
+              ],
+              [
+                {
+                  "user": "x",
+                  "as_of": 20,
+                  "last_30d_orders": 0,
+                  "last_order": null
+                },
+                {
+                  "user": "y",
+                  "as_of": 22,
+                  "last_30d_orders": 1,
+                  "last_order": 2
+                }
+              ]
+            ],
+            "solution": "import json\nfrom pathlib import Path\n\ndef materialize(case):\n    features=[]\n    for user,t in case[\"requests\"]:\n        prior=[event for owner,event,available in case[\"rows\"]\n               if owner==user and t-30<=event<t and available<=t]\n        features.append({\"user\":user,\"as_of\":t,\"last_30d_orders\":len(prior),\"last_order\":max(prior) if prior else None})\n    return features\nresult=materialize(json.loads(Path(\"data.json\").read_text(encoding=\"utf8\")))\n",
+            "tolerance": 0.000001,
+            "feedback": "Đối chiếu đầu ra trên các bộ dữ liệu. Kiểm tên biến hoặc tệp, đơn vị và trường hợp biên."
+          }
+        },
+        {
+          "id": "feature-store.practice.b",
+          "context": "Các yêu cầu cùng user khác as_of.",
+          "solution": "Giữ mốc từng hàng, cùng entity và không nhìn dữ liệu tương lai.",
+          "fields": [],
+          "exercise": {
+            "kind": "code",
+            "lab": {
+              "kind": "code",
+              "id": "features.asof.1",
+              "title": "Tạo last_30d_orders theo hai mốc",
+              "description": "Viết materialize(case). requests [user,as_of]. rows [user,event_time,available_time] (mỗi dòng một đơn). Chỉ đếm cùng user với as_of−30 <= event_time < as_of và available_time<=as_of. Trả user,as_of,last_30d_orders,last_order (event_time gần nhất hoặc null) theo request order. Dữ liệu đã có hôm nay vẫn có thể chưa biết ở mốc cũ.",
+              "language": "python",
+              "packages": "standard",
+              "starter": "# Viết lời giải ở đây.\n",
+              "fixtures": [
+                {
+                  "id": "case.0",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"requests\":[[\"a\",30],[\"a\",48],[\"b\",62]],\"rows\":[[\"a\",0,0],[\"a\",17,21],[\"a\",25,28],[\"a\",28,33],[\"b\",32,32],[\"b\",57,57]]}"
+                    }
+                  ],
+                  "tables": []
+                },
+                {
+                  "id": "case.1",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"requests\":[[\"x\",20],[\"y\",22]],\"rows\":[[\"x\",10,25],[\"x\",21,21],[\"y\",2,4]]}"
+                    }
+                  ],
+                  "tables": []
+                }
+              ],
+              "contract": {
+                "output": "result",
+                "functions": [
+                  "materialize"
+                ],
+                "vectorized": false
+              }
+            },
+            "expected": [
+              [
+                {
+                  "user": "a",
+                  "as_of": 30,
+                  "last_30d_orders": 3,
+                  "last_order": 25
+                },
+                {
+                  "user": "a",
+                  "as_of": 48,
+                  "last_30d_orders": 2,
+                  "last_order": 28
+                },
+                {
+                  "user": "b",
+                  "as_of": 62,
+                  "last_30d_orders": 2,
+                  "last_order": 57
+                }
+              ],
+              [
+                {
+                  "user": "x",
+                  "as_of": 20,
+                  "last_30d_orders": 0,
+                  "last_order": null
+                },
+                {
+                  "user": "y",
+                  "as_of": 22,
+                  "last_30d_orders": 1,
+                  "last_order": 2
+                }
+              ]
+            ],
+            "solution": "import json\nfrom pathlib import Path\n\ndef materialize(case):\n    features=[]\n    for user,t in case[\"requests\"]:\n        prior=[event for owner,event,available in case[\"rows\"]\n               if owner==user and t-30<=event<t and available<=t]\n        features.append({\"user\":user,\"as_of\":t,\"last_30d_orders\":len(prior),\"last_order\":max(prior) if prior else None})\n    return features\nresult=materialize(json.loads(Path(\"data.json\").read_text(encoding=\"utf8\")))\n",
+            "tolerance": 0.000001,
+            "feedback": "Đối chiếu đầu ra trên các bộ dữ liệu. Kiểm tên biến hoặc tệp, đơn vị và trường hợp biên."
+          }
+        }
+      ]
+    }
+  ],
+  "integrity": {
+    "sha256": "a2703f4773c4980ee7cfe01cbfe360c32aaec36b7842aaed6edbb76298896c26",
+    "sizeBytes": 12066
+  }
+}

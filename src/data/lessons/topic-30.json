@@ -1,0 +1,1204 @@
+{
+  "lesson": {
+    "schemaVersion": 1,
+    "id": "topic.30",
+    "topicId": 30,
+    "scope": "topic",
+    "status": "review",
+    "revision": 1,
+    "title": "Git",
+    "objectives": [
+      {
+        "id": "git.states",
+        "text": "Xác định phiên bản commit sẽ ghi từ trạng thái thực trong Git."
+      },
+      {
+        "id": "git.commands",
+        "text": "Chọn lệnh tạo repo, lấy lịch sử, tạm cất thay đổi và làm việc với remote."
+      },
+      {
+        "id": "git.risks",
+        "text": "Tách logic, loại dữ liệu nhạy cảm và đọc staged diff."
+      },
+      {
+        "id": "git.merge",
+        "text": "Chuẩn bị commit, hòa giải conflict và kiểm đường push."
+      }
+    ],
+    "sourceRefs": [
+      {
+        "section": "objective",
+        "itemIndex": 0
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 0
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 1
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 2
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 3
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 4
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 5
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 0
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 1
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 2
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 3
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 0
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 0
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 1
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 2
+      },
+      {
+        "section": "doneCriteria",
+        "itemIndex": 0
+      }
+    ],
+    "sources": [
+      "git.source1"
+    ],
+    "game": {
+      "type": "DECISION_SCENARIO",
+      "scenarioRef": "git.merge.0",
+      "objectiveMetricIds": [
+        "evidence"
+      ],
+      "allowMultipleSolutions": true
+    },
+    "challenges": [
+      {
+        "id": "git.states",
+        "pillar": "essence",
+        "required": true,
+        "prompt": "Đọc working tree, index và commit",
+        "variantSetId": "git.states.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "git.states.fixtures"
+        },
+        "hints": [
+          "Dòng vừa sửa nằm ở working tree.",
+          "Stage chụp phiên bản hiện tại.",
+          "git status cho biết trạng thái tệp."
+        ]
+      },
+      {
+        "id": "git.commands",
+        "pillar": "tooling",
+        "required": true,
+        "prompt": "Ghép lệnh Git với thao tác",
+        "variantSetId": "git.commands.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "git.commands.fixtures"
+        },
+        "hints": [
+          "Phân biệt tạo repo và sao chép repo.",
+          "Lịch sử khác diff.",
+          "Kiểm remote trước khi đồng bộ."
+        ]
+      },
+      {
+        "id": "git.risks",
+        "pillar": "pitfall",
+        "required": true,
+        "prompt": "Ngăn commit lẫn tệp ngoài phạm vi",
+        "variantSetId": "git.risks.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "git.risks.fixtures"
+        },
+        "hints": [
+          "Kiểm cả tệp chưa track.",
+          ".gitignore cần ghi trước khi add tệp mới.",
+          "Tách thay đổi theo mục đích."
+        ]
+      },
+      {
+        "id": "git.merge",
+        "pillar": "practice",
+        "required": true,
+        "prompt": "Lập và thực hiện quy trình hợp nhất",
+        "variantSetId": "git.merge.variants",
+        "validator": {
+          "id": "engine.artifact",
+          "version": 1,
+          "fixtureRef": "git.merge.fixtures"
+        },
+        "hints": [
+          "Chọn nhánh đích trước merge.",
+          "Giải quyết theo acceptance criteria.",
+          "Kiểm remote bằng lệnh đọc."
+        ]
+      }
+    ],
+    "coverage": [
+      {
+        "section": "objective",
+        "itemIndex": 0,
+        "competencyId": "git.states",
+        "challengeIds": [
+          "git.states",
+          "git.merge"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 0,
+        "competencyId": "git.states",
+        "challengeIds": [
+          "git.states"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 1,
+        "competencyId": "git.merge",
+        "challengeIds": [
+          "git.merge"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 2,
+        "competencyId": "git.commands",
+        "challengeIds": [
+          "git.commands",
+          "git.merge"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 3,
+        "competencyId": "git.risks",
+        "challengeIds": [
+          "git.risks"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 4,
+        "competencyId": "git.risks",
+        "challengeIds": [
+          "git.risks",
+          "git.merge"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 5,
+        "competencyId": "git.risks",
+        "challengeIds": [
+          "git.risks"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 0,
+        "competencyId": "git.states",
+        "challengeIds": [
+          "git.states",
+          "git.commands",
+          "git.merge"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 1,
+        "competencyId": "git.merge",
+        "challengeIds": [
+          "git.merge"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 2,
+        "competencyId": "git.commands",
+        "challengeIds": [
+          "git.commands",
+          "git.merge"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 3,
+        "competencyId": "git.commands",
+        "challengeIds": [
+          "git.commands"
+        ]
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 0,
+        "competencyId": "git.merge",
+        "challengeIds": [
+          "git.merge"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 0,
+        "competencyId": "git.risks",
+        "challengeIds": [
+          "git.risks"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 1,
+        "competencyId": "git.risks",
+        "challengeIds": [
+          "git.risks"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 2,
+        "competencyId": "git.risks",
+        "challengeIds": [
+          "git.risks"
+        ]
+      },
+      {
+        "section": "doneCriteria",
+        "itemIndex": 0,
+        "competencyId": "git.states",
+        "challengeIds": [
+          "git.states",
+          "git.merge"
+        ]
+      }
+    ],
+    "passPolicy": {
+      "requiredPillars": [
+        "essence",
+        "tooling",
+        "pitfall",
+        "practice"
+      ]
+    }
+  },
+  "labs": [
+    {
+      "kind": "decision",
+      "id": "git.merge.0",
+      "title": "Phiếu xử lý nhánh và conflict",
+      "description": "Nhánh feature/weekly-report và main sửa cùng một dòng. Cần giữ cả hai thay đổi hợp lệ. Mở gói thực hành trong thư mục labs/local/workflow-basics của repository để tái hiện trên máy.",
+      "stages": [
+        {
+          "id": "start",
+          "label": "Kiểm trạng thái",
+          "options": [
+            {
+              "id": "a",
+              "label": "git status --short && git diff",
+              "note": "Đọc file và thay đổi trước khi chọn phần cần lưu."
+            },
+            {
+              "id": "b",
+              "label": "git add . && git commit -m \"updates\"",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "switch",
+          "label": "Tạo nhánh",
+          "options": [
+            {
+              "id": "a",
+              "label": "git switch main",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "b",
+              "label": "git switch -c feature/weekly-report",
+              "note": "Tách phần tính năng trên một nhánh riêng."
+            }
+          ]
+        },
+        {
+          "id": "review",
+          "label": "Kiểm commit",
+          "options": [
+            {
+              "id": "a",
+              "label": "git add analysis.py && git diff --cached",
+              "note": "Chỉ stage tệp có chủ đích và đọc diff trong index."
+            },
+            {
+              "id": "b",
+              "label": "git add . && git diff",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "merge",
+          "label": "Hợp nhất",
+          "options": [
+            {
+              "id": "a",
+              "label": "git stash rồi git push ngay",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "b",
+              "label": "git switch main, rồi git merge feature/weekly-report",
+              "note": "Merge nhánh vào nhánh đích sau khi worktree sạch."
+            }
+          ]
+        },
+        {
+          "id": "resolution",
+          "label": "Giải quyết conflict",
+          "options": [
+            {
+              "id": "a",
+              "label": "Sửa marker theo yêu cầu, stage tệp, chạy test và commit",
+              "note": "Hai thay đổi hợp lệ phải còn trong tệp kết quả."
+            },
+            {
+              "id": "b",
+              "label": "Chọn all theirs và bỏ test",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "remote",
+          "label": "Đồng bộ",
+          "options": [
+            {
+              "id": "a",
+              "label": "push --force để bỏ qua khác biệt",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "b",
+              "label": "git remote -v, git pull --ff-only, xem log rồi git push",
+              "note": "Remote lab nằm trên máy. Kiểm chiều đồng bộ và chỉ push kết quả đã test."
+            }
+          ]
+        }
+      ],
+      "exportTitle": "Nhật ký hợp nhất Git"
+    },
+    {
+      "kind": "decision",
+      "id": "git.merge.1",
+      "title": "Phiếu xử lý nhánh và conflict",
+      "description": "Nhánh feature/churn-rules và main sửa cùng một dòng. Cần giữ cả hai thay đổi hợp lệ. Mở gói thực hành trong thư mục labs/local/workflow-basics của repository để tái hiện trên máy.",
+      "stages": [
+        {
+          "id": "start",
+          "label": "Kiểm trạng thái",
+          "options": [
+            {
+              "id": "b",
+              "label": "git status --short && git diff",
+              "note": "Đọc file và thay đổi trước khi chọn phần cần lưu."
+            },
+            {
+              "id": "a",
+              "label": "git add . && git commit -m \"updates\"",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "switch",
+          "label": "Tạo nhánh",
+          "options": [
+            {
+              "id": "b",
+              "label": "git switch main",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "a",
+              "label": "git switch -c feature/churn-rules",
+              "note": "Tách phần tính năng trên một nhánh riêng."
+            }
+          ]
+        },
+        {
+          "id": "review",
+          "label": "Kiểm commit",
+          "options": [
+            {
+              "id": "b",
+              "label": "git add analysis.py && git diff --cached",
+              "note": "Chỉ stage tệp có chủ đích và đọc diff trong index."
+            },
+            {
+              "id": "a",
+              "label": "git add . && git diff",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "merge",
+          "label": "Hợp nhất",
+          "options": [
+            {
+              "id": "b",
+              "label": "git stash rồi git push ngay",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "a",
+              "label": "git switch main, rồi git merge feature/churn-rules",
+              "note": "Merge nhánh vào nhánh đích sau khi worktree sạch."
+            }
+          ]
+        },
+        {
+          "id": "resolution",
+          "label": "Giải quyết conflict",
+          "options": [
+            {
+              "id": "b",
+              "label": "Sửa marker theo yêu cầu, stage tệp, chạy test và commit",
+              "note": "Hai thay đổi hợp lệ phải còn trong tệp kết quả."
+            },
+            {
+              "id": "a",
+              "label": "Chọn all theirs và bỏ test",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "remote",
+          "label": "Đồng bộ",
+          "options": [
+            {
+              "id": "b",
+              "label": "push --force để bỏ qua khác biệt",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "a",
+              "label": "git remote -v, git pull --ff-only, xem log rồi git push",
+              "note": "Remote lab nằm trên máy. Kiểm chiều đồng bộ và chỉ push kết quả đã test."
+            }
+          ]
+        }
+      ],
+      "exportTitle": "Nhật ký hợp nhất Git"
+    }
+  ],
+  "guide": {
+    "intro": "Theo dõi một thay đổi từ working tree đến staging, commit, nhánh và remote. Arena lập nhật ký hợp nhất. Gói cùng repository tạo hai bản chỉnh thật để bạn xử lý conflict.",
+    "next": "Lập nhật ký hợp nhất trong Arena, rồi áp dụng từng bước trên repository thực hành.",
+    "methods": [
+      {
+        "label": "Ba nơi có thể chứa một phiên bản",
+        "description": "Working tree là tệp đang sửa. Index giữ phiên bản dự định commit. HEAD trỏ commit hiện hành. git diff xem thay đổi chưa stage, git diff --cached xem phần sắp commit."
+      },
+      {
+        "label": "Hai nhánh sửa cùng một dòng",
+        "description": "Merge cần bạn chọn nội dung giữ lại khi Git gặp cạnh tranh trên cùng vùng. Sau khi bỏ marker, chạy test rồi stage tệp đã xử lý."
+      },
+      {
+        "label": "Remote và thay đổi tạm",
+        "description": "git pull mang commit từ remote về và tích hợp. git push gửi commit. git stash lưu việc đang dở để tạm đổi ngữ cảnh. .gitignore áp dụng với tệp chưa được track."
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "git.source1",
+      "publisher": "Git",
+      "title": "Git user manual",
+      "url": "https://git-scm.com/docs/user-manual",
+      "purpose": "Tra luồng thay đổi, nhánh và hợp nhất.",
+      "versionScope": "Tài liệu tham chiếu",
+      "retrievedOn": "2026-11-26",
+      "topicIds": [
+        30
+      ],
+      "licenseStatus": "reference_link_only_no_copied_assets",
+      "attribution": "Git",
+      "notes": "Đọc sâu tùy chọn."
+    }
+  ],
+  "variantSets": [
+    {
+      "id": "git.states.variants",
+      "fixtureRef": "git.states.fixtures",
+      "variants": [
+        {
+          "id": "git.states.a",
+          "context": "Stage analysis.py rồi sửa tệp thêm lần nữa.",
+          "solution": "Commit lấy nội dung index. Một lần sửa sau stage vẫn ở working tree.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "commit",
+              "label": "Commit kế tiếp lấy phiên bản nào?",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "analysis.py vào lúc stage"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Mọi dòng vừa sửa"
+                }
+              ],
+              "feedback": "Commit tạo snapshot từ index."
+            },
+            {
+              "kind": "choice",
+              "id": "view",
+              "label": "Đọc phần chuẩn bị commit",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "git log"
+                },
+                {
+                  "id": "correct",
+                  "label": "git diff --cached"
+                }
+              ],
+              "feedback": "Diff staged đối chiếu index với HEAD."
+            }
+          ]
+        },
+        {
+          "id": "git.states.b",
+          "context": "README đổi trong working tree nhưng chưa chạy add.",
+          "solution": "Commit lấy nội dung index. Một lần sửa sau stage vẫn ở working tree.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "commit",
+              "label": "Commit kế tiếp lấy phiên bản nào?",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "README mới nhất"
+                },
+                {
+                  "id": "correct",
+                  "label": "README vẫn như HEAD"
+                }
+              ],
+              "feedback": "Commit tạo snapshot từ index."
+            },
+            {
+              "kind": "choice",
+              "id": "view",
+              "label": "Đọc phần chuẩn bị commit",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "git diff --cached"
+                },
+                {
+                  "id": "wrong",
+                  "label": "git log"
+                }
+              ],
+              "feedback": "Diff staged đối chiếu index với HEAD."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "git.commands.variants",
+      "fixtureRef": "git.commands.fixtures",
+      "variants": [
+        {
+          "id": "git.commands.a",
+          "context": "Một người khởi tạo repo và đồng đội cần lấy bản sao.",
+          "solution": "init tạo repo rỗng. clone sao chép lịch sử. stash có thể cất chỉnh sửa đang dở. remote -v kiểm nơi trao đổi dữ liệu.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "open",
+              "label": "Tạo một repo mới trên máy",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "git init"
+                },
+                {
+                  "id": "wrong",
+                  "label": "git clone"
+                }
+              ],
+              "feedback": "clone cần repo đích sẵn có."
+            },
+            {
+              "kind": "choice",
+              "id": "copy",
+              "label": "Lấy cả repository của đồng đội",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "git init"
+                },
+                {
+                  "id": "correct",
+                  "label": "git clone"
+                }
+              ],
+              "feedback": "clone lấy commit và đặt remote."
+            },
+            {
+              "kind": "choice",
+              "id": "history",
+              "label": "Xem lịch sử gọn",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "git log --oneline"
+                },
+                {
+                  "id": "wrong",
+                  "label": "git diff --cached"
+                }
+              ],
+              "feedback": "log đọc commit."
+            },
+            {
+              "kind": "choice",
+              "id": "stash",
+              "label": "Cất thay đổi ở tệp đã track",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "git push"
+                },
+                {
+                  "id": "correct",
+                  "label": "git stash push"
+                }
+              ],
+              "feedback": "stash giữ thay đổi local tạm thời."
+            }
+          ]
+        },
+        {
+          "id": "git.commands.b",
+          "context": "Đổi nhánh công việc khi file tracked còn chỉnh sửa.",
+          "solution": "init tạo repo rỗng. clone sao chép lịch sử. stash có thể cất chỉnh sửa đang dở. remote -v kiểm nơi trao đổi dữ liệu.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "open",
+              "label": "Tạo một repo mới trên máy",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "git clone"
+                },
+                {
+                  "id": "correct",
+                  "label": "git init"
+                }
+              ],
+              "feedback": "clone cần repo đích sẵn có."
+            },
+            {
+              "kind": "choice",
+              "id": "copy",
+              "label": "Lấy cả repository của đồng đội",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "git clone"
+                },
+                {
+                  "id": "wrong",
+                  "label": "git init"
+                }
+              ],
+              "feedback": "clone lấy commit và đặt remote."
+            },
+            {
+              "kind": "choice",
+              "id": "history",
+              "label": "Xem lịch sử gọn",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "git diff --cached"
+                },
+                {
+                  "id": "correct",
+                  "label": "git log --oneline"
+                }
+              ],
+              "feedback": "log đọc commit."
+            },
+            {
+              "kind": "choice",
+              "id": "stash",
+              "label": "Cất thay đổi ở tệp đã track",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "git stash push"
+                },
+                {
+                  "id": "wrong",
+                  "label": "git push"
+                }
+              ],
+              "feedback": "stash giữ thay đổi local tạm thời."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "git.risks.variants",
+      "fixtureRef": "git.risks.fixtures",
+      "variants": [
+        {
+          "id": "git.risks.a",
+          "context": "Một file dữ liệu lớn xuất hiện cạnh bản vá logic.",
+          "solution": "Stage tệp bản vá cụ thể. Bỏ qua dữ liệu và cấu hình chưa track bằng .gitignore. Kiểm staged diff trước commit.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "stage",
+              "label": "Chọn vùng commit",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Stage tệp cần thiết và đọc staged diff"
+                },
+                {
+                  "id": "wrong",
+                  "label": "git add . rồi commit ngay"
+                }
+              ],
+              "feedback": "Commit nhỏ dễ kiểm, dễ hoàn tác."
+            },
+            {
+              "kind": "choice",
+              "id": "ignore",
+              "label": "Giữ dữ liệu và token giả ngoài Git",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Đặt chúng vào thư mục data đã track"
+                },
+                {
+                  "id": "correct",
+                  "label": "Đưa mẫu tệp local chưa track vào .gitignore"
+                }
+              ],
+              "feedback": "Tên thư mục tự nó không tạo quy tắc ignore."
+            }
+          ]
+        },
+        {
+          "id": "git.risks.b",
+          "context": "Cùng lúc sửa format, logic và có tệp cấu hình cá nhân.",
+          "solution": "Stage tệp bản vá cụ thể. Bỏ qua dữ liệu và cấu hình chưa track bằng .gitignore. Kiểm staged diff trước commit.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "stage",
+              "label": "Chọn vùng commit",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "git add . rồi commit ngay"
+                },
+                {
+                  "id": "correct",
+                  "label": "Stage tệp cần thiết và đọc staged diff"
+                }
+              ],
+              "feedback": "Commit nhỏ dễ kiểm, dễ hoàn tác."
+            },
+            {
+              "kind": "choice",
+              "id": "ignore",
+              "label": "Giữ dữ liệu và token giả ngoài Git",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Đưa mẫu tệp local chưa track vào .gitignore"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Đặt chúng vào thư mục data đã track"
+                }
+              ],
+              "feedback": "Tên thư mục tự nó không tạo quy tắc ignore."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "git.merge.variants",
+      "fixtureRef": "git.merge.fixtures",
+      "variants": [
+        {
+          "id": "git.merge.a",
+          "context": "Hai nhánh thay đổi cutoff của báo cáo tuần.",
+          "solution": "Mở đầu bằng việc đọc diff. Giữ cả hai điều kiện của nhánh khi xử lý conflict. Chạy test trước push.",
+          "fields": [],
+          "exercise": {
+            "kind": "decision",
+            "lab": {
+              "kind": "decision",
+              "id": "git.merge.0",
+              "title": "Phiếu xử lý nhánh và conflict",
+              "description": "Nhánh feature/weekly-report và main sửa cùng một dòng. Cần giữ cả hai thay đổi hợp lệ. Mở gói thực hành trong thư mục labs/local/workflow-basics của repository để tái hiện trên máy.",
+              "stages": [
+                {
+                  "id": "start",
+                  "label": "Kiểm trạng thái",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "git status --short && git diff",
+                      "note": "Đọc file và thay đổi trước khi chọn phần cần lưu."
+                    },
+                    {
+                      "id": "b",
+                      "label": "git add . && git commit -m \"updates\"",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    }
+                  ]
+                },
+                {
+                  "id": "switch",
+                  "label": "Tạo nhánh",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "git switch main",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    },
+                    {
+                      "id": "b",
+                      "label": "git switch -c feature/weekly-report",
+                      "note": "Tách phần tính năng trên một nhánh riêng."
+                    }
+                  ]
+                },
+                {
+                  "id": "review",
+                  "label": "Kiểm commit",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "git add analysis.py && git diff --cached",
+                      "note": "Chỉ stage tệp có chủ đích và đọc diff trong index."
+                    },
+                    {
+                      "id": "b",
+                      "label": "git add . && git diff",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    }
+                  ]
+                },
+                {
+                  "id": "merge",
+                  "label": "Hợp nhất",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "git stash rồi git push ngay",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    },
+                    {
+                      "id": "b",
+                      "label": "git switch main, rồi git merge feature/weekly-report",
+                      "note": "Merge nhánh vào nhánh đích sau khi worktree sạch."
+                    }
+                  ]
+                },
+                {
+                  "id": "resolution",
+                  "label": "Giải quyết conflict",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "Sửa marker theo yêu cầu, stage tệp, chạy test và commit",
+                      "note": "Hai thay đổi hợp lệ phải còn trong tệp kết quả."
+                    },
+                    {
+                      "id": "b",
+                      "label": "Chọn all theirs và bỏ test",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    }
+                  ]
+                },
+                {
+                  "id": "remote",
+                  "label": "Đồng bộ",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "push --force để bỏ qua khác biệt",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    },
+                    {
+                      "id": "b",
+                      "label": "git remote -v, git pull --ff-only, xem log rồi git push",
+                      "note": "Remote lab nằm trên máy. Kiểm chiều đồng bộ và chỉ push kết quả đã test."
+                    }
+                  ]
+                }
+              ],
+              "exportTitle": "Nhật ký hợp nhất Git"
+            },
+            "accepted": {
+              "start": [
+                "a"
+              ],
+              "switch": [
+                "b"
+              ],
+              "review": [
+                "a"
+              ],
+              "merge": [
+                "b"
+              ],
+              "resolution": [
+                "a"
+              ],
+              "remote": [
+                "b"
+              ]
+            },
+            "solution": {
+              "kind": "decision",
+              "choices": {
+                "start": "a",
+                "switch": "b",
+                "review": "a",
+                "merge": "b",
+                "resolution": "a",
+                "remote": "b"
+              }
+            },
+            "feedback": "So sánh từng lựa chọn với câu hỏi, bảng số liệu và điều kiện của tình huống."
+          }
+        },
+        {
+          "id": "git.merge.b",
+          "context": "Hai nhánh thay đổi cutoff của báo cáo churn.",
+          "solution": "Mở đầu bằng việc đọc diff. Giữ cả hai điều kiện của nhánh khi xử lý conflict. Chạy test trước push.",
+          "fields": [],
+          "exercise": {
+            "kind": "decision",
+            "lab": {
+              "kind": "decision",
+              "id": "git.merge.1",
+              "title": "Phiếu xử lý nhánh và conflict",
+              "description": "Nhánh feature/churn-rules và main sửa cùng một dòng. Cần giữ cả hai thay đổi hợp lệ. Mở gói thực hành trong thư mục labs/local/workflow-basics của repository để tái hiện trên máy.",
+              "stages": [
+                {
+                  "id": "start",
+                  "label": "Kiểm trạng thái",
+                  "options": [
+                    {
+                      "id": "b",
+                      "label": "git status --short && git diff",
+                      "note": "Đọc file và thay đổi trước khi chọn phần cần lưu."
+                    },
+                    {
+                      "id": "a",
+                      "label": "git add . && git commit -m \"updates\"",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    }
+                  ]
+                },
+                {
+                  "id": "switch",
+                  "label": "Tạo nhánh",
+                  "options": [
+                    {
+                      "id": "b",
+                      "label": "git switch main",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    },
+                    {
+                      "id": "a",
+                      "label": "git switch -c feature/churn-rules",
+                      "note": "Tách phần tính năng trên một nhánh riêng."
+                    }
+                  ]
+                },
+                {
+                  "id": "review",
+                  "label": "Kiểm commit",
+                  "options": [
+                    {
+                      "id": "b",
+                      "label": "git add analysis.py && git diff --cached",
+                      "note": "Chỉ stage tệp có chủ đích và đọc diff trong index."
+                    },
+                    {
+                      "id": "a",
+                      "label": "git add . && git diff",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    }
+                  ]
+                },
+                {
+                  "id": "merge",
+                  "label": "Hợp nhất",
+                  "options": [
+                    {
+                      "id": "b",
+                      "label": "git stash rồi git push ngay",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    },
+                    {
+                      "id": "a",
+                      "label": "git switch main, rồi git merge feature/churn-rules",
+                      "note": "Merge nhánh vào nhánh đích sau khi worktree sạch."
+                    }
+                  ]
+                },
+                {
+                  "id": "resolution",
+                  "label": "Giải quyết conflict",
+                  "options": [
+                    {
+                      "id": "b",
+                      "label": "Sửa marker theo yêu cầu, stage tệp, chạy test và commit",
+                      "note": "Hai thay đổi hợp lệ phải còn trong tệp kết quả."
+                    },
+                    {
+                      "id": "a",
+                      "label": "Chọn all theirs và bỏ test",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    }
+                  ]
+                },
+                {
+                  "id": "remote",
+                  "label": "Đồng bộ",
+                  "options": [
+                    {
+                      "id": "b",
+                      "label": "push --force để bỏ qua khác biệt",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    },
+                    {
+                      "id": "a",
+                      "label": "git remote -v, git pull --ff-only, xem log rồi git push",
+                      "note": "Remote lab nằm trên máy. Kiểm chiều đồng bộ và chỉ push kết quả đã test."
+                    }
+                  ]
+                }
+              ],
+              "exportTitle": "Nhật ký hợp nhất Git"
+            },
+            "accepted": {
+              "start": [
+                "b"
+              ],
+              "switch": [
+                "a"
+              ],
+              "review": [
+                "b"
+              ],
+              "merge": [
+                "a"
+              ],
+              "resolution": [
+                "b"
+              ],
+              "remote": [
+                "a"
+              ]
+            },
+            "solution": {
+              "kind": "decision",
+              "choices": {
+                "start": "b",
+                "switch": "a",
+                "review": "b",
+                "merge": "a",
+                "resolution": "b",
+                "remote": "a"
+              }
+            },
+            "feedback": "So sánh từng lựa chọn với câu hỏi, bảng số liệu và điều kiện của tình huống."
+          }
+        }
+      ]
+    }
+  ],
+  "integrity": {
+    "sha256": "eb18802477ee96b99b0e15efdd6cd1419f4644e50206760ccf73d5a35ea6a292",
+    "sizeBytes": 16666
+  }
+}

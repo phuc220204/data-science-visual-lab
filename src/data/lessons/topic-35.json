@@ -1,0 +1,931 @@
+{
+  "lesson": {
+    "schemaVersion": 1,
+    "id": "topic.35",
+    "topicId": 35,
+    "scope": "topic",
+    "status": "review",
+    "revision": 1,
+    "title": "Save/Load Model",
+    "objectives": [
+      {
+        "id": "artifact.contract",
+        "text": "Nhận diện trạng thái train và metadata cần cho input thô."
+      },
+      {
+        "id": "artifact.tools",
+        "text": "Phân biệt joblib, pickle và đường chuyển sang ONNX."
+      },
+      {
+        "id": "artifact.audit",
+        "text": "Chặn artifact chưa xác thực, thiếu preprocess và lệch phiên bản."
+      },
+      {
+        "id": "artifact.restore",
+        "text": "Đọc một Pipeline đã lưu bằng đường restore độc lập và đối chiếu metadata."
+      }
+    ],
+    "sourceRefs": [
+      {
+        "section": "objective",
+        "itemIndex": 0
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 0
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 1
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 2
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 3
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 4
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 5
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 0
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 1
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 2
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 0
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 0
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 1
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 2
+      },
+      {
+        "section": "doneCriteria",
+        "itemIndex": 0
+      }
+    ],
+    "sources": [
+      "artifact.source1"
+    ],
+    "game": {
+      "type": "CODE_REFACTOR_LAB",
+      "language": "python",
+      "mode": "runtime",
+      "starterRef": "artifact.restore.0",
+      "allowedCommandIds": [
+        "run",
+        "submit"
+      ]
+    },
+    "challenges": [
+      {
+        "id": "artifact.contract",
+        "pillar": "essence",
+        "required": true,
+        "prompt": "Xác định thành phần phải lưu",
+        "variantSetId": "artifact.contract.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "artifact.contract.fixtures"
+        },
+        "hints": [
+          "Nhớ bước xử lý trước fit.",
+          "Một cùng tên cột có thể đổi kiểu.",
+          "Category lạ cần chính sách rõ."
+        ]
+      },
+      {
+        "id": "artifact.tools",
+        "pillar": "tooling",
+        "required": true,
+        "prompt": "Chọn cơ chế lưu theo môi trường chạy",
+        "variantSetId": "artifact.tools.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "artifact.tools.fixtures"
+        },
+        "hints": [
+          "Kiểm runtime đích.",
+          "Xem tính tương thích của converter.",
+          "Đọc cặp dump và load."
+        ]
+      },
+      {
+        "id": "artifact.audit",
+        "pillar": "pitfall",
+        "required": true,
+        "prompt": "Phát hiện lỗi sau khi chuyển giao mô hình",
+        "variantSetId": "artifact.audit.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "artifact.audit.fixtures"
+        },
+        "hints": [
+          "So raw input trước và sau nạp.",
+          "Kiểm nguồn trước load.",
+          "Đọc metadata trước mở artifact."
+        ]
+      },
+      {
+        "id": "artifact.restore",
+        "pillar": "practice",
+        "required": true,
+        "prompt": "Lưu, nạp và kiểm dự đoán trên input thô",
+        "variantSetId": "artifact.restore.variants",
+        "validator": {
+          "id": "runtime.code",
+          "version": 1,
+          "fixtureRef": "artifact.restore.fixtures"
+        },
+        "hints": [
+          "Đặt encoder và scaler trong ColumnTransformer.",
+          "Lưu trước, đọc lại bằng joblib.",
+          "Chuyển dự đoán thành list."
+        ]
+      }
+    ],
+    "coverage": [
+      {
+        "section": "objective",
+        "itemIndex": 0,
+        "competencyId": "artifact.restore",
+        "challengeIds": [
+          "artifact.restore",
+          "artifact.contract"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 0,
+        "competencyId": "artifact.contract",
+        "challengeIds": [
+          "artifact.contract",
+          "artifact.restore"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 1,
+        "competencyId": "artifact.tools",
+        "challengeIds": [
+          "artifact.tools"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 2,
+        "competencyId": "artifact.audit",
+        "challengeIds": [
+          "artifact.audit",
+          "artifact.restore"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 3,
+        "competencyId": "artifact.tools",
+        "challengeIds": [
+          "artifact.tools"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 4,
+        "competencyId": "artifact.contract",
+        "challengeIds": [
+          "artifact.contract",
+          "artifact.restore"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 5,
+        "competencyId": "artifact.audit",
+        "challengeIds": [
+          "artifact.audit"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 0,
+        "competencyId": "artifact.tools",
+        "challengeIds": [
+          "artifact.tools",
+          "artifact.restore"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 1,
+        "competencyId": "artifact.tools",
+        "challengeIds": [
+          "artifact.tools"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 2,
+        "competencyId": "artifact.tools",
+        "challengeIds": [
+          "artifact.tools"
+        ]
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 0,
+        "competencyId": "artifact.restore",
+        "challengeIds": [
+          "artifact.restore"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 0,
+        "competencyId": "artifact.contract",
+        "challengeIds": [
+          "artifact.contract",
+          "artifact.restore"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 1,
+        "competencyId": "artifact.audit",
+        "challengeIds": [
+          "artifact.audit"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 2,
+        "competencyId": "artifact.audit",
+        "challengeIds": [
+          "artifact.audit",
+          "artifact.restore"
+        ]
+      },
+      {
+        "section": "doneCriteria",
+        "itemIndex": 0,
+        "competencyId": "artifact.restore",
+        "challengeIds": [
+          "artifact.restore",
+          "artifact.contract"
+        ]
+      }
+    ],
+    "passPolicy": {
+      "requiredPillars": [
+        "essence",
+        "tooling",
+        "pitfall",
+        "practice"
+      ]
+    }
+  },
+  "labs": [
+    {
+      "kind": "code",
+      "id": "artifact.restore.0",
+      "title": "Lưu và khôi phục toàn bộ Pipeline",
+      "description": "Đọc data.json. Ghép colors và weight thành hàng [category, weight]. Fit ColumnTransformer gồm OneHotEncoder(handle_unknown=\"ignore\") cho cột 0, StandardScaler cho cột 1 và LogisticRegression(random_state=0). Tạo hai hàm train_artifact(case) và restore(raw_rows). Dùng joblib lưu pipeline.joblib. Tạo metadata.json có features [\"category\",\"weight\"], types [\"str\",\"number\"], sklearn (phiên bản đang chạy), schema 1. restore kiểm schema và phiên bản rồi nạp lại artifact. Gán result với before, after (list nhãn infer trước và sau load) và metadata. Trên máy, gói local tách hai process.",
+      "language": "python",
+      "packages": "sklearn",
+      "starter": "# Viết lời giải ở đây.\n",
+      "fixtures": [
+        {
+          "id": "case.0",
+          "files": [
+            {
+              "name": "data.json",
+              "text": "{\"colors\":[\"blue\",\"red\",\"blue\",\"red\",\"green\",\"blue\"],\"weight\":[1,4,2,5,3,6],\"y\":[0,1,0,1,0,1],\"infer\":[[\"orange\",4],[\"red\",2]]}"
+            }
+          ],
+          "tables": []
+        },
+        {
+          "id": "case.1",
+          "files": [
+            {
+              "name": "data.json",
+              "text": "{\"colors\":[\"small\",\"big\",\"small\",\"big\",\"mid\",\"mid\"],\"weight\":[0,7,1,6,3,2],\"y\":[0,1,0,1,1,0],\"infer\":[[\"new\",3],[\"small\",9]]}"
+            }
+          ],
+          "tables": []
+        }
+      ],
+      "contract": {
+        "output": "result",
+        "functions": [
+          "train_artifact",
+          "restore"
+        ],
+        "vectorized": false
+      }
+    },
+    {
+      "kind": "code",
+      "id": "artifact.restore.1",
+      "title": "Lưu và khôi phục toàn bộ Pipeline",
+      "description": "Đọc data.json. Ghép colors và weight thành hàng [category, weight]. Fit ColumnTransformer gồm OneHotEncoder(handle_unknown=\"ignore\") cho cột 0, StandardScaler cho cột 1 và LogisticRegression(random_state=0). Tạo hai hàm train_artifact(case) và restore(raw_rows). Dùng joblib lưu pipeline.joblib. Tạo metadata.json có features [\"category\",\"weight\"], types [\"str\",\"number\"], sklearn (phiên bản đang chạy), schema 1. restore kiểm schema và phiên bản rồi nạp lại artifact. Gán result với before, after (list nhãn infer trước và sau load) và metadata. Trên máy, gói local tách hai process.",
+      "language": "python",
+      "packages": "sklearn",
+      "starter": "# Viết lời giải ở đây.\n",
+      "fixtures": [
+        {
+          "id": "case.0",
+          "files": [
+            {
+              "name": "data.json",
+              "text": "{\"colors\":[\"sea\",\"dry\",\"wet\",\"dry\",\"wet\",\"sea\"],\"weight\":[2,6,3,5,4,1],\"y\":[0,1,0,1,1,0],\"infer\":[[\"snow\",5],[\"wet\",2]]}"
+            }
+          ],
+          "tables": []
+        },
+        {
+          "id": "case.1",
+          "files": [
+            {
+              "name": "data.json",
+              "text": "{\"colors\":[\"small\",\"big\",\"small\",\"big\",\"mid\",\"mid\"],\"weight\":[0,7,1,6,3,2],\"y\":[0,1,0,1,1,0],\"infer\":[[\"new\",3],[\"small\",9]]}"
+            }
+          ],
+          "tables": []
+        }
+      ],
+      "contract": {
+        "output": "result",
+        "functions": [
+          "train_artifact",
+          "restore"
+        ],
+        "vectorized": false
+      }
+    }
+  ],
+  "guide": {
+    "intro": "Một dự đoán bắt đầu với input thô. Lưu cả preprocess và estimator để lần nạp lại dùng đúng giá trị đã học. Lab cho thử category lạ và đối chiếu dự đoán sau khi nạp.",
+    "next": "Chạy thử hai bước lưu và nạp, rồi làm lại với fixture mới và tái hiện bằng hai process local.",
+    "methods": [
+      {
+        "label": "Pipeline và hợp đồng đầu vào",
+        "description": "Encoder lưu categories, scaler lưu thống kê train và estimator lưu tham số. Tệp metadata ghi tên, thứ tự, kiểu cột và phiên bản để bên gọi kiểm hợp đồng trước predict."
+      },
+      {
+        "label": "Lựa chọn định dạng",
+        "description": "joblib tiện cho đối tượng Python có mảng NumPy. pickle là module chuẩn của Python. ONNX biểu diễn tính toán để một runtime khác phục vụ suy luận khi các phép biến đổi được hỗ trợ."
+      },
+      {
+        "label": "Tin cậy và tương thích",
+        "description": "Artifact dựa trên pickle có thể thực thi mã lúc nạp. Chỉ nạp artifact từ quy trình tin cậy. Giữ phiên bản thư viện và xác minh dự đoán bằng fixture có input thô."
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "artifact.source1",
+      "publisher": "scikit-learn",
+      "title": "Model persistence",
+      "url": "https://scikit-learn.org/stable/model_persistence.html",
+      "purpose": "Đối chiếu độ tương thích và mức tin cậy của artifact.",
+      "versionScope": "Tài liệu tham chiếu",
+      "retrievedOn": "2026-11-26",
+      "topicIds": [
+        35
+      ],
+      "licenseStatus": "reference_link_only_no_copied_assets",
+      "attribution": "scikit-learn",
+      "notes": "Đọc sâu tùy chọn."
+    }
+  ],
+  "variantSets": [
+    {
+      "id": "artifact.contract.variants",
+      "fixtureRef": "artifact.contract.fixtures",
+      "variants": [
+        {
+          "id": "artifact.contract.a",
+          "context": "Dịch vụ nhận một category chưa thấy và một cột số.",
+          "solution": "Lưu transform đã fit và estimator chung. Ghi schema và phiên bản. Kiểm đầu ra với category lạ.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "components",
+              "label": "Chọn nội dung artifact",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Encoder và scaler đã fit cùng estimator"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Chỉ estimator"
+                }
+              ],
+              "feedback": "Predict cần đúng không gian đặc trưng đã học."
+            },
+            {
+              "kind": "choice",
+              "id": "meta",
+              "label": "Metadata nào giúp kiểm input?",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Tên tệp duy nhất"
+                },
+                {
+                  "id": "correct",
+                  "label": "Tên, thứ tự, kiểu cột và phiên bản"
+                }
+              ],
+              "feedback": "Hợp đồng dữ liệu cần đủ thông tin để phát hiện input sai."
+            }
+          ]
+        },
+        {
+          "id": "artifact.contract.b",
+          "context": "Worker mới khởi động và chỉ nhận được JSON gốc.",
+          "solution": "Lưu transform đã fit và estimator chung. Ghi schema và phiên bản. Kiểm đầu ra với category lạ.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "components",
+              "label": "Chọn nội dung artifact",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Chỉ estimator"
+                },
+                {
+                  "id": "correct",
+                  "label": "Encoder và scaler đã fit cùng estimator"
+                }
+              ],
+              "feedback": "Predict cần đúng không gian đặc trưng đã học."
+            },
+            {
+              "kind": "choice",
+              "id": "meta",
+              "label": "Metadata nào giúp kiểm input?",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Tên, thứ tự, kiểu cột và phiên bản"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Tên tệp duy nhất"
+                }
+              ],
+              "feedback": "Hợp đồng dữ liệu cần đủ thông tin để phát hiện input sai."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "artifact.tools.variants",
+      "fixtureRef": "artifact.tools.fixtures",
+      "variants": [
+        {
+          "id": "artifact.tools.a",
+          "context": "Khôi phục một Pipeline cùng venv.",
+          "solution": "joblib.dump/load thao tác artifact Python đã xác thực. pickle có cặp lệnh tương ứng. ONNX cần kiểm hỗ trợ và tính tương đương.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "joblib",
+              "label": "Lưu và nạp Pipeline đang học",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "joblib.dump() và joblib.load()"
+                },
+                {
+                  "id": "wrong",
+                  "label": "fit_transform() và transform()"
+                }
+              ],
+              "feedback": "Hai lệnh joblib lưu rồi nạp."
+            },
+            {
+              "kind": "choice",
+              "id": "pickle",
+              "label": "API chuẩn Python dùng chế độ byte",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "json.load(file) cho mọi Pipeline"
+                },
+                {
+                  "id": "correct",
+                  "label": "pickle.dump(obj, file) và pickle.load(file)"
+                }
+              ],
+              "feedback": "Pickle dùng luồng byte, Pipeline không phải object JSON mặc định."
+            },
+            {
+              "kind": "choice",
+              "id": "portable",
+              "label": "Mục tiêu phục vụ trên runtime tương thích ngoài Python",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Chuyển sang ONNX và kiểm dự đoán tương đương"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Đổi đuôi .joblib thành .onnx"
+                }
+              ],
+              "feedback": "ONNX cần chuyển đổi thật các toán tử."
+            }
+          ]
+        },
+        {
+          "id": "artifact.tools.b",
+          "context": "Triển khai inference trên runtime non-Python đã kiểm operator.",
+          "solution": "joblib.dump/load thao tác artifact Python đã xác thực. pickle có cặp lệnh tương ứng. ONNX cần kiểm hỗ trợ và tính tương đương.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "joblib",
+              "label": "Lưu và nạp Pipeline đang học",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "fit_transform() và transform()"
+                },
+                {
+                  "id": "correct",
+                  "label": "joblib.dump() và joblib.load()"
+                }
+              ],
+              "feedback": "Hai lệnh joblib lưu rồi nạp."
+            },
+            {
+              "kind": "choice",
+              "id": "pickle",
+              "label": "API chuẩn Python dùng chế độ byte",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "pickle.dump(obj, file) và pickle.load(file)"
+                },
+                {
+                  "id": "wrong",
+                  "label": "json.load(file) cho mọi Pipeline"
+                }
+              ],
+              "feedback": "Pickle dùng luồng byte, Pipeline không phải object JSON mặc định."
+            },
+            {
+              "kind": "choice",
+              "id": "portable",
+              "label": "Mục tiêu phục vụ trên runtime tương thích ngoài Python",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Đổi đuôi .joblib thành .onnx"
+                },
+                {
+                  "id": "correct",
+                  "label": "Chuyển sang ONNX và kiểm dự đoán tương đương"
+                }
+              ],
+              "feedback": "ONNX cần chuyển đổi thật các toán tử."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "artifact.audit.variants",
+      "fixtureRef": "artifact.audit.fixtures",
+      "variants": [
+        {
+          "id": "artifact.audit.a",
+          "context": "Pipeline nhận thứ tự cột khác lúc train.",
+          "solution": "Khóa schema và phiên bản, nạp từ nguồn tin cậy, chạy fixture dự đoán để xác nhận.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "trusted",
+              "label": "Nguồn artifact chưa được xác thực",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Dừng và xác minh nguồn qua quy trình phát hành"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Nạp thử để biết đối tượng bên trong"
+                }
+              ],
+              "feedback": "Chỉ việc load có thể chạy mã."
+            },
+            {
+              "kind": "choice",
+              "id": "version",
+              "label": "Phiên bản sklearn thay đổi",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Bỏ qua nếu tệp vẫn đọc được"
+                },
+                {
+                  "id": "correct",
+                  "label": "Dựng phiên bản đã ghi hoặc train lại và xác minh"
+                }
+              ],
+              "feedback": "Khả năng đọc tệp chưa bảo đảm tương thích predict."
+            }
+          ]
+        },
+        {
+          "id": "artifact.audit.b",
+          "context": "Một team tải được tệp joblib không có provenance.",
+          "solution": "Khóa schema và phiên bản, nạp từ nguồn tin cậy, chạy fixture dự đoán để xác nhận.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "trusted",
+              "label": "Nguồn artifact chưa được xác thực",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Nạp thử để biết đối tượng bên trong"
+                },
+                {
+                  "id": "correct",
+                  "label": "Dừng và xác minh nguồn qua quy trình phát hành"
+                }
+              ],
+              "feedback": "Chỉ việc load có thể chạy mã."
+            },
+            {
+              "kind": "choice",
+              "id": "version",
+              "label": "Phiên bản sklearn thay đổi",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Dựng phiên bản đã ghi hoặc train lại và xác minh"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Bỏ qua nếu tệp vẫn đọc được"
+                }
+              ],
+              "feedback": "Khả năng đọc tệp chưa bảo đảm tương thích predict."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "artifact.restore.variants",
+      "fixtureRef": "artifact.restore.fixtures",
+      "variants": [
+        {
+          "id": "artifact.restore.a",
+          "context": "Dự đoán với các category màu và một category mới.",
+          "solution": "Ghi pipeline.joblib và metadata.json. Dùng đường restore chỉ đọc hai tệp vừa xuất. Kiểm cùng raw input trước và sau nạp.",
+          "fields": [],
+          "exercise": {
+            "kind": "code",
+            "lab": {
+              "kind": "code",
+              "id": "artifact.restore.0",
+              "title": "Lưu và khôi phục toàn bộ Pipeline",
+              "description": "Đọc data.json. Ghép colors và weight thành hàng [category, weight]. Fit ColumnTransformer gồm OneHotEncoder(handle_unknown=\"ignore\") cho cột 0, StandardScaler cho cột 1 và LogisticRegression(random_state=0). Tạo hai hàm train_artifact(case) và restore(raw_rows). Dùng joblib lưu pipeline.joblib. Tạo metadata.json có features [\"category\",\"weight\"], types [\"str\",\"number\"], sklearn (phiên bản đang chạy), schema 1. restore kiểm schema và phiên bản rồi nạp lại artifact. Gán result với before, after (list nhãn infer trước và sau load) và metadata. Trên máy, gói local tách hai process.",
+              "language": "python",
+              "packages": "sklearn",
+              "starter": "# Viết lời giải ở đây.\n",
+              "fixtures": [
+                {
+                  "id": "case.0",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"colors\":[\"blue\",\"red\",\"blue\",\"red\",\"green\",\"blue\"],\"weight\":[1,4,2,5,3,6],\"y\":[0,1,0,1,0,1],\"infer\":[[\"orange\",4],[\"red\",2]]}"
+                    }
+                  ],
+                  "tables": []
+                },
+                {
+                  "id": "case.1",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"colors\":[\"small\",\"big\",\"small\",\"big\",\"mid\",\"mid\"],\"weight\":[0,7,1,6,3,2],\"y\":[0,1,0,1,1,0],\"infer\":[[\"new\",3],[\"small\",9]]}"
+                    }
+                  ],
+                  "tables": []
+                }
+              ],
+              "contract": {
+                "output": "result",
+                "functions": [
+                  "train_artifact",
+                  "restore"
+                ],
+                "vectorized": false
+              }
+            },
+            "expected": [
+              {
+                "before": [
+                  1,
+                  0
+                ],
+                "after": [
+                  1,
+                  0
+                ],
+                "metadata": {
+                  "features": [
+                    "category",
+                    "weight"
+                  ],
+                  "types": [
+                    "str",
+                    "number"
+                  ],
+                  "sklearn": "1.8.0",
+                  "schema": 1
+                }
+              },
+              {
+                "before": [
+                  0,
+                  1
+                ],
+                "after": [
+                  0,
+                  1
+                ],
+                "metadata": {
+                  "features": [
+                    "category",
+                    "weight"
+                  ],
+                  "types": [
+                    "str",
+                    "number"
+                  ],
+                  "sklearn": "1.8.0",
+                  "schema": 1
+                }
+              }
+            ],
+            "solution": "from pathlib import Path\nimport json\nimport joblib\nimport sklearn\nfrom sklearn.compose import ColumnTransformer\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.pipeline import Pipeline\nfrom sklearn.preprocessing import OneHotEncoder, StandardScaler\n\ndef train_artifact(case):\n    rows = [[category, weight] for category, weight in zip(case[\"colors\"], case[\"weight\"])]\n    transform = ColumnTransformer([\n        (\"category\", OneHotEncoder(handle_unknown=\"ignore\"), [0]),\n        (\"weight\", StandardScaler(), [1]),\n    ])\n    pipeline = Pipeline([(\"prepare\", transform), (\"model\", LogisticRegression(random_state=0))])\n    pipeline.fit(rows, case[\"y\"])\n    before = pipeline.predict(case[\"infer\"]).tolist()\n    joblib.dump(pipeline, \"pipeline.joblib\")\n    metadata = {\"features\": [\"category\", \"weight\"], \"types\": [\"str\", \"number\"],\n                \"sklearn\": sklearn.__version__, \"schema\": 1}\n    Path(\"metadata.json\").write_text(json.dumps(metadata), encoding=\"utf8\")\n    return before\n\ndef restore(raw_rows):\n    meta = json.loads(Path(\"metadata.json\").read_text(encoding=\"utf8\"))\n    if meta[\"sklearn\"] != sklearn.__version__ or meta[\"schema\"] != 1:\n        raise ValueError(\"Artifact không khớp môi trường hoặc schema.\")\n    pipeline = joblib.load(\"pipeline.joblib\")\n    return pipeline.predict(raw_rows).tolist()\n\ndata = json.loads(Path(\"data.json\").read_text(encoding=\"utf8\"))\nbefore = train_artifact(data)\nmetadata = json.loads(Path(\"metadata.json\").read_text(encoding=\"utf8\"))\nresult = {\"before\": before, \"after\": restore(data[\"infer\"]), \"metadata\": metadata}\n",
+            "tolerance": 1e-8,
+            "feedback": "Đối chiếu đầu ra trên các bộ dữ liệu. Kiểm tên biến hoặc tệp, đơn vị và trường hợp biên."
+          }
+        },
+        {
+          "id": "artifact.restore.b",
+          "context": "Dự đoán với các nhóm môi trường và một category mới.",
+          "solution": "Ghi pipeline.joblib và metadata.json. Dùng đường restore chỉ đọc hai tệp vừa xuất. Kiểm cùng raw input trước và sau nạp.",
+          "fields": [],
+          "exercise": {
+            "kind": "code",
+            "lab": {
+              "kind": "code",
+              "id": "artifact.restore.1",
+              "title": "Lưu và khôi phục toàn bộ Pipeline",
+              "description": "Đọc data.json. Ghép colors và weight thành hàng [category, weight]. Fit ColumnTransformer gồm OneHotEncoder(handle_unknown=\"ignore\") cho cột 0, StandardScaler cho cột 1 và LogisticRegression(random_state=0). Tạo hai hàm train_artifact(case) và restore(raw_rows). Dùng joblib lưu pipeline.joblib. Tạo metadata.json có features [\"category\",\"weight\"], types [\"str\",\"number\"], sklearn (phiên bản đang chạy), schema 1. restore kiểm schema và phiên bản rồi nạp lại artifact. Gán result với before, after (list nhãn infer trước và sau load) và metadata. Trên máy, gói local tách hai process.",
+              "language": "python",
+              "packages": "sklearn",
+              "starter": "# Viết lời giải ở đây.\n",
+              "fixtures": [
+                {
+                  "id": "case.0",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"colors\":[\"sea\",\"dry\",\"wet\",\"dry\",\"wet\",\"sea\"],\"weight\":[2,6,3,5,4,1],\"y\":[0,1,0,1,1,0],\"infer\":[[\"snow\",5],[\"wet\",2]]}"
+                    }
+                  ],
+                  "tables": []
+                },
+                {
+                  "id": "case.1",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"colors\":[\"small\",\"big\",\"small\",\"big\",\"mid\",\"mid\"],\"weight\":[0,7,1,6,3,2],\"y\":[0,1,0,1,1,0],\"infer\":[[\"new\",3],[\"small\",9]]}"
+                    }
+                  ],
+                  "tables": []
+                }
+              ],
+              "contract": {
+                "output": "result",
+                "functions": [
+                  "train_artifact",
+                  "restore"
+                ],
+                "vectorized": false
+              }
+            },
+            "expected": [
+              {
+                "before": [
+                  1,
+                  0
+                ],
+                "after": [
+                  1,
+                  0
+                ],
+                "metadata": {
+                  "features": [
+                    "category",
+                    "weight"
+                  ],
+                  "types": [
+                    "str",
+                    "number"
+                  ],
+                  "sklearn": "1.8.0",
+                  "schema": 1
+                }
+              },
+              {
+                "before": [
+                  0,
+                  1
+                ],
+                "after": [
+                  0,
+                  1
+                ],
+                "metadata": {
+                  "features": [
+                    "category",
+                    "weight"
+                  ],
+                  "types": [
+                    "str",
+                    "number"
+                  ],
+                  "sklearn": "1.8.0",
+                  "schema": 1
+                }
+              }
+            ],
+            "solution": "from pathlib import Path\nimport json\nimport joblib\nimport sklearn\nfrom sklearn.compose import ColumnTransformer\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.pipeline import Pipeline\nfrom sklearn.preprocessing import OneHotEncoder, StandardScaler\n\ndef train_artifact(case):\n    rows = [[category, weight] for category, weight in zip(case[\"colors\"], case[\"weight\"])]\n    transform = ColumnTransformer([\n        (\"category\", OneHotEncoder(handle_unknown=\"ignore\"), [0]),\n        (\"weight\", StandardScaler(), [1]),\n    ])\n    pipeline = Pipeline([(\"prepare\", transform), (\"model\", LogisticRegression(random_state=0))])\n    pipeline.fit(rows, case[\"y\"])\n    before = pipeline.predict(case[\"infer\"]).tolist()\n    joblib.dump(pipeline, \"pipeline.joblib\")\n    metadata = {\"features\": [\"category\", \"weight\"], \"types\": [\"str\", \"number\"],\n                \"sklearn\": sklearn.__version__, \"schema\": 1}\n    Path(\"metadata.json\").write_text(json.dumps(metadata), encoding=\"utf8\")\n    return before\n\ndef restore(raw_rows):\n    meta = json.loads(Path(\"metadata.json\").read_text(encoding=\"utf8\"))\n    if meta[\"sklearn\"] != sklearn.__version__ or meta[\"schema\"] != 1:\n        raise ValueError(\"Artifact không khớp môi trường hoặc schema.\")\n    pipeline = joblib.load(\"pipeline.joblib\")\n    return pipeline.predict(raw_rows).tolist()\n\ndata = json.loads(Path(\"data.json\").read_text(encoding=\"utf8\"))\nbefore = train_artifact(data)\nmetadata = json.loads(Path(\"metadata.json\").read_text(encoding=\"utf8\"))\nresult = {\"before\": before, \"after\": restore(data[\"infer\"]), \"metadata\": metadata}\n",
+            "tolerance": 1e-8,
+            "feedback": "Đối chiếu đầu ra trên các bộ dữ liệu. Kiểm tên biến hoặc tệp, đơn vị và trường hợp biên."
+          }
+        }
+      ]
+    }
+  ],
+  "integrity": {
+    "sha256": "8c17fc1c25a77182ded65e9a64449a08744619ce038b4fef859cda19f98d9f45",
+    "sizeBytes": 16826
+  }
+}

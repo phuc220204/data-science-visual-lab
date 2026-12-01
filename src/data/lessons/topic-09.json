@@ -1,0 +1,1577 @@
+{
+  "lesson": {
+    "schemaVersion": 1,
+    "id": "topic.09",
+    "topicId": 9,
+    "scope": "topic",
+    "status": "review",
+    "revision": 1,
+    "title": "Thống kê suy luận",
+    "objectives": [
+      {
+        "id": "inf.sampling",
+        "text": "Giải thích sampling distribution, CLT và tác động của cỡ mẫu lên SE."
+      },
+      {
+        "id": "inf.tooling",
+        "text": "Ghép mẫu ghép cặp, nhóm độc lập, loại biến và test phi tham số với API."
+      },
+      {
+        "id": "inf.pitfall",
+        "text": "Giải thích p-value, ý nghĩa thực tế, multiple comparisons và kiểm giả định."
+      },
+      {
+        "id": "inf.report",
+        "text": "Chọn Welch, báo p-value, CI và effect size rồi kết luận theo ngữ cảnh."
+      },
+      {
+        "id": "inf.compare",
+        "text": "So MEAN với phân phối trên hai mẫu lệch và ghi giới hạn."
+      }
+    ],
+    "sourceRefs": [
+      {
+        "section": "objective",
+        "itemIndex": 0
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 0
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 1
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 2
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 3
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 4
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 5
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 6
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 7
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 0
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 1
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 2
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 3
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 4
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 0
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 1
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 0
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 1
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 2
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 3
+      },
+      {
+        "section": "doneCriteria",
+        "itemIndex": 0
+      }
+    ],
+    "sources": [
+      "inf.source1"
+    ],
+    "game": {
+      "type": "DECISION_SCENARIO",
+      "scenarioRef": "inf.demo.0",
+      "objectiveMetricIds": [
+        "evidence"
+      ],
+      "allowMultipleSolutions": true
+    },
+    "challenges": [
+      {
+        "id": "inf.sampling",
+        "pillar": "essence",
+        "required": true,
+        "prompt": "Phân biệt mẫu, tổng thể và sai số chuẩn",
+        "variantSetId": "inf.sampling.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "inf.sampling.fixtures"
+        },
+        "hints": [
+          "Sample statistic đổi theo mẫu.",
+          "SE của mean gần s/√n.",
+          "CLT liên quan phân phối của trung bình mẫu."
+        ]
+      },
+      {
+        "id": "inf.tooling",
+        "pillar": "tooling",
+        "required": true,
+        "prompt": "Chọn phép kiểm theo thiết kế",
+        "variantSetId": "inf.tooling.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "inf.tooling.fixtures"
+        },
+        "hints": [
+          "Ghép cặp dùng hiệu từng cặp.",
+          "Nhiều nhóm cần xem thiết kế và giả định.",
+          "Shapiro và Levene có vai trò khác nhau."
+        ]
+      },
+      {
+        "id": "inf.pitfall",
+        "pillar": "pitfall",
+        "required": true,
+        "prompt": "Sửa bốn diễn giải sai khi kiểm định",
+        "variantSetId": "inf.pitfall.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "inf.pitfall.fixtures"
+        },
+        "hints": [
+          "p-value điều kiện theo H0 và mô hình.",
+          "Hiệu ứng nhỏ có thể có p thấp.",
+          "Xem đồ thị và thiết kế."
+        ]
+      },
+      {
+        "id": "inf.report",
+        "pillar": "practice",
+        "required": true,
+        "prompt": "Lập báo cáo kiểm định end-to-end",
+        "variantSetId": "inf.report.variants",
+        "validator": {
+          "id": "engine.artifact",
+          "version": 1,
+          "fixtureRef": "inf.report.fixtures"
+        },
+        "hints": [
+          "Hai mẫu độc lập.",
+          "Đọc B − A và CI 95%.",
+          "CI qua 0 thì dữ liệu chưa đủ để khẳng định chênh mean."
+        ]
+      },
+      {
+        "id": "inf.compare",
+        "pillar": "practice",
+        "required": true,
+        "prompt": "So phép kiểm thường và phép kiểm hạng",
+        "variantSetId": "inf.compare.variants",
+        "validator": {
+          "id": "engine.artifact",
+          "version": 1,
+          "fixtureRef": "inf.compare.fixtures"
+        },
+        "hints": [
+          "Đổi phương pháp để xem hai đầu ra.",
+          "Mann–Whitney kiểm phân phối theo hạng.",
+          "Ngoại lệ làm Welch kém ổn định trong mẫu rất nhỏ."
+        ]
+      }
+    ],
+    "coverage": [
+      {
+        "section": "objective",
+        "itemIndex": 0,
+        "competencyId": "inf.report",
+        "challengeIds": [
+          "inf.report",
+          "inf.compare",
+          "inf.tooling"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 0,
+        "competencyId": "inf.sampling",
+        "challengeIds": [
+          "inf.sampling"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 1,
+        "competencyId": "inf.sampling",
+        "challengeIds": [
+          "inf.sampling"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 2,
+        "competencyId": "inf.sampling",
+        "challengeIds": [
+          "inf.sampling"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 3,
+        "competencyId": "inf.report",
+        "challengeIds": [
+          "inf.report"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 4,
+        "competencyId": "inf.report",
+        "challengeIds": [
+          "inf.report",
+          "inf.pitfall"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 5,
+        "competencyId": "inf.sampling",
+        "challengeIds": [
+          "inf.sampling",
+          "inf.pitfall",
+          "inf.report"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 6,
+        "competencyId": "inf.tooling",
+        "challengeIds": [
+          "inf.tooling",
+          "inf.compare"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 7,
+        "competencyId": "inf.compare",
+        "challengeIds": [
+          "inf.compare"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 0,
+        "competencyId": "inf.sampling",
+        "challengeIds": [
+          "inf.sampling",
+          "inf.report"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 1,
+        "competencyId": "inf.tooling",
+        "challengeIds": [
+          "inf.tooling",
+          "inf.report"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 2,
+        "competencyId": "inf.tooling",
+        "challengeIds": [
+          "inf.tooling"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 3,
+        "competencyId": "inf.tooling",
+        "challengeIds": [
+          "inf.tooling",
+          "inf.compare"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 4,
+        "competencyId": "inf.tooling",
+        "challengeIds": [
+          "inf.tooling",
+          "inf.pitfall"
+        ]
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 0,
+        "competencyId": "inf.report",
+        "challengeIds": [
+          "inf.report"
+        ]
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 1,
+        "competencyId": "inf.compare",
+        "challengeIds": [
+          "inf.compare"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 0,
+        "competencyId": "inf.pitfall",
+        "challengeIds": [
+          "inf.pitfall"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 1,
+        "competencyId": "inf.pitfall",
+        "challengeIds": [
+          "inf.pitfall",
+          "inf.report"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 2,
+        "competencyId": "inf.pitfall",
+        "challengeIds": [
+          "inf.pitfall"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 3,
+        "competencyId": "inf.pitfall",
+        "challengeIds": [
+          "inf.pitfall",
+          "inf.compare"
+        ]
+      },
+      {
+        "section": "doneCriteria",
+        "itemIndex": 0,
+        "competencyId": "inf.report",
+        "challengeIds": [
+          "inf.report",
+          "inf.compare",
+          "inf.tooling"
+        ]
+      }
+    ],
+    "passPolicy": {
+      "requiredPillars": [
+        "essence",
+        "tooling",
+        "pitfall",
+        "practice"
+      ]
+    }
+  },
+  "labs": [
+    {
+      "kind": "decision",
+      "id": "inf.demo.0",
+      "title": "Đổi phương pháp trên cùng dữ liệu",
+      "description": "So mục tiêu và số đo của Welch với kiểm định hoán vị theo hạng.",
+      "stages": [
+        {
+          "id": "method",
+          "label": "Phép kiểm định",
+          "options": [
+            {
+              "id": "t",
+              "label": "Welch t-test",
+              "note": "Kiểm chênh trung bình hai nhóm độc lập, cho phép phương sai khác nhau.",
+              "effect": {
+                "kind": "test",
+                "value": "welch"
+              }
+            },
+            {
+              "id": "rank",
+              "label": "Mann–Whitney U",
+              "note": "Dùng thứ hạng để kiểm khác biệt phân phối qua hoán vị.",
+              "effect": {
+                "kind": "test",
+                "value": "rank"
+              }
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "kind": "inference",
+        "control": [
+          2,
+          3,
+          3,
+          4,
+          20
+        ],
+        "treatment": [
+          5,
+          5,
+          6,
+          7,
+          18
+        ]
+      }
+    }
+  ],
+  "guide": {
+    "intro": "Đối chiếu hai mẫu bằng đồ thị và báo cáo chênh lệch kèm độ bất định. Chọn phép kiểm trước khi diễn giải p-value.",
+    "next": "Đổi phép kiểm trong mô phỏng rồi đọc vì sao đầu ra thay đổi.",
+    "methods": [
+      {
+        "label": "Xác định đại lượng và thiết kế",
+        "description": "Mean của mẫu là statistic. Population mean là parameter. Các nhóm độc lập khác với dữ liệu ghép cặp."
+      },
+      {
+        "label": "Chọn phép kiểm",
+        "description": "Welch so mean với phương sai có thể khác. Mann–Whitney dùng hạng; khi hình dạng khác nhau, diễn giải theo phân phối."
+      },
+      {
+        "label": "Báo cáo cả mức ảnh hưởng",
+        "description": "Kèm khoảng tin cậy, p-value và effect size. Với mẫu nhỏ hoặc lệch, ghi giới hạn của suy luận."
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "inf.source1",
+      "publisher": "SciPy",
+      "title": "Statistical functions",
+      "url": "https://docs.scipy.org/doc/scipy/reference/stats.html",
+      "purpose": "Phân phối, phép kiểm định và hệ số tương quan.",
+      "versionScope": "Tài liệu tham chiếu",
+      "retrievedOn": "2026-11-26",
+      "topicIds": [
+        9
+      ],
+      "licenseStatus": "reference_link_only_no_copied_assets",
+      "attribution": "SciPy",
+      "notes": "Đọc sâu tùy chọn."
+    }
+  ],
+  "variantSets": [
+    {
+      "id": "inf.sampling.variants",
+      "fixtureRef": "inf.sampling.fixtures",
+      "variants": [
+        {
+          "id": "inf.sampling.a",
+          "context": "Lặp lấy mẫu từ cùng tổng thể. SD mẫu xấp xỉ 8.",
+          "solution": "Mean mẫu là statistic. Tăng n gấp bốn giảm SE còn một nửa nếu độ phân tán giữ ổn định.",
+          "fields": [
+            {
+              "kind": "number",
+              "id": "se",
+              "label": "SE khi n = 16",
+              "expected": 2,
+              "tolerance": 0.0001,
+              "feedback": "Dùng s chia căn bậc hai của n."
+            },
+            {
+              "kind": "choice",
+              "id": "clt",
+              "label": "CLT nói về điều gì",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Phân phối của trung bình mẫu khi n đủ lớn"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Từng quan sát tự trở thành Normal"
+                }
+              ],
+              "feedback": "CLT mô tả tổng hoặc trung bình, tùy điều kiện."
+            },
+            {
+              "kind": "choice",
+              "id": "alpha",
+              "label": "Hạ alpha khi thiết kế giữ nguyên",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Giảm cả hai lỗi mà không cần điều kiện"
+                },
+                {
+                  "id": "correct",
+                  "label": "Giảm type I, có thể tăng type II"
+                }
+              ],
+              "feedback": "Ngưỡng bác bỏ nghiêm ngặt hơn thường giảm power."
+            }
+          ]
+        },
+        {
+          "id": "inf.sampling.b",
+          "context": "Lặp lấy mẫu từ cùng tổng thể. SD mẫu xấp xỉ 12.",
+          "solution": "Mean mẫu là statistic. Tăng n gấp bốn giảm SE còn một nửa nếu độ phân tán giữ ổn định.",
+          "fields": [
+            {
+              "kind": "number",
+              "id": "se",
+              "label": "SE khi n = 16",
+              "expected": 3,
+              "tolerance": 0.0001,
+              "feedback": "Dùng s chia căn bậc hai của n."
+            },
+            {
+              "kind": "choice",
+              "id": "clt",
+              "label": "CLT nói về điều gì",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Từng quan sát tự trở thành Normal"
+                },
+                {
+                  "id": "correct",
+                  "label": "Phân phối của trung bình mẫu khi n đủ lớn"
+                }
+              ],
+              "feedback": "CLT mô tả tổng hoặc trung bình, tùy điều kiện."
+            },
+            {
+              "kind": "choice",
+              "id": "alpha",
+              "label": "Hạ alpha khi thiết kế giữ nguyên",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Giảm type I, có thể tăng type II"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Giảm cả hai lỗi mà không cần điều kiện"
+                }
+              ],
+              "feedback": "Ngưỡng bác bỏ nghiêm ngặt hơn thường giảm power."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "inf.tooling.variants",
+      "fixtureRef": "inf.tooling.fixtures",
+      "variants": [
+        {
+          "id": "inf.tooling.a",
+          "context": "Ghép đúng API cho từng câu hỏi phân tích.",
+          "solution": "Chọn test theo nhóm, loại biến và giả định.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "paired",
+              "label": "Trước/sau trên cùng người",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "ttest_rel() hoặc wilcoxon()"
+                },
+                {
+                  "id": "wrong",
+                  "label": "ttest_ind() cho hai nhóm độc lập"
+                }
+              ],
+              "feedback": "Cấu trúc cặp ảnh hưởng SE."
+            },
+            {
+              "kind": "choice",
+              "id": "one",
+              "label": "Một mean so với mốc",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "chi2_contingency()"
+                },
+                {
+                  "id": "correct",
+                  "label": "ttest_1samp()"
+                }
+              ],
+              "feedback": "Chi-square test bảng tần số."
+            },
+            {
+              "kind": "choice",
+              "id": "groups",
+              "label": "So mean của ba nhóm độc lập",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "f_oneway() nếu giả định phù hợp"
+                },
+                {
+                  "id": "wrong",
+                  "label": "ttest_rel() cho ba nhóm"
+                }
+              ],
+              "feedback": "ANOVA so nhiều nhóm."
+            },
+            {
+              "kind": "choice",
+              "id": "category",
+              "label": "Độc lập giữa hai biến phân loại",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "t.interval()"
+                },
+                {
+                  "id": "correct",
+                  "label": "chi2_contingency()"
+                }
+              ],
+              "feedback": "CI của mean không dùng cho bảng tần số."
+            },
+            {
+              "kind": "choice",
+              "id": "variance",
+              "label": "Kiểm phương sai giữa các nhóm",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "levene()"
+                },
+                {
+                  "id": "wrong",
+                  "label": "shapiro()"
+                }
+              ],
+              "feedback": "Shapiro dành cho normality."
+            },
+            {
+              "kind": "choice",
+              "id": "ranks",
+              "label": "So nhiều nhóm độc lập bằng hạng",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "wilcoxon() cho dữ liệu ghép cặp"
+                },
+                {
+                  "id": "correct",
+                  "label": "kruskal()"
+                }
+              ],
+              "feedback": "Kruskal–Wallis cho nhiều nhóm độc lập."
+            }
+          ]
+        },
+        {
+          "id": "inf.tooling.b",
+          "context": "Ghép đúng API cho từng câu hỏi phân tích.",
+          "solution": "Chọn test theo nhóm, loại biến và giả định.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "paired",
+              "label": "Trước/sau trên cùng người",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "ttest_ind() cho hai nhóm độc lập"
+                },
+                {
+                  "id": "correct",
+                  "label": "ttest_rel() hoặc wilcoxon()"
+                }
+              ],
+              "feedback": "Cấu trúc cặp ảnh hưởng SE."
+            },
+            {
+              "kind": "choice",
+              "id": "one",
+              "label": "Một mean so với mốc",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "ttest_1samp()"
+                },
+                {
+                  "id": "wrong",
+                  "label": "chi2_contingency()"
+                }
+              ],
+              "feedback": "Chi-square test bảng tần số."
+            },
+            {
+              "kind": "choice",
+              "id": "groups",
+              "label": "So mean của ba nhóm độc lập",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "ttest_rel() cho ba nhóm"
+                },
+                {
+                  "id": "correct",
+                  "label": "f_oneway() nếu giả định phù hợp"
+                }
+              ],
+              "feedback": "ANOVA so nhiều nhóm."
+            },
+            {
+              "kind": "choice",
+              "id": "category",
+              "label": "Độc lập giữa hai biến phân loại",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "chi2_contingency()"
+                },
+                {
+                  "id": "wrong",
+                  "label": "t.interval()"
+                }
+              ],
+              "feedback": "CI của mean không dùng cho bảng tần số."
+            },
+            {
+              "kind": "choice",
+              "id": "variance",
+              "label": "Kiểm phương sai giữa các nhóm",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "shapiro()"
+                },
+                {
+                  "id": "correct",
+                  "label": "levene()"
+                }
+              ],
+              "feedback": "Shapiro dành cho normality."
+            },
+            {
+              "kind": "choice",
+              "id": "ranks",
+              "label": "So nhiều nhóm độc lập bằng hạng",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "kruskal()"
+                },
+                {
+                  "id": "wrong",
+                  "label": "wilcoxon() cho dữ liệu ghép cặp"
+                }
+              ],
+              "feedback": "Kruskal–Wallis cho nhiều nhóm độc lập."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "inf.pitfall.variants",
+      "fixtureRef": "inf.pitfall.fixtures",
+      "variants": [
+        {
+          "id": "inf.pitfall.a",
+          "context": "Đọc nhận xét của nhóm trước khi chia sẻ báo cáo.",
+          "solution": "Nêu p-value theo H0, đọc effect size, điều chỉnh nhiều test và kiểm phân phối lẫn thiết kế.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "null",
+              "label": "p = 0,04 nghĩa là gì",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Nếu H0 và giả định đúng, xác suất kết quả cực đoan ít nhất như quan sát là khoảng 4%"
+                },
+                {
+                  "id": "wrong",
+                  "label": "H0 đúng với xác suất 4%"
+                }
+              ],
+              "feedback": "Điều kiện đang theo H0."
+            },
+            {
+              "kind": "choice",
+              "id": "effect",
+              "label": "p nhỏ và hiệu ứng dưới mức hữu ích",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Kết luận có tác động lớn"
+                },
+                {
+                  "id": "correct",
+                  "label": "Báo cả CI và effect size"
+                }
+              ],
+              "feedback": "Ý nghĩa thống kê không đo giá trị nghiệp vụ."
+            },
+            {
+              "kind": "choice",
+              "id": "multiple",
+              "label": "Thử nhiều giả thuyết",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Xác định họ kiểm định và kiểm soát sai số phù hợp"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Chọn p nhỏ nhất và bỏ các thử khác"
+                }
+              ],
+              "feedback": "Multiple testing tăng dương giả."
+            },
+            {
+              "kind": "choice",
+              "id": "assumption",
+              "label": "Shapiro không bác bỏ",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Khẳng định mẫu chắc chắn Normal"
+                },
+                {
+                  "id": "correct",
+                  "label": "Đối chiếu plot, cỡ mẫu và thiết kế"
+                }
+              ],
+              "feedback": "Một kết quả non-significant không chứng minh giả định."
+            }
+          ]
+        },
+        {
+          "id": "inf.pitfall.b",
+          "context": "Đọc nhận xét của nhóm trước khi chia sẻ báo cáo.",
+          "solution": "Nêu p-value theo H0, đọc effect size, điều chỉnh nhiều test và kiểm phân phối lẫn thiết kế.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "null",
+              "label": "p = 0,04 nghĩa là gì",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "H0 đúng với xác suất 4%"
+                },
+                {
+                  "id": "correct",
+                  "label": "Nếu H0 và giả định đúng, xác suất kết quả cực đoan ít nhất như quan sát là khoảng 4%"
+                }
+              ],
+              "feedback": "Điều kiện đang theo H0."
+            },
+            {
+              "kind": "choice",
+              "id": "effect",
+              "label": "p nhỏ và hiệu ứng dưới mức hữu ích",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Báo cả CI và effect size"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Kết luận có tác động lớn"
+                }
+              ],
+              "feedback": "Ý nghĩa thống kê không đo giá trị nghiệp vụ."
+            },
+            {
+              "kind": "choice",
+              "id": "multiple",
+              "label": "Thử nhiều giả thuyết",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Chọn p nhỏ nhất và bỏ các thử khác"
+                },
+                {
+                  "id": "correct",
+                  "label": "Xác định họ kiểm định và kiểm soát sai số phù hợp"
+                }
+              ],
+              "feedback": "Multiple testing tăng dương giả."
+            },
+            {
+              "kind": "choice",
+              "id": "assumption",
+              "label": "Shapiro không bác bỏ",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Đối chiếu plot, cỡ mẫu và thiết kế"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Khẳng định mẫu chắc chắn Normal"
+                }
+              ],
+              "feedback": "Một kết quả non-significant không chứng minh giả định."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "inf.report.variants",
+      "fixtureRef": "inf.report.fixtures",
+      "variants": [
+        {
+          "id": "inf.report.a",
+          "context": "Xem hai mẫu và dùng Welch t hai phía. Giả định lấy mẫu độc lập, dữ liệu không có lệch cực đoan.",
+          "solution": "Báo chênh mean B − A, CI 95% đi qua 0 và effect size. Chưa đủ bằng chứng chênh mean ở mức 5%.",
+          "fields": [
+            {
+              "kind": "number",
+              "id": "p",
+              "label": "p-value",
+              "expected": 0.189101,
+              "tolerance": 0.001,
+              "feedback": "Đọc p hai phía."
+            },
+            {
+              "kind": "number",
+              "id": "lower",
+              "label": "Cận dưới CI 95%",
+              "expected": -1.3405,
+              "tolerance": 0.01,
+              "feedback": "Đọc dấu của cận dưới."
+            },
+            {
+              "kind": "number",
+              "id": "upper",
+              "label": "Cận trên CI 95%",
+              "expected": 5.7405,
+              "tolerance": 0.01,
+              "feedback": "Dùng CI cho chênh mean B − A."
+            },
+            {
+              "kind": "number",
+              "id": "effect",
+              "label": "Cohen d",
+              "expected": 0.909588,
+              "tolerance": 0.01,
+              "feedback": "Chuẩn hóa theo SD gộp."
+            }
+          ],
+          "exercise": {
+            "kind": "decision",
+            "lab": {
+              "kind": "decision",
+              "id": "inf.report.0",
+              "title": "Tính và giải thích phép kiểm",
+              "description": "Báo cáo khoảng tin cậy và effect size cùng p-value.",
+              "stages": [
+                {
+                  "id": "method",
+                  "label": "Phép kiểm định",
+                  "options": [
+                    {
+                      "id": "t",
+                      "label": "Welch t-test",
+                      "note": "Kiểm chênh trung bình hai nhóm độc lập, cho phép phương sai khác nhau.",
+                      "effect": {
+                        "kind": "test",
+                        "value": "welch"
+                      }
+                    },
+                    {
+                      "id": "rank",
+                      "label": "Mann–Whitney U",
+                      "note": "Dùng thứ hạng để kiểm khác biệt phân phối qua hoán vị.",
+                      "effect": {
+                        "kind": "test",
+                        "value": "rank"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "conclusion",
+                  "label": "Kết luận ở alpha = 0,05",
+                  "options": [
+                    {
+                      "id": "b",
+                      "label": "Hai tổng thể chắc chắn có mean bằng nhau",
+                      "note": "Không bác bỏ H0 không chứng minh H0 đúng."
+                    },
+                    {
+                      "id": "a",
+                      "label": "Chưa đủ bằng chứng chênh mean",
+                      "note": "CI đi qua 0; kết quả vẫn có bất định."
+                    }
+                  ]
+                }
+              ],
+              "analysis": {
+                "kind": "inference",
+                "control": [
+                  6,
+                  8,
+                  9,
+                  10,
+                  12
+                ],
+                "treatment": [
+                  8,
+                  9,
+                  12,
+                  13,
+                  14
+                ]
+              },
+              "exportTitle": "Báo cáo kiểm định"
+            },
+            "accepted": {
+              "method": [
+                "t"
+              ],
+              "conclusion": [
+                "a"
+              ]
+            },
+            "solution": {
+              "kind": "decision",
+              "choices": {
+                "method": "t",
+                "conclusion": "a"
+              }
+            },
+            "feedback": "So sánh từng lựa chọn với câu hỏi, bảng số liệu và điều kiện của tình huống."
+          },
+          "table": {
+            "label": "Hai mẫu độc lập",
+            "columns": [
+              "A",
+              "B"
+            ],
+            "rows": [
+              [
+                "6",
+                "8"
+              ],
+              [
+                "8",
+                "9"
+              ],
+              [
+                "9",
+                "12"
+              ],
+              [
+                "10",
+                "13"
+              ],
+              [
+                "12",
+                "14"
+              ]
+            ]
+          }
+        },
+        {
+          "id": "inf.report.b",
+          "context": "Xem hai mẫu và dùng Welch t hai phía. Giả định lấy mẫu độc lập, dữ liệu không có lệch cực đoan.",
+          "solution": "Báo chênh mean B − A, CI 95% đi qua 0 và effect size. Chưa đủ bằng chứng chênh mean ở mức 5%.",
+          "fields": [
+            {
+              "kind": "number",
+              "id": "p",
+              "label": "p-value",
+              "expected": 0.22994,
+              "tolerance": 0.001,
+              "feedback": "Đọc p hai phía."
+            },
+            {
+              "kind": "number",
+              "id": "lower",
+              "label": "Cận dưới CI 95%",
+              "expected": -2.1696,
+              "tolerance": 0.01,
+              "feedback": "Đọc dấu của cận dưới."
+            },
+            {
+              "kind": "number",
+              "id": "upper",
+              "label": "Cận trên CI 95%",
+              "expected": 7.7696,
+              "tolerance": 0.01,
+              "feedback": "Dùng CI cho chênh mean B − A."
+            },
+            {
+              "kind": "number",
+              "id": "effect",
+              "label": "Cohen d",
+              "expected": 0.822108,
+              "tolerance": 0.01,
+              "feedback": "Chuẩn hóa theo SD gộp."
+            }
+          ],
+          "exercise": {
+            "kind": "decision",
+            "lab": {
+              "kind": "decision",
+              "id": "inf.report.1",
+              "title": "Tính và giải thích phép kiểm",
+              "description": "Báo cáo khoảng tin cậy và effect size cùng p-value.",
+              "stages": [
+                {
+                  "id": "method",
+                  "label": "Phép kiểm định",
+                  "options": [
+                    {
+                      "id": "t",
+                      "label": "Welch t-test",
+                      "note": "Kiểm chênh trung bình hai nhóm độc lập, cho phép phương sai khác nhau.",
+                      "effect": {
+                        "kind": "test",
+                        "value": "welch"
+                      }
+                    },
+                    {
+                      "id": "rank",
+                      "label": "Mann–Whitney U",
+                      "note": "Dùng thứ hạng để kiểm khác biệt phân phối qua hoán vị.",
+                      "effect": {
+                        "kind": "test",
+                        "value": "rank"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "conclusion",
+                  "label": "Kết luận ở alpha = 0,05",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "Hai tổng thể chắc chắn có mean bằng nhau",
+                      "note": "Không bác bỏ H0 không chứng minh H0 đúng."
+                    },
+                    {
+                      "id": "b",
+                      "label": "Chưa đủ bằng chứng chênh mean",
+                      "note": "CI đi qua 0; kết quả vẫn có bất định."
+                    }
+                  ]
+                }
+              ],
+              "analysis": {
+                "kind": "inference",
+                "control": [
+                  3,
+                  5,
+                  7,
+                  9,
+                  12
+                ],
+                "treatment": [
+                  6,
+                  9,
+                  9,
+                  11,
+                  15
+                ]
+              },
+              "exportTitle": "Báo cáo kiểm định"
+            },
+            "accepted": {
+              "method": [
+                "t"
+              ],
+              "conclusion": [
+                "b"
+              ]
+            },
+            "solution": {
+              "kind": "decision",
+              "choices": {
+                "method": "t",
+                "conclusion": "b"
+              }
+            },
+            "feedback": "So sánh từng lựa chọn với câu hỏi, bảng số liệu và điều kiện của tình huống."
+          },
+          "table": {
+            "label": "Hai mẫu độc lập",
+            "columns": [
+              "A",
+              "B"
+            ],
+            "rows": [
+              [
+                "3",
+                "6"
+              ],
+              [
+                "5",
+                "9"
+              ],
+              [
+                "7",
+                "9"
+              ],
+              [
+                "9",
+                "11"
+              ],
+              [
+                "12",
+                "15"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "inf.compare.variants",
+      "fixtureRef": "inf.compare.fixtures",
+      "variants": [
+        {
+          "id": "inf.compare.a",
+          "context": "Mẫu có đuôi phải. Đọc Welch trước rồi chuyển sang Mann–Whitney.",
+          "solution": "Welch kiểm mean. Mann–Whitney dùng thứ hạng. Hai p-value khác nhau vì câu hỏi và độ nhạy khác.",
+          "fields": [
+            {
+              "kind": "number",
+              "id": "u",
+              "label": "Thống kê U của nhóm B",
+              "expected": 20,
+              "tolerance": 0.05,
+              "feedback": "Dùng midrank khi hòa hạng."
+            },
+            {
+              "kind": "number",
+              "id": "p",
+              "label": "p hai phía từ hoán vị",
+              "expected": 0.14286,
+              "tolerance": 0.001,
+              "feedback": "Đọc p theo phân phối hoán vị."
+            }
+          ],
+          "exercise": {
+            "kind": "decision",
+            "lab": {
+              "kind": "decision",
+              "id": "inf.compare.0",
+              "title": "So hai phép kiểm trên dữ liệu lệch",
+              "description": "Đổi phép kiểm rồi đối chiếu câu hỏi của mỗi phép.",
+              "stages": [
+                {
+                  "id": "method",
+                  "label": "Phép kiểm định",
+                  "options": [
+                    {
+                      "id": "t",
+                      "label": "Welch t-test",
+                      "note": "Kiểm chênh trung bình hai nhóm độc lập, cho phép phương sai khác nhau.",
+                      "effect": {
+                        "kind": "test",
+                        "value": "welch"
+                      }
+                    },
+                    {
+                      "id": "rank",
+                      "label": "Mann–Whitney U",
+                      "note": "Dùng thứ hạng để kiểm khác biệt phân phối qua hoán vị.",
+                      "effect": {
+                        "kind": "test",
+                        "value": "rank"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "claim",
+                  "label": "Điều phép kiểm hạng cung cấp",
+                  "options": [
+                    {
+                      "id": "b",
+                      "label": "Luôn là phép kiểm riêng cho median",
+                      "note": "Median đơn lẻ bỏ qua khác biệt hình dạng."
+                    },
+                    {
+                      "id": "a",
+                      "label": "Bằng chứng theo hạng, diễn giải cùng shape",
+                      "note": "Nếu hình dạng khác, hạng phụ thuộc cả vị trí lẫn hình dạng."
+                    }
+                  ]
+                }
+              ],
+              "analysis": {
+                "kind": "inference",
+                "control": [
+                  2,
+                  3,
+                  3,
+                  4,
+                  20
+                ],
+                "treatment": [
+                  5,
+                  5,
+                  6,
+                  7,
+                  18
+                ]
+              },
+              "exportTitle": "So sánh hai phép kiểm"
+            },
+            "accepted": {
+              "method": [
+                "rank"
+              ],
+              "claim": [
+                "a"
+              ]
+            },
+            "solution": {
+              "kind": "decision",
+              "choices": {
+                "method": "rank",
+                "claim": "a"
+              }
+            },
+            "feedback": "So sánh từng lựa chọn với câu hỏi, bảng số liệu và điều kiện của tình huống."
+          },
+          "table": {
+            "label": "Hai mẫu độc lập",
+            "columns": [
+              "A",
+              "B"
+            ],
+            "rows": [
+              [
+                "2",
+                "5"
+              ],
+              [
+                "3",
+                "5"
+              ],
+              [
+                "3",
+                "6"
+              ],
+              [
+                "4",
+                "7"
+              ],
+              [
+                "20",
+                "18"
+              ]
+            ]
+          }
+        },
+        {
+          "id": "inf.compare.b",
+          "context": "Mẫu có đuôi phải. Đọc Welch trước rồi chuyển sang Mann–Whitney.",
+          "solution": "Welch kiểm mean. Mann–Whitney dùng thứ hạng. Hai p-value khác nhau vì câu hỏi và độ nhạy khác.",
+          "fields": [
+            {
+              "kind": "number",
+              "id": "u",
+              "label": "Thống kê U của nhóm B",
+              "expected": 19.5,
+              "tolerance": 0.05,
+              "feedback": "Dùng midrank khi hòa hạng."
+            },
+            {
+              "kind": "number",
+              "id": "p",
+              "label": "p hai phía từ hoán vị",
+              "expected": 0.18254,
+              "tolerance": 0.001,
+              "feedback": "Đọc p theo phân phối hoán vị."
+            }
+          ],
+          "exercise": {
+            "kind": "decision",
+            "lab": {
+              "kind": "decision",
+              "id": "inf.compare.1",
+              "title": "So hai phép kiểm trên dữ liệu lệch",
+              "description": "Đổi phép kiểm rồi đối chiếu câu hỏi của mỗi phép.",
+              "stages": [
+                {
+                  "id": "method",
+                  "label": "Phép kiểm định",
+                  "options": [
+                    {
+                      "id": "t",
+                      "label": "Welch t-test",
+                      "note": "Kiểm chênh trung bình hai nhóm độc lập, cho phép phương sai khác nhau.",
+                      "effect": {
+                        "kind": "test",
+                        "value": "welch"
+                      }
+                    },
+                    {
+                      "id": "rank",
+                      "label": "Mann–Whitney U",
+                      "note": "Dùng thứ hạng để kiểm khác biệt phân phối qua hoán vị.",
+                      "effect": {
+                        "kind": "test",
+                        "value": "rank"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "claim",
+                  "label": "Điều phép kiểm hạng cung cấp",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "Luôn là phép kiểm riêng cho median",
+                      "note": "Median đơn lẻ bỏ qua khác biệt hình dạng."
+                    },
+                    {
+                      "id": "b",
+                      "label": "Bằng chứng theo hạng, diễn giải cùng shape",
+                      "note": "Nếu hình dạng khác, hạng phụ thuộc cả vị trí lẫn hình dạng."
+                    }
+                  ]
+                }
+              ],
+              "analysis": {
+                "kind": "inference",
+                "control": [
+                  1,
+                  1,
+                  2,
+                  3,
+                  30
+                ],
+                "treatment": [
+                  3,
+                  4,
+                  4,
+                  5,
+                  24
+                ]
+              },
+              "exportTitle": "So sánh hai phép kiểm"
+            },
+            "accepted": {
+              "method": [
+                "rank"
+              ],
+              "claim": [
+                "b"
+              ]
+            },
+            "solution": {
+              "kind": "decision",
+              "choices": {
+                "method": "rank",
+                "claim": "b"
+              }
+            },
+            "feedback": "So sánh từng lựa chọn với câu hỏi, bảng số liệu và điều kiện của tình huống."
+          },
+          "table": {
+            "label": "Hai mẫu độc lập",
+            "columns": [
+              "A",
+              "B"
+            ],
+            "rows": [
+              [
+                "1",
+                "3"
+              ],
+              [
+                "1",
+                "4"
+              ],
+              [
+                "2",
+                "4"
+              ],
+              [
+                "3",
+                "5"
+              ],
+              [
+                "30",
+                "24"
+              ]
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "integrity": {
+    "sha256": "cd8a1379a731a975111c62fefc393c63eff269d1e23f582dbaf1063f57c169c5",
+    "sizeBytes": 18240
+  }
+}

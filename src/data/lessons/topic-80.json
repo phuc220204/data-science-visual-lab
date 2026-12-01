@@ -1,0 +1,879 @@
+{
+  "lesson": {
+    "schemaVersion": 1,
+    "id": "topic.80",
+    "topicId": 80,
+    "scope": "topic",
+    "status": "review",
+    "revision": 1,
+    "title": "Baseline Model",
+    "objectives": [
+      {
+        "id": "baseline.concept",
+        "text": "Phân biệt nghiệp vụ, mean, median, lớp phổ biến và mùa vụ."
+      },
+      {
+        "id": "baseline.tool",
+        "text": "Chọn API và chiến lược khi biết mục tiêu."
+      },
+      {
+        "id": "baseline.bug",
+        "text": "Kiểm timing và so quy trình vận hành."
+      },
+      {
+        "id": "baseline.practice",
+        "text": "Đo F1 và MAE cho dummy, heuristic/seasonal naive và model."
+      }
+    ],
+    "sourceRefs": [
+      {
+        "section": "objective",
+        "itemIndex": 0
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 0
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 1
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 2
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 3
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 4
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 0
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 0
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 0
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 1
+      },
+      {
+        "section": "doneCriteria",
+        "itemIndex": 0
+      }
+    ],
+    "sources": [
+      "baseline.source1"
+    ],
+    "game": {
+      "type": "CODE_REFACTOR_LAB",
+      "language": "python",
+      "mode": "runtime",
+      "starterRef": "baseline.select.0",
+      "allowedCommandIds": [
+        "run",
+        "submit"
+      ]
+    },
+    "challenges": [
+      {
+        "id": "baseline.concept",
+        "pillar": "essence",
+        "required": true,
+        "prompt": "Chọn đường chuẩn cho từng objective",
+        "variantSetId": "baseline.concept.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "baseline.concept.fixtures"
+        },
+        "hints": [
+          "Đọc tình huống.",
+          "Xác định điều cần kiểm.",
+          "Đối chiếu với ví dụ trong Khám phá."
+        ]
+      },
+      {
+        "id": "baseline.tool",
+        "pillar": "tooling",
+        "required": true,
+        "prompt": "Ghép DummyRegressor và DummyClassifier",
+        "variantSetId": "baseline.tool.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "baseline.tool.fixtures"
+        },
+        "hints": [
+          "Đọc tình huống.",
+          "Xác định điều cần kiểm.",
+          "Đối chiếu với ví dụ trong Khám phá."
+        ]
+      },
+      {
+        "id": "baseline.bug",
+        "pillar": "pitfall",
+        "required": true,
+        "prompt": "Phát hiện baseline đo lạc quan hoặc quá yếu",
+        "variantSetId": "baseline.bug.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "baseline.bug.fixtures"
+        },
+        "hints": [
+          "Đọc tình huống.",
+          "Xác định điều cần kiểm.",
+          "Đối chiếu với ví dụ trong Khám phá."
+        ]
+      },
+      {
+        "id": "baseline.practice",
+        "pillar": "practice",
+        "required": true,
+        "prompt": "Đo baseline trên holdout và đọc hai loại metric",
+        "variantSetId": "baseline.practice.variants",
+        "validator": {
+          "id": "runtime.code",
+          "version": 1,
+          "fixtureRef": "baseline.practice.fixtures"
+        },
+        "hints": [
+          "Đọc tên cột và hợp đồng đầu ra.",
+          "Chạy thử với fixture đang mở.",
+          "Kiểm trường hợp biên trước khi nộp."
+        ]
+      }
+    ],
+    "coverage": [
+      {
+        "section": "objective",
+        "itemIndex": 0,
+        "competencyId": "baseline.practice",
+        "challengeIds": [
+          "baseline.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 0,
+        "competencyId": "baseline.concept",
+        "challengeIds": [
+          "baseline.concept",
+          "baseline.bug",
+          "baseline.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 1,
+        "competencyId": "baseline.concept",
+        "challengeIds": [
+          "baseline.concept",
+          "baseline.tool",
+          "baseline.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 2,
+        "competencyId": "baseline.concept",
+        "challengeIds": [
+          "baseline.concept",
+          "baseline.tool",
+          "baseline.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 3,
+        "competencyId": "baseline.concept",
+        "challengeIds": [
+          "baseline.concept",
+          "baseline.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 4,
+        "competencyId": "baseline.concept",
+        "challengeIds": [
+          "baseline.concept",
+          "baseline.bug",
+          "baseline.practice"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 0,
+        "competencyId": "baseline.tool",
+        "challengeIds": [
+          "baseline.tool",
+          "baseline.practice"
+        ]
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 0,
+        "competencyId": "baseline.practice",
+        "challengeIds": [
+          "baseline.practice"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 0,
+        "competencyId": "baseline.bug",
+        "challengeIds": [
+          "baseline.bug",
+          "baseline.practice"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 1,
+        "competencyId": "baseline.bug",
+        "challengeIds": [
+          "baseline.bug",
+          "baseline.practice"
+        ]
+      },
+      {
+        "section": "doneCriteria",
+        "itemIndex": 0,
+        "competencyId": "baseline.practice",
+        "challengeIds": [
+          "baseline.practice"
+        ]
+      }
+    ],
+    "passPolicy": {
+      "requiredPillars": [
+        "essence",
+        "tooling",
+        "pitfall",
+        "practice"
+      ]
+    }
+  },
+  "labs": [
+    {
+      "kind": "decision",
+      "id": "baseline.select.0",
+      "title": "Chọn baseline theo quy trình hiện tại",
+      "description": "Chọn baseline đối chiếu cho từng kiểu dự đoán. Sau đó đọc số đo giữ riêng.",
+      "stages": [
+        {
+          "id": "reg",
+          "label": "Đặc trưng target có ngoại lệ và dùng MAE",
+          "options": [
+            {
+              "id": "a",
+              "label": "Median của train",
+              "note": "Median train là baseline hằng số phù hợp MAE."
+            },
+            {
+              "id": "b",
+              "label": "Median của holdout",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "class",
+          "label": "Phân lớp cần mức tối thiểu và chính sách hiện có",
+          "options": [
+            {
+              "id": "a",
+              "label": "Model phức tạp nhất làm mức tối thiểu duy nhất",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "b",
+              "label": "Dummy most frequent và rule đang dùng lúc intake",
+              "note": "Hai baseline giúp phát hiện việc chỉ vượt một chuẩn quá dễ."
+            }
+          ]
+        },
+        {
+          "id": "time",
+          "label": "Nhu cầu theo tuần có chu kỳ",
+          "options": [
+            {
+              "id": "a",
+              "label": "Cùng ngày tuần trước còn sẵn tại thời điểm dự báo",
+              "note": "Seasonal naive chỉ dùng quan sát cũ."
+            },
+            {
+              "id": "b",
+              "label": "Nhu cầu thực tế của ngày cần dự báo",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "kind": "table",
+        "columns": [
+          "Phép đo",
+          "Dummy",
+          "Quy tắc cũ",
+          "Model"
+        ],
+        "rows": [
+          [
+            "F1",
+            0,
+            0.55,
+            0.62
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "decision",
+      "id": "baseline.select.1",
+      "title": "Chọn baseline theo quy trình hiện tại",
+      "description": "Chọn baseline đối chiếu cho từng kiểu dự đoán. Sau đó đọc số đo giữ riêng.",
+      "stages": [
+        {
+          "id": "reg",
+          "label": "Đặc trưng target có ngoại lệ và dùng MAE",
+          "options": [
+            {
+              "id": "a",
+              "label": "Median của train",
+              "note": "Median train là baseline hằng số phù hợp MAE."
+            },
+            {
+              "id": "b",
+              "label": "Median của holdout",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "class",
+          "label": "Phân lớp cần mức tối thiểu và chính sách hiện có",
+          "options": [
+            {
+              "id": "a",
+              "label": "Model phức tạp nhất làm mức tối thiểu duy nhất",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "b",
+              "label": "Dummy most frequent và rule đang dùng lúc intake",
+              "note": "Hai baseline giúp phát hiện việc chỉ vượt một chuẩn quá dễ."
+            }
+          ]
+        },
+        {
+          "id": "time",
+          "label": "Nhu cầu theo tuần có chu kỳ",
+          "options": [
+            {
+              "id": "a",
+              "label": "Cùng ngày tuần trước còn sẵn tại thời điểm dự báo",
+              "note": "Seasonal naive chỉ dùng quan sát cũ."
+            },
+            {
+              "id": "b",
+              "label": "Nhu cầu thực tế của ngày cần dự báo",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "kind": "table",
+        "columns": [
+          "Phép đo",
+          "Dummy",
+          "Quy tắc cũ",
+          "Model"
+        ],
+        "rows": [
+          [
+            "MAE",
+            8,
+            4,
+            5
+          ]
+        ]
+      }
+    }
+  ],
+  "guide": {
+    "intro": "Baseline giúp đo giá trị tăng thêm trên cùng tập giữ riêng. So ứng viên với một dummy và cách rẻ mà đội đang làm.",
+    "next": "Chọn baseline phù hợp rồi đo hai kiểu bài toán bằng Python.",
+    "methods": [
+      {
+        "label": "Baseline đặt trước tuning",
+        "description": "Đường chuẩn nghiệp vụ mô tả chính sách hiện tại. Đường chuẩn dummy đo mức đơn giản của thống kê train. Đánh giá cùng metric và cùng holdout với model."
+      },
+      {
+        "label": "Chọn dummy theo loại bài toán",
+        "description": "Mean tối ưu squared error với dự đoán hằng. Median giảm absolute error. DummyClassifier most_frequent trả lớp phổ biến nhất. Stratified sinh dự đoán theo tỷ lệ lớp train, nên cần seed."
+      },
+      {
+        "label": "Baseline phải chạy được tại prediction time",
+        "description": "Seasonal naive dùng kỳ trước cùng nhịp. Heuristic chỉ lấy feature có ở lúc chấm. So ngưỡng trước khi tune test. Khi model không vượt rule cũ có thể ưu tiên giữ rule."
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "baseline.source1",
+      "publisher": "scikit-learn",
+      "title": "Metrics and scoring",
+      "url": "https://scikit-learn.org/stable/modules/model_evaluation.html",
+      "purpose": "Đối chiếu confusion matrix và độ đo hồi quy.",
+      "versionScope": "Tài liệu tham chiếu",
+      "retrievedOn": "2026-11-26",
+      "topicIds": [
+        80
+      ],
+      "licenseStatus": "reference_link_only_no_copied_assets",
+      "attribution": "scikit-learn",
+      "notes": "Đọc sâu tùy chọn."
+    }
+  ],
+  "variantSets": [
+    {
+      "id": "baseline.concept.variants",
+      "fixtureRef": "baseline.concept.fixtures",
+      "variants": [
+        {
+          "id": "baseline.concept.a",
+          "context": "Target lệch và dùng MAE.",
+          "solution": "Median từ train cho MAE. Seasonal naive từ lượt tương ứng trước. So với chính sách cũ.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "constant",
+              "label": "Đường chuẩn dự đoán hằng khi đo MAE",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Median trên train"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Mean trên test"
+                }
+              ],
+              "feedback": "Median giảm tổng sai lệch tuyệt đối."
+            },
+            {
+              "kind": "choice",
+              "id": "season",
+              "label": "Ngày thứ Hai có chu kỳ tuần",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Giá trị thực tế thứ Hai dự báo"
+                },
+                {
+                  "id": "correct",
+                  "label": "Giá trị thứ Hai tuần trước"
+                }
+              ],
+              "feedback": "Chỉ dùng dữ liệu quá khứ."
+            }
+          ]
+        },
+        {
+          "id": "baseline.concept.b",
+          "context": "Nhu cầu ngày trong tuần có mẫu mùa vụ.",
+          "solution": "Median từ train cho MAE. Seasonal naive từ lượt tương ứng trước. So với chính sách cũ.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "constant",
+              "label": "Đường chuẩn dự đoán hằng khi đo MAE",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Mean trên test"
+                },
+                {
+                  "id": "correct",
+                  "label": "Median trên train"
+                }
+              ],
+              "feedback": "Median giảm tổng sai lệch tuyệt đối."
+            },
+            {
+              "kind": "choice",
+              "id": "season",
+              "label": "Ngày thứ Hai có chu kỳ tuần",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Giá trị thứ Hai tuần trước"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Giá trị thực tế thứ Hai dự báo"
+                }
+              ],
+              "feedback": "Chỉ dùng dữ liệu quá khứ."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "baseline.tool.variants",
+      "fixtureRef": "baseline.tool.fixtures",
+      "variants": [
+        {
+          "id": "baseline.tool.a",
+          "context": "Đo MAE ở bài hồi quy.",
+          "solution": "Dùng DummyRegressor(strategy=\"median\") và DummyClassifier(strategy=\"most_frequent\").",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "reg",
+              "label": "Dùng trung vị làm dự đoán hằng",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "DummyRegressor(strategy=\"median\")"
+                },
+                {
+                  "id": "wrong",
+                  "label": "DummyClassifier(strategy=\"most_frequent\")"
+                }
+              ],
+              "feedback": "Giá trị liên tục dùng regressor."
+            },
+            {
+              "kind": "choice",
+              "id": "classifier",
+              "label": "Mốc đo lớp phổ biến",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "DummyRegressor(strategy=\"mean\")"
+                },
+                {
+                  "id": "correct",
+                  "label": "DummyClassifier(strategy=\"most_frequent\")"
+                }
+              ],
+              "feedback": "Classifier dự đoán nhãn."
+            }
+          ]
+        },
+        {
+          "id": "baseline.tool.b",
+          "context": "Đo baseline lớp phổ biến.",
+          "solution": "Dùng DummyRegressor(strategy=\"median\") và DummyClassifier(strategy=\"most_frequent\").",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "reg",
+              "label": "Dùng trung vị làm dự đoán hằng",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "DummyClassifier(strategy=\"most_frequent\")"
+                },
+                {
+                  "id": "correct",
+                  "label": "DummyRegressor(strategy=\"median\")"
+                }
+              ],
+              "feedback": "Giá trị liên tục dùng regressor."
+            },
+            {
+              "kind": "choice",
+              "id": "classifier",
+              "label": "Mốc đo lớp phổ biến",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "DummyClassifier(strategy=\"most_frequent\")"
+                },
+                {
+                  "id": "wrong",
+                  "label": "DummyRegressor(strategy=\"mean\")"
+                }
+              ],
+              "feedback": "Classifier dự đoán nhãn."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "baseline.bug.variants",
+      "fixtureRef": "baseline.bug.fixtures",
+      "variants": [
+        {
+          "id": "baseline.bug.a",
+          "context": "Model A hơn model B nhưng chưa so quy tắc cũ.",
+          "solution": "So cùng tập với cách đang làm. Bỏ feature chưa sinh tại lúc chấm.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "comparison",
+              "label": "Thêm mốc để biết model có đóng góp",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Đo dummy và chính sách hiện tại trên cùng tập"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Chỉ so mô hình A và B"
+                }
+              ],
+              "feedback": "Cần căn cứ khi thay cách vận hành."
+            },
+            {
+              "kind": "choice",
+              "id": "availability",
+              "label": "Baseline dùng số liệu tương lai",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Giữ vì chỉ là baseline"
+                },
+                {
+                  "id": "correct",
+                  "label": "Thay bằng giá trị sẵn trước mốc dự đoán"
+                }
+              ],
+              "feedback": "Baseline phải thực thi được."
+            }
+          ]
+        },
+        {
+          "id": "baseline.bug.b",
+          "context": "Heuristic dùng dữ liệu cuối ngày để quyết định đầu ngày.",
+          "solution": "So cùng tập với cách đang làm. Bỏ feature chưa sinh tại lúc chấm.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "comparison",
+              "label": "Thêm mốc để biết model có đóng góp",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Chỉ so mô hình A và B"
+                },
+                {
+                  "id": "correct",
+                  "label": "Đo dummy và chính sách hiện tại trên cùng tập"
+                }
+              ],
+              "feedback": "Cần căn cứ khi thay cách vận hành."
+            },
+            {
+              "kind": "choice",
+              "id": "availability",
+              "label": "Baseline dùng số liệu tương lai",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Thay bằng giá trị sẵn trước mốc dự đoán"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Giữ vì chỉ là baseline"
+                }
+              ],
+              "feedback": "Baseline phải thực thi được."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "baseline.practice.variants",
+      "fixtureRef": "baseline.practice.fixtures",
+      "variants": [
+        {
+          "id": "baseline.practice.a",
+          "context": "Ứng viên trên ticket và chuỗi đơn.",
+          "solution": "Fit dummy trên train. Đo cả ba cách trên cùng holdout và giới hạn data timing.",
+          "fields": [],
+          "exercise": {
+            "kind": "code",
+            "lab": {
+              "kind": "code",
+              "id": "baseline.measure.0",
+              "title": "So dummy, quy tắc nghiệp vụ và ứng viên",
+              "description": "Viết compare_baselines(case). Fit DummyClassifier most_frequent từ train_labels và DummyRegressor median từ train_values. X dummy là cột 0. Trả f1: dummy, heuristic (classifier_scores ≥ policy), candidate (cls_candidate) trên labels. Dùng F1 lớp 1 với zero_division=0. Trả mae: dummy, seasonal_naive (prior cùng kỳ trước), candidate (reg_candidate), đo trên reg_truth. Giá trị là số chưa làm tròn.",
+              "language": "python",
+              "packages": "sklearn",
+              "starter": "# Viết lời giải ở đây.\n",
+              "fixtures": [
+                {
+                  "id": "case.0",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"train_values\":[10,11,11,11,47],\"train_labels\":[0,0,0,1,1],\"reg_truth\":[11,13,27],\"prior\":[9,11,24],\"classifier_scores\":[2,4,6,8],\"labels\":[0,1,0,1],\"cls_candidate\":[0,0,0,1],\"reg_candidate\":[10,12,23],\"policy\":6}"
+                    }
+                  ],
+                  "tables": []
+                },
+                {
+                  "id": "case.1",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"train_values\":[1,1,22],\"train_labels\":[0,1,0],\"reg_truth\":[1,0],\"prior\":[1,2],\"classifier_scores\":[0,3],\"labels\":[0,1],\"cls_candidate\":[1,1],\"reg_candidate\":[1,0],\"policy\":3}"
+                    }
+                  ],
+                  "tables": []
+                }
+              ],
+              "contract": {
+                "output": "result",
+                "functions": [
+                  "compare_baselines"
+                ],
+                "vectorized": false
+              }
+            },
+            "expected": [
+              {
+                "f1": {
+                  "dummy": 0,
+                  "heuristic": 0.5,
+                  "candidate": 0.6666666666666666
+                },
+                "mae": {
+                  "dummy": 6,
+                  "seasonal_naive": 2.3333333333333335,
+                  "candidate": 2
+                }
+              },
+              {
+                "f1": {
+                  "dummy": 0,
+                  "heuristic": 1,
+                  "candidate": 0.6666666666666666
+                },
+                "mae": {
+                  "dummy": 0.5,
+                  "seasonal_naive": 1,
+                  "candidate": 0
+                }
+              }
+            ],
+            "solution": "import json\nfrom pathlib import Path\nfrom sklearn.dummy import DummyClassifier, DummyRegressor\nfrom sklearn.metrics import f1_score, mean_absolute_error\n\ndef compare_baselines(case):\n    x_class = [[0]] * len(case[\"train_labels\"])\n    x_reg = [[0]] * len(case[\"train_values\"])\n    cls = DummyClassifier(strategy=\"most_frequent\").fit(x_class, case[\"train_labels\"])\n    reg = DummyRegressor(strategy=\"median\").fit(x_reg, case[\"train_values\"])\n    y, values = case[\"labels\"], case[\"reg_truth\"]\n    f1 = lambda pred: float(f1_score(y, pred, zero_division=0))\n    mae = lambda pred: float(mean_absolute_error(values, pred))\n    return {\n        \"f1\": {\"dummy\": f1(cls.predict([[0]] * len(y))),\n               \"heuristic\": f1([int(s >= case[\"policy\"]) for s in case[\"classifier_scores\"]]),\n               \"candidate\": f1(case[\"cls_candidate\"])},\n        \"mae\": {\"dummy\": mae(reg.predict([[0]] * len(values))),\n                \"seasonal_naive\": mae(case[\"prior\"]), \"candidate\": mae(case[\"reg_candidate\"])},\n    }\n\nresult = compare_baselines(json.loads(Path(\"data.json\").read_text(encoding=\"utf8\")))\n",
+            "tolerance": 1e-8,
+            "feedback": "Đối chiếu đầu ra trên các bộ dữ liệu. Kiểm tên biến hoặc tệp, đơn vị và trường hợp biên."
+          }
+        },
+        {
+          "id": "baseline.practice.b",
+          "context": "Ứng viên trên ca email và chuỗi mới.",
+          "solution": "Fit dummy trên train. Đo cả ba cách trên cùng holdout và giới hạn data timing.",
+          "fields": [],
+          "exercise": {
+            "kind": "code",
+            "lab": {
+              "kind": "code",
+              "id": "baseline.measure.1",
+              "title": "So dummy, quy tắc nghiệp vụ và ứng viên",
+              "description": "Viết compare_baselines(case). Fit DummyClassifier most_frequent từ train_labels và DummyRegressor median từ train_values. X dummy là cột 0. Trả f1: dummy, heuristic (classifier_scores ≥ policy), candidate (cls_candidate) trên labels. Dùng F1 lớp 1 với zero_division=0. Trả mae: dummy, seasonal_naive (prior cùng kỳ trước), candidate (reg_candidate), đo trên reg_truth. Giá trị là số chưa làm tròn.",
+              "language": "python",
+              "packages": "sklearn",
+              "starter": "# Viết lời giải ở đây.\n",
+              "fixtures": [
+                {
+                  "id": "case.0",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"train_values\":[3,4,5,6,7],\"train_labels\":[1,1,0,1,0],\"reg_truth\":[5,9,13],\"prior\":[4,8,12],\"classifier_scores\":[1,2,4,9],\"labels\":[0,0,1,1],\"cls_candidate\":[0,0,1,1],\"reg_candidate\":[6,8,12],\"policy\":5}"
+                    }
+                  ],
+                  "tables": []
+                },
+                {
+                  "id": "case.1",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"train_values\":[1,1,22],\"train_labels\":[0,1,0],\"reg_truth\":[1,0],\"prior\":[1,2],\"classifier_scores\":[0,3],\"labels\":[0,1],\"cls_candidate\":[1,1],\"reg_candidate\":[1,0],\"policy\":3}"
+                    }
+                  ],
+                  "tables": []
+                }
+              ],
+              "contract": {
+                "output": "result",
+                "functions": [
+                  "compare_baselines"
+                ],
+                "vectorized": false
+              }
+            },
+            "expected": [
+              {
+                "f1": {
+                  "dummy": 0.6666666666666666,
+                  "heuristic": 0.6666666666666666,
+                  "candidate": 1
+                },
+                "mae": {
+                  "dummy": 4,
+                  "seasonal_naive": 1,
+                  "candidate": 1
+                }
+              },
+              {
+                "f1": {
+                  "dummy": 0,
+                  "heuristic": 1,
+                  "candidate": 0.6666666666666666
+                },
+                "mae": {
+                  "dummy": 0.5,
+                  "seasonal_naive": 1,
+                  "candidate": 0
+                }
+              }
+            ],
+            "solution": "import json\nfrom pathlib import Path\nfrom sklearn.dummy import DummyClassifier, DummyRegressor\nfrom sklearn.metrics import f1_score, mean_absolute_error\n\ndef compare_baselines(case):\n    x_class = [[0]] * len(case[\"train_labels\"])\n    x_reg = [[0]] * len(case[\"train_values\"])\n    cls = DummyClassifier(strategy=\"most_frequent\").fit(x_class, case[\"train_labels\"])\n    reg = DummyRegressor(strategy=\"median\").fit(x_reg, case[\"train_values\"])\n    y, values = case[\"labels\"], case[\"reg_truth\"]\n    f1 = lambda pred: float(f1_score(y, pred, zero_division=0))\n    mae = lambda pred: float(mean_absolute_error(values, pred))\n    return {\n        \"f1\": {\"dummy\": f1(cls.predict([[0]] * len(y))),\n               \"heuristic\": f1([int(s >= case[\"policy\"]) for s in case[\"classifier_scores\"]]),\n               \"candidate\": f1(case[\"cls_candidate\"])},\n        \"mae\": {\"dummy\": mae(reg.predict([[0]] * len(values))),\n                \"seasonal_naive\": mae(case[\"prior\"]), \"candidate\": mae(case[\"reg_candidate\"])},\n    }\n\nresult = compare_baselines(json.loads(Path(\"data.json\").read_text(encoding=\"utf8\")))\n",
+            "tolerance": 1e-8,
+            "feedback": "Đối chiếu đầu ra trên các bộ dữ liệu. Kiểm tên biến hoặc tệp, đơn vị và trường hợp biên."
+          }
+        }
+      ]
+    }
+  ],
+  "integrity": {
+    "sha256": "a2a8c9cf39c1c23da23dec7baf7c46efaced0c414ba65194817c8866528e741e",
+    "sizeBytes": 14259
+  }
+}

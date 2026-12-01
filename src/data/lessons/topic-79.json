@@ -1,0 +1,2923 @@
+{
+  "lesson": {
+    "schemaVersion": 1,
+    "id": "topic.79",
+    "topicId": 79,
+    "scope": "topic",
+    "status": "review",
+    "revision": 1,
+    "title": "Error Analysis",
+    "objectives": [
+      {
+        "id": "errors.concept",
+        "text": "Nhận diện loại sai có hướng và mối liên hệ với hành động."
+      },
+      {
+        "id": "errors.tool",
+        "text": "Dùng groupby, confusion và residual đúng đầu vào."
+      },
+      {
+        "id": "errors.bug",
+        "text": "Đối chiếu đại diện, nhãn và dữ liệu trước sửa mô hình."
+      },
+      {
+        "id": "errors.practice",
+        "text": "Xếp FN trước, áp taxonomy có thứ tự và báo mẫu số theo kênh."
+      }
+    ],
+    "sourceRefs": [
+      {
+        "section": "objective",
+        "itemIndex": 0
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 0
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 1
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 2
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 3
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 4
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 5
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 0
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 1
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 2
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 0
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 0
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 1
+      },
+      {
+        "section": "doneCriteria",
+        "itemIndex": 0
+      }
+    ],
+    "sources": [
+      "errors.source1"
+    ],
+    "game": {
+      "type": "CODE_REFACTOR_LAB",
+      "language": "python",
+      "mode": "runtime",
+      "starterRef": "error.audit.0",
+      "allowedCommandIds": [
+        "run",
+        "submit"
+      ]
+    },
+    "challenges": [
+      {
+        "id": "errors.concept",
+        "pillar": "essence",
+        "required": true,
+        "prompt": "Đọc FP, FN và residual",
+        "variantSetId": "errors.concept.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "errors.concept.fixtures"
+        },
+        "hints": [
+          "Đọc tình huống.",
+          "Xác định điều cần kiểm.",
+          "Đối chiếu với ví dụ trong Khám phá."
+        ]
+      },
+      {
+        "id": "errors.tool",
+        "pillar": "tooling",
+        "required": true,
+        "prompt": "Tạo bảng slice có mẫu số",
+        "variantSetId": "errors.tool.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "errors.tool.fixtures"
+        },
+        "hints": [
+          "Đọc tình huống.",
+          "Xác định điều cần kiểm.",
+          "Đối chiếu với ví dụ trong Khám phá."
+        ]
+      },
+      {
+        "id": "errors.bug",
+        "pillar": "pitfall",
+        "required": true,
+        "prompt": "Sửa kết luận từ ví dụ chọn tay",
+        "variantSetId": "errors.bug.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "errors.bug.fixtures"
+        },
+        "hints": [
+          "Đọc tình huống.",
+          "Xác định điều cần kiểm.",
+          "Đối chiếu với ví dụ trong Khám phá."
+        ]
+      },
+      {
+        "id": "errors.practice",
+        "pillar": "practice",
+        "required": true,
+        "prompt": "Tạo bảng 100 lỗi ưu tiên theo chi phí",
+        "variantSetId": "errors.practice.variants",
+        "validator": {
+          "id": "runtime.code",
+          "version": 1,
+          "fixtureRef": "errors.practice.fixtures"
+        },
+        "hints": [
+          "Đọc tên cột và hợp đồng đầu ra.",
+          "Chạy thử với fixture đang mở.",
+          "Kiểm trường hợp biên trước khi nộp."
+        ]
+      }
+    ],
+    "coverage": [
+      {
+        "section": "objective",
+        "itemIndex": 0,
+        "competencyId": "errors.practice",
+        "challengeIds": [
+          "errors.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 0,
+        "competencyId": "errors.concept",
+        "challengeIds": [
+          "errors.concept",
+          "errors.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 1,
+        "competencyId": "errors.concept",
+        "challengeIds": [
+          "errors.concept",
+          "errors.tool"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 2,
+        "competencyId": "errors.tool",
+        "challengeIds": [
+          "errors.tool",
+          "errors.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 3,
+        "competencyId": "errors.bug",
+        "challengeIds": [
+          "errors.bug",
+          "errors.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 4,
+        "competencyId": "errors.practice",
+        "challengeIds": [
+          "errors.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 5,
+        "competencyId": "errors.bug",
+        "challengeIds": [
+          "errors.bug",
+          "errors.practice"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 0,
+        "competencyId": "errors.tool",
+        "challengeIds": [
+          "errors.tool",
+          "errors.practice"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 1,
+        "competencyId": "errors.tool",
+        "challengeIds": [
+          "errors.tool",
+          "errors.practice"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 2,
+        "competencyId": "errors.concept",
+        "challengeIds": [
+          "errors.concept",
+          "errors.tool"
+        ]
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 0,
+        "competencyId": "errors.practice",
+        "challengeIds": [
+          "errors.practice"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 0,
+        "competencyId": "errors.bug",
+        "challengeIds": [
+          "errors.bug",
+          "errors.practice"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 1,
+        "competencyId": "errors.bug",
+        "challengeIds": [
+          "errors.bug",
+          "errors.practice"
+        ]
+      },
+      {
+        "section": "doneCriteria",
+        "itemIndex": 0,
+        "competencyId": "errors.practice",
+        "challengeIds": [
+          "errors.practice"
+        ]
+      }
+    ],
+    "passPolicy": {
+      "requiredPillars": [
+        "essence",
+        "tooling",
+        "pitfall",
+        "practice"
+      ]
+    }
+  },
+  "labs": [
+    {
+      "kind": "decision",
+      "id": "error.audit.0",
+      "title": "Chọn hướng điều tra theo lát dữ liệu",
+      "description": "So tổng số, mẫu số và loại sai trong mỗi kênh. Đọc cả trường hợp biến đổi thiếu và nhãn đang chờ kiểm.",
+      "stages": [
+        {
+          "id": "rate",
+          "label": "Kênh có nhiều FN hơn",
+          "options": [
+            {
+              "id": "a",
+              "label": "So FN trên tổng dương và theo cỡ mẫu",
+              "note": "Kênh lớn hơn có thể có nhiều lỗi dù tỷ lệ thấp."
+            },
+            {
+              "id": "b",
+              "label": "Chỉ so số lỗi đếm được",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "label",
+          "label": "Lỗi tập trung ở dòng có tranh cãi nhãn",
+          "options": [
+            {
+              "id": "a",
+              "label": "Tăng độ sâu model ngay",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "b",
+              "label": "Rà lại nhãn với quy tắc đã chốt",
+              "note": "Sửa nhãn có thể đổi cả dữ liệu học và phép đo."
+            }
+          ]
+        },
+        {
+          "id": "action",
+          "label": "Lỗi theo giờ có dữ liệu thiếu",
+          "options": [
+            {
+              "id": "a",
+              "label": "Kiểm dữ liệu và nguồn feature, đo lại trên lát tương ứng",
+              "note": "Cần mối liên hệ từ giả thuyết đến evidence."
+            },
+            {
+              "id": "b",
+              "label": "Dựa vào 5 ví dụ để kết luận nguyên nhân",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "kind": "table",
+        "columns": [
+          "Kênh",
+          "Dương thực",
+          "FN",
+          "FP"
+        ],
+        "rows": [
+          [
+            "chat",
+            40,
+            6,
+            4
+          ],
+          [
+            "email",
+            10,
+            4,
+            3
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "decision",
+      "id": "error.audit.1",
+      "title": "Chọn hướng điều tra theo lát dữ liệu",
+      "description": "So tổng số, mẫu số và loại sai trong mỗi kênh. Đọc cả trường hợp biến đổi thiếu và nhãn đang chờ kiểm.",
+      "stages": [
+        {
+          "id": "rate",
+          "label": "Kênh có nhiều FN hơn",
+          "options": [
+            {
+              "id": "a",
+              "label": "So FN trên tổng dương và theo cỡ mẫu",
+              "note": "Kênh lớn hơn có thể có nhiều lỗi dù tỷ lệ thấp."
+            },
+            {
+              "id": "b",
+              "label": "Chỉ so số lỗi đếm được",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "label",
+          "label": "Lỗi tập trung ở dòng có tranh cãi nhãn",
+          "options": [
+            {
+              "id": "a",
+              "label": "Tăng độ sâu model ngay",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "b",
+              "label": "Rà lại nhãn với quy tắc đã chốt",
+              "note": "Sửa nhãn có thể đổi cả dữ liệu học và phép đo."
+            }
+          ]
+        },
+        {
+          "id": "action",
+          "label": "Lỗi theo giờ có dữ liệu thiếu",
+          "options": [
+            {
+              "id": "a",
+              "label": "Kiểm dữ liệu và nguồn feature, đo lại trên lát tương ứng",
+              "note": "Cần mối liên hệ từ giả thuyết đến evidence."
+            },
+            {
+              "id": "b",
+              "label": "Dựa vào 5 ví dụ để kết luận nguyên nhân",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "kind": "table",
+        "columns": [
+          "Kênh",
+          "Dương thực",
+          "FN",
+          "FP"
+        ],
+        "rows": [
+          [
+            "chat",
+            10,
+            3,
+            4
+          ],
+          [
+            "email",
+            60,
+            12,
+            8
+          ]
+        ]
+      }
+    }
+  ],
+  "guide": {
+    "intro": "Dùng lỗi để chọn việc cần cải thiện. So kiểu lỗi, mẫu số và lát dữ liệu, rồi lập danh sách 100 trường hợp ưu tiên để review.",
+    "next": "Đọc phân bố sai giữa hai kênh rồi sinh bảng audit từ dự đoán giữ riêng.",
+    "methods": [
+      {
+        "label": "Đọc sai số đúng theo bài toán",
+        "description": "FP dự đoán dương khi nhãn âm. FN bỏ sót nhãn dương. Với hồi quy, residual = y − dự đoán, số dương biểu thị dự đoán thấp hơn thực tế."
+      },
+      {
+        "label": "So lát đủ bằng chứng",
+        "description": "Nhóm theo segment, thời gian hoặc khoảng đầu vào. Báo cỡ mẫu và mẫu số liên quan. Xem thêm biểu đồ residual để tìm cấu trúc sai thay vì chỉ nhìn MAE gộp."
+      },
+      {
+        "label": "Taxonomy là giả thuyết cần kiểm",
+        "description": "Cờ nhãn nghi vấn, feature thiếu và ca khó giúp xếp ưu tiên. Rà độc lập nhãn và luồng dữ liệu trước khi thay model. Giữ phần unknown để tránh gán nguyên nhân khi thiếu bằng chứng."
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "errors.source1",
+      "publisher": "scikit-learn",
+      "title": "Metrics and scoring",
+      "url": "https://scikit-learn.org/stable/modules/model_evaluation.html",
+      "purpose": "Đối chiếu confusion matrix và độ đo hồi quy.",
+      "versionScope": "Tài liệu tham chiếu",
+      "retrievedOn": "2026-11-26",
+      "topicIds": [
+        79
+      ],
+      "licenseStatus": "reference_link_only_no_copied_assets",
+      "attribution": "scikit-learn",
+      "notes": "Đọc sâu tùy chọn."
+    }
+  ],
+  "variantSets": [
+    {
+      "id": "errors.concept.variants",
+      "fixtureRef": "errors.concept.fixtures",
+      "variants": [
+        {
+          "id": "errors.concept.a",
+          "context": "Một ticket breach bị bỏ qua.",
+          "solution": "Ticket là FN. Residual bằng 8 cho ví dụ hồi quy.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "fn",
+              "label": "Nhãn 1, dự đoán 0",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "False negative"
+                },
+                {
+                  "id": "wrong",
+                  "label": "False positive"
+                }
+              ],
+              "feedback": "Nhãn dương bị bỏ sót."
+            },
+            {
+              "kind": "number",
+              "id": "residual",
+              "label": "Residual khi y = 38, dự đoán 30",
+              "expected": 8,
+              "tolerance": 0,
+              "feedback": "Lấy y trừ dự đoán."
+            }
+          ]
+        },
+        {
+          "id": "errors.concept.b",
+          "context": "Dự đoán thời gian là 30, thực tế 38.",
+          "solution": "Ticket là FN. Residual bằng 8 cho ví dụ hồi quy.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "fn",
+              "label": "Nhãn 1, dự đoán 0",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "False positive"
+                },
+                {
+                  "id": "correct",
+                  "label": "False negative"
+                }
+              ],
+              "feedback": "Nhãn dương bị bỏ sót."
+            },
+            {
+              "kind": "number",
+              "id": "residual",
+              "label": "Residual khi y = 38, dự đoán 30",
+              "expected": 8,
+              "tolerance": 0,
+              "feedback": "Lấy y trừ dự đoán."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "errors.tool.variants",
+      "fixtureRef": "errors.tool.fixtures",
+      "variants": [
+        {
+          "id": "errors.tool.a",
+          "context": "Kênh có số ticket rất khác nhau.",
+          "solution": "groupby theo segment và đếm confusion. Với hồi quy, so residual theo khoảng backlog.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "slice",
+              "label": "So lỗi phân lớp giữa kênh",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "groupby theo kênh rồi tính TP/FP/FN/TN"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Sort theo điểm và đọc năm đầu"
+                }
+              ],
+              "feedback": "Mỗi lát cần số đúng/sai riêng."
+            },
+            {
+              "kind": "choice",
+              "id": "denom",
+              "label": "Mẫu số của FNR",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "FP + TN"
+                },
+                {
+                  "id": "correct",
+                  "label": "TP + FN"
+                }
+              ],
+              "feedback": "Đây là những dòng dương thực."
+            }
+          ]
+        },
+        {
+          "id": "errors.tool.b",
+          "context": "Sai số tăng ở backlog cao.",
+          "solution": "groupby theo segment và đếm confusion. Với hồi quy, so residual theo khoảng backlog.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "slice",
+              "label": "So lỗi phân lớp giữa kênh",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Sort theo điểm và đọc năm đầu"
+                },
+                {
+                  "id": "correct",
+                  "label": "groupby theo kênh rồi tính TP/FP/FN/TN"
+                }
+              ],
+              "feedback": "Mỗi lát cần số đúng/sai riêng."
+            },
+            {
+              "kind": "choice",
+              "id": "denom",
+              "label": "Mẫu số của FNR",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "TP + FN"
+                },
+                {
+                  "id": "wrong",
+                  "label": "FP + TN"
+                }
+              ],
+              "feedback": "Đây là những dòng dương thực."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "errors.bug.variants",
+      "fixtureRef": "errors.bug.fixtures",
+      "variants": [
+        {
+          "id": "errors.bug.a",
+          "context": "Năm lỗi email đều trống backlog.",
+          "solution": "Đo tần suất theo lát và kiểm chất lượng nguồn trước quyết định.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "evidence",
+              "label": "Trước khi kết luận lỗi tập trung ở một kênh",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Audit mẫu có quy tắc rồi so tỷ lệ và cỡ mẫu"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Chọn thêm ví dụ có vẻ cùng lỗi"
+                }
+              ],
+              "feedback": "Quy tắc chọn trước giúp giảm thiên lệch."
+            },
+            {
+              "kind": "choice",
+              "id": "labels",
+              "label": "Nghi ngờ nhãn không nhất quán",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Tune hyperparameter đến khi score tăng"
+                },
+                {
+                  "id": "correct",
+                  "label": "Kiểm lại nhãn có hướng dẫn và đo lại sau sửa"
+                }
+              ],
+              "feedback": "Mô hình học và được chấm theo nhãn đó."
+            }
+          ]
+        },
+        {
+          "id": "errors.bug.b",
+          "context": "Một tập có nhãn người chấm không nhất quán.",
+          "solution": "Đo tần suất theo lát và kiểm chất lượng nguồn trước quyết định.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "evidence",
+              "label": "Trước khi kết luận lỗi tập trung ở một kênh",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Chọn thêm ví dụ có vẻ cùng lỗi"
+                },
+                {
+                  "id": "correct",
+                  "label": "Audit mẫu có quy tắc rồi so tỷ lệ và cỡ mẫu"
+                }
+              ],
+              "feedback": "Quy tắc chọn trước giúp giảm thiên lệch."
+            },
+            {
+              "kind": "choice",
+              "id": "labels",
+              "label": "Nghi ngờ nhãn không nhất quán",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Kiểm lại nhãn có hướng dẫn và đo lại sau sửa"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Tune hyperparameter đến khi score tăng"
+                }
+              ],
+              "feedback": "Mô hình học và được chấm theo nhãn đó."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "errors.practice.variants",
+      "fixtureRef": "errors.practice.fixtures",
+      "variants": [
+        {
+          "id": "errors.practice.a",
+          "context": "Review dự đoán giữ riêng ở kỳ A.",
+          "solution": "Tạo đúng số hàng, thứ tự và nhóm lý do. Giữ unknown khi không có cờ.",
+          "fields": [],
+          "exercise": {
+            "kind": "code",
+            "lab": {
+              "kind": "code",
+              "id": "error.slices.0",
+              "title": "Xếp hạng và phân loại 100 lỗi",
+              "description": "Dùng pandas. audit_errors(case) trả slices theo segment → {n,fp,fn} trên mọi dòng và audit là 100 lỗi đầu. FN có trọng số 3, FP 1. Xếp weight giảm, id tăng. Mỗi phần tử audit là [id, \"FN\"|\"FP\", reason]. Reason theo cờ, mức ưu tiên label_review > missing → missing_feature > hard → hard_example > unknown. Đây là diện cần điều tra, chưa kết luận nguyên nhân.",
+              "language": "python",
+              "packages": "pandas",
+              "starter": "# Viết lời giải ở đây.\n",
+              "fixtures": [
+                {
+                  "id": "case.0",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"rows\":[{\"id\":\"T001\",\"segment\":\"chat\",\"actual\":1,\"predicted\":1,\"missing\":true,\"label_review\":true,\"hard\":true},{\"id\":\"T002\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T003\",\"segment\":\"chat\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T004\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":true},{\"id\":\"T005\",\"segment\":\"chat\",\"actual\":1,\"predicted\":0,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T006\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":true,\"label_review\":false,\"hard\":false},{\"id\":\"T007\",\"segment\":\"chat\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":true},{\"id\":\"T008\",\"segment\":\"email\",\"actual\":0,\"predicted\":0,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T009\",\"segment\":\"chat\",\"actual\":1,\"predicted\":0,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T010\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":true},{\"id\":\"T011\",\"segment\":\"chat\",\"actual\":0,\"predicted\":1,\"missing\":true,\"label_review\":false,\"hard\":false},{\"id\":\"T012\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":true,\"hard\":false},{\"id\":\"T013\",\"segment\":\"chat\",\"actual\":1,\"predicted\":0,\"missing\":false,\"label_review\":false,\"hard\":true},{\"id\":\"T014\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T015\",\"segment\":\"chat\",\"actual\":0,\"predicted\":0,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T016\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":true,\"label_review\":false,\"hard\":true},{\"id\":\"T017\",\"segment\":\"chat\",\"actual\":1,\"predicted\":0,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T018\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T019\",\"segment\":\"chat\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":true},{\"id\":\"T020\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T021\",\"segment\":\"chat\",\"actual\":1,\"predicted\":0,\"missing\":true,\"label_review\":false,\"hard\":false},{\"id\":\"T022\",\"segment\":\"email\",\"actual\":0,\"predicted\":0,\"missing\":false,\"label_review\":false,\"hard\":true},{\"id\":\"T023\",\"segment\":\"chat\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":true,\"hard\":false},{\"id\":\"T024\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T025\",\"segment\":\"chat\",\"actual\":1,\"predicted\":0,\"missing\":false,\"label_review\":false,\"hard\":true},{\"id\":\"T026\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":true,\"label_review\":false,\"hard\":false},{\"id\":\"T027\",\"segment\":\"chat\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T028\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":true},{\"id\":\"T029\",\"segment\":\"chat\",\"actual\":1,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T030\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T031\",\"segment\":\"chat\",\"actual\":0,\"predicted\":1,\"missing\":true,\"label_review\":false,\"hard\":true},{\"id\":\"T032\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T033\",\"segment\":\"chat\",\"actual\":1,\"predicted\":0,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T034\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":true,\"hard\":true},{\"id\":\"T035\",\"segment\":\"chat\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T036\",\"segment\":\"email\",\"actual\":0,\"predicted\":0,\"missing\":true,\"label_review\":false,\"hard\":false},{\"id\":\"T037\",\"segment\":\"chat\",\"actual\":1,\"predicted\":0,\"missing\":false,\"label_review\":false,\"hard\":true},{\"id\":\"T038\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T039\",\"segment\":\"chat\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T040\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":true},{\"id\":\"T041\",\"segment\":\"chat\",\"actual\":1,\"predicted\":0,\"missing\":true,\"label_review\":false,\"hard\":false},{\"id\":\"T042\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T043\",\"segment\":\"chat\",\"actual\":0,\"predicted\":0,\"missing\":false,\"label_review\":false,\"hard\":true},{\"id\":\"T044\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T045\",\"segment\":\"chat\",\"actual\":1,\"predicted\":0,\"missing\":false,\"label_review\":true,\"hard\":false},{\"id\":\"T046\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":true,\"label_review\":false,\"hard\":true},{\"id\":\"T047\",\"segment\":\"chat\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T048\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T049\",\"segment\":\"chat\",\"actual\":1,\"predicted\":0,\"missing\":false,\"label_review\":false,\"hard\":true},{\"id\":\"T050\",\"segment\":\"email\",\"actual\":0,\"predicted\":0,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T051\",\"segment\":\"chat\",\"actual\":0,\"predicted\":1,\"missing\":true,\"label_review\":false,\"hard\":false},{\"id\":\"T052\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":true},{\"id\":\"T053\",\"segment\":\"chat\",\"actual\":1,\"predicted\":0,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T054\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T055\",\"segment\":\"chat\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":true},{\"id\":\"T056\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":true,\"label_review\":true,\"hard\":false},{\"id\":\"T057\",\"segment\":\"chat\",\"actual\":1,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T058\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":true},{\"id\":\"T059\",\"segment\":\"chat\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T060\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T061\",\"segment\":\"chat\",\"actual\":1,\"predicted\":0,\"missing\":true,\"label_review\":false,\"hard\":true},{\"id\":\"T062\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T063\",\"segment\":\"chat\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T064\",\"segment\":\"email\",\"actual\":0,\"predicted\":0,\"missing\":false,\"label_review\":false,\"hard\":true},{\"id\":\"T065\",\"segment\":\"chat\",\"actual\":1,\"predicted\":0,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T066\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":true,\"label_review\":false,\"hard\":false},{\"id\":\"T067\",\"segment\":\"chat\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":true,\"hard\":true},{\"id\":\"T068\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T069\",\"segment\":\"chat\",\"actual\":1,\"predicted\":0,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T070\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":true},{\"id\":\"T071\",\"segment\":\"chat\",\"actual\":0,\"predicted\":0,\"missing\":true,\"label_review\":false,\"hard\":false},{\"id\":\"T072\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T073\",\"segment\":\"chat\",\"actual\":1,\"predicted\":0,\"missing\":false,\"label_review\":false,\"hard\":true},{\"id\":\"T074\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T075\",\"segment\":\"chat\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T076\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":true,\"label_review\":false,\"hard\":true},{\"id\":\"T077\",\"segment\":\"chat\",\"actual\":1,\"predicted\":0,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T078\",\"segment\":\"email\",\"actual\":0,\"predicted\":0,\"missing\":false,\"label_review\":true,\"hard\":false},{\"id\":\"T079\",\"segment\":\"chat\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":true},{\"id\":\"T080\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T081\",\"segment\":\"chat\",\"actual\":1,\"predicted\":0,\"missing\":true,\"label_review\":false,\"hard\":false},{\"id\":\"T082\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":true},{\"id\":\"T083\",\"segment\":\"chat\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T084\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T085\",\"segment\":\"chat\",\"actual\":1,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":true},{\"id\":\"T086\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":true,\"label_review\":false,\"hard\":false},{\"id\":\"T087\",\"segment\":\"chat\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T088\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":true},{\"id\":\"T089\",\"segment\":\"chat\",\"actual\":1,\"predicted\":0,\"missing\":false,\"label_review\":true,\"hard\":false},{\"id\":\"T090\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T091\",\"segment\":\"chat\",\"actual\":0,\"predicted\":1,\"missing\":true,\"label_review\":false,\"hard\":true},{\"id\":\"T092\",\"segment\":\"email\",\"actual\":0,\"predicted\":0,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T093\",\"segment\":\"chat\",\"actual\":1,\"predicted\":0,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T094\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":true},{\"id\":\"T095\",\"segment\":\"chat\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T096\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":true,\"label_review\":false,\"hard\":false},{\"id\":\"T097\",\"segment\":\"chat\",\"actual\":1,\"predicted\":0,\"missing\":false,\"label_review\":false,\"hard\":true},{\"id\":\"T098\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T099\",\"segment\":\"chat\",\"actual\":0,\"predicted\":0,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T100\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":true,\"hard\":true},{\"id\":\"T101\",\"segment\":\"chat\",\"actual\":1,\"predicted\":0,\"missing\":true,\"label_review\":false,\"hard\":false},{\"id\":\"T102\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T103\",\"segment\":\"chat\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":true},{\"id\":\"T104\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T105\",\"segment\":\"chat\",\"actual\":1,\"predicted\":0,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T106\",\"segment\":\"email\",\"actual\":0,\"predicted\":0,\"missing\":true,\"label_review\":false,\"hard\":true},{\"id\":\"T107\",\"segment\":\"chat\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T108\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T109\",\"segment\":\"chat\",\"actual\":1,\"predicted\":0,\"missing\":false,\"label_review\":false,\"hard\":true},{\"id\":\"T110\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T111\",\"segment\":\"chat\",\"actual\":0,\"predicted\":1,\"missing\":true,\"label_review\":true,\"hard\":false},{\"id\":\"T112\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":true},{\"id\":\"T113\",\"segment\":\"chat\",\"actual\":1,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T114\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T115\",\"segment\":\"chat\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":true},{\"id\":\"T116\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":true,\"label_review\":false,\"hard\":false},{\"id\":\"T117\",\"segment\":\"chat\",\"actual\":1,\"predicted\":0,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T118\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":true},{\"id\":\"T119\",\"segment\":\"chat\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T120\",\"segment\":\"email\",\"actual\":0,\"predicted\":0,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T121\",\"segment\":\"chat\",\"actual\":1,\"predicted\":0,\"missing\":true,\"label_review\":false,\"hard\":true},{\"id\":\"T122\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":true,\"hard\":false},{\"id\":\"T123\",\"segment\":\"chat\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T124\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":true},{\"id\":\"T125\",\"segment\":\"chat\",\"actual\":1,\"predicted\":0,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T126\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":true,\"label_review\":false,\"hard\":false},{\"id\":\"T127\",\"segment\":\"chat\",\"actual\":0,\"predicted\":0,\"missing\":false,\"label_review\":false,\"hard\":true},{\"id\":\"T128\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T129\",\"segment\":\"chat\",\"actual\":1,\"predicted\":0,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T130\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":true},{\"id\":\"T131\",\"segment\":\"chat\",\"actual\":0,\"predicted\":1,\"missing\":true,\"label_review\":false,\"hard\":false},{\"id\":\"T132\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T133\",\"segment\":\"chat\",\"actual\":1,\"predicted\":0,\"missing\":false,\"label_review\":true,\"hard\":true},{\"id\":\"T134\",\"segment\":\"email\",\"actual\":0,\"predicted\":0,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T135\",\"segment\":\"chat\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T136\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":true,\"label_review\":false,\"hard\":true},{\"id\":\"T137\",\"segment\":\"chat\",\"actual\":1,\"predicted\":0,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T138\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T139\",\"segment\":\"chat\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":true},{\"id\":\"T140\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T141\",\"segment\":\"chat\",\"actual\":1,\"predicted\":1,\"missing\":true,\"label_review\":false,\"hard\":false},{\"id\":\"T142\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":true},{\"id\":\"T143\",\"segment\":\"chat\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T144\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":true,\"hard\":false}],\"limit\":100}"
+                    }
+                  ],
+                  "tables": []
+                },
+                {
+                  "id": "case.1",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"rows\":[{\"id\":\"T001\",\"segment\":\"chat\",\"actual\":0,\"predicted\":0,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T002\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":true},{\"id\":\"T003\",\"segment\":\"chat\",\"actual\":1,\"predicted\":0,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T004\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":true,\"label_review\":false,\"hard\":false},{\"id\":\"T005\",\"segment\":\"chat\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":true},{\"id\":\"T006\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T007\",\"segment\":\"chat\",\"actual\":1,\"predicted\":0,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T008\",\"segment\":\"email\",\"actual\":0,\"predicted\":0,\"missing\":false,\"label_review\":false,\"hard\":true},{\"id\":\"T009\",\"segment\":\"chat\",\"actual\":0,\"predicted\":1,\"missing\":true,\"label_review\":false,\"hard\":false},{\"id\":\"T010\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":true,\"hard\":false},{\"id\":\"T011\",\"segment\":\"chat\",\"actual\":1,\"predicted\":0,\"missing\":false,\"label_review\":false,\"hard\":true},{\"id\":\"T012\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T013\",\"segment\":\"chat\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T014\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":true,\"label_review\":false,\"hard\":true},{\"id\":\"T015\",\"segment\":\"chat\",\"actual\":1,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T016\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T017\",\"segment\":\"chat\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":true},{\"id\":\"T018\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T019\",\"segment\":\"chat\",\"actual\":1,\"predicted\":0,\"missing\":true,\"label_review\":false,\"hard\":false},{\"id\":\"T020\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":true},{\"id\":\"T021\",\"segment\":\"chat\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":true,\"hard\":false},{\"id\":\"T022\",\"segment\":\"email\",\"actual\":0,\"predicted\":0,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T023\",\"segment\":\"chat\",\"actual\":1,\"predicted\":0,\"missing\":false,\"label_review\":false,\"hard\":true},{\"id\":\"T024\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":true,\"label_review\":false,\"hard\":false},{\"id\":\"T025\",\"segment\":\"chat\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T026\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":true},{\"id\":\"T027\",\"segment\":\"chat\",\"actual\":1,\"predicted\":0,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T028\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T029\",\"segment\":\"chat\",\"actual\":0,\"predicted\":0,\"missing\":true,\"label_review\":false,\"hard\":true},{\"id\":\"T030\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T031\",\"segment\":\"chat\",\"actual\":1,\"predicted\":0,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T032\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":true,\"hard\":true},{\"id\":\"T033\",\"segment\":\"chat\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T034\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":true,\"label_review\":false,\"hard\":false},{\"id\":\"T035\",\"segment\":\"chat\",\"actual\":1,\"predicted\":0,\"missing\":false,\"label_review\":false,\"hard\":true},{\"id\":\"T036\",\"segment\":\"email\",\"actual\":0,\"predicted\":0,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T037\",\"segment\":\"chat\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T038\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":true},{\"id\":\"T039\",\"segment\":\"chat\",\"actual\":1,\"predicted\":0,\"missing\":true,\"label_review\":false,\"hard\":false},{\"id\":\"T040\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T041\",\"segment\":\"chat\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":true},{\"id\":\"T042\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T043\",\"segment\":\"chat\",\"actual\":1,\"predicted\":1,\"missing\":false,\"label_review\":true,\"hard\":false},{\"id\":\"T044\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":true,\"label_review\":false,\"hard\":true},{\"id\":\"T045\",\"segment\":\"chat\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T046\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T047\",\"segment\":\"chat\",\"actual\":1,\"predicted\":0,\"missing\":false,\"label_review\":false,\"hard\":true},{\"id\":\"T048\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T049\",\"segment\":\"chat\",\"actual\":0,\"predicted\":1,\"missing\":true,\"label_review\":false,\"hard\":false},{\"id\":\"T050\",\"segment\":\"email\",\"actual\":0,\"predicted\":0,\"missing\":false,\"label_review\":false,\"hard\":true},{\"id\":\"T051\",\"segment\":\"chat\",\"actual\":1,\"predicted\":0,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T052\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T053\",\"segment\":\"chat\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":true},{\"id\":\"T054\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":true,\"label_review\":true,\"hard\":false},{\"id\":\"T055\",\"segment\":\"chat\",\"actual\":1,\"predicted\":0,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T056\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":true},{\"id\":\"T057\",\"segment\":\"chat\",\"actual\":0,\"predicted\":0,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T058\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T059\",\"segment\":\"chat\",\"actual\":1,\"predicted\":0,\"missing\":true,\"label_review\":false,\"hard\":true},{\"id\":\"T060\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T061\",\"segment\":\"chat\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T062\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":true},{\"id\":\"T063\",\"segment\":\"chat\",\"actual\":1,\"predicted\":0,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T064\",\"segment\":\"email\",\"actual\":0,\"predicted\":0,\"missing\":true,\"label_review\":false,\"hard\":false},{\"id\":\"T065\",\"segment\":\"chat\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":true,\"hard\":true},{\"id\":\"T066\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T067\",\"segment\":\"chat\",\"actual\":1,\"predicted\":0,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T068\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":true},{\"id\":\"T069\",\"segment\":\"chat\",\"actual\":0,\"predicted\":1,\"missing\":true,\"label_review\":false,\"hard\":false},{\"id\":\"T070\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T071\",\"segment\":\"chat\",\"actual\":1,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":true},{\"id\":\"T072\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T073\",\"segment\":\"chat\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T074\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":true,\"label_review\":false,\"hard\":true},{\"id\":\"T075\",\"segment\":\"chat\",\"actual\":1,\"predicted\":0,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T076\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":true,\"hard\":false},{\"id\":\"T077\",\"segment\":\"chat\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":true},{\"id\":\"T078\",\"segment\":\"email\",\"actual\":0,\"predicted\":0,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T079\",\"segment\":\"chat\",\"actual\":1,\"predicted\":0,\"missing\":true,\"label_review\":false,\"hard\":false},{\"id\":\"T080\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":true},{\"id\":\"T081\",\"segment\":\"chat\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T082\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T083\",\"segment\":\"chat\",\"actual\":1,\"predicted\":0,\"missing\":false,\"label_review\":false,\"hard\":true},{\"id\":\"T084\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":true,\"label_review\":false,\"hard\":false},{\"id\":\"T085\",\"segment\":\"chat\",\"actual\":0,\"predicted\":0,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T086\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":true},{\"id\":\"T087\",\"segment\":\"chat\",\"actual\":1,\"predicted\":0,\"missing\":false,\"label_review\":true,\"hard\":false},{\"id\":\"T088\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T089\",\"segment\":\"chat\",\"actual\":0,\"predicted\":1,\"missing\":true,\"label_review\":false,\"hard\":true},{\"id\":\"T090\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T091\",\"segment\":\"chat\",\"actual\":1,\"predicted\":0,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T092\",\"segment\":\"email\",\"actual\":0,\"predicted\":0,\"missing\":false,\"label_review\":false,\"hard\":true},{\"id\":\"T093\",\"segment\":\"chat\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T094\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":true,\"label_review\":false,\"hard\":false},{\"id\":\"T095\",\"segment\":\"chat\",\"actual\":1,\"predicted\":0,\"missing\":false,\"label_review\":false,\"hard\":true},{\"id\":\"T096\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T097\",\"segment\":\"chat\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T098\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":true,\"hard\":true},{\"id\":\"T099\",\"segment\":\"chat\",\"actual\":1,\"predicted\":1,\"missing\":true,\"label_review\":false,\"hard\":false},{\"id\":\"T100\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T101\",\"segment\":\"chat\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":true},{\"id\":\"T102\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T103\",\"segment\":\"chat\",\"actual\":1,\"predicted\":0,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T104\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":true,\"label_review\":false,\"hard\":true},{\"id\":\"T105\",\"segment\":\"chat\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T106\",\"segment\":\"email\",\"actual\":0,\"predicted\":0,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T107\",\"segment\":\"chat\",\"actual\":1,\"predicted\":0,\"missing\":false,\"label_review\":false,\"hard\":true},{\"id\":\"T108\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T109\",\"segment\":\"chat\",\"actual\":0,\"predicted\":1,\"missing\":true,\"label_review\":true,\"hard\":false},{\"id\":\"T110\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":true},{\"id\":\"T111\",\"segment\":\"chat\",\"actual\":1,\"predicted\":0,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T112\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T113\",\"segment\":\"chat\",\"actual\":0,\"predicted\":0,\"missing\":false,\"label_review\":false,\"hard\":true},{\"id\":\"T114\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":true,\"label_review\":false,\"hard\":false},{\"id\":\"T115\",\"segment\":\"chat\",\"actual\":1,\"predicted\":0,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T116\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":true},{\"id\":\"T117\",\"segment\":\"chat\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T118\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T119\",\"segment\":\"chat\",\"actual\":1,\"predicted\":0,\"missing\":true,\"label_review\":false,\"hard\":true},{\"id\":\"T120\",\"segment\":\"email\",\"actual\":0,\"predicted\":0,\"missing\":false,\"label_review\":true,\"hard\":false},{\"id\":\"T121\",\"segment\":\"chat\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T122\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":true},{\"id\":\"T123\",\"segment\":\"chat\",\"actual\":1,\"predicted\":0,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T124\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":true,\"label_review\":false,\"hard\":false},{\"id\":\"T125\",\"segment\":\"chat\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":true},{\"id\":\"T126\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T127\",\"segment\":\"chat\",\"actual\":1,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T128\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":true},{\"id\":\"T129\",\"segment\":\"chat\",\"actual\":0,\"predicted\":1,\"missing\":true,\"label_review\":false,\"hard\":false},{\"id\":\"T130\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T131\",\"segment\":\"chat\",\"actual\":1,\"predicted\":0,\"missing\":false,\"label_review\":true,\"hard\":true},{\"id\":\"T132\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T133\",\"segment\":\"chat\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T134\",\"segment\":\"email\",\"actual\":0,\"predicted\":0,\"missing\":true,\"label_review\":false,\"hard\":true},{\"id\":\"T135\",\"segment\":\"chat\",\"actual\":1,\"predicted\":0,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T136\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T137\",\"segment\":\"chat\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":true},{\"id\":\"T138\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T139\",\"segment\":\"chat\",\"actual\":1,\"predicted\":0,\"missing\":true,\"label_review\":false,\"hard\":false},{\"id\":\"T140\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":true},{\"id\":\"T141\",\"segment\":\"chat\",\"actual\":0,\"predicted\":0,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T142\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":true,\"hard\":false},{\"id\":\"T143\",\"segment\":\"chat\",\"actual\":1,\"predicted\":0,\"missing\":false,\"label_review\":false,\"hard\":true},{\"id\":\"T144\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":true,\"label_review\":false,\"hard\":false}],\"limit\":100}"
+                    }
+                  ],
+                  "tables": []
+                }
+              ],
+              "contract": {
+                "output": "result",
+                "functions": [
+                  "audit_errors"
+                ],
+                "vectorized": false
+              }
+            },
+            "expected": [
+              {
+                "slices": {
+                  "chat": {
+                    "n": 72,
+                    "fp": 31,
+                    "fn": 30
+                  },
+                  "email": {
+                    "n": 72,
+                    "fp": 62,
+                    "fn": 0
+                  }
+                },
+                "audit": [
+                  [
+                    "T005",
+                    "FN",
+                    "unknown"
+                  ],
+                  [
+                    "T009",
+                    "FN",
+                    "unknown"
+                  ],
+                  [
+                    "T013",
+                    "FN",
+                    "hard_example"
+                  ],
+                  [
+                    "T017",
+                    "FN",
+                    "unknown"
+                  ],
+                  [
+                    "T021",
+                    "FN",
+                    "missing_feature"
+                  ],
+                  [
+                    "T025",
+                    "FN",
+                    "hard_example"
+                  ],
+                  [
+                    "T033",
+                    "FN",
+                    "unknown"
+                  ],
+                  [
+                    "T037",
+                    "FN",
+                    "hard_example"
+                  ],
+                  [
+                    "T041",
+                    "FN",
+                    "missing_feature"
+                  ],
+                  [
+                    "T045",
+                    "FN",
+                    "label_review"
+                  ],
+                  [
+                    "T049",
+                    "FN",
+                    "hard_example"
+                  ],
+                  [
+                    "T053",
+                    "FN",
+                    "unknown"
+                  ],
+                  [
+                    "T061",
+                    "FN",
+                    "missing_feature"
+                  ],
+                  [
+                    "T065",
+                    "FN",
+                    "unknown"
+                  ],
+                  [
+                    "T069",
+                    "FN",
+                    "unknown"
+                  ],
+                  [
+                    "T073",
+                    "FN",
+                    "hard_example"
+                  ],
+                  [
+                    "T077",
+                    "FN",
+                    "unknown"
+                  ],
+                  [
+                    "T081",
+                    "FN",
+                    "missing_feature"
+                  ],
+                  [
+                    "T089",
+                    "FN",
+                    "label_review"
+                  ],
+                  [
+                    "T093",
+                    "FN",
+                    "unknown"
+                  ],
+                  [
+                    "T097",
+                    "FN",
+                    "hard_example"
+                  ],
+                  [
+                    "T101",
+                    "FN",
+                    "missing_feature"
+                  ],
+                  [
+                    "T105",
+                    "FN",
+                    "unknown"
+                  ],
+                  [
+                    "T109",
+                    "FN",
+                    "hard_example"
+                  ],
+                  [
+                    "T117",
+                    "FN",
+                    "unknown"
+                  ],
+                  [
+                    "T121",
+                    "FN",
+                    "missing_feature"
+                  ],
+                  [
+                    "T125",
+                    "FN",
+                    "unknown"
+                  ],
+                  [
+                    "T129",
+                    "FN",
+                    "unknown"
+                  ],
+                  [
+                    "T133",
+                    "FN",
+                    "label_review"
+                  ],
+                  [
+                    "T137",
+                    "FN",
+                    "unknown"
+                  ],
+                  [
+                    "T002",
+                    "FP",
+                    "unknown"
+                  ],
+                  [
+                    "T003",
+                    "FP",
+                    "unknown"
+                  ],
+                  [
+                    "T004",
+                    "FP",
+                    "hard_example"
+                  ],
+                  [
+                    "T006",
+                    "FP",
+                    "missing_feature"
+                  ],
+                  [
+                    "T007",
+                    "FP",
+                    "hard_example"
+                  ],
+                  [
+                    "T010",
+                    "FP",
+                    "hard_example"
+                  ],
+                  [
+                    "T011",
+                    "FP",
+                    "missing_feature"
+                  ],
+                  [
+                    "T012",
+                    "FP",
+                    "label_review"
+                  ],
+                  [
+                    "T014",
+                    "FP",
+                    "unknown"
+                  ],
+                  [
+                    "T016",
+                    "FP",
+                    "missing_feature"
+                  ],
+                  [
+                    "T018",
+                    "FP",
+                    "unknown"
+                  ],
+                  [
+                    "T019",
+                    "FP",
+                    "hard_example"
+                  ],
+                  [
+                    "T020",
+                    "FP",
+                    "unknown"
+                  ],
+                  [
+                    "T023",
+                    "FP",
+                    "label_review"
+                  ],
+                  [
+                    "T024",
+                    "FP",
+                    "unknown"
+                  ],
+                  [
+                    "T026",
+                    "FP",
+                    "missing_feature"
+                  ],
+                  [
+                    "T027",
+                    "FP",
+                    "unknown"
+                  ],
+                  [
+                    "T028",
+                    "FP",
+                    "hard_example"
+                  ],
+                  [
+                    "T030",
+                    "FP",
+                    "unknown"
+                  ],
+                  [
+                    "T031",
+                    "FP",
+                    "missing_feature"
+                  ],
+                  [
+                    "T032",
+                    "FP",
+                    "unknown"
+                  ],
+                  [
+                    "T034",
+                    "FP",
+                    "label_review"
+                  ],
+                  [
+                    "T035",
+                    "FP",
+                    "unknown"
+                  ],
+                  [
+                    "T038",
+                    "FP",
+                    "unknown"
+                  ],
+                  [
+                    "T039",
+                    "FP",
+                    "unknown"
+                  ],
+                  [
+                    "T040",
+                    "FP",
+                    "hard_example"
+                  ],
+                  [
+                    "T042",
+                    "FP",
+                    "unknown"
+                  ],
+                  [
+                    "T044",
+                    "FP",
+                    "unknown"
+                  ],
+                  [
+                    "T046",
+                    "FP",
+                    "missing_feature"
+                  ],
+                  [
+                    "T047",
+                    "FP",
+                    "unknown"
+                  ],
+                  [
+                    "T048",
+                    "FP",
+                    "unknown"
+                  ],
+                  [
+                    "T051",
+                    "FP",
+                    "missing_feature"
+                  ],
+                  [
+                    "T052",
+                    "FP",
+                    "hard_example"
+                  ],
+                  [
+                    "T054",
+                    "FP",
+                    "unknown"
+                  ],
+                  [
+                    "T055",
+                    "FP",
+                    "hard_example"
+                  ],
+                  [
+                    "T056",
+                    "FP",
+                    "label_review"
+                  ],
+                  [
+                    "T058",
+                    "FP",
+                    "hard_example"
+                  ],
+                  [
+                    "T059",
+                    "FP",
+                    "unknown"
+                  ],
+                  [
+                    "T060",
+                    "FP",
+                    "unknown"
+                  ],
+                  [
+                    "T062",
+                    "FP",
+                    "unknown"
+                  ],
+                  [
+                    "T063",
+                    "FP",
+                    "unknown"
+                  ],
+                  [
+                    "T066",
+                    "FP",
+                    "missing_feature"
+                  ],
+                  [
+                    "T067",
+                    "FP",
+                    "label_review"
+                  ],
+                  [
+                    "T068",
+                    "FP",
+                    "unknown"
+                  ],
+                  [
+                    "T070",
+                    "FP",
+                    "hard_example"
+                  ],
+                  [
+                    "T072",
+                    "FP",
+                    "unknown"
+                  ],
+                  [
+                    "T074",
+                    "FP",
+                    "unknown"
+                  ],
+                  [
+                    "T075",
+                    "FP",
+                    "unknown"
+                  ],
+                  [
+                    "T076",
+                    "FP",
+                    "missing_feature"
+                  ],
+                  [
+                    "T079",
+                    "FP",
+                    "hard_example"
+                  ],
+                  [
+                    "T080",
+                    "FP",
+                    "unknown"
+                  ],
+                  [
+                    "T082",
+                    "FP",
+                    "hard_example"
+                  ],
+                  [
+                    "T083",
+                    "FP",
+                    "unknown"
+                  ],
+                  [
+                    "T084",
+                    "FP",
+                    "unknown"
+                  ],
+                  [
+                    "T086",
+                    "FP",
+                    "missing_feature"
+                  ],
+                  [
+                    "T087",
+                    "FP",
+                    "unknown"
+                  ],
+                  [
+                    "T088",
+                    "FP",
+                    "hard_example"
+                  ],
+                  [
+                    "T090",
+                    "FP",
+                    "unknown"
+                  ],
+                  [
+                    "T091",
+                    "FP",
+                    "missing_feature"
+                  ],
+                  [
+                    "T094",
+                    "FP",
+                    "hard_example"
+                  ],
+                  [
+                    "T095",
+                    "FP",
+                    "unknown"
+                  ],
+                  [
+                    "T096",
+                    "FP",
+                    "missing_feature"
+                  ],
+                  [
+                    "T098",
+                    "FP",
+                    "unknown"
+                  ],
+                  [
+                    "T100",
+                    "FP",
+                    "label_review"
+                  ],
+                  [
+                    "T102",
+                    "FP",
+                    "unknown"
+                  ],
+                  [
+                    "T103",
+                    "FP",
+                    "hard_example"
+                  ],
+                  [
+                    "T104",
+                    "FP",
+                    "unknown"
+                  ],
+                  [
+                    "T107",
+                    "FP",
+                    "unknown"
+                  ],
+                  [
+                    "T108",
+                    "FP",
+                    "unknown"
+                  ],
+                  [
+                    "T110",
+                    "FP",
+                    "unknown"
+                  ]
+                ]
+              },
+              {
+                "slices": {
+                  "chat": {
+                    "n": 72,
+                    "fp": 30,
+                    "fn": 31
+                  },
+                  "email": {
+                    "n": 72,
+                    "fp": 62,
+                    "fn": 0
+                  }
+                },
+                "audit": [
+                  [
+                    "T003",
+                    "FN",
+                    "unknown"
+                  ],
+                  [
+                    "T007",
+                    "FN",
+                    "unknown"
+                  ],
+                  [
+                    "T011",
+                    "FN",
+                    "hard_example"
+                  ],
+                  [
+                    "T019",
+                    "FN",
+                    "missing_feature"
+                  ],
+                  [
+                    "T023",
+                    "FN",
+                    "hard_example"
+                  ],
+                  [
+                    "T027",
+                    "FN",
+                    "unknown"
+                  ],
+                  [
+                    "T031",
+                    "FN",
+                    "unknown"
+                  ],
+                  [
+                    "T035",
+                    "FN",
+                    "hard_example"
+                  ],
+                  [
+                    "T039",
+                    "FN",
+                    "missing_feature"
+                  ],
+                  [
+                    "T047",
+                    "FN",
+                    "hard_example"
+                  ],
+                  [
+                    "T051",
+                    "FN",
+                    "unknown"
+                  ],
+                  [
+                    "T055",
+                    "FN",
+                    "unknown"
+                  ],
+                  [
+                    "T059",
+                    "FN",
+                    "missing_feature"
+                  ],
+                  [
+                    "T063",
+                    "FN",
+                    "unknown"
+                  ],
+                  [
+                    "T067",
+                    "FN",
+                    "unknown"
+                  ],
+                  [
+                    "T075",
+                    "FN",
+                    "unknown"
+                  ],
+                  [
+                    "T079",
+                    "FN",
+                    "missing_feature"
+                  ],
+                  [
+                    "T083",
+                    "FN",
+                    "hard_example"
+                  ],
+                  [
+                    "T087",
+                    "FN",
+                    "label_review"
+                  ],
+                  [
+                    "T091",
+                    "FN",
+                    "unknown"
+                  ],
+                  [
+                    "T095",
+                    "FN",
+                    "hard_example"
+                  ],
+                  [
+                    "T103",
+                    "FN",
+                    "unknown"
+                  ],
+                  [
+                    "T107",
+                    "FN",
+                    "hard_example"
+                  ],
+                  [
+                    "T111",
+                    "FN",
+                    "unknown"
+                  ],
+                  [
+                    "T115",
+                    "FN",
+                    "unknown"
+                  ],
+                  [
+                    "T119",
+                    "FN",
+                    "missing_feature"
+                  ],
+                  [
+                    "T123",
+                    "FN",
+                    "unknown"
+                  ],
+                  [
+                    "T131",
+                    "FN",
+                    "label_review"
+                  ],
+                  [
+                    "T135",
+                    "FN",
+                    "unknown"
+                  ],
+                  [
+                    "T139",
+                    "FN",
+                    "missing_feature"
+                  ],
+                  [
+                    "T143",
+                    "FN",
+                    "hard_example"
+                  ],
+                  [
+                    "T002",
+                    "FP",
+                    "hard_example"
+                  ],
+                  [
+                    "T004",
+                    "FP",
+                    "missing_feature"
+                  ],
+                  [
+                    "T005",
+                    "FP",
+                    "hard_example"
+                  ],
+                  [
+                    "T006",
+                    "FP",
+                    "unknown"
+                  ],
+                  [
+                    "T009",
+                    "FP",
+                    "missing_feature"
+                  ],
+                  [
+                    "T010",
+                    "FP",
+                    "label_review"
+                  ],
+                  [
+                    "T012",
+                    "FP",
+                    "unknown"
+                  ],
+                  [
+                    "T013",
+                    "FP",
+                    "unknown"
+                  ],
+                  [
+                    "T014",
+                    "FP",
+                    "missing_feature"
+                  ],
+                  [
+                    "T016",
+                    "FP",
+                    "unknown"
+                  ],
+                  [
+                    "T017",
+                    "FP",
+                    "hard_example"
+                  ],
+                  [
+                    "T018",
+                    "FP",
+                    "unknown"
+                  ],
+                  [
+                    "T020",
+                    "FP",
+                    "hard_example"
+                  ],
+                  [
+                    "T021",
+                    "FP",
+                    "label_review"
+                  ],
+                  [
+                    "T024",
+                    "FP",
+                    "missing_feature"
+                  ],
+                  [
+                    "T025",
+                    "FP",
+                    "unknown"
+                  ],
+                  [
+                    "T026",
+                    "FP",
+                    "hard_example"
+                  ],
+                  [
+                    "T028",
+                    "FP",
+                    "unknown"
+                  ],
+                  [
+                    "T030",
+                    "FP",
+                    "unknown"
+                  ],
+                  [
+                    "T032",
+                    "FP",
+                    "label_review"
+                  ],
+                  [
+                    "T033",
+                    "FP",
+                    "unknown"
+                  ],
+                  [
+                    "T034",
+                    "FP",
+                    "missing_feature"
+                  ],
+                  [
+                    "T037",
+                    "FP",
+                    "unknown"
+                  ],
+                  [
+                    "T038",
+                    "FP",
+                    "hard_example"
+                  ],
+                  [
+                    "T040",
+                    "FP",
+                    "unknown"
+                  ],
+                  [
+                    "T041",
+                    "FP",
+                    "hard_example"
+                  ],
+                  [
+                    "T042",
+                    "FP",
+                    "unknown"
+                  ],
+                  [
+                    "T044",
+                    "FP",
+                    "missing_feature"
+                  ],
+                  [
+                    "T045",
+                    "FP",
+                    "unknown"
+                  ],
+                  [
+                    "T046",
+                    "FP",
+                    "unknown"
+                  ],
+                  [
+                    "T048",
+                    "FP",
+                    "unknown"
+                  ],
+                  [
+                    "T049",
+                    "FP",
+                    "missing_feature"
+                  ],
+                  [
+                    "T052",
+                    "FP",
+                    "unknown"
+                  ],
+                  [
+                    "T053",
+                    "FP",
+                    "hard_example"
+                  ],
+                  [
+                    "T054",
+                    "FP",
+                    "label_review"
+                  ],
+                  [
+                    "T056",
+                    "FP",
+                    "hard_example"
+                  ],
+                  [
+                    "T058",
+                    "FP",
+                    "unknown"
+                  ],
+                  [
+                    "T060",
+                    "FP",
+                    "unknown"
+                  ],
+                  [
+                    "T061",
+                    "FP",
+                    "unknown"
+                  ],
+                  [
+                    "T062",
+                    "FP",
+                    "hard_example"
+                  ],
+                  [
+                    "T065",
+                    "FP",
+                    "label_review"
+                  ],
+                  [
+                    "T066",
+                    "FP",
+                    "unknown"
+                  ],
+                  [
+                    "T068",
+                    "FP",
+                    "hard_example"
+                  ],
+                  [
+                    "T069",
+                    "FP",
+                    "missing_feature"
+                  ],
+                  [
+                    "T070",
+                    "FP",
+                    "unknown"
+                  ],
+                  [
+                    "T072",
+                    "FP",
+                    "unknown"
+                  ],
+                  [
+                    "T073",
+                    "FP",
+                    "unknown"
+                  ],
+                  [
+                    "T074",
+                    "FP",
+                    "missing_feature"
+                  ],
+                  [
+                    "T076",
+                    "FP",
+                    "label_review"
+                  ],
+                  [
+                    "T077",
+                    "FP",
+                    "hard_example"
+                  ],
+                  [
+                    "T080",
+                    "FP",
+                    "hard_example"
+                  ],
+                  [
+                    "T081",
+                    "FP",
+                    "unknown"
+                  ],
+                  [
+                    "T082",
+                    "FP",
+                    "unknown"
+                  ],
+                  [
+                    "T084",
+                    "FP",
+                    "missing_feature"
+                  ],
+                  [
+                    "T086",
+                    "FP",
+                    "hard_example"
+                  ],
+                  [
+                    "T088",
+                    "FP",
+                    "unknown"
+                  ],
+                  [
+                    "T089",
+                    "FP",
+                    "missing_feature"
+                  ],
+                  [
+                    "T090",
+                    "FP",
+                    "unknown"
+                  ],
+                  [
+                    "T093",
+                    "FP",
+                    "unknown"
+                  ],
+                  [
+                    "T094",
+                    "FP",
+                    "missing_feature"
+                  ],
+                  [
+                    "T096",
+                    "FP",
+                    "unknown"
+                  ],
+                  [
+                    "T097",
+                    "FP",
+                    "unknown"
+                  ],
+                  [
+                    "T098",
+                    "FP",
+                    "label_review"
+                  ],
+                  [
+                    "T100",
+                    "FP",
+                    "unknown"
+                  ],
+                  [
+                    "T101",
+                    "FP",
+                    "hard_example"
+                  ],
+                  [
+                    "T102",
+                    "FP",
+                    "unknown"
+                  ],
+                  [
+                    "T104",
+                    "FP",
+                    "missing_feature"
+                  ],
+                  [
+                    "T105",
+                    "FP",
+                    "unknown"
+                  ],
+                  [
+                    "T108",
+                    "FP",
+                    "unknown"
+                  ]
+                ]
+              }
+            ],
+            "solution": "import json\nfrom pathlib import Path\nimport pandas as pd\n\ndef audit_errors(case):\n    data = pd.DataFrame(case[\"rows\"])\n    slices = {}\n    for name, group in data.groupby(\"segment\"):\n        y, pred = group[\"actual\"], group[\"predicted\"]\n        slices[name] = {\"n\": len(group), \"fp\": int(((y == 0) & (pred == 1)).sum()),\n                        \"fn\": int(((y == 1) & (pred == 0)).sum())}\n    wrong = data[data[\"actual\"] != data[\"predicted\"]].copy()\n    wrong[\"weight\"] = wrong[\"actual\"].map({0: 1, 1: 3})\n    wrong = wrong.sort_values([\"weight\", \"id\"], ascending=[False, True]).head(case[\"limit\"])\n    audit = []\n    for row in wrong.itertuples(index=False):\n        reason = (\"label_review\" if row.label_review else \"missing_feature\" if row.missing\n                  else \"hard_example\" if row.hard else \"unknown\")\n        audit.append([row.id, \"FN\" if row.actual else \"FP\", reason])\n    return {\"slices\": slices, \"audit\": audit}\n\nresult = audit_errors(json.loads(Path(\"data.json\").read_text(encoding=\"utf8\")))\n",
+            "tolerance": 1e-8,
+            "feedback": "Đối chiếu đầu ra trên các bộ dữ liệu. Kiểm tên biến hoặc tệp, đơn vị và trường hợp biên."
+          }
+        },
+        {
+          "id": "errors.practice.b",
+          "context": "Review dự đoán giữ riêng ở kỳ B.",
+          "solution": "Tạo đúng số hàng, thứ tự và nhóm lý do. Giữ unknown khi không có cờ.",
+          "fields": [],
+          "exercise": {
+            "kind": "code",
+            "lab": {
+              "kind": "code",
+              "id": "error.slices.1",
+              "title": "Xếp hạng và phân loại 100 lỗi",
+              "description": "Dùng pandas. audit_errors(case) trả slices theo segment → {n,fp,fn} trên mọi dòng và audit là 100 lỗi đầu. FN có trọng số 3, FP 1. Xếp weight giảm, id tăng. Mỗi phần tử audit là [id, \"FN\"|\"FP\", reason]. Reason theo cờ, mức ưu tiên label_review > missing → missing_feature > hard → hard_example > unknown. Đây là diện cần điều tra, chưa kết luận nguyên nhân.",
+              "language": "python",
+              "packages": "pandas",
+              "starter": "# Viết lời giải ở đây.\n",
+              "fixtures": [
+                {
+                  "id": "case.0",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"rows\":[{\"id\":\"T001\",\"segment\":\"email\",\"actual\":0,\"predicted\":0,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T002\",\"segment\":\"chat\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T003\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":true},{\"id\":\"T004\",\"segment\":\"chat\",\"actual\":1,\"predicted\":0,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T005\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":true,\"label_review\":false,\"hard\":false},{\"id\":\"T006\",\"segment\":\"chat\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":true},{\"id\":\"T007\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T008\",\"segment\":\"chat\",\"actual\":1,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T009\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":true},{\"id\":\"T010\",\"segment\":\"chat\",\"actual\":0,\"predicted\":1,\"missing\":true,\"label_review\":false,\"hard\":false},{\"id\":\"T011\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":true,\"hard\":false},{\"id\":\"T012\",\"segment\":\"chat\",\"actual\":1,\"predicted\":0,\"missing\":false,\"label_review\":false,\"hard\":true},{\"id\":\"T013\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T014\",\"segment\":\"chat\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T015\",\"segment\":\"email\",\"actual\":0,\"predicted\":0,\"missing\":true,\"label_review\":false,\"hard\":true},{\"id\":\"T016\",\"segment\":\"chat\",\"actual\":1,\"predicted\":0,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T017\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T018\",\"segment\":\"chat\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":true},{\"id\":\"T019\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T020\",\"segment\":\"chat\",\"actual\":1,\"predicted\":0,\"missing\":true,\"label_review\":false,\"hard\":false},{\"id\":\"T021\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":true},{\"id\":\"T022\",\"segment\":\"chat\",\"actual\":0,\"predicted\":0,\"missing\":false,\"label_review\":true,\"hard\":false},{\"id\":\"T023\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T024\",\"segment\":\"chat\",\"actual\":1,\"predicted\":0,\"missing\":false,\"label_review\":false,\"hard\":true},{\"id\":\"T025\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":true,\"label_review\":false,\"hard\":false},{\"id\":\"T026\",\"segment\":\"chat\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T027\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":true},{\"id\":\"T028\",\"segment\":\"chat\",\"actual\":1,\"predicted\":0,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T029\",\"segment\":\"email\",\"actual\":0,\"predicted\":0,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T030\",\"segment\":\"chat\",\"actual\":0,\"predicted\":1,\"missing\":true,\"label_review\":false,\"hard\":true},{\"id\":\"T031\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T032\",\"segment\":\"chat\",\"actual\":1,\"predicted\":0,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T033\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":true,\"hard\":true},{\"id\":\"T034\",\"segment\":\"chat\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T035\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":true,\"label_review\":false,\"hard\":false},{\"id\":\"T036\",\"segment\":\"chat\",\"actual\":1,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":true},{\"id\":\"T037\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T038\",\"segment\":\"chat\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T039\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":true},{\"id\":\"T040\",\"segment\":\"chat\",\"actual\":1,\"predicted\":0,\"missing\":true,\"label_review\":false,\"hard\":false},{\"id\":\"T041\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T042\",\"segment\":\"chat\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":true},{\"id\":\"T043\",\"segment\":\"email\",\"actual\":0,\"predicted\":0,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T044\",\"segment\":\"chat\",\"actual\":1,\"predicted\":0,\"missing\":false,\"label_review\":true,\"hard\":false},{\"id\":\"T045\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":true,\"label_review\":false,\"hard\":true},{\"id\":\"T046\",\"segment\":\"chat\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T047\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T048\",\"segment\":\"chat\",\"actual\":1,\"predicted\":0,\"missing\":false,\"label_review\":false,\"hard\":true},{\"id\":\"T049\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T050\",\"segment\":\"chat\",\"actual\":0,\"predicted\":0,\"missing\":true,\"label_review\":false,\"hard\":false},{\"id\":\"T051\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":true},{\"id\":\"T052\",\"segment\":\"chat\",\"actual\":1,\"predicted\":0,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T053\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T054\",\"segment\":\"chat\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":true},{\"id\":\"T055\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":true,\"label_review\":true,\"hard\":false},{\"id\":\"T056\",\"segment\":\"chat\",\"actual\":1,\"predicted\":0,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T057\",\"segment\":\"email\",\"actual\":0,\"predicted\":0,\"missing\":false,\"label_review\":false,\"hard\":true},{\"id\":\"T058\",\"segment\":\"chat\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T059\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T060\",\"segment\":\"chat\",\"actual\":1,\"predicted\":0,\"missing\":true,\"label_review\":false,\"hard\":true},{\"id\":\"T061\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T062\",\"segment\":\"chat\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T063\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":true},{\"id\":\"T064\",\"segment\":\"chat\",\"actual\":1,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T065\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":true,\"label_review\":false,\"hard\":false},{\"id\":\"T066\",\"segment\":\"chat\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":true,\"hard\":true},{\"id\":\"T067\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T068\",\"segment\":\"chat\",\"actual\":1,\"predicted\":0,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T069\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":true},{\"id\":\"T070\",\"segment\":\"chat\",\"actual\":0,\"predicted\":1,\"missing\":true,\"label_review\":false,\"hard\":false},{\"id\":\"T071\",\"segment\":\"email\",\"actual\":0,\"predicted\":0,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T072\",\"segment\":\"chat\",\"actual\":1,\"predicted\":0,\"missing\":false,\"label_review\":false,\"hard\":true},{\"id\":\"T073\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T074\",\"segment\":\"chat\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T075\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":true,\"label_review\":false,\"hard\":true},{\"id\":\"T076\",\"segment\":\"chat\",\"actual\":1,\"predicted\":0,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T077\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":true,\"hard\":false},{\"id\":\"T078\",\"segment\":\"chat\",\"actual\":0,\"predicted\":0,\"missing\":false,\"label_review\":false,\"hard\":true},{\"id\":\"T079\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T080\",\"segment\":\"chat\",\"actual\":1,\"predicted\":0,\"missing\":true,\"label_review\":false,\"hard\":false},{\"id\":\"T081\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":true},{\"id\":\"T082\",\"segment\":\"chat\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T083\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T084\",\"segment\":\"chat\",\"actual\":1,\"predicted\":0,\"missing\":false,\"label_review\":false,\"hard\":true},{\"id\":\"T085\",\"segment\":\"email\",\"actual\":0,\"predicted\":0,\"missing\":true,\"label_review\":false,\"hard\":false},{\"id\":\"T086\",\"segment\":\"chat\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T087\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":true},{\"id\":\"T088\",\"segment\":\"chat\",\"actual\":1,\"predicted\":0,\"missing\":false,\"label_review\":true,\"hard\":false},{\"id\":\"T089\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T090\",\"segment\":\"chat\",\"actual\":0,\"predicted\":1,\"missing\":true,\"label_review\":false,\"hard\":true},{\"id\":\"T091\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T092\",\"segment\":\"chat\",\"actual\":1,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T093\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":true},{\"id\":\"T094\",\"segment\":\"chat\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T095\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":true,\"label_review\":false,\"hard\":false},{\"id\":\"T096\",\"segment\":\"chat\",\"actual\":1,\"predicted\":0,\"missing\":false,\"label_review\":false,\"hard\":true},{\"id\":\"T097\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T098\",\"segment\":\"chat\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T099\",\"segment\":\"email\",\"actual\":0,\"predicted\":0,\"missing\":false,\"label_review\":true,\"hard\":true},{\"id\":\"T100\",\"segment\":\"chat\",\"actual\":1,\"predicted\":0,\"missing\":true,\"label_review\":false,\"hard\":false},{\"id\":\"T101\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T102\",\"segment\":\"chat\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":true},{\"id\":\"T103\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T104\",\"segment\":\"chat\",\"actual\":1,\"predicted\":0,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T105\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":true,\"label_review\":false,\"hard\":true},{\"id\":\"T106\",\"segment\":\"chat\",\"actual\":0,\"predicted\":0,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T107\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T108\",\"segment\":\"chat\",\"actual\":1,\"predicted\":0,\"missing\":false,\"label_review\":false,\"hard\":true},{\"id\":\"T109\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T110\",\"segment\":\"chat\",\"actual\":0,\"predicted\":1,\"missing\":true,\"label_review\":true,\"hard\":false},{\"id\":\"T111\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":true},{\"id\":\"T112\",\"segment\":\"chat\",\"actual\":1,\"predicted\":0,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T113\",\"segment\":\"email\",\"actual\":0,\"predicted\":0,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T114\",\"segment\":\"chat\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":true},{\"id\":\"T115\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":true,\"label_review\":false,\"hard\":false},{\"id\":\"T116\",\"segment\":\"chat\",\"actual\":1,\"predicted\":0,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T117\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":true},{\"id\":\"T118\",\"segment\":\"chat\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T119\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T120\",\"segment\":\"chat\",\"actual\":1,\"predicted\":1,\"missing\":true,\"label_review\":false,\"hard\":true},{\"id\":\"T121\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":true,\"hard\":false},{\"id\":\"T122\",\"segment\":\"chat\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T123\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":true},{\"id\":\"T124\",\"segment\":\"chat\",\"actual\":1,\"predicted\":0,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T125\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":true,\"label_review\":false,\"hard\":false},{\"id\":\"T126\",\"segment\":\"chat\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":true},{\"id\":\"T127\",\"segment\":\"email\",\"actual\":0,\"predicted\":0,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T128\",\"segment\":\"chat\",\"actual\":1,\"predicted\":0,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T129\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":true},{\"id\":\"T130\",\"segment\":\"chat\",\"actual\":0,\"predicted\":1,\"missing\":true,\"label_review\":false,\"hard\":false},{\"id\":\"T131\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T132\",\"segment\":\"chat\",\"actual\":1,\"predicted\":0,\"missing\":false,\"label_review\":true,\"hard\":true},{\"id\":\"T133\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T134\",\"segment\":\"chat\",\"actual\":0,\"predicted\":0,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T135\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":true,\"label_review\":false,\"hard\":true},{\"id\":\"T136\",\"segment\":\"chat\",\"actual\":1,\"predicted\":0,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T137\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T138\",\"segment\":\"chat\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":true},{\"id\":\"T139\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T140\",\"segment\":\"chat\",\"actual\":1,\"predicted\":0,\"missing\":true,\"label_review\":false,\"hard\":false},{\"id\":\"T141\",\"segment\":\"email\",\"actual\":0,\"predicted\":0,\"missing\":false,\"label_review\":false,\"hard\":true},{\"id\":\"T142\",\"segment\":\"chat\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T143\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":true,\"hard\":false},{\"id\":\"T144\",\"segment\":\"chat\",\"actual\":1,\"predicted\":0,\"missing\":false,\"label_review\":false,\"hard\":true}],\"limit\":100}"
+                    }
+                  ],
+                  "tables": []
+                },
+                {
+                  "id": "case.1",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"rows\":[{\"id\":\"T001\",\"segment\":\"chat\",\"actual\":0,\"predicted\":0,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T002\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":true},{\"id\":\"T003\",\"segment\":\"chat\",\"actual\":1,\"predicted\":0,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T004\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":true,\"label_review\":false,\"hard\":false},{\"id\":\"T005\",\"segment\":\"chat\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":true},{\"id\":\"T006\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T007\",\"segment\":\"chat\",\"actual\":1,\"predicted\":0,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T008\",\"segment\":\"email\",\"actual\":0,\"predicted\":0,\"missing\":false,\"label_review\":false,\"hard\":true},{\"id\":\"T009\",\"segment\":\"chat\",\"actual\":0,\"predicted\":1,\"missing\":true,\"label_review\":false,\"hard\":false},{\"id\":\"T010\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":true,\"hard\":false},{\"id\":\"T011\",\"segment\":\"chat\",\"actual\":1,\"predicted\":0,\"missing\":false,\"label_review\":false,\"hard\":true},{\"id\":\"T012\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T013\",\"segment\":\"chat\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T014\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":true,\"label_review\":false,\"hard\":true},{\"id\":\"T015\",\"segment\":\"chat\",\"actual\":1,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T016\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T017\",\"segment\":\"chat\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":true},{\"id\":\"T018\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T019\",\"segment\":\"chat\",\"actual\":1,\"predicted\":0,\"missing\":true,\"label_review\":false,\"hard\":false},{\"id\":\"T020\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":true},{\"id\":\"T021\",\"segment\":\"chat\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":true,\"hard\":false},{\"id\":\"T022\",\"segment\":\"email\",\"actual\":0,\"predicted\":0,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T023\",\"segment\":\"chat\",\"actual\":1,\"predicted\":0,\"missing\":false,\"label_review\":false,\"hard\":true},{\"id\":\"T024\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":true,\"label_review\":false,\"hard\":false},{\"id\":\"T025\",\"segment\":\"chat\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T026\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":true},{\"id\":\"T027\",\"segment\":\"chat\",\"actual\":1,\"predicted\":0,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T028\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T029\",\"segment\":\"chat\",\"actual\":0,\"predicted\":0,\"missing\":true,\"label_review\":false,\"hard\":true},{\"id\":\"T030\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T031\",\"segment\":\"chat\",\"actual\":1,\"predicted\":0,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T032\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":true,\"hard\":true},{\"id\":\"T033\",\"segment\":\"chat\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T034\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":true,\"label_review\":false,\"hard\":false},{\"id\":\"T035\",\"segment\":\"chat\",\"actual\":1,\"predicted\":0,\"missing\":false,\"label_review\":false,\"hard\":true},{\"id\":\"T036\",\"segment\":\"email\",\"actual\":0,\"predicted\":0,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T037\",\"segment\":\"chat\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T038\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":true},{\"id\":\"T039\",\"segment\":\"chat\",\"actual\":1,\"predicted\":0,\"missing\":true,\"label_review\":false,\"hard\":false},{\"id\":\"T040\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T041\",\"segment\":\"chat\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":true},{\"id\":\"T042\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T043\",\"segment\":\"chat\",\"actual\":1,\"predicted\":1,\"missing\":false,\"label_review\":true,\"hard\":false},{\"id\":\"T044\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":true,\"label_review\":false,\"hard\":true},{\"id\":\"T045\",\"segment\":\"chat\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T046\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T047\",\"segment\":\"chat\",\"actual\":1,\"predicted\":0,\"missing\":false,\"label_review\":false,\"hard\":true},{\"id\":\"T048\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T049\",\"segment\":\"chat\",\"actual\":0,\"predicted\":1,\"missing\":true,\"label_review\":false,\"hard\":false},{\"id\":\"T050\",\"segment\":\"email\",\"actual\":0,\"predicted\":0,\"missing\":false,\"label_review\":false,\"hard\":true},{\"id\":\"T051\",\"segment\":\"chat\",\"actual\":1,\"predicted\":0,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T052\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T053\",\"segment\":\"chat\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":true},{\"id\":\"T054\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":true,\"label_review\":true,\"hard\":false},{\"id\":\"T055\",\"segment\":\"chat\",\"actual\":1,\"predicted\":0,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T056\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":true},{\"id\":\"T057\",\"segment\":\"chat\",\"actual\":0,\"predicted\":0,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T058\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T059\",\"segment\":\"chat\",\"actual\":1,\"predicted\":0,\"missing\":true,\"label_review\":false,\"hard\":true},{\"id\":\"T060\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T061\",\"segment\":\"chat\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T062\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":true},{\"id\":\"T063\",\"segment\":\"chat\",\"actual\":1,\"predicted\":0,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T064\",\"segment\":\"email\",\"actual\":0,\"predicted\":0,\"missing\":true,\"label_review\":false,\"hard\":false},{\"id\":\"T065\",\"segment\":\"chat\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":true,\"hard\":true},{\"id\":\"T066\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T067\",\"segment\":\"chat\",\"actual\":1,\"predicted\":0,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T068\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":true},{\"id\":\"T069\",\"segment\":\"chat\",\"actual\":0,\"predicted\":1,\"missing\":true,\"label_review\":false,\"hard\":false},{\"id\":\"T070\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T071\",\"segment\":\"chat\",\"actual\":1,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":true},{\"id\":\"T072\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T073\",\"segment\":\"chat\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T074\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":true,\"label_review\":false,\"hard\":true},{\"id\":\"T075\",\"segment\":\"chat\",\"actual\":1,\"predicted\":0,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T076\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":true,\"hard\":false},{\"id\":\"T077\",\"segment\":\"chat\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":true},{\"id\":\"T078\",\"segment\":\"email\",\"actual\":0,\"predicted\":0,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T079\",\"segment\":\"chat\",\"actual\":1,\"predicted\":0,\"missing\":true,\"label_review\":false,\"hard\":false},{\"id\":\"T080\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":true},{\"id\":\"T081\",\"segment\":\"chat\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T082\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T083\",\"segment\":\"chat\",\"actual\":1,\"predicted\":0,\"missing\":false,\"label_review\":false,\"hard\":true},{\"id\":\"T084\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":true,\"label_review\":false,\"hard\":false},{\"id\":\"T085\",\"segment\":\"chat\",\"actual\":0,\"predicted\":0,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T086\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":true},{\"id\":\"T087\",\"segment\":\"chat\",\"actual\":1,\"predicted\":0,\"missing\":false,\"label_review\":true,\"hard\":false},{\"id\":\"T088\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T089\",\"segment\":\"chat\",\"actual\":0,\"predicted\":1,\"missing\":true,\"label_review\":false,\"hard\":true},{\"id\":\"T090\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T091\",\"segment\":\"chat\",\"actual\":1,\"predicted\":0,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T092\",\"segment\":\"email\",\"actual\":0,\"predicted\":0,\"missing\":false,\"label_review\":false,\"hard\":true},{\"id\":\"T093\",\"segment\":\"chat\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T094\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":true,\"label_review\":false,\"hard\":false},{\"id\":\"T095\",\"segment\":\"chat\",\"actual\":1,\"predicted\":0,\"missing\":false,\"label_review\":false,\"hard\":true},{\"id\":\"T096\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T097\",\"segment\":\"chat\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T098\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":true,\"hard\":true},{\"id\":\"T099\",\"segment\":\"chat\",\"actual\":1,\"predicted\":1,\"missing\":true,\"label_review\":false,\"hard\":false},{\"id\":\"T100\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T101\",\"segment\":\"chat\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":true},{\"id\":\"T102\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T103\",\"segment\":\"chat\",\"actual\":1,\"predicted\":0,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T104\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":true,\"label_review\":false,\"hard\":true},{\"id\":\"T105\",\"segment\":\"chat\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T106\",\"segment\":\"email\",\"actual\":0,\"predicted\":0,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T107\",\"segment\":\"chat\",\"actual\":1,\"predicted\":0,\"missing\":false,\"label_review\":false,\"hard\":true},{\"id\":\"T108\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T109\",\"segment\":\"chat\",\"actual\":0,\"predicted\":1,\"missing\":true,\"label_review\":true,\"hard\":false},{\"id\":\"T110\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":true},{\"id\":\"T111\",\"segment\":\"chat\",\"actual\":1,\"predicted\":0,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T112\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T113\",\"segment\":\"chat\",\"actual\":0,\"predicted\":0,\"missing\":false,\"label_review\":false,\"hard\":true},{\"id\":\"T114\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":true,\"label_review\":false,\"hard\":false},{\"id\":\"T115\",\"segment\":\"chat\",\"actual\":1,\"predicted\":0,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T116\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":true},{\"id\":\"T117\",\"segment\":\"chat\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T118\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T119\",\"segment\":\"chat\",\"actual\":1,\"predicted\":0,\"missing\":true,\"label_review\":false,\"hard\":true},{\"id\":\"T120\",\"segment\":\"email\",\"actual\":0,\"predicted\":0,\"missing\":false,\"label_review\":true,\"hard\":false},{\"id\":\"T121\",\"segment\":\"chat\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T122\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":true},{\"id\":\"T123\",\"segment\":\"chat\",\"actual\":1,\"predicted\":0,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T124\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":true,\"label_review\":false,\"hard\":false},{\"id\":\"T125\",\"segment\":\"chat\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":true},{\"id\":\"T126\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T127\",\"segment\":\"chat\",\"actual\":1,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T128\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":true},{\"id\":\"T129\",\"segment\":\"chat\",\"actual\":0,\"predicted\":1,\"missing\":true,\"label_review\":false,\"hard\":false},{\"id\":\"T130\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T131\",\"segment\":\"chat\",\"actual\":1,\"predicted\":0,\"missing\":false,\"label_review\":true,\"hard\":true},{\"id\":\"T132\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T133\",\"segment\":\"chat\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T134\",\"segment\":\"email\",\"actual\":0,\"predicted\":0,\"missing\":true,\"label_review\":false,\"hard\":true},{\"id\":\"T135\",\"segment\":\"chat\",\"actual\":1,\"predicted\":0,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T136\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T137\",\"segment\":\"chat\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":true},{\"id\":\"T138\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T139\",\"segment\":\"chat\",\"actual\":1,\"predicted\":0,\"missing\":true,\"label_review\":false,\"hard\":false},{\"id\":\"T140\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":false,\"hard\":true},{\"id\":\"T141\",\"segment\":\"chat\",\"actual\":0,\"predicted\":0,\"missing\":false,\"label_review\":false,\"hard\":false},{\"id\":\"T142\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":false,\"label_review\":true,\"hard\":false},{\"id\":\"T143\",\"segment\":\"chat\",\"actual\":1,\"predicted\":0,\"missing\":false,\"label_review\":false,\"hard\":true},{\"id\":\"T144\",\"segment\":\"email\",\"actual\":0,\"predicted\":1,\"missing\":true,\"label_review\":false,\"hard\":false}],\"limit\":100}"
+                    }
+                  ],
+                  "tables": []
+                }
+              ],
+              "contract": {
+                "output": "result",
+                "functions": [
+                  "audit_errors"
+                ],
+                "vectorized": false
+              }
+            },
+            "expected": [
+              {
+                "slices": {
+                  "chat": {
+                    "n": 72,
+                    "fp": 31,
+                    "fn": 31
+                  },
+                  "email": {
+                    "n": 72,
+                    "fp": 61,
+                    "fn": 0
+                  }
+                },
+                "audit": [
+                  [
+                    "T004",
+                    "FN",
+                    "unknown"
+                  ],
+                  [
+                    "T012",
+                    "FN",
+                    "hard_example"
+                  ],
+                  [
+                    "T016",
+                    "FN",
+                    "unknown"
+                  ],
+                  [
+                    "T020",
+                    "FN",
+                    "missing_feature"
+                  ],
+                  [
+                    "T024",
+                    "FN",
+                    "hard_example"
+                  ],
+                  [
+                    "T028",
+                    "FN",
+                    "unknown"
+                  ],
+                  [
+                    "T032",
+                    "FN",
+                    "unknown"
+                  ],
+                  [
+                    "T040",
+                    "FN",
+                    "missing_feature"
+                  ],
+                  [
+                    "T044",
+                    "FN",
+                    "label_review"
+                  ],
+                  [
+                    "T048",
+                    "FN",
+                    "hard_example"
+                  ],
+                  [
+                    "T052",
+                    "FN",
+                    "unknown"
+                  ],
+                  [
+                    "T056",
+                    "FN",
+                    "unknown"
+                  ],
+                  [
+                    "T060",
+                    "FN",
+                    "missing_feature"
+                  ],
+                  [
+                    "T068",
+                    "FN",
+                    "unknown"
+                  ],
+                  [
+                    "T072",
+                    "FN",
+                    "hard_example"
+                  ],
+                  [
+                    "T076",
+                    "FN",
+                    "unknown"
+                  ],
+                  [
+                    "T080",
+                    "FN",
+                    "missing_feature"
+                  ],
+                  [
+                    "T084",
+                    "FN",
+                    "hard_example"
+                  ],
+                  [
+                    "T088",
+                    "FN",
+                    "label_review"
+                  ],
+                  [
+                    "T096",
+                    "FN",
+                    "hard_example"
+                  ],
+                  [
+                    "T100",
+                    "FN",
+                    "missing_feature"
+                  ],
+                  [
+                    "T104",
+                    "FN",
+                    "unknown"
+                  ],
+                  [
+                    "T108",
+                    "FN",
+                    "hard_example"
+                  ],
+                  [
+                    "T112",
+                    "FN",
+                    "unknown"
+                  ],
+                  [
+                    "T116",
+                    "FN",
+                    "unknown"
+                  ],
+                  [
+                    "T124",
+                    "FN",
+                    "unknown"
+                  ],
+                  [
+                    "T128",
+                    "FN",
+                    "unknown"
+                  ],
+                  [
+                    "T132",
+                    "FN",
+                    "label_review"
+                  ],
+                  [
+                    "T136",
+                    "FN",
+                    "unknown"
+                  ],
+                  [
+                    "T140",
+                    "FN",
+                    "missing_feature"
+                  ],
+                  [
+                    "T144",
+                    "FN",
+                    "hard_example"
+                  ],
+                  [
+                    "T002",
+                    "FP",
+                    "unknown"
+                  ],
+                  [
+                    "T003",
+                    "FP",
+                    "hard_example"
+                  ],
+                  [
+                    "T005",
+                    "FP",
+                    "missing_feature"
+                  ],
+                  [
+                    "T006",
+                    "FP",
+                    "hard_example"
+                  ],
+                  [
+                    "T007",
+                    "FP",
+                    "unknown"
+                  ],
+                  [
+                    "T009",
+                    "FP",
+                    "hard_example"
+                  ],
+                  [
+                    "T010",
+                    "FP",
+                    "missing_feature"
+                  ],
+                  [
+                    "T011",
+                    "FP",
+                    "label_review"
+                  ],
+                  [
+                    "T013",
+                    "FP",
+                    "unknown"
+                  ],
+                  [
+                    "T014",
+                    "FP",
+                    "unknown"
+                  ],
+                  [
+                    "T017",
+                    "FP",
+                    "unknown"
+                  ],
+                  [
+                    "T018",
+                    "FP",
+                    "hard_example"
+                  ],
+                  [
+                    "T019",
+                    "FP",
+                    "unknown"
+                  ],
+                  [
+                    "T021",
+                    "FP",
+                    "hard_example"
+                  ],
+                  [
+                    "T023",
+                    "FP",
+                    "unknown"
+                  ],
+                  [
+                    "T025",
+                    "FP",
+                    "missing_feature"
+                  ],
+                  [
+                    "T026",
+                    "FP",
+                    "unknown"
+                  ],
+                  [
+                    "T027",
+                    "FP",
+                    "hard_example"
+                  ],
+                  [
+                    "T030",
+                    "FP",
+                    "missing_feature"
+                  ],
+                  [
+                    "T031",
+                    "FP",
+                    "unknown"
+                  ],
+                  [
+                    "T033",
+                    "FP",
+                    "label_review"
+                  ],
+                  [
+                    "T034",
+                    "FP",
+                    "unknown"
+                  ],
+                  [
+                    "T035",
+                    "FP",
+                    "missing_feature"
+                  ],
+                  [
+                    "T037",
+                    "FP",
+                    "unknown"
+                  ],
+                  [
+                    "T038",
+                    "FP",
+                    "unknown"
+                  ],
+                  [
+                    "T039",
+                    "FP",
+                    "hard_example"
+                  ],
+                  [
+                    "T041",
+                    "FP",
+                    "unknown"
+                  ],
+                  [
+                    "T042",
+                    "FP",
+                    "hard_example"
+                  ],
+                  [
+                    "T045",
+                    "FP",
+                    "missing_feature"
+                  ],
+                  [
+                    "T046",
+                    "FP",
+                    "unknown"
+                  ],
+                  [
+                    "T047",
+                    "FP",
+                    "unknown"
+                  ],
+                  [
+                    "T049",
+                    "FP",
+                    "unknown"
+                  ],
+                  [
+                    "T051",
+                    "FP",
+                    "hard_example"
+                  ],
+                  [
+                    "T053",
+                    "FP",
+                    "unknown"
+                  ],
+                  [
+                    "T054",
+                    "FP",
+                    "hard_example"
+                  ],
+                  [
+                    "T055",
+                    "FP",
+                    "label_review"
+                  ],
+                  [
+                    "T058",
+                    "FP",
+                    "unknown"
+                  ],
+                  [
+                    "T059",
+                    "FP",
+                    "unknown"
+                  ],
+                  [
+                    "T061",
+                    "FP",
+                    "unknown"
+                  ],
+                  [
+                    "T062",
+                    "FP",
+                    "unknown"
+                  ],
+                  [
+                    "T063",
+                    "FP",
+                    "hard_example"
+                  ],
+                  [
+                    "T065",
+                    "FP",
+                    "missing_feature"
+                  ],
+                  [
+                    "T066",
+                    "FP",
+                    "label_review"
+                  ],
+                  [
+                    "T067",
+                    "FP",
+                    "unknown"
+                  ],
+                  [
+                    "T069",
+                    "FP",
+                    "hard_example"
+                  ],
+                  [
+                    "T070",
+                    "FP",
+                    "missing_feature"
+                  ],
+                  [
+                    "T073",
+                    "FP",
+                    "unknown"
+                  ],
+                  [
+                    "T074",
+                    "FP",
+                    "unknown"
+                  ],
+                  [
+                    "T075",
+                    "FP",
+                    "missing_feature"
+                  ],
+                  [
+                    "T077",
+                    "FP",
+                    "label_review"
+                  ],
+                  [
+                    "T079",
+                    "FP",
+                    "unknown"
+                  ],
+                  [
+                    "T081",
+                    "FP",
+                    "hard_example"
+                  ],
+                  [
+                    "T082",
+                    "FP",
+                    "unknown"
+                  ],
+                  [
+                    "T083",
+                    "FP",
+                    "unknown"
+                  ],
+                  [
+                    "T086",
+                    "FP",
+                    "unknown"
+                  ],
+                  [
+                    "T087",
+                    "FP",
+                    "hard_example"
+                  ],
+                  [
+                    "T089",
+                    "FP",
+                    "unknown"
+                  ],
+                  [
+                    "T090",
+                    "FP",
+                    "missing_feature"
+                  ],
+                  [
+                    "T091",
+                    "FP",
+                    "unknown"
+                  ],
+                  [
+                    "T093",
+                    "FP",
+                    "hard_example"
+                  ],
+                  [
+                    "T094",
+                    "FP",
+                    "unknown"
+                  ],
+                  [
+                    "T095",
+                    "FP",
+                    "missing_feature"
+                  ],
+                  [
+                    "T097",
+                    "FP",
+                    "unknown"
+                  ],
+                  [
+                    "T098",
+                    "FP",
+                    "unknown"
+                  ],
+                  [
+                    "T101",
+                    "FP",
+                    "unknown"
+                  ],
+                  [
+                    "T102",
+                    "FP",
+                    "hard_example"
+                  ],
+                  [
+                    "T103",
+                    "FP",
+                    "unknown"
+                  ],
+                  [
+                    "T105",
+                    "FP",
+                    "missing_feature"
+                  ],
+                  [
+                    "T107",
+                    "FP",
+                    "unknown"
+                  ]
+                ]
+              },
+              {
+                "slices": {
+                  "chat": {
+                    "n": 72,
+                    "fp": 30,
+                    "fn": 31
+                  },
+                  "email": {
+                    "n": 72,
+                    "fp": 62,
+                    "fn": 0
+                  }
+                },
+                "audit": [
+                  [
+                    "T003",
+                    "FN",
+                    "unknown"
+                  ],
+                  [
+                    "T007",
+                    "FN",
+                    "unknown"
+                  ],
+                  [
+                    "T011",
+                    "FN",
+                    "hard_example"
+                  ],
+                  [
+                    "T019",
+                    "FN",
+                    "missing_feature"
+                  ],
+                  [
+                    "T023",
+                    "FN",
+                    "hard_example"
+                  ],
+                  [
+                    "T027",
+                    "FN",
+                    "unknown"
+                  ],
+                  [
+                    "T031",
+                    "FN",
+                    "unknown"
+                  ],
+                  [
+                    "T035",
+                    "FN",
+                    "hard_example"
+                  ],
+                  [
+                    "T039",
+                    "FN",
+                    "missing_feature"
+                  ],
+                  [
+                    "T047",
+                    "FN",
+                    "hard_example"
+                  ],
+                  [
+                    "T051",
+                    "FN",
+                    "unknown"
+                  ],
+                  [
+                    "T055",
+                    "FN",
+                    "unknown"
+                  ],
+                  [
+                    "T059",
+                    "FN",
+                    "missing_feature"
+                  ],
+                  [
+                    "T063",
+                    "FN",
+                    "unknown"
+                  ],
+                  [
+                    "T067",
+                    "FN",
+                    "unknown"
+                  ],
+                  [
+                    "T075",
+                    "FN",
+                    "unknown"
+                  ],
+                  [
+                    "T079",
+                    "FN",
+                    "missing_feature"
+                  ],
+                  [
+                    "T083",
+                    "FN",
+                    "hard_example"
+                  ],
+                  [
+                    "T087",
+                    "FN",
+                    "label_review"
+                  ],
+                  [
+                    "T091",
+                    "FN",
+                    "unknown"
+                  ],
+                  [
+                    "T095",
+                    "FN",
+                    "hard_example"
+                  ],
+                  [
+                    "T103",
+                    "FN",
+                    "unknown"
+                  ],
+                  [
+                    "T107",
+                    "FN",
+                    "hard_example"
+                  ],
+                  [
+                    "T111",
+                    "FN",
+                    "unknown"
+                  ],
+                  [
+                    "T115",
+                    "FN",
+                    "unknown"
+                  ],
+                  [
+                    "T119",
+                    "FN",
+                    "missing_feature"
+                  ],
+                  [
+                    "T123",
+                    "FN",
+                    "unknown"
+                  ],
+                  [
+                    "T131",
+                    "FN",
+                    "label_review"
+                  ],
+                  [
+                    "T135",
+                    "FN",
+                    "unknown"
+                  ],
+                  [
+                    "T139",
+                    "FN",
+                    "missing_feature"
+                  ],
+                  [
+                    "T143",
+                    "FN",
+                    "hard_example"
+                  ],
+                  [
+                    "T002",
+                    "FP",
+                    "hard_example"
+                  ],
+                  [
+                    "T004",
+                    "FP",
+                    "missing_feature"
+                  ],
+                  [
+                    "T005",
+                    "FP",
+                    "hard_example"
+                  ],
+                  [
+                    "T006",
+                    "FP",
+                    "unknown"
+                  ],
+                  [
+                    "T009",
+                    "FP",
+                    "missing_feature"
+                  ],
+                  [
+                    "T010",
+                    "FP",
+                    "label_review"
+                  ],
+                  [
+                    "T012",
+                    "FP",
+                    "unknown"
+                  ],
+                  [
+                    "T013",
+                    "FP",
+                    "unknown"
+                  ],
+                  [
+                    "T014",
+                    "FP",
+                    "missing_feature"
+                  ],
+                  [
+                    "T016",
+                    "FP",
+                    "unknown"
+                  ],
+                  [
+                    "T017",
+                    "FP",
+                    "hard_example"
+                  ],
+                  [
+                    "T018",
+                    "FP",
+                    "unknown"
+                  ],
+                  [
+                    "T020",
+                    "FP",
+                    "hard_example"
+                  ],
+                  [
+                    "T021",
+                    "FP",
+                    "label_review"
+                  ],
+                  [
+                    "T024",
+                    "FP",
+                    "missing_feature"
+                  ],
+                  [
+                    "T025",
+                    "FP",
+                    "unknown"
+                  ],
+                  [
+                    "T026",
+                    "FP",
+                    "hard_example"
+                  ],
+                  [
+                    "T028",
+                    "FP",
+                    "unknown"
+                  ],
+                  [
+                    "T030",
+                    "FP",
+                    "unknown"
+                  ],
+                  [
+                    "T032",
+                    "FP",
+                    "label_review"
+                  ],
+                  [
+                    "T033",
+                    "FP",
+                    "unknown"
+                  ],
+                  [
+                    "T034",
+                    "FP",
+                    "missing_feature"
+                  ],
+                  [
+                    "T037",
+                    "FP",
+                    "unknown"
+                  ],
+                  [
+                    "T038",
+                    "FP",
+                    "hard_example"
+                  ],
+                  [
+                    "T040",
+                    "FP",
+                    "unknown"
+                  ],
+                  [
+                    "T041",
+                    "FP",
+                    "hard_example"
+                  ],
+                  [
+                    "T042",
+                    "FP",
+                    "unknown"
+                  ],
+                  [
+                    "T044",
+                    "FP",
+                    "missing_feature"
+                  ],
+                  [
+                    "T045",
+                    "FP",
+                    "unknown"
+                  ],
+                  [
+                    "T046",
+                    "FP",
+                    "unknown"
+                  ],
+                  [
+                    "T048",
+                    "FP",
+                    "unknown"
+                  ],
+                  [
+                    "T049",
+                    "FP",
+                    "missing_feature"
+                  ],
+                  [
+                    "T052",
+                    "FP",
+                    "unknown"
+                  ],
+                  [
+                    "T053",
+                    "FP",
+                    "hard_example"
+                  ],
+                  [
+                    "T054",
+                    "FP",
+                    "label_review"
+                  ],
+                  [
+                    "T056",
+                    "FP",
+                    "hard_example"
+                  ],
+                  [
+                    "T058",
+                    "FP",
+                    "unknown"
+                  ],
+                  [
+                    "T060",
+                    "FP",
+                    "unknown"
+                  ],
+                  [
+                    "T061",
+                    "FP",
+                    "unknown"
+                  ],
+                  [
+                    "T062",
+                    "FP",
+                    "hard_example"
+                  ],
+                  [
+                    "T065",
+                    "FP",
+                    "label_review"
+                  ],
+                  [
+                    "T066",
+                    "FP",
+                    "unknown"
+                  ],
+                  [
+                    "T068",
+                    "FP",
+                    "hard_example"
+                  ],
+                  [
+                    "T069",
+                    "FP",
+                    "missing_feature"
+                  ],
+                  [
+                    "T070",
+                    "FP",
+                    "unknown"
+                  ],
+                  [
+                    "T072",
+                    "FP",
+                    "unknown"
+                  ],
+                  [
+                    "T073",
+                    "FP",
+                    "unknown"
+                  ],
+                  [
+                    "T074",
+                    "FP",
+                    "missing_feature"
+                  ],
+                  [
+                    "T076",
+                    "FP",
+                    "label_review"
+                  ],
+                  [
+                    "T077",
+                    "FP",
+                    "hard_example"
+                  ],
+                  [
+                    "T080",
+                    "FP",
+                    "hard_example"
+                  ],
+                  [
+                    "T081",
+                    "FP",
+                    "unknown"
+                  ],
+                  [
+                    "T082",
+                    "FP",
+                    "unknown"
+                  ],
+                  [
+                    "T084",
+                    "FP",
+                    "missing_feature"
+                  ],
+                  [
+                    "T086",
+                    "FP",
+                    "hard_example"
+                  ],
+                  [
+                    "T088",
+                    "FP",
+                    "unknown"
+                  ],
+                  [
+                    "T089",
+                    "FP",
+                    "missing_feature"
+                  ],
+                  [
+                    "T090",
+                    "FP",
+                    "unknown"
+                  ],
+                  [
+                    "T093",
+                    "FP",
+                    "unknown"
+                  ],
+                  [
+                    "T094",
+                    "FP",
+                    "missing_feature"
+                  ],
+                  [
+                    "T096",
+                    "FP",
+                    "unknown"
+                  ],
+                  [
+                    "T097",
+                    "FP",
+                    "unknown"
+                  ],
+                  [
+                    "T098",
+                    "FP",
+                    "label_review"
+                  ],
+                  [
+                    "T100",
+                    "FP",
+                    "unknown"
+                  ],
+                  [
+                    "T101",
+                    "FP",
+                    "hard_example"
+                  ],
+                  [
+                    "T102",
+                    "FP",
+                    "unknown"
+                  ],
+                  [
+                    "T104",
+                    "FP",
+                    "missing_feature"
+                  ],
+                  [
+                    "T105",
+                    "FP",
+                    "unknown"
+                  ],
+                  [
+                    "T108",
+                    "FP",
+                    "unknown"
+                  ]
+                ]
+              }
+            ],
+            "solution": "import json\nfrom pathlib import Path\nimport pandas as pd\n\ndef audit_errors(case):\n    data = pd.DataFrame(case[\"rows\"])\n    slices = {}\n    for name, group in data.groupby(\"segment\"):\n        y, pred = group[\"actual\"], group[\"predicted\"]\n        slices[name] = {\"n\": len(group), \"fp\": int(((y == 0) & (pred == 1)).sum()),\n                        \"fn\": int(((y == 1) & (pred == 0)).sum())}\n    wrong = data[data[\"actual\"] != data[\"predicted\"]].copy()\n    wrong[\"weight\"] = wrong[\"actual\"].map({0: 1, 1: 3})\n    wrong = wrong.sort_values([\"weight\", \"id\"], ascending=[False, True]).head(case[\"limit\"])\n    audit = []\n    for row in wrong.itertuples(index=False):\n        reason = (\"label_review\" if row.label_review else \"missing_feature\" if row.missing\n                  else \"hard_example\" if row.hard else \"unknown\")\n        audit.append([row.id, \"FN\" if row.actual else \"FP\", reason])\n    return {\"slices\": slices, \"audit\": audit}\n\nresult = audit_errors(json.loads(Path(\"data.json\").read_text(encoding=\"utf8\")))\n",
+            "tolerance": 1e-8,
+            "feedback": "Đối chiếu đầu ra trên các bộ dữ liệu. Kiểm tên biến hoặc tệp, đơn vị và trường hợp biên."
+          }
+        }
+      ]
+    }
+  ],
+  "integrity": {
+    "sha256": "3fb6d422fe330a943fca3d5f67be0f9e21bfa91ac41c49e0e7c1971921b87665",
+    "sizeBytes": 94888
+  }
+}

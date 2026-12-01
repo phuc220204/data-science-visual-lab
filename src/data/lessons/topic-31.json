@@ -1,0 +1,1228 @@
+{
+  "lesson": {
+    "schemaVersion": 1,
+    "id": "topic.31",
+    "topicId": 31,
+    "scope": "topic",
+    "status": "review",
+    "revision": 1,
+    "title": "Linux và Terminal",
+    "objectives": [
+      {
+        "id": "shell.streams",
+        "text": "Tính số dòng và lựa chọn cách ghi giữ dòng cũ."
+      },
+      {
+        "id": "shell.commands",
+        "text": "Chọn thao tác file, quan sát log, tìm path, đọc tiến trình và cấu hình."
+      },
+      {
+        "id": "shell.safe",
+        "text": "Kiểm cwd, quoting và nơi lưu giá trị nhạy cảm."
+      },
+      {
+        "id": "shell.trace",
+        "text": "Ghép command pipeline với công việc chạy Python trên log mẫu."
+      }
+    ],
+    "sourceRefs": [
+      {
+        "section": "objective",
+        "itemIndex": 0
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 0
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 1
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 2
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 3
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 4
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 5
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 6
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 0
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 1
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 2
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 3
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 4
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 5
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 0
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 0
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 1
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 2
+      },
+      {
+        "section": "doneCriteria",
+        "itemIndex": 0
+      }
+    ],
+    "sources": [
+      "shell.source1"
+    ],
+    "game": {
+      "type": "DECISION_SCENARIO",
+      "scenarioRef": "shell.logs.0",
+      "objectiveMetricIds": [
+        "evidence"
+      ],
+      "allowMultipleSolutions": true
+    },
+    "challenges": [
+      {
+        "id": "shell.streams",
+        "pillar": "essence",
+        "required": true,
+        "prompt": "Dự đoán đầu ra của pipe và chuyển hướng",
+        "variantSetId": "shell.streams.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "shell.streams.fixtures"
+        },
+        "hints": [
+          "Xác định stdout của lệnh đầu.",
+          "wc -l đếm dòng nó nhận.",
+          "So sánh ghi đè và nối."
+        ]
+      },
+      {
+        "id": "shell.commands",
+        "pillar": "tooling",
+        "required": true,
+        "prompt": "Ghép lệnh với mục đích điều tra",
+        "variantSetId": "shell.commands.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "shell.commands.fixtures"
+        },
+        "hints": [
+          "head và tail đọc hai đầu tệp.",
+          "find chọn đường dẫn theo điều kiện.",
+          "env xem môi trường, tránh đưa output có token vào log."
+        ]
+      },
+      {
+        "id": "shell.safe",
+        "pillar": "pitfall",
+        "required": true,
+        "prompt": "Sửa lệnh có rủi ro sai đường dẫn",
+        "variantSetId": "shell.safe.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "shell.safe.fixtures"
+        },
+        "hints": [
+          "Xác nhận đích bằng lệnh đọc.",
+          "Nháy đối số có khoảng trắng.",
+          "Đọc shell history chỉ trong phạm vi cần."
+        ]
+      },
+      {
+        "id": "shell.trace",
+        "pillar": "practice",
+        "required": true,
+        "prompt": "Tìm, lọc, đếm và lưu kết quả log",
+        "variantSetId": "shell.trace.variants",
+        "validator": {
+          "id": "engine.artifact",
+          "version": 1,
+          "fixtureRef": "shell.trace.fixtures"
+        },
+        "hints": [
+          "Tìm tên file trước.",
+          "Lọc theo đầu dòng.",
+          "Dùng append khi file báo cáo phải giữ dòng cũ."
+        ]
+      }
+    ],
+    "coverage": [
+      {
+        "section": "objective",
+        "itemIndex": 0,
+        "competencyId": "shell.trace",
+        "challengeIds": [
+          "shell.trace",
+          "shell.commands"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 0,
+        "competencyId": "shell.safe",
+        "challengeIds": [
+          "shell.safe",
+          "shell.trace"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 1,
+        "competencyId": "shell.commands",
+        "challengeIds": [
+          "shell.commands"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 2,
+        "competencyId": "shell.streams",
+        "challengeIds": [
+          "shell.streams",
+          "shell.trace"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 3,
+        "competencyId": "shell.commands",
+        "challengeIds": [
+          "shell.commands",
+          "shell.trace"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 4,
+        "competencyId": "shell.commands",
+        "challengeIds": [
+          "shell.commands",
+          "shell.trace"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 5,
+        "competencyId": "shell.commands",
+        "challengeIds": [
+          "shell.commands"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 6,
+        "competencyId": "shell.commands",
+        "challengeIds": [
+          "shell.commands",
+          "shell.trace"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 0,
+        "competencyId": "shell.commands",
+        "challengeIds": [
+          "shell.commands",
+          "shell.safe",
+          "shell.trace"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 1,
+        "competencyId": "shell.commands",
+        "challengeIds": [
+          "shell.commands"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 2,
+        "competencyId": "shell.commands",
+        "challengeIds": [
+          "shell.commands",
+          "shell.trace"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 3,
+        "competencyId": "shell.trace",
+        "challengeIds": [
+          "shell.trace"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 4,
+        "competencyId": "shell.commands",
+        "challengeIds": [
+          "shell.commands",
+          "shell.trace"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 5,
+        "competencyId": "shell.streams",
+        "challengeIds": [
+          "shell.streams",
+          "shell.trace"
+        ]
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 0,
+        "competencyId": "shell.trace",
+        "challengeIds": [
+          "shell.trace"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 0,
+        "competencyId": "shell.safe",
+        "challengeIds": [
+          "shell.safe"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 1,
+        "competencyId": "shell.safe",
+        "challengeIds": [
+          "shell.safe"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 2,
+        "competencyId": "shell.safe",
+        "challengeIds": [
+          "shell.safe",
+          "shell.trace"
+        ]
+      },
+      {
+        "section": "doneCriteria",
+        "itemIndex": 0,
+        "competencyId": "shell.trace",
+        "challengeIds": [
+          "shell.trace",
+          "shell.commands"
+        ]
+      }
+    ],
+    "passPolicy": {
+      "requiredPillars": [
+        "essence",
+        "tooling",
+        "pitfall",
+        "practice"
+      ]
+    }
+  },
+  "labs": [
+    {
+      "kind": "decision",
+      "id": "shell.logs.0",
+      "title": "Phiếu điều tra log",
+      "description": "Tệp có đúng 2 dòng bắt đầu với ERROR. Tệp ./reports/count.txt đã có dòng cũ cần giữ. Mở gói thực hành trong thư mục labs/local/workflow-basics của repository để tái hiện trên máy.",
+      "stages": [
+        {
+          "id": "cwd",
+          "label": "Xác nhận vị trí",
+          "options": [
+            {
+              "id": "a",
+              "label": "pwd rồi ls",
+              "note": "Xác minh cwd và tệp trước mọi thao tác ghi."
+            },
+            {
+              "id": "b",
+              "label": "Chạy rm -r ở thư mục đang mở",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "find",
+          "label": "Tìm đúng tệp",
+          "options": [
+            {
+              "id": "a",
+              "label": "grep -R ERROR /",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "b",
+              "label": "find ./logs/import -type f -name 'run.log'",
+              "note": "Giới hạn tìm kiếm ở thư mục fixture."
+            }
+          ]
+        },
+        {
+          "id": "pipe",
+          "label": "Lọc và đếm",
+          "options": [
+            {
+              "id": "a",
+              "label": "grep '^ERROR ' ./logs/import/run.log | wc -l",
+              "note": "Chỉ đếm các dòng bắt đầu bằng cấp lỗi ERROR."
+            },
+            {
+              "id": "b",
+              "label": "cat ./logs/import/run.log | wc -l",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "append",
+          "label": "Lưu kết quả",
+          "options": [
+            {
+              "id": "a",
+              "label": "grep ERROR ./logs/import/run.log > ./reports/count.txt",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "b",
+              "label": "grep '^ERROR ' ./logs/import/run.log | wc -l >> ./reports/count.txt",
+              "note": "Toán tử >> giữ dòng cũ và thêm số mới."
+            }
+          ]
+        },
+        {
+          "id": "environment",
+          "label": "Chạy chương trình",
+          "options": [
+            {
+              "id": "a",
+              "label": "RUN_MODE=audit python summarize.py",
+              "note": "Biến cấu hình phi bí mật có phạm vi một lệnh."
+            },
+            {
+              "id": "b",
+              "label": "export ACCESS_TOKEN=token-that",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "inspect",
+          "label": "Quan sát tiến trình",
+          "options": [
+            {
+              "id": "a",
+              "label": "kill mọi PID xuất hiện đầu bảng",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "b",
+              "label": "Dùng ps xác nhận PID và lệnh trước khi gửi tín hiệu",
+              "note": "PID cần xác nhận thuộc công việc đã khởi chạy."
+            }
+          ]
+        }
+      ],
+      "exportTitle": "Bản ghi điều tra log"
+    },
+    {
+      "kind": "decision",
+      "id": "shell.logs.1",
+      "title": "Phiếu điều tra log",
+      "description": "Tệp có đúng 3 dòng bắt đầu với ERROR. Tệp ./reports/count.txt đã có dòng cũ cần giữ. Mở gói thực hành trong thư mục labs/local/workflow-basics của repository để tái hiện trên máy.",
+      "stages": [
+        {
+          "id": "cwd",
+          "label": "Xác nhận vị trí",
+          "options": [
+            {
+              "id": "b",
+              "label": "pwd rồi ls",
+              "note": "Xác minh cwd và tệp trước mọi thao tác ghi."
+            },
+            {
+              "id": "a",
+              "label": "Chạy rm -r ở thư mục đang mở",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "find",
+          "label": "Tìm đúng tệp",
+          "options": [
+            {
+              "id": "b",
+              "label": "grep -R ERROR /",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "a",
+              "label": "find ./logs/train -type f -name 'run.log'",
+              "note": "Giới hạn tìm kiếm ở thư mục fixture."
+            }
+          ]
+        },
+        {
+          "id": "pipe",
+          "label": "Lọc và đếm",
+          "options": [
+            {
+              "id": "b",
+              "label": "grep '^ERROR ' ./logs/train/run.log | wc -l",
+              "note": "Chỉ đếm các dòng bắt đầu bằng cấp lỗi ERROR."
+            },
+            {
+              "id": "a",
+              "label": "cat ./logs/train/run.log | wc -l",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "append",
+          "label": "Lưu kết quả",
+          "options": [
+            {
+              "id": "b",
+              "label": "grep ERROR ./logs/train/run.log > ./reports/count.txt",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "a",
+              "label": "grep '^ERROR ' ./logs/train/run.log | wc -l >> ./reports/count.txt",
+              "note": "Toán tử >> giữ dòng cũ và thêm số mới."
+            }
+          ]
+        },
+        {
+          "id": "environment",
+          "label": "Chạy chương trình",
+          "options": [
+            {
+              "id": "b",
+              "label": "RUN_MODE=audit python summarize.py",
+              "note": "Biến cấu hình phi bí mật có phạm vi một lệnh."
+            },
+            {
+              "id": "a",
+              "label": "export ACCESS_TOKEN=token-that",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "inspect",
+          "label": "Quan sát tiến trình",
+          "options": [
+            {
+              "id": "b",
+              "label": "kill mọi PID xuất hiện đầu bảng",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "a",
+              "label": "Dùng ps xác nhận PID và lệnh trước khi gửi tín hiệu",
+              "note": "PID cần xác nhận thuộc công việc đã khởi chạy."
+            }
+          ]
+        }
+      ],
+      "exportTitle": "Bản ghi điều tra log"
+    }
+  ],
+  "guide": {
+    "intro": "Lần theo dữ liệu từ tệp log qua stdin, stdout và tệp báo cáo. Phiếu Arena kiểm pipeline theo từng bước. Gói local có log và mã Python để bạn chạy Bash thật.",
+    "next": "Lập pipeline trong Arena, rồi tái hiện kết quả trên log tại máy của bạn.",
+    "methods": [
+      {
+        "label": "CWD và đường dẫn",
+        "description": "pwd in thư mục hiện tại. Đường dẫn ./logs được tính theo cwd. / là gốc filesystem kiểu Unix. Bao nháy tên có dấu cách khi truyền tham số cho lệnh."
+      },
+      {
+        "label": "Đường đi của dữ liệu",
+        "description": "Pipe đưa stdout của một lệnh vào stdin lệnh tiếp theo. > mở tệp đầu ra để ghi đè. >> thêm vào cuối. grep lọc dòng và wc -l đếm số dòng đã lọc."
+      },
+      {
+        "label": "Tiến trình, môi trường và quyền",
+        "description": "ps xem tiến trình. kill gửi tín hiệu đến PID. export đưa biến vào môi trường tiến trình con. chmod u+x cho owner quyền chạy script. Giữ token ngoài lệnh gõ và log."
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "shell.source1",
+      "publisher": "GNU",
+      "title": "Bash Reference Manual",
+      "url": "https://www.gnu.org/software/bash/manual/bash.html",
+      "purpose": "Đối chiếu pipe, chuyển hướng và biến môi trường.",
+      "versionScope": "Tài liệu tham chiếu",
+      "retrievedOn": "2026-11-26",
+      "topicIds": [
+        31
+      ],
+      "licenseStatus": "reference_link_only_no_copied_assets",
+      "attribution": "GNU",
+      "notes": "Đọc sâu tùy chọn."
+    }
+  ],
+  "variantSets": [
+    {
+      "id": "shell.streams.variants",
+      "fixtureRef": "shell.streams.fixtures",
+      "variants": [
+        {
+          "id": "shell.streams.a",
+          "context": "Log có 8 dòng, 2 dòng đầu cấp ERROR.",
+          "solution": "grep tạo luồng các dòng phù hợp. wc -l trả số dòng còn lại. >> giữ dữ liệu có trước.",
+          "fields": [
+            {
+              "kind": "number",
+              "id": "count",
+              "label": "Số dòng lọc được",
+              "expected": 2,
+              "tolerance": 0,
+              "feedback": "Đếm các dòng đúng cấp lỗi."
+            },
+            {
+              "kind": "choice",
+              "id": "append",
+              "label": "Thêm kết quả vào file đang có",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": ">>"
+                },
+                {
+                  "id": "wrong",
+                  "label": ">"
+                }
+              ],
+              "feedback": ">> giữ nội dung trước khi ghi."
+            }
+          ]
+        },
+        {
+          "id": "shell.streams.b",
+          "context": "Log có 9 dòng, 3 dòng cấp ERROR.",
+          "solution": "grep tạo luồng các dòng phù hợp. wc -l trả số dòng còn lại. >> giữ dữ liệu có trước.",
+          "fields": [
+            {
+              "kind": "number",
+              "id": "count",
+              "label": "Số dòng lọc được",
+              "expected": 3,
+              "tolerance": 0,
+              "feedback": "Đếm các dòng đúng cấp lỗi."
+            },
+            {
+              "kind": "choice",
+              "id": "append",
+              "label": "Thêm kết quả vào file đang có",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": ">"
+                },
+                {
+                  "id": "correct",
+                  "label": ">>"
+                }
+              ],
+              "feedback": ">> giữ nội dung trước khi ghi."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "shell.commands.variants",
+      "fixtureRef": "shell.commands.fixtures",
+      "variants": [
+        {
+          "id": "shell.commands.a",
+          "context": "Dò cấu trúc fixture và các dòng lỗi mới nhất.",
+          "solution": "find chọn file theo tên. tail đọc cuối. cp tạo bản sao. export cấp biến cho tiến trình con.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "tail",
+              "label": "Đọc 10 dòng cuối của log",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "tail -n 10 ./run.log"
+                },
+                {
+                  "id": "wrong",
+                  "label": "head -n 10 ./run.log"
+                }
+              ],
+              "feedback": "tail đọc cuối tệp."
+            },
+            {
+              "kind": "choice",
+              "id": "copy",
+              "label": "Giữ bản sao để so kết quả",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "mv ./run.log ./run.before.log"
+                },
+                {
+                  "id": "correct",
+                  "label": "cp ./run.log ./run.before.log"
+                }
+              ],
+              "feedback": "cp giữ cả bản gốc."
+            },
+            {
+              "kind": "choice",
+              "id": "env",
+              "label": "Cho chương trình con thấy cấu hình thường",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "export RUN_MODE=audit"
+                },
+                {
+                  "id": "wrong",
+                  "label": "ps"
+                }
+              ],
+              "feedback": "export đưa biến vào môi trường."
+            },
+            {
+              "kind": "choice",
+              "id": "permission",
+              "label": "Cho owner quyền chạy file đã kiểm",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "chmod 777 ./summarize.sh"
+                },
+                {
+                  "id": "correct",
+                  "label": "chmod u+x ./summarize.sh"
+                }
+              ],
+              "feedback": "u+x cấp đúng quyền cần cho owner."
+            }
+          ]
+        },
+        {
+          "id": "shell.commands.b",
+          "context": "Chuẩn bị chạy script bằng một biến cấu hình thường.",
+          "solution": "find chọn file theo tên. tail đọc cuối. cp tạo bản sao. export cấp biến cho tiến trình con.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "tail",
+              "label": "Đọc 10 dòng cuối của log",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "head -n 10 ./run.log"
+                },
+                {
+                  "id": "correct",
+                  "label": "tail -n 10 ./run.log"
+                }
+              ],
+              "feedback": "tail đọc cuối tệp."
+            },
+            {
+              "kind": "choice",
+              "id": "copy",
+              "label": "Giữ bản sao để so kết quả",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "cp ./run.log ./run.before.log"
+                },
+                {
+                  "id": "wrong",
+                  "label": "mv ./run.log ./run.before.log"
+                }
+              ],
+              "feedback": "cp giữ cả bản gốc."
+            },
+            {
+              "kind": "choice",
+              "id": "env",
+              "label": "Cho chương trình con thấy cấu hình thường",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "ps"
+                },
+                {
+                  "id": "correct",
+                  "label": "export RUN_MODE=audit"
+                }
+              ],
+              "feedback": "export đưa biến vào môi trường."
+            },
+            {
+              "kind": "choice",
+              "id": "permission",
+              "label": "Cho owner quyền chạy file đã kiểm",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "chmod u+x ./summarize.sh"
+                },
+                {
+                  "id": "wrong",
+                  "label": "chmod 777 ./summarize.sh"
+                }
+              ],
+              "feedback": "u+x cấp đúng quyền cần cho owner."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "shell.safe.variants",
+      "fixtureRef": "shell.safe.fixtures",
+      "variants": [
+        {
+          "id": "shell.safe.a",
+          "context": "Tệp mang tên old run.log và xuất hiện ở hai thư mục.",
+          "solution": "Xác nhận cwd và tệp trước khi thay đổi. Quote tên path. Cấp bí mật qua phương thức được hệ thống hỗ trợ.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "path",
+              "label": "Xác định tệp cần xử lý",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "pwd và ls -l -- \"./old run.log\""
+                },
+                {
+                  "id": "wrong",
+                  "label": "rm -r ./old run.log"
+                }
+              ],
+              "feedback": "Đọc định danh path trước mọi thay đổi."
+            },
+            {
+              "kind": "choice",
+              "id": "history",
+              "label": "Cấp thông tin bí mật khi chương trình thật cần",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Gõ token trực tiếp vào lệnh"
+                },
+                {
+                  "id": "correct",
+                  "label": "Dùng trình quản lý bí mật hoặc prompt bảo mật"
+                }
+              ],
+              "feedback": "Shell history có thể lưu câu lệnh."
+            }
+          ]
+        },
+        {
+          "id": "shell.safe.b",
+          "context": "Bạn mở terminal mới với cwd chưa rõ và cần chạy chương trình lấy cấu hình.",
+          "solution": "Xác nhận cwd và tệp trước khi thay đổi. Quote tên path. Cấp bí mật qua phương thức được hệ thống hỗ trợ.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "path",
+              "label": "Xác định tệp cần xử lý",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "rm -r ./old run.log"
+                },
+                {
+                  "id": "correct",
+                  "label": "pwd và ls -l -- \"./old run.log\""
+                }
+              ],
+              "feedback": "Đọc định danh path trước mọi thay đổi."
+            },
+            {
+              "kind": "choice",
+              "id": "history",
+              "label": "Cấp thông tin bí mật khi chương trình thật cần",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Dùng trình quản lý bí mật hoặc prompt bảo mật"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Gõ token trực tiếp vào lệnh"
+                }
+              ],
+              "feedback": "Shell history có thể lưu câu lệnh."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "shell.trace.variants",
+      "fixtureRef": "shell.trace.fixtures",
+      "variants": [
+        {
+          "id": "shell.trace.a",
+          "context": "Tìm log nhập liệu và lưu số lần lỗi.",
+          "solution": "Pipeline chọn đúng file, lọc ERROR ở đầu dòng, dùng wc -l và ghi nối vào báo cáo.",
+          "fields": [],
+          "exercise": {
+            "kind": "decision",
+            "lab": {
+              "kind": "decision",
+              "id": "shell.logs.0",
+              "title": "Phiếu điều tra log",
+              "description": "Tệp có đúng 2 dòng bắt đầu với ERROR. Tệp ./reports/count.txt đã có dòng cũ cần giữ. Mở gói thực hành trong thư mục labs/local/workflow-basics của repository để tái hiện trên máy.",
+              "stages": [
+                {
+                  "id": "cwd",
+                  "label": "Xác nhận vị trí",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "pwd rồi ls",
+                      "note": "Xác minh cwd và tệp trước mọi thao tác ghi."
+                    },
+                    {
+                      "id": "b",
+                      "label": "Chạy rm -r ở thư mục đang mở",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    }
+                  ]
+                },
+                {
+                  "id": "find",
+                  "label": "Tìm đúng tệp",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "grep -R ERROR /",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    },
+                    {
+                      "id": "b",
+                      "label": "find ./logs/import -type f -name 'run.log'",
+                      "note": "Giới hạn tìm kiếm ở thư mục fixture."
+                    }
+                  ]
+                },
+                {
+                  "id": "pipe",
+                  "label": "Lọc và đếm",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "grep '^ERROR ' ./logs/import/run.log | wc -l",
+                      "note": "Chỉ đếm các dòng bắt đầu bằng cấp lỗi ERROR."
+                    },
+                    {
+                      "id": "b",
+                      "label": "cat ./logs/import/run.log | wc -l",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    }
+                  ]
+                },
+                {
+                  "id": "append",
+                  "label": "Lưu kết quả",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "grep ERROR ./logs/import/run.log > ./reports/count.txt",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    },
+                    {
+                      "id": "b",
+                      "label": "grep '^ERROR ' ./logs/import/run.log | wc -l >> ./reports/count.txt",
+                      "note": "Toán tử >> giữ dòng cũ và thêm số mới."
+                    }
+                  ]
+                },
+                {
+                  "id": "environment",
+                  "label": "Chạy chương trình",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "RUN_MODE=audit python summarize.py",
+                      "note": "Biến cấu hình phi bí mật có phạm vi một lệnh."
+                    },
+                    {
+                      "id": "b",
+                      "label": "export ACCESS_TOKEN=token-that",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    }
+                  ]
+                },
+                {
+                  "id": "inspect",
+                  "label": "Quan sát tiến trình",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "kill mọi PID xuất hiện đầu bảng",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    },
+                    {
+                      "id": "b",
+                      "label": "Dùng ps xác nhận PID và lệnh trước khi gửi tín hiệu",
+                      "note": "PID cần xác nhận thuộc công việc đã khởi chạy."
+                    }
+                  ]
+                }
+              ],
+              "exportTitle": "Bản ghi điều tra log"
+            },
+            "accepted": {
+              "cwd": [
+                "a"
+              ],
+              "find": [
+                "b"
+              ],
+              "pipe": [
+                "a"
+              ],
+              "append": [
+                "b"
+              ],
+              "environment": [
+                "a"
+              ],
+              "inspect": [
+                "b"
+              ]
+            },
+            "solution": {
+              "kind": "decision",
+              "choices": {
+                "cwd": "a",
+                "find": "b",
+                "pipe": "a",
+                "append": "b",
+                "environment": "a",
+                "inspect": "b"
+              }
+            },
+            "feedback": "So sánh từng lựa chọn với câu hỏi, bảng số liệu và điều kiện của tình huống."
+          }
+        },
+        {
+          "id": "shell.trace.b",
+          "context": "Tìm log huấn luyện và lưu số lần lỗi.",
+          "solution": "Pipeline chọn đúng file, lọc ERROR ở đầu dòng, dùng wc -l và ghi nối vào báo cáo.",
+          "fields": [],
+          "exercise": {
+            "kind": "decision",
+            "lab": {
+              "kind": "decision",
+              "id": "shell.logs.1",
+              "title": "Phiếu điều tra log",
+              "description": "Tệp có đúng 3 dòng bắt đầu với ERROR. Tệp ./reports/count.txt đã có dòng cũ cần giữ. Mở gói thực hành trong thư mục labs/local/workflow-basics của repository để tái hiện trên máy.",
+              "stages": [
+                {
+                  "id": "cwd",
+                  "label": "Xác nhận vị trí",
+                  "options": [
+                    {
+                      "id": "b",
+                      "label": "pwd rồi ls",
+                      "note": "Xác minh cwd và tệp trước mọi thao tác ghi."
+                    },
+                    {
+                      "id": "a",
+                      "label": "Chạy rm -r ở thư mục đang mở",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    }
+                  ]
+                },
+                {
+                  "id": "find",
+                  "label": "Tìm đúng tệp",
+                  "options": [
+                    {
+                      "id": "b",
+                      "label": "grep -R ERROR /",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    },
+                    {
+                      "id": "a",
+                      "label": "find ./logs/train -type f -name 'run.log'",
+                      "note": "Giới hạn tìm kiếm ở thư mục fixture."
+                    }
+                  ]
+                },
+                {
+                  "id": "pipe",
+                  "label": "Lọc và đếm",
+                  "options": [
+                    {
+                      "id": "b",
+                      "label": "grep '^ERROR ' ./logs/train/run.log | wc -l",
+                      "note": "Chỉ đếm các dòng bắt đầu bằng cấp lỗi ERROR."
+                    },
+                    {
+                      "id": "a",
+                      "label": "cat ./logs/train/run.log | wc -l",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    }
+                  ]
+                },
+                {
+                  "id": "append",
+                  "label": "Lưu kết quả",
+                  "options": [
+                    {
+                      "id": "b",
+                      "label": "grep ERROR ./logs/train/run.log > ./reports/count.txt",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    },
+                    {
+                      "id": "a",
+                      "label": "grep '^ERROR ' ./logs/train/run.log | wc -l >> ./reports/count.txt",
+                      "note": "Toán tử >> giữ dòng cũ và thêm số mới."
+                    }
+                  ]
+                },
+                {
+                  "id": "environment",
+                  "label": "Chạy chương trình",
+                  "options": [
+                    {
+                      "id": "b",
+                      "label": "RUN_MODE=audit python summarize.py",
+                      "note": "Biến cấu hình phi bí mật có phạm vi một lệnh."
+                    },
+                    {
+                      "id": "a",
+                      "label": "export ACCESS_TOKEN=token-that",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    }
+                  ]
+                },
+                {
+                  "id": "inspect",
+                  "label": "Quan sát tiến trình",
+                  "options": [
+                    {
+                      "id": "b",
+                      "label": "kill mọi PID xuất hiện đầu bảng",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    },
+                    {
+                      "id": "a",
+                      "label": "Dùng ps xác nhận PID và lệnh trước khi gửi tín hiệu",
+                      "note": "PID cần xác nhận thuộc công việc đã khởi chạy."
+                    }
+                  ]
+                }
+              ],
+              "exportTitle": "Bản ghi điều tra log"
+            },
+            "accepted": {
+              "cwd": [
+                "b"
+              ],
+              "find": [
+                "a"
+              ],
+              "pipe": [
+                "b"
+              ],
+              "append": [
+                "a"
+              ],
+              "environment": [
+                "b"
+              ],
+              "inspect": [
+                "a"
+              ]
+            },
+            "solution": {
+              "kind": "decision",
+              "choices": {
+                "cwd": "b",
+                "find": "a",
+                "pipe": "b",
+                "append": "a",
+                "environment": "b",
+                "inspect": "a"
+              }
+            },
+            "feedback": "So sánh từng lựa chọn với câu hỏi, bảng số liệu và điều kiện của tình huống."
+          }
+        }
+      ]
+    }
+  ],
+  "integrity": {
+    "sha256": "972a1c393fd06b0da194f6a8ad961d119f92a0e31d780c2efcc51aa85be7651c",
+    "sizeBytes": 16414
+  }
+}

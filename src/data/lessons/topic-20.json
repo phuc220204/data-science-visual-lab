@@ -1,0 +1,5228 @@
+{
+  "lesson": {
+    "schemaVersion": 1,
+    "id": "topic.20",
+    "topicId": 20,
+    "scope": "topic",
+    "status": "review",
+    "revision": 1,
+    "title": "Data Leakage",
+    "objectives": [
+      {
+        "id": "leak.features",
+        "text": "Feature được dùng khi nó thật sự có ở thời điểm dự đoán. Nhãn mục tiêu thuộc đường chấm và huấn luyện có giám sát."
+      },
+      {
+        "id": "leak.tooling",
+        "text": "Pipeline và ColumnTransformer học tham số trên train của từng fold, dùng lại tham số cho validation/test."
+      },
+      {
+        "id": "leak.smote",
+        "text": "SMOTE, scaling, imputation, selection và target encoding phải độc lập với phần giữ riêng."
+      },
+      {
+        "id": "leak.repair",
+        "text": "Sửa split theo thời gian và thực thể, rồi kiểm lại chênh lệch giữa đánh giá bị rò rỉ và đánh giá giữ riêng."
+      },
+      {
+        "id": "leak.audit",
+        "text": "Ghi availability của từng feature, xác định đường fit và tách khóa thực thể trước khi tin điểm."
+      }
+    ],
+    "sourceRefs": [
+      {
+        "section": "objective",
+        "itemIndex": 0
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 0
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 1
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 2
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 3
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 4
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 5
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 6
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 0
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 1
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 0
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 1
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 0
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 1
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 2
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 3
+      },
+      {
+        "section": "doneCriteria",
+        "itemIndex": 0
+      }
+    ],
+    "sources": [
+      "sklearn.pitfalls"
+    ],
+    "game": {
+      "type": "PIPELINE_ARCHITECT",
+      "scenarioRef": "leak-future-0",
+      "maxNodes": 24,
+      "paletteNodeTypes": [
+        "source",
+        "select",
+        "rename",
+        "split",
+        "fit",
+        "transform",
+        "resample",
+        "train",
+        "predict",
+        "evaluate"
+      ]
+    },
+    "challenges": [
+      {
+        "id": "leak.features",
+        "pillar": "essence",
+        "required": true,
+        "prompt": "Ngăn cột mục tiêu và feature tương lai",
+        "variantSetId": "leak.features.variants",
+        "validator": {
+          "id": "engine.artifact",
+          "version": 1,
+          "fixtureRef": "leak.features.fixtures"
+        },
+        "hints": [
+          "So readyAt với thời điểm dự đoán.",
+          "Outcome là nhãn.",
+          "Cả hai nhánh dùng cùng schema feature."
+        ]
+      },
+      {
+        "id": "leak.tooling",
+        "pillar": "tooling",
+        "required": true,
+        "prompt": "Nối đúng fit và transform",
+        "variantSetId": "leak.tooling.variants",
+        "validator": {
+          "id": "engine.artifact",
+          "version": 1,
+          "fixtureRef": "leak.tooling.fixtures"
+        },
+        "hints": [
+          "Theo đường dây vào cổng fit.",
+          "Tách học tham số và áp dụng tham số.",
+          "Kiểm cả hai fold."
+        ]
+      },
+      {
+        "id": "leak.smote",
+        "pillar": "pitfall",
+        "required": true,
+        "prompt": "Sửa leakage do tiền xử lý và SMOTE",
+        "variantSetId": "leak.smote.variants",
+        "validator": {
+          "id": "engine.artifact",
+          "version": 1,
+          "fixtureRef": "leak.smote.fixtures"
+        },
+        "hints": [
+          "Chia fold trước khi cân bằng.",
+          "Dữ liệu mô phỏng có thể mang quan hệ láng giềng.",
+          "Kiểm bước nào học tham số từ nhãn."
+        ]
+      },
+      {
+        "id": "leak.repair",
+        "pillar": "practice",
+        "required": true,
+        "prompt": "Tạo và sửa ví dụ CV bị rò rỉ",
+        "variantSetId": "leak.repair.variants",
+        "validator": {
+          "id": "engine.artifact",
+          "version": 1,
+          "fixtureRef": "leak.repair.fixtures"
+        },
+        "hints": [
+          "Theo dõi mã khách qua hai nhánh.",
+          "So thời điểm muộn nhất của train với sớm nhất của phần giữ riêng.",
+          "Điểm cao bất thường cần audit thiết kế đo."
+        ]
+      },
+      {
+        "id": "leak.audit",
+        "pillar": "practice",
+        "required": true,
+        "prompt": "Lập checklist feature và fold",
+        "variantSetId": "leak.audit.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "leak.audit.fixtures"
+        },
+        "hints": [
+          "Thời điểm dự đoán là 0.",
+          "Phân biệt nhãn với đầu vào.",
+          "Rà riêng từng fold."
+        ]
+      }
+    ],
+    "coverage": [
+      {
+        "section": "objective",
+        "itemIndex": 0,
+        "competencyId": "leak.features",
+        "challengeIds": [
+          "leak.features",
+          "leak.repair",
+          "leak.audit"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 0,
+        "competencyId": "leak.features",
+        "challengeIds": [
+          "leak.features"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 1,
+        "competencyId": "leak.tooling",
+        "challengeIds": [
+          "leak.tooling",
+          "leak.repair"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 2,
+        "competencyId": "leak.features",
+        "challengeIds": [
+          "leak.features",
+          "leak.repair"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 3,
+        "competencyId": "leak.repair",
+        "challengeIds": [
+          "leak.repair"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 4,
+        "competencyId": "leak.features",
+        "challengeIds": [
+          "leak.features",
+          "leak.audit"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 5,
+        "competencyId": "leak.tooling",
+        "challengeIds": [
+          "leak.tooling",
+          "leak.smote"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 6,
+        "competencyId": "leak.repair",
+        "challengeIds": [
+          "leak.repair",
+          "leak.smote"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 0,
+        "competencyId": "leak.tooling",
+        "challengeIds": [
+          "leak.tooling"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 1,
+        "competencyId": "leak.tooling",
+        "challengeIds": [
+          "leak.tooling",
+          "leak.smote"
+        ]
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 0,
+        "competencyId": "leak.repair",
+        "challengeIds": [
+          "leak.repair"
+        ]
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 1,
+        "competencyId": "leak.audit",
+        "challengeIds": [
+          "leak.audit"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 0,
+        "competencyId": "leak.tooling",
+        "challengeIds": [
+          "leak.tooling",
+          "leak.smote"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 1,
+        "competencyId": "leak.smote",
+        "challengeIds": [
+          "leak.smote"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 2,
+        "competencyId": "leak.features",
+        "challengeIds": [
+          "leak.features",
+          "leak.audit"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 3,
+        "competencyId": "leak.repair",
+        "challengeIds": [
+          "leak.repair"
+        ]
+      },
+      {
+        "section": "doneCriteria",
+        "itemIndex": 0,
+        "competencyId": "leak.audit",
+        "challengeIds": [
+          "leak.audit",
+          "leak.repair",
+          "leak.tooling"
+        ]
+      }
+    ],
+    "passPolicy": {
+      "requiredPillars": [
+        "essence",
+        "tooling",
+        "pitfall",
+        "practice"
+      ]
+    }
+  },
+  "labs": [
+    {
+      "kind": "pipeline",
+      "id": "leak-future-0",
+      "title": "Chọn feature theo thời điểm dự đoán",
+      "description": "Đường hiện tại đưa mọi cột vào mô hình. Xem audit để chọn các feature thật sự tồn tại lúc dự đoán.",
+      "nodes": [
+        {
+          "id": "source",
+          "op": "source",
+          "label": "Dữ liệu gốc"
+        },
+        {
+          "id": "safe",
+          "op": "select",
+          "label": "Chọn feature có sẵn",
+          "features": [
+            "history",
+            "current"
+          ]
+        },
+        {
+          "id": "rename",
+          "op": "rename",
+          "label": "Đổi tên cột"
+        },
+        {
+          "id": "split",
+          "op": "split",
+          "label": "Split theo thời gian và thực thể",
+          "plan": "clean"
+        },
+        {
+          "id": "split-risk",
+          "op": "split",
+          "label": "Split theo hàng bị trộn",
+          "plan": "risk"
+        },
+        {
+          "id": "fit",
+          "op": "fit",
+          "label": "Fit scaler",
+          "method": "scale"
+        },
+        {
+          "id": "fit-selection",
+          "op": "fit",
+          "label": "Fit bộ chọn feature",
+          "method": "select"
+        },
+        {
+          "id": "fit-encoding",
+          "op": "fit",
+          "label": "Fit target encoder",
+          "method": "encode"
+        },
+        {
+          "id": "train-transform",
+          "op": "transform",
+          "label": "Transform train"
+        },
+        {
+          "id": "held-transform",
+          "op": "transform",
+          "label": "Transform giữ riêng"
+        },
+        {
+          "id": "smote",
+          "op": "resample",
+          "label": "SMOTE"
+        },
+        {
+          "id": "train",
+          "op": "train",
+          "label": "Train mô hình"
+        },
+        {
+          "id": "predict",
+          "op": "predict",
+          "label": "Dự đoán giữ riêng"
+        },
+        {
+          "id": "evaluate",
+          "op": "evaluate",
+          "label": "Đánh giá"
+        }
+      ],
+      "rows": [
+        {
+          "id": "r1",
+          "entity": "c1",
+          "at": 1
+        },
+        {
+          "id": "r2",
+          "entity": "c2",
+          "at": 2
+        },
+        {
+          "id": "r3",
+          "entity": "c1",
+          "at": 3
+        },
+        {
+          "id": "r4",
+          "entity": "c3",
+          "at": 4
+        },
+        {
+          "id": "r5",
+          "entity": "c4",
+          "at": 5
+        },
+        {
+          "id": "r6",
+          "entity": "c2",
+          "at": 6
+        },
+        {
+          "id": "r7",
+          "entity": "c5",
+          "at": 7
+        },
+        {
+          "id": "r8",
+          "entity": "c6",
+          "at": 8
+        }
+      ],
+      "features": [
+        {
+          "id": "history",
+          "label": "Số đơn trước thời điểm dự đoán",
+          "readyAt": -1,
+          "role": "feature"
+        },
+        {
+          "id": "current",
+          "label": "Giá trị đơn hiện tại",
+          "readyAt": 0,
+          "role": "feature"
+        },
+        {
+          "id": "future",
+          "label": "Trạng thái giao sau 48 giờ",
+          "readyAt": 2,
+          "role": "feature"
+        },
+        {
+          "id": "outcome",
+          "label": "Nhãn kết quả",
+          "readyAt": 2,
+          "role": "target"
+        }
+      ],
+      "predictionAt": 0,
+      "splits": [
+        {
+          "id": "clean",
+          "folds": [
+            {
+              "train": [
+                "r1",
+                "r2",
+                "r3"
+              ],
+              "held": [
+                "r4",
+                "r5"
+              ]
+            },
+            {
+              "train": [
+                "r1",
+                "r2",
+                "r3",
+                "r4"
+              ],
+              "held": [
+                "r5",
+                "r7"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "risk",
+          "folds": [
+            {
+              "train": [
+                "r1",
+                "r2",
+                "r4"
+              ],
+              "held": [
+                "r3",
+                "r5"
+              ]
+            },
+            {
+              "train": [
+                "r2",
+                "r3",
+                "r5"
+              ],
+              "held": [
+                "r4",
+                "r6"
+              ]
+            }
+          ]
+        }
+      ],
+      "rules": {
+        "grouped": false,
+        "temporal": false,
+        "minFolds": 2,
+        "requireFit": false,
+        "requireResampling": false
+      },
+      "initial": {
+        "kind": "pipeline",
+        "nodes": [
+          "source",
+          "split",
+          "train",
+          "predict",
+          "evaluate"
+        ],
+        "edges": [
+          {
+            "from": "source",
+            "fromPort": "data",
+            "to": "split",
+            "toPort": "data"
+          },
+          {
+            "from": "split",
+            "fromPort": "train",
+            "to": "train",
+            "toPort": "data"
+          },
+          {
+            "from": "split",
+            "fromPort": "held",
+            "to": "predict",
+            "toPort": "data"
+          },
+          {
+            "from": "train",
+            "fromPort": "model",
+            "to": "predict",
+            "toPort": "model"
+          },
+          {
+            "from": "predict",
+            "fromPort": "predictions",
+            "to": "evaluate",
+            "toPort": "predictions"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "pipeline",
+      "id": "leak-fit-0",
+      "title": "Fit trong từng fold",
+      "description": "Tham số tiền xử lý đang học từ sai nhánh. Nối lại cổng fit và dùng cùng tham số cho hai nhánh transform.",
+      "nodes": [
+        {
+          "id": "source",
+          "op": "source",
+          "label": "Dữ liệu gốc"
+        },
+        {
+          "id": "safe",
+          "op": "select",
+          "label": "Chọn feature có sẵn",
+          "features": [
+            "history",
+            "current"
+          ]
+        },
+        {
+          "id": "rename",
+          "op": "rename",
+          "label": "Đổi tên cột"
+        },
+        {
+          "id": "split",
+          "op": "split",
+          "label": "Split theo thời gian và thực thể",
+          "plan": "clean"
+        },
+        {
+          "id": "split-risk",
+          "op": "split",
+          "label": "Split theo hàng bị trộn",
+          "plan": "risk"
+        },
+        {
+          "id": "fit",
+          "op": "fit",
+          "label": "Fit scaler",
+          "method": "scale"
+        },
+        {
+          "id": "fit-selection",
+          "op": "fit",
+          "label": "Fit bộ chọn feature",
+          "method": "select"
+        },
+        {
+          "id": "fit-encoding",
+          "op": "fit",
+          "label": "Fit target encoder",
+          "method": "encode"
+        },
+        {
+          "id": "train-transform",
+          "op": "transform",
+          "label": "Transform train"
+        },
+        {
+          "id": "held-transform",
+          "op": "transform",
+          "label": "Transform giữ riêng"
+        },
+        {
+          "id": "smote",
+          "op": "resample",
+          "label": "SMOTE"
+        },
+        {
+          "id": "train",
+          "op": "train",
+          "label": "Train mô hình"
+        },
+        {
+          "id": "predict",
+          "op": "predict",
+          "label": "Dự đoán giữ riêng"
+        },
+        {
+          "id": "evaluate",
+          "op": "evaluate",
+          "label": "Đánh giá"
+        }
+      ],
+      "rows": [
+        {
+          "id": "r1",
+          "entity": "c1",
+          "at": 1
+        },
+        {
+          "id": "r2",
+          "entity": "c2",
+          "at": 2
+        },
+        {
+          "id": "r3",
+          "entity": "c1",
+          "at": 3
+        },
+        {
+          "id": "r4",
+          "entity": "c3",
+          "at": 4
+        },
+        {
+          "id": "r5",
+          "entity": "c4",
+          "at": 5
+        },
+        {
+          "id": "r6",
+          "entity": "c2",
+          "at": 6
+        },
+        {
+          "id": "r7",
+          "entity": "c5",
+          "at": 7
+        },
+        {
+          "id": "r8",
+          "entity": "c6",
+          "at": 8
+        }
+      ],
+      "features": [
+        {
+          "id": "history",
+          "label": "Số đơn trước thời điểm dự đoán",
+          "readyAt": -1,
+          "role": "feature"
+        },
+        {
+          "id": "current",
+          "label": "Giá trị đơn hiện tại",
+          "readyAt": 0,
+          "role": "feature"
+        },
+        {
+          "id": "future",
+          "label": "Trạng thái giao sau 48 giờ",
+          "readyAt": 2,
+          "role": "feature"
+        },
+        {
+          "id": "outcome",
+          "label": "Nhãn kết quả",
+          "readyAt": 2,
+          "role": "target"
+        }
+      ],
+      "predictionAt": 0,
+      "splits": [
+        {
+          "id": "clean",
+          "folds": [
+            {
+              "train": [
+                "r1",
+                "r2",
+                "r3"
+              ],
+              "held": [
+                "r4",
+                "r5"
+              ]
+            },
+            {
+              "train": [
+                "r1",
+                "r2",
+                "r3",
+                "r4"
+              ],
+              "held": [
+                "r5",
+                "r7"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "risk",
+          "folds": [
+            {
+              "train": [
+                "r1",
+                "r2",
+                "r4"
+              ],
+              "held": [
+                "r3",
+                "r5"
+              ]
+            },
+            {
+              "train": [
+                "r2",
+                "r3",
+                "r5"
+              ],
+              "held": [
+                "r4",
+                "r6"
+              ]
+            }
+          ]
+        }
+      ],
+      "rules": {
+        "grouped": false,
+        "temporal": false,
+        "minFolds": 2,
+        "requireFit": true,
+        "requireResampling": false
+      },
+      "initial": {
+        "kind": "pipeline",
+        "nodes": [
+          "source",
+          "safe",
+          "split",
+          "fit",
+          "train-transform",
+          "held-transform",
+          "train",
+          "predict",
+          "evaluate"
+        ],
+        "edges": [
+          {
+            "from": "source",
+            "fromPort": "data",
+            "to": "safe",
+            "toPort": "data"
+          },
+          {
+            "from": "safe",
+            "fromPort": "data",
+            "to": "split",
+            "toPort": "data"
+          },
+          {
+            "from": "source",
+            "fromPort": "data",
+            "to": "fit",
+            "toPort": "data"
+          },
+          {
+            "from": "split",
+            "fromPort": "train",
+            "to": "train-transform",
+            "toPort": "data"
+          },
+          {
+            "from": "split",
+            "fromPort": "held",
+            "to": "held-transform",
+            "toPort": "data"
+          },
+          {
+            "from": "fit",
+            "fromPort": "state",
+            "to": "train-transform",
+            "toPort": "state"
+          },
+          {
+            "from": "fit",
+            "fromPort": "state",
+            "to": "held-transform",
+            "toPort": "state"
+          },
+          {
+            "from": "train-transform",
+            "fromPort": "data",
+            "to": "train",
+            "toPort": "data"
+          },
+          {
+            "from": "held-transform",
+            "fromPort": "data",
+            "to": "predict",
+            "toPort": "data"
+          },
+          {
+            "from": "train",
+            "fromPort": "model",
+            "to": "predict",
+            "toPort": "model"
+          },
+          {
+            "from": "predict",
+            "fromPort": "predictions",
+            "to": "evaluate",
+            "toPort": "predictions"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "pipeline",
+      "id": "leak-smote-0",
+      "title": "Đặt SMOTE đúng nhánh",
+      "description": "Bộ cân bằng đang tạo mẫu trước khi chia. Chuyển nó vào nhánh train sau split.",
+      "nodes": [
+        {
+          "id": "source",
+          "op": "source",
+          "label": "Dữ liệu gốc"
+        },
+        {
+          "id": "safe",
+          "op": "select",
+          "label": "Chọn feature có sẵn",
+          "features": [
+            "history",
+            "current"
+          ]
+        },
+        {
+          "id": "rename",
+          "op": "rename",
+          "label": "Đổi tên cột"
+        },
+        {
+          "id": "split",
+          "op": "split",
+          "label": "Split theo thời gian và thực thể",
+          "plan": "clean"
+        },
+        {
+          "id": "split-risk",
+          "op": "split",
+          "label": "Split theo hàng bị trộn",
+          "plan": "risk"
+        },
+        {
+          "id": "fit",
+          "op": "fit",
+          "label": "Fit scaler",
+          "method": "scale"
+        },
+        {
+          "id": "fit-selection",
+          "op": "fit",
+          "label": "Fit bộ chọn feature",
+          "method": "select"
+        },
+        {
+          "id": "fit-encoding",
+          "op": "fit",
+          "label": "Fit target encoder",
+          "method": "encode"
+        },
+        {
+          "id": "train-transform",
+          "op": "transform",
+          "label": "Transform train"
+        },
+        {
+          "id": "held-transform",
+          "op": "transform",
+          "label": "Transform giữ riêng"
+        },
+        {
+          "id": "smote",
+          "op": "resample",
+          "label": "SMOTE"
+        },
+        {
+          "id": "train",
+          "op": "train",
+          "label": "Train mô hình"
+        },
+        {
+          "id": "predict",
+          "op": "predict",
+          "label": "Dự đoán giữ riêng"
+        },
+        {
+          "id": "evaluate",
+          "op": "evaluate",
+          "label": "Đánh giá"
+        }
+      ],
+      "rows": [
+        {
+          "id": "r1",
+          "entity": "c1",
+          "at": 1
+        },
+        {
+          "id": "r2",
+          "entity": "c2",
+          "at": 2
+        },
+        {
+          "id": "r3",
+          "entity": "c1",
+          "at": 3
+        },
+        {
+          "id": "r4",
+          "entity": "c3",
+          "at": 4
+        },
+        {
+          "id": "r5",
+          "entity": "c4",
+          "at": 5
+        },
+        {
+          "id": "r6",
+          "entity": "c2",
+          "at": 6
+        },
+        {
+          "id": "r7",
+          "entity": "c5",
+          "at": 7
+        },
+        {
+          "id": "r8",
+          "entity": "c6",
+          "at": 8
+        }
+      ],
+      "features": [
+        {
+          "id": "history",
+          "label": "Số đơn trước thời điểm dự đoán",
+          "readyAt": -1,
+          "role": "feature"
+        },
+        {
+          "id": "current",
+          "label": "Giá trị đơn hiện tại",
+          "readyAt": 0,
+          "role": "feature"
+        },
+        {
+          "id": "future",
+          "label": "Trạng thái giao sau 48 giờ",
+          "readyAt": 2,
+          "role": "feature"
+        },
+        {
+          "id": "outcome",
+          "label": "Nhãn kết quả",
+          "readyAt": 2,
+          "role": "target"
+        }
+      ],
+      "predictionAt": 0,
+      "splits": [
+        {
+          "id": "clean",
+          "folds": [
+            {
+              "train": [
+                "r1",
+                "r2",
+                "r3"
+              ],
+              "held": [
+                "r4",
+                "r5"
+              ]
+            },
+            {
+              "train": [
+                "r1",
+                "r2",
+                "r3",
+                "r4"
+              ],
+              "held": [
+                "r5",
+                "r7"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "risk",
+          "folds": [
+            {
+              "train": [
+                "r1",
+                "r2",
+                "r4"
+              ],
+              "held": [
+                "r3",
+                "r5"
+              ]
+            },
+            {
+              "train": [
+                "r2",
+                "r3",
+                "r5"
+              ],
+              "held": [
+                "r4",
+                "r6"
+              ]
+            }
+          ]
+        }
+      ],
+      "rules": {
+        "grouped": false,
+        "temporal": false,
+        "minFolds": 2,
+        "requireFit": false,
+        "requireResampling": true
+      },
+      "initial": {
+        "kind": "pipeline",
+        "nodes": [
+          "source",
+          "safe",
+          "smote",
+          "split",
+          "train",
+          "predict",
+          "evaluate"
+        ],
+        "edges": [
+          {
+            "from": "source",
+            "fromPort": "data",
+            "to": "safe",
+            "toPort": "data"
+          },
+          {
+            "from": "safe",
+            "fromPort": "data",
+            "to": "smote",
+            "toPort": "data"
+          },
+          {
+            "from": "smote",
+            "fromPort": "data",
+            "to": "split",
+            "toPort": "data"
+          },
+          {
+            "from": "split",
+            "fromPort": "train",
+            "to": "train",
+            "toPort": "data"
+          },
+          {
+            "from": "split",
+            "fromPort": "held",
+            "to": "predict",
+            "toPort": "data"
+          },
+          {
+            "from": "train",
+            "fromPort": "model",
+            "to": "predict",
+            "toPort": "model"
+          },
+          {
+            "from": "predict",
+            "fromPort": "predictions",
+            "to": "evaluate",
+            "toPort": "predictions"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "pipeline",
+      "id": "leak-split-0",
+      "title": "Sửa split và kiểm CV",
+      "description": "Bộ chia theo hàng đưa cùng khách hoặc dữ liệu tương lai qua ranh giới. Sửa đường đi và kiểm từng fold.",
+      "nodes": [
+        {
+          "id": "source",
+          "op": "source",
+          "label": "Dữ liệu gốc"
+        },
+        {
+          "id": "safe",
+          "op": "select",
+          "label": "Chọn feature có sẵn",
+          "features": [
+            "history",
+            "current"
+          ]
+        },
+        {
+          "id": "rename",
+          "op": "rename",
+          "label": "Đổi tên cột"
+        },
+        {
+          "id": "split",
+          "op": "split",
+          "label": "Split theo thời gian và thực thể",
+          "plan": "clean"
+        },
+        {
+          "id": "split-risk",
+          "op": "split",
+          "label": "Split theo hàng bị trộn",
+          "plan": "risk"
+        },
+        {
+          "id": "fit",
+          "op": "fit",
+          "label": "Fit scaler",
+          "method": "scale"
+        },
+        {
+          "id": "fit-selection",
+          "op": "fit",
+          "label": "Fit bộ chọn feature",
+          "method": "select"
+        },
+        {
+          "id": "fit-encoding",
+          "op": "fit",
+          "label": "Fit target encoder",
+          "method": "encode"
+        },
+        {
+          "id": "train-transform",
+          "op": "transform",
+          "label": "Transform train"
+        },
+        {
+          "id": "held-transform",
+          "op": "transform",
+          "label": "Transform giữ riêng"
+        },
+        {
+          "id": "smote",
+          "op": "resample",
+          "label": "SMOTE"
+        },
+        {
+          "id": "train",
+          "op": "train",
+          "label": "Train mô hình"
+        },
+        {
+          "id": "predict",
+          "op": "predict",
+          "label": "Dự đoán giữ riêng"
+        },
+        {
+          "id": "evaluate",
+          "op": "evaluate",
+          "label": "Đánh giá"
+        }
+      ],
+      "rows": [
+        {
+          "id": "r1",
+          "entity": "c1",
+          "at": 1
+        },
+        {
+          "id": "r2",
+          "entity": "c2",
+          "at": 2
+        },
+        {
+          "id": "r3",
+          "entity": "c1",
+          "at": 3
+        },
+        {
+          "id": "r4",
+          "entity": "c3",
+          "at": 4
+        },
+        {
+          "id": "r5",
+          "entity": "c4",
+          "at": 5
+        },
+        {
+          "id": "r6",
+          "entity": "c2",
+          "at": 6
+        },
+        {
+          "id": "r7",
+          "entity": "c5",
+          "at": 7
+        },
+        {
+          "id": "r8",
+          "entity": "c6",
+          "at": 8
+        }
+      ],
+      "features": [
+        {
+          "id": "history",
+          "label": "Số đơn trước thời điểm dự đoán",
+          "readyAt": -1,
+          "role": "feature"
+        },
+        {
+          "id": "current",
+          "label": "Giá trị đơn hiện tại",
+          "readyAt": 0,
+          "role": "feature"
+        },
+        {
+          "id": "future",
+          "label": "Trạng thái giao sau 48 giờ",
+          "readyAt": 2,
+          "role": "feature"
+        },
+        {
+          "id": "outcome",
+          "label": "Nhãn kết quả",
+          "readyAt": 2,
+          "role": "target"
+        }
+      ],
+      "predictionAt": 0,
+      "splits": [
+        {
+          "id": "clean",
+          "folds": [
+            {
+              "train": [
+                "r1",
+                "r2",
+                "r3"
+              ],
+              "held": [
+                "r4",
+                "r5"
+              ]
+            },
+            {
+              "train": [
+                "r1",
+                "r2",
+                "r3",
+                "r4"
+              ],
+              "held": [
+                "r5",
+                "r7"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "risk",
+          "folds": [
+            {
+              "train": [
+                "r1",
+                "r2",
+                "r4"
+              ],
+              "held": [
+                "r3",
+                "r5"
+              ]
+            },
+            {
+              "train": [
+                "r2",
+                "r3",
+                "r5"
+              ],
+              "held": [
+                "r4",
+                "r6"
+              ]
+            }
+          ]
+        }
+      ],
+      "rules": {
+        "grouped": true,
+        "temporal": true,
+        "minFolds": 2,
+        "requireFit": true,
+        "requireResampling": false
+      },
+      "initial": {
+        "kind": "pipeline",
+        "nodes": [
+          "source",
+          "safe",
+          "split-risk",
+          "fit",
+          "train-transform",
+          "held-transform",
+          "train",
+          "predict",
+          "evaluate"
+        ],
+        "edges": [
+          {
+            "from": "source",
+            "fromPort": "data",
+            "to": "safe",
+            "toPort": "data"
+          },
+          {
+            "from": "safe",
+            "fromPort": "data",
+            "to": "split-risk",
+            "toPort": "data"
+          },
+          {
+            "from": "split-risk",
+            "fromPort": "train",
+            "to": "fit",
+            "toPort": "data"
+          },
+          {
+            "from": "split-risk",
+            "fromPort": "train",
+            "to": "train-transform",
+            "toPort": "data"
+          },
+          {
+            "from": "split-risk",
+            "fromPort": "held",
+            "to": "held-transform",
+            "toPort": "data"
+          },
+          {
+            "from": "fit",
+            "fromPort": "state",
+            "to": "train-transform",
+            "toPort": "state"
+          },
+          {
+            "from": "fit",
+            "fromPort": "state",
+            "to": "held-transform",
+            "toPort": "state"
+          },
+          {
+            "from": "train-transform",
+            "fromPort": "data",
+            "to": "train",
+            "toPort": "data"
+          },
+          {
+            "from": "held-transform",
+            "fromPort": "data",
+            "to": "predict",
+            "toPort": "data"
+          },
+          {
+            "from": "train",
+            "fromPort": "model",
+            "to": "predict",
+            "toPort": "model"
+          },
+          {
+            "from": "predict",
+            "fromPort": "predictions",
+            "to": "evaluate",
+            "toPort": "predictions"
+          }
+        ]
+      },
+      "benchmark": {
+        "risky": 1,
+        "held": 0.5,
+        "explanation": "Ví dụ cố định gồm hai fold cân bằng. Dự đoán bằng cột outcome cho 4/4 kết quả đúng mỗi fold. Mô hình mốc luôn đoán 0 cho 2/4 đúng. Đây là đối chiếu minh họa để nhận ra điểm số có thể bị thổi phồng."
+      }
+    }
+  ],
+  "guide": {
+    "intro": "Bạn đang rà soát mô hình dự đoán trước khi kết quả của một đơn xuất hiện. Theo dấu từng cổng và từng fold để xem dữ liệu nào được phép đi vào huấn luyện.",
+    "next": "Sửa một pipeline thử, xem đường nguồn gây lỗi, rồi làm tình huống mới ở bốn trụ cột.",
+    "methods": [
+      {
+        "label": "Thời điểm và nhãn",
+        "description": "Ghi thời điểm feature có sẵn. Nhãn đánh giá thuộc luồng mục tiêu, không đi vào tập feature."
+      },
+      {
+        "label": "Fit rồi transform",
+        "description": "Fit chỉ đọc train. Cả train và phần giữ riêng dùng lại cùng tham số. SMOTE chỉ chạy trong nhánh train của fold."
+      },
+      {
+        "label": "Fold đúng với triển khai",
+        "description": "Tách khách và giữ thứ tự thời gian khi yêu cầu. So kết quả CV và ghi checklist theo từng bước."
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "sklearn.pitfalls",
+      "title": "scikit-learn · Common pitfalls",
+      "publisher": "scikit-learn",
+      "url": "https://scikit-learn.org/stable/common_pitfalls.html",
+      "purpose": "Ranh giới fit/transform, pipeline và leakage.",
+      "versionScope": "1.9.1",
+      "retrievedOn": "2026-11-25",
+      "topicIds": [
+        20
+      ],
+      "licenseStatus": "reference_link_only_no_copied_assets",
+      "attribution": "scikit-learn",
+      "notes": "Đối chiếu quy ước. Dữ liệu học tập do dự án tạo."
+    }
+  ],
+  "variantSets": [
+    {
+      "id": "leak.features.variants",
+      "fixtureRef": "leak.features.fixtures",
+      "variants": [
+        {
+          "id": "leak.features.a",
+          "context": "Sửa pipeline để mô hình chỉ nhận feature đã có tại thời điểm dự đoán.",
+          "solution": "Nối nguồn qua bước chọn feature có sẵn rồi mới chia dữ liệu. Cột outcome và trạng thái xuất hiện sau dự đoán bị loại.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "target",
+              "label": "Vai trò của cột outcome",
+              "expected": "labels",
+              "options": [
+                {
+                  "id": "labels",
+                  "label": "Nhãn mục tiêu, giữ ở đường chấm"
+                },
+                {
+                  "id": "feature",
+                  "label": "Feature phổ biến dùng cho mọi mô hình"
+                },
+                {
+                  "id": "id",
+                  "label": "Khóa ghép khách hàng"
+                }
+              ],
+              "feedback": "Đối chiếu nguồn và thời điểm dữ liệu trước khi đánh giá."
+            },
+            {
+              "kind": "choice",
+              "id": "future",
+              "label": "Lý do loại trạng thái sau dự đoán",
+              "expected": "late",
+              "options": [
+                {
+                  "id": "late",
+                  "label": "Thông tin chưa tồn tại lúc dự đoán"
+                },
+                {
+                  "id": "missing",
+                  "label": "Mọi giá trị thiếu luôn phải xóa cả bảng"
+                },
+                {
+                  "id": "shape",
+                  "label": "Cột này làm tăng số chiều"
+                }
+              ],
+              "feedback": "Đối chiếu nguồn và thời điểm dữ liệu trước khi đánh giá."
+            }
+          ],
+          "exercise": {
+            "kind": "pipeline",
+            "lab": {
+              "kind": "pipeline",
+              "id": "leak-future-0",
+              "title": "Chọn feature theo thời điểm dự đoán",
+              "description": "Đường hiện tại đưa mọi cột vào mô hình. Xem audit để chọn các feature thật sự tồn tại lúc dự đoán.",
+              "nodes": [
+                {
+                  "id": "source",
+                  "op": "source",
+                  "label": "Dữ liệu gốc"
+                },
+                {
+                  "id": "safe",
+                  "op": "select",
+                  "label": "Chọn feature có sẵn",
+                  "features": [
+                    "history",
+                    "current"
+                  ]
+                },
+                {
+                  "id": "rename",
+                  "op": "rename",
+                  "label": "Đổi tên cột"
+                },
+                {
+                  "id": "split",
+                  "op": "split",
+                  "label": "Split theo thời gian và thực thể",
+                  "plan": "clean"
+                },
+                {
+                  "id": "split-risk",
+                  "op": "split",
+                  "label": "Split theo hàng bị trộn",
+                  "plan": "risk"
+                },
+                {
+                  "id": "fit",
+                  "op": "fit",
+                  "label": "Fit scaler",
+                  "method": "scale"
+                },
+                {
+                  "id": "fit-selection",
+                  "op": "fit",
+                  "label": "Fit bộ chọn feature",
+                  "method": "select"
+                },
+                {
+                  "id": "fit-encoding",
+                  "op": "fit",
+                  "label": "Fit target encoder",
+                  "method": "encode"
+                },
+                {
+                  "id": "train-transform",
+                  "op": "transform",
+                  "label": "Transform train"
+                },
+                {
+                  "id": "held-transform",
+                  "op": "transform",
+                  "label": "Transform giữ riêng"
+                },
+                {
+                  "id": "smote",
+                  "op": "resample",
+                  "label": "SMOTE"
+                },
+                {
+                  "id": "train",
+                  "op": "train",
+                  "label": "Train mô hình"
+                },
+                {
+                  "id": "predict",
+                  "op": "predict",
+                  "label": "Dự đoán giữ riêng"
+                },
+                {
+                  "id": "evaluate",
+                  "op": "evaluate",
+                  "label": "Đánh giá"
+                }
+              ],
+              "rows": [
+                {
+                  "id": "r1",
+                  "entity": "c1",
+                  "at": 1
+                },
+                {
+                  "id": "r2",
+                  "entity": "c2",
+                  "at": 2
+                },
+                {
+                  "id": "r3",
+                  "entity": "c1",
+                  "at": 3
+                },
+                {
+                  "id": "r4",
+                  "entity": "c3",
+                  "at": 4
+                },
+                {
+                  "id": "r5",
+                  "entity": "c4",
+                  "at": 5
+                },
+                {
+                  "id": "r6",
+                  "entity": "c2",
+                  "at": 6
+                },
+                {
+                  "id": "r7",
+                  "entity": "c5",
+                  "at": 7
+                },
+                {
+                  "id": "r8",
+                  "entity": "c6",
+                  "at": 8
+                }
+              ],
+              "features": [
+                {
+                  "id": "history",
+                  "label": "Số đơn trước thời điểm dự đoán",
+                  "readyAt": -1,
+                  "role": "feature"
+                },
+                {
+                  "id": "current",
+                  "label": "Giá trị đơn hiện tại",
+                  "readyAt": 0,
+                  "role": "feature"
+                },
+                {
+                  "id": "future",
+                  "label": "Trạng thái giao sau 48 giờ",
+                  "readyAt": 2,
+                  "role": "feature"
+                },
+                {
+                  "id": "outcome",
+                  "label": "Nhãn kết quả",
+                  "readyAt": 2,
+                  "role": "target"
+                }
+              ],
+              "predictionAt": 0,
+              "splits": [
+                {
+                  "id": "clean",
+                  "folds": [
+                    {
+                      "train": [
+                        "r1",
+                        "r2",
+                        "r3"
+                      ],
+                      "held": [
+                        "r4",
+                        "r5"
+                      ]
+                    },
+                    {
+                      "train": [
+                        "r1",
+                        "r2",
+                        "r3",
+                        "r4"
+                      ],
+                      "held": [
+                        "r5",
+                        "r7"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "risk",
+                  "folds": [
+                    {
+                      "train": [
+                        "r1",
+                        "r2",
+                        "r4"
+                      ],
+                      "held": [
+                        "r3",
+                        "r5"
+                      ]
+                    },
+                    {
+                      "train": [
+                        "r2",
+                        "r3",
+                        "r5"
+                      ],
+                      "held": [
+                        "r4",
+                        "r6"
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "rules": {
+                "grouped": false,
+                "temporal": false,
+                "minFolds": 2,
+                "requireFit": false,
+                "requireResampling": false
+              },
+              "initial": {
+                "kind": "pipeline",
+                "nodes": [
+                  "source",
+                  "split",
+                  "train",
+                  "predict",
+                  "evaluate"
+                ],
+                "edges": [
+                  {
+                    "from": "source",
+                    "fromPort": "data",
+                    "to": "split",
+                    "toPort": "data"
+                  },
+                  {
+                    "from": "split",
+                    "fromPort": "train",
+                    "to": "train",
+                    "toPort": "data"
+                  },
+                  {
+                    "from": "split",
+                    "fromPort": "held",
+                    "to": "predict",
+                    "toPort": "data"
+                  },
+                  {
+                    "from": "train",
+                    "fromPort": "model",
+                    "to": "predict",
+                    "toPort": "model"
+                  },
+                  {
+                    "from": "predict",
+                    "fromPort": "predictions",
+                    "to": "evaluate",
+                    "toPort": "predictions"
+                  }
+                ]
+              }
+            },
+            "solution": {
+              "kind": "pipeline",
+              "nodes": [
+                "source",
+                "safe",
+                "split",
+                "train",
+                "predict",
+                "evaluate"
+              ],
+              "edges": [
+                {
+                  "from": "source",
+                  "fromPort": "data",
+                  "to": "safe",
+                  "toPort": "data"
+                },
+                {
+                  "from": "safe",
+                  "fromPort": "data",
+                  "to": "split",
+                  "toPort": "data"
+                },
+                {
+                  "from": "split",
+                  "fromPort": "train",
+                  "to": "train",
+                  "toPort": "data"
+                },
+                {
+                  "from": "split",
+                  "fromPort": "held",
+                  "to": "predict",
+                  "toPort": "data"
+                },
+                {
+                  "from": "train",
+                  "fromPort": "model",
+                  "to": "predict",
+                  "toPort": "model"
+                },
+                {
+                  "from": "predict",
+                  "fromPort": "predictions",
+                  "to": "evaluate",
+                  "toPort": "predictions"
+                }
+              ]
+            },
+            "feedback": "Chèn bộ chọn feature hợp lệ trước bước huấn luyện và dự đoán."
+          }
+        },
+        {
+          "id": "leak.features.b",
+          "context": "Sửa pipeline để mô hình chỉ nhận feature đã có tại thời điểm dự đoán.",
+          "solution": "Nối nguồn qua bước chọn feature có sẵn rồi mới chia dữ liệu. Cột outcome và trạng thái xuất hiện sau dự đoán bị loại.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "target",
+              "label": "Vai trò của cột outcome",
+              "expected": "labels",
+              "options": [
+                {
+                  "id": "labels",
+                  "label": "Nhãn mục tiêu, giữ ở đường chấm"
+                },
+                {
+                  "id": "feature",
+                  "label": "Feature phổ biến dùng cho mọi mô hình"
+                },
+                {
+                  "id": "id",
+                  "label": "Khóa ghép khách hàng"
+                }
+              ],
+              "feedback": "Đối chiếu nguồn và thời điểm dữ liệu trước khi đánh giá."
+            },
+            {
+              "kind": "choice",
+              "id": "future",
+              "label": "Lý do loại trạng thái sau dự đoán",
+              "expected": "late",
+              "options": [
+                {
+                  "id": "late",
+                  "label": "Thông tin chưa tồn tại lúc dự đoán"
+                },
+                {
+                  "id": "missing",
+                  "label": "Mọi giá trị thiếu luôn phải xóa cả bảng"
+                },
+                {
+                  "id": "shape",
+                  "label": "Cột này làm tăng số chiều"
+                }
+              ],
+              "feedback": "Đối chiếu nguồn và thời điểm dữ liệu trước khi đánh giá."
+            }
+          ],
+          "exercise": {
+            "kind": "pipeline",
+            "lab": {
+              "kind": "pipeline",
+              "id": "leak-future-1",
+              "title": "Chọn feature theo thời điểm dự đoán",
+              "description": "Đường hiện tại đưa mọi cột vào mô hình. Xem audit để chọn các feature thật sự tồn tại lúc dự đoán.",
+              "nodes": [
+                {
+                  "id": "source",
+                  "op": "source",
+                  "label": "Dữ liệu gốc"
+                },
+                {
+                  "id": "safe",
+                  "op": "select",
+                  "label": "Chọn feature có sẵn",
+                  "features": [
+                    "history",
+                    "current"
+                  ]
+                },
+                {
+                  "id": "rename",
+                  "op": "rename",
+                  "label": "Đổi tên cột"
+                },
+                {
+                  "id": "split",
+                  "op": "split",
+                  "label": "Split theo thời gian và thực thể",
+                  "plan": "clean"
+                },
+                {
+                  "id": "split-risk",
+                  "op": "split",
+                  "label": "Split theo hàng bị trộn",
+                  "plan": "risk"
+                },
+                {
+                  "id": "fit",
+                  "op": "fit",
+                  "label": "Fit imputer",
+                  "method": "impute"
+                },
+                {
+                  "id": "fit-selection",
+                  "op": "fit",
+                  "label": "Fit bộ chọn feature",
+                  "method": "select"
+                },
+                {
+                  "id": "fit-encoding",
+                  "op": "fit",
+                  "label": "Fit target encoder",
+                  "method": "encode"
+                },
+                {
+                  "id": "train-transform",
+                  "op": "transform",
+                  "label": "Transform train"
+                },
+                {
+                  "id": "held-transform",
+                  "op": "transform",
+                  "label": "Transform giữ riêng"
+                },
+                {
+                  "id": "smote",
+                  "op": "resample",
+                  "label": "SMOTE"
+                },
+                {
+                  "id": "train",
+                  "op": "train",
+                  "label": "Train mô hình"
+                },
+                {
+                  "id": "predict",
+                  "op": "predict",
+                  "label": "Dự đoán giữ riêng"
+                },
+                {
+                  "id": "evaluate",
+                  "op": "evaluate",
+                  "label": "Đánh giá"
+                }
+              ],
+              "rows": [
+                {
+                  "id": "r1",
+                  "entity": "c1",
+                  "at": 1
+                },
+                {
+                  "id": "r2",
+                  "entity": "c2",
+                  "at": 2
+                },
+                {
+                  "id": "r3",
+                  "entity": "c1",
+                  "at": 3
+                },
+                {
+                  "id": "r4",
+                  "entity": "c3",
+                  "at": 4
+                },
+                {
+                  "id": "r5",
+                  "entity": "c4",
+                  "at": 5
+                },
+                {
+                  "id": "r6",
+                  "entity": "c2",
+                  "at": 6
+                },
+                {
+                  "id": "r7",
+                  "entity": "c5",
+                  "at": 7
+                },
+                {
+                  "id": "r8",
+                  "entity": "c6",
+                  "at": 8
+                }
+              ],
+              "features": [
+                {
+                  "id": "history",
+                  "label": "Số giao dịch đến giờ chấm",
+                  "readyAt": -1,
+                  "role": "feature"
+                },
+                {
+                  "id": "current",
+                  "label": "Giá trị giao dịch hiện tại",
+                  "readyAt": 0,
+                  "role": "feature"
+                },
+                {
+                  "id": "future",
+                  "label": "Kết quả hoàn tiền sau 7 ngày",
+                  "readyAt": 7,
+                  "role": "feature"
+                },
+                {
+                  "id": "outcome",
+                  "label": "Nhãn kết quả",
+                  "readyAt": 7,
+                  "role": "target"
+                }
+              ],
+              "predictionAt": 0,
+              "splits": [
+                {
+                  "id": "clean",
+                  "folds": [
+                    {
+                      "train": [
+                        "r1",
+                        "r2",
+                        "r3"
+                      ],
+                      "held": [
+                        "r4",
+                        "r5"
+                      ]
+                    },
+                    {
+                      "train": [
+                        "r1",
+                        "r2",
+                        "r3",
+                        "r4"
+                      ],
+                      "held": [
+                        "r5",
+                        "r7"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "risk",
+                  "folds": [
+                    {
+                      "train": [
+                        "r1",
+                        "r4",
+                        "r5"
+                      ],
+                      "held": [
+                        "r2",
+                        "r3"
+                      ]
+                    },
+                    {
+                      "train": [
+                        "r1",
+                        "r5",
+                        "r6"
+                      ],
+                      "held": [
+                        "r2",
+                        "r4"
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "rules": {
+                "grouped": false,
+                "temporal": false,
+                "minFolds": 2,
+                "requireFit": false,
+                "requireResampling": false
+              },
+              "initial": {
+                "kind": "pipeline",
+                "nodes": [
+                  "source",
+                  "split",
+                  "train",
+                  "predict",
+                  "evaluate"
+                ],
+                "edges": [
+                  {
+                    "from": "source",
+                    "fromPort": "data",
+                    "to": "split",
+                    "toPort": "data"
+                  },
+                  {
+                    "from": "split",
+                    "fromPort": "train",
+                    "to": "train",
+                    "toPort": "data"
+                  },
+                  {
+                    "from": "split",
+                    "fromPort": "held",
+                    "to": "predict",
+                    "toPort": "data"
+                  },
+                  {
+                    "from": "train",
+                    "fromPort": "model",
+                    "to": "predict",
+                    "toPort": "model"
+                  },
+                  {
+                    "from": "predict",
+                    "fromPort": "predictions",
+                    "to": "evaluate",
+                    "toPort": "predictions"
+                  }
+                ]
+              }
+            },
+            "solution": {
+              "kind": "pipeline",
+              "nodes": [
+                "source",
+                "safe",
+                "split",
+                "train",
+                "predict",
+                "evaluate"
+              ],
+              "edges": [
+                {
+                  "from": "source",
+                  "fromPort": "data",
+                  "to": "safe",
+                  "toPort": "data"
+                },
+                {
+                  "from": "safe",
+                  "fromPort": "data",
+                  "to": "split",
+                  "toPort": "data"
+                },
+                {
+                  "from": "split",
+                  "fromPort": "train",
+                  "to": "train",
+                  "toPort": "data"
+                },
+                {
+                  "from": "split",
+                  "fromPort": "held",
+                  "to": "predict",
+                  "toPort": "data"
+                },
+                {
+                  "from": "train",
+                  "fromPort": "model",
+                  "to": "predict",
+                  "toPort": "model"
+                },
+                {
+                  "from": "predict",
+                  "fromPort": "predictions",
+                  "to": "evaluate",
+                  "toPort": "predictions"
+                }
+              ]
+            },
+            "feedback": "Chèn bộ chọn feature hợp lệ trước bước huấn luyện và dự đoán."
+          }
+        }
+      ]
+    },
+    {
+      "id": "leak.tooling.variants",
+      "fixtureRef": "leak.tooling.fixtures",
+      "variants": [
+        {
+          "id": "leak.tooling.a",
+          "context": "Sửa kết nối tham số tiền xử lý để fit đúng nhánh và tái sử dụng tham số cho cả hai nhánh.",
+          "solution": "Nối train đến cổng fit. Giữ hai cổng transform dùng cùng tham số đã học từ train.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "compose",
+              "label": "Ghép các bước tiền xử lý và mô hình",
+              "expected": "pipeline",
+              "options": [
+                {
+                  "id": "pipeline",
+                  "label": "Pipeline()"
+                },
+                {
+                  "id": "cv",
+                  "label": "cross_val_score() một mình"
+                },
+                {
+                  "id": "transform",
+                  "label": "fit_transform() trên toàn dữ liệu"
+                }
+              ],
+              "feedback": "Đối chiếu nguồn và thời điểm dữ liệu trước khi đánh giá."
+            },
+            {
+              "kind": "choice",
+              "id": "columns",
+              "label": "Xử lý cột số và cột nhãn riêng",
+              "expected": "column",
+              "options": [
+                {
+                  "id": "column",
+                  "label": "ColumnTransformer()"
+                },
+                {
+                  "id": "split",
+                  "label": "train_test_split()"
+                },
+                {
+                  "id": "join",
+                  "label": "pd.concat()"
+                }
+              ],
+              "feedback": "Đối chiếu nguồn và thời điểm dữ liệu trước khi đánh giá."
+            },
+            {
+              "kind": "choice",
+              "id": "held",
+              "label": "Thao tác trên validation/test",
+              "expected": "transform",
+              "options": [
+                {
+                  "id": "fit",
+                  "label": "fit() lại"
+                },
+                {
+                  "id": "transform",
+                  "label": "transform() với tham số đã fit"
+                },
+                {
+                  "id": "fittransform",
+                  "label": "fit_transform() trên từng validation riêng"
+                }
+              ],
+              "feedback": "Đối chiếu nguồn và thời điểm dữ liệu trước khi đánh giá."
+            }
+          ],
+          "exercise": {
+            "kind": "pipeline",
+            "lab": {
+              "kind": "pipeline",
+              "id": "leak-fit-0",
+              "title": "Fit trong từng fold",
+              "description": "Tham số tiền xử lý đang học từ sai nhánh. Nối lại cổng fit và dùng cùng tham số cho hai nhánh transform.",
+              "nodes": [
+                {
+                  "id": "source",
+                  "op": "source",
+                  "label": "Dữ liệu gốc"
+                },
+                {
+                  "id": "safe",
+                  "op": "select",
+                  "label": "Chọn feature có sẵn",
+                  "features": [
+                    "history",
+                    "current"
+                  ]
+                },
+                {
+                  "id": "rename",
+                  "op": "rename",
+                  "label": "Đổi tên cột"
+                },
+                {
+                  "id": "split",
+                  "op": "split",
+                  "label": "Split theo thời gian và thực thể",
+                  "plan": "clean"
+                },
+                {
+                  "id": "split-risk",
+                  "op": "split",
+                  "label": "Split theo hàng bị trộn",
+                  "plan": "risk"
+                },
+                {
+                  "id": "fit",
+                  "op": "fit",
+                  "label": "Fit scaler",
+                  "method": "scale"
+                },
+                {
+                  "id": "fit-selection",
+                  "op": "fit",
+                  "label": "Fit bộ chọn feature",
+                  "method": "select"
+                },
+                {
+                  "id": "fit-encoding",
+                  "op": "fit",
+                  "label": "Fit target encoder",
+                  "method": "encode"
+                },
+                {
+                  "id": "train-transform",
+                  "op": "transform",
+                  "label": "Transform train"
+                },
+                {
+                  "id": "held-transform",
+                  "op": "transform",
+                  "label": "Transform giữ riêng"
+                },
+                {
+                  "id": "smote",
+                  "op": "resample",
+                  "label": "SMOTE"
+                },
+                {
+                  "id": "train",
+                  "op": "train",
+                  "label": "Train mô hình"
+                },
+                {
+                  "id": "predict",
+                  "op": "predict",
+                  "label": "Dự đoán giữ riêng"
+                },
+                {
+                  "id": "evaluate",
+                  "op": "evaluate",
+                  "label": "Đánh giá"
+                }
+              ],
+              "rows": [
+                {
+                  "id": "r1",
+                  "entity": "c1",
+                  "at": 1
+                },
+                {
+                  "id": "r2",
+                  "entity": "c2",
+                  "at": 2
+                },
+                {
+                  "id": "r3",
+                  "entity": "c1",
+                  "at": 3
+                },
+                {
+                  "id": "r4",
+                  "entity": "c3",
+                  "at": 4
+                },
+                {
+                  "id": "r5",
+                  "entity": "c4",
+                  "at": 5
+                },
+                {
+                  "id": "r6",
+                  "entity": "c2",
+                  "at": 6
+                },
+                {
+                  "id": "r7",
+                  "entity": "c5",
+                  "at": 7
+                },
+                {
+                  "id": "r8",
+                  "entity": "c6",
+                  "at": 8
+                }
+              ],
+              "features": [
+                {
+                  "id": "history",
+                  "label": "Số đơn trước thời điểm dự đoán",
+                  "readyAt": -1,
+                  "role": "feature"
+                },
+                {
+                  "id": "current",
+                  "label": "Giá trị đơn hiện tại",
+                  "readyAt": 0,
+                  "role": "feature"
+                },
+                {
+                  "id": "future",
+                  "label": "Trạng thái giao sau 48 giờ",
+                  "readyAt": 2,
+                  "role": "feature"
+                },
+                {
+                  "id": "outcome",
+                  "label": "Nhãn kết quả",
+                  "readyAt": 2,
+                  "role": "target"
+                }
+              ],
+              "predictionAt": 0,
+              "splits": [
+                {
+                  "id": "clean",
+                  "folds": [
+                    {
+                      "train": [
+                        "r1",
+                        "r2",
+                        "r3"
+                      ],
+                      "held": [
+                        "r4",
+                        "r5"
+                      ]
+                    },
+                    {
+                      "train": [
+                        "r1",
+                        "r2",
+                        "r3",
+                        "r4"
+                      ],
+                      "held": [
+                        "r5",
+                        "r7"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "risk",
+                  "folds": [
+                    {
+                      "train": [
+                        "r1",
+                        "r2",
+                        "r4"
+                      ],
+                      "held": [
+                        "r3",
+                        "r5"
+                      ]
+                    },
+                    {
+                      "train": [
+                        "r2",
+                        "r3",
+                        "r5"
+                      ],
+                      "held": [
+                        "r4",
+                        "r6"
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "rules": {
+                "grouped": false,
+                "temporal": false,
+                "minFolds": 2,
+                "requireFit": true,
+                "requireResampling": false
+              },
+              "initial": {
+                "kind": "pipeline",
+                "nodes": [
+                  "source",
+                  "safe",
+                  "split",
+                  "fit",
+                  "train-transform",
+                  "held-transform",
+                  "train",
+                  "predict",
+                  "evaluate"
+                ],
+                "edges": [
+                  {
+                    "from": "source",
+                    "fromPort": "data",
+                    "to": "safe",
+                    "toPort": "data"
+                  },
+                  {
+                    "from": "safe",
+                    "fromPort": "data",
+                    "to": "split",
+                    "toPort": "data"
+                  },
+                  {
+                    "from": "source",
+                    "fromPort": "data",
+                    "to": "fit",
+                    "toPort": "data"
+                  },
+                  {
+                    "from": "split",
+                    "fromPort": "train",
+                    "to": "train-transform",
+                    "toPort": "data"
+                  },
+                  {
+                    "from": "split",
+                    "fromPort": "held",
+                    "to": "held-transform",
+                    "toPort": "data"
+                  },
+                  {
+                    "from": "fit",
+                    "fromPort": "state",
+                    "to": "train-transform",
+                    "toPort": "state"
+                  },
+                  {
+                    "from": "fit",
+                    "fromPort": "state",
+                    "to": "held-transform",
+                    "toPort": "state"
+                  },
+                  {
+                    "from": "train-transform",
+                    "fromPort": "data",
+                    "to": "train",
+                    "toPort": "data"
+                  },
+                  {
+                    "from": "held-transform",
+                    "fromPort": "data",
+                    "to": "predict",
+                    "toPort": "data"
+                  },
+                  {
+                    "from": "train",
+                    "fromPort": "model",
+                    "to": "predict",
+                    "toPort": "model"
+                  },
+                  {
+                    "from": "predict",
+                    "fromPort": "predictions",
+                    "to": "evaluate",
+                    "toPort": "predictions"
+                  }
+                ]
+              }
+            },
+            "solution": {
+              "kind": "pipeline",
+              "nodes": [
+                "source",
+                "safe",
+                "split",
+                "fit",
+                "train-transform",
+                "held-transform",
+                "train",
+                "predict",
+                "evaluate"
+              ],
+              "edges": [
+                {
+                  "from": "source",
+                  "fromPort": "data",
+                  "to": "safe",
+                  "toPort": "data"
+                },
+                {
+                  "from": "safe",
+                  "fromPort": "data",
+                  "to": "split",
+                  "toPort": "data"
+                },
+                {
+                  "from": "split",
+                  "fromPort": "train",
+                  "to": "fit",
+                  "toPort": "data"
+                },
+                {
+                  "from": "split",
+                  "fromPort": "train",
+                  "to": "train-transform",
+                  "toPort": "data"
+                },
+                {
+                  "from": "split",
+                  "fromPort": "held",
+                  "to": "held-transform",
+                  "toPort": "data"
+                },
+                {
+                  "from": "fit",
+                  "fromPort": "state",
+                  "to": "train-transform",
+                  "toPort": "state"
+                },
+                {
+                  "from": "fit",
+                  "fromPort": "state",
+                  "to": "held-transform",
+                  "toPort": "state"
+                },
+                {
+                  "from": "train-transform",
+                  "fromPort": "data",
+                  "to": "train",
+                  "toPort": "data"
+                },
+                {
+                  "from": "held-transform",
+                  "fromPort": "data",
+                  "to": "predict",
+                  "toPort": "data"
+                },
+                {
+                  "from": "train",
+                  "fromPort": "model",
+                  "to": "predict",
+                  "toPort": "model"
+                },
+                {
+                  "from": "predict",
+                  "fromPort": "predictions",
+                  "to": "evaluate",
+                  "toPort": "predictions"
+                }
+              ]
+            },
+            "feedback": "Fit phải đọc train của từng fold, sau đó transform dùng chung tham số."
+          }
+        },
+        {
+          "id": "leak.tooling.b",
+          "context": "Sửa kết nối tham số tiền xử lý để fit đúng nhánh và tái sử dụng tham số cho cả hai nhánh.",
+          "solution": "Nối train đến cổng fit. Giữ hai cổng transform dùng cùng tham số đã học từ train.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "compose",
+              "label": "Ghép các bước tiền xử lý và mô hình",
+              "expected": "pipeline",
+              "options": [
+                {
+                  "id": "pipeline",
+                  "label": "Pipeline()"
+                },
+                {
+                  "id": "cv",
+                  "label": "cross_val_score() một mình"
+                },
+                {
+                  "id": "transform",
+                  "label": "fit_transform() trên toàn dữ liệu"
+                }
+              ],
+              "feedback": "Đối chiếu nguồn và thời điểm dữ liệu trước khi đánh giá."
+            },
+            {
+              "kind": "choice",
+              "id": "columns",
+              "label": "Xử lý cột số và cột nhãn riêng",
+              "expected": "column",
+              "options": [
+                {
+                  "id": "column",
+                  "label": "ColumnTransformer()"
+                },
+                {
+                  "id": "split",
+                  "label": "train_test_split()"
+                },
+                {
+                  "id": "join",
+                  "label": "pd.concat()"
+                }
+              ],
+              "feedback": "Đối chiếu nguồn và thời điểm dữ liệu trước khi đánh giá."
+            },
+            {
+              "kind": "choice",
+              "id": "held",
+              "label": "Thao tác trên validation/test",
+              "expected": "transform",
+              "options": [
+                {
+                  "id": "fit",
+                  "label": "fit() lại"
+                },
+                {
+                  "id": "transform",
+                  "label": "transform() với tham số đã fit"
+                },
+                {
+                  "id": "fittransform",
+                  "label": "fit_transform() trên từng validation riêng"
+                }
+              ],
+              "feedback": "Đối chiếu nguồn và thời điểm dữ liệu trước khi đánh giá."
+            }
+          ],
+          "exercise": {
+            "kind": "pipeline",
+            "lab": {
+              "kind": "pipeline",
+              "id": "leak-fit-1",
+              "title": "Fit trong từng fold",
+              "description": "Tham số tiền xử lý đang học từ sai nhánh. Nối lại cổng fit và dùng cùng tham số cho hai nhánh transform.",
+              "nodes": [
+                {
+                  "id": "source",
+                  "op": "source",
+                  "label": "Dữ liệu gốc"
+                },
+                {
+                  "id": "safe",
+                  "op": "select",
+                  "label": "Chọn feature có sẵn",
+                  "features": [
+                    "history",
+                    "current"
+                  ]
+                },
+                {
+                  "id": "rename",
+                  "op": "rename",
+                  "label": "Đổi tên cột"
+                },
+                {
+                  "id": "split",
+                  "op": "split",
+                  "label": "Split theo thời gian và thực thể",
+                  "plan": "clean"
+                },
+                {
+                  "id": "split-risk",
+                  "op": "split",
+                  "label": "Split theo hàng bị trộn",
+                  "plan": "risk"
+                },
+                {
+                  "id": "fit",
+                  "op": "fit",
+                  "label": "Fit imputer",
+                  "method": "impute"
+                },
+                {
+                  "id": "fit-selection",
+                  "op": "fit",
+                  "label": "Fit bộ chọn feature",
+                  "method": "select"
+                },
+                {
+                  "id": "fit-encoding",
+                  "op": "fit",
+                  "label": "Fit target encoder",
+                  "method": "encode"
+                },
+                {
+                  "id": "train-transform",
+                  "op": "transform",
+                  "label": "Transform train"
+                },
+                {
+                  "id": "held-transform",
+                  "op": "transform",
+                  "label": "Transform giữ riêng"
+                },
+                {
+                  "id": "smote",
+                  "op": "resample",
+                  "label": "SMOTE"
+                },
+                {
+                  "id": "train",
+                  "op": "train",
+                  "label": "Train mô hình"
+                },
+                {
+                  "id": "predict",
+                  "op": "predict",
+                  "label": "Dự đoán giữ riêng"
+                },
+                {
+                  "id": "evaluate",
+                  "op": "evaluate",
+                  "label": "Đánh giá"
+                }
+              ],
+              "rows": [
+                {
+                  "id": "r1",
+                  "entity": "c1",
+                  "at": 1
+                },
+                {
+                  "id": "r2",
+                  "entity": "c2",
+                  "at": 2
+                },
+                {
+                  "id": "r3",
+                  "entity": "c1",
+                  "at": 3
+                },
+                {
+                  "id": "r4",
+                  "entity": "c3",
+                  "at": 4
+                },
+                {
+                  "id": "r5",
+                  "entity": "c4",
+                  "at": 5
+                },
+                {
+                  "id": "r6",
+                  "entity": "c2",
+                  "at": 6
+                },
+                {
+                  "id": "r7",
+                  "entity": "c5",
+                  "at": 7
+                },
+                {
+                  "id": "r8",
+                  "entity": "c6",
+                  "at": 8
+                }
+              ],
+              "features": [
+                {
+                  "id": "history",
+                  "label": "Số giao dịch đến giờ chấm",
+                  "readyAt": -1,
+                  "role": "feature"
+                },
+                {
+                  "id": "current",
+                  "label": "Giá trị giao dịch hiện tại",
+                  "readyAt": 0,
+                  "role": "feature"
+                },
+                {
+                  "id": "future",
+                  "label": "Kết quả hoàn tiền sau 7 ngày",
+                  "readyAt": 7,
+                  "role": "feature"
+                },
+                {
+                  "id": "outcome",
+                  "label": "Nhãn kết quả",
+                  "readyAt": 7,
+                  "role": "target"
+                }
+              ],
+              "predictionAt": 0,
+              "splits": [
+                {
+                  "id": "clean",
+                  "folds": [
+                    {
+                      "train": [
+                        "r1",
+                        "r2",
+                        "r3"
+                      ],
+                      "held": [
+                        "r4",
+                        "r5"
+                      ]
+                    },
+                    {
+                      "train": [
+                        "r1",
+                        "r2",
+                        "r3",
+                        "r4"
+                      ],
+                      "held": [
+                        "r5",
+                        "r7"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "risk",
+                  "folds": [
+                    {
+                      "train": [
+                        "r1",
+                        "r4",
+                        "r5"
+                      ],
+                      "held": [
+                        "r2",
+                        "r3"
+                      ]
+                    },
+                    {
+                      "train": [
+                        "r1",
+                        "r5",
+                        "r6"
+                      ],
+                      "held": [
+                        "r2",
+                        "r4"
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "rules": {
+                "grouped": false,
+                "temporal": false,
+                "minFolds": 2,
+                "requireFit": true,
+                "requireResampling": false
+              },
+              "initial": {
+                "kind": "pipeline",
+                "nodes": [
+                  "source",
+                  "safe",
+                  "split",
+                  "fit",
+                  "train-transform",
+                  "held-transform",
+                  "train",
+                  "predict",
+                  "evaluate"
+                ],
+                "edges": [
+                  {
+                    "from": "source",
+                    "fromPort": "data",
+                    "to": "safe",
+                    "toPort": "data"
+                  },
+                  {
+                    "from": "safe",
+                    "fromPort": "data",
+                    "to": "split",
+                    "toPort": "data"
+                  },
+                  {
+                    "from": "split",
+                    "fromPort": "held",
+                    "to": "fit",
+                    "toPort": "data"
+                  },
+                  {
+                    "from": "split",
+                    "fromPort": "train",
+                    "to": "train-transform",
+                    "toPort": "data"
+                  },
+                  {
+                    "from": "split",
+                    "fromPort": "held",
+                    "to": "held-transform",
+                    "toPort": "data"
+                  },
+                  {
+                    "from": "fit",
+                    "fromPort": "state",
+                    "to": "train-transform",
+                    "toPort": "state"
+                  },
+                  {
+                    "from": "fit",
+                    "fromPort": "state",
+                    "to": "held-transform",
+                    "toPort": "state"
+                  },
+                  {
+                    "from": "train-transform",
+                    "fromPort": "data",
+                    "to": "train",
+                    "toPort": "data"
+                  },
+                  {
+                    "from": "held-transform",
+                    "fromPort": "data",
+                    "to": "predict",
+                    "toPort": "data"
+                  },
+                  {
+                    "from": "train",
+                    "fromPort": "model",
+                    "to": "predict",
+                    "toPort": "model"
+                  },
+                  {
+                    "from": "predict",
+                    "fromPort": "predictions",
+                    "to": "evaluate",
+                    "toPort": "predictions"
+                  }
+                ]
+              }
+            },
+            "solution": {
+              "kind": "pipeline",
+              "nodes": [
+                "source",
+                "safe",
+                "split",
+                "fit",
+                "train-transform",
+                "held-transform",
+                "train",
+                "predict",
+                "evaluate"
+              ],
+              "edges": [
+                {
+                  "from": "source",
+                  "fromPort": "data",
+                  "to": "safe",
+                  "toPort": "data"
+                },
+                {
+                  "from": "safe",
+                  "fromPort": "data",
+                  "to": "split",
+                  "toPort": "data"
+                },
+                {
+                  "from": "split",
+                  "fromPort": "train",
+                  "to": "fit",
+                  "toPort": "data"
+                },
+                {
+                  "from": "split",
+                  "fromPort": "train",
+                  "to": "train-transform",
+                  "toPort": "data"
+                },
+                {
+                  "from": "split",
+                  "fromPort": "held",
+                  "to": "held-transform",
+                  "toPort": "data"
+                },
+                {
+                  "from": "fit",
+                  "fromPort": "state",
+                  "to": "train-transform",
+                  "toPort": "state"
+                },
+                {
+                  "from": "fit",
+                  "fromPort": "state",
+                  "to": "held-transform",
+                  "toPort": "state"
+                },
+                {
+                  "from": "train-transform",
+                  "fromPort": "data",
+                  "to": "train",
+                  "toPort": "data"
+                },
+                {
+                  "from": "held-transform",
+                  "fromPort": "data",
+                  "to": "predict",
+                  "toPort": "data"
+                },
+                {
+                  "from": "train",
+                  "fromPort": "model",
+                  "to": "predict",
+                  "toPort": "model"
+                },
+                {
+                  "from": "predict",
+                  "fromPort": "predictions",
+                  "to": "evaluate",
+                  "toPort": "predictions"
+                }
+              ]
+            },
+            "feedback": "Fit phải đọc train của từng fold, sau đó transform dùng chung tham số."
+          }
+        }
+      ]
+    },
+    {
+      "id": "leak.smote.variants",
+      "fixtureRef": "leak.smote.fixtures",
+      "variants": [
+        {
+          "id": "leak.smote.a",
+          "context": "Sửa thứ tự split và SMOTE, giữ nguyên phân bố của phần dùng để đánh giá.",
+          "solution": "Chuyển SMOTE sang nhánh train sau split. Rà fit cho scaler, imputer, selection và encoder trong từng fold.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "resample",
+              "label": "Tại sao SMOTE trước CV gây leakage",
+              "expected": "neighbor",
+              "options": [
+                {
+                  "id": "neighbor",
+                  "label": "Mẫu tổng hợp có thể dùng láng giềng từ phần giữ riêng"
+                },
+                {
+                  "id": "speed",
+                  "label": "Vì thuật toán chạy chậm"
+                },
+                {
+                  "id": "shape",
+                  "label": "Vì không đọc được shape"
+                }
+              ],
+              "feedback": "Đối chiếu nguồn và thời điểm dữ liệu trước khi đánh giá."
+            },
+            {
+              "kind": "choice",
+              "id": "preprocessing",
+              "label": "Phạm vi học của scaler, imputer và selector",
+              "expected": "train",
+              "options": [
+                {
+                  "id": "train",
+                  "label": "Chỉ phần train mỗi fold"
+                },
+                {
+                  "id": "all",
+                  "label": "Toàn bộ dữ liệu trước split"
+                },
+                {
+                  "id": "held",
+                  "label": "Phần validation để giảm bias"
+                }
+              ],
+              "feedback": "Đối chiếu nguồn và thời điểm dữ liệu trước khi đánh giá."
+            },
+            {
+              "kind": "choice",
+              "id": "encoding",
+              "label": "Phạm vi học của target encoding",
+              "expected": "train",
+              "options": [
+                {
+                  "id": "train",
+                  "label": "Train của fold, kiểm cả nhãn dùng để học mã hóa"
+                },
+                {
+                  "id": "all",
+                  "label": "Tính trực tiếp trên toàn bộ nhãn"
+                },
+                {
+                  "id": "constant",
+                  "label": "Luôn bỏ target encoding vì dùng nhãn"
+                }
+              ],
+              "feedback": "Đối chiếu nguồn và thời điểm dữ liệu trước khi đánh giá."
+            }
+          ],
+          "exercise": {
+            "kind": "pipeline",
+            "lab": {
+              "kind": "pipeline",
+              "id": "leak-smote-0",
+              "title": "Đặt SMOTE đúng nhánh",
+              "description": "Bộ cân bằng đang tạo mẫu trước khi chia. Chuyển nó vào nhánh train sau split.",
+              "nodes": [
+                {
+                  "id": "source",
+                  "op": "source",
+                  "label": "Dữ liệu gốc"
+                },
+                {
+                  "id": "safe",
+                  "op": "select",
+                  "label": "Chọn feature có sẵn",
+                  "features": [
+                    "history",
+                    "current"
+                  ]
+                },
+                {
+                  "id": "rename",
+                  "op": "rename",
+                  "label": "Đổi tên cột"
+                },
+                {
+                  "id": "split",
+                  "op": "split",
+                  "label": "Split theo thời gian và thực thể",
+                  "plan": "clean"
+                },
+                {
+                  "id": "split-risk",
+                  "op": "split",
+                  "label": "Split theo hàng bị trộn",
+                  "plan": "risk"
+                },
+                {
+                  "id": "fit",
+                  "op": "fit",
+                  "label": "Fit scaler",
+                  "method": "scale"
+                },
+                {
+                  "id": "fit-selection",
+                  "op": "fit",
+                  "label": "Fit bộ chọn feature",
+                  "method": "select"
+                },
+                {
+                  "id": "fit-encoding",
+                  "op": "fit",
+                  "label": "Fit target encoder",
+                  "method": "encode"
+                },
+                {
+                  "id": "train-transform",
+                  "op": "transform",
+                  "label": "Transform train"
+                },
+                {
+                  "id": "held-transform",
+                  "op": "transform",
+                  "label": "Transform giữ riêng"
+                },
+                {
+                  "id": "smote",
+                  "op": "resample",
+                  "label": "SMOTE"
+                },
+                {
+                  "id": "train",
+                  "op": "train",
+                  "label": "Train mô hình"
+                },
+                {
+                  "id": "predict",
+                  "op": "predict",
+                  "label": "Dự đoán giữ riêng"
+                },
+                {
+                  "id": "evaluate",
+                  "op": "evaluate",
+                  "label": "Đánh giá"
+                }
+              ],
+              "rows": [
+                {
+                  "id": "r1",
+                  "entity": "c1",
+                  "at": 1
+                },
+                {
+                  "id": "r2",
+                  "entity": "c2",
+                  "at": 2
+                },
+                {
+                  "id": "r3",
+                  "entity": "c1",
+                  "at": 3
+                },
+                {
+                  "id": "r4",
+                  "entity": "c3",
+                  "at": 4
+                },
+                {
+                  "id": "r5",
+                  "entity": "c4",
+                  "at": 5
+                },
+                {
+                  "id": "r6",
+                  "entity": "c2",
+                  "at": 6
+                },
+                {
+                  "id": "r7",
+                  "entity": "c5",
+                  "at": 7
+                },
+                {
+                  "id": "r8",
+                  "entity": "c6",
+                  "at": 8
+                }
+              ],
+              "features": [
+                {
+                  "id": "history",
+                  "label": "Số đơn trước thời điểm dự đoán",
+                  "readyAt": -1,
+                  "role": "feature"
+                },
+                {
+                  "id": "current",
+                  "label": "Giá trị đơn hiện tại",
+                  "readyAt": 0,
+                  "role": "feature"
+                },
+                {
+                  "id": "future",
+                  "label": "Trạng thái giao sau 48 giờ",
+                  "readyAt": 2,
+                  "role": "feature"
+                },
+                {
+                  "id": "outcome",
+                  "label": "Nhãn kết quả",
+                  "readyAt": 2,
+                  "role": "target"
+                }
+              ],
+              "predictionAt": 0,
+              "splits": [
+                {
+                  "id": "clean",
+                  "folds": [
+                    {
+                      "train": [
+                        "r1",
+                        "r2",
+                        "r3"
+                      ],
+                      "held": [
+                        "r4",
+                        "r5"
+                      ]
+                    },
+                    {
+                      "train": [
+                        "r1",
+                        "r2",
+                        "r3",
+                        "r4"
+                      ],
+                      "held": [
+                        "r5",
+                        "r7"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "risk",
+                  "folds": [
+                    {
+                      "train": [
+                        "r1",
+                        "r2",
+                        "r4"
+                      ],
+                      "held": [
+                        "r3",
+                        "r5"
+                      ]
+                    },
+                    {
+                      "train": [
+                        "r2",
+                        "r3",
+                        "r5"
+                      ],
+                      "held": [
+                        "r4",
+                        "r6"
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "rules": {
+                "grouped": false,
+                "temporal": false,
+                "minFolds": 2,
+                "requireFit": false,
+                "requireResampling": true
+              },
+              "initial": {
+                "kind": "pipeline",
+                "nodes": [
+                  "source",
+                  "safe",
+                  "smote",
+                  "split",
+                  "train",
+                  "predict",
+                  "evaluate"
+                ],
+                "edges": [
+                  {
+                    "from": "source",
+                    "fromPort": "data",
+                    "to": "safe",
+                    "toPort": "data"
+                  },
+                  {
+                    "from": "safe",
+                    "fromPort": "data",
+                    "to": "smote",
+                    "toPort": "data"
+                  },
+                  {
+                    "from": "smote",
+                    "fromPort": "data",
+                    "to": "split",
+                    "toPort": "data"
+                  },
+                  {
+                    "from": "split",
+                    "fromPort": "train",
+                    "to": "train",
+                    "toPort": "data"
+                  },
+                  {
+                    "from": "split",
+                    "fromPort": "held",
+                    "to": "predict",
+                    "toPort": "data"
+                  },
+                  {
+                    "from": "train",
+                    "fromPort": "model",
+                    "to": "predict",
+                    "toPort": "model"
+                  },
+                  {
+                    "from": "predict",
+                    "fromPort": "predictions",
+                    "to": "evaluate",
+                    "toPort": "predictions"
+                  }
+                ]
+              }
+            },
+            "solution": {
+              "kind": "pipeline",
+              "nodes": [
+                "source",
+                "safe",
+                "split",
+                "smote",
+                "train",
+                "predict",
+                "evaluate"
+              ],
+              "edges": [
+                {
+                  "from": "source",
+                  "fromPort": "data",
+                  "to": "safe",
+                  "toPort": "data"
+                },
+                {
+                  "from": "safe",
+                  "fromPort": "data",
+                  "to": "split",
+                  "toPort": "data"
+                },
+                {
+                  "from": "split",
+                  "fromPort": "train",
+                  "to": "smote",
+                  "toPort": "data"
+                },
+                {
+                  "from": "smote",
+                  "fromPort": "data",
+                  "to": "train",
+                  "toPort": "data"
+                },
+                {
+                  "from": "split",
+                  "fromPort": "held",
+                  "to": "predict",
+                  "toPort": "data"
+                },
+                {
+                  "from": "train",
+                  "fromPort": "model",
+                  "to": "predict",
+                  "toPort": "model"
+                },
+                {
+                  "from": "predict",
+                  "fromPort": "predictions",
+                  "to": "evaluate",
+                  "toPort": "predictions"
+                }
+              ]
+            },
+            "feedback": "Chuyển SMOTE vào dữ liệu train của mỗi fold, giữ đánh giá theo phân bố gốc."
+          }
+        },
+        {
+          "id": "leak.smote.b",
+          "context": "Sửa thứ tự split và SMOTE, giữ nguyên phân bố của phần dùng để đánh giá.",
+          "solution": "Chuyển SMOTE sang nhánh train sau split. Rà fit cho scaler, imputer, selection và encoder trong từng fold.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "resample",
+              "label": "Tại sao SMOTE trước CV gây leakage",
+              "expected": "neighbor",
+              "options": [
+                {
+                  "id": "neighbor",
+                  "label": "Mẫu tổng hợp có thể dùng láng giềng từ phần giữ riêng"
+                },
+                {
+                  "id": "speed",
+                  "label": "Vì thuật toán chạy chậm"
+                },
+                {
+                  "id": "shape",
+                  "label": "Vì không đọc được shape"
+                }
+              ],
+              "feedback": "Đối chiếu nguồn và thời điểm dữ liệu trước khi đánh giá."
+            },
+            {
+              "kind": "choice",
+              "id": "preprocessing",
+              "label": "Phạm vi học của scaler, imputer và selector",
+              "expected": "train",
+              "options": [
+                {
+                  "id": "train",
+                  "label": "Chỉ phần train mỗi fold"
+                },
+                {
+                  "id": "all",
+                  "label": "Toàn bộ dữ liệu trước split"
+                },
+                {
+                  "id": "held",
+                  "label": "Phần validation để giảm bias"
+                }
+              ],
+              "feedback": "Đối chiếu nguồn và thời điểm dữ liệu trước khi đánh giá."
+            },
+            {
+              "kind": "choice",
+              "id": "encoding",
+              "label": "Phạm vi học của target encoding",
+              "expected": "train",
+              "options": [
+                {
+                  "id": "train",
+                  "label": "Train của fold, kiểm cả nhãn dùng để học mã hóa"
+                },
+                {
+                  "id": "all",
+                  "label": "Tính trực tiếp trên toàn bộ nhãn"
+                },
+                {
+                  "id": "constant",
+                  "label": "Luôn bỏ target encoding vì dùng nhãn"
+                }
+              ],
+              "feedback": "Đối chiếu nguồn và thời điểm dữ liệu trước khi đánh giá."
+            }
+          ],
+          "exercise": {
+            "kind": "pipeline",
+            "lab": {
+              "kind": "pipeline",
+              "id": "leak-smote-1",
+              "title": "Đặt SMOTE đúng nhánh",
+              "description": "Bộ cân bằng đang tạo mẫu trước khi chia. Chuyển nó vào nhánh train sau split.",
+              "nodes": [
+                {
+                  "id": "source",
+                  "op": "source",
+                  "label": "Dữ liệu gốc"
+                },
+                {
+                  "id": "safe",
+                  "op": "select",
+                  "label": "Chọn feature có sẵn",
+                  "features": [
+                    "history",
+                    "current"
+                  ]
+                },
+                {
+                  "id": "rename",
+                  "op": "rename",
+                  "label": "Đổi tên cột"
+                },
+                {
+                  "id": "split",
+                  "op": "split",
+                  "label": "Split theo thời gian và thực thể",
+                  "plan": "clean"
+                },
+                {
+                  "id": "split-risk",
+                  "op": "split",
+                  "label": "Split theo hàng bị trộn",
+                  "plan": "risk"
+                },
+                {
+                  "id": "fit",
+                  "op": "fit",
+                  "label": "Fit imputer",
+                  "method": "impute"
+                },
+                {
+                  "id": "fit-selection",
+                  "op": "fit",
+                  "label": "Fit bộ chọn feature",
+                  "method": "select"
+                },
+                {
+                  "id": "fit-encoding",
+                  "op": "fit",
+                  "label": "Fit target encoder",
+                  "method": "encode"
+                },
+                {
+                  "id": "train-transform",
+                  "op": "transform",
+                  "label": "Transform train"
+                },
+                {
+                  "id": "held-transform",
+                  "op": "transform",
+                  "label": "Transform giữ riêng"
+                },
+                {
+                  "id": "smote",
+                  "op": "resample",
+                  "label": "SMOTE"
+                },
+                {
+                  "id": "train",
+                  "op": "train",
+                  "label": "Train mô hình"
+                },
+                {
+                  "id": "predict",
+                  "op": "predict",
+                  "label": "Dự đoán giữ riêng"
+                },
+                {
+                  "id": "evaluate",
+                  "op": "evaluate",
+                  "label": "Đánh giá"
+                }
+              ],
+              "rows": [
+                {
+                  "id": "r1",
+                  "entity": "c1",
+                  "at": 1
+                },
+                {
+                  "id": "r2",
+                  "entity": "c2",
+                  "at": 2
+                },
+                {
+                  "id": "r3",
+                  "entity": "c1",
+                  "at": 3
+                },
+                {
+                  "id": "r4",
+                  "entity": "c3",
+                  "at": 4
+                },
+                {
+                  "id": "r5",
+                  "entity": "c4",
+                  "at": 5
+                },
+                {
+                  "id": "r6",
+                  "entity": "c2",
+                  "at": 6
+                },
+                {
+                  "id": "r7",
+                  "entity": "c5",
+                  "at": 7
+                },
+                {
+                  "id": "r8",
+                  "entity": "c6",
+                  "at": 8
+                }
+              ],
+              "features": [
+                {
+                  "id": "history",
+                  "label": "Số giao dịch đến giờ chấm",
+                  "readyAt": -1,
+                  "role": "feature"
+                },
+                {
+                  "id": "current",
+                  "label": "Giá trị giao dịch hiện tại",
+                  "readyAt": 0,
+                  "role": "feature"
+                },
+                {
+                  "id": "future",
+                  "label": "Kết quả hoàn tiền sau 7 ngày",
+                  "readyAt": 7,
+                  "role": "feature"
+                },
+                {
+                  "id": "outcome",
+                  "label": "Nhãn kết quả",
+                  "readyAt": 7,
+                  "role": "target"
+                }
+              ],
+              "predictionAt": 0,
+              "splits": [
+                {
+                  "id": "clean",
+                  "folds": [
+                    {
+                      "train": [
+                        "r1",
+                        "r2",
+                        "r3"
+                      ],
+                      "held": [
+                        "r4",
+                        "r5"
+                      ]
+                    },
+                    {
+                      "train": [
+                        "r1",
+                        "r2",
+                        "r3",
+                        "r4"
+                      ],
+                      "held": [
+                        "r5",
+                        "r7"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "risk",
+                  "folds": [
+                    {
+                      "train": [
+                        "r1",
+                        "r4",
+                        "r5"
+                      ],
+                      "held": [
+                        "r2",
+                        "r3"
+                      ]
+                    },
+                    {
+                      "train": [
+                        "r1",
+                        "r5",
+                        "r6"
+                      ],
+                      "held": [
+                        "r2",
+                        "r4"
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "rules": {
+                "grouped": false,
+                "temporal": false,
+                "minFolds": 2,
+                "requireFit": false,
+                "requireResampling": true
+              },
+              "initial": {
+                "kind": "pipeline",
+                "nodes": [
+                  "source",
+                  "safe",
+                  "smote",
+                  "split",
+                  "train",
+                  "predict",
+                  "evaluate"
+                ],
+                "edges": [
+                  {
+                    "from": "source",
+                    "fromPort": "data",
+                    "to": "safe",
+                    "toPort": "data"
+                  },
+                  {
+                    "from": "safe",
+                    "fromPort": "data",
+                    "to": "smote",
+                    "toPort": "data"
+                  },
+                  {
+                    "from": "smote",
+                    "fromPort": "data",
+                    "to": "split",
+                    "toPort": "data"
+                  },
+                  {
+                    "from": "split",
+                    "fromPort": "train",
+                    "to": "train",
+                    "toPort": "data"
+                  },
+                  {
+                    "from": "split",
+                    "fromPort": "held",
+                    "to": "predict",
+                    "toPort": "data"
+                  },
+                  {
+                    "from": "train",
+                    "fromPort": "model",
+                    "to": "predict",
+                    "toPort": "model"
+                  },
+                  {
+                    "from": "predict",
+                    "fromPort": "predictions",
+                    "to": "evaluate",
+                    "toPort": "predictions"
+                  }
+                ]
+              }
+            },
+            "solution": {
+              "kind": "pipeline",
+              "nodes": [
+                "source",
+                "safe",
+                "split",
+                "smote",
+                "train",
+                "predict",
+                "evaluate"
+              ],
+              "edges": [
+                {
+                  "from": "source",
+                  "fromPort": "data",
+                  "to": "safe",
+                  "toPort": "data"
+                },
+                {
+                  "from": "safe",
+                  "fromPort": "data",
+                  "to": "split",
+                  "toPort": "data"
+                },
+                {
+                  "from": "split",
+                  "fromPort": "train",
+                  "to": "smote",
+                  "toPort": "data"
+                },
+                {
+                  "from": "smote",
+                  "fromPort": "data",
+                  "to": "train",
+                  "toPort": "data"
+                },
+                {
+                  "from": "split",
+                  "fromPort": "held",
+                  "to": "predict",
+                  "toPort": "data"
+                },
+                {
+                  "from": "train",
+                  "fromPort": "model",
+                  "to": "predict",
+                  "toPort": "model"
+                },
+                {
+                  "from": "predict",
+                  "fromPort": "predictions",
+                  "to": "evaluate",
+                  "toPort": "predictions"
+                }
+              ]
+            },
+            "feedback": "Chuyển SMOTE vào dữ liệu train của mỗi fold, giữ đánh giá theo phân bố gốc."
+          }
+        }
+      ]
+    },
+    {
+      "id": "leak.repair.variants",
+      "fixtureRef": "leak.repair.fixtures",
+      "variants": [
+        {
+          "id": "leak.repair.a",
+          "context": "Sửa bộ chia theo hàng để một khách không xuất hiện hai phía và phần train luôn sớm hơn phần giữ riêng. Giải thích số CV minh họa.",
+          "solution": "Thay bộ chia hiện tại bằng bộ chia theo thực thể/thời gian, nối lại fit, transform và đánh giá. Điểm 100% khi dùng outcome không đo khả năng dự đoán.",
+          "fields": [
+            {
+              "kind": "number",
+              "id": "reference",
+              "label": "Độ chính xác mốc giữ riêng (%)",
+              "expected": 50,
+              "feedback": "Đọc hàng so sánh đánh giá giữ riêng.",
+              "tolerance": 0
+            },
+            {
+              "kind": "choice",
+              "id": "entity",
+              "label": "Cách tránh học lại cùng một khách",
+              "expected": "group",
+              "options": [
+                {
+                  "id": "group",
+                  "label": "Để mỗi mã khách nằm một phía trong từng fold"
+                },
+                {
+                  "id": "row",
+                  "label": "Chia ngẫu nhiên từng dòng dù khách trùng"
+                },
+                {
+                  "id": "drop",
+                  "label": "Xóa mã khách rồi coi như không còn trùng"
+                }
+              ],
+              "feedback": "Đối chiếu nguồn và thời điểm dữ liệu trước khi đánh giá."
+            },
+            {
+              "kind": "choice",
+              "id": "time",
+              "label": "Cách tránh nhìn tương lai",
+              "expected": "chronological",
+              "options": [
+                {
+                  "id": "chronological",
+                  "label": "Chia train trước, phần giữ riêng sau theo thời gian"
+                },
+                {
+                  "id": "random",
+                  "label": "Trộn ngày trước khi cắt"
+                },
+                {
+                  "id": "future",
+                  "label": "Lấy các dòng mới nhất để train và chấm quá khứ"
+                }
+              ],
+              "feedback": "Đối chiếu nguồn và thời điểm dữ liệu trước khi đánh giá."
+            }
+          ],
+          "exercise": {
+            "kind": "pipeline",
+            "lab": {
+              "kind": "pipeline",
+              "id": "leak-split-0",
+              "title": "Sửa split và kiểm CV",
+              "description": "Bộ chia theo hàng đưa cùng khách hoặc dữ liệu tương lai qua ranh giới. Sửa đường đi và kiểm từng fold.",
+              "nodes": [
+                {
+                  "id": "source",
+                  "op": "source",
+                  "label": "Dữ liệu gốc"
+                },
+                {
+                  "id": "safe",
+                  "op": "select",
+                  "label": "Chọn feature có sẵn",
+                  "features": [
+                    "history",
+                    "current"
+                  ]
+                },
+                {
+                  "id": "rename",
+                  "op": "rename",
+                  "label": "Đổi tên cột"
+                },
+                {
+                  "id": "split",
+                  "op": "split",
+                  "label": "Split theo thời gian và thực thể",
+                  "plan": "clean"
+                },
+                {
+                  "id": "split-risk",
+                  "op": "split",
+                  "label": "Split theo hàng bị trộn",
+                  "plan": "risk"
+                },
+                {
+                  "id": "fit",
+                  "op": "fit",
+                  "label": "Fit scaler",
+                  "method": "scale"
+                },
+                {
+                  "id": "fit-selection",
+                  "op": "fit",
+                  "label": "Fit bộ chọn feature",
+                  "method": "select"
+                },
+                {
+                  "id": "fit-encoding",
+                  "op": "fit",
+                  "label": "Fit target encoder",
+                  "method": "encode"
+                },
+                {
+                  "id": "train-transform",
+                  "op": "transform",
+                  "label": "Transform train"
+                },
+                {
+                  "id": "held-transform",
+                  "op": "transform",
+                  "label": "Transform giữ riêng"
+                },
+                {
+                  "id": "smote",
+                  "op": "resample",
+                  "label": "SMOTE"
+                },
+                {
+                  "id": "train",
+                  "op": "train",
+                  "label": "Train mô hình"
+                },
+                {
+                  "id": "predict",
+                  "op": "predict",
+                  "label": "Dự đoán giữ riêng"
+                },
+                {
+                  "id": "evaluate",
+                  "op": "evaluate",
+                  "label": "Đánh giá"
+                }
+              ],
+              "rows": [
+                {
+                  "id": "r1",
+                  "entity": "c1",
+                  "at": 1
+                },
+                {
+                  "id": "r2",
+                  "entity": "c2",
+                  "at": 2
+                },
+                {
+                  "id": "r3",
+                  "entity": "c1",
+                  "at": 3
+                },
+                {
+                  "id": "r4",
+                  "entity": "c3",
+                  "at": 4
+                },
+                {
+                  "id": "r5",
+                  "entity": "c4",
+                  "at": 5
+                },
+                {
+                  "id": "r6",
+                  "entity": "c2",
+                  "at": 6
+                },
+                {
+                  "id": "r7",
+                  "entity": "c5",
+                  "at": 7
+                },
+                {
+                  "id": "r8",
+                  "entity": "c6",
+                  "at": 8
+                }
+              ],
+              "features": [
+                {
+                  "id": "history",
+                  "label": "Số đơn trước thời điểm dự đoán",
+                  "readyAt": -1,
+                  "role": "feature"
+                },
+                {
+                  "id": "current",
+                  "label": "Giá trị đơn hiện tại",
+                  "readyAt": 0,
+                  "role": "feature"
+                },
+                {
+                  "id": "future",
+                  "label": "Trạng thái giao sau 48 giờ",
+                  "readyAt": 2,
+                  "role": "feature"
+                },
+                {
+                  "id": "outcome",
+                  "label": "Nhãn kết quả",
+                  "readyAt": 2,
+                  "role": "target"
+                }
+              ],
+              "predictionAt": 0,
+              "splits": [
+                {
+                  "id": "clean",
+                  "folds": [
+                    {
+                      "train": [
+                        "r1",
+                        "r2",
+                        "r3"
+                      ],
+                      "held": [
+                        "r4",
+                        "r5"
+                      ]
+                    },
+                    {
+                      "train": [
+                        "r1",
+                        "r2",
+                        "r3",
+                        "r4"
+                      ],
+                      "held": [
+                        "r5",
+                        "r7"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "risk",
+                  "folds": [
+                    {
+                      "train": [
+                        "r1",
+                        "r2",
+                        "r4"
+                      ],
+                      "held": [
+                        "r3",
+                        "r5"
+                      ]
+                    },
+                    {
+                      "train": [
+                        "r2",
+                        "r3",
+                        "r5"
+                      ],
+                      "held": [
+                        "r4",
+                        "r6"
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "rules": {
+                "grouped": true,
+                "temporal": true,
+                "minFolds": 2,
+                "requireFit": true,
+                "requireResampling": false
+              },
+              "initial": {
+                "kind": "pipeline",
+                "nodes": [
+                  "source",
+                  "safe",
+                  "split-risk",
+                  "fit",
+                  "train-transform",
+                  "held-transform",
+                  "train",
+                  "predict",
+                  "evaluate"
+                ],
+                "edges": [
+                  {
+                    "from": "source",
+                    "fromPort": "data",
+                    "to": "safe",
+                    "toPort": "data"
+                  },
+                  {
+                    "from": "safe",
+                    "fromPort": "data",
+                    "to": "split-risk",
+                    "toPort": "data"
+                  },
+                  {
+                    "from": "split-risk",
+                    "fromPort": "train",
+                    "to": "fit",
+                    "toPort": "data"
+                  },
+                  {
+                    "from": "split-risk",
+                    "fromPort": "train",
+                    "to": "train-transform",
+                    "toPort": "data"
+                  },
+                  {
+                    "from": "split-risk",
+                    "fromPort": "held",
+                    "to": "held-transform",
+                    "toPort": "data"
+                  },
+                  {
+                    "from": "fit",
+                    "fromPort": "state",
+                    "to": "train-transform",
+                    "toPort": "state"
+                  },
+                  {
+                    "from": "fit",
+                    "fromPort": "state",
+                    "to": "held-transform",
+                    "toPort": "state"
+                  },
+                  {
+                    "from": "train-transform",
+                    "fromPort": "data",
+                    "to": "train",
+                    "toPort": "data"
+                  },
+                  {
+                    "from": "held-transform",
+                    "fromPort": "data",
+                    "to": "predict",
+                    "toPort": "data"
+                  },
+                  {
+                    "from": "train",
+                    "fromPort": "model",
+                    "to": "predict",
+                    "toPort": "model"
+                  },
+                  {
+                    "from": "predict",
+                    "fromPort": "predictions",
+                    "to": "evaluate",
+                    "toPort": "predictions"
+                  }
+                ]
+              },
+              "benchmark": {
+                "risky": 1,
+                "held": 0.5,
+                "explanation": "Ví dụ cố định gồm hai fold cân bằng. Dự đoán bằng cột outcome cho 4/4 kết quả đúng mỗi fold. Mô hình mốc luôn đoán 0 cho 2/4 đúng. Đây là đối chiếu minh họa để nhận ra điểm số có thể bị thổi phồng."
+              }
+            },
+            "solution": {
+              "kind": "pipeline",
+              "nodes": [
+                "source",
+                "safe",
+                "split",
+                "fit",
+                "train-transform",
+                "held-transform",
+                "train",
+                "predict",
+                "evaluate"
+              ],
+              "edges": [
+                {
+                  "from": "source",
+                  "fromPort": "data",
+                  "to": "safe",
+                  "toPort": "data"
+                },
+                {
+                  "from": "safe",
+                  "fromPort": "data",
+                  "to": "split",
+                  "toPort": "data"
+                },
+                {
+                  "from": "split",
+                  "fromPort": "train",
+                  "to": "fit",
+                  "toPort": "data"
+                },
+                {
+                  "from": "split",
+                  "fromPort": "train",
+                  "to": "train-transform",
+                  "toPort": "data"
+                },
+                {
+                  "from": "split",
+                  "fromPort": "held",
+                  "to": "held-transform",
+                  "toPort": "data"
+                },
+                {
+                  "from": "fit",
+                  "fromPort": "state",
+                  "to": "train-transform",
+                  "toPort": "state"
+                },
+                {
+                  "from": "fit",
+                  "fromPort": "state",
+                  "to": "held-transform",
+                  "toPort": "state"
+                },
+                {
+                  "from": "train-transform",
+                  "fromPort": "data",
+                  "to": "train",
+                  "toPort": "data"
+                },
+                {
+                  "from": "held-transform",
+                  "fromPort": "data",
+                  "to": "predict",
+                  "toPort": "data"
+                },
+                {
+                  "from": "train",
+                  "fromPort": "model",
+                  "to": "predict",
+                  "toPort": "model"
+                },
+                {
+                  "from": "predict",
+                  "fromPort": "predictions",
+                  "to": "evaluate",
+                  "toPort": "predictions"
+                }
+              ]
+            },
+            "feedback": "Kiểm từng fold theo cả mã khách và thứ tự thời gian. Duy trì fit trong train."
+          }
+        },
+        {
+          "id": "leak.repair.b",
+          "context": "Sửa bộ chia theo hàng để một khách không xuất hiện hai phía và phần train luôn sớm hơn phần giữ riêng. Giải thích số CV minh họa.",
+          "solution": "Thay bộ chia hiện tại bằng bộ chia theo thực thể/thời gian, nối lại fit, transform và đánh giá. Điểm 100% khi dùng outcome không đo khả năng dự đoán.",
+          "fields": [
+            {
+              "kind": "number",
+              "id": "reference",
+              "label": "Độ chính xác mốc giữ riêng (%)",
+              "expected": 50,
+              "feedback": "Đọc hàng so sánh đánh giá giữ riêng.",
+              "tolerance": 0
+            },
+            {
+              "kind": "choice",
+              "id": "entity",
+              "label": "Cách tránh học lại cùng một khách",
+              "expected": "group",
+              "options": [
+                {
+                  "id": "group",
+                  "label": "Để mỗi mã khách nằm một phía trong từng fold"
+                },
+                {
+                  "id": "row",
+                  "label": "Chia ngẫu nhiên từng dòng dù khách trùng"
+                },
+                {
+                  "id": "drop",
+                  "label": "Xóa mã khách rồi coi như không còn trùng"
+                }
+              ],
+              "feedback": "Đối chiếu nguồn và thời điểm dữ liệu trước khi đánh giá."
+            },
+            {
+              "kind": "choice",
+              "id": "time",
+              "label": "Cách tránh nhìn tương lai",
+              "expected": "chronological",
+              "options": [
+                {
+                  "id": "chronological",
+                  "label": "Chia train trước, phần giữ riêng sau theo thời gian"
+                },
+                {
+                  "id": "random",
+                  "label": "Trộn ngày trước khi cắt"
+                },
+                {
+                  "id": "future",
+                  "label": "Lấy các dòng mới nhất để train và chấm quá khứ"
+                }
+              ],
+              "feedback": "Đối chiếu nguồn và thời điểm dữ liệu trước khi đánh giá."
+            }
+          ],
+          "exercise": {
+            "kind": "pipeline",
+            "lab": {
+              "kind": "pipeline",
+              "id": "leak-split-1",
+              "title": "Sửa split và kiểm CV",
+              "description": "Bộ chia theo hàng đưa cùng khách hoặc dữ liệu tương lai qua ranh giới. Sửa đường đi và kiểm từng fold.",
+              "nodes": [
+                {
+                  "id": "source",
+                  "op": "source",
+                  "label": "Dữ liệu gốc"
+                },
+                {
+                  "id": "safe",
+                  "op": "select",
+                  "label": "Chọn feature có sẵn",
+                  "features": [
+                    "history",
+                    "current"
+                  ]
+                },
+                {
+                  "id": "rename",
+                  "op": "rename",
+                  "label": "Đổi tên cột"
+                },
+                {
+                  "id": "split",
+                  "op": "split",
+                  "label": "Split theo thời gian và thực thể",
+                  "plan": "clean"
+                },
+                {
+                  "id": "split-risk",
+                  "op": "split",
+                  "label": "Split theo hàng bị trộn",
+                  "plan": "risk"
+                },
+                {
+                  "id": "fit",
+                  "op": "fit",
+                  "label": "Fit imputer",
+                  "method": "impute"
+                },
+                {
+                  "id": "fit-selection",
+                  "op": "fit",
+                  "label": "Fit bộ chọn feature",
+                  "method": "select"
+                },
+                {
+                  "id": "fit-encoding",
+                  "op": "fit",
+                  "label": "Fit target encoder",
+                  "method": "encode"
+                },
+                {
+                  "id": "train-transform",
+                  "op": "transform",
+                  "label": "Transform train"
+                },
+                {
+                  "id": "held-transform",
+                  "op": "transform",
+                  "label": "Transform giữ riêng"
+                },
+                {
+                  "id": "smote",
+                  "op": "resample",
+                  "label": "SMOTE"
+                },
+                {
+                  "id": "train",
+                  "op": "train",
+                  "label": "Train mô hình"
+                },
+                {
+                  "id": "predict",
+                  "op": "predict",
+                  "label": "Dự đoán giữ riêng"
+                },
+                {
+                  "id": "evaluate",
+                  "op": "evaluate",
+                  "label": "Đánh giá"
+                }
+              ],
+              "rows": [
+                {
+                  "id": "r1",
+                  "entity": "c1",
+                  "at": 1
+                },
+                {
+                  "id": "r2",
+                  "entity": "c2",
+                  "at": 2
+                },
+                {
+                  "id": "r3",
+                  "entity": "c1",
+                  "at": 3
+                },
+                {
+                  "id": "r4",
+                  "entity": "c3",
+                  "at": 4
+                },
+                {
+                  "id": "r5",
+                  "entity": "c4",
+                  "at": 5
+                },
+                {
+                  "id": "r6",
+                  "entity": "c2",
+                  "at": 6
+                },
+                {
+                  "id": "r7",
+                  "entity": "c5",
+                  "at": 7
+                },
+                {
+                  "id": "r8",
+                  "entity": "c6",
+                  "at": 8
+                }
+              ],
+              "features": [
+                {
+                  "id": "history",
+                  "label": "Số giao dịch đến giờ chấm",
+                  "readyAt": -1,
+                  "role": "feature"
+                },
+                {
+                  "id": "current",
+                  "label": "Giá trị giao dịch hiện tại",
+                  "readyAt": 0,
+                  "role": "feature"
+                },
+                {
+                  "id": "future",
+                  "label": "Kết quả hoàn tiền sau 7 ngày",
+                  "readyAt": 7,
+                  "role": "feature"
+                },
+                {
+                  "id": "outcome",
+                  "label": "Nhãn kết quả",
+                  "readyAt": 7,
+                  "role": "target"
+                }
+              ],
+              "predictionAt": 0,
+              "splits": [
+                {
+                  "id": "clean",
+                  "folds": [
+                    {
+                      "train": [
+                        "r1",
+                        "r2",
+                        "r3"
+                      ],
+                      "held": [
+                        "r4",
+                        "r5"
+                      ]
+                    },
+                    {
+                      "train": [
+                        "r1",
+                        "r2",
+                        "r3",
+                        "r4"
+                      ],
+                      "held": [
+                        "r5",
+                        "r7"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "risk",
+                  "folds": [
+                    {
+                      "train": [
+                        "r1",
+                        "r4",
+                        "r5"
+                      ],
+                      "held": [
+                        "r2",
+                        "r3"
+                      ]
+                    },
+                    {
+                      "train": [
+                        "r1",
+                        "r5",
+                        "r6"
+                      ],
+                      "held": [
+                        "r2",
+                        "r4"
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "rules": {
+                "grouped": true,
+                "temporal": true,
+                "minFolds": 2,
+                "requireFit": true,
+                "requireResampling": false
+              },
+              "initial": {
+                "kind": "pipeline",
+                "nodes": [
+                  "source",
+                  "safe",
+                  "split-risk",
+                  "fit",
+                  "train-transform",
+                  "held-transform",
+                  "train",
+                  "predict",
+                  "evaluate"
+                ],
+                "edges": [
+                  {
+                    "from": "source",
+                    "fromPort": "data",
+                    "to": "safe",
+                    "toPort": "data"
+                  },
+                  {
+                    "from": "safe",
+                    "fromPort": "data",
+                    "to": "split-risk",
+                    "toPort": "data"
+                  },
+                  {
+                    "from": "split-risk",
+                    "fromPort": "train",
+                    "to": "fit",
+                    "toPort": "data"
+                  },
+                  {
+                    "from": "split-risk",
+                    "fromPort": "train",
+                    "to": "train-transform",
+                    "toPort": "data"
+                  },
+                  {
+                    "from": "split-risk",
+                    "fromPort": "held",
+                    "to": "held-transform",
+                    "toPort": "data"
+                  },
+                  {
+                    "from": "fit",
+                    "fromPort": "state",
+                    "to": "train-transform",
+                    "toPort": "state"
+                  },
+                  {
+                    "from": "fit",
+                    "fromPort": "state",
+                    "to": "held-transform",
+                    "toPort": "state"
+                  },
+                  {
+                    "from": "train-transform",
+                    "fromPort": "data",
+                    "to": "train",
+                    "toPort": "data"
+                  },
+                  {
+                    "from": "held-transform",
+                    "fromPort": "data",
+                    "to": "predict",
+                    "toPort": "data"
+                  },
+                  {
+                    "from": "train",
+                    "fromPort": "model",
+                    "to": "predict",
+                    "toPort": "model"
+                  },
+                  {
+                    "from": "predict",
+                    "fromPort": "predictions",
+                    "to": "evaluate",
+                    "toPort": "predictions"
+                  }
+                ]
+              },
+              "benchmark": {
+                "risky": 1,
+                "held": 0.5,
+                "explanation": "Ví dụ cố định gồm hai fold cân bằng. Dự đoán bằng cột outcome cho 4/4 kết quả đúng mỗi fold. Mô hình mốc luôn đoán 0 cho 2/4 đúng. Đây là đối chiếu minh họa để nhận ra điểm số có thể bị thổi phồng."
+              }
+            },
+            "solution": {
+              "kind": "pipeline",
+              "nodes": [
+                "source",
+                "safe",
+                "split",
+                "fit",
+                "train-transform",
+                "held-transform",
+                "train",
+                "predict",
+                "evaluate"
+              ],
+              "edges": [
+                {
+                  "from": "source",
+                  "fromPort": "data",
+                  "to": "safe",
+                  "toPort": "data"
+                },
+                {
+                  "from": "safe",
+                  "fromPort": "data",
+                  "to": "split",
+                  "toPort": "data"
+                },
+                {
+                  "from": "split",
+                  "fromPort": "train",
+                  "to": "fit",
+                  "toPort": "data"
+                },
+                {
+                  "from": "split",
+                  "fromPort": "train",
+                  "to": "train-transform",
+                  "toPort": "data"
+                },
+                {
+                  "from": "split",
+                  "fromPort": "held",
+                  "to": "held-transform",
+                  "toPort": "data"
+                },
+                {
+                  "from": "fit",
+                  "fromPort": "state",
+                  "to": "train-transform",
+                  "toPort": "state"
+                },
+                {
+                  "from": "fit",
+                  "fromPort": "state",
+                  "to": "held-transform",
+                  "toPort": "state"
+                },
+                {
+                  "from": "train-transform",
+                  "fromPort": "data",
+                  "to": "train",
+                  "toPort": "data"
+                },
+                {
+                  "from": "held-transform",
+                  "fromPort": "data",
+                  "to": "predict",
+                  "toPort": "data"
+                },
+                {
+                  "from": "train",
+                  "fromPort": "model",
+                  "to": "predict",
+                  "toPort": "model"
+                },
+                {
+                  "from": "predict",
+                  "fromPort": "predictions",
+                  "to": "evaluate",
+                  "toPort": "predictions"
+                }
+              ]
+            },
+            "feedback": "Kiểm từng fold theo cả mã khách và thứ tự thời gian. Duy trì fit trong train."
+          }
+        }
+      ]
+    },
+    {
+      "id": "leak.audit.variants",
+      "fixtureRef": "leak.audit.fixtures",
+      "variants": [
+        {
+          "id": "leak.audit.a",
+          "context": "Điền trạng thái cho từng feature và chọn kiểm tra cần làm trước khi chạy đánh giá.",
+          "solution": "Giữ dữ liệu lịch sử và dữ liệu hiện tại. Loại trường xuất hiện sau dự đoán khỏi feature, giữ outcome là nhãn. Kiểm thời điểm, mã khách và phạm vi fit.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "history",
+              "label": "Dữ liệu lịch sử",
+              "expected": "use",
+              "options": [
+                {
+                  "id": "use",
+                  "label": "Dùng được"
+                },
+                {
+                  "id": "later",
+                  "label": "Chỉ có sau dự đoán"
+                },
+                {
+                  "id": "label",
+                  "label": "Nhãn mục tiêu"
+                }
+              ],
+              "feedback": "Đối chiếu nguồn và thời điểm dữ liệu trước khi đánh giá."
+            },
+            {
+              "kind": "choice",
+              "id": "current",
+              "label": "Giá trị giao dịch tại thời điểm 0",
+              "expected": "use",
+              "options": [
+                {
+                  "id": "use",
+                  "label": "Dùng được"
+                },
+                {
+                  "id": "later",
+                  "label": "Chỉ có sau dự đoán"
+                },
+                {
+                  "id": "label",
+                  "label": "Nhãn mục tiêu"
+                }
+              ],
+              "feedback": "Đối chiếu nguồn và thời điểm dữ liệu trước khi đánh giá."
+            },
+            {
+              "kind": "choice",
+              "id": "future",
+              "label": "Trạng thái sau khi xử lý",
+              "expected": "later",
+              "options": [
+                {
+                  "id": "use",
+                  "label": "Dùng được"
+                },
+                {
+                  "id": "later",
+                  "label": "Chỉ có sau dự đoán"
+                },
+                {
+                  "id": "label",
+                  "label": "Nhãn mục tiêu"
+                }
+              ],
+              "feedback": "Đối chiếu nguồn và thời điểm dữ liệu trước khi đánh giá."
+            },
+            {
+              "kind": "choice",
+              "id": "outcome",
+              "label": "Kết quả thực tế",
+              "expected": "label",
+              "options": [
+                {
+                  "id": "use",
+                  "label": "Dùng được làm feature"
+                },
+                {
+                  "id": "later",
+                  "label": "Một feature đủ dùng sau một ngày"
+                },
+                {
+                  "id": "label",
+                  "label": "Nhãn mục tiêu"
+                }
+              ],
+              "feedback": "Đối chiếu nguồn và thời điểm dữ liệu trước khi đánh giá."
+            },
+            {
+              "kind": "choice",
+              "id": "checks",
+              "label": "Checklist trước khi chấm",
+              "expected": "complete",
+              "options": [
+                {
+                  "id": "complete",
+                  "label": "Kiểm thời gian, thực thể, feature và phạm vi fit trong mỗi fold"
+                },
+                {
+                  "id": "shape",
+                  "label": "Chỉ kiểm số cột"
+                },
+                {
+                  "id": "score",
+                  "label": "Chỉ kiểm accuracy trung bình"
+                }
+              ],
+              "feedback": "Đối chiếu nguồn và thời điểm dữ liệu trước khi đánh giá."
+            }
+          ],
+          "table": {
+            "label": "Dữ liệu tại thời điểm dự đoán 0",
+            "columns": [
+              "Feature",
+              "Ngày có",
+              "Vai trò"
+            ],
+            "rows": [
+              [
+                "Số đơn trước thời điểm dự đoán",
+                "-1",
+                "Đầu vào"
+              ],
+              [
+                "Giá trị đơn hiện tại",
+                "0",
+                "Đầu vào"
+              ],
+              [
+                "Trạng thái giao sau 48 giờ",
+                "2",
+                "Đầu vào"
+              ],
+              [
+                "Nhãn kết quả",
+                "2",
+                "Nhãn"
+              ]
+            ]
+          }
+        },
+        {
+          "id": "leak.audit.b",
+          "context": "Điền trạng thái cho từng feature và chọn kiểm tra cần làm trước khi chạy đánh giá.",
+          "solution": "Giữ dữ liệu lịch sử và dữ liệu hiện tại. Loại trường xuất hiện sau dự đoán khỏi feature, giữ outcome là nhãn. Kiểm thời điểm, mã khách và phạm vi fit.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "history",
+              "label": "Dữ liệu lịch sử",
+              "expected": "use",
+              "options": [
+                {
+                  "id": "use",
+                  "label": "Dùng được"
+                },
+                {
+                  "id": "later",
+                  "label": "Chỉ có sau dự đoán"
+                },
+                {
+                  "id": "label",
+                  "label": "Nhãn mục tiêu"
+                }
+              ],
+              "feedback": "Đối chiếu nguồn và thời điểm dữ liệu trước khi đánh giá."
+            },
+            {
+              "kind": "choice",
+              "id": "current",
+              "label": "Giá trị giao dịch tại thời điểm 0",
+              "expected": "use",
+              "options": [
+                {
+                  "id": "use",
+                  "label": "Dùng được"
+                },
+                {
+                  "id": "later",
+                  "label": "Chỉ có sau dự đoán"
+                },
+                {
+                  "id": "label",
+                  "label": "Nhãn mục tiêu"
+                }
+              ],
+              "feedback": "Đối chiếu nguồn và thời điểm dữ liệu trước khi đánh giá."
+            },
+            {
+              "kind": "choice",
+              "id": "future",
+              "label": "Trạng thái sau khi xử lý",
+              "expected": "later",
+              "options": [
+                {
+                  "id": "use",
+                  "label": "Dùng được"
+                },
+                {
+                  "id": "later",
+                  "label": "Chỉ có sau dự đoán"
+                },
+                {
+                  "id": "label",
+                  "label": "Nhãn mục tiêu"
+                }
+              ],
+              "feedback": "Đối chiếu nguồn và thời điểm dữ liệu trước khi đánh giá."
+            },
+            {
+              "kind": "choice",
+              "id": "outcome",
+              "label": "Kết quả thực tế",
+              "expected": "label",
+              "options": [
+                {
+                  "id": "use",
+                  "label": "Dùng được làm feature"
+                },
+                {
+                  "id": "later",
+                  "label": "Một feature đủ dùng sau một ngày"
+                },
+                {
+                  "id": "label",
+                  "label": "Nhãn mục tiêu"
+                }
+              ],
+              "feedback": "Đối chiếu nguồn và thời điểm dữ liệu trước khi đánh giá."
+            },
+            {
+              "kind": "choice",
+              "id": "checks",
+              "label": "Checklist trước khi chấm",
+              "expected": "complete",
+              "options": [
+                {
+                  "id": "complete",
+                  "label": "Kiểm thời gian, thực thể, feature và phạm vi fit trong mỗi fold"
+                },
+                {
+                  "id": "shape",
+                  "label": "Chỉ kiểm số cột"
+                },
+                {
+                  "id": "score",
+                  "label": "Chỉ kiểm accuracy trung bình"
+                }
+              ],
+              "feedback": "Đối chiếu nguồn và thời điểm dữ liệu trước khi đánh giá."
+            }
+          ],
+          "table": {
+            "label": "Dữ liệu tại thời điểm dự đoán 0",
+            "columns": [
+              "Feature",
+              "Ngày có",
+              "Vai trò"
+            ],
+            "rows": [
+              [
+                "Số giao dịch đến giờ chấm",
+                "-1",
+                "Đầu vào"
+              ],
+              [
+                "Giá trị giao dịch hiện tại",
+                "0",
+                "Đầu vào"
+              ],
+              [
+                "Kết quả hoàn tiền sau 7 ngày",
+                "7",
+                "Đầu vào"
+              ],
+              [
+                "Nhãn kết quả",
+                "7",
+                "Nhãn"
+              ]
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "integrity": {
+    "sha256": "7481f3d01c9ba259a7d709f24aae283424827c35d80842dd4e6de39c27039736",
+    "sizeBytes": 59661
+  }
+}

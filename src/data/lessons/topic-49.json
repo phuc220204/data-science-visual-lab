@@ -1,0 +1,942 @@
+{
+  "lesson": {
+    "schemaVersion": 1,
+    "id": "topic.49",
+    "topicId": 49,
+    "scope": "topic",
+    "status": "review",
+    "revision": 1,
+    "title": "Causal Inference",
+    "objectives": [
+      {
+        "id": "causal-impact.concept",
+        "text": "Chọn đại lượng mục tiêu."
+      },
+      {
+        "id": "causal-impact.tool",
+        "text": "Ghép hệ số với DiD và kiểm assumptions."
+      },
+      {
+        "id": "causal-impact.bug",
+        "text": "Ghi giả định trước claim."
+      },
+      {
+        "id": "causal-impact.practice",
+        "text": "So chênh thay đổi và hệ số tương tác."
+      }
+    ],
+    "sourceRefs": [
+      {
+        "section": "objective",
+        "itemIndex": 0
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 0
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 1
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 2
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 3
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 4
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 5
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 6
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 7
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 0
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 1
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 0
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 1
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 0
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 1
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 2
+      },
+      {
+        "section": "doneCriteria",
+        "itemIndex": 0
+      }
+    ],
+    "sources": [
+      "causal-impact.source1"
+    ],
+    "game": {
+      "type": "CODE_REFACTOR_LAB",
+      "language": "python",
+      "mode": "runtime",
+      "starterRef": "causal.dag.0",
+      "allowedCommandIds": [
+        "run",
+        "submit"
+      ]
+    },
+    "challenges": [
+      {
+        "id": "causal-impact.concept",
+        "pillar": "essence",
+        "required": true,
+        "prompt": "Đọc treatment, outcome và ATE/ATT",
+        "variantSetId": "causal-impact.concept.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "causal-impact.concept.fixtures"
+        },
+        "hints": [
+          "Đọc tình huống.",
+          "Xác định điều cần kiểm.",
+          "Đối chiếu với ví dụ trong Khám phá."
+        ]
+      },
+      {
+        "id": "causal-impact.tool",
+        "pillar": "tooling",
+        "required": true,
+        "prompt": "Chọn regression interaction và công cụ causal",
+        "variantSetId": "causal-impact.tool.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "causal-impact.tool.fixtures"
+        },
+        "hints": [
+          "Đọc tình huống.",
+          "Xác định điều cần kiểm.",
+          "Đối chiếu với ví dụ trong Khám phá."
+        ]
+      },
+      {
+        "id": "causal-impact.bug",
+        "pillar": "pitfall",
+        "required": true,
+        "prompt": "Chặn collider và diễn giải DiD quá mức",
+        "variantSetId": "causal-impact.bug.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "causal-impact.bug.fixtures"
+        },
+        "hints": [
+          "Đọc tình huống.",
+          "Xác định điều cần kiểm.",
+          "Đối chiếu với ví dụ trong Khám phá."
+        ]
+      },
+      {
+        "id": "causal-impact.practice",
+        "pillar": "practice",
+        "required": true,
+        "prompt": "Ước lượng DiD trên toy data",
+        "variantSetId": "causal-impact.practice.variants",
+        "validator": {
+          "id": "runtime.code",
+          "version": 1,
+          "fixtureRef": "causal-impact.practice.fixtures"
+        },
+        "hints": [
+          "Đọc tên cột và hợp đồng đầu ra.",
+          "Chạy thử với fixture đang mở.",
+          "Kiểm trường hợp biên trước khi nộp."
+        ]
+      }
+    ],
+    "coverage": [
+      {
+        "section": "objective",
+        "itemIndex": 0,
+        "competencyId": "causal-impact.concept",
+        "challengeIds": [
+          "causal-impact.concept",
+          "causal-impact.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 0,
+        "competencyId": "causal-impact.concept",
+        "challengeIds": [
+          "causal-impact.concept"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 1,
+        "competencyId": "causal-impact.concept",
+        "challengeIds": [
+          "causal-impact.concept"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 2,
+        "competencyId": "causal-impact.bug",
+        "challengeIds": [
+          "causal-impact.bug"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 3,
+        "competencyId": "causal-impact.bug",
+        "challengeIds": [
+          "causal-impact.bug"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 4,
+        "competencyId": "causal-impact.concept",
+        "challengeIds": [
+          "causal-impact.concept"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 5,
+        "competencyId": "causal-impact.tool",
+        "challengeIds": [
+          "causal-impact.tool"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 6,
+        "competencyId": "causal-impact.tool",
+        "challengeIds": [
+          "causal-impact.tool",
+          "causal-impact.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 7,
+        "competencyId": "causal-impact.tool",
+        "challengeIds": [
+          "causal-impact.tool",
+          "causal-impact.bug",
+          "causal-impact.practice"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 0,
+        "competencyId": "causal-impact.tool",
+        "challengeIds": [
+          "causal-impact.tool"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 1,
+        "competencyId": "causal-impact.tool",
+        "challengeIds": [
+          "causal-impact.tool",
+          "causal-impact.practice"
+        ]
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 0,
+        "competencyId": "causal-impact.bug",
+        "challengeIds": [
+          "causal-impact.bug",
+          "causal-impact.practice"
+        ]
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 1,
+        "competencyId": "causal-impact.practice",
+        "challengeIds": [
+          "causal-impact.practice"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 0,
+        "competencyId": "causal-impact.bug",
+        "challengeIds": [
+          "causal-impact.bug"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 1,
+        "competencyId": "causal-impact.concept",
+        "challengeIds": [
+          "causal-impact.concept",
+          "causal-impact.bug"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 2,
+        "competencyId": "causal-impact.bug",
+        "challengeIds": [
+          "causal-impact.bug",
+          "causal-impact.practice"
+        ]
+      },
+      {
+        "section": "doneCriteria",
+        "itemIndex": 0,
+        "competencyId": "causal-impact.concept",
+        "challengeIds": [
+          "causal-impact.concept",
+          "causal-impact.practice"
+        ]
+      }
+    ],
+    "passPolicy": {
+      "requiredPillars": [
+        "essence",
+        "tooling",
+        "pitfall",
+        "practice"
+      ]
+    }
+  },
+  "labs": [
+    {
+      "kind": "decision",
+      "id": "causal.dag.0",
+      "title": "Lắp DAG cho chiến dịch",
+      "description": "Các mũi tên là giả thuyết có hướng. Chọn biến cần giữ khi ước lượng tổng tác động của chiến dịch.",
+      "stages": [
+        {
+          "id": "confound",
+          "label": "Activity trước tác động Treatment và Outcome",
+          "options": [
+            {
+              "id": "a",
+              "label": "Điều chỉnh Activity trước chiến dịch",
+              "note": "Confounder mở backdoor cần xử lý."
+            },
+            {
+              "id": "b",
+              "label": "Bỏ mọi biến quan sát khỏi phân tích",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "path",
+          "label": "Coupon use là trung gian từ Treatment tới Outcome",
+          "options": [
+            {
+              "id": "a",
+              "label": "Chặn mediator rồi gọi kết quả total effect",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "b",
+              "label": "Tránh điều chỉnh trung gian khi đo total effect",
+              "note": "Chặn mediator loại một đường tác động."
+            }
+          ]
+        },
+        {
+          "id": "adjust",
+          "label": "Support contact nhận mũi tên từ Treatment và nhu cầu không quan sát",
+          "options": [
+            {
+              "id": "a",
+              "label": "Cẩn thận mở collider khi điều kiện hóa Support contact",
+              "note": "Collider có thể tạo association khi condition."
+            },
+            {
+              "id": "b",
+              "label": "Thêm mọi biến liên quan vào regression",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "kind": "table",
+        "columns": [
+          "Từ",
+          "Đến",
+          "Vai trò"
+        ],
+        "rows": [
+          [
+            "Prior activity",
+            "Treatment và Outcome",
+            "Confounder"
+          ],
+          [
+            "Treatment",
+            "Coupon use",
+            "Mediator"
+          ],
+          [
+            "Treatment và Need",
+            "Support contact",
+            "Collider"
+          ]
+        ]
+      },
+      "exportTitle": "DAG và tập điều chỉnh"
+    },
+    {
+      "kind": "decision",
+      "id": "causal.dag.1",
+      "title": "Lắp DAG cho chiến dịch",
+      "description": "Các mũi tên là giả thuyết có hướng. Chọn biến cần giữ khi ước lượng tổng tác động của chiến dịch.",
+      "stages": [
+        {
+          "id": "confound",
+          "label": "Activity trước tác động Treatment và Outcome",
+          "options": [
+            {
+              "id": "a",
+              "label": "Điều chỉnh Activity trước chiến dịch",
+              "note": "Confounder mở backdoor cần xử lý."
+            },
+            {
+              "id": "b",
+              "label": "Bỏ mọi biến quan sát khỏi phân tích",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "path",
+          "label": "Coupon use là trung gian từ Treatment tới Outcome",
+          "options": [
+            {
+              "id": "a",
+              "label": "Chặn mediator rồi gọi kết quả total effect",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "b",
+              "label": "Tránh điều chỉnh trung gian khi đo total effect",
+              "note": "Chặn mediator loại một đường tác động."
+            }
+          ]
+        },
+        {
+          "id": "adjust",
+          "label": "Support contact nhận mũi tên từ Treatment và nhu cầu không quan sát",
+          "options": [
+            {
+              "id": "a",
+              "label": "Cẩn thận mở collider khi điều kiện hóa Support contact",
+              "note": "Collider có thể tạo association khi condition."
+            },
+            {
+              "id": "b",
+              "label": "Thêm mọi biến liên quan vào regression",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "kind": "table",
+        "columns": [
+          "Từ",
+          "Đến",
+          "Vai trò"
+        ],
+        "rows": [
+          [
+            "Prior activity",
+            "Treatment và Outcome",
+            "Confounder"
+          ],
+          [
+            "Treatment",
+            "Offer opened",
+            "Mediator"
+          ],
+          [
+            "Treatment và Need",
+            "Support contact",
+            "Collider"
+          ]
+        ]
+      },
+      "exportTitle": "DAG và tập điều chỉnh"
+    }
+  ],
+  "guide": {
+    "intro": "Tách câu hỏi dự đoán khỏi câu hỏi tác động. Lắp DAG, ghi giả định và tính toy difference-in-differences.",
+    "next": "Thử tình huống trong Khám phá, rồi áp dụng trên dữ liệu mới ở Thực hành.",
+    "methods": [
+      {
+        "label": "Potential outcomes",
+        "description": "Mỗi đối tượng có outcome tiềm năng ở treatment và control. ATE là trung bình toàn population, ATT trong nhóm đã xử lý. Randomized experiment giúp cân confounders về kỳ vọng."
+      },
+      {
+        "label": "DAG và adjustment",
+        "description": "Confounder mở backdoor, mediator nằm trên đường tác động, collider nhận hai mũi tên. Regression adjustment, matching và propensity/IPW cần biến điều chỉnh phù hợp và overlap."
+      },
+      {
+        "label": "Thiết kế bán thực nghiệm",
+        "description": "DiD so thay đổi giữa treatment/control dưới giả định parallel trends và kiểm biến cố khác nhau. IV/RDD có giả định riêng cho tác động cục bộ. Công cụ DoWhy/EconML hỗ trợ quy trình, giả định vẫn phải ghi."
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "causal-impact.source1",
+      "publisher": "statsmodels",
+      "title": "Linear regression",
+      "url": "https://www.statsmodels.org/stable/regression.html",
+      "purpose": "Đối chiếu OLS với biến tương tác.",
+      "versionScope": "Tài liệu tham chiếu",
+      "retrievedOn": "2026-11-26",
+      "topicIds": [
+        49
+      ],
+      "licenseStatus": "reference_link_only_no_copied_assets",
+      "attribution": "statsmodels",
+      "notes": "Đọc sâu tùy chọn."
+    }
+  ],
+  "variantSets": [
+    {
+      "id": "causal-impact.concept.variants",
+      "fixtureRef": "causal-impact.concept.fixtures",
+      "variants": [
+        {
+          "id": "causal-impact.concept.a",
+          "context": "Can thiệp gửi voucher.",
+          "solution": "Treatment là can thiệp, outcome là biến đo sau. ATT điều kiện theo nhóm được xử lý.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "att",
+              "label": "Hiệu ứng trung bình ở nhóm đã nhận",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "ATT"
+                },
+                {
+                  "id": "wrong",
+                  "label": "ATE trên mọi người"
+                }
+              ],
+              "feedback": "ATT điều kiện theo treatment thực tế."
+            },
+            {
+              "kind": "choice",
+              "id": "pred",
+              "label": "Điểm dự đoán cao giải thích được tác động?",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Có, predictive importance là causal effect"
+                },
+                {
+                  "id": "correct",
+                  "label": "Cần thiết kế nhận dạng tác động"
+                }
+              ],
+              "feedback": "Prediction và counterfactual là khác mục tiêu."
+            }
+          ]
+        },
+        {
+          "id": "causal-impact.concept.b",
+          "context": "Muốn đo nhóm đã nhận.",
+          "solution": "Treatment là can thiệp, outcome là biến đo sau. ATT điều kiện theo nhóm được xử lý.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "att",
+              "label": "Hiệu ứng trung bình ở nhóm đã nhận",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "ATE trên mọi người"
+                },
+                {
+                  "id": "correct",
+                  "label": "ATT"
+                }
+              ],
+              "feedback": "ATT điều kiện theo treatment thực tế."
+            },
+            {
+              "kind": "choice",
+              "id": "pred",
+              "label": "Điểm dự đoán cao giải thích được tác động?",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Cần thiết kế nhận dạng tác động"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Có, predictive importance là causal effect"
+                }
+              ],
+              "feedback": "Prediction và counterfactual là khác mục tiêu."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "causal-impact.tool.variants",
+      "fixtureRef": "causal-impact.tool.fixtures",
+      "variants": [
+        {
+          "id": "causal-impact.tool.a",
+          "context": "Có hai nhóm hai kỳ.",
+          "solution": "OLS interaction đo chênh thay đổi. DoWhy/EconML hỗ trợ workflow nhưng cần giả định.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "interaction",
+              "label": "Hệ số DiD trong model bão hòa 2×2",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Treatment×Post"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Chỉ intercept"
+                }
+              ],
+              "feedback": "Interaction đo chênh thêm sau treatment."
+            },
+            {
+              "kind": "choice",
+              "id": "ipw",
+              "label": "Kiểm trước dùng propensity/IPW",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Chỉ cần AUC cao"
+                },
+                {
+                  "id": "correct",
+                  "label": "Overlap và tập confounder đã đo"
+                }
+              ],
+              "feedback": "IPW cần cơ hội treatment/control hợp lý."
+            }
+          ]
+        },
+        {
+          "id": "causal-impact.tool.b",
+          "context": "Đang thiết kế một workflow causal.",
+          "solution": "OLS interaction đo chênh thay đổi. DoWhy/EconML hỗ trợ workflow nhưng cần giả định.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "interaction",
+              "label": "Hệ số DiD trong model bão hòa 2×2",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Chỉ intercept"
+                },
+                {
+                  "id": "correct",
+                  "label": "Treatment×Post"
+                }
+              ],
+              "feedback": "Interaction đo chênh thêm sau treatment."
+            },
+            {
+              "kind": "choice",
+              "id": "ipw",
+              "label": "Kiểm trước dùng propensity/IPW",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Overlap và tập confounder đã đo"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Chỉ cần AUC cao"
+                }
+              ],
+              "feedback": "IPW cần cơ hội treatment/control hợp lý."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "causal-impact.bug.variants",
+      "fixtureRef": "causal-impact.bug.fixtures",
+      "variants": [
+        {
+          "id": "causal-impact.bug.a",
+          "context": "Biến là kết quả của cả treatment và tác nhân khác.",
+          "solution": "Tránh condition collider, kiểm parallel trends và concurrent shocks.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "collider",
+              "label": "Có nên thêm mọi collider vào regression?",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Chọn biến theo DAG và estimand"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Có, càng nhiều biến càng causal"
+                }
+              ],
+              "feedback": "Collider có thể mở đường liên hệ sai."
+            },
+            {
+              "kind": "choice",
+              "id": "trend",
+              "label": "Xu hướng pre khác rõ",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Gọi mọi khác biệt là tác động"
+                },
+                {
+                  "id": "correct",
+                  "label": "Rà giả định và thiết kế khác trước causal claim"
+                }
+              ],
+              "feedback": "DiD cần dạng song song thích hợp."
+            }
+          ]
+        },
+        {
+          "id": "causal-impact.bug.b",
+          "context": "Hai nhóm có xu hướng trước treatment khác nhau.",
+          "solution": "Tránh condition collider, kiểm parallel trends và concurrent shocks.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "collider",
+              "label": "Có nên thêm mọi collider vào regression?",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Có, càng nhiều biến càng causal"
+                },
+                {
+                  "id": "correct",
+                  "label": "Chọn biến theo DAG và estimand"
+                }
+              ],
+              "feedback": "Collider có thể mở đường liên hệ sai."
+            },
+            {
+              "kind": "choice",
+              "id": "trend",
+              "label": "Xu hướng pre khác rõ",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Rà giả định và thiết kế khác trước causal claim"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Gọi mọi khác biệt là tác động"
+                }
+              ],
+              "feedback": "DiD cần dạng song song thích hợp."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "causal-impact.practice.variants",
+      "fixtureRef": "causal-impact.practice.fixtures",
+      "variants": [
+        {
+          "id": "causal-impact.practice.a",
+          "context": "Treatment tăng hơn control.",
+          "solution": "Báo số điểm và nêu parallel trends cần được kiểm.",
+          "fields": [],
+          "exercise": {
+            "kind": "code",
+            "lab": {
+              "kind": "code",
+              "id": "causal.did.0",
+              "title": "Tính DiD trực tiếp và bằng hồi quy",
+              "description": "Viết did(case). Lấy mean sau−trước cho treated/control. Fit statsmodels.OLS trên các hàng [1,treated,post,treated*post]. Trả change_treated, change_control, did và interaction từ hệ số cuối. Fixture chỉ minh họa điểm ước lượng. Giả định xu hướng song song cần đánh giá từ thêm dữ liệu.",
+              "language": "python",
+              "packages": "statsmodels",
+              "starter": "# Viết lời giải ở đây.\n",
+              "fixtures": [
+                {
+                  "id": "case.0",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"control_pre\":[8,9,10],\"control_post\":[10,11,12],\"treated_pre\":[12,13,14],\"treated_post\":[19,20,21]}"
+                    }
+                  ],
+                  "tables": []
+                },
+                {
+                  "id": "case.1",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"control_pre\":[3,5],\"control_post\":[7,8],\"treated_pre\":[7,9],\"treated_post\":[6,7]}"
+                    }
+                  ],
+                  "tables": []
+                }
+              ],
+              "contract": {
+                "output": "result",
+                "functions": [
+                  "did"
+                ],
+                "vectorized": false
+              }
+            },
+            "expected": [
+              {
+                "change_treated": 7,
+                "change_control": 2,
+                "did": 5,
+                "interaction": 4.999999999999998
+              },
+              {
+                "change_treated": -1.5,
+                "change_control": 3.5,
+                "did": -5,
+                "interaction": -5.0000000000000036
+              }
+            ],
+            "solution": "import json\nfrom pathlib import Path\nimport statsmodels.api as sm\nfrom statistics import mean\n\ndef did(case):\n    design,y=[],[]\n    for treated in (0,1):\n        for post in (0,1):\n            key=(\"treated\" if treated else \"control\")+(\"_post\" if post else \"_pre\")\n            for value in case[key]:\n                design.append([1,treated,post,treated*post])\n                y.append(value)\n    fit=sm.OLS(y,design).fit()\n    delta_t=mean(case[\"treated_post\"])-mean(case[\"treated_pre\"])\n    delta_c=mean(case[\"control_post\"])-mean(case[\"control_pre\"])\n    return {\"change_treated\":delta_t,\"change_control\":delta_c,\"did\":delta_t-delta_c,\n            \"interaction\":float(fit.params[3])}\nresult=did(json.loads(Path(\"data.json\").read_text(encoding=\"utf8\")))\n",
+            "tolerance": 0.000001,
+            "feedback": "Đối chiếu đầu ra trên các bộ dữ liệu. Kiểm tên biến hoặc tệp, đơn vị và trường hợp biên."
+          }
+        },
+        {
+          "id": "causal-impact.practice.b",
+          "context": "Biến thể thay đổi nhỏ và có biến động.",
+          "solution": "Báo số điểm và nêu parallel trends cần được kiểm.",
+          "fields": [],
+          "exercise": {
+            "kind": "code",
+            "lab": {
+              "kind": "code",
+              "id": "causal.did.1",
+              "title": "Tính DiD trực tiếp và bằng hồi quy",
+              "description": "Viết did(case). Lấy mean sau−trước cho treated/control. Fit statsmodels.OLS trên các hàng [1,treated,post,treated*post]. Trả change_treated, change_control, did và interaction từ hệ số cuối. Fixture chỉ minh họa điểm ước lượng. Giả định xu hướng song song cần đánh giá từ thêm dữ liệu.",
+              "language": "python",
+              "packages": "statsmodels",
+              "starter": "# Viết lời giải ở đây.\n",
+              "fixtures": [
+                {
+                  "id": "case.0",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"control_pre\":[2,4,5],\"control_post\":[3,5,7],\"treated_pre\":[7,8,9],\"treated_post\":[8,11,13]}"
+                    }
+                  ],
+                  "tables": []
+                },
+                {
+                  "id": "case.1",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"control_pre\":[3,5],\"control_post\":[7,8],\"treated_pre\":[7,9],\"treated_post\":[6,7]}"
+                    }
+                  ],
+                  "tables": []
+                }
+              ],
+              "contract": {
+                "output": "result",
+                "functions": [
+                  "did"
+                ],
+                "vectorized": false
+              }
+            },
+            "expected": [
+              {
+                "change_treated": 2.666666666666666,
+                "change_control": 1.3333333333333335,
+                "did": 1.3333333333333326,
+                "interaction": 1.3333333333333273
+              },
+              {
+                "change_treated": -1.5,
+                "change_control": 3.5,
+                "did": -5,
+                "interaction": -5.0000000000000036
+              }
+            ],
+            "solution": "import json\nfrom pathlib import Path\nimport statsmodels.api as sm\nfrom statistics import mean\n\ndef did(case):\n    design,y=[],[]\n    for treated in (0,1):\n        for post in (0,1):\n            key=(\"treated\" if treated else \"control\")+(\"_post\" if post else \"_pre\")\n            for value in case[key]:\n                design.append([1,treated,post,treated*post])\n                y.append(value)\n    fit=sm.OLS(y,design).fit()\n    delta_t=mean(case[\"treated_post\"])-mean(case[\"treated_pre\"])\n    delta_c=mean(case[\"control_post\"])-mean(case[\"control_pre\"])\n    return {\"change_treated\":delta_t,\"change_control\":delta_c,\"did\":delta_t-delta_c,\n            \"interaction\":float(fit.params[3])}\nresult=did(json.loads(Path(\"data.json\").read_text(encoding=\"utf8\")))\n",
+            "tolerance": 0.000001,
+            "feedback": "Đối chiếu đầu ra trên các bộ dữ liệu. Kiểm tên biến hoặc tệp, đơn vị và trường hợp biên."
+          }
+        }
+      ]
+    }
+  ],
+  "integrity": {
+    "sha256": "81fccef359ee9bb2e84238936b76b272492a706b0492d6b58cce55fa49499c7e",
+    "sizeBytes": 13215
+  }
+}

@@ -1,0 +1,852 @@
+{
+  "lesson": {
+    "schemaVersion": 1,
+    "id": "topic.47",
+    "topicId": 47,
+    "scope": "topic",
+    "status": "review",
+    "revision": 1,
+    "title": "Bayesian Statistics",
+    "objectives": [
+      {
+        "id": "bayes-posterior.concept",
+        "text": "Tính cập nhật a, b."
+      },
+      {
+        "id": "bayes-posterior.tool",
+        "text": "Chọn công cụ cho interval và predictive."
+      },
+      {
+        "id": "bayes-posterior.bug",
+        "text": "Giữ giả định và sensitivity."
+      },
+      {
+        "id": "bayes-posterior.practice",
+        "text": "Tính posterior, MLE/MAP, credible và predictive."
+      }
+    ],
+    "sourceRefs": [
+      {
+        "section": "objective",
+        "itemIndex": 0
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 0
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 1
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 2
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 3
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 4
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 5
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 6
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 0
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 1
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 0
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 0
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 1
+      },
+      {
+        "section": "doneCriteria",
+        "itemIndex": 0
+      }
+    ],
+    "sources": [
+      "bayes-posterior.source1"
+    ],
+    "game": {
+      "type": "CODE_REFACTOR_LAB",
+      "language": "python",
+      "mode": "runtime",
+      "starterRef": "bayes.prior.0",
+      "allowedCommandIds": [
+        "run",
+        "submit"
+      ]
+    },
+    "challenges": [
+      {
+        "id": "bayes-posterior.concept",
+        "pillar": "essence",
+        "required": true,
+        "prompt": "Đọc prior, likelihood và posterior",
+        "variantSetId": "bayes-posterior.concept.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "bayes-posterior.concept.fixtures"
+        },
+        "hints": [
+          "Đọc tình huống.",
+          "Xác định điều cần kiểm.",
+          "Đối chiếu với ví dụ trong Khám phá."
+        ]
+      },
+      {
+        "id": "bayes-posterior.tool",
+        "pillar": "tooling",
+        "required": true,
+        "prompt": "Ghép phân phối và phép đo",
+        "variantSetId": "bayes-posterior.tool.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "bayes-posterior.tool.fixtures"
+        },
+        "hints": [
+          "Đọc tình huống.",
+          "Xác định điều cần kiểm.",
+          "Đối chiếu với ví dụ trong Khám phá."
+        ]
+      },
+      {
+        "id": "bayes-posterior.bug",
+        "pillar": "pitfall",
+        "required": true,
+        "prompt": "Sửa diễn giải khoảng và prior mạnh",
+        "variantSetId": "bayes-posterior.bug.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "bayes-posterior.bug.fixtures"
+        },
+        "hints": [
+          "Đọc tình huống.",
+          "Xác định điều cần kiểm.",
+          "Đối chiếu với ví dụ trong Khám phá."
+        ]
+      },
+      {
+        "id": "bayes-posterior.practice",
+        "pillar": "practice",
+        "required": true,
+        "prompt": "Cập nhật conversion rate và dự báo batch mới",
+        "variantSetId": "bayes-posterior.practice.variants",
+        "validator": {
+          "id": "runtime.code",
+          "version": 1,
+          "fixtureRef": "bayes-posterior.practice.fixtures"
+        },
+        "hints": [
+          "Đọc tên cột và hợp đồng đầu ra.",
+          "Chạy thử với fixture đang mở.",
+          "Kiểm trường hợp biên trước khi nộp."
+        ]
+      }
+    ],
+    "coverage": [
+      {
+        "section": "objective",
+        "itemIndex": 0,
+        "competencyId": "bayes-posterior.practice",
+        "challengeIds": [
+          "bayes-posterior.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 0,
+        "competencyId": "bayes-posterior.concept",
+        "challengeIds": [
+          "bayes-posterior.concept",
+          "bayes-posterior.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 1,
+        "competencyId": "bayes-posterior.concept",
+        "challengeIds": [
+          "bayes-posterior.concept"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 2,
+        "competencyId": "bayes-posterior.concept",
+        "challengeIds": [
+          "bayes-posterior.concept",
+          "bayes-posterior.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 3,
+        "competencyId": "bayes-posterior.tool",
+        "challengeIds": [
+          "bayes-posterior.tool",
+          "bayes-posterior.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 4,
+        "competencyId": "bayes-posterior.bug",
+        "challengeIds": [
+          "bayes-posterior.bug",
+          "bayes-posterior.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 5,
+        "competencyId": "bayes-posterior.concept",
+        "challengeIds": [
+          "bayes-posterior.concept"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 6,
+        "competencyId": "bayes-posterior.tool",
+        "challengeIds": [
+          "bayes-posterior.tool",
+          "bayes-posterior.practice"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 0,
+        "competencyId": "bayes-posterior.tool",
+        "challengeIds": [
+          "bayes-posterior.tool"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 1,
+        "competencyId": "bayes-posterior.tool",
+        "challengeIds": [
+          "bayes-posterior.tool",
+          "bayes-posterior.practice"
+        ]
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 0,
+        "competencyId": "bayes-posterior.practice",
+        "challengeIds": [
+          "bayes-posterior.practice"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 0,
+        "competencyId": "bayes-posterior.bug",
+        "challengeIds": [
+          "bayes-posterior.bug"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 1,
+        "competencyId": "bayes-posterior.bug",
+        "challengeIds": [
+          "bayes-posterior.bug",
+          "bayes-posterior.practice"
+        ]
+      },
+      {
+        "section": "doneCriteria",
+        "itemIndex": 0,
+        "competencyId": "bayes-posterior.practice",
+        "challengeIds": [
+          "bayes-posterior.practice"
+        ]
+      }
+    ],
+    "passPolicy": {
+      "requiredPillars": [
+        "essence",
+        "tooling",
+        "pitfall",
+        "practice"
+      ]
+    }
+  },
+  "labs": [
+    {
+      "kind": "decision",
+      "id": "bayes.prior.0",
+      "title": "Cập nhật niềm tin sau quan sát",
+      "description": "Chọn posterior và xem vì sao prior mạnh giữ nhiều ảnh hưởng khi n nhỏ.",
+      "stages": [
+        {
+          "id": "update",
+          "label": "Gộp prior với data",
+          "options": [
+            {
+              "id": "a",
+              "label": "Thêm success vào a và failure vào b",
+              "note": "Beta là liên hợp với likelihood Bernoulli."
+            },
+            {
+              "id": "b",
+              "label": "Thêm cả n vào a",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "uncertainty",
+          "label": "Credible interval 95%",
+          "options": [
+            {
+              "id": "a",
+              "label": "Lặp thủ tục có tỷ lệ phủ tham số cố định đúng cách diễn giải duy nhất",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "b",
+              "label": "Chứa 95% khối lượng posterior theo model",
+              "note": "Diễn giải Bayesian phải điều kiện theo dữ liệu/model."
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "kind": "table",
+        "columns": [
+          "Prior a",
+          "Prior b",
+          "Success",
+          "Failure"
+        ],
+        "rows": [
+          [
+            2,
+            3,
+            14,
+            26
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "decision",
+      "id": "bayes.prior.1",
+      "title": "Cập nhật niềm tin sau quan sát",
+      "description": "Chọn posterior và xem vì sao prior mạnh giữ nhiều ảnh hưởng khi n nhỏ.",
+      "stages": [
+        {
+          "id": "update",
+          "label": "Gộp prior với data",
+          "options": [
+            {
+              "id": "a",
+              "label": "Thêm success vào a và failure vào b",
+              "note": "Beta là liên hợp với likelihood Bernoulli."
+            },
+            {
+              "id": "b",
+              "label": "Thêm cả n vào a",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "uncertainty",
+          "label": "Credible interval 95%",
+          "options": [
+            {
+              "id": "a",
+              "label": "Lặp thủ tục có tỷ lệ phủ tham số cố định đúng cách diễn giải duy nhất",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "b",
+              "label": "Chứa 95% khối lượng posterior theo model",
+              "note": "Diễn giải Bayesian phải điều kiện theo dữ liệu/model."
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "kind": "table",
+        "columns": [
+          "Prior a",
+          "Prior b",
+          "Success",
+          "Failure"
+        ],
+        "rows": [
+          [
+            8,
+            32,
+            17,
+            43
+          ]
+        ]
+      }
+    }
+  ],
+  "guide": {
+    "intro": "Lấy prior và dữ liệu để cập nhật rate chuyển đổi. Đọc posterior, credible interval và posterior predictive.",
+    "next": "Thử tình huống trong Khám phá, rồi áp dụng trên dữ liệu mới ở Thực hành.",
+    "methods": [
+      {
+        "label": "Prior, likelihood, evidence",
+        "description": "Posterior tỉ lệ với prior × likelihood. Evidence là tích phân chuẩn hóa. Beta–Bernoulli là liên hợp nên posterior vẫn Beta."
+      },
+      {
+        "label": "Ước lượng và dự báo",
+        "description": "MLE tối đa likelihood, MAP tối đa posterior. Posterior predictive tích phân bất định tham số khi dự báo dữ liệu mới. MCMC/Monte Carlo hữu ích khi tích phân khó."
+      },
+      {
+        "label": "Khoảng credible và sensitivity",
+        "description": "Credible interval chứa một khối lượng posterior theo model. Confidence interval gắn tỷ lệ phủ khi lặp quy trình. So prior nhẹ và prior mạnh trước kết luận."
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "bayes-posterior.source1",
+      "publisher": "SciPy",
+      "title": "Statistical functions",
+      "url": "https://docs.scipy.org/doc/scipy/reference/stats.html",
+      "purpose": "Đối chiếu entropy và các phân phối thống kê.",
+      "versionScope": "Tài liệu tham chiếu",
+      "retrievedOn": "2026-11-26",
+      "topicIds": [
+        47
+      ],
+      "licenseStatus": "reference_link_only_no_copied_assets",
+      "attribution": "SciPy",
+      "notes": "Đọc sâu tùy chọn."
+    }
+  ],
+  "variantSets": [
+    {
+      "id": "bayes-posterior.concept.variants",
+      "fixtureRef": "bayes-posterior.concept.fixtures",
+      "variants": [
+        {
+          "id": "bayes-posterior.concept.a",
+          "context": "Prior Beta(2,3), 5 success trong 12.",
+          "solution": "Cộng success vào a và failure vào b.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "posterior",
+              "label": "Chọn posterior đúng",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Beta(7,10)"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Beta(14,3)"
+                }
+              ],
+              "feedback": "Cập nhật hai tham số riêng."
+            }
+          ]
+        },
+        {
+          "id": "bayes-posterior.concept.b",
+          "context": "Prior Beta(8,32), 4 success trong 10.",
+          "solution": "Cộng success vào a và failure vào b.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "posterior",
+              "label": "Chọn posterior đúng",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Beta(18,32)"
+                },
+                {
+                  "id": "correct",
+                  "label": "Beta(12,38)"
+                }
+              ],
+              "feedback": "Cập nhật hai tham số riêng."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bayes-posterior.tool.variants",
+      "fixtureRef": "bayes-posterior.tool.fixtures",
+      "variants": [
+        {
+          "id": "bayes-posterior.tool.a",
+          "context": "Cần credible interval.",
+          "solution": "beta.ppf cho quantile, betabinom cho số chuyển đổi dự báo.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "ppf",
+              "label": "Tính cận credible interval",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "beta.ppf(quantiles,a,b)"
+                },
+                {
+                  "id": "wrong",
+                  "label": "binom.pmf cho trung bình"
+                }
+              ],
+              "feedback": "PPF lấy mốc quantile posterior."
+            },
+            {
+              "kind": "choice",
+              "id": "predictive",
+              "label": "Số conversion tương lai có bất định rate",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Chỉ point estimate không phân bố"
+                },
+                {
+                  "id": "correct",
+                  "label": "Beta-Binomial"
+                }
+              ],
+              "feedback": "Predictive lấy hỗn hợp theo posterior."
+            }
+          ]
+        },
+        {
+          "id": "bayes-posterior.tool.b",
+          "context": "Cần biết số conversion trong batch tiếp.",
+          "solution": "beta.ppf cho quantile, betabinom cho số chuyển đổi dự báo.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "ppf",
+              "label": "Tính cận credible interval",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "binom.pmf cho trung bình"
+                },
+                {
+                  "id": "correct",
+                  "label": "beta.ppf(quantiles,a,b)"
+                }
+              ],
+              "feedback": "PPF lấy mốc quantile posterior."
+            },
+            {
+              "kind": "choice",
+              "id": "predictive",
+              "label": "Số conversion tương lai có bất định rate",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Beta-Binomial"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Chỉ point estimate không phân bố"
+                }
+              ],
+              "feedback": "Predictive lấy hỗn hợp theo posterior."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bayes-posterior.bug.variants",
+      "fixtureRef": "bayes-posterior.bug.fixtures",
+      "variants": [
+        {
+          "id": "bayes-posterior.bug.a",
+          "context": "Một prior mạnh lấn át mẫu nhỏ.",
+          "solution": "So nhiều prior phù hợp, nói rõ điều kiện của khoảng.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "prior",
+              "label": "Rà ảnh hưởng của prior",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Sensitivity theo vài prior hợp lý"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Mặc định prior không ảnh hưởng"
+                }
+              ],
+              "feedback": "Mẫu nhỏ dễ bị prior chi phối."
+            },
+            {
+              "kind": "choice",
+              "id": "range",
+              "label": "Diễn giải credible 95%",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Tự đảm bảo 95% mọi quan sát tương lai"
+                },
+                {
+                  "id": "correct",
+                  "label": "95% posterior mass theo dữ liệu và model"
+                }
+              ],
+              "feedback": "Khoảng tham số khác predictive interval."
+            }
+          ]
+        },
+        {
+          "id": "bayes-posterior.bug.b",
+          "context": "Client gọi credible và confidence là một.",
+          "solution": "So nhiều prior phù hợp, nói rõ điều kiện của khoảng.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "prior",
+              "label": "Rà ảnh hưởng của prior",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Mặc định prior không ảnh hưởng"
+                },
+                {
+                  "id": "correct",
+                  "label": "Sensitivity theo vài prior hợp lý"
+                }
+              ],
+              "feedback": "Mẫu nhỏ dễ bị prior chi phối."
+            },
+            {
+              "kind": "choice",
+              "id": "range",
+              "label": "Diễn giải credible 95%",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "95% posterior mass theo dữ liệu và model"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Tự đảm bảo 95% mọi quan sát tương lai"
+                }
+              ],
+              "feedback": "Khoảng tham số khác predictive interval."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bayes-posterior.practice.variants",
+      "fixtureRef": "bayes-posterior.practice.fixtures",
+      "variants": [
+        {
+          "id": "bayes-posterior.practice.a",
+          "context": "Beta prior nhẹ.",
+          "solution": "Đọc cả posterior parameter và phân bố dự báo.",
+          "fields": [],
+          "exercise": {
+            "kind": "code",
+            "lab": {
+              "kind": "code",
+              "id": "bayes.beta.0",
+              "title": "Cập nhật Beta và dự báo nhị thức",
+              "description": "Viết update(case). Prior Beta(a,b), quan sát k conversion trong n. Trả posterior [a+k,b+n−k], mle=k/n, map_interior=mode khi cả hai tham số posterior >1, null nếu không, mean, credible PPF .025 và .975, và prob_next_at_least_two theo betabinom.sf(1,m,a_post,b_post).",
+              "language": "python",
+              "packages": "scipy",
+              "starter": "# Viết lời giải ở đây.\n",
+              "fixtures": [
+                {
+                  "id": "case.0",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"a\":2,\"b\":3,\"n\":40,\"k\":14,\"m\":8}"
+                    }
+                  ],
+                  "tables": []
+                },
+                {
+                  "id": "case.1",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"a\":1,\"b\":1,\"n\":10,\"k\":0,\"m\":5}"
+                    }
+                  ],
+                  "tables": []
+                }
+              ],
+              "contract": {
+                "output": "result",
+                "functions": [
+                  "update"
+                ],
+                "vectorized": false
+              }
+            },
+            "expected": [
+              {
+                "posterior": [
+                  16,
+                  29
+                ],
+                "mle": 0.35,
+                "map_interior": 0.3488372093023256,
+                "mean": 0.35555555555555557,
+                "credible": [
+                  0.22408014007872376,
+                  0.49919498929429973
+                ],
+                "prob_next_at_least_two": 0.8168163833288721
+              },
+              {
+                "posterior": [
+                  1,
+                  11
+                ],
+                "mle": 0,
+                "map_interior": null,
+                "mean": 0.08333333333333333,
+                "credible": [
+                  0.002298972213814267,
+                  0.28491415291815436
+                ],
+                "prob_next_at_least_two": 0.08333333333333315
+              }
+            ],
+            "solution": "import json\nfrom pathlib import Path\nfrom scipy.stats import beta, betabinom\n\ndef update(case):\n    a=case[\"a\"]+case[\"k\"]\n    b=case[\"b\"]+case[\"n\"]-case[\"k\"]\n    mode=(a-1)/(a+b-2) if a>1 and b>1 else None\n    return {\"posterior\":[a,b],\"mle\":case[\"k\"]/case[\"n\"],\"map_interior\":mode,\n            \"mean\":a/(a+b),\"credible\":beta.ppf([.025,.975],a,b).tolist(),\n            \"prob_next_at_least_two\":float(betabinom.sf(1,case[\"m\"],a,b))}\nresult=update(json.loads(Path(\"data.json\").read_text(encoding=\"utf8\")))\n",
+            "tolerance": 0.000001,
+            "feedback": "Đối chiếu đầu ra trên các bộ dữ liệu. Kiểm tên biến hoặc tệp, đơn vị và trường hợp biên."
+          }
+        },
+        {
+          "id": "bayes-posterior.practice.b",
+          "context": "Beta prior có nhiều thông tin.",
+          "solution": "Đọc cả posterior parameter và phân bố dự báo.",
+          "fields": [],
+          "exercise": {
+            "kind": "code",
+            "lab": {
+              "kind": "code",
+              "id": "bayes.beta.1",
+              "title": "Cập nhật Beta và dự báo nhị thức",
+              "description": "Viết update(case). Prior Beta(a,b), quan sát k conversion trong n. Trả posterior [a+k,b+n−k], mle=k/n, map_interior=mode khi cả hai tham số posterior >1, null nếu không, mean, credible PPF .025 và .975, và prob_next_at_least_two theo betabinom.sf(1,m,a_post,b_post).",
+              "language": "python",
+              "packages": "scipy",
+              "starter": "# Viết lời giải ở đây.\n",
+              "fixtures": [
+                {
+                  "id": "case.0",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"a\":8,\"b\":32,\"n\":60,\"k\":17,\"m\":12}"
+                    }
+                  ],
+                  "tables": []
+                },
+                {
+                  "id": "case.1",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"a\":1,\"b\":1,\"n\":10,\"k\":0,\"m\":5}"
+                    }
+                  ],
+                  "tables": []
+                }
+              ],
+              "contract": {
+                "output": "result",
+                "functions": [
+                  "update"
+                ],
+                "vectorized": false
+              }
+            },
+            "expected": [
+              {
+                "posterior": [
+                  25,
+                  75
+                ],
+                "mle": 0.2833333333333333,
+                "map_interior": 0.24489795918367346,
+                "mean": 0.25,
+                "credible": [
+                  0.17056390399612756,
+                  0.3389029392383743
+                ],
+                "prob_next_at_least_two": 0.8259785540255139
+              },
+              {
+                "posterior": [
+                  1,
+                  11
+                ],
+                "mle": 0,
+                "map_interior": null,
+                "mean": 0.08333333333333333,
+                "credible": [
+                  0.002298972213814267,
+                  0.28491415291815436
+                ],
+                "prob_next_at_least_two": 0.08333333333333315
+              }
+            ],
+            "solution": "import json\nfrom pathlib import Path\nfrom scipy.stats import beta, betabinom\n\ndef update(case):\n    a=case[\"a\"]+case[\"k\"]\n    b=case[\"b\"]+case[\"n\"]-case[\"k\"]\n    mode=(a-1)/(a+b-2) if a>1 and b>1 else None\n    return {\"posterior\":[a,b],\"mle\":case[\"k\"]/case[\"n\"],\"map_interior\":mode,\n            \"mean\":a/(a+b),\"credible\":beta.ppf([.025,.975],a,b).tolist(),\n            \"prob_next_at_least_two\":float(betabinom.sf(1,case[\"m\"],a,b))}\nresult=update(json.loads(Path(\"data.json\").read_text(encoding=\"utf8\")))\n",
+            "tolerance": 0.000001,
+            "feedback": "Đối chiếu đầu ra trên các bộ dữ liệu. Kiểm tên biến hoặc tệp, đơn vị và trường hợp biên."
+          }
+        }
+      ]
+    }
+  ],
+  "integrity": {
+    "sha256": "f351dd73c8c3915f58c9d9d34cb5c89e7d0b01ac6c0ae7a8eb880d600c95474b",
+    "sizeBytes": 10373
+  }
+}

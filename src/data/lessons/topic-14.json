@@ -1,0 +1,911 @@
+{
+  "lesson": {
+    "schemaVersion": 1,
+    "id": "topic.14",
+    "topicId": 14,
+    "scope": "topic",
+    "status": "review",
+    "revision": 1,
+    "title": "Dimensionality Reduction",
+    "objectives": [
+      {
+        "id": "projection.concept",
+        "text": "Đếm số thành phần và hiểu PCA tuyến tính."
+      },
+      {
+        "id": "projection.tool",
+        "text": "Chọn PCA transform hoặc phép chiếu lân cận để khám phá."
+      },
+      {
+        "id": "projection.bug",
+        "text": "Chọn phạm vi fit và cách đọc visualization."
+      },
+      {
+        "id": "projection.practice",
+        "text": "Đo variance và accuracy giữ riêng, so lân cận trên train."
+      }
+    ],
+    "sourceRefs": [
+      {
+        "section": "objective",
+        "itemIndex": 0
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 0
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 1
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 2
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 3
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 4
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 0
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 1
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 2
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 0
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 1
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 0
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 1
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 2
+      },
+      {
+        "section": "doneCriteria",
+        "itemIndex": 0
+      }
+    ],
+    "sources": [
+      "projection.source1"
+    ],
+    "game": {
+      "type": "CODE_REFACTOR_LAB",
+      "language": "python",
+      "mode": "runtime",
+      "starterRef": "projection.scale.0",
+      "allowedCommandIds": [
+        "run",
+        "submit"
+      ]
+    },
+    "challenges": [
+      {
+        "id": "projection.concept",
+        "pillar": "essence",
+        "required": true,
+        "prompt": "Đọc explained variance và mục tiêu giảm chiều",
+        "variantSetId": "projection.concept.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "projection.concept.fixtures"
+        },
+        "hints": [
+          "Đọc tình huống.",
+          "Xác định điều cần kiểm.",
+          "Đối chiếu với ví dụ trong Khám phá."
+        ]
+      },
+      {
+        "id": "projection.tool",
+        "pillar": "tooling",
+        "required": true,
+        "prompt": "Ghép công cụ với mục đích chiếu",
+        "variantSetId": "projection.tool.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "projection.tool.fixtures"
+        },
+        "hints": [
+          "Đọc tình huống.",
+          "Xác định điều cần kiểm.",
+          "Đối chiếu với ví dụ trong Khám phá."
+        ]
+      },
+      {
+        "id": "projection.bug",
+        "pillar": "pitfall",
+        "required": true,
+        "prompt": "Chẩn đoán scale, leakage và hình học",
+        "variantSetId": "projection.bug.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "projection.bug.fixtures"
+        },
+        "hints": [
+          "Đọc tình huống.",
+          "Xác định điều cần kiểm.",
+          "Đối chiếu với ví dụ trong Khám phá."
+        ]
+      },
+      {
+        "id": "projection.practice",
+        "pillar": "practice",
+        "required": true,
+        "prompt": "Chọn số chiều và so PCA với t-SNE",
+        "variantSetId": "projection.practice.variants",
+        "validator": {
+          "id": "runtime.code",
+          "version": 1,
+          "fixtureRef": "projection.practice.fixtures"
+        },
+        "hints": [
+          "Đọc tên cột và hợp đồng đầu ra.",
+          "Chạy thử với fixture đang mở.",
+          "Kiểm trường hợp biên trước khi nộp."
+        ]
+      }
+    ],
+    "coverage": [
+      {
+        "section": "objective",
+        "itemIndex": 0,
+        "competencyId": "projection.concept",
+        "challengeIds": [
+          "projection.concept",
+          "projection.bug",
+          "projection.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 0,
+        "competencyId": "projection.concept",
+        "challengeIds": [
+          "projection.concept",
+          "projection.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 1,
+        "competencyId": "projection.bug",
+        "challengeIds": [
+          "projection.bug",
+          "projection.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 2,
+        "competencyId": "projection.concept",
+        "challengeIds": [
+          "projection.concept"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 3,
+        "competencyId": "projection.tool",
+        "challengeIds": [
+          "projection.tool",
+          "projection.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 4,
+        "competencyId": "projection.bug",
+        "challengeIds": [
+          "projection.bug",
+          "projection.practice"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 0,
+        "competencyId": "projection.tool",
+        "challengeIds": [
+          "projection.tool",
+          "projection.practice"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 1,
+        "competencyId": "projection.tool",
+        "challengeIds": [
+          "projection.tool",
+          "projection.practice"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 2,
+        "competencyId": "projection.tool",
+        "challengeIds": [
+          "projection.tool"
+        ]
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 0,
+        "competencyId": "projection.practice",
+        "challengeIds": [
+          "projection.practice"
+        ]
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 1,
+        "competencyId": "projection.tool",
+        "challengeIds": [
+          "projection.tool",
+          "projection.practice"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 0,
+        "competencyId": "projection.tool",
+        "challengeIds": [
+          "projection.tool",
+          "projection.bug"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 1,
+        "competencyId": "projection.bug",
+        "challengeIds": [
+          "projection.bug",
+          "projection.practice"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 2,
+        "competencyId": "projection.bug",
+        "challengeIds": [
+          "projection.bug",
+          "projection.practice"
+        ]
+      },
+      {
+        "section": "doneCriteria",
+        "itemIndex": 0,
+        "competencyId": "projection.concept",
+        "challengeIds": [
+          "projection.concept",
+          "projection.bug",
+          "projection.practice"
+        ]
+      }
+    ],
+    "passPolicy": {
+      "requiredPillars": [
+        "essence",
+        "tooling",
+        "pitfall",
+        "practice"
+      ]
+    }
+  },
+  "labs": [
+    {
+      "kind": "decision",
+      "id": "projection.scale.0",
+      "title": "Đọc variance và hình học lân cận",
+      "description": "Cột thời gian dùng đơn vị lớn hơn số lượt. Chọn cách fit và đọc hai phép chiếu.",
+      "stages": [
+        {
+          "id": "scale",
+          "label": "Chuẩn hóa và fit",
+          "options": [
+            {
+              "id": "a",
+              "label": "Scale và fit PCA trên train",
+              "note": "PCA vẫn học phân bố của x."
+            },
+            {
+              "id": "b",
+              "label": "Fit PCA trước split khi chưa nhìn y",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "variance",
+          "label": "Ngân sách phương sai",
+          "options": [
+            {
+              "id": "a",
+              "label": "Chọn chiều từ test rồi tối ưu accuracy",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "b",
+              "label": "Lấy số component nhỏ nhất đạt ngưỡng trên train",
+              "note": "Test giữ tới khi lựa chọn đã khóa."
+            }
+          ]
+        },
+        {
+          "id": "geometry",
+          "label": "Diễn giải t-SNE",
+          "options": [
+            {
+              "id": "a",
+              "label": "So lân cận và chạy nhiều seed",
+              "note": "t-SNE biến đổi khoảng cách toàn cục."
+            },
+            {
+              "id": "b",
+              "label": "Đọc khoảng cách cụm như tọa độ gốc",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "kind": "table",
+        "columns": [
+          "Component",
+          "Variance giải thích",
+          "Tích lũy"
+        ],
+        "rows": [
+          [
+            1,
+            0.57,
+            0.57
+          ],
+          [
+            2,
+            0.34,
+            0.91
+          ],
+          [
+            3,
+            0.09,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "decision",
+      "id": "projection.scale.1",
+      "title": "Đọc variance và hình học lân cận",
+      "description": "Cột thời gian dùng đơn vị lớn hơn số lượt. Chọn cách fit và đọc hai phép chiếu.",
+      "stages": [
+        {
+          "id": "scale",
+          "label": "Chuẩn hóa và fit",
+          "options": [
+            {
+              "id": "a",
+              "label": "Scale và fit PCA trên train",
+              "note": "PCA vẫn học phân bố của x."
+            },
+            {
+              "id": "b",
+              "label": "Fit PCA trước split khi chưa nhìn y",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "variance",
+          "label": "Ngân sách phương sai",
+          "options": [
+            {
+              "id": "a",
+              "label": "Chọn chiều từ test rồi tối ưu accuracy",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "b",
+              "label": "Lấy số component nhỏ nhất đạt ngưỡng trên train",
+              "note": "Test giữ tới khi lựa chọn đã khóa."
+            }
+          ]
+        },
+        {
+          "id": "geometry",
+          "label": "Diễn giải t-SNE",
+          "options": [
+            {
+              "id": "a",
+              "label": "So lân cận và chạy nhiều seed",
+              "note": "t-SNE biến đổi khoảng cách toàn cục."
+            },
+            {
+              "id": "b",
+              "label": "Đọc khoảng cách cụm như tọa độ gốc",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "kind": "table",
+        "columns": [
+          "Component",
+          "Variance giải thích",
+          "Tích lũy"
+        ],
+        "rows": [
+          [
+            1,
+            0.85,
+            0.85
+          ],
+          [
+            2,
+            0.12,
+            0.97
+          ],
+          [
+            3,
+            0.03,
+            1
+          ]
+        ]
+      }
+    }
+  ],
+  "guide": {
+    "intro": "PCA chiếu tuyến tính theo hướng phương sai lớn. t-SNE và UMAP giúp xem lân cận với giả định khác. Dùng kiểm định downstream để chọn kích thước pipeline.",
+    "next": "Đọc bảng variance rồi chạy Pipeline PCA và so điểm lân cận trên dữ liệu mới. Gói labs/local/model-practice có đồ thị PCA, t-SNE và UMAP đặt cạnh nhau.",
+    "methods": [
+      {
+        "label": "Hướng chiếu tuyến tính",
+        "description": "Mỗi principal component là hướng trực giao. Explained variance ratio cho phần phương sai theo hướng. PCA học từ x. Scale khi đơn vị khác nhau để một cột không áp đảo chỉ vì thang đo."
+      },
+      {
+        "label": "Hai mục tiêu riêng",
+        "description": "PCA có transform dùng lại và dễ gắn vào Pipeline dự đoán. t-SNE tối ưu lân cận cục bộ cho hình 2D. UMAP xây cấu trúc lân cận theo manifold. Xem ổn định khi đổi seed và tham số."
+      },
+      {
+        "label": "Đọc đúng bằng chứng",
+        "description": "Chọn ngưỡng 90–95% trên train, đo model khi giảm chiều. Trustworthiness xem điểm trông gần trong hình có hợp lân cận gốc. Khoảng cách t-SNE và kích thước các cụm dễ bị biến dạng."
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "projection.source1",
+      "publisher": "scikit-learn",
+      "title": "Decomposing signals in components",
+      "url": "https://scikit-learn.org/stable/modules/decomposition.html",
+      "purpose": "Đối chiếu API và giả định của phương pháp.",
+      "versionScope": "Tài liệu tham chiếu",
+      "retrievedOn": "2026-11-26",
+      "topicIds": [
+        14
+      ],
+      "licenseStatus": "reference_link_only_no_copied_assets",
+      "attribution": "scikit-learn",
+      "notes": "Đọc sâu tùy chọn."
+    }
+  ],
+  "variantSets": [
+    {
+      "id": "projection.concept.variants",
+      "fixtureRef": "projection.concept.fixtures",
+      "variants": [
+        {
+          "id": "projection.concept.a",
+          "context": "Variance là 57%, 34%, 9%.",
+          "solution": "Cộng variance theo thứ tự cho đến khi đạt ngưỡng.",
+          "fields": [
+            {
+              "kind": "number",
+              "id": "count",
+              "label": "Số thành phần nhỏ nhất đạt 95%",
+              "expected": 3,
+              "tolerance": 0,
+              "feedback": "Cộng tỷ trọng từ thành phần đầu."
+            },
+            {
+              "kind": "choice",
+              "id": "linear",
+              "label": "PCA sử dụng gì để học hướng?",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Nhãn y"
+                },
+                {
+                  "id": "correct",
+                  "label": "Phương sai và hiệp phương sai trong x"
+                }
+              ],
+              "feedback": "PCA giảm chiều không giám sát."
+            }
+          ]
+        },
+        {
+          "id": "projection.concept.b",
+          "context": "Variance là 85%, 12%, 3%.",
+          "solution": "Cộng variance theo thứ tự cho đến khi đạt ngưỡng.",
+          "fields": [
+            {
+              "kind": "number",
+              "id": "count",
+              "label": "Số thành phần nhỏ nhất đạt 95%",
+              "expected": 2,
+              "tolerance": 0,
+              "feedback": "Cộng tỷ trọng từ thành phần đầu."
+            },
+            {
+              "kind": "choice",
+              "id": "linear",
+              "label": "PCA sử dụng gì để học hướng?",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Phương sai và hiệp phương sai trong x"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Nhãn y"
+                }
+              ],
+              "feedback": "PCA giảm chiều không giám sát."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "projection.tool.variants",
+      "fixtureRef": "projection.tool.fixtures",
+      "variants": [
+        {
+          "id": "projection.tool.a",
+          "context": "Cần dùng cùng phép chiếu lúc predict.",
+          "solution": "PCA transform được điểm mới. TSNE/UMAP phục vụ đọc lân cận theo giả định từng phương pháp.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "pca",
+              "label": "Xem tỷ trọng phương sai sau fit",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "explained_variance_ratio_"
+                },
+                {
+                  "id": "wrong",
+                  "label": "predict_proba"
+                }
+              ],
+              "feedback": "Thuộc tính trả vector tỷ trọng mỗi component."
+            },
+            {
+              "kind": "choice",
+              "id": "inspect",
+              "label": "Khám phá lân cận embedding 2D",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Giả định khoảng cách 2D là khoảng cách gốc"
+                },
+                {
+                  "id": "correct",
+                  "label": "TSNE() hoặc umap.UMAP() và kiểm ổn định"
+                }
+              ],
+              "feedback": "Phép chiếu có thể đổi hình học toàn cục."
+            }
+          ]
+        },
+        {
+          "id": "projection.tool.b",
+          "context": "Cần nhìn lân cận embedding.",
+          "solution": "PCA transform được điểm mới. TSNE/UMAP phục vụ đọc lân cận theo giả định từng phương pháp.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "pca",
+              "label": "Xem tỷ trọng phương sai sau fit",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "predict_proba"
+                },
+                {
+                  "id": "correct",
+                  "label": "explained_variance_ratio_"
+                }
+              ],
+              "feedback": "Thuộc tính trả vector tỷ trọng mỗi component."
+            },
+            {
+              "kind": "choice",
+              "id": "inspect",
+              "label": "Khám phá lân cận embedding 2D",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "TSNE() hoặc umap.UMAP() và kiểm ổn định"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Giả định khoảng cách 2D là khoảng cách gốc"
+                }
+              ],
+              "feedback": "Phép chiếu có thể đổi hình học toàn cục."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "projection.bug.variants",
+      "fixtureRef": "projection.bug.fixtures",
+      "variants": [
+        {
+          "id": "projection.bug.a",
+          "context": "PCA fit trước split trên các cột khác đơn vị.",
+          "solution": "Fit scaler/PCA trong train. Kiểm lân cận và thay seed trước khi diễn giải.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "preprocess",
+              "label": "Vị trí scaler và PCA",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Pipeline fit trên train"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Fit trên toàn tập vì không đọc nhãn"
+                }
+              ],
+              "feedback": "Vẫn học phân bố toàn bộ x."
+            },
+            {
+              "kind": "choice",
+              "id": "geometry",
+              "label": "Khoảng cách giữa cụm t-SNE",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Diễn giải như đơn vị input ban đầu"
+                },
+                {
+                  "id": "correct",
+                  "label": "Mô tả thăm dò và không suy khoảng cách gốc trực tiếp"
+                }
+              ],
+              "feedback": "t-SNE ưu tiên quan hệ lân cận."
+            }
+          ]
+        },
+        {
+          "id": "projection.bug.b",
+          "context": "Một biên bản dùng khoảng cách giữa hai cụm t-SNE làm bằng chứng sản xuất.",
+          "solution": "Fit scaler/PCA trong train. Kiểm lân cận và thay seed trước khi diễn giải.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "preprocess",
+              "label": "Vị trí scaler và PCA",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Fit trên toàn tập vì không đọc nhãn"
+                },
+                {
+                  "id": "correct",
+                  "label": "Pipeline fit trên train"
+                }
+              ],
+              "feedback": "Vẫn học phân bố toàn bộ x."
+            },
+            {
+              "kind": "choice",
+              "id": "geometry",
+              "label": "Khoảng cách giữa cụm t-SNE",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Mô tả thăm dò và không suy khoảng cách gốc trực tiếp"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Diễn giải như đơn vị input ban đầu"
+                }
+              ],
+              "feedback": "t-SNE ưu tiên quan hệ lân cận."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "projection.practice.variants",
+      "fixtureRef": "projection.practice.fixtures",
+      "variants": [
+        {
+          "id": "projection.practice.a",
+          "context": "Chiếu dữ liệu có cột thang đo lớn.",
+          "solution": "Fit từ train, đọc n/variance, đánh giá held-out và so độ bảo toàn lân cận.",
+          "fields": [],
+          "exercise": {
+            "kind": "code",
+            "lab": {
+              "kind": "code",
+              "id": "projection.compare.0",
+              "title": "Giữ ngân sách variance và so lân cận",
+              "description": "Fit StandardScaler rồi PCA(n_components=case[\"variance\"], svd_solver=\"full\") rồi LogisticRegression(max_iter=300) trên rows trước split. So với scaler và logistic không giảm chiều. Cột cuối là nhãn. Trả n, variance tích lũy, full_accuracy và pca_accuracy trên phần sau split. Trên train đã scale, so trustworthiness(n_neighbors=3) của PCA(2,svd_solver=\"full\") và TSNE(2, perplexity=5, init=\"random\",random_state=23,method=\"exact\",max_iter=300). Trả pca_neighbors và tsne_neighbors.",
+              "language": "python",
+              "packages": "sklearn",
+              "starter": "# Viết lời giải ở đây.\n",
+              "fixtures": [
+                {
+                  "id": "case.0",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"rows\":[[0,0,0,0],[11,4,1501,1],[5,8,1302,0],[16,12,2803,1],[10,3,1304,0],[4,7,1100,0],[15,11,2601,1],[9,2,1102,0],[3,6,903,0],[14,10,2404,1],[8,1,900,0],[2,5,701,0],[13,9,2202,1],[7,0,703,0],[1,4,504,0],[12,8,2000,1],[6,12,1801,1],[0,3,302,0],[11,7,1803,1],[5,11,1604,1],[16,2,1800,1],[10,6,1601,1],[4,10,1402,0],[15,1,1603,1],[9,5,1404,0],[3,9,1200,0],[14,0,1401,0]],\"split\":20,\"variance\":0.95}"
+                    }
+                  ],
+                  "tables": []
+                },
+                {
+                  "id": "case.1",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"rows\":[[2,2,400,0],[13,6,1901,1],[7,10,1702,1],[1,1,203,0],[12,5,1704,1],[6,9,1500,1],[0,0,1,0],[11,4,1502,1],[5,8,1303,0],[16,12,2804,1],[10,3,1300,0],[4,7,1101,0],[15,11,2602,1],[9,2,1103,0],[3,6,904,0],[14,10,2400,1],[8,1,901,0],[2,5,702,0],[13,9,2203,1],[7,0,704,0],[1,4,500,0],[12,8,2001,1],[6,12,1802,1],[0,3,303,0],[11,7,1804,1],[5,11,1600,1],[16,2,1801,1]],\"split\":20,\"variance\":0.95}"
+                    }
+                  ],
+                  "tables": []
+                }
+              ],
+              "contract": {
+                "output": "result",
+                "functions": [
+                  "project"
+                ],
+                "vectorized": false
+              }
+            },
+            "expected": [
+              {
+                "n": 2,
+                "variance": 0.9999993256638209,
+                "full_accuracy": 0.8571428571428571,
+                "pca_accuracy": 0.8571428571428571,
+                "pca_neighbors": 0.9988888888888889,
+                "tsne_neighbors": 0.8555555555555556
+              },
+              {
+                "n": 2,
+                "variance": 0.999999308020852,
+                "full_accuracy": 1,
+                "pca_accuracy": 1,
+                "pca_neighbors": 0.9977777777777778,
+                "tsne_neighbors": 0.8633333333333333
+              }
+            ],
+            "solution": "import json\nfrom pathlib import Path\nimport numpy as np\nfrom sklearn.decomposition import PCA\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.manifold import TSNE, trustworthiness\nfrom sklearn.pipeline import make_pipeline\nfrom sklearn.preprocessing import StandardScaler\n\ndef project(case):\n    rows = np.array(case[\"rows\"])\n    cut = case[\"split\"]\n    x, y = rows[:, :-1], rows[:, -1]\n    full = make_pipeline(StandardScaler(), LogisticRegression(max_iter=300)).fit(x[:cut], y[:cut])\n    reduced = make_pipeline(StandardScaler(), PCA(n_components=case[\"variance\"], svd_solver=\"full\"),\n                            LogisticRegression(max_iter=300)).fit(x[:cut], y[:cut])\n    pca = reduced.named_steps[\"pca\"]\n    z = StandardScaler().fit_transform(x[:cut])\n    p = PCA(n_components=2, svd_solver=\"full\").fit_transform(z)\n    t = TSNE(n_components=2, perplexity=5, init=\"random\", random_state=23,\n             method=\"exact\", max_iter=300).fit_transform(z)\n    return {\"n\": int(pca.n_components_), \"variance\": float(sum(pca.explained_variance_ratio_)),\n            \"full_accuracy\": float(full.score(x[cut:], y[cut:])),\n            \"pca_accuracy\": float(reduced.score(x[cut:], y[cut:])),\n            \"pca_neighbors\": float(trustworthiness(z, p, n_neighbors=3)),\n            \"tsne_neighbors\": float(trustworthiness(z, t, n_neighbors=3))}\n\nresult = project(json.loads(Path(\"data.json\").read_text(encoding=\"utf8\")))\n",
+            "tolerance": 0.00001,
+            "feedback": "Đối chiếu đầu ra trên các bộ dữ liệu. Kiểm tên biến hoặc tệp, đơn vị và trường hợp biên."
+          }
+        },
+        {
+          "id": "projection.practice.b",
+          "context": "Chiếu dữ liệu với mục tiêu variance khác.",
+          "solution": "Fit từ train, đọc n/variance, đánh giá held-out và so độ bảo toàn lân cận.",
+          "fields": [],
+          "exercise": {
+            "kind": "code",
+            "lab": {
+              "kind": "code",
+              "id": "projection.compare.1",
+              "title": "Giữ ngân sách variance và so lân cận",
+              "description": "Fit StandardScaler rồi PCA(n_components=case[\"variance\"], svd_solver=\"full\") rồi LogisticRegression(max_iter=300) trên rows trước split. So với scaler và logistic không giảm chiều. Cột cuối là nhãn. Trả n, variance tích lũy, full_accuracy và pca_accuracy trên phần sau split. Trên train đã scale, so trustworthiness(n_neighbors=3) của PCA(2,svd_solver=\"full\") và TSNE(2, perplexity=5, init=\"random\",random_state=23,method=\"exact\",max_iter=300). Trả pca_neighbors và tsne_neighbors.",
+              "language": "python",
+              "packages": "sklearn",
+              "starter": "# Viết lời giải ở đây.\n",
+              "fixtures": [
+                {
+                  "id": "case.0",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"rows\":[[1,1,200,0],[12,5,1701,1],[6,9,1502,1],[0,0,3,0],[11,4,1504,1],[5,8,1300,0],[16,12,2801,1],[10,3,1302,0],[4,7,1103,0],[15,11,2604,1],[9,2,1100,0],[3,6,901,0],[14,10,2402,1],[8,1,903,0],[2,5,704,0],[13,9,2200,1],[7,0,701,0],[1,4,502,0],[12,8,2003,1],[6,12,1804,1],[0,3,300,0],[11,7,1801,1],[5,11,1602,1],[16,2,1803,1],[10,6,1604,1],[4,10,1400,0],[15,1,1601,1]],\"split\":20,\"variance\":0.9}"
+                    }
+                  ],
+                  "tables": []
+                },
+                {
+                  "id": "case.1",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"rows\":[[2,2,400,0],[13,6,1901,1],[7,10,1702,1],[1,1,203,0],[12,5,1704,1],[6,9,1500,1],[0,0,1,0],[11,4,1502,1],[5,8,1303,0],[16,12,2804,1],[10,3,1300,0],[4,7,1101,0],[15,11,2602,1],[9,2,1103,0],[3,6,904,0],[14,10,2400,1],[8,1,901,0],[2,5,702,0],[13,9,2203,1],[7,0,704,0],[1,4,500,0],[12,8,2001,1],[6,12,1802,1],[0,3,303,0],[11,7,1804,1],[5,11,1600,1],[16,2,1801,1]],\"split\":20,\"variance\":0.95}"
+                    }
+                  ],
+                  "tables": []
+                }
+              ],
+              "contract": {
+                "output": "result",
+                "functions": [
+                  "project"
+                ],
+                "vectorized": false
+              }
+            },
+            "expected": [
+              {
+                "n": 2,
+                "variance": 0.9999993325755293,
+                "full_accuracy": 1,
+                "pca_accuracy": 1,
+                "pca_neighbors": 0.9966666666666667,
+                "tsne_neighbors": 0.9088888888888889
+              },
+              {
+                "n": 2,
+                "variance": 0.999999308020852,
+                "full_accuracy": 1,
+                "pca_accuracy": 1,
+                "pca_neighbors": 0.9977777777777778,
+                "tsne_neighbors": 0.8633333333333333
+              }
+            ],
+            "solution": "import json\nfrom pathlib import Path\nimport numpy as np\nfrom sklearn.decomposition import PCA\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.manifold import TSNE, trustworthiness\nfrom sklearn.pipeline import make_pipeline\nfrom sklearn.preprocessing import StandardScaler\n\ndef project(case):\n    rows = np.array(case[\"rows\"])\n    cut = case[\"split\"]\n    x, y = rows[:, :-1], rows[:, -1]\n    full = make_pipeline(StandardScaler(), LogisticRegression(max_iter=300)).fit(x[:cut], y[:cut])\n    reduced = make_pipeline(StandardScaler(), PCA(n_components=case[\"variance\"], svd_solver=\"full\"),\n                            LogisticRegression(max_iter=300)).fit(x[:cut], y[:cut])\n    pca = reduced.named_steps[\"pca\"]\n    z = StandardScaler().fit_transform(x[:cut])\n    p = PCA(n_components=2, svd_solver=\"full\").fit_transform(z)\n    t = TSNE(n_components=2, perplexity=5, init=\"random\", random_state=23,\n             method=\"exact\", max_iter=300).fit_transform(z)\n    return {\"n\": int(pca.n_components_), \"variance\": float(sum(pca.explained_variance_ratio_)),\n            \"full_accuracy\": float(full.score(x[cut:], y[cut:])),\n            \"pca_accuracy\": float(reduced.score(x[cut:], y[cut:])),\n            \"pca_neighbors\": float(trustworthiness(z, p, n_neighbors=3)),\n            \"tsne_neighbors\": float(trustworthiness(z, t, n_neighbors=3))}\n\nresult = project(json.loads(Path(\"data.json\").read_text(encoding=\"utf8\")))\n",
+            "tolerance": 0.00001,
+            "feedback": "Đối chiếu đầu ra trên các bộ dữ liệu. Kiểm tên biến hoặc tệp, đơn vị và trường hợp biên."
+          }
+        }
+      ]
+    }
+  ],
+  "integrity": {
+    "sha256": "b1b1965c361e035c5b79e006d5dd1bfc3eb70f0fedc3f4da01fa0c0e31c1b6ef",
+    "sizeBytes": 15604
+  }
+}

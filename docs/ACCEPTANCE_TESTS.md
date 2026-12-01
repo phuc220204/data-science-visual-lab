@@ -11,7 +11,7 @@
 | `npm run test:e2e` | Playwright | UI flows tương ứng, phase boundary |
 | `npm run build` | Next production build | FE-00 và phase boundary |
 
-Script là yêu cầu cho scaffold sau này. Hiện repo docs-only: chưa chạy được npm checks. Dùng `python -X utf8 scripts/verify_docs.py` để kiểm tài liệu. Lint/typecheck không chứng minh rubric đúng; screenshot không chứng minh persistence; mỗi gate có evidence riêng.
+Repo hiện có các lệnh trên. Chạy `npx playwright install chromium` trước lượt E2E đầu tiên. E2E dùng một server dev để kiểm bản review và một production build cô lập với record phê duyệt chỉ dành cho test. Dùng `python -X utf8 scripts/verify_docs.py --require-schema` cho kiểm chứng tài liệu và `python -X utf8 scripts/verify_topic07.py` để đối chiếu đáp án số.
 
 ## 2. Ma trận nghiệm thu bắt buộc
 
@@ -56,7 +56,7 @@ Unit: toán/shape/cardinality/threshold, seeded generator, prerequisite DAG, evi
 
 Integration: evaluator registry nhận config đúng/sai; controller không cấp evidence khi error/stale/reveal; repository parse/import/migrate; Arena giữ draft đúng variant; changed content làm stale evidence đúng policy.
 
-E2E: một phiên học 07 thật đủ bốn pillar → reload → export → import vào profile sạch; một wrong answer mỗi pillar; keyboard path và planned-topic path. Không mock evaluator trong test cấp DONE. Clock/fixture deterministic, không phụ thuộc API dataset ngoài.
+E2E kiểm luồng qua bốn trụ cột trên đủ 100 bài. Bản review cho phản hồi và giữ 0 bằng chứng chính thức. Bản sao production có hồ sơ phê duyệt thử để kiểm DONE, tải lại, xuất và nhập vào hồ sơ sạch bằng bộ chấm thật. Có luồng bàn phím và kiểm tra dữ liệu bài cần chạy lại mã sau khi phục hồi. Oracle Python đối chiếu đáp án số trên dữ liệu cố định. [Bằng chứng M2](harness/reviews/QA-M2.md) · [Kiểm thử M4](harness/reviews/REVIEW-100.md).
 
 ## 4. Visual QA và hiệu năng
 

@@ -1,0 +1,1003 @@
+{
+  "lesson": {
+    "schemaVersion": 1,
+    "id": "topic.16",
+    "topicId": 16,
+    "scope": "topic",
+    "status": "review",
+    "revision": 1,
+    "title": "Regression",
+    "objectives": [
+      {
+        "id": "reg.concept",
+        "text": "Giải thích đường thẳng và nhận diện cấu trúc sai số."
+      },
+      {
+        "id": "reg.tools",
+        "text": "Chọn LinearRegression, Ridge, Lasso, ElasticNet và mô hình cây theo ngữ cảnh."
+      },
+      {
+        "id": "reg.pitfall",
+        "text": "Tránh suy nhân quả, quên residual và báo sai đơn vị."
+      },
+      {
+        "id": "reg.fit",
+        "text": "Thực thi trên cùng dữ liệu, giữ split và báo MAE/RMSE."
+      }
+    ],
+    "sourceRefs": [
+      {
+        "section": "objective",
+        "itemIndex": 0
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 0
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 1
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 2
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 3
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 4
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 0
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 1
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 2
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 0
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 0
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 1
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 2
+      },
+      {
+        "section": "doneCriteria",
+        "itemIndex": 0
+      }
+    ],
+    "sources": [
+      "reg.source1"
+    ],
+    "game": {
+      "type": "PARAMETER_SIMULATOR",
+      "datasetRef": "reg.visual.0",
+      "simulationId": "regression",
+      "controls": [
+        {
+          "id": "display",
+          "label": "Tình huống",
+          "min": 0,
+          "max": 1,
+          "step": 1,
+          "initial": 0
+        }
+      ]
+    },
+    "challenges": [
+      {
+        "id": "reg.concept",
+        "pillar": "essence",
+        "required": true,
+        "prompt": "Đọc hệ số, residue và dấu hiệu mô hình sai",
+        "variantSetId": "reg.concept.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "reg.concept.fixtures"
+        },
+        "hints": [
+          "Residual lấy thực tế trừ dự đoán.",
+          "Đơn vị hệ số phụ thuộc trục.",
+          "Đồ thị residual cho dấu hiệu dạng hàm."
+        ]
+      },
+      {
+        "id": "reg.tools",
+        "pillar": "tooling",
+        "required": true,
+        "prompt": "Ghép regularization và ensemble với nhu cầu",
+        "variantSetId": "reg.tools.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "reg.tools.fixtures"
+        },
+        "hints": [
+          "Lasso có thể làm hệ số về 0.",
+          "Ridge làm nhỏ hệ số.",
+          "Boosting học tuần tự từ lỗi."
+        ]
+      },
+      {
+        "id": "reg.pitfall",
+        "pillar": "pitfall",
+        "required": true,
+        "prompt": "Sửa đọc R², residual và biến đổi ngược",
+        "variantSetId": "reg.pitfall.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "reg.pitfall.fixtures"
+        },
+        "hints": [
+          "R² là chỉ số phù hợp tương đối.",
+          "Chart phần dư có thể thấy sai có hệ thống.",
+          "Báo target ở đơn vị nghiệp vụ."
+        ]
+      },
+      {
+        "id": "reg.fit",
+        "pillar": "practice",
+        "required": true,
+        "prompt": "Huấn luyện và so baseline, linear, Ridge, forest",
+        "variantSetId": "reg.fit.variants",
+        "validator": {
+          "id": "runtime.code",
+          "version": 1,
+          "fixtureRef": "reg.fit.fixtures"
+        },
+        "hints": [
+          "Đọc và chia đúng thứ tự.",
+          "Dùng cùng dòng giữ riêng.",
+          "Giữ tên model và hai chỉ số theo yêu cầu."
+        ]
+      }
+    ],
+    "coverage": [
+      {
+        "section": "objective",
+        "itemIndex": 0,
+        "competencyId": "reg.fit",
+        "challengeIds": [
+          "reg.fit",
+          "reg.concept",
+          "reg.pitfall"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 0,
+        "competencyId": "reg.concept",
+        "challengeIds": [
+          "reg.concept"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 1,
+        "competencyId": "reg.concept",
+        "challengeIds": [
+          "reg.concept",
+          "reg.pitfall"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 2,
+        "competencyId": "reg.tools",
+        "challengeIds": [
+          "reg.tools",
+          "reg.fit"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 3,
+        "competencyId": "reg.tools",
+        "challengeIds": [
+          "reg.tools",
+          "reg.fit"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 4,
+        "competencyId": "reg.pitfall",
+        "challengeIds": [
+          "reg.pitfall",
+          "reg.concept"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 0,
+        "competencyId": "reg.tools",
+        "challengeIds": [
+          "reg.tools",
+          "reg.fit"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 1,
+        "competencyId": "reg.tools",
+        "challengeIds": [
+          "reg.tools",
+          "reg.fit"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 2,
+        "competencyId": "reg.tools",
+        "challengeIds": [
+          "reg.tools"
+        ]
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 0,
+        "competencyId": "reg.fit",
+        "challengeIds": [
+          "reg.fit"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 0,
+        "competencyId": "reg.pitfall",
+        "challengeIds": [
+          "reg.pitfall"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 1,
+        "competencyId": "reg.concept",
+        "challengeIds": [
+          "reg.concept",
+          "reg.pitfall"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 2,
+        "competencyId": "reg.pitfall",
+        "challengeIds": [
+          "reg.pitfall"
+        ]
+      },
+      {
+        "section": "doneCriteria",
+        "itemIndex": 0,
+        "competencyId": "reg.fit",
+        "challengeIds": [
+          "reg.fit",
+          "reg.concept",
+          "reg.pitfall"
+        ]
+      }
+    ],
+    "passPolicy": {
+      "requiredPillars": [
+        "essence",
+        "tooling",
+        "pitfall",
+        "practice"
+      ]
+    }
+  },
+  "labs": [
+    {
+      "kind": "decision",
+      "id": "reg.visual.0",
+      "title": "Residual và chỉ số",
+      "description": "Bảng minh họa dự đoán trên bốn điểm cố định. Đổi dòng dự đoán để quan sát residual, sau đó chạy huấn luyện thật ở Thực hành.",
+      "stages": [
+        {
+          "id": "model",
+          "label": "Xem đồ thị residual",
+          "options": [
+            {
+              "id": "linear",
+              "label": "Đường thẳng",
+              "note": "Residual lớn ở hai đầu gợi quan hệ cong.",
+              "effect": {
+                "kind": "inspect-model",
+                "id": "linear"
+              }
+            },
+            {
+              "id": "tree",
+              "label": "Cây",
+              "note": "Cây cho dự đoán theo từng vùng.",
+              "effect": {
+                "kind": "inspect-model",
+                "id": "tree"
+              }
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "kind": "regression-audit",
+        "actual": [
+          6,
+          13,
+          25,
+          44
+        ],
+        "predictions": [
+          {
+            "id": "linear",
+            "label": "Đường thẳng",
+            "values": [
+              5,
+              17,
+              29,
+              41
+            ]
+          },
+          {
+            "id": "tree",
+            "label": "Cây",
+            "values": [
+              8,
+              12,
+              25,
+              42
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "kind": "decision",
+      "id": "reg.visual.1",
+      "title": "Residual và chỉ số",
+      "description": "Bảng minh họa dự đoán trên bốn điểm cố định. Đổi dòng dự đoán để quan sát residual, sau đó chạy huấn luyện thật ở Thực hành.",
+      "stages": [
+        {
+          "id": "model",
+          "label": "Xem đồ thị residual",
+          "options": [
+            {
+              "id": "linear",
+              "label": "Đường thẳng",
+              "note": "Residual lớn ở hai đầu gợi quan hệ cong.",
+              "effect": {
+                "kind": "inspect-model",
+                "id": "linear"
+              }
+            },
+            {
+              "id": "tree",
+              "label": "Cây",
+              "note": "Cây cho dự đoán theo từng vùng.",
+              "effect": {
+                "kind": "inspect-model",
+                "id": "tree"
+              }
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "kind": "regression-audit",
+        "actual": [
+          8,
+          15,
+          27,
+          43
+        ],
+        "predictions": [
+          {
+            "id": "linear",
+            "label": "Đường thẳng",
+            "values": [
+              7,
+              18,
+              29,
+              40
+            ]
+          },
+          {
+            "id": "tree",
+            "label": "Cây",
+            "values": [
+              9,
+              15,
+              26,
+              42
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "guide": {
+    "intro": "Dự đoán số đơn từ dữ liệu nhỏ có đường cong. So baseline, đường thẳng, Ridge và rừng cây trên cùng tập đánh giá.",
+    "next": "Đọc residual ở Khám phá trước khi huấn luyện trên dữ liệu mới.",
+    "methods": [
+      {
+        "label": "Dự đoán và phần dư",
+        "description": "Intercept đặt mốc khi đầu vào bằng 0. Coefficient là thay đổi dự đoán theo một đơn vị của đặc trưng, giữ các biến khác cố định. Residual là y − ŷ."
+      },
+      {
+        "label": "Chọn mức linh hoạt",
+        "description": "Ridge phạt bình phương hệ số, Lasso phạt trị tuyệt đối, ElasticNet phối hợp cả hai. Cây học ngưỡng, ensemble gộp nhiều cây."
+      },
+      {
+        "label": "Kiểm giả định theo mục tiêu",
+        "description": "Dự đoán mới cần kiểm tập giữ riêng. Suy luận về hệ số cần cân nhắc dạng hàm, phụ thuộc phần dư, phương sai và đa cộng tuyến. Ngoại suy cần kiểm miền dữ liệu."
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "reg.source1",
+      "publisher": "scikit-learn",
+      "title": "Scikit-learn user guide",
+      "url": "https://scikit-learn.org/stable/user_guide.html",
+      "purpose": "Đối chiếu ngữ nghĩa estimator, split, pipeline và phép đo.",
+      "versionScope": "Tài liệu tham chiếu",
+      "retrievedOn": "2026-11-26",
+      "topicIds": [
+        16
+      ],
+      "licenseStatus": "reference_link_only_no_copied_assets",
+      "attribution": "scikit-learn",
+      "notes": "Đọc sâu tùy chọn."
+    }
+  ],
+  "variantSets": [
+    {
+      "id": "reg.concept.variants",
+      "fixtureRef": "reg.concept.fixtures",
+      "variants": [
+        {
+          "id": "reg.concept.a",
+          "context": "Mô hình y = 9 + 2x; thực tế 18 ở x=3.",
+          "solution": "Residual là 3. Nếu residual tăng theo dự đoán, kiểm thay đổi độ phân tán trước khi suy luận.",
+          "fields": [
+            {
+              "kind": "number",
+              "id": "residual",
+              "label": "Residual y − ŷ",
+              "expected": 3,
+              "tolerance": 0,
+              "feedback": "Tính dự đoán rồi lấy thực tế trừ dự đoán."
+            },
+            {
+              "kind": "choice",
+              "id": "pattern",
+              "label": "Residual loe dần theo dự đoán",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Kiểm phương sai thay đổi"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Bằng chứng quan hệ nhân quả"
+                }
+              ],
+              "feedback": "Pattern là dấu hiệu chẩn đoán."
+            }
+          ]
+        },
+        {
+          "id": "reg.concept.b",
+          "context": "Mô hình y = 5 + 3x; thực tế 20 ở x=4.",
+          "solution": "Residual là 3. Nếu residual tăng theo dự đoán, kiểm thay đổi độ phân tán trước khi suy luận.",
+          "fields": [
+            {
+              "kind": "number",
+              "id": "residual",
+              "label": "Residual y − ŷ",
+              "expected": 3,
+              "tolerance": 0,
+              "feedback": "Tính dự đoán rồi lấy thực tế trừ dự đoán."
+            },
+            {
+              "kind": "choice",
+              "id": "pattern",
+              "label": "Residual loe dần theo dự đoán",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Bằng chứng quan hệ nhân quả"
+                },
+                {
+                  "id": "correct",
+                  "label": "Kiểm phương sai thay đổi"
+                }
+              ],
+              "feedback": "Pattern là dấu hiệu chẩn đoán."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reg.tools.variants",
+      "fixtureRef": "reg.tools.fixtures",
+      "variants": [
+        {
+          "id": "reg.tools.a",
+          "context": "Đặc trưng tương quan và số cột lớn.",
+          "solution": "Ridge làm nhỏ hệ số. Lasso có nghiệm thưa. ElasticNet phối hợp. Forest gộp cây, gradient boosting học từng bước.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "l1",
+              "label": "Phạt L1",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Lasso()"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Ridge()"
+                }
+              ],
+              "feedback": "Lasso dùng trị tuyệt đối."
+            },
+            {
+              "kind": "choice",
+              "id": "mix",
+              "label": "Kết hợp L1 và L2",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "LinearRegression()"
+                },
+                {
+                  "id": "correct",
+                  "label": "ElasticNet()"
+                }
+              ],
+              "feedback": "ElasticNet trộn hai thành phần."
+            },
+            {
+              "kind": "choice",
+              "id": "nonlinear",
+              "label": "Gộp nhiều cây ngẫu nhiên",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "RandomForestRegressor()"
+                },
+                {
+                  "id": "wrong",
+                  "label": "LinearRegression()"
+                }
+              ],
+              "feedback": "Forest lấy trung bình nhiều cây."
+            },
+            {
+              "kind": "choice",
+              "id": "boost",
+              "label": "Boosting cho bảng dense lớn",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "DecisionTreeRegressor()"
+                },
+                {
+                  "id": "correct",
+                  "label": "HistGradientBoostingRegressor()"
+                }
+              ],
+              "feedback": "Histogram boosting phân bin đặc trưng."
+            }
+          ]
+        },
+        {
+          "id": "reg.tools.b",
+          "context": "Có hiệu ứng phi tuyến và nhiều tương tác.",
+          "solution": "Ridge làm nhỏ hệ số. Lasso có nghiệm thưa. ElasticNet phối hợp. Forest gộp cây, gradient boosting học từng bước.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "l1",
+              "label": "Phạt L1",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Ridge()"
+                },
+                {
+                  "id": "correct",
+                  "label": "Lasso()"
+                }
+              ],
+              "feedback": "Lasso dùng trị tuyệt đối."
+            },
+            {
+              "kind": "choice",
+              "id": "mix",
+              "label": "Kết hợp L1 và L2",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "ElasticNet()"
+                },
+                {
+                  "id": "wrong",
+                  "label": "LinearRegression()"
+                }
+              ],
+              "feedback": "ElasticNet trộn hai thành phần."
+            },
+            {
+              "kind": "choice",
+              "id": "nonlinear",
+              "label": "Gộp nhiều cây ngẫu nhiên",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "LinearRegression()"
+                },
+                {
+                  "id": "correct",
+                  "label": "RandomForestRegressor()"
+                }
+              ],
+              "feedback": "Forest lấy trung bình nhiều cây."
+            },
+            {
+              "kind": "choice",
+              "id": "boost",
+              "label": "Boosting cho bảng dense lớn",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "HistGradientBoostingRegressor()"
+                },
+                {
+                  "id": "wrong",
+                  "label": "DecisionTreeRegressor()"
+                }
+              ],
+              "feedback": "Histogram boosting phân bin đặc trưng."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reg.pitfall.variants",
+      "fixtureRef": "reg.pitfall.fixtures",
+      "variants": [
+        {
+          "id": "reg.pitfall.a",
+          "context": "Huấn luyện trên target log1p.",
+          "solution": "Đổi ngược target, kiểm residual rồi báo khả năng dự đoán trong miền đã thấy.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "unit",
+              "label": "Khi báo sai số theo số đơn",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Đổi ngược log1p bằng expm1"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Báo trực tiếp ở thang huấn luyện"
+                }
+              ],
+              "feedback": "MAE ở thang log hoặc z khác số đơn."
+            },
+            {
+              "kind": "choice",
+              "id": "cause",
+              "label": "R² lớn",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Chứng minh causal"
+                },
+                {
+                  "id": "correct",
+                  "label": "Đo độ dự đoán tương đối, cần thiết kế riêng cho causal"
+                }
+              ],
+              "feedback": "Dự đoán không tự xác lập nhân quả."
+            },
+            {
+              "kind": "choice",
+              "id": "extrapolate",
+              "label": "Đầu vào ngoài miền train",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Ghi giới hạn, kiểm thêm dữ liệu"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Tin điểm train vô điều kiện"
+                }
+              ],
+              "feedback": "Ngoại suy cần bằng chứng mới."
+            }
+          ]
+        },
+        {
+          "id": "reg.pitfall.b",
+          "context": "Huấn luyện trên target chuẩn hóa.",
+          "solution": "Đổi ngược target, kiểm residual rồi báo khả năng dự đoán trong miền đã thấy.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "unit",
+              "label": "Khi báo sai số theo số đơn",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Báo trực tiếp ở thang huấn luyện"
+                },
+                {
+                  "id": "correct",
+                  "label": "Dùng inverse_transform target trước"
+                }
+              ],
+              "feedback": "MAE ở thang log hoặc z khác số đơn."
+            },
+            {
+              "kind": "choice",
+              "id": "cause",
+              "label": "R² lớn",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Đo độ dự đoán tương đối, cần thiết kế riêng cho causal"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Chứng minh causal"
+                }
+              ],
+              "feedback": "Dự đoán không tự xác lập nhân quả."
+            },
+            {
+              "kind": "choice",
+              "id": "extrapolate",
+              "label": "Đầu vào ngoài miền train",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Tin điểm train vô điều kiện"
+                },
+                {
+                  "id": "correct",
+                  "label": "Ghi giới hạn, kiểm thêm dữ liệu"
+                }
+              ],
+              "feedback": "Ngoại suy cần bằng chứng mới."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reg.fit.variants",
+      "fixtureRef": "reg.fit.fixtures",
+      "variants": [
+        {
+          "id": "reg.fit.a",
+          "context": "Huấn luyện trên bảng số đơn A.",
+          "solution": "So bốn bộ đo. Trục residual và sai số cùng đơn vị số đơn.",
+          "fields": [],
+          "exercise": {
+            "kind": "code",
+            "lab": {
+              "kind": "code",
+              "id": "reg.fit.0",
+              "title": "Huấn luyện bốn mô hình trên cùng split",
+              "description": "data.json gồm [lượt truy cập, hạng mùa, số đơn]. Dùng 24 dòng đầu để fit. Đo MAE và RMSE trên các dòng còn lại. Gán result thành dict baseline, linear, ridge, forest → [MAE, RMSE]. Baseline mean, Ridge alpha=10, RandomForest 16 cây, max_depth=4, random_state=7. Làm tròn 4 chữ số.",
+              "language": "python",
+              "packages": "sklearn",
+              "starter": "import json\nfrom sklearn.metrics import mean_absolute_error, root_mean_squared_error\n",
+              "fixtures": [
+                {
+                  "id": "case.0",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "[[1,0,1],[8,1,52],[15,2,140],[22,3,265],[6,4,52],[13,0,99],[20,1,214],[4,2,33],[11,3,92],[18,4,196],[2,0,9],[9,1,65],[16,2,150],[23,3,281],[7,4,64],[14,0,116],[21,1,228],[5,2,35],[12,3,107],[19,4,216],[3,0,10],[10,1,71],[17,2,170],[1,3,25],[8,4,68],[15,0,126],[22,1,251],[6,2,46],[13,3,115],[20,4,230],[4,0,19],[11,1,86]]"
+                    }
+                  ],
+                  "tables": []
+                },
+                {
+                  "id": "case.1",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "[[1,1,9],[8,2,60],[15,3,148],[22,4,265],[6,0,30],[13,1,107],[20,2,222],[4,3,33],[11,4,100],[18,0,174],[2,1,17],[9,2,65],[16,3,158],[23,4,289],[7,0,42],[14,1,116],[21,2,236],[5,3,43],[12,4,115],[19,0,186],[3,1,18],[10,2,79],[17,3,178],[1,4,25],[8,0,46],[15,1,134],[22,2,259],[6,3,46],[13,4,123],[20,0,208],[4,1,27],[11,2,86]]"
+                    }
+                  ],
+                  "tables": []
+                }
+              ],
+              "contract": {
+                "output": "result",
+                "functions": [],
+                "vectorized": false
+              }
+            },
+            "expected": [
+              {
+                "baseline": [
+                  62.875,
+                  78.307
+                ],
+                "linear": [
+                  13.072,
+                  14.7558
+                ],
+                "ridge": [
+                  13.0174,
+                  14.677
+                ],
+                "forest": [
+                  6.1103,
+                  7.3939
+                ]
+              },
+              {
+                "baseline": [
+                  64.875,
+                  77.4426
+                ],
+                "linear": [
+                  15.1728,
+                  16.3299
+                ],
+                "ridge": [
+                  14.826,
+                  16.0509
+                ],
+                "forest": [
+                  10.3172,
+                  11.3077
+                ]
+              }
+            ],
+            "solution": "import json\nfrom sklearn.dummy import DummyRegressor\nfrom sklearn.linear_model import LinearRegression, Ridge\nfrom sklearn.ensemble import RandomForestRegressor\nfrom sklearn.metrics import mean_absolute_error, root_mean_squared_error\nrows = json.load(open(\"data.json\", encoding=\"utf8\"))\ntrain, held = rows[:24], rows[24:]\nx_train, y_train = [r[:2] for r in train], [r[2] for r in train]\nx_held, y_held = [r[:2] for r in held], [r[2] for r in held]\nmodels = {\"baseline\": DummyRegressor(strategy=\"mean\"), \"linear\": LinearRegression(),\n          \"ridge\": Ridge(alpha=10), \"forest\": RandomForestRegressor(n_estimators=16, max_depth=4, random_state=7)}\nresult = {}\nfor name, model in models.items():\n    model.fit(x_train, y_train)\n    prediction = model.predict(x_held)\n    result[name] = [round(float(mean_absolute_error(y_held, prediction)), 4),\n                    round(float(root_mean_squared_error(y_held, prediction)), 4)]\n",
+            "tolerance": 0.00011,
+            "feedback": "Đối chiếu đầu ra trên các bộ dữ liệu. Kiểm tên biến hoặc tệp, đơn vị và trường hợp biên."
+          }
+        },
+        {
+          "id": "reg.fit.b",
+          "context": "Huấn luyện trên bảng số đơn B.",
+          "solution": "So bốn bộ đo. Trục residual và sai số cùng đơn vị số đơn.",
+          "fields": [],
+          "exercise": {
+            "kind": "code",
+            "lab": {
+              "kind": "code",
+              "id": "reg.fit.1",
+              "title": "Huấn luyện bốn mô hình trên cùng split",
+              "description": "data.json gồm [lượt truy cập, hạng mùa, số đơn]. Dùng 24 dòng đầu để fit. Đo MAE và RMSE trên các dòng còn lại. Gán result thành dict baseline, linear, ridge, forest → [MAE, RMSE]. Baseline mean, Ridge alpha=10, RandomForest 16 cây, max_depth=4, random_state=7. Làm tròn 4 chữ số.",
+              "language": "python",
+              "packages": "sklearn",
+              "starter": "import json\nfrom sklearn.metrics import mean_absolute_error, root_mean_squared_error\n",
+              "fixtures": [
+                {
+                  "id": "case.0",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "[[1,2,17],[8,3,68],[15,4,148],[22,0,243],[6,1,38],[13,2,115],[20,3,222],[4,4,41],[11,0,78],[18,1,182],[2,2,17],[9,3,73],[16,4,166],[23,0,267],[7,1,42],[14,2,124],[21,3,244],[5,4,51],[12,0,85],[19,1,194],[3,2,26],[10,3,87],[17,4,178],[1,0,3],[8,1,54],[15,2,142],[22,3,259],[6,4,54],[13,0,101],[20,1,216],[4,2,27],[11,3,94]]"
+                    }
+                  ],
+                  "tables": []
+                },
+                {
+                  "id": "case.1",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "[[1,3,25],[8,4,68],[15,0,126],[22,1,251],[6,2,46],[13,3,115],[20,4,230],[4,0,19],[11,1,86],[18,2,182],[2,3,25],[9,4,81],[16,0,144],[23,1,267],[7,2,50],[14,3,132],[21,4,252],[5,0,21],[12,1,93],[19,2,202],[3,3,34],[10,4,87],[17,0,156],[1,1,11],[8,2,62],[15,3,142],[22,4,267],[6,0,32],[13,1,109],[20,2,216],[4,3,35],[11,4,102]]"
+                    }
+                  ],
+                  "tables": []
+                }
+              ],
+              "contract": {
+                "output": "result",
+                "functions": [],
+                "vectorized": false
+              }
+            },
+            "expected": [
+              {
+                "baseline": [
+                  64.0938,
+                  77.1685
+                ],
+                "linear": [
+                  12.2272,
+                  14.6443
+                ],
+                "ridge": [
+                  12.4518,
+                  15.2112
+                ],
+                "forest": [
+                  14.1398,
+                  16.8455
+                ]
+              },
+              {
+                "baseline": [
+                  63.7812,
+                  79.5266
+                ],
+                "linear": [
+                  11.8079,
+                  13.3617
+                ],
+                "ridge": [
+                  12.4044,
+                  13.9873
+                ],
+                "forest": [
+                  9.7989,
+                  11.5736
+                ]
+              }
+            ],
+            "solution": "import json\nfrom sklearn.dummy import DummyRegressor\nfrom sklearn.linear_model import LinearRegression, Ridge\nfrom sklearn.ensemble import RandomForestRegressor\nfrom sklearn.metrics import mean_absolute_error, root_mean_squared_error\nrows = json.load(open(\"data.json\", encoding=\"utf8\"))\ntrain, held = rows[:24], rows[24:]\nx_train, y_train = [r[:2] for r in train], [r[2] for r in train]\nx_held, y_held = [r[:2] for r in held], [r[2] for r in held]\nmodels = {\"baseline\": DummyRegressor(strategy=\"mean\"), \"linear\": LinearRegression(),\n          \"ridge\": Ridge(alpha=10), \"forest\": RandomForestRegressor(n_estimators=16, max_depth=4, random_state=7)}\nresult = {}\nfor name, model in models.items():\n    model.fit(x_train, y_train)\n    prediction = model.predict(x_held)\n    result[name] = [round(float(mean_absolute_error(y_held, prediction)), 4),\n                    round(float(root_mean_squared_error(y_held, prediction)), 4)]\n",
+            "tolerance": 0.00011,
+            "feedback": "Đối chiếu đầu ra trên các bộ dữ liệu. Kiểm tên biến hoặc tệp, đơn vị và trường hợp biên."
+          }
+        }
+      ]
+    }
+  ],
+  "integrity": {
+    "sha256": "dbab46a327af0fd06be84036eb66a9041fa104ff03a526178c5cc21a120ec577",
+    "sizeBytes": 13849
+  }
+}

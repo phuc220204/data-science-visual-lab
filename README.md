@@ -2,7 +2,7 @@
 
 Đặc tả **1.0 — 14/11/2026**. Sản phẩm dùng tiếng Việt, giữ tên API/thuật ngữ tiếng Anh khi cần.
 
-Repo hiện có **Dashboard light theme và sân thử thống kê** tại [localhost:3000](http://localhost:3000). Lộ trình dùng catalog thật 100 chủ đề; [Arena 07](http://localhost:3000/topics/07/preview) có mô phỏng và tự kiểm tra, chưa cấp DONE hoặc lưu tiến độ. UI theo HTML người dùng đã duyệt; xem [bàn giao UI](docs/ux/LIGHT_UI_HANDOFF.md). Trạng thái deploy production chưa được xác minh.
+Repo hiện có **100 Arena chờ duyệt**, gồm 41 Bắt buộc, 33 Nên biết và 26 Nâng cao. Publication hiện có 0 bài. Tab Khám phá có lý thuyết tiếng Việt và thao tác tương tác. Python, NumPy, pandas, scikit-learn và SQLite chạy trên các bài thực hành tương ứng. Mở [hồ sơ duyệt 100 bài](docs/harness/reviews/REVIEW-100.md) để xem các Arena, [Ôn tập](http://localhost:3000/review?review=1) để thử câu ôn và [Tiến độ](http://localhost:3000/settings) để sao lưu JSON.
 
 Chạy trên máy có Node24.22.2/npm11+:
 
@@ -11,7 +11,7 @@ npm ci
 npm run dev
 ```
 
-Antigravity nhận task trực tiếp từ chủ sản phẩm. Codex kiểm tra độc lập khi được yêu cầu. Xem [STATUS](docs/STATUS.md) để biết trạng thái thực tế thay vì suy ra mọi mục trong spec đã được xây.
+Codex trực tiếp triển khai từ M1 đến mốc 100 bài của M4. Xem [STATUS](docs/STATUS.md) để đối chiếu chức năng đã triển khai, kiểm thử và cổng phát hành.
 
 > **Chuyển PC hoặc mở chat mới:** đọc [Bàn giao dự án](docs/PROJECT_HANDOFF.md) để lấy ngữ cảnh PRD, cách cài, kiểm tra và task tiếp theo.
 
@@ -80,5 +80,7 @@ python -X utf8 scripts/verify_docs.py
 python -m pip install -r scripts/requirements-docs.txt
 python -X utf8 scripts/verify_docs.py --require-schema
 ```
+
+Chạy kiểm thử trình duyệt bằng `npx playwright install chromium` và `npm run test:e2e`. Tác vụ tự chuẩn bị tài sản runtime cùng các wheel đã ghim. Lần đầu cần mạng để tải wheel và kiểm SHA-256. Chạy `python -X utf8 scripts/verify_m3.py` để đối chiếu các đáp án mới, cùng `verify_m2.py` và `verify_topic07.py` cho các fixture trước đó.
 
 Bằng chứng kiểm tra tài liệu: [D0 review](docs/harness/reviews/D0.md); scaffold: [FE-00 review](docs/harness/reviews/FE-00.md). Các domain/game/cloud được mô tả trong spec chỉ được xem là đã có khi STATUS và review tương ứng xác nhận.

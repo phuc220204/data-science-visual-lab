@@ -1,0 +1,977 @@
+{
+  "lesson": {
+    "schemaVersion": 1,
+    "id": "topic.84",
+    "topicId": 84,
+    "scope": "topic",
+    "status": "review",
+    "revision": 1,
+    "title": "LLM và Generative AI",
+    "objectives": [
+      {
+        "id": "language-model.concept",
+        "text": "Phân biệt representation và context."
+      },
+      {
+        "id": "language-model.tool",
+        "text": "Chọn loader và phương pháp cấp evidence."
+      },
+      {
+        "id": "language-model.bug",
+        "text": "Giữ dữ liệu có quyền và tiêu chí khách quan."
+      },
+      {
+        "id": "language-model.practice",
+        "text": "Chọn cách cấp nguồn, giới hạn token và tiêu chí đối chiếu."
+      }
+    ],
+    "sourceRefs": [
+      {
+        "section": "objective",
+        "itemIndex": 0
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 0
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 1
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 2
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 3
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 4
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 5
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 6
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 7
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 0
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 1
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 0
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 0
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 1
+      },
+      {
+        "section": "doneCriteria",
+        "itemIndex": 0
+      }
+    ],
+    "sources": [
+      "language-model.source1"
+    ],
+    "game": {
+      "type": "DECISION_SCENARIO",
+      "scenarioRef": "llm.compare.0",
+      "objectiveMetricIds": [
+        "evidence"
+      ],
+      "allowMultipleSolutions": true
+    },
+    "challenges": [
+      {
+        "id": "language-model.concept",
+        "pillar": "essence",
+        "required": true,
+        "prompt": "Đọc token, embedding và attention",
+        "variantSetId": "language-model.concept.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "language-model.concept.fixtures"
+        },
+        "hints": [
+          "Đọc tình huống.",
+          "Xác định điều cần kiểm.",
+          "Đối chiếu với ví dụ trong Khám phá."
+        ]
+      },
+      {
+        "id": "language-model.tool",
+        "pillar": "tooling",
+        "required": true,
+        "prompt": "Ghép Auto classes, generation và API",
+        "variantSetId": "language-model.tool.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "language-model.tool.fixtures"
+        },
+        "hints": [
+          "Đọc tình huống.",
+          "Xác định điều cần kiểm.",
+          "Đối chiếu với ví dụ trong Khám phá."
+        ]
+      },
+      {
+        "id": "language-model.bug",
+        "pillar": "pitfall",
+        "required": true,
+        "prompt": "Chặn dữ liệu nhạy cảm và đánh giá cảm tính",
+        "variantSetId": "language-model.bug.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "language-model.bug.fixtures"
+        },
+        "hints": [
+          "Đọc tình huống.",
+          "Xác định điều cần kiểm.",
+          "Đối chiếu với ví dụ trong Khám phá."
+        ]
+      },
+      {
+        "id": "language-model.practice",
+        "pillar": "practice",
+        "required": true,
+        "prompt": "So prompting, RAG và ghi failure",
+        "variantSetId": "language-model.practice.variants",
+        "validator": {
+          "id": "engine.artifact",
+          "version": 1,
+          "fixtureRef": "language-model.practice.fixtures"
+        },
+        "hints": [
+          "Ghi cùng câu hỏi cho hai nhánh.",
+          "Giữ nguồn đúng scope.",
+          "Phân biệt thiếu retrieval với sinh sai."
+        ]
+      }
+    ],
+    "coverage": [
+      {
+        "section": "objective",
+        "itemIndex": 0,
+        "competencyId": "language-model.practice",
+        "challengeIds": [
+          "language-model.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 0,
+        "competencyId": "language-model.concept",
+        "challengeIds": [
+          "language-model.concept",
+          "language-model.tool"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 1,
+        "competencyId": "language-model.concept",
+        "challengeIds": [
+          "language-model.concept"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 2,
+        "competencyId": "language-model.concept",
+        "challengeIds": [
+          "language-model.concept"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 3,
+        "competencyId": "language-model.concept",
+        "challengeIds": [
+          "language-model.concept",
+          "language-model.tool"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 4,
+        "competencyId": "language-model.concept",
+        "challengeIds": [
+          "language-model.concept",
+          "language-model.tool"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 5,
+        "competencyId": "language-model.tool",
+        "challengeIds": [
+          "language-model.tool",
+          "language-model.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 6,
+        "competencyId": "language-model.tool",
+        "challengeIds": [
+          "language-model.tool",
+          "language-model.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 7,
+        "competencyId": "language-model.bug",
+        "challengeIds": [
+          "language-model.bug",
+          "language-model.practice"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 0,
+        "competencyId": "language-model.tool",
+        "challengeIds": [
+          "language-model.tool",
+          "language-model.practice"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 1,
+        "competencyId": "language-model.tool",
+        "challengeIds": [
+          "language-model.tool"
+        ]
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 0,
+        "competencyId": "language-model.practice",
+        "challengeIds": [
+          "language-model.practice"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 0,
+        "competencyId": "language-model.bug",
+        "challengeIds": [
+          "language-model.bug"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 1,
+        "competencyId": "language-model.bug",
+        "challengeIds": [
+          "language-model.bug",
+          "language-model.practice"
+        ]
+      },
+      {
+        "section": "doneCriteria",
+        "itemIndex": 0,
+        "competencyId": "language-model.practice",
+        "challengeIds": [
+          "language-model.practice"
+        ]
+      }
+    ],
+    "passPolicy": {
+      "requiredPillars": [
+        "essence",
+        "tooling",
+        "pitfall",
+        "practice"
+      ]
+    }
+  },
+  "labs": [
+    {
+      "kind": "decision",
+      "id": "llm.compare.0",
+      "title": "So prompting với RAG",
+      "description": "Câu hỏi về số ngày đổi trả của một chi nhánh giả lập. Có tài liệu nguồn, không cần dữ liệu cá nhân. Gói local labs/local/model-practice chạy encoder MiniLM, Qdrant và SmolLM2 trên dữ liệu tổng hợp.",
+      "stages": [
+        {
+          "id": "method",
+          "label": "Dữ liệu nghiệp vụ thay theo thời gian",
+          "options": [
+            {
+              "id": "a",
+              "label": "Retrieve tài liệu được phép dùng rồi đưa vào context",
+              "note": "RAG có thể dẫn về phiên bản nguồn hiện hành."
+            },
+            {
+              "id": "b",
+              "label": "Fine-tune để nhớ giá trị mỗi khi tài liệu đổi",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "budget",
+          "label": "Ngân sách context",
+          "options": [
+            {
+              "id": "a",
+              "label": "Đếm ký tự và bỏ phần kết quả",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "b",
+              "label": "Đếm token prompt, nguồn và output dự kiến",
+              "note": "Tokenizer dùng đơn vị token và model giới hạn context."
+            }
+          ]
+        },
+        {
+          "id": "eval",
+          "label": "Đánh giá phản hồi",
+          "options": [
+            {
+              "id": "a",
+              "label": "So cùng câu hỏi, nguồn đúng, output và failure type",
+              "note": "Đánh giá phải có criterion rõ."
+            },
+            {
+              "id": "b",
+              "label": "Chọn vài câu nghe hay",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "kind": "table",
+        "columns": [
+          "Cách",
+          "Câu hỏi kiểm"
+        ],
+        "rows": [
+          [
+            "Prompt-only",
+            "Output có khớp facts chưa cung cấp?"
+          ],
+          [
+            "RAG",
+            "Nguồn có khớp và hỗ trợ từng con số?"
+          ]
+        ]
+      },
+      "exportTitle": "Phiếu so prompting và RAG"
+    },
+    {
+      "kind": "decision",
+      "id": "llm.compare.1",
+      "title": "So prompting với RAG",
+      "description": "Câu hỏi về giờ đóng cửa của một chi nhánh giả lập. Có tài liệu nguồn, không cần dữ liệu cá nhân. Gói local labs/local/model-practice chạy encoder MiniLM, Qdrant và SmolLM2 trên dữ liệu tổng hợp.",
+      "stages": [
+        {
+          "id": "method",
+          "label": "Dữ liệu nghiệp vụ thay theo thời gian",
+          "options": [
+            {
+              "id": "a",
+              "label": "Retrieve tài liệu được phép dùng rồi đưa vào context",
+              "note": "RAG có thể dẫn về phiên bản nguồn hiện hành."
+            },
+            {
+              "id": "b",
+              "label": "Fine-tune để nhớ giá trị mỗi khi tài liệu đổi",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "budget",
+          "label": "Ngân sách context",
+          "options": [
+            {
+              "id": "a",
+              "label": "Đếm ký tự và bỏ phần kết quả",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "b",
+              "label": "Đếm token prompt, nguồn và output dự kiến",
+              "note": "Tokenizer dùng đơn vị token và model giới hạn context."
+            }
+          ]
+        },
+        {
+          "id": "eval",
+          "label": "Đánh giá phản hồi",
+          "options": [
+            {
+              "id": "a",
+              "label": "So cùng câu hỏi, nguồn đúng, output và failure type",
+              "note": "Đánh giá phải có criterion rõ."
+            },
+            {
+              "id": "b",
+              "label": "Chọn vài câu nghe hay",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "kind": "table",
+        "columns": [
+          "Cách",
+          "Câu hỏi kiểm"
+        ],
+        "rows": [
+          [
+            "Prompt-only",
+            "Output có khớp facts chưa cung cấp?"
+          ],
+          [
+            "RAG",
+            "Nguồn có khớp và hỗ trợ từng con số?"
+          ]
+        ]
+      },
+      "exportTitle": "Phiếu so prompting và RAG"
+    }
+  ],
+  "guide": {
+    "intro": "Theo đường đi từ token qua context tới generation. So nhánh prompting và RAG trên cùng tác vụ, có bằng chứng và ca thất bại.",
+    "next": "Thử tình huống trong Khám phá, rồi áp dụng trên dữ liệu mới ở Thực hành.",
+    "methods": [
+      {
+        "label": "Token và attention",
+        "description": "Tokenizer ánh xạ text thành token ID. Embedding đưa ID vào không gian vector. Transformer attention trộn ngữ cảnh theo vị trí và mask trong giới hạn context window."
+      },
+      {
+        "label": "Instruction, generation và decoding",
+        "description": "System mô tả nhiệm vụ. User cung cấp yêu cầu hoặc dữ liệu. Generation dự đoán token nối tiếp. Temperature và top-p điều chỉnh lấy mẫu, greedy giảm ngẫu nhiên."
+      },
+      {
+        "label": "Chọn prompting, RAG hoặc fine-tuning",
+        "description": "Prompting thay chỉ dẫn, RAG thêm evidence theo query, fine-tuning thay trọng số theo bộ bài. Output có thể sai dù hợp ngữ pháp. Giữ dữ liệu nhạy cảm ngoài pipeline khi chưa có quyền và đánh giá với golden examples."
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "language-model.source1",
+      "publisher": "Hugging Face",
+      "title": "SmolLM2-135M-Instruct model card",
+      "url": "https://huggingface.co/HuggingFaceTB/SmolLM2-135M-Instruct",
+      "purpose": "Đối chiếu tokenizer, model và Transformers.",
+      "versionScope": "Tài liệu tham chiếu",
+      "retrievedOn": "2026-11-26",
+      "topicIds": [
+        84
+      ],
+      "licenseStatus": "reference_link_only_no_copied_assets",
+      "attribution": "Hugging Face",
+      "notes": "Đọc sâu tùy chọn."
+    }
+  ],
+  "variantSets": [
+    {
+      "id": "language-model.concept.variants",
+      "fixtureRef": "language-model.concept.fixtures",
+      "variants": [
+        {
+          "id": "language-model.concept.a",
+          "context": "Model nhận text tiếng Anh.",
+          "solution": "Token ID đi qua embedding. Context window giới hạn số token.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "token",
+              "label": "Đơn vị giới hạn context thường là gì?",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Token"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Ký tự luôn bằng token"
+                }
+              ],
+              "feedback": "Tokenizer quan hệ token và text không 1:1."
+            },
+            {
+              "kind": "choice",
+              "id": "attention",
+              "label": "Attention xử lý gì?",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Tự truy cập mọi nguồn ngoài context"
+                },
+                {
+                  "id": "correct",
+                  "label": "Mối liên hệ giữa token trong context có mask"
+                }
+              ],
+              "feedback": "Mô hình chỉ dùng input và weight đã có."
+            }
+          ]
+        },
+        {
+          "id": "language-model.concept.b",
+          "context": "Input dài hơn context đã chọn.",
+          "solution": "Token ID đi qua embedding. Context window giới hạn số token.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "token",
+              "label": "Đơn vị giới hạn context thường là gì?",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Ký tự luôn bằng token"
+                },
+                {
+                  "id": "correct",
+                  "label": "Token"
+                }
+              ],
+              "feedback": "Tokenizer quan hệ token và text không 1:1."
+            },
+            {
+              "kind": "choice",
+              "id": "attention",
+              "label": "Attention xử lý gì?",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Mối liên hệ giữa token trong context có mask"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Tự truy cập mọi nguồn ngoài context"
+                }
+              ],
+              "feedback": "Mô hình chỉ dùng input và weight đã có."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "language-model.tool.variants",
+      "fixtureRef": "language-model.tool.fixtures",
+      "variants": [
+        {
+          "id": "language-model.tool.a",
+          "context": "Cần sinh text bằng model đã tải local.",
+          "solution": "Dùng AutoTokenizer và AutoModelForCausalLM cho decoder. RAG truy xuất nguồn lúc hỏi.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "loader",
+              "label": "Nạp model sinh token",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "AutoModelForCausalLM"
+                },
+                {
+                  "id": "wrong",
+                  "label": "AutoTokenizer là model duy nhất"
+                }
+              ],
+              "feedback": "Tokenizer và model có vai trò riêng."
+            },
+            {
+              "kind": "choice",
+              "id": "ground",
+              "label": "Cần nguồn đổi theo ngày",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Chỉ tăng temperature"
+                },
+                {
+                  "id": "correct",
+                  "label": "RAG với nguồn đã version"
+                }
+              ],
+              "feedback": "Decoding không cập nhật facts."
+            }
+          ]
+        },
+        {
+          "id": "language-model.tool.b",
+          "context": "Nội dung nghiệp vụ phải cập nhật thường xuyên.",
+          "solution": "Dùng AutoTokenizer và AutoModelForCausalLM cho decoder. RAG truy xuất nguồn lúc hỏi.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "loader",
+              "label": "Nạp model sinh token",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "AutoTokenizer là model duy nhất"
+                },
+                {
+                  "id": "correct",
+                  "label": "AutoModelForCausalLM"
+                }
+              ],
+              "feedback": "Tokenizer và model có vai trò riêng."
+            },
+            {
+              "kind": "choice",
+              "id": "ground",
+              "label": "Cần nguồn đổi theo ngày",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "RAG với nguồn đã version"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Chỉ tăng temperature"
+                }
+              ],
+              "feedback": "Decoding không cập nhật facts."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "language-model.bug.variants",
+      "fixtureRef": "language-model.bug.fixtures",
+      "variants": [
+        {
+          "id": "language-model.bug.a",
+          "context": "Input có dữ liệu người dùng thật.",
+          "solution": "Giảm dữ liệu và kiểm quyền. So facts, sources và failure cases trên bộ cố định.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "privacy",
+              "label": "Dữ liệu không cần cho task",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Loại khỏi context"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Gửi cả bảng cho tiện"
+                }
+              ],
+              "feedback": "Tối thiểu hóa dữ liệu theo nhiệm vụ."
+            },
+            {
+              "kind": "choice",
+              "id": "evidence",
+              "label": "Đánh giá hai phương án",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Chọn câu hay hơn theo cảm giác"
+                },
+                {
+                  "id": "correct",
+                  "label": "Cùng case và criterion fact/source"
+                }
+              ],
+              "feedback": "RAG cần đánh giá grounding."
+            }
+          ]
+        },
+        {
+          "id": "language-model.bug.b",
+          "context": "Nhóm chỉ nhận xét câu trả lời tự nhiên.",
+          "solution": "Giảm dữ liệu và kiểm quyền. So facts, sources và failure cases trên bộ cố định.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "privacy",
+              "label": "Dữ liệu không cần cho task",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Gửi cả bảng cho tiện"
+                },
+                {
+                  "id": "correct",
+                  "label": "Loại khỏi context"
+                }
+              ],
+              "feedback": "Tối thiểu hóa dữ liệu theo nhiệm vụ."
+            },
+            {
+              "kind": "choice",
+              "id": "evidence",
+              "label": "Đánh giá hai phương án",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Cùng case và criterion fact/source"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Chọn câu hay hơn theo cảm giác"
+                }
+              ],
+              "feedback": "RAG cần đánh giá grounding."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "language-model.practice.variants",
+      "fixtureRef": "language-model.practice.fixtures",
+      "variants": [
+        {
+          "id": "language-model.practice.a",
+          "context": "Hỏi ngày đổi trả.",
+          "solution": "Chạy hai nhánh trong gói local, đọc output và ghi rõ lỗi theo dữ liệu tổng hợp.",
+          "fields": [],
+          "exercise": {
+            "kind": "decision",
+            "lab": {
+              "kind": "decision",
+              "id": "llm.compare.0",
+              "title": "So prompting với RAG",
+              "description": "Câu hỏi về số ngày đổi trả của một chi nhánh giả lập. Có tài liệu nguồn, không cần dữ liệu cá nhân. Gói local labs/local/model-practice chạy encoder MiniLM, Qdrant và SmolLM2 trên dữ liệu tổng hợp.",
+              "stages": [
+                {
+                  "id": "method",
+                  "label": "Dữ liệu nghiệp vụ thay theo thời gian",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "Retrieve tài liệu được phép dùng rồi đưa vào context",
+                      "note": "RAG có thể dẫn về phiên bản nguồn hiện hành."
+                    },
+                    {
+                      "id": "b",
+                      "label": "Fine-tune để nhớ giá trị mỗi khi tài liệu đổi",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    }
+                  ]
+                },
+                {
+                  "id": "budget",
+                  "label": "Ngân sách context",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "Đếm ký tự và bỏ phần kết quả",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    },
+                    {
+                      "id": "b",
+                      "label": "Đếm token prompt, nguồn và output dự kiến",
+                      "note": "Tokenizer dùng đơn vị token và model giới hạn context."
+                    }
+                  ]
+                },
+                {
+                  "id": "eval",
+                  "label": "Đánh giá phản hồi",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "So cùng câu hỏi, nguồn đúng, output và failure type",
+                      "note": "Đánh giá phải có criterion rõ."
+                    },
+                    {
+                      "id": "b",
+                      "label": "Chọn vài câu nghe hay",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    }
+                  ]
+                }
+              ],
+              "analysis": {
+                "kind": "table",
+                "columns": [
+                  "Cách",
+                  "Câu hỏi kiểm"
+                ],
+                "rows": [
+                  [
+                    "Prompt-only",
+                    "Output có khớp facts chưa cung cấp?"
+                  ],
+                  [
+                    "RAG",
+                    "Nguồn có khớp và hỗ trợ từng con số?"
+                  ]
+                ]
+              },
+              "exportTitle": "Phiếu so prompting và RAG"
+            },
+            "accepted": {
+              "method": [
+                "a"
+              ],
+              "budget": [
+                "b"
+              ],
+              "eval": [
+                "a"
+              ]
+            },
+            "solution": {
+              "kind": "decision",
+              "choices": {
+                "method": "a",
+                "budget": "b",
+                "eval": "a"
+              }
+            },
+            "feedback": "So sánh từng lựa chọn với câu hỏi, bảng số liệu và điều kiện của tình huống."
+          }
+        },
+        {
+          "id": "language-model.practice.b",
+          "context": "Hỏi giờ hỗ trợ.",
+          "solution": "Chạy hai nhánh trong gói local, đọc output và ghi rõ lỗi theo dữ liệu tổng hợp.",
+          "fields": [],
+          "exercise": {
+            "kind": "decision",
+            "lab": {
+              "kind": "decision",
+              "id": "llm.compare.1",
+              "title": "So prompting với RAG",
+              "description": "Câu hỏi về giờ đóng cửa của một chi nhánh giả lập. Có tài liệu nguồn, không cần dữ liệu cá nhân. Gói local labs/local/model-practice chạy encoder MiniLM, Qdrant và SmolLM2 trên dữ liệu tổng hợp.",
+              "stages": [
+                {
+                  "id": "method",
+                  "label": "Dữ liệu nghiệp vụ thay theo thời gian",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "Retrieve tài liệu được phép dùng rồi đưa vào context",
+                      "note": "RAG có thể dẫn về phiên bản nguồn hiện hành."
+                    },
+                    {
+                      "id": "b",
+                      "label": "Fine-tune để nhớ giá trị mỗi khi tài liệu đổi",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    }
+                  ]
+                },
+                {
+                  "id": "budget",
+                  "label": "Ngân sách context",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "Đếm ký tự và bỏ phần kết quả",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    },
+                    {
+                      "id": "b",
+                      "label": "Đếm token prompt, nguồn và output dự kiến",
+                      "note": "Tokenizer dùng đơn vị token và model giới hạn context."
+                    }
+                  ]
+                },
+                {
+                  "id": "eval",
+                  "label": "Đánh giá phản hồi",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "So cùng câu hỏi, nguồn đúng, output và failure type",
+                      "note": "Đánh giá phải có criterion rõ."
+                    },
+                    {
+                      "id": "b",
+                      "label": "Chọn vài câu nghe hay",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    }
+                  ]
+                }
+              ],
+              "analysis": {
+                "kind": "table",
+                "columns": [
+                  "Cách",
+                  "Câu hỏi kiểm"
+                ],
+                "rows": [
+                  [
+                    "Prompt-only",
+                    "Output có khớp facts chưa cung cấp?"
+                  ],
+                  [
+                    "RAG",
+                    "Nguồn có khớp và hỗ trợ từng con số?"
+                  ]
+                ]
+              },
+              "exportTitle": "Phiếu so prompting và RAG"
+            },
+            "accepted": {
+              "method": [
+                "a"
+              ],
+              "budget": [
+                "b"
+              ],
+              "eval": [
+                "a"
+              ]
+            },
+            "solution": {
+              "kind": "decision",
+              "choices": {
+                "method": "a",
+                "budget": "b",
+                "eval": "a"
+              }
+            },
+            "feedback": "So sánh từng lựa chọn với câu hỏi, bảng số liệu và điều kiện của tình huống."
+          }
+        }
+      ]
+    }
+  ],
+  "integrity": {
+    "sha256": "74c73d1fd89e41546d458df1488ee70908256a89ec77ce61110208269b5a2c3c",
+    "sizeBytes": 12610
+  }
+}

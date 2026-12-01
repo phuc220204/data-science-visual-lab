@@ -1,0 +1,1082 @@
+{
+  "lesson": {
+    "schemaVersion": 1,
+    "id": "topic.13",
+    "topicId": 13,
+    "scope": "topic",
+    "status": "review",
+    "revision": 1,
+    "title": "Feature Selection",
+    "objectives": [
+      {
+        "id": "selection.concept",
+        "text": "Chọn phương pháp phù hợp với mục tiêu."
+      },
+      {
+        "id": "selection.tool",
+        "text": "Ghép thống kê và kiểu đầu vào đúng."
+      },
+      {
+        "id": "selection.bug",
+        "text": "Giữ scope train và kiểm ý nghĩa của proxy."
+      },
+      {
+        "id": "selection.practice",
+        "text": "Chạy hai Pipeline trên cùng ba fold, báo điểm và feature selected."
+      }
+    ],
+    "sourceRefs": [
+      {
+        "section": "objective",
+        "itemIndex": 0
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 0
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 1
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 2
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 3
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 4
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 0
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 1
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 2
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 3
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 0
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 1
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 0
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 1
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 2
+      },
+      {
+        "section": "doneCriteria",
+        "itemIndex": 0
+      }
+    ],
+    "sources": [
+      "selection.source1"
+    ],
+    "game": {
+      "type": "CODE_REFACTOR_LAB",
+      "language": "python",
+      "mode": "runtime",
+      "starterRef": "selection.scope.0",
+      "allowedCommandIds": [
+        "run",
+        "submit"
+      ]
+    },
+    "challenges": [
+      {
+        "id": "selection.concept",
+        "pillar": "essence",
+        "required": true,
+        "prompt": "Phân loại filter, wrapper và embedded",
+        "variantSetId": "selection.concept.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "selection.concept.fixtures"
+        },
+        "hints": [
+          "Đọc tình huống.",
+          "Xác định điều cần kiểm.",
+          "Đối chiếu với ví dụ trong Khám phá."
+        ]
+      },
+      {
+        "id": "selection.tool",
+        "pillar": "tooling",
+        "required": true,
+        "prompt": "Chọn score function cho SelectKBest",
+        "variantSetId": "selection.tool.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "selection.tool.fixtures"
+        },
+        "hints": [
+          "Đọc tình huống.",
+          "Xác định điều cần kiểm.",
+          "Đối chiếu với ví dụ trong Khám phá."
+        ]
+      },
+      {
+        "id": "selection.bug",
+        "pillar": "pitfall",
+        "required": true,
+        "prompt": "Phát hiện leakage và importance gây hiểu sai",
+        "variantSetId": "selection.bug.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "selection.bug.fixtures"
+        },
+        "hints": [
+          "Đọc tình huống.",
+          "Xác định điều cần kiểm.",
+          "Đối chiếu với ví dụ trong Khám phá."
+        ]
+      },
+      {
+        "id": "selection.practice",
+        "pillar": "practice",
+        "required": true,
+        "prompt": "Đo full so với top-k và báo tần suất chọn",
+        "variantSetId": "selection.practice.variants",
+        "validator": {
+          "id": "runtime.code",
+          "version": 1,
+          "fixtureRef": "selection.practice.fixtures"
+        },
+        "hints": [
+          "Đọc tên cột và hợp đồng đầu ra.",
+          "Chạy thử với fixture đang mở.",
+          "Kiểm trường hợp biên trước khi nộp."
+        ]
+      }
+    ],
+    "coverage": [
+      {
+        "section": "objective",
+        "itemIndex": 0,
+        "competencyId": "selection.concept",
+        "challengeIds": [
+          "selection.concept",
+          "selection.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 0,
+        "competencyId": "selection.concept",
+        "challengeIds": [
+          "selection.concept",
+          "selection.tool"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 1,
+        "competencyId": "selection.concept",
+        "challengeIds": [
+          "selection.concept"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 2,
+        "competencyId": "selection.concept",
+        "challengeIds": [
+          "selection.concept"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 3,
+        "competencyId": "selection.bug",
+        "challengeIds": [
+          "selection.bug",
+          "selection.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 4,
+        "competencyId": "selection.bug",
+        "challengeIds": [
+          "selection.bug",
+          "selection.practice"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 0,
+        "competencyId": "selection.concept",
+        "challengeIds": [
+          "selection.concept"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 1,
+        "competencyId": "selection.tool",
+        "challengeIds": [
+          "selection.tool",
+          "selection.practice"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 2,
+        "competencyId": "selection.concept",
+        "challengeIds": [
+          "selection.concept"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 3,
+        "competencyId": "selection.concept",
+        "challengeIds": [
+          "selection.concept"
+        ]
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 0,
+        "competencyId": "selection.practice",
+        "challengeIds": [
+          "selection.practice"
+        ]
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 1,
+        "competencyId": "selection.practice",
+        "challengeIds": [
+          "selection.practice"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 0,
+        "competencyId": "selection.bug",
+        "challengeIds": [
+          "selection.bug",
+          "selection.practice"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 1,
+        "competencyId": "selection.bug",
+        "challengeIds": [
+          "selection.bug"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 2,
+        "competencyId": "selection.bug",
+        "challengeIds": [
+          "selection.bug"
+        ]
+      },
+      {
+        "section": "doneCriteria",
+        "itemIndex": 0,
+        "competencyId": "selection.concept",
+        "challengeIds": [
+          "selection.concept",
+          "selection.practice"
+        ]
+      }
+    ],
+    "passPolicy": {
+      "requiredPillars": [
+        "essence",
+        "tooling",
+        "pitfall",
+        "practice"
+      ]
+    }
+  },
+  "labs": [
+    {
+      "kind": "decision",
+      "id": "selection.scope.0",
+      "title": "Kiểm feature qua các fold",
+      "description": "Đọc tần suất chọn và chi phí một cột trước quyết định bỏ.",
+      "stages": [
+        {
+          "id": "scope",
+          "label": "Phạm vi fit selector",
+          "options": [
+            {
+              "id": "a",
+              "label": "Fit selector trong mỗi fold train",
+              "note": "Validation cần ở ngoài cả fit selector."
+            },
+            {
+              "id": "b",
+              "label": "Chọn feature cả bảng rồi mới CV",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "stable",
+          "label": "Feature liên quan nghiệp vụ nhưng chọn ít",
+          "options": [
+            {
+              "id": "a",
+              "label": "Xóa cột ngay",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "b",
+              "label": "Kiểm tương quan, alias và ổn định trên seed khác",
+              "note": "Hai proxy có thể thay nhau được chọn."
+            }
+          ]
+        },
+        {
+          "id": "review",
+          "label": "Cột ID có impurity importance cao",
+          "options": [
+            {
+              "id": "a",
+              "label": "Kiểm held-out permutation và domain",
+              "note": "Số điểm chia lớn có thể làm importance thiên lệch."
+            },
+            {
+              "id": "b",
+              "label": "Kết luận cột ID gây ra kết quả",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "kind": "table",
+        "columns": [
+          "Feature",
+          "Số fold chọn",
+          "Mô tả"
+        ],
+        "rows": [
+          [
+            "recency",
+            3,
+            "Số ngày kể từ lượt cuối"
+          ],
+          [
+            "frequency",
+            2,
+            "Số lượt trong cửa sổ"
+          ],
+          [
+            "profile",
+            1,
+            "Tần suất từ nguồn cũ"
+          ],
+          [
+            "row_id",
+            0,
+            "Chỉ để tra cứu"
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "decision",
+      "id": "selection.scope.1",
+      "title": "Kiểm feature qua các fold",
+      "description": "Đọc tần suất chọn và chi phí một cột trước quyết định bỏ.",
+      "stages": [
+        {
+          "id": "scope",
+          "label": "Phạm vi fit selector",
+          "options": [
+            {
+              "id": "a",
+              "label": "Fit selector trong mỗi fold train",
+              "note": "Validation cần ở ngoài cả fit selector."
+            },
+            {
+              "id": "b",
+              "label": "Chọn feature cả bảng rồi mới CV",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "stable",
+          "label": "Feature liên quan nghiệp vụ nhưng chọn ít",
+          "options": [
+            {
+              "id": "a",
+              "label": "Xóa cột ngay",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "b",
+              "label": "Kiểm tương quan, alias và ổn định trên seed khác",
+              "note": "Hai proxy có thể thay nhau được chọn."
+            }
+          ]
+        },
+        {
+          "id": "review",
+          "label": "Cột ID có impurity importance cao",
+          "options": [
+            {
+              "id": "a",
+              "label": "Kiểm held-out permutation và domain",
+              "note": "Số điểm chia lớn có thể làm importance thiên lệch."
+            },
+            {
+              "id": "b",
+              "label": "Kết luận cột ID gây ra kết quả",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "kind": "table",
+        "columns": [
+          "Feature",
+          "Số fold chọn",
+          "Mô tả"
+        ],
+        "rows": [
+          [
+            "recency",
+            3,
+            "Số ngày kể từ lượt cuối"
+          ],
+          [
+            "frequency",
+            1,
+            "Số lượt trong cửa sổ"
+          ],
+          [
+            "profile",
+            2,
+            "Tần suất từ nguồn cũ"
+          ],
+          [
+            "row_id",
+            0,
+            "Chỉ để tra cứu"
+          ]
+        ]
+      }
+    }
+  ],
+  "guide": {
+    "intro": "Feature selection giữ một tập cột có thể giải thích. Kiểm lại trên validation và đo độ ổn định của tập chọn trước khi giảm số cột.",
+    "next": "Đọc bảng tần suất rồi chạy so sánh full so với top-k trên ba fold.",
+    "methods": [
+      {
+        "label": "Ba nhóm phương pháp",
+        "description": "Filter chấm cột theo variance, correlation, univariate hoặc mutual information. Wrapper như RFE/RFECV thử cột qua model. Embedded như L1/Lasso hoặc SelectFromModel dùng trọng số hay importance."
+      },
+      {
+        "label": "Chọn API theo kiểu cột và nhãn",
+        "description": "VarianceThreshold lọc variance thấp. f_classif và f_regression dùng cho loại nhãn tương ứng. Chi2 yêu cầu input không âm. Mutual information bắt phụ thuộc phi tuyến nhưng cần đủ mẫu."
+      },
+      {
+        "label": "Selection là một phần của fit",
+        "description": "Gói selector vào Pipeline trước estimator. Lặp theo fold để xem variance điểm và tần suất cột xuất hiện. So chi phí lấy dữ liệu và ý nghĩa nghiệp vụ trước khi bỏ proxy."
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "selection.source1",
+      "publisher": "scikit-learn",
+      "title": "Feature selection",
+      "url": "https://scikit-learn.org/stable/modules/feature_selection.html",
+      "purpose": "Đối chiếu API và giả định của phương pháp.",
+      "versionScope": "Tài liệu tham chiếu",
+      "retrievedOn": "2026-11-26",
+      "topicIds": [
+        13
+      ],
+      "licenseStatus": "reference_link_only_no_copied_assets",
+      "attribution": "scikit-learn",
+      "notes": "Đọc sâu tùy chọn."
+    }
+  ],
+  "variantSets": [
+    {
+      "id": "selection.concept.variants",
+      "fixtureRef": "selection.concept.fixtures",
+      "variants": [
+        {
+          "id": "selection.concept.a",
+          "context": "Cần loại cột hằng.",
+          "solution": "Filter đánh giá cột độc lập, wrapper chọn bằng model, embedded gắn lựa chọn vào fit.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "filter",
+              "label": "Lọc cột hằng không cần nhãn",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "VarianceThreshold"
+                },
+                {
+                  "id": "wrong",
+                  "label": "RFECV"
+                }
+              ],
+              "feedback": "VarianceThreshold dùng độ phân tán."
+            },
+            {
+              "kind": "choice",
+              "id": "wrapper",
+              "label": "Đệ quy loại cột và dùng CV chọn số lượng",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "VarianceThreshold"
+                },
+                {
+                  "id": "correct",
+                  "label": "RFECV"
+                }
+              ],
+              "feedback": "Wrapper đo qua model."
+            },
+            {
+              "kind": "choice",
+              "id": "embedded",
+              "label": "Chọn cột dựa trên độ lớn hệ số L1",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "SelectFromModel với estimator L1"
+                },
+                {
+                  "id": "wrong",
+                  "label": "PCA chia variance"
+                }
+              ],
+              "feedback": "Embedded tận dụng trạng thái đã fit."
+            }
+          ]
+        },
+        {
+          "id": "selection.concept.b",
+          "context": "Mô hình tuyến tính muốn hệ số thưa.",
+          "solution": "Filter đánh giá cột độc lập, wrapper chọn bằng model, embedded gắn lựa chọn vào fit.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "filter",
+              "label": "Lọc cột hằng không cần nhãn",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "RFECV"
+                },
+                {
+                  "id": "correct",
+                  "label": "VarianceThreshold"
+                }
+              ],
+              "feedback": "VarianceThreshold dùng độ phân tán."
+            },
+            {
+              "kind": "choice",
+              "id": "wrapper",
+              "label": "Đệ quy loại cột và dùng CV chọn số lượng",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "RFECV"
+                },
+                {
+                  "id": "wrong",
+                  "label": "VarianceThreshold"
+                }
+              ],
+              "feedback": "Wrapper đo qua model."
+            },
+            {
+              "kind": "choice",
+              "id": "embedded",
+              "label": "Chọn cột dựa trên độ lớn hệ số L1",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "PCA chia variance"
+                },
+                {
+                  "id": "correct",
+                  "label": "SelectFromModel với estimator L1"
+                }
+              ],
+              "feedback": "Embedded tận dụng trạng thái đã fit."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "selection.tool.variants",
+      "fixtureRef": "selection.tool.fixtures",
+      "variants": [
+        {
+          "id": "selection.tool.a",
+          "context": "Nhãn phân lớp, cột có số âm.",
+          "solution": "Chọn f_classif cho classification phù hợp. Chi2 cần dữ liệu không âm. f_regression hoặc mutual_info_regression phù hợp mục đích hồi quy khác nhau.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "feature",
+              "label": "Thống kê phân lớp trên input có số âm",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "f_classif"
+                },
+                {
+                  "id": "wrong",
+                  "label": "chi2 không biến đổi"
+                }
+              ],
+              "feedback": "Chi2 yêu cầu không âm."
+            },
+            {
+              "kind": "choice",
+              "id": "target",
+              "label": "Thông tin tương hỗ với target liên tục",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "mutual_info_classif"
+                },
+                {
+                  "id": "correct",
+                  "label": "mutual_info_regression"
+                }
+              ],
+              "feedback": "Chọn scorer theo dạng target."
+            }
+          ]
+        },
+        {
+          "id": "selection.tool.b",
+          "context": "Nhãn hồi quy và muốn score phi tuyến.",
+          "solution": "Chọn f_classif cho classification phù hợp. Chi2 cần dữ liệu không âm. f_regression hoặc mutual_info_regression phù hợp mục đích hồi quy khác nhau.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "feature",
+              "label": "Thống kê phân lớp trên input có số âm",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "chi2 không biến đổi"
+                },
+                {
+                  "id": "correct",
+                  "label": "f_classif"
+                }
+              ],
+              "feedback": "Chi2 yêu cầu không âm."
+            },
+            {
+              "kind": "choice",
+              "id": "target",
+              "label": "Thông tin tương hỗ với target liên tục",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "mutual_info_regression"
+                },
+                {
+                  "id": "wrong",
+                  "label": "mutual_info_classif"
+                }
+              ],
+              "feedback": "Chọn scorer theo dạng target."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "selection.bug.variants",
+      "fixtureRef": "selection.bug.fixtures",
+      "variants": [
+        {
+          "id": "selection.bug.a",
+          "context": "Selector được fit trước CV.",
+          "solution": "Fit trong fold, kiểm permutation trên validation và ghi domain rationale.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "scope",
+              "label": "Selector có đọc y",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Đưa vào Pipeline trong CV"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Fit trước khi chia từ toàn bảng"
+                }
+              ],
+              "feedback": "Validation không dùng để chọn cột."
+            },
+            {
+              "kind": "choice",
+              "id": "domain",
+              "label": "Hai biến tương quan nhưng khác chi phí và ý nghĩa",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Xóa cột bất kỳ vì correlation cao"
+                },
+                {
+                  "id": "correct",
+                  "label": "So trên holdout và cân ý nghĩa nghiệp vụ"
+                }
+              ],
+              "feedback": "Phạm vi sử dụng ảnh hưởng quyết định giữ."
+            }
+          ]
+        },
+        {
+          "id": "selection.bug.b",
+          "context": "ID có nhiều ngưỡng chia và importance cao.",
+          "solution": "Fit trong fold, kiểm permutation trên validation và ghi domain rationale.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "scope",
+              "label": "Selector có đọc y",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Fit trước khi chia từ toàn bảng"
+                },
+                {
+                  "id": "correct",
+                  "label": "Đưa vào Pipeline trong CV"
+                }
+              ],
+              "feedback": "Validation không dùng để chọn cột."
+            },
+            {
+              "kind": "choice",
+              "id": "domain",
+              "label": "Hai biến tương quan nhưng khác chi phí và ý nghĩa",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "So trên holdout và cân ý nghĩa nghiệp vụ"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Xóa cột bất kỳ vì correlation cao"
+                }
+              ],
+              "feedback": "Phạm vi sử dụng ảnh hưởng quyết định giữ."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "selection.practice.variants",
+      "fixtureRef": "selection.practice.fixtures",
+      "variants": [
+        {
+          "id": "selection.practice.a",
+          "context": "So với dữ liệu đăng ký.",
+          "solution": "Selector fit trong train của fold và báo support theo từng fold.",
+          "fields": [],
+          "exercise": {
+            "kind": "code",
+            "lab": {
+              "kind": "code",
+              "id": "selection.cv.0",
+              "title": "Đánh giá top-k và stability trong CV",
+              "description": "Bạn có bốn feature và cột cuối là nhãn. Viết check_selection(case). Dùng StratifiedKFold(3, shuffle=True, random_state=8). So StandardScaler + LogisticRegression(max_iter=300) với Pipeline có thêm SelectKBest(f_classif,k=2) sau scaler. Fit từng fold chỉ từ train. Trả folds với full/selected là accuracy trên validation, indices là list chỉ số 0-based có thứ tự tăng. frequency là số fold chọn từng feature theo thứ tự cột.",
+              "language": "python",
+              "packages": "sklearn",
+              "starter": "# Viết lời giải ở đây.\n",
+              "fixtures": [
+                {
+                  "id": "case.0",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"rows\":[[0,0,0,0,0],[7,5,2.75,1,0],[14,10,5.5,4,1],[2,4,3.5,9,0],[9,9,2.25,3,1],[16,3,5,12,1],[4,8,3,10,0],[11,2,5.75,10,1],[18,7,4.5,12,1],[6,1,2.5,3,0],[13,6,5.25,9,1],[1,0,3.25,4,0],[8,5,2,1,0],[15,10,4.75,0,1],[3,4,2.75,1,0],[10,9,5.5,4,1],[17,3,4.25,9,1],[5,8,2.25,3,0],[12,2,5,12,1],[0,7,3,10,0],[7,1,1.75,10,0],[14,6,4.5,12,1],[2,0,2.5,3,0],[9,5,5.25,9,1]]}"
+                    }
+                  ],
+                  "tables": []
+                },
+                {
+                  "id": "case.1",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"rows\":[[2,4,0.5,6,0],[9,9,3.25,7,1],[16,3,6,10,1],[4,8,4,2,0],[11,2,2.75,9,1],[18,7,5.5,5,1],[6,1,3.5,3,0],[13,6,6.25,3,1],[1,0,0.25,5,0],[8,5,3,9,0],[15,10,5.75,2,1],[3,4,3.75,10,0],[10,9,2.5,7,1],[17,3,5.25,6,1],[5,8,3.25,7,0],[12,2,6,10,1],[0,7,0,2,0],[7,1,2.75,9,0],[14,6,5.5,5,1],[2,0,3.5,3,0],[9,5,2.25,3,1],[16,10,5,5,1],[4,4,3,9,0],[11,9,5.75,2,1]]}"
+                    }
+                  ],
+                  "tables": []
+                }
+              ],
+              "contract": {
+                "output": "result",
+                "functions": [
+                  "check_selection"
+                ],
+                "vectorized": false
+              }
+            },
+            "expected": [
+              {
+                "folds": [
+                  {
+                    "full": 1,
+                    "selected": 1,
+                    "indices": [
+                      0,
+                      2
+                    ]
+                  },
+                  {
+                    "full": 0.875,
+                    "selected": 0.875,
+                    "indices": [
+                      0,
+                      2
+                    ]
+                  },
+                  {
+                    "full": 1,
+                    "selected": 1,
+                    "indices": [
+                      0,
+                      2
+                    ]
+                  }
+                ],
+                "frequency": [
+                  3,
+                  0,
+                  3,
+                  0
+                ]
+              },
+              {
+                "folds": [
+                  {
+                    "full": 0.5,
+                    "selected": 0.875,
+                    "indices": [
+                      0,
+                      2
+                    ]
+                  },
+                  {
+                    "full": 0.75,
+                    "selected": 1,
+                    "indices": [
+                      0,
+                      2
+                    ]
+                  },
+                  {
+                    "full": 1,
+                    "selected": 1,
+                    "indices": [
+                      0,
+                      2
+                    ]
+                  }
+                ],
+                "frequency": [
+                  3,
+                  0,
+                  3,
+                  0
+                ]
+              }
+            ],
+            "solution": "import json\nfrom pathlib import Path\nfrom sklearn.feature_selection import SelectKBest, f_classif\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.model_selection import StratifiedKFold\nfrom sklearn.pipeline import make_pipeline\nfrom sklearn.preprocessing import StandardScaler\nimport numpy as np\n\ndef check_selection(case):\n    data = np.array(case[\"rows\"])\n    x, y = data[:, :-1], data[:, -1]\n    folds, counts = [], [0] * x.shape[1]\n    for train, valid in StratifiedKFold(3, shuffle=True, random_state=8).split(x, y):\n        full = make_pipeline(StandardScaler(), LogisticRegression(max_iter=300))\n        selected = make_pipeline(StandardScaler(), SelectKBest(f_classif, k=2), LogisticRegression(max_iter=300))\n        full.fit(x[train], y[train])\n        selected.fit(x[train], y[train])\n        indices = selected.named_steps[\"selectkbest\"].get_support(indices=True).tolist()\n        for index in indices:\n            counts[index] += 1\n        folds.append({\"full\": float(full.score(x[valid], y[valid])),\n                      \"selected\": float(selected.score(x[valid], y[valid])), \"indices\": indices})\n    return {\"folds\": folds, \"frequency\": counts}\n\nresult = check_selection(json.loads(Path(\"data.json\").read_text(encoding=\"utf8\")))\n",
+            "tolerance": 1e-8,
+            "feedback": "Đối chiếu đầu ra trên các bộ dữ liệu. Kiểm tên biến hoặc tệp, đơn vị và trường hợp biên."
+          }
+        },
+        {
+          "id": "selection.practice.b",
+          "context": "So với dữ liệu hoạt động.",
+          "solution": "Selector fit trong train của fold và báo support theo từng fold.",
+          "fields": [],
+          "exercise": {
+            "kind": "code",
+            "lab": {
+              "kind": "code",
+              "id": "selection.cv.1",
+              "title": "Đánh giá top-k và stability trong CV",
+              "description": "Bạn có bốn feature và cột cuối là nhãn. Viết check_selection(case). Dùng StratifiedKFold(3, shuffle=True, random_state=8). So StandardScaler + LogisticRegression(max_iter=300) với Pipeline có thêm SelectKBest(f_classif,k=2) sau scaler. Fit từng fold chỉ từ train. Trả folds với full/selected là accuracy trên validation, indices là list chỉ số 0-based có thứ tự tăng. frequency là số fold chọn từng feature theo thứ tự cột.",
+              "language": "python",
+              "packages": "sklearn",
+              "starter": "# Viết lời giải ở đây.\n",
+              "fixtures": [
+                {
+                  "id": "case.0",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"rows\":[[1,2,0.25,3,0],[8,7,3,4,0],[15,1,5.75,7,1],[3,6,3.75,12,0],[10,0,2.5,6,1],[17,5,5.25,2,1],[5,10,3.25,0,0],[12,4,6,0,1],[0,9,0,2,0],[7,3,2.75,6,0],[14,8,5.5,12,1],[2,2,3.5,7,0],[9,7,2.25,4,0],[16,1,5,3,1],[4,6,3,4,0],[11,0,5.75,7,1],[18,5,4.5,12,1],[6,10,2.5,6,0],[13,4,5.25,2,1],[1,9,3.25,0,0],[8,3,2,0,1],[15,8,4.75,2,1],[3,2,2.75,6,0],[10,7,5.5,12,1]]}"
+                    }
+                  ],
+                  "tables": []
+                },
+                {
+                  "id": "case.1",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"rows\":[[2,4,0.5,6,0],[9,9,3.25,7,1],[16,3,6,10,1],[4,8,4,2,0],[11,2,2.75,9,1],[18,7,5.5,5,1],[6,1,3.5,3,0],[13,6,6.25,3,1],[1,0,0.25,5,0],[8,5,3,9,0],[15,10,5.75,2,1],[3,4,3.75,10,0],[10,9,2.5,7,1],[17,3,5.25,6,1],[5,8,3.25,7,0],[12,2,6,10,1],[0,7,0,2,0],[7,1,2.75,9,0],[14,6,5.5,5,1],[2,0,3.5,3,0],[9,5,2.25,3,1],[16,10,5,5,1],[4,4,3,9,0],[11,9,5.75,2,1]]}"
+                    }
+                  ],
+                  "tables": []
+                }
+              ],
+              "contract": {
+                "output": "result",
+                "functions": [
+                  "check_selection"
+                ],
+                "vectorized": false
+              }
+            },
+            "expected": [
+              {
+                "folds": [
+                  {
+                    "full": 0.875,
+                    "selected": 0.875,
+                    "indices": [
+                      0,
+                      2
+                    ]
+                  },
+                  {
+                    "full": 1,
+                    "selected": 0.875,
+                    "indices": [
+                      0,
+                      2
+                    ]
+                  },
+                  {
+                    "full": 1,
+                    "selected": 1,
+                    "indices": [
+                      0,
+                      2
+                    ]
+                  }
+                ],
+                "frequency": [
+                  3,
+                  0,
+                  3,
+                  0
+                ]
+              },
+              {
+                "folds": [
+                  {
+                    "full": 0.5,
+                    "selected": 0.875,
+                    "indices": [
+                      0,
+                      2
+                    ]
+                  },
+                  {
+                    "full": 0.75,
+                    "selected": 1,
+                    "indices": [
+                      0,
+                      2
+                    ]
+                  },
+                  {
+                    "full": 1,
+                    "selected": 1,
+                    "indices": [
+                      0,
+                      2
+                    ]
+                  }
+                ],
+                "frequency": [
+                  3,
+                  0,
+                  3,
+                  0
+                ]
+              }
+            ],
+            "solution": "import json\nfrom pathlib import Path\nfrom sklearn.feature_selection import SelectKBest, f_classif\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.model_selection import StratifiedKFold\nfrom sklearn.pipeline import make_pipeline\nfrom sklearn.preprocessing import StandardScaler\nimport numpy as np\n\ndef check_selection(case):\n    data = np.array(case[\"rows\"])\n    x, y = data[:, :-1], data[:, -1]\n    folds, counts = [], [0] * x.shape[1]\n    for train, valid in StratifiedKFold(3, shuffle=True, random_state=8).split(x, y):\n        full = make_pipeline(StandardScaler(), LogisticRegression(max_iter=300))\n        selected = make_pipeline(StandardScaler(), SelectKBest(f_classif, k=2), LogisticRegression(max_iter=300))\n        full.fit(x[train], y[train])\n        selected.fit(x[train], y[train])\n        indices = selected.named_steps[\"selectkbest\"].get_support(indices=True).tolist()\n        for index in indices:\n            counts[index] += 1\n        folds.append({\"full\": float(full.score(x[valid], y[valid])),\n                      \"selected\": float(selected.score(x[valid], y[valid])), \"indices\": indices})\n    return {\"folds\": folds, \"frequency\": counts}\n\nresult = check_selection(json.loads(Path(\"data.json\").read_text(encoding=\"utf8\")))\n",
+            "tolerance": 1e-8,
+            "feedback": "Đối chiếu đầu ra trên các bộ dữ liệu. Kiểm tên biến hoặc tệp, đơn vị và trường hợp biên."
+          }
+        }
+      ]
+    }
+  ],
+  "integrity": {
+    "sha256": "830e1c2749e3fc5bea6181ab008001dd539dc584e3d80714460b2d77485f2ed5",
+    "sizeBytes": 15840
+  }
+}

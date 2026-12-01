@@ -4,21 +4,21 @@ from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-MATRIX = {2, 3, 4, 6, 12, 13, 14, 33, 34, 43, 54, 55, 61, 62, 63, 65, 66, 67, 68, 85, 86, 96, 97, 99}
-PARAMETER = {5, 7, 8, 9, 10, 11, 15, 16, 17, 18, 19, 22, 23, 24, 25, 26, 27, 29, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 58, 64, 79, 80, 81, 82, 83, 94, 95, 98}
-PIPELINE = {20, 21, 32, 35, 36, 37, 38, 39, 40, 42, 69, 70, 71, 72, 73, 84, 87, 88, 90, 100}
-CODE = {1, 28, 30, 31, 41, 74, 75, 76, 77, 78, 89}
-DECISION = {56, 57, 59, 60, 91, 92, 93}
+MATRIX = {2, 3, 65, 66, 67, 68, 85, 86, 96, 97, 99}
+PARAMETER = {7, 16, 17, 18, 19, 27, 44, 45, 46, 47, 48, 49, 51, 53, 54, 58, 64, 81, 82, 83, 94, 95, 98}
+PIPELINE = {20, 69, 70, 71, 72, 84, 87, 88, 90, 100}
+CODE = {1, 6, 12, 13, 14, 21, 22, 23, 24, 25, 26, 28, 29, 32, 33, 35, 39, 41, 43, 50, 52, 55, 60, 61, 62, 63, 73, 74, 75, 76, 77, 79, 80, 89}
+DECISION = {4, 5, 8, 9, 10, 11, 15, 30, 31, 34, 36, 37, 38, 40, 42, 56, 57, 59, 78, 91, 92, 93}
 ACTIVITIES = [
-    'Tách load/clean/summarize trong virtual file tree, sửa except nuốt lỗi',
-    'Đổi shape/axis/mask/broadcast; trace output và phép linalg',
-    'Ghép customer/order/product, phát hiện nhân dòng và tổng hợp doanh thu',
-    'Gắn business rules vào bảng lỗi, thử giữ/xóa/impute và xem hệ quả',
-    'Chọn chart/scale cho biến, sửa baseline và thể hiện uncertainty',
-    'Xây JOIN/CTE/window query và kiểm grain/NULL/row count',
+    'Viết và chạy Python trên tệp JSON, tách load/clean/summarize',
+    'Đổi shape/axis/mask/broadcast và chạy bài thực hành NumPy',
+    'Ghép customer/order/product và tổng hợp doanh thu bằng pandas',
+    'Phân tích mẫu bán lẻ thật, xuất báo cáo EDA và bảng vi phạm',
+    'Dựng năm biểu đồ và ghép trang dashboard tĩnh',
+    'Chạy JOIN/CTE/window trong SQLite và kiểm grain, NULL, số dòng',
     'Thêm outlier, so summary theo segment và sample/population',
     'Lọc sample space, mô phỏng coin/dice và đảo điều kiện Bayes',
-    'Lấy nhiều sample, quan sát CI/type I-II/power và chọn test đúng',
+    'So Welch và Mann–Whitney, báo p-value, CI và effect size',
     'Biến đổi scatterplot, so Pearson/Spearman và counterexample causal',
     'Chọn randomization unit/metric/stopping rule, so CI/lift và peeking',
     'Lắp feature từ ngày/ratio/missing, kiểm availability và fit scope',
@@ -39,19 +39,19 @@ ACTIVITIES = [
     'Kéo time window/lag, split theo thời gian và thử future leakage',
     'Xây tokenization/TF-IDF/text pipeline và sửa train-test preprocessing',
     'Thay learning rate/batch/model capacity trên training simulation',
-    'Di chuyển change giữa working tree/stage/commit và xử lý conflict toy',
-    'Điều hướng virtual filesystem và xây command pipeline an toàn',
+    'Kiểm staging, lập nhật ký hợp nhất và xử lý conflict trong repository local',
+    'Lập pipeline lọc log, chạy Bash trên fixture và bảo toàn báo cáo',
     'Nối API pagination/retry/rate limit/schema checks trong luồng thu thập',
     'Ghép query parameter với schema và sửa SQL string interpolation',
     'Chia partitions, so shuffle/groupby/join và memory trên bảng toy',
-    'Nối artifact/pipeline/version rồi kiểm input-output sau reload',
+    'Lưu Pipeline, kiểm schema/phiên bản và dự đoán lại trong process mới',
     'Xây request-validation-predict-response với invalid input/failure',
     'Xếp Dockerfile layers/config/artifacts, phát hiện secret trong image',
     'Liên kết run/params/metrics/artifact và chọn model bằng validation',
     'Nối data/prediction/label signals với drift/performance alerts',
     'Lắp checks/test/build/approval/deploy và chặn failed quality gate',
-    'Chọn unit/integration/data test và bắt regression bằng fixture',
-    'Nối problem-baseline-split-pipeline-evaluation-error analysis-delivery',
+    'Viết unit test và test handler, chạy trên fixture cùng ba phiên bản lỗi',
+    'Đối chiếu MAE với baseline và xuất decision log đến kế hoạch giám sát',
     'Biến đổi vector/matrix, quan sát dot/projection/norm và SVD',
     'Dịch điểm trên loss curve, ước lượng derivative/gradient',
     'Điều chỉnh step size, so convergence/divergence và local minima',
@@ -63,13 +63,13 @@ ACTIVITIES = [
     'Đổi threshold trên validation, tính confusion/cost và khóa test',
     'Điều chỉnh cost FP/FN, chọn operating point theo constraints',
     'Thay noise/sample/model, phân biệt predictive và parameter uncertainty',
-    'Lấy random/stratified/group/time samples, audit selection bias',
-    'Gắn schema/range/uniqueness rules và trace row vi phạm',
+    'Chọn frame, phân tầng theo vùng và kiểm trọng số dân số bằng pandas',
+    'Chạy 10 rule pandas cho đơn hàng, báo dòng lỗi và fail/quarantine',
     'Phân vai owner/access/retention và xử lý request dữ liệu có audit',
     'Chọn minimization/consent/de-identification theo tình huống mô phỏng',
     'Thay group thresholds, quan sát fairness metrics và trade-off',
     'Chuyển business pain thành target/unit/success/constraint/baseline',
-    'Xây metric numerator/denominator/window và guardrail chống gaming',
+    'Viết từ điển KPI, kiểm sáu metric trên SQLite và xử lý mẫu số 0',
     'Đổi cohort/window, đọc retention matrix và tránh cohort mixing',
     'Sắp bước funnel, kiểm denominator/dropoff theo segment',
     'Tạo RFM/segment/CLV assumptions từ transactions và audit leakage',
@@ -82,7 +82,7 @@ ACTIVITIES = [
     'Tạo DAG dependencies/retry/SLA và xử lý task failure',
     'Nối event-time/window/watermark, so batch và streaming trade-off',
     'Nối offline/online features, audit point-in-time correctness',
-    'Gắn seed/data/code/dependency versions để tái lập experiment',
+    'Tái chạy bootstrap có seed và xuất run manifest với checksum',
     'Tách config/env khỏi code, sửa hardcoded secret/path',
     'Thêm structured logs/context/level, tránh log sensitive data',
     'Tách module/package/tests/config trong project tree',
@@ -124,7 +124,7 @@ def main():
     lines = [
         '# Bản đồ curriculum 100 chủ đề', '',
         'Tên, ID, block và priority bên dưới lấy trực tiếp từ Word. **Engine và hoạt động là đề xuất thiết kế**, không phải nội dung nguyên văn. Mỗi hàng là blueprint, chưa phải lesson playable/published.', '',
-        'Nguồn đã kiểm: 100 topic / 9 khối / 600 phần; 41 Bắt buộc, 33 Nên biết, 26 Nâng cao. Tất cả lesson production hiện **planned**. Không có prerequisite cứng nào đã được công bố; author/reviewer phải xây DAG trước khi khóa assessment.', '',
+        'Nguồn đã kiểm: 100 topic / 9 khối / 600 phần; 41 Bắt buộc, 33 Nên biết, 26 Nâng cao. Bảng tĩnh thể hiện đề xuất, trạng thái thực của từng bài nằm trong catalog sinh từ nguồn và STATUS. Không có prerequisite cứng nào đã được công bố; author/reviewer phải xây DAG trước khi khóa assessment.', '',
         'Mốc: M1 topic 07; M2 thêm 02, 03, 20, 51; M3 đủ 01–11; sau đó ưu tiên 41 core trên toàn 9 khối. Mẫu số tiến độ toàn curriculum luôn 100, core luôn 41.', '',
         'Mỗi topic vẫn phải qua bốn pillar. Một hoạt động gợi ý dưới đây không đủ để tự hoàn thành source DONE; xem LEARNING_DESIGN và CONTENT_PIPELINE.', '',
     ]
@@ -138,6 +138,11 @@ def main():
         for topic in topics:
             number = topic['id']
             engine = next(name for group, name in zip(groups, names) if number in group)
+            lesson_file = ROOT / 'src/data/lessons' / f"topic-{topic['code']}.json"
+            if lesson_file.is_file():
+                lesson = json.loads(lesson_file.read_text(encoding='utf-8'))['lesson']
+                assert lesson['topicId'] == number and lesson['game']['type'] in names
+                engine = lesson['game']['type']
             activity = ACTIVITIES[number - 1]
             anchor = topic['sourceAnchor']['paragraph']
             lines.append(f"| {topic['code']}. {topic['title']} | {topic['priority']} | {engine} | {activity} | p{anchor:04d} |")

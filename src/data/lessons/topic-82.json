@@ -1,0 +1,945 @@
+{
+  "lesson": {
+    "schemaVersion": 1,
+    "id": "topic.82",
+    "topicId": 82,
+    "scope": "topic",
+    "status": "review",
+    "revision": 1,
+    "title": "Validation Curve",
+    "objectives": [
+      {
+        "id": "validation-curve.concept",
+        "text": "Phân biệt độ phức tạp với số mẫu."
+      },
+      {
+        "id": "validation-curve.tool",
+        "text": "Chọn param_name, param_range và scoring."
+      },
+      {
+        "id": "validation-curve.bug",
+        "text": "Tách điểm tác động đơn và giữ test."
+      },
+      {
+        "id": "validation-curve.practice",
+        "text": "Đo mean train/validation và uncertainty từng depth."
+      }
+    ],
+    "sourceRefs": [
+      {
+        "section": "objective",
+        "itemIndex": 0
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 0
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 1
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 2
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 3
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 0
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 0
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 0
+      },
+      {
+        "section": "doneCriteria",
+        "itemIndex": 0
+      }
+    ],
+    "sources": [
+      "validation-curve.source1"
+    ],
+    "game": {
+      "type": "CODE_REFACTOR_LAB",
+      "language": "python",
+      "mode": "runtime",
+      "starterRef": "curve.depthtable.0",
+      "allowedCommandIds": [
+        "run",
+        "submit"
+      ]
+    },
+    "challenges": [
+      {
+        "id": "validation-curve.concept",
+        "pillar": "essence",
+        "required": true,
+        "prompt": "Nhận ra underfit và overfit theo depth",
+        "variantSetId": "validation-curve.concept.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "validation-curve.concept.fixtures"
+        },
+        "hints": [
+          "Đọc tình huống.",
+          "Xác định điều cần kiểm.",
+          "Đối chiếu với ví dụ trong Khám phá."
+        ]
+      },
+      {
+        "id": "validation-curve.tool",
+        "pillar": "tooling",
+        "required": true,
+        "prompt": "Gọi validation_curve theo một tham số",
+        "variantSetId": "validation-curve.tool.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "validation-curve.tool.fixtures"
+        },
+        "hints": [
+          "Đọc tình huống.",
+          "Xác định điều cần kiểm.",
+          "Đối chiếu với ví dụ trong Khám phá."
+        ]
+      },
+      {
+        "id": "validation-curve.bug",
+        "pillar": "pitfall",
+        "required": true,
+        "prompt": "Sửa sweep nhiều tham số gây khó đọc",
+        "variantSetId": "validation-curve.bug.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "validation-curve.bug.fixtures"
+        },
+        "hints": [
+          "Đọc tình huống.",
+          "Xác định điều cần kiểm.",
+          "Đối chiếu với ví dụ trong Khám phá."
+        ]
+      },
+      {
+        "id": "validation-curve.practice",
+        "pillar": "practice",
+        "required": true,
+        "prompt": "Tạo validation curve và chọn vùng depth",
+        "variantSetId": "validation-curve.practice.variants",
+        "validator": {
+          "id": "runtime.code",
+          "version": 1,
+          "fixtureRef": "validation-curve.practice.fixtures"
+        },
+        "hints": [
+          "Đọc tên cột và hợp đồng đầu ra.",
+          "Chạy thử với fixture đang mở.",
+          "Kiểm trường hợp biên trước khi nộp."
+        ]
+      }
+    ],
+    "coverage": [
+      {
+        "section": "objective",
+        "itemIndex": 0,
+        "competencyId": "validation-curve.practice",
+        "challengeIds": [
+          "validation-curve.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 0,
+        "competencyId": "validation-curve.tool",
+        "challengeIds": [
+          "validation-curve.tool",
+          "validation-curve.bug"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 1,
+        "competencyId": "validation-curve.concept",
+        "challengeIds": [
+          "validation-curve.concept",
+          "validation-curve.tool",
+          "validation-curve.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 2,
+        "competencyId": "validation-curve.concept",
+        "challengeIds": [
+          "validation-curve.concept",
+          "validation-curve.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 3,
+        "competencyId": "validation-curve.tool",
+        "challengeIds": [
+          "validation-curve.tool",
+          "validation-curve.practice"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 0,
+        "competencyId": "validation-curve.tool",
+        "challengeIds": [
+          "validation-curve.tool",
+          "validation-curve.practice"
+        ]
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 0,
+        "competencyId": "validation-curve.practice",
+        "challengeIds": [
+          "validation-curve.practice"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 0,
+        "competencyId": "validation-curve.bug",
+        "challengeIds": [
+          "validation-curve.bug"
+        ]
+      },
+      {
+        "section": "doneCriteria",
+        "itemIndex": 0,
+        "competencyId": "validation-curve.practice",
+        "challengeIds": [
+          "validation-curve.practice"
+        ]
+      }
+    ],
+    "passPolicy": {
+      "requiredPillars": [
+        "essence",
+        "tooling",
+        "pitfall",
+        "practice"
+      ]
+    }
+  },
+  "labs": [
+    {
+      "kind": "decision",
+      "id": "curve.depthtable.0",
+      "title": "Đọc ba vùng độ phức tạp",
+      "description": "Sweep max_depth trong khi giữ một tập fold. Gói labs/local/model-practice cho xem đường và band.",
+      "stages": [
+        {
+          "id": "left",
+          "label": "Cả hai điểm thấp ở depth 1",
+          "options": [
+            {
+              "id": "a",
+              "label": "Có thể underfit",
+              "note": "Model chưa đủ khả năng học quan hệ."
+            },
+            {
+              "id": "b",
+              "label": "Luôn overfit",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "right",
+          "label": "Train gần 1 nhưng validation giảm",
+          "options": [
+            {
+              "id": "a",
+              "label": "Chọn depth lớn vì train cao",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "b",
+              "label": "Dấu hiệu overfit khi depth tăng",
+              "note": "Cần nhìn tập chưa fit."
+            }
+          ]
+        },
+        {
+          "id": "rule",
+          "label": "Chọn hành động tiếp theo",
+          "options": [
+            {
+              "id": "a",
+              "label": "Chọn vùng validation ổn định và giữ test ngoài sweep",
+              "note": "Test chỉ dùng sau lựa chọn."
+            },
+            {
+              "id": "b",
+              "label": "Chọn lại depth trên test",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "kind": "table",
+        "columns": [
+          "max_depth",
+          "Train",
+          "Validation",
+          "SD"
+        ],
+        "rows": [
+          [
+            1,
+            0.6,
+            0.59,
+            0.06
+          ],
+          [
+            2,
+            0.81,
+            0.75,
+            0.04
+          ],
+          [
+            3,
+            0.89,
+            0.78,
+            0.06
+          ],
+          [
+            5,
+            1,
+            0.71,
+            0.1
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "decision",
+      "id": "curve.depthtable.1",
+      "title": "Đọc ba vùng độ phức tạp",
+      "description": "Sweep max_depth trong khi giữ một tập fold. Gói labs/local/model-practice cho xem đường và band.",
+      "stages": [
+        {
+          "id": "left",
+          "label": "Cả hai điểm thấp ở depth 1",
+          "options": [
+            {
+              "id": "a",
+              "label": "Có thể underfit",
+              "note": "Model chưa đủ khả năng học quan hệ."
+            },
+            {
+              "id": "b",
+              "label": "Luôn overfit",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "right",
+          "label": "Train gần 1 nhưng validation giảm",
+          "options": [
+            {
+              "id": "a",
+              "label": "Chọn depth lớn vì train cao",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "b",
+              "label": "Dấu hiệu overfit khi depth tăng",
+              "note": "Cần nhìn tập chưa fit."
+            }
+          ]
+        },
+        {
+          "id": "rule",
+          "label": "Chọn hành động tiếp theo",
+          "options": [
+            {
+              "id": "a",
+              "label": "Chọn vùng validation ổn định và giữ test ngoài sweep",
+              "note": "Test chỉ dùng sau lựa chọn."
+            },
+            {
+              "id": "b",
+              "label": "Chọn lại depth trên test",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "kind": "table",
+        "columns": [
+          "max_depth",
+          "Train",
+          "Validation",
+          "SD"
+        ],
+        "rows": [
+          [
+            1,
+            0.67,
+            0.65,
+            0.04
+          ],
+          [
+            2,
+            0.78,
+            0.74,
+            0.05
+          ],
+          [
+            4,
+            0.95,
+            0.77,
+            0.07
+          ],
+          [
+            5,
+            0.99,
+            0.73,
+            0.07
+          ]
+        ]
+      }
+    }
+  ],
+  "guide": {
+    "intro": "Validation curve thay một hyperparameter. Đọc train và validation trên cùng fold để nhận ra vùng underfit, overfit và khoảng hợp lý.",
+    "next": "Chọn vùng trong bảng, rồi tạo curve depth từ fixture và so band.",
+    "methods": [
+      {
+        "label": "Chỉ thay một chiều",
+        "description": "Validation curve giữ các tham số khác cố định và sweep max_depth, C hoặc alpha. Learning curve thay số mẫu. Dùng cùng fold và scoring."
+      },
+      {
+        "label": "Đọc vùng hợp lý",
+        "description": "Depth thấp có thể underfit. Quá sâu có thể tăng gap train–validation. Khi nhiều cấu hình gần nhau, cân biến động, chi phí và độ đơn giản."
+      },
+      {
+        "label": "Đọc uncertainty và giữ test",
+        "description": "Báo mean, SD và cách split. Đường curve mô tả điều kiện đã giữ, tương tác nhiều hyperparameter cần search phù hợp. Khóa lựa chọn trước bài đo cuối."
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "validation-curve.source1",
+      "publisher": "scikit-learn",
+      "title": "Validation curves: plotting scores",
+      "url": "https://scikit-learn.org/stable/modules/learning_curve.html",
+      "purpose": "Đối chiếu API và giả định của phương pháp.",
+      "versionScope": "Tài liệu tham chiếu",
+      "retrievedOn": "2026-11-26",
+      "topicIds": [
+        82
+      ],
+      "licenseStatus": "reference_link_only_no_copied_assets",
+      "attribution": "scikit-learn",
+      "notes": "Đọc sâu tùy chọn."
+    }
+  ],
+  "variantSets": [
+    {
+      "id": "validation-curve.concept.variants",
+      "fixtureRef": "validation-curve.concept.fixtures",
+      "variants": [
+        {
+          "id": "validation-curve.concept.a",
+          "context": "Depth 1 có cả train và CV thấp.",
+          "solution": "Cùng thấp gợi ý underfit. Gap tăng gợi ý overfit.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "left",
+              "label": "Train thấp và validation thấp ở depth nhỏ",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Có thể underfit"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Bằng chứng overfit"
+                }
+              ],
+              "feedback": "Capacity thấp có thể làm hai điểm thấp."
+            },
+            {
+              "kind": "choice",
+              "id": "right",
+              "label": "Train tăng, validation giảm theo depth",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Chắc chắn generalization tốt hơn"
+                },
+                {
+                  "id": "correct",
+                  "label": "Dấu hiệu overfit"
+                }
+              ],
+              "feedback": "Xem validation khi so độ phức tạp."
+            }
+          ]
+        },
+        {
+          "id": "validation-curve.concept.b",
+          "context": "Depth lớn có train tăng nhưng validation giảm.",
+          "solution": "Cùng thấp gợi ý underfit. Gap tăng gợi ý overfit.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "left",
+              "label": "Train thấp và validation thấp ở depth nhỏ",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Bằng chứng overfit"
+                },
+                {
+                  "id": "correct",
+                  "label": "Có thể underfit"
+                }
+              ],
+              "feedback": "Capacity thấp có thể làm hai điểm thấp."
+            },
+            {
+              "kind": "choice",
+              "id": "right",
+              "label": "Train tăng, validation giảm theo depth",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Dấu hiệu overfit"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Chắc chắn generalization tốt hơn"
+                }
+              ],
+              "feedback": "Xem validation khi so độ phức tạp."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "validation-curve.tool.variants",
+      "fixtureRef": "validation-curve.tool.fixtures",
+      "variants": [
+        {
+          "id": "validation-curve.tool.a",
+          "context": "Cần sweep depth.",
+          "solution": "Dùng param_name=max_depth và cùng metric/fold.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "param",
+              "label": "Tên tham số cần sweep",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "param_name=\"max_depth\""
+                },
+                {
+                  "id": "wrong",
+                  "label": "train_sizes=[1,2,3]"
+                }
+              ],
+              "feedback": "train_sizes thuộc learning curve."
+            },
+            {
+              "kind": "choice",
+              "id": "cv",
+              "label": "Thước đo trên mỗi fold",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Train accuracy, validation loss khác trục"
+                },
+                {
+                  "id": "correct",
+                  "label": "Cùng balanced accuracy"
+                }
+              ],
+              "feedback": "Cùng scorer để đọc gap."
+            }
+          ]
+        },
+        {
+          "id": "validation-curve.tool.b",
+          "context": "Cần so kết quả giữa fold.",
+          "solution": "Dùng param_name=max_depth và cùng metric/fold.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "param",
+              "label": "Tên tham số cần sweep",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "train_sizes=[1,2,3]"
+                },
+                {
+                  "id": "correct",
+                  "label": "param_name=\"max_depth\""
+                }
+              ],
+              "feedback": "train_sizes thuộc learning curve."
+            },
+            {
+              "kind": "choice",
+              "id": "cv",
+              "label": "Thước đo trên mỗi fold",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Cùng balanced accuracy"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Train accuracy, validation loss khác trục"
+                }
+              ],
+              "feedback": "Cùng scorer để đọc gap."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "validation-curve.bug.variants",
+      "fixtureRef": "validation-curve.bug.fixtures",
+      "variants": [
+        {
+          "id": "validation-curve.bug.a",
+          "context": "Một chart thay đồng thời 10 tham số.",
+          "solution": "Sweep một biến. Giữ test ở bước cuối. Dùng search khác khi cần tối ưu đồng thời.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "sweep",
+              "label": "Chọn validation curve dễ diễn giải",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Thay đúng một hyperparameter"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Thay hàng chục tham số cùng vị trí"
+                }
+              ],
+              "feedback": "Curve không cô lập tác động nếu nhiều trục đổi."
+            },
+            {
+              "kind": "choice",
+              "id": "holdout",
+              "label": "Chọn depth thuộc tập nào?",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Test cuối nhiều lần"
+                },
+                {
+                  "id": "correct",
+                  "label": "Validation CV"
+                }
+              ],
+              "feedback": "Giữ test độc lập."
+            }
+          ]
+        },
+        {
+          "id": "validation-curve.bug.b",
+          "context": "Test được đọc để đổi depth.",
+          "solution": "Sweep một biến. Giữ test ở bước cuối. Dùng search khác khi cần tối ưu đồng thời.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "sweep",
+              "label": "Chọn validation curve dễ diễn giải",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Thay hàng chục tham số cùng vị trí"
+                },
+                {
+                  "id": "correct",
+                  "label": "Thay đúng một hyperparameter"
+                }
+              ],
+              "feedback": "Curve không cô lập tác động nếu nhiều trục đổi."
+            },
+            {
+              "kind": "choice",
+              "id": "holdout",
+              "label": "Chọn depth thuộc tập nào?",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Validation CV"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Test cuối nhiều lần"
+                }
+              ],
+              "feedback": "Giữ test độc lập."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "validation-curve.practice.variants",
+      "fixtureRef": "validation-curve.practice.fixtures",
+      "variants": [
+        {
+          "id": "validation-curve.practice.a",
+          "context": "Sweep depth [1,2,3,5].",
+          "solution": "Chạy cùng CV; chọn theo mean kèm tiêu chí hòa, rồi đối chiếu hình trong gói local.",
+          "fields": [],
+          "exercise": {
+            "kind": "code",
+            "lab": {
+              "kind": "code",
+              "id": "curve.depth.0",
+              "title": "Sweep max_depth trên cùng CV",
+              "description": "Viết depth_curve(case). Tạo make_classification(n_samples=60,n_features=5,n_informative=3,n_redundant=1,random_state=case.seed). DecisionTreeClassifier(random_state=7). Dùng validation_curve với param_name=\"max_depth\", param_range=depths, StratifiedKFold(3,shuffle=True,random_state=17), balanced_accuracy. Trả depths, train mean, validation mean, sd ddof=0, chosen có mean validation cao nhất (hòa chọn depth nhỏ).",
+              "language": "python",
+              "packages": "sklearn",
+              "starter": "# Viết lời giải ở đây.\n",
+              "fixtures": [
+                {
+                  "id": "case.0",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"seed\":30,\"depths\":[1,2,3,5]}"
+                    }
+                  ],
+                  "tables": []
+                },
+                {
+                  "id": "case.1",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"seed\":32,\"depths\":[1,2,3,5]}"
+                    }
+                  ],
+                  "tables": []
+                }
+              ],
+              "contract": {
+                "output": "result",
+                "functions": [
+                  "depth_curve"
+                ],
+                "vectorized": false
+              }
+            },
+            "expected": [
+              {
+                "depths": [
+                  1,
+                  2,
+                  3,
+                  5
+                ],
+                "train": [
+                  0.8500000000000001,
+                  0.8916666666666666,
+                  0.9583333333333334,
+                  1
+                ],
+                "validation": [
+                  0.7833333333333333,
+                  0.8000000000000002,
+                  0.85,
+                  0.85
+                ],
+                "sd": [
+                  0.023570226039551605,
+                  1.1102230246251565e-16,
+                  0.07071067811865477,
+                  0.07071067811865477
+                ],
+                "chosen": 3
+              },
+              {
+                "depths": [
+                  1,
+                  2,
+                  3,
+                  5
+                ],
+                "train": [
+                  0.7625522138680033,
+                  0.80843776106934,
+                  0.9070175438596492,
+                  1
+                ],
+                "validation": [
+                  0.5563973063973063,
+                  0.6471380471380471,
+                  0.7757575757575758,
+                  0.7393939393939393
+                ],
+                "sd": [
+                  0.0991429564102099,
+                  0.04102497062807901,
+                  0.03428396514843868,
+                  0.09884549351697024
+                ],
+                "chosen": 3
+              }
+            ],
+            "solution": "import json\nfrom pathlib import Path\nimport numpy as np\nfrom sklearn.datasets import make_classification\nfrom sklearn.model_selection import StratifiedKFold, validation_curve\nfrom sklearn.tree import DecisionTreeClassifier\n\ndef depth_curve(case):\n    x,y=make_classification(n_samples=60,n_features=5,n_informative=3,n_redundant=1,random_state=case[\"seed\"])\n    cv=StratifiedKFold(3,shuffle=True,random_state=17)\n    train,valid=validation_curve(DecisionTreeClassifier(random_state=7),x,y,param_name=\"max_depth\",\n                        param_range=case[\"depths\"],cv=cv,scoring=\"balanced_accuracy\")\n    means=valid.mean(axis=1)\n    index=max(range(len(means)),key=lambda idx:(means[idx],-case[\"depths\"][idx]))\n    return {\"depths\":case[\"depths\"],\"train\":train.mean(axis=1).tolist(),\"validation\":means.tolist(),\n            \"sd\":np.std(valid,axis=1).tolist(),\"chosen\":case[\"depths\"][index]}\n\nresult=depth_curve(json.loads(Path(\"data.json\").read_text(encoding=\"utf8\")))\n",
+            "tolerance": 1e-8,
+            "feedback": "Đối chiếu đầu ra trên các bộ dữ liệu. Kiểm tên biến hoặc tệp, đơn vị và trường hợp biên."
+          }
+        },
+        {
+          "id": "validation-curve.practice.b",
+          "context": "Sweep các mốc depth khác.",
+          "solution": "Chạy cùng CV; chọn theo mean kèm tiêu chí hòa, rồi đối chiếu hình trong gói local.",
+          "fields": [],
+          "exercise": {
+            "kind": "code",
+            "lab": {
+              "kind": "code",
+              "id": "curve.depth.1",
+              "title": "Sweep max_depth trên cùng CV",
+              "description": "Viết depth_curve(case). Tạo make_classification(n_samples=60,n_features=5,n_informative=3,n_redundant=1,random_state=case.seed). DecisionTreeClassifier(random_state=7). Dùng validation_curve với param_name=\"max_depth\", param_range=depths, StratifiedKFold(3,shuffle=True,random_state=17), balanced_accuracy. Trả depths, train mean, validation mean, sd ddof=0, chosen có mean validation cao nhất (hòa chọn depth nhỏ).",
+              "language": "python",
+              "packages": "sklearn",
+              "starter": "# Viết lời giải ở đây.\n",
+              "fixtures": [
+                {
+                  "id": "case.0",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"seed\":31,\"depths\":[1,2,4,5]}"
+                    }
+                  ],
+                  "tables": []
+                },
+                {
+                  "id": "case.1",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"seed\":32,\"depths\":[1,2,3,5]}"
+                    }
+                  ],
+                  "tables": []
+                }
+              ],
+              "contract": {
+                "output": "result",
+                "functions": [
+                  "depth_curve"
+                ],
+                "vectorized": false
+              }
+            },
+            "expected": [
+              {
+                "depths": [
+                  1,
+                  2,
+                  4,
+                  5
+                ],
+                "train": [
+                  0.6333333333333333,
+                  0.75,
+                  0.975,
+                  0.9916666666666667
+                ],
+                "validation": [
+                  0.48333333333333334,
+                  0.5833333333333334,
+                  0.7166666666666667,
+                  0.7166666666666667
+                ],
+                "sd": [
+                  0.04714045207910318,
+                  0.023570226039551553,
+                  0.06236095644623237,
+                  0.06236095644623237
+                ],
+                "chosen": 4
+              },
+              {
+                "depths": [
+                  1,
+                  2,
+                  3,
+                  5
+                ],
+                "train": [
+                  0.7625522138680033,
+                  0.80843776106934,
+                  0.9070175438596492,
+                  1
+                ],
+                "validation": [
+                  0.5563973063973063,
+                  0.6471380471380471,
+                  0.7757575757575758,
+                  0.7393939393939393
+                ],
+                "sd": [
+                  0.0991429564102099,
+                  0.04102497062807901,
+                  0.03428396514843868,
+                  0.09884549351697024
+                ],
+                "chosen": 3
+              }
+            ],
+            "solution": "import json\nfrom pathlib import Path\nimport numpy as np\nfrom sklearn.datasets import make_classification\nfrom sklearn.model_selection import StratifiedKFold, validation_curve\nfrom sklearn.tree import DecisionTreeClassifier\n\ndef depth_curve(case):\n    x,y=make_classification(n_samples=60,n_features=5,n_informative=3,n_redundant=1,random_state=case[\"seed\"])\n    cv=StratifiedKFold(3,shuffle=True,random_state=17)\n    train,valid=validation_curve(DecisionTreeClassifier(random_state=7),x,y,param_name=\"max_depth\",\n                        param_range=case[\"depths\"],cv=cv,scoring=\"balanced_accuracy\")\n    means=valid.mean(axis=1)\n    index=max(range(len(means)),key=lambda idx:(means[idx],-case[\"depths\"][idx]))\n    return {\"depths\":case[\"depths\"],\"train\":train.mean(axis=1).tolist(),\"validation\":means.tolist(),\n            \"sd\":np.std(valid,axis=1).tolist(),\"chosen\":case[\"depths\"][index]}\n\nresult=depth_curve(json.loads(Path(\"data.json\").read_text(encoding=\"utf8\")))\n",
+            "tolerance": 1e-8,
+            "feedback": "Đối chiếu đầu ra trên các bộ dữ liệu. Kiểm tên biến hoặc tệp, đơn vị và trường hợp biên."
+          }
+        }
+      ]
+    }
+  ],
+  "integrity": {
+    "sha256": "7a770d685a6049a91859866d515e8bf20e15ee4aa9754629b2666d80b26d9622",
+    "sizeBytes": 13195
+  }
+}

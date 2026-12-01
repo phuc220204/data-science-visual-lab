@@ -1,0 +1,5 @@
+store,amount,status
+1,10,paid
+1,30,paid
+2,7,pending
+3,20,paid

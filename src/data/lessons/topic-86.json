@@ -1,0 +1,920 @@
+{
+  "lesson": {
+    "schemaVersion": 1,
+    "id": "topic.86",
+    "topicId": 86,
+    "scope": "topic",
+    "status": "review",
+    "revision": 1,
+    "title": "Vector Database",
+    "objectives": [
+      {
+        "id": "vector-index.concept",
+        "text": "Nối mục tiêu recall với tài nguyên."
+      },
+      {
+        "id": "vector-index.tool",
+        "text": "Ghép upsert, payload, filter."
+      },
+      {
+        "id": "vector-index.bug",
+        "text": "Đo scale/latency và reindex khi đổi encoder."
+      },
+      {
+        "id": "vector-index.practice",
+        "text": "Tạo oracle top-K để đối chiếu Qdrant local."
+      }
+    ],
+    "sourceRefs": [
+      {
+        "section": "objective",
+        "itemIndex": 0
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 0
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 1
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 2
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 3
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 4
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 5
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 6
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 0
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 0
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 0
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 1
+      },
+      {
+        "section": "doneCriteria",
+        "itemIndex": 0
+      }
+    ],
+    "sources": [
+      "vector-index.source1"
+    ],
+    "game": {
+      "type": "CODE_REFACTOR_LAB",
+      "language": "python",
+      "mode": "runtime",
+      "starterRef": "vector.layout.0",
+      "allowedCommandIds": [
+        "run",
+        "submit"
+      ]
+    },
+    "challenges": [
+      {
+        "id": "vector-index.concept",
+        "pillar": "essence",
+        "required": true,
+        "prompt": "Đọc metric và exact/ANN",
+        "variantSetId": "vector-index.concept.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "vector-index.concept.fixtures"
+        },
+        "hints": [
+          "Đọc tình huống.",
+          "Xác định điều cần kiểm.",
+          "Đối chiếu với ví dụ trong Khám phá."
+        ]
+      },
+      {
+        "id": "vector-index.tool",
+        "pillar": "tooling",
+        "required": true,
+        "prompt": "Chọn schema vector và metadata",
+        "variantSetId": "vector-index.tool.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "vector-index.tool.fixtures"
+        },
+        "hints": [
+          "Đọc tình huống.",
+          "Xác định điều cần kiểm.",
+          "Đối chiếu với ví dụ trong Khám phá."
+        ]
+      },
+      {
+        "id": "vector-index.bug",
+        "pillar": "pitfall",
+        "required": true,
+        "prompt": "Giữ version và tránh chọn DB quá sớm",
+        "variantSetId": "vector-index.bug.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "vector-index.bug.fixtures"
+        },
+        "hints": [
+          "Đọc tình huống.",
+          "Xác định điều cần kiểm.",
+          "Đối chiếu với ví dụ trong Khám phá."
+        ]
+      },
+      {
+        "id": "vector-index.practice",
+        "pillar": "practice",
+        "required": true,
+        "prompt": "Chạy vector query có bộ lọc",
+        "variantSetId": "vector-index.practice.variants",
+        "validator": {
+          "id": "runtime.code",
+          "version": 1,
+          "fixtureRef": "vector-index.practice.fixtures"
+        },
+        "hints": [
+          "Đọc tên cột và hợp đồng đầu ra.",
+          "Chạy thử với fixture đang mở.",
+          "Kiểm trường hợp biên trước khi nộp."
+        ]
+      }
+    ],
+    "coverage": [
+      {
+        "section": "objective",
+        "itemIndex": 0,
+        "competencyId": "vector-index.practice",
+        "challengeIds": [
+          "vector-index.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 0,
+        "competencyId": "vector-index.tool",
+        "challengeIds": [
+          "vector-index.tool"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 1,
+        "competencyId": "vector-index.concept",
+        "challengeIds": [
+          "vector-index.concept",
+          "vector-index.tool"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 2,
+        "competencyId": "vector-index.concept",
+        "challengeIds": [
+          "vector-index.concept",
+          "vector-index.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 3,
+        "competencyId": "vector-index.tool",
+        "challengeIds": [
+          "vector-index.tool",
+          "vector-index.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 4,
+        "competencyId": "vector-index.concept",
+        "challengeIds": [
+          "vector-index.concept",
+          "vector-index.tool",
+          "vector-index.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 5,
+        "competencyId": "vector-index.tool",
+        "challengeIds": [
+          "vector-index.tool",
+          "vector-index.bug"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 6,
+        "competencyId": "vector-index.concept",
+        "challengeIds": [
+          "vector-index.concept",
+          "vector-index.bug"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 0,
+        "competencyId": "vector-index.tool",
+        "challengeIds": [
+          "vector-index.tool",
+          "vector-index.practice"
+        ]
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 0,
+        "competencyId": "vector-index.practice",
+        "challengeIds": [
+          "vector-index.practice"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 0,
+        "competencyId": "vector-index.bug",
+        "challengeIds": [
+          "vector-index.bug"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 1,
+        "competencyId": "vector-index.bug",
+        "challengeIds": [
+          "vector-index.bug",
+          "vector-index.practice"
+        ]
+      },
+      {
+        "section": "doneCriteria",
+        "itemIndex": 0,
+        "competencyId": "vector-index.practice",
+        "challengeIds": [
+          "vector-index.practice"
+        ]
+      }
+    ],
+    "passPolicy": {
+      "requiredPillars": [
+        "essence",
+        "tooling",
+        "pitfall",
+        "practice"
+      ]
+    }
+  },
+  "labs": [
+    {
+      "kind": "decision",
+      "id": "vector.layout.0",
+      "title": "Lắp collection, metric và filter",
+      "description": "Vector index có một model version, dimension và metric chung. Đọc lọc scope trước query.",
+      "stages": [
+        {
+          "id": "schema",
+          "label": "Schema một point",
+          "options": [
+            {
+              "id": "a",
+              "label": "ID, vector, payload metadata, embedding version",
+              "note": "Metadata cần cho filter và truy xuất nguồn."
+            },
+            {
+              "id": "b",
+              "label": "Chỉ vector không biết nguồn",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "filter",
+          "label": "Scope khác có cosine cao hơn",
+          "options": [
+            {
+              "id": "a",
+              "label": "Chèn điểm ngoài scope để đủ k",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "b",
+              "label": "Loại theo filter trước khi lấy top-k cho người dùng",
+              "note": "Scope là điều kiện chọn candidate."
+            }
+          ]
+        },
+        {
+          "id": "scale",
+          "label": "Tăng corpus và yêu cầu latency",
+          "options": [
+            {
+              "id": "a",
+              "label": "So exact với ANN theo recall/latency/memory",
+              "note": "Chỉ dùng ANN khi trade-off hữu ích."
+            },
+            {
+              "id": "b",
+              "label": "Chọn ANN trước khi đo",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "kind": "table",
+        "columns": [
+          "ID",
+          "Scope"
+        ],
+        "rows": [
+          [
+            "a",
+            "A"
+          ],
+          [
+            "b",
+            "B"
+          ],
+          [
+            "c",
+            "A"
+          ],
+          [
+            "d",
+            "A"
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "decision",
+      "id": "vector.layout.1",
+      "title": "Lắp collection, metric và filter",
+      "description": "Vector index có một model version, dimension và metric chung. Đọc lọc scope trước query.",
+      "stages": [
+        {
+          "id": "schema",
+          "label": "Schema một point",
+          "options": [
+            {
+              "id": "a",
+              "label": "ID, vector, payload metadata, embedding version",
+              "note": "Metadata cần cho filter và truy xuất nguồn."
+            },
+            {
+              "id": "b",
+              "label": "Chỉ vector không biết nguồn",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "filter",
+          "label": "Scope khác có cosine cao hơn",
+          "options": [
+            {
+              "id": "a",
+              "label": "Chèn điểm ngoài scope để đủ k",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "b",
+              "label": "Loại theo filter trước khi lấy top-k cho người dùng",
+              "note": "Scope là điều kiện chọn candidate."
+            }
+          ]
+        },
+        {
+          "id": "scale",
+          "label": "Tăng corpus và yêu cầu latency",
+          "options": [
+            {
+              "id": "a",
+              "label": "So exact với ANN theo recall/latency/memory",
+              "note": "Chỉ dùng ANN khi trade-off hữu ích."
+            },
+            {
+              "id": "b",
+              "label": "Chọn ANN trước khi đo",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "kind": "table",
+        "columns": [
+          "ID",
+          "Scope"
+        ],
+        "rows": [
+          [
+            "p",
+            "shop"
+          ],
+          [
+            "q",
+            "docs"
+          ],
+          [
+            "r",
+            "docs"
+          ],
+          [
+            "s",
+            "shop"
+          ]
+        ]
+      }
+    }
+  ],
+  "guide": {
+    "intro": "Lưu vector cùng metadata và truy vấn top-K dưới bộ lọc. So exact tìm đủ với ANN tối ưu tốc độ theo nhu cầu.",
+    "next": "Thử tình huống trong Khám phá, rồi áp dụng trên dữ liệu mới ở Thực hành.",
+    "methods": [
+      {
+        "label": "Collection và metric",
+        "description": "Schema một point gồm ID, vector, dimension, metric và metadata. Ghi model version và cách normalize. Metric cần phù hợp ngữ nghĩa so gần."
+      },
+      {
+        "label": "Exact và ANN",
+        "description": "Exact đo candidate đầy đủ. ANN dùng index cho recall, latency và memory trade-off. HNSW có tham số xây/tra cứu. Đo recall@K so exact làm chuẩn."
+      },
+      {
+        "label": "Tạo, cập nhật và lọc",
+        "description": "Upsert theo ID, lưu nguồn và metadata dùng filter. Đổi model thì version index và reindex. FAISS, Chroma, Qdrant, Milvus và Pinecone có phạm vi sử dụng khác nhau. Gói này chạy Qdrant local."
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "vector-index.source1",
+      "publisher": "Qdrant",
+      "title": "Local Quickstart",
+      "url": "https://qdrant.tech/documentation/quickstart/",
+      "purpose": "Đối chiếu vector collection, distance và metadata filter.",
+      "versionScope": "Tài liệu tham chiếu",
+      "retrievedOn": "2026-11-26",
+      "topicIds": [
+        86
+      ],
+      "licenseStatus": "reference_link_only_no_copied_assets",
+      "attribution": "Qdrant",
+      "notes": "Đọc sâu tùy chọn."
+    }
+  ],
+  "variantSets": [
+    {
+      "id": "vector-index.concept.variants",
+      "fixtureRef": "vector-index.concept.fixtures",
+      "variants": [
+        {
+          "id": "vector-index.concept.a",
+          "context": "Corpus nhỏ và cần oracle.",
+          "solution": "Exact cho chuẩn đo. ANN so recall và độ trễ.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "oracle",
+              "label": "Oracle để đo ANN",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Exact nearest neighbor"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Chỉ kết quả ANN tự đo"
+                }
+              ],
+              "feedback": "Exact cung cấp chuẩn top-k."
+            },
+            {
+              "kind": "choice",
+              "id": "metric",
+              "label": "L2 nhỏ hơn thường nghĩa gì?",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Xa hơn"
+                },
+                {
+                  "id": "correct",
+                  "label": "Gần hơn"
+                }
+              ],
+              "feedback": "L2 là khoảng cách."
+            }
+          ]
+        },
+        {
+          "id": "vector-index.concept.b",
+          "context": "Corpus lớn với thời gian truy vấn hạn chế.",
+          "solution": "Exact cho chuẩn đo. ANN so recall và độ trễ.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "oracle",
+              "label": "Oracle để đo ANN",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Chỉ kết quả ANN tự đo"
+                },
+                {
+                  "id": "correct",
+                  "label": "Exact nearest neighbor"
+                }
+              ],
+              "feedback": "Exact cung cấp chuẩn top-k."
+            },
+            {
+              "kind": "choice",
+              "id": "metric",
+              "label": "L2 nhỏ hơn thường nghĩa gì?",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Gần hơn"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Xa hơn"
+                }
+              ],
+              "feedback": "L2 là khoảng cách."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vector-index.tool.variants",
+      "fixtureRef": "vector-index.tool.fixtures",
+      "variants": [
+        {
+          "id": "vector-index.tool.a",
+          "context": "Index cần tìm docs theo branch.",
+          "solution": "Lưu branch trong payload, version và upsert theo ID.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "filter",
+              "label": "Qdrant filter branch",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "FieldCondition trên payload"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Chỉ so cosine không scope"
+                }
+              ],
+              "feedback": "Filter hạn chế candidate."
+            },
+            {
+              "kind": "choice",
+              "id": "upsert",
+              "label": "Đổi vector của ID cụ thể",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Tạo thêm duplicate không khóa"
+                },
+                {
+                  "id": "correct",
+                  "label": "Upsert point cùng ID đúng version"
+                }
+              ],
+              "feedback": "ID dùng định danh cập nhật."
+            }
+          ]
+        },
+        {
+          "id": "vector-index.tool.b",
+          "context": "Một tài liệu đổi embedding.",
+          "solution": "Lưu branch trong payload, version và upsert theo ID.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "filter",
+              "label": "Qdrant filter branch",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Chỉ so cosine không scope"
+                },
+                {
+                  "id": "correct",
+                  "label": "FieldCondition trên payload"
+                }
+              ],
+              "feedback": "Filter hạn chế candidate."
+            },
+            {
+              "kind": "choice",
+              "id": "upsert",
+              "label": "Đổi vector của ID cụ thể",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Upsert point cùng ID đúng version"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Tạo thêm duplicate không khóa"
+                }
+              ],
+              "feedback": "ID dùng định danh cập nhật."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vector-index.bug.variants",
+      "fixtureRef": "vector-index.bug.fixtures",
+      "variants": [
+        {
+          "id": "vector-index.bug.a",
+          "context": "Mô hình encoder sắp được thay.",
+          "solution": "Chốt mục tiêu rồi benchmark. Tái tạo index theo version.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "version",
+              "label": "Encoder mới có dimension khác",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Tạo collection/index version mới"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Trộn chung vector khác chiều"
+                }
+              ],
+              "feedback": "Schema index yêu cầu dimension nhất quán."
+            },
+            {
+              "kind": "choice",
+              "id": "premature",
+              "label": "Dữ liệu nhỏ và exact đạt SLO",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Chuyển ANN vì tên hiện đại"
+                },
+                {
+                  "id": "correct",
+                  "label": "Giữ exact tới khi benchmark yêu cầu khác"
+                }
+              ],
+              "feedback": "Giữ chi phí phù hợp."
+            }
+          ]
+        },
+        {
+          "id": "vector-index.bug.b",
+          "context": "Bảng nhỏ nhưng đề xuất hệ phân tán.",
+          "solution": "Chốt mục tiêu rồi benchmark. Tái tạo index theo version.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "version",
+              "label": "Encoder mới có dimension khác",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Trộn chung vector khác chiều"
+                },
+                {
+                  "id": "correct",
+                  "label": "Tạo collection/index version mới"
+                }
+              ],
+              "feedback": "Schema index yêu cầu dimension nhất quán."
+            },
+            {
+              "kind": "choice",
+              "id": "premature",
+              "label": "Dữ liệu nhỏ và exact đạt SLO",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Giữ exact tới khi benchmark yêu cầu khác"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Chuyển ANN vì tên hiện đại"
+                }
+              ],
+              "feedback": "Giữ chi phí phù hợp."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vector-index.practice.variants",
+      "fixtureRef": "vector-index.practice.fixtures",
+      "variants": [
+        {
+          "id": "vector-index.practice.a",
+          "context": "Lọc scope A.",
+          "solution": "Giữ bộ lọc trước khi tính top-k, xếp ổn định khi hòa.",
+          "fields": [],
+          "exercise": {
+            "kind": "code",
+            "lab": {
+              "kind": "code",
+              "id": "vector.index.0",
+              "title": "Query exact top-k có metadata filter",
+              "description": "Viết query_index(case). Mỗi point là [id,scope,vector] đã cùng dimension và khác zero. Chỉ nhận scope khớp trước xếp hạng. Tính cosine round 9 chữ số, sort giảm rồi ID tăng. Trả candidates số điểm sau filter và hits [id,score] top k. Đây là oracle exact. Gói local upsert embedding và query filter trong Qdrant.",
+              "language": "python",
+              "packages": "standard",
+              "starter": "# Viết lời giải ở đây.\n",
+              "fixtures": [
+                {
+                  "id": "case.0",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"points\":[[\"a\",\"A\",[0.9,0.1]],[\"b\",\"B\",[1,0]],[\"c\",\"A\",[0.7,0.3]],[\"d\",\"A\",[0,1]]],\"scope\":\"A\",\"query\":[1,0],\"k\":2}"
+                    }
+                  ],
+                  "tables": []
+                },
+                {
+                  "id": "case.1",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"points\":[[\"x\",\"a\",[1,1]],[\"y\",\"a\",[1,1]],[\"z\",\"b\",[2,1]]],\"scope\":\"a\",\"query\":[1,1],\"k\":3}"
+                    }
+                  ],
+                  "tables": []
+                }
+              ],
+              "contract": {
+                "output": "result",
+                "functions": [
+                  "query_index"
+                ],
+                "vectorized": false
+              }
+            },
+            "expected": [
+              {
+                "candidates": 3,
+                "hits": [
+                  [
+                    "a",
+                    0.993883735
+                  ],
+                  [
+                    "c",
+                    0.91914503
+                  ]
+                ]
+              },
+              {
+                "candidates": 2,
+                "hits": [
+                  [
+                    "x",
+                    1
+                  ],
+                  [
+                    "y",
+                    1
+                  ]
+                ]
+              }
+            ],
+            "solution": "import json\nfrom pathlib import Path\nfrom math import sqrt\n\ndef query_index(case):\n    q=case[\"query\"]\n    candidates=[]\n    for key,scope,v in case[\"points\"]:\n        if scope!=case[\"scope\"]:\n            continue\n        score=sum(a*b for a,b in zip(q,v))/sqrt(sum(a*a for a in q)*sum(b*b for b in v))\n        candidates.append([key,round(score,9)])\n    return {\"candidates\":len(candidates),\"hits\":sorted(candidates,key=lambda row:(-row[1],row[0]))[:case[\"k\"]]}\nresult=query_index(json.loads(Path(\"data.json\").read_text(encoding=\"utf8\")))\n",
+            "tolerance": 0.000001,
+            "feedback": "Đối chiếu đầu ra trên các bộ dữ liệu. Kiểm tên biến hoặc tệp, đơn vị và trường hợp biên."
+          }
+        },
+        {
+          "id": "vector-index.practice.b",
+          "context": "Lọc theo docs.",
+          "solution": "Giữ bộ lọc trước khi tính top-k, xếp ổn định khi hòa.",
+          "fields": [],
+          "exercise": {
+            "kind": "code",
+            "lab": {
+              "kind": "code",
+              "id": "vector.index.1",
+              "title": "Query exact top-k có metadata filter",
+              "description": "Viết query_index(case). Mỗi point là [id,scope,vector] đã cùng dimension và khác zero. Chỉ nhận scope khớp trước xếp hạng. Tính cosine round 9 chữ số, sort giảm rồi ID tăng. Trả candidates số điểm sau filter và hits [id,score] top k. Đây là oracle exact. Gói local upsert embedding và query filter trong Qdrant.",
+              "language": "python",
+              "packages": "standard",
+              "starter": "# Viết lời giải ở đây.\n",
+              "fixtures": [
+                {
+                  "id": "case.0",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"points\":[[\"p\",\"shop\",[0.9,0.1]],[\"q\",\"docs\",[1,0]],[\"r\",\"docs\",[0.7,0.3]],[\"s\",\"shop\",[0,1]]],\"scope\":\"docs\",\"query\":[1,0],\"k\":2}"
+                    }
+                  ],
+                  "tables": []
+                },
+                {
+                  "id": "case.1",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"points\":[[\"x\",\"a\",[1,1]],[\"y\",\"a\",[1,1]],[\"z\",\"b\",[2,1]]],\"scope\":\"a\",\"query\":[1,1],\"k\":3}"
+                    }
+                  ],
+                  "tables": []
+                }
+              ],
+              "contract": {
+                "output": "result",
+                "functions": [
+                  "query_index"
+                ],
+                "vectorized": false
+              }
+            },
+            "expected": [
+              {
+                "candidates": 2,
+                "hits": [
+                  [
+                    "q",
+                    1
+                  ],
+                  [
+                    "r",
+                    0.91914503
+                  ]
+                ]
+              },
+              {
+                "candidates": 2,
+                "hits": [
+                  [
+                    "x",
+                    1
+                  ],
+                  [
+                    "y",
+                    1
+                  ]
+                ]
+              }
+            ],
+            "solution": "import json\nfrom pathlib import Path\nfrom math import sqrt\n\ndef query_index(case):\n    q=case[\"query\"]\n    candidates=[]\n    for key,scope,v in case[\"points\"]:\n        if scope!=case[\"scope\"]:\n            continue\n        score=sum(a*b for a,b in zip(q,v))/sqrt(sum(a*a for a in q)*sum(b*b for b in v))\n        candidates.append([key,round(score,9)])\n    return {\"candidates\":len(candidates),\"hits\":sorted(candidates,key=lambda row:(-row[1],row[0]))[:case[\"k\"]]}\nresult=query_index(json.loads(Path(\"data.json\").read_text(encoding=\"utf8\")))\n",
+            "tolerance": 0.000001,
+            "feedback": "Đối chiếu đầu ra trên các bộ dữ liệu. Kiểm tên biến hoặc tệp, đơn vị và trường hợp biên."
+          }
+        }
+      ]
+    }
+  ],
+  "integrity": {
+    "sha256": "23de7c9caac040ff2a54bb10ac91804dada1534080181e48baae60fb972ef332",
+    "sizeBytes": 11380
+  }
+}

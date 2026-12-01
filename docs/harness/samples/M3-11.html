@@ -1,0 +1,18 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+      <title>Experiment memo</title><style>body{font:16px system-ui;margin:2rem;max-width:72ch;color:#142d29}
+      td,th{padding:.35rem .7rem;text-align:left;border-bottom:1px solid #cde0d9}figure{margin:2rem 0}
+      svg{max-width:100%;background:#f3faf7}li{margin-block:.5rem}</style>
+      <h1>Experiment memo</h1><p>Định trước các điều kiện rồi tải bản HTML.</p>
+      <ol><li><strong>Giả thuyết</strong> H0: conversion theo user bằng nhau giữa hai nhánh
+        <p>Định trước đại lượng so sánh.</p></li><li><strong>Đơn vị ngẫu nhiên hóa và phân tích</strong> User ổn định trong một nhánh
+        <p>Gộp theo user khi randomize theo user.</p></li><li><strong>Metric chính</strong> User có đơn / user được gán nhánh
+        <p>Mẫu số gắn với đơn vị ngẫu nhiên hóa.</p></li><li><strong>Guardrail</strong> Tỷ lệ hoàn tiền theo nhóm
+        <p>Hoàn tiền phản ánh chất lượng chuyển đổi.</p></li><li><strong>Mức hiệu ứng tối thiểu</strong> 2 điểm %
+        <p>MDE là ngưỡng quan trọng đã thống nhất trước, dùng cho tính cỡ mẫu.</p></li><li><strong>Thời lượng đã định trước</strong> 14 ngày theo lịch thiết kế
+        <p>Bao phủ chu kỳ theo thiết kế và cỡ mẫu dự kiến.</p></li><li><strong>Quy tắc dừng</strong> Phân tích ở mốc đã định và kiểm guardrail
+        <p>Chỉ xem sớm để quyết định nếu đã thiết kế sequential test.</p></li></ol><figure><figcaption>Conversion theo nhóm · Nhóm / %</figcaption>
+    <svg viewBox="0 0 360 160" width="360" role="img" aria-label="Conversion theo nhóm"><rect x="31" y="44.68421052631578" width="146"
+      height="96.31578947368422" fill="#0f766e"/><rect x="181" y="19" width="146"
+      height="122" fill="#0f766e"/></svg>
+    <table><tbody><tr><th scope="row">Kiểm soát</th><td>6</td></tr><tr><th scope="row">Thử nghiệm</th><td>7,6</td></tr></tbody></table></figure><table><thead><tr><th>Chỉ số</th><th>Giá trị</th></tr></thead>
+      <tbody><tr><td>Conversion nhóm kiểm soát</td><td>0,06</td></tr><tr><td>Conversion nhóm thử nghiệm</td><td>0,076</td></tr><tr><td>Chênh lệch (điểm %)</td><td>1,6</td></tr><tr><td>Lift tương đối (%)</td><td>26,6667</td></tr><tr><td>p hai phía (z gộp)</td><td>0,0444</td></tr><tr><td>CI Newcombe 95% · dưới (điểm %)</td><td>0,0374</td></tr><tr><td>CI Newcombe 95% · trên (điểm %)</td><td>3,171</td></tr></tbody></table></html>

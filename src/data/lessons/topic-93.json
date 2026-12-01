@@ -1,0 +1,1242 @@
+{
+  "lesson": {
+    "schemaVersion": 1,
+    "id": "topic.93",
+    "topicId": 93,
+    "scope": "topic",
+    "status": "review",
+    "revision": 1,
+    "title": "Project Design",
+    "objectives": [
+      {
+        "id": "capstone.concept",
+        "text": "Phân biệt bước xây đường dữ liệu, baseline và khả năng phục vụ."
+      },
+      {
+        "id": "capstone.tool",
+        "text": "Chọn artifact, test, README và monitoring cần cho một capstone."
+      },
+      {
+        "id": "capstone.bug",
+        "text": "Nhận diện capstone phụ thuộc notebook và thiếu điểm đưa vào vận hành."
+      },
+      {
+        "id": "capstone.practice",
+        "text": "Lắp một đề cương từ raw data tới monitoring mock."
+      }
+    ],
+    "sourceRefs": [
+      {
+        "section": "objective",
+        "itemIndex": 0
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 0
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 1
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 2
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 3
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 4
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 5
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 6
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 7
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 8
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 0
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 0
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 0
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 1
+      },
+      {
+        "section": "doneCriteria",
+        "itemIndex": 0
+      }
+    ],
+    "sources": [
+      "capstone.source1"
+    ],
+    "game": {
+      "type": "DECISION_SCENARIO",
+      "scenarioRef": "capstone.scope.0",
+      "objectiveMetricIds": [
+        "evidence"
+      ],
+      "allowMultipleSolutions": true
+    },
+    "challenges": [
+      {
+        "id": "capstone.concept",
+        "pillar": "essence",
+        "required": true,
+        "prompt": "Nối bài toán với bằng chứng vận hành",
+        "variantSetId": "capstone.concept.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "capstone.concept.fixtures"
+        },
+        "hints": [
+          "Đọc tình huống.",
+          "Xác định điều cần kiểm.",
+          "Đối chiếu với ví dụ trong Khám phá."
+        ]
+      },
+      {
+        "id": "capstone.tool",
+        "pillar": "tooling",
+        "required": true,
+        "prompt": "Dùng checklist và tài liệu dự án",
+        "variantSetId": "capstone.tool.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "capstone.tool.fixtures"
+        },
+        "hints": [
+          "Đọc tình huống.",
+          "Xác định điều cần kiểm.",
+          "Đối chiếu với ví dụ trong Khám phá."
+        ]
+      },
+      {
+        "id": "capstone.bug",
+        "pillar": "pitfall",
+        "required": true,
+        "prompt": "Cắt phạm vi mà giữ luồng end-to-end",
+        "variantSetId": "capstone.bug.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "capstone.bug.fixtures"
+        },
+        "hints": [
+          "Đọc tình huống.",
+          "Xác định điều cần kiểm.",
+          "Đối chiếu với ví dụ trong Khám phá."
+        ]
+      },
+      {
+        "id": "capstone.practice",
+        "pillar": "practice",
+        "required": true,
+        "prompt": "Thiết kế capstone và chạy bản local",
+        "variantSetId": "capstone.practice.variants",
+        "validator": {
+          "id": "engine.artifact",
+          "version": 1,
+          "fixtureRef": "capstone.practice.fixtures"
+        },
+        "hints": [
+          "Chốt một hành động nhỏ.",
+          "Gắn bằng chứng vào mỗi bước.",
+          "Đọc lệnh và kết quả dự kiến ở dự án local."
+        ]
+      }
+    ],
+    "coverage": [
+      {
+        "section": "objective",
+        "itemIndex": 0,
+        "competencyId": "capstone.practice",
+        "challengeIds": [
+          "capstone.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 0,
+        "competencyId": "capstone.concept",
+        "challengeIds": [
+          "capstone.concept",
+          "capstone.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 1,
+        "competencyId": "capstone.practice",
+        "challengeIds": [
+          "capstone.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 2,
+        "competencyId": "capstone.concept",
+        "challengeIds": [
+          "capstone.concept",
+          "capstone.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 3,
+        "competencyId": "capstone.practice",
+        "challengeIds": [
+          "capstone.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 4,
+        "competencyId": "capstone.concept",
+        "challengeIds": [
+          "capstone.concept",
+          "capstone.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 5,
+        "competencyId": "capstone.practice",
+        "challengeIds": [
+          "capstone.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 6,
+        "competencyId": "capstone.tool",
+        "challengeIds": [
+          "capstone.tool",
+          "capstone.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 7,
+        "competencyId": "capstone.tool",
+        "challengeIds": [
+          "capstone.tool",
+          "capstone.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 8,
+        "competencyId": "capstone.tool",
+        "challengeIds": [
+          "capstone.tool",
+          "capstone.practice"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 0,
+        "competencyId": "capstone.tool",
+        "challengeIds": [
+          "capstone.tool",
+          "capstone.practice"
+        ]
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 0,
+        "competencyId": "capstone.practice",
+        "challengeIds": [
+          "capstone.practice"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 0,
+        "competencyId": "capstone.bug",
+        "challengeIds": [
+          "capstone.bug",
+          "capstone.practice"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 1,
+        "competencyId": "capstone.bug",
+        "challengeIds": [
+          "capstone.bug",
+          "capstone.practice"
+        ]
+      },
+      {
+        "section": "doneCriteria",
+        "itemIndex": 0,
+        "competencyId": "capstone.practice",
+        "challengeIds": [
+          "capstone.practice"
+        ]
+      }
+    ],
+    "passPolicy": {
+      "requiredPillars": [
+        "essence",
+        "tooling",
+        "pitfall",
+        "practice"
+      ]
+    }
+  },
+  "labs": [
+    {
+      "kind": "decision",
+      "id": "capstone.scope.0",
+      "title": "Thiết kế capstone chạy được",
+      "description": "Chốt một luồng end-to-end cho queue triage. Dự án Python đi kèm nằm trong labs/local/queue-capstone.",
+      "stages": [
+        {
+          "id": "scope",
+          "label": "Quyết định, grain và mốc",
+          "options": [
+            {
+              "id": "a",
+              "label": "Một yêu cầu tại lúc nhận. Dự đoán để chọn yêu cầu đọc sớm.",
+              "note": "Một phạm vi nhỏ kiểm được từ đầu đến cuối."
+            },
+            {
+              "id": "b",
+              "label": "Tối ưu mọi quy trình chưa chọn decision",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "pipeline",
+          "label": "Raw data và feature",
+          "options": [
+            {
+              "id": "a",
+              "label": "Fit trực tiếp từ file kết quả cuối kỳ",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "b",
+              "label": "Kiểm schema và tạo feature chỉ từ lúc tiếp nhận",
+              "note": "Dùng feature đúng thời gian và cùng logic lúc phục vụ."
+            }
+          ]
+        },
+        {
+          "id": "comparison",
+          "label": "Baseline và đánh giá",
+          "options": [
+            {
+              "id": "a",
+              "label": "So dummy, heuristic và ứng viên. Giữ kỳ cuối. Rà FP/FN theo kênh.",
+              "note": "Held-out error và lát dữ liệu hỗ trợ decision."
+            },
+            {
+              "id": "b",
+              "label": "Chỉ chụp accuracy train",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "model",
+          "label": "Diễn giải đầu ra",
+          "options": [
+            {
+              "id": "a",
+              "label": "Score cao đồng nghĩa chắc chắn có lỗi",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "b",
+              "label": "Báo giới hạn của score, chọn ngưỡng trên train và so chi phí FP/FN",
+              "note": "Prediction hỗ trợ ưu tiên, còn đầu ra cần kiểm theo ngữ cảnh."
+            }
+          ]
+        },
+        {
+          "id": "api",
+          "label": "API và monitoring",
+          "options": [
+            {
+              "id": "a",
+              "label": "Xác thực payload, kiểm predict. Đếm lỗi request và kiểm drift feature trong mock.",
+              "note": "Hợp đồng request và tín hiệu theo dõi là bước vận hành."
+            },
+            {
+              "id": "b",
+              "label": "Chỉ có notebook dự đoán hàng đầu",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "evidence",
+          "label": "Kết quả chạy lại",
+          "options": [
+            {
+              "id": "a",
+              "label": "Gửi ảnh điểm đã làm tròn",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "b",
+              "label": "Ghi config, snapshot, test, lệnh chạy, metrics và giới hạn trong README",
+              "note": "Người khác cần tái lập và kiểm output."
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "kind": "table",
+        "columns": [
+          "Bước",
+          "Bằng chứng"
+        ],
+        "rows": [
+          [
+            "Nhập",
+            "CSV nguồn và schema"
+          ],
+          [
+            "Train",
+            "Artifact có metadata"
+          ],
+          [
+            "Đánh giá",
+            "FP/FN theo kênh"
+          ],
+          [
+            "Predict",
+            "POST hợp lệ và mẫu sai"
+          ],
+          [
+            "Monitor",
+            "Thống kê input và lỗi"
+          ]
+        ]
+      },
+      "exportTitle": "Đề cương capstone end-to-end"
+    },
+    {
+      "kind": "decision",
+      "id": "capstone.scope.1",
+      "title": "Thiết kế capstone chạy được",
+      "description": "Chốt một luồng end-to-end cho rà soát trễ đơn. Đây là thiết kế biến thể để đối chiếu.",
+      "stages": [
+        {
+          "id": "scope",
+          "label": "Quyết định, grain và mốc",
+          "options": [
+            {
+              "id": "a",
+              "label": "Một yêu cầu tại lúc nhận. Dự đoán để chọn yêu cầu đọc sớm.",
+              "note": "Một phạm vi nhỏ kiểm được từ đầu đến cuối."
+            },
+            {
+              "id": "b",
+              "label": "Tối ưu mọi quy trình chưa chọn decision",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "pipeline",
+          "label": "Raw data và feature",
+          "options": [
+            {
+              "id": "a",
+              "label": "Fit trực tiếp từ file kết quả cuối kỳ",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "b",
+              "label": "Kiểm schema và tạo feature chỉ từ lúc tiếp nhận",
+              "note": "Dùng feature đúng thời gian và cùng logic lúc phục vụ."
+            }
+          ]
+        },
+        {
+          "id": "comparison",
+          "label": "Baseline và đánh giá",
+          "options": [
+            {
+              "id": "a",
+              "label": "So dummy, heuristic và ứng viên. Giữ kỳ cuối. Rà FP/FN theo kênh.",
+              "note": "Held-out error và lát dữ liệu hỗ trợ decision."
+            },
+            {
+              "id": "b",
+              "label": "Chỉ chụp accuracy train",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "model",
+          "label": "Diễn giải đầu ra",
+          "options": [
+            {
+              "id": "a",
+              "label": "Score cao đồng nghĩa chắc chắn có lỗi",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "b",
+              "label": "Báo giới hạn của score, chọn ngưỡng trên train và so chi phí FP/FN",
+              "note": "Prediction hỗ trợ ưu tiên, còn đầu ra cần kiểm theo ngữ cảnh."
+            }
+          ]
+        },
+        {
+          "id": "api",
+          "label": "API và monitoring",
+          "options": [
+            {
+              "id": "a",
+              "label": "Xác thực payload, kiểm predict. Đếm lỗi request và kiểm drift feature trong mock.",
+              "note": "Hợp đồng request và tín hiệu theo dõi là bước vận hành."
+            },
+            {
+              "id": "b",
+              "label": "Chỉ có notebook dự đoán hàng đầu",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "evidence",
+          "label": "Kết quả chạy lại",
+          "options": [
+            {
+              "id": "a",
+              "label": "Gửi ảnh điểm đã làm tròn",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "b",
+              "label": "Ghi config, snapshot, test, lệnh chạy, metrics và giới hạn trong README",
+              "note": "Người khác cần tái lập và kiểm output."
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "kind": "table",
+        "columns": [
+          "Bước",
+          "Bằng chứng"
+        ],
+        "rows": [
+          [
+            "Nhập",
+            "CSV nguồn và schema"
+          ],
+          [
+            "Train",
+            "Artifact có metadata"
+          ],
+          [
+            "Đánh giá",
+            "FP/FN theo kênh"
+          ],
+          [
+            "Predict",
+            "POST hợp lệ và mẫu sai"
+          ],
+          [
+            "Monitor",
+            "Thống kê input và lỗi"
+          ]
+        ]
+      },
+      "exportTitle": "Đề cương capstone end-to-end"
+    }
+  ],
+  "guide": {
+    "intro": "Thiết kế portfolio thành một luồng có quyết định, dữ liệu, model, kiểm thử, API và theo dõi. Dự án companion chạy hoàn toàn trên máy.",
+    "next": "Xuất đề cương, rồi chạy các bước train, test, predict và monitor trong gói local.",
+    "methods": [
+      {
+        "label": "Chọn một quyết định hẹp",
+        "description": "Ghi người dùng, hành động, grain và mốc dự đoán. Chọn một nguồn dễ tái lập. Kiểm schema, làm EDA, chia thời gian và dùng baseline trước ứng viên."
+      },
+      {
+        "label": "Đánh giá và diễn giải",
+        "description": "Báo chênh chi phí với đường chuẩn, lỗi theo nhóm và ví dụ có thể kiểm. Giữ tái lập qua snapshot, config, phiên bản code, test và artifact có metadata."
+      },
+      {
+        "label": "Chứng minh vận hành tối thiểu",
+        "description": "API xác thực raw input và gọi chung feature. Mock monitoring ghi số request sai và thay đổi đầu vào. README cho cách chạy, giá trị đem lại, dữ liệu, kết quả và giới hạn."
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "capstone.source1",
+      "publisher": "scikit-learn",
+      "title": "Metrics and scoring",
+      "url": "https://scikit-learn.org/stable/modules/model_evaluation.html",
+      "purpose": "Đối chiếu confusion matrix và độ đo hồi quy.",
+      "versionScope": "Tài liệu tham chiếu",
+      "retrievedOn": "2026-11-26",
+      "topicIds": [
+        93
+      ],
+      "licenseStatus": "reference_link_only_no_copied_assets",
+      "attribution": "scikit-learn",
+      "notes": "Đọc sâu tùy chọn."
+    }
+  ],
+  "variantSets": [
+    {
+      "id": "capstone.concept.variants",
+      "fixtureRef": "capstone.concept.fixtures",
+      "variants": [
+        {
+          "id": "capstone.concept.a",
+          "context": "Kênh chat cần ưu tiên ticket lúc mở.",
+          "solution": "Xác định mốc và dữ liệu khả dụng. So cách hiện tại. Chọn output phục vụ hành động.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "grain",
+              "label": "Xác định một dòng",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Một yêu cầu ở lúc tiếp nhận"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Gộp yêu cầu theo trạng thái cuối ngày"
+                }
+              ],
+              "feedback": "Phải khớp đơn vị hành động."
+            },
+            {
+              "kind": "choice",
+              "id": "goal",
+              "label": "Bằng chứng giá trị",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Accuracy train duy nhất"
+                },
+                {
+                  "id": "correct",
+                  "label": "Kết quả trên kỳ giữ riêng so dummy và quy tắc hiện có"
+                }
+              ],
+              "feedback": "Model cần thắng cách hiện tại theo phép đo liên quan."
+            }
+          ]
+        },
+        {
+          "id": "capstone.concept.b",
+          "context": "Đội giao hàng cần đọc cảnh báo lúc tạo đơn.",
+          "solution": "Xác định mốc và dữ liệu khả dụng. So cách hiện tại. Chọn output phục vụ hành động.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "grain",
+              "label": "Xác định một dòng",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Gộp yêu cầu theo trạng thái cuối ngày"
+                },
+                {
+                  "id": "correct",
+                  "label": "Một yêu cầu ở lúc tiếp nhận"
+                }
+              ],
+              "feedback": "Phải khớp đơn vị hành động."
+            },
+            {
+              "kind": "choice",
+              "id": "goal",
+              "label": "Bằng chứng giá trị",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Kết quả trên kỳ giữ riêng so dummy và quy tắc hiện có"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Accuracy train duy nhất"
+                }
+              ],
+              "feedback": "Model cần thắng cách hiện tại theo phép đo liên quan."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "capstone.tool.variants",
+      "fixtureRef": "capstone.tool.fixtures",
+      "variants": [
+        {
+          "id": "capstone.tool.a",
+          "context": "Reviewer muốn tái lập thử nghiệm.",
+          "solution": "Lưu version, config, dữ liệu và test. API kiểm hợp đồng. Mock theo dõi chất lượng đầu vào.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "reproduce",
+              "label": "Thông tin kèm artifact",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Config, file nguồn/checksum, lệnh chạy và metric"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Chỉ file ảnh plot"
+                }
+              ],
+              "feedback": "Cần đủ đầu vào và bước tái chạy."
+            },
+            {
+              "kind": "choice",
+              "id": "monitor",
+              "label": "Tín hiệu chỉ dùng được khi chưa có nhãn",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "F1 thật realtime khi nhãn tới muộn"
+                },
+                {
+                  "id": "correct",
+                  "label": "Số request sai schema và drift feature"
+                }
+              ],
+              "feedback": "Nhãn đến sau nên monitor input trước."
+            }
+          ]
+        },
+        {
+          "id": "capstone.tool.b",
+          "context": "Người dùng gọi API với trường thiếu.",
+          "solution": "Lưu version, config, dữ liệu và test. API kiểm hợp đồng. Mock theo dõi chất lượng đầu vào.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "reproduce",
+              "label": "Thông tin kèm artifact",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Chỉ file ảnh plot"
+                },
+                {
+                  "id": "correct",
+                  "label": "Config, file nguồn/checksum, lệnh chạy và metric"
+                }
+              ],
+              "feedback": "Cần đủ đầu vào và bước tái chạy."
+            },
+            {
+              "kind": "choice",
+              "id": "monitor",
+              "label": "Tín hiệu chỉ dùng được khi chưa có nhãn",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Số request sai schema và drift feature"
+                },
+                {
+                  "id": "wrong",
+                  "label": "F1 thật realtime khi nhãn tới muộn"
+                }
+              ],
+              "feedback": "Nhãn đến sau nên monitor input trước."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "capstone.bug.variants",
+      "fixtureRef": "capstone.bug.fixtures",
+      "variants": [
+        {
+          "id": "capstone.bug.a",
+          "context": "Portfolio có notebook và accuracy thấp/cao chưa rõ nghĩa.",
+          "solution": "Giữ một use case đủ dữ liệu, baseline, đánh giá và API local có kiểm. Ghi giới hạn thay vì mở scope.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "scope",
+              "label": "Khi thời hạn còn ít",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Một luồng đầy đủ với fixture nhỏ"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Mọi tính năng dang dở để trông rộng"
+                }
+              ],
+              "feedback": "Dự án chứng minh chạy được giúp review."
+            },
+            {
+              "kind": "choice",
+              "id": "release",
+              "label": "Bước dễ thiếu sau notebook",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Thêm biểu đồ accuracy nữa"
+                },
+                {
+                  "id": "correct",
+                  "label": "Entry point, kiểm input, test và output có thể tái chạy"
+                }
+              ],
+              "feedback": "Cần chứng minh đầu ra dùng được."
+            }
+          ]
+        },
+        {
+          "id": "capstone.bug.b",
+          "context": "Dự án muốn làm dashboard đa vùng, streaming và deep learning cùng lúc.",
+          "solution": "Giữ một use case đủ dữ liệu, baseline, đánh giá và API local có kiểm. Ghi giới hạn thay vì mở scope.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "scope",
+              "label": "Khi thời hạn còn ít",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Mọi tính năng dang dở để trông rộng"
+                },
+                {
+                  "id": "correct",
+                  "label": "Một luồng đầy đủ với fixture nhỏ"
+                }
+              ],
+              "feedback": "Dự án chứng minh chạy được giúp review."
+            },
+            {
+              "kind": "choice",
+              "id": "release",
+              "label": "Bước dễ thiếu sau notebook",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Entry point, kiểm input, test và output có thể tái chạy"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Thêm biểu đồ accuracy nữa"
+                }
+              ],
+              "feedback": "Cần chứng minh đầu ra dùng được."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "capstone.practice.variants",
+      "fixtureRef": "capstone.practice.fixtures",
+      "variants": [
+        {
+          "id": "capstone.practice.a",
+          "context": "Thiết kế pipeline hỗ trợ ticket.",
+          "solution": "Đề cương bao gồm data, model, đánh giá, API, monitoring và cách tái lập. Gói local minh họa đường đi này.",
+          "fields": [],
+          "exercise": {
+            "kind": "decision",
+            "lab": {
+              "kind": "decision",
+              "id": "capstone.scope.0",
+              "title": "Thiết kế capstone chạy được",
+              "description": "Chốt một luồng end-to-end cho queue triage. Dự án Python đi kèm nằm trong labs/local/queue-capstone.",
+              "stages": [
+                {
+                  "id": "scope",
+                  "label": "Quyết định, grain và mốc",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "Một yêu cầu tại lúc nhận. Dự đoán để chọn yêu cầu đọc sớm.",
+                      "note": "Một phạm vi nhỏ kiểm được từ đầu đến cuối."
+                    },
+                    {
+                      "id": "b",
+                      "label": "Tối ưu mọi quy trình chưa chọn decision",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    }
+                  ]
+                },
+                {
+                  "id": "pipeline",
+                  "label": "Raw data và feature",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "Fit trực tiếp từ file kết quả cuối kỳ",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    },
+                    {
+                      "id": "b",
+                      "label": "Kiểm schema và tạo feature chỉ từ lúc tiếp nhận",
+                      "note": "Dùng feature đúng thời gian và cùng logic lúc phục vụ."
+                    }
+                  ]
+                },
+                {
+                  "id": "comparison",
+                  "label": "Baseline và đánh giá",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "So dummy, heuristic và ứng viên. Giữ kỳ cuối. Rà FP/FN theo kênh.",
+                      "note": "Held-out error và lát dữ liệu hỗ trợ decision."
+                    },
+                    {
+                      "id": "b",
+                      "label": "Chỉ chụp accuracy train",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    }
+                  ]
+                },
+                {
+                  "id": "model",
+                  "label": "Diễn giải đầu ra",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "Score cao đồng nghĩa chắc chắn có lỗi",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    },
+                    {
+                      "id": "b",
+                      "label": "Báo giới hạn của score, chọn ngưỡng trên train và so chi phí FP/FN",
+                      "note": "Prediction hỗ trợ ưu tiên, còn đầu ra cần kiểm theo ngữ cảnh."
+                    }
+                  ]
+                },
+                {
+                  "id": "api",
+                  "label": "API và monitoring",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "Xác thực payload, kiểm predict. Đếm lỗi request và kiểm drift feature trong mock.",
+                      "note": "Hợp đồng request và tín hiệu theo dõi là bước vận hành."
+                    },
+                    {
+                      "id": "b",
+                      "label": "Chỉ có notebook dự đoán hàng đầu",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    }
+                  ]
+                },
+                {
+                  "id": "evidence",
+                  "label": "Kết quả chạy lại",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "Gửi ảnh điểm đã làm tròn",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    },
+                    {
+                      "id": "b",
+                      "label": "Ghi config, snapshot, test, lệnh chạy, metrics và giới hạn trong README",
+                      "note": "Người khác cần tái lập và kiểm output."
+                    }
+                  ]
+                }
+              ],
+              "analysis": {
+                "kind": "table",
+                "columns": [
+                  "Bước",
+                  "Bằng chứng"
+                ],
+                "rows": [
+                  [
+                    "Nhập",
+                    "CSV nguồn và schema"
+                  ],
+                  [
+                    "Train",
+                    "Artifact có metadata"
+                  ],
+                  [
+                    "Đánh giá",
+                    "FP/FN theo kênh"
+                  ],
+                  [
+                    "Predict",
+                    "POST hợp lệ và mẫu sai"
+                  ],
+                  [
+                    "Monitor",
+                    "Thống kê input và lỗi"
+                  ]
+                ]
+              },
+              "exportTitle": "Đề cương capstone end-to-end"
+            },
+            "accepted": {
+              "scope": [
+                "a"
+              ],
+              "pipeline": [
+                "b"
+              ],
+              "comparison": [
+                "a"
+              ],
+              "model": [
+                "b"
+              ],
+              "api": [
+                "a"
+              ],
+              "evidence": [
+                "b"
+              ]
+            },
+            "solution": {
+              "kind": "decision",
+              "choices": {
+                "scope": "a",
+                "pipeline": "b",
+                "comparison": "a",
+                "model": "b",
+                "api": "a",
+                "evidence": "b"
+              }
+            },
+            "feedback": "So sánh từng lựa chọn với câu hỏi, bảng số liệu và điều kiện của tình huống."
+          }
+        },
+        {
+          "id": "capstone.practice.b",
+          "context": "Thiết kế phiên bản áp dụng ở hàng đợi đơn.",
+          "solution": "Đề cương bao gồm data, model, đánh giá, API, monitoring và cách tái lập. Gói local minh họa đường đi này.",
+          "fields": [],
+          "exercise": {
+            "kind": "decision",
+            "lab": {
+              "kind": "decision",
+              "id": "capstone.scope.1",
+              "title": "Thiết kế capstone chạy được",
+              "description": "Chốt một luồng end-to-end cho rà soát trễ đơn. Đây là thiết kế biến thể để đối chiếu.",
+              "stages": [
+                {
+                  "id": "scope",
+                  "label": "Quyết định, grain và mốc",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "Một yêu cầu tại lúc nhận. Dự đoán để chọn yêu cầu đọc sớm.",
+                      "note": "Một phạm vi nhỏ kiểm được từ đầu đến cuối."
+                    },
+                    {
+                      "id": "b",
+                      "label": "Tối ưu mọi quy trình chưa chọn decision",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    }
+                  ]
+                },
+                {
+                  "id": "pipeline",
+                  "label": "Raw data và feature",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "Fit trực tiếp từ file kết quả cuối kỳ",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    },
+                    {
+                      "id": "b",
+                      "label": "Kiểm schema và tạo feature chỉ từ lúc tiếp nhận",
+                      "note": "Dùng feature đúng thời gian và cùng logic lúc phục vụ."
+                    }
+                  ]
+                },
+                {
+                  "id": "comparison",
+                  "label": "Baseline và đánh giá",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "So dummy, heuristic và ứng viên. Giữ kỳ cuối. Rà FP/FN theo kênh.",
+                      "note": "Held-out error và lát dữ liệu hỗ trợ decision."
+                    },
+                    {
+                      "id": "b",
+                      "label": "Chỉ chụp accuracy train",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    }
+                  ]
+                },
+                {
+                  "id": "model",
+                  "label": "Diễn giải đầu ra",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "Score cao đồng nghĩa chắc chắn có lỗi",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    },
+                    {
+                      "id": "b",
+                      "label": "Báo giới hạn của score, chọn ngưỡng trên train và so chi phí FP/FN",
+                      "note": "Prediction hỗ trợ ưu tiên, còn đầu ra cần kiểm theo ngữ cảnh."
+                    }
+                  ]
+                },
+                {
+                  "id": "api",
+                  "label": "API và monitoring",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "Xác thực payload, kiểm predict. Đếm lỗi request và kiểm drift feature trong mock.",
+                      "note": "Hợp đồng request và tín hiệu theo dõi là bước vận hành."
+                    },
+                    {
+                      "id": "b",
+                      "label": "Chỉ có notebook dự đoán hàng đầu",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    }
+                  ]
+                },
+                {
+                  "id": "evidence",
+                  "label": "Kết quả chạy lại",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "Gửi ảnh điểm đã làm tròn",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    },
+                    {
+                      "id": "b",
+                      "label": "Ghi config, snapshot, test, lệnh chạy, metrics và giới hạn trong README",
+                      "note": "Người khác cần tái lập và kiểm output."
+                    }
+                  ]
+                }
+              ],
+              "analysis": {
+                "kind": "table",
+                "columns": [
+                  "Bước",
+                  "Bằng chứng"
+                ],
+                "rows": [
+                  [
+                    "Nhập",
+                    "CSV nguồn và schema"
+                  ],
+                  [
+                    "Train",
+                    "Artifact có metadata"
+                  ],
+                  [
+                    "Đánh giá",
+                    "FP/FN theo kênh"
+                  ],
+                  [
+                    "Predict",
+                    "POST hợp lệ và mẫu sai"
+                  ],
+                  [
+                    "Monitor",
+                    "Thống kê input và lỗi"
+                  ]
+                ]
+              },
+              "exportTitle": "Đề cương capstone end-to-end"
+            },
+            "accepted": {
+              "scope": [
+                "a"
+              ],
+              "pipeline": [
+                "b"
+              ],
+              "comparison": [
+                "a"
+              ],
+              "model": [
+                "b"
+              ],
+              "api": [
+                "a"
+              ],
+              "evidence": [
+                "b"
+              ]
+            },
+            "solution": {
+              "kind": "decision",
+              "choices": {
+                "scope": "a",
+                "pipeline": "b",
+                "comparison": "a",
+                "model": "b",
+                "api": "a",
+                "evidence": "b"
+              }
+            },
+            "feedback": "So sánh từng lựa chọn với câu hỏi, bảng số liệu và điều kiện của tình huống."
+          }
+        }
+      ]
+    }
+  ],
+  "integrity": {
+    "sha256": "e60b83eb9dfcac4ded75b3ec67771a7f3ad0f3ec11800821d78626e7804daf34",
+    "sizeBytes": 18267
+  }
+}

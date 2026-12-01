@@ -1,0 +1,4739 @@
+[
+  {
+    "topicId": 1,
+    "lessonRevision": 1,
+    "variants": [
+      {
+        "id": "recall.1.a",
+        "title": "Đọc JSON",
+        "field": {
+          "kind": "choice",
+          "id": "answer",
+          "label": "Giá trị JSON null chuyển thành gì trong Python?",
+          "expected": "right",
+          "options": [
+            {
+              "id": "right",
+              "label": "None"
+            },
+            {
+              "id": "other",
+              "label": "0"
+            }
+          ],
+          "feedback": "None biểu diễn dữ liệu thiếu."
+        }
+      },
+      {
+        "id": "recall.1.b",
+        "title": "Tránh tác dụng phụ",
+        "field": {
+          "kind": "choice",
+          "id": "answer",
+          "label": "Module được import để chạy test. Chỗ nào chứa lệnh chạy script?",
+          "expected": "right",
+          "options": [
+            {
+              "id": "other",
+              "label": "Ở đầu module, chạy vô điều kiện"
+            },
+            {
+              "id": "right",
+              "label": "Trong guard if __name__ == \"__main__\""
+            }
+          ],
+          "feedback": "Guard tách import và chạy trực tiếp."
+        }
+      }
+    ]
+  },
+  {
+    "topicId": 2,
+    "lessonRevision": 2,
+    "variants": [
+      {
+        "id": "recall.2.a",
+        "title": "Trục của ma trận",
+        "field": {
+          "kind": "number",
+          "id": "answer",
+          "label": "Hàng là người và cột là môn. Tính trung bình từng môn dùng trục nào?",
+          "expected": 0,
+          "tolerance": 0.001,
+          "feedback": "Trục 0 gộp các hàng."
+        }
+      },
+      {
+        "id": "recall.2.b",
+        "title": "Broadcast",
+        "field": {
+          "kind": "choice",
+          "id": "answer",
+          "label": "Hai shape (3, 2) và (2,) cộng được hay không?",
+          "expected": "right",
+          "options": [
+            {
+              "id": "other",
+              "label": "Không vì số chiều khác nhau"
+            },
+            {
+              "id": "right",
+              "label": "Được, vector hai phần tử áp theo cột"
+            }
+          ],
+          "feedback": "Broadcast căn từ phải."
+        }
+      }
+    ]
+  },
+  {
+    "topicId": 3,
+    "lessonRevision": 2,
+    "variants": [
+      {
+        "id": "recall.3.a",
+        "title": "Đếm sau ghép",
+        "field": {
+          "kind": "number",
+          "id": "answer",
+          "label": "Một đơn có hai dòng dimension khớp. LEFT JOIN tạo mấy dòng từ đơn này?",
+          "expected": 2,
+          "tolerance": 0.001,
+          "feedback": "Mỗi dòng bên phải khớp tạo một dòng kết quả."
+        }
+      },
+      {
+        "id": "recall.3.b",
+        "title": "Kiểm dữ liệu thiếu",
+        "field": {
+          "kind": "choice",
+          "id": "answer",
+          "label": "Đếm dòng trong từng group, kể cả nơi doanh thu thiếu, dùng gì?",
+          "expected": "right",
+          "options": [
+            {
+              "id": "other",
+              "label": "groupby()[\"revenue\"].count()"
+            },
+            {
+              "id": "right",
+              "label": "groupby().size()"
+            }
+          ],
+          "feedback": "size đếm dòng. count bỏ giá trị thiếu."
+        }
+      }
+    ]
+  },
+  {
+    "topicId": 4,
+    "lessonRevision": 1,
+    "variants": [
+      {
+        "id": "recall.4.a",
+        "title": "Grain",
+        "field": {
+          "kind": "choice",
+          "id": "answer",
+          "label": "Một hóa đơn chứa hai mã mặt hàng. Hai dòng cùng mã hóa đơn có mặc định là trùng không?",
+          "expected": "right",
+          "options": [
+            {
+              "id": "right",
+              "label": "Chưa. Kiểm grain và mã mặt hàng."
+            },
+            {
+              "id": "other",
+              "label": "Có. Chỉ giữ một dòng."
+            }
+          ],
+          "feedback": "Cùng hóa đơn chưa đủ để xác định trùng."
+        }
+      },
+      {
+        "id": "recall.4.b",
+        "title": "Ngoại lệ",
+        "field": {
+          "kind": "choice",
+          "id": "answer",
+          "label": "Bảng có giá trị dòng cực lớn. Bước nào phù hợp trước?",
+          "expected": "right",
+          "options": [
+            {
+              "id": "other",
+              "label": "Xóa ngay toàn bộ dòng cực trị"
+            },
+            {
+              "id": "right",
+              "label": "Kiểm chứng theo phân vị và nghiệp vụ"
+            }
+          ],
+          "feedback": "Có thể là đơn hợp lệ hoặc lỗi nhập."
+        }
+      }
+    ]
+  },
+  {
+    "topicId": 5,
+    "lessonRevision": 1,
+    "variants": [
+      {
+        "id": "recall.5.a",
+        "title": "Chọn biểu đồ",
+        "field": {
+          "kind": "choice",
+          "id": "answer",
+          "label": "Cần xem quan hệ giữa đơn giá và số lượng từng dòng. Dùng biểu đồ nào?",
+          "expected": "right",
+          "options": [
+            {
+              "id": "right",
+              "label": "Scatterplot"
+            },
+            {
+              "id": "other",
+              "label": "Pie chart"
+            }
+          ],
+          "feedback": "Scatter giữ từng cặp quan sát trên hai trục."
+        }
+      },
+      {
+        "id": "recall.5.b",
+        "title": "Chống phóng đại",
+        "field": {
+          "kind": "number",
+          "id": "answer",
+          "label": "Biểu đồ thanh so sánh 40 và 42. Baseline nên bắt đầu ở đâu?",
+          "expected": 0,
+          "tolerance": 0.001,
+          "feedback": "Độ dài thanh cần xuất phát từ cùng mốc 0."
+        }
+      }
+    ]
+  },
+  {
+    "topicId": 6,
+    "lessonRevision": 1,
+    "variants": [
+      {
+        "id": "recall.6.a",
+        "title": "Phân biệt lọc",
+        "field": {
+          "kind": "choice",
+          "id": "answer",
+          "label": "Lọc nhóm sau tổng hợp theo SUM dùng mệnh đề nào?",
+          "expected": "right",
+          "options": [
+            {
+              "id": "right",
+              "label": "HAVING"
+            },
+            {
+              "id": "other",
+              "label": "WHERE"
+            }
+          ],
+          "feedback": "WHERE lọc hàng trước phép nhóm."
+        }
+      },
+      {
+        "id": "recall.6.b",
+        "title": "Tháng liền kề",
+        "field": {
+          "kind": "choice",
+          "id": "answer",
+          "label": "LAG trả doanh thu kỳ quan sát trước. Kiểm gì trước khi tính MoM?",
+          "expected": "right",
+          "options": [
+            {
+              "id": "other",
+              "label": "Chia luôn cho mọi giá trị trả từ LAG"
+            },
+            {
+              "id": "right",
+              "label": "Kiểm kỳ đó là tháng liền trước và mẫu số khác 0"
+            }
+          ],
+          "feedback": "Có thể thiếu tháng hoặc mẫu số bằng 0."
+        }
+      }
+    ]
+  },
+  {
+    "topicId": 7,
+    "lessonRevision": 2,
+    "variants": [
+      {
+        "id": "recall.7.a",
+        "title": "Chọn chỉ số đại diện",
+        "field": {
+          "kind": "choice",
+          "id": "answer",
+          "label": "Dãy thời gian có một lượt cực dài. Chỉ số nào bền vững hơn?",
+          "expected": "right",
+          "options": [
+            {
+              "id": "right",
+              "label": "Median"
+            },
+            {
+              "id": "other",
+              "label": "Mean"
+            }
+          ],
+          "feedback": "Median dựa theo thứ tự và ít bị kéo bởi điểm lớn."
+        }
+      },
+      {
+        "id": "recall.7.b",
+        "title": "Độ phân tán",
+        "field": {
+          "kind": "number",
+          "id": "answer",
+          "label": "Q1 bằng 4 và Q3 bằng 11. IQR bằng bao nhiêu?",
+          "expected": 7,
+          "tolerance": 0.001,
+          "feedback": "Lấy Q3 trừ Q1."
+        }
+      }
+    ]
+  },
+  {
+    "topicId": 8,
+    "lessonRevision": 1,
+    "variants": [
+      {
+        "id": "recall.8.a",
+        "title": "Bayes",
+        "field": {
+          "kind": "number",
+          "id": "answer",
+          "label": "Có 24 ca dương đúng và 56 ca dương sai. P(bệnh | dương) dạng thập phân bằng bao nhiêu?",
+          "expected": 0.3,
+          "tolerance": 0.001,
+          "feedback": "Chia 24 cho 24 + 56."
+        }
+      },
+      {
+        "id": "recall.8.b",
+        "title": "Độc lập",
+        "field": {
+          "kind": "choice",
+          "id": "answer",
+          "label": "Hai biến cố đều có xác suất dương và loại trừ nhau. Chúng có độc lập không?",
+          "expected": "right",
+          "options": [
+            {
+              "id": "other",
+              "label": "Có"
+            },
+            {
+              "id": "right",
+              "label": "Không"
+            }
+          ],
+          "feedback": "Giao bằng 0 nhưng tích xác suất dương."
+        }
+      }
+    ]
+  },
+  {
+    "topicId": 9,
+    "lessonRevision": 1,
+    "variants": [
+      {
+        "id": "recall.9.a",
+        "title": "Đọc p-value",
+        "field": {
+          "kind": "choice",
+          "id": "answer",
+          "label": "p = 0,04 có nghĩa xác suất H0 đúng là 4% không?",
+          "expected": "right",
+          "options": [
+            {
+              "id": "right",
+              "label": "Không, p được tính với điều kiện theo H0"
+            },
+            {
+              "id": "other",
+              "label": "Có, p là xác suất H0"
+            }
+          ],
+          "feedback": "p đo độ cực đoan của kết quả theo H0 và giả định."
+        }
+      },
+      {
+        "id": "recall.9.b",
+        "title": "Giả định",
+        "field": {
+          "kind": "choice",
+          "id": "answer",
+          "label": "Dữ liệu trước/sau trên cùng người cần thiết kế kiểm định nào?",
+          "expected": "right",
+          "options": [
+            {
+              "id": "other",
+              "label": "Hai mẫu độc lập"
+            },
+            {
+              "id": "right",
+              "label": "Ghép cặp"
+            }
+          ],
+          "feedback": "Các lần đo của cùng người có liên quan."
+        }
+      }
+    ]
+  },
+  {
+    "topicId": 10,
+    "lessonRevision": 1,
+    "variants": [
+      {
+        "id": "recall.10.a",
+        "title": "Quan hệ phi tuyến",
+        "field": {
+          "kind": "choice",
+          "id": "answer",
+          "label": "Đồ thị parabolic đối xứng có Pearson bằng 0. Kết luận gì phù hợp?",
+          "expected": "right",
+          "options": [
+            {
+              "id": "right",
+              "label": "Có thể có quan hệ phi tuyến"
+            },
+            {
+              "id": "other",
+              "label": "Chắc chắn không có liên hệ"
+            }
+          ],
+          "feedback": "Hai phía đối xứng triệt tiêu covariance."
+        }
+      },
+      {
+        "id": "recall.10.b",
+        "title": "Chọn hệ số",
+        "field": {
+          "kind": "choice",
+          "id": "answer",
+          "label": "Muốn đo tính đơn điệu theo thứ hạng. Chọn gì?",
+          "expected": "right",
+          "options": [
+            {
+              "id": "other",
+              "label": "Pearson bắt buộc"
+            },
+            {
+              "id": "right",
+              "label": "Spearman"
+            }
+          ],
+          "feedback": "Spearman tính tương quan của hạng."
+        }
+      }
+    ]
+  },
+  {
+    "topicId": 11,
+    "lessonRevision": 1,
+    "variants": [
+      {
+        "id": "recall.11.a",
+        "title": "Lift",
+        "field": {
+          "kind": "number",
+          "id": "answer",
+          "label": "Control 5%, treatment 6%. Lift tương đối tính theo % là bao nhiêu?",
+          "expected": 20,
+          "tolerance": 0.001,
+          "feedback": "(0,06 − 0,05)/0,05 = 0,2."
+        }
+      },
+      {
+        "id": "recall.11.b",
+        "title": "Mốc dừng",
+        "field": {
+          "kind": "choice",
+          "id": "answer",
+          "label": "Fixed-horizon test đã định 14 ngày. Ngày 4 có p < 0,05. Nên làm gì?",
+          "expected": "right",
+          "options": [
+            {
+              "id": "other",
+              "label": "Dừng ngay vì p qua ngưỡng"
+            },
+            {
+              "id": "right",
+              "label": "Giữ mốc đã định và theo dõi guardrail"
+            }
+          ],
+          "feedback": "Dừng tùy ý làm thay đổi tỷ lệ dương giả."
+        }
+      }
+    ]
+  },
+  {
+    "topicId": 12,
+    "lessonRevision": 1,
+    "variants": [
+      {
+        "id": "recall.12.a",
+        "title": "Thời điểm",
+        "field": {
+          "kind": "choice",
+          "id": "answer",
+          "label": "Feature chứa dữ liệu sinh sau lúc dự đoán có dùng được không?",
+          "expected": "correct",
+          "options": [
+            {
+              "id": "correct",
+              "label": "Không"
+            },
+            {
+              "id": "wrong",
+              "label": "Có nếu validation cao"
+            }
+          ],
+          "feedback": "Feature phải sẵn sàng trước quyết định."
+        }
+      },
+      {
+        "id": "recall.12.b",
+        "title": "Scaler",
+        "field": {
+          "kind": "choice",
+          "id": "answer",
+          "label": "Scaler học tham số ở đâu?",
+          "expected": "correct",
+          "options": [
+            {
+              "id": "wrong",
+              "label": "Cả dataset"
+            },
+            {
+              "id": "correct",
+              "label": "Train của từng fold"
+            }
+          ],
+          "feedback": "Tách fold để tránh leakage."
+        }
+      }
+    ]
+  },
+  {
+    "topicId": 13,
+    "lessonRevision": 1,
+    "variants": [
+      {
+        "id": "recall.13.a",
+        "title": "CV",
+        "field": {
+          "kind": "choice",
+          "id": "answer",
+          "label": "Fit feature selector trong CV ở đâu?",
+          "expected": "correct",
+          "options": [
+            {
+              "id": "correct",
+              "label": "Train của mỗi fold"
+            },
+            {
+              "id": "wrong",
+              "label": "Toàn dữ liệu trước CV"
+            }
+          ],
+          "feedback": "Selector là một bước học."
+        }
+      },
+      {
+        "id": "recall.13.b",
+        "title": "Stability",
+        "field": {
+          "kind": "choice",
+          "id": "answer",
+          "label": "Đo ổn định feature đã chọn bằng gì?",
+          "expected": "correct",
+          "options": [
+            {
+              "id": "wrong",
+              "label": "Chỉ đọc một fit"
+            },
+            {
+              "id": "correct",
+              "label": "Tần suất xuất hiện qua fold hoặc seed"
+            }
+          ],
+          "feedback": "Cần thấy lựa chọn lặp lại ra sao."
+        }
+      }
+    ]
+  },
+  {
+    "topicId": 14,
+    "lessonRevision": 1,
+    "variants": [
+      {
+        "id": "recall.14.a",
+        "title": "Giữ variance",
+        "field": {
+          "kind": "choice",
+          "id": "answer",
+          "label": "Ngưỡng explained variance dùng dữ liệu nào để fit?",
+          "expected": "correct",
+          "options": [
+            {
+              "id": "correct",
+              "label": "Train"
+            },
+            {
+              "id": "wrong",
+              "label": "Toàn bộ kể cả test"
+            }
+          ],
+          "feedback": "PCA phải đứng trong pipeline huấn luyện."
+        }
+      },
+      {
+        "id": "recall.14.b",
+        "title": "t-SNE",
+        "field": {
+          "kind": "choice",
+          "id": "answer",
+          "label": "Chi tiết nào dễ bị đọc quá mức?",
+          "expected": "correct",
+          "options": [
+            {
+              "id": "wrong",
+              "label": "Nhãn trục đặt tùy ý"
+            },
+            {
+              "id": "correct",
+              "label": "Khoảng cách toàn cục giữa cụm"
+            }
+          ],
+          "feedback": "t-SNE chú trọng lân cận cục bộ."
+        }
+      }
+    ]
+  },
+  {
+    "topicId": 15,
+    "lessonRevision": 1,
+    "variants": [
+      {
+        "id": "recall.15.a",
+        "title": "Thiết kế split",
+        "field": {
+          "kind": "choice",
+          "id": "answer",
+          "label": "Chọn hyperparameter trên tập nào?",
+          "expected": "correct",
+          "options": [
+            {
+              "id": "correct",
+              "label": "Validation"
+            },
+            {
+              "id": "wrong",
+              "label": "Test"
+            }
+          ],
+          "feedback": "Test để đo sau khi khóa cấu hình."
+        }
+      },
+      {
+        "id": "recall.15.b",
+        "title": "Grain",
+        "field": {
+          "kind": "choice",
+          "id": "answer",
+          "label": "Mỗi dự đoán đúng một đơn hàng. Một dòng nên đại diện gì?",
+          "expected": "correct",
+          "options": [
+            {
+              "id": "wrong",
+              "label": "Một khách bất kể số đơn"
+            },
+            {
+              "id": "correct",
+              "label": "Một đơn hàng tại thời điểm dự đoán"
+            }
+          ],
+          "feedback": "Giữ grain nhất quán với quyết định."
+        }
+      }
+    ]
+  },
+  {
+    "topicId": 16,
+    "lessonRevision": 1,
+    "variants": [
+      {
+        "id": "recall.16.a",
+        "title": "Đơn vị sai số",
+        "field": {
+          "kind": "choice",
+          "id": "answer",
+          "label": "MAE tính theo đơn vị nào?",
+          "expected": "correct",
+          "options": [
+            {
+              "id": "correct",
+              "label": "Cùng đơn vị target"
+            },
+            {
+              "id": "wrong",
+              "label": "Bình phương đơn vị target"
+            }
+          ],
+          "feedback": "MAE dùng trị tuyệt đối."
+        }
+      },
+      {
+        "id": "recall.16.b",
+        "title": "Dạng phần dư",
+        "field": {
+          "kind": "choice",
+          "id": "answer",
+          "label": "Residual có đường cong rõ gợi điều gì?",
+          "expected": "correct",
+          "options": [
+            {
+              "id": "wrong",
+              "label": "Có bằng chứng nhân quả"
+            },
+            {
+              "id": "correct",
+              "label": "Cần kiểm dạng hàm và đặc trưng"
+            }
+          ],
+          "feedback": "Residual cho thấy sai lệch theo vùng."
+        }
+      }
+    ]
+  },
+  {
+    "topicId": 17,
+    "lessonRevision": 1,
+    "variants": [
+      {
+        "id": "recall.17.a",
+        "title": "Điểm hoạt động",
+        "field": {
+          "kind": "choice",
+          "id": "answer",
+          "label": "F1 thay đổi khi điều gì thay đổi?",
+          "expected": "correct",
+          "options": [
+            {
+              "id": "correct",
+              "label": "Nhãn dự đoán sau threshold"
+            },
+            {
+              "id": "wrong",
+              "label": "Tên cột score"
+            }
+          ],
+          "feedback": "F1 lấy từ nhãn sau cắt."
+        }
+      },
+      {
+        "id": "recall.17.b",
+        "title": "Dữ liệu lệch",
+        "field": {
+          "kind": "choice",
+          "id": "answer",
+          "label": "Toàn âm mà accuracy cao, cần kiểm gì?",
+          "expected": "correct",
+          "options": [
+            {
+              "id": "wrong",
+              "label": "Chỉ accuracy trên train"
+            },
+            {
+              "id": "correct",
+              "label": "Khả năng bắt dương và chi phí"
+            }
+          ],
+          "feedback": "Dự đoán toàn âm có recall dương bằng 0."
+        }
+      }
+    ]
+  },
+  {
+    "topicId": 18,
+    "lessonRevision": 1,
+    "variants": [
+      {
+        "id": "recall.18.a",
+        "title": "Lỗi tại ngưỡng",
+        "field": {
+          "kind": "choice",
+          "id": "answer",
+          "label": "Đổi ngưỡng có làm ROC-AUC thay đổi không nếu score giữ nguyên?",
+          "expected": "correct",
+          "options": [
+            {
+              "id": "correct",
+              "label": "Không"
+            },
+            {
+              "id": "wrong",
+              "label": "Có"
+            }
+          ],
+          "feedback": "ROC-AUC dựa trên score và nhãn."
+        }
+      },
+      {
+        "id": "recall.18.b",
+        "title": "Segment",
+        "field": {
+          "kind": "choice",
+          "id": "answer",
+          "label": "Khi overall tốt, báo gì thêm?",
+          "expected": "correct",
+          "options": [
+            {
+              "id": "wrong",
+              "label": "Chỉ một accuracy"
+            },
+            {
+              "id": "correct",
+              "label": "Chỉ số và số mẫu theo nhóm"
+            }
+          ],
+          "feedback": "Overall có thể che nhóm yếu."
+        }
+      }
+    ]
+  },
+  {
+    "topicId": 19,
+    "lessonRevision": 1,
+    "variants": [
+      {
+        "id": "recall.19.a",
+        "title": "Group",
+        "field": {
+          "kind": "choice",
+          "id": "answer",
+          "label": "Cùng khách có nhiều dòng. Chọn gì?",
+          "expected": "correct",
+          "options": [
+            {
+              "id": "correct",
+              "label": "GroupKFold theo khách"
+            },
+            {
+              "id": "wrong",
+              "label": "Chia dòng ngẫu nhiên"
+            }
+          ],
+          "feedback": "Giữ thực thể cùng fold."
+        }
+      },
+      {
+        "id": "recall.19.b",
+        "title": "Thời gian",
+        "field": {
+          "kind": "choice",
+          "id": "answer",
+          "label": "Dự đoán tương lai, train phải ở đâu?",
+          "expected": "correct",
+          "options": [
+            {
+              "id": "wrong",
+              "label": "Sau kỳ giữ riêng"
+            },
+            {
+              "id": "correct",
+              "label": "Trước kỳ giữ riêng"
+            }
+          ],
+          "feedback": "Triển khai không có dữ liệu tương lai."
+        }
+      }
+    ]
+  },
+  {
+    "topicId": 20,
+    "lessonRevision": 1,
+    "variants": [
+      {
+        "id": "recall.20.a",
+        "title": "Phạm vi fit",
+        "field": {
+          "kind": "choice",
+          "id": "answer",
+          "label": "Trong cross-validation, scaler cần fit trên tập nào?",
+          "expected": "right",
+          "options": [
+            {
+              "id": "right",
+              "label": "Phần train của từng fold"
+            },
+            {
+              "id": "other",
+              "label": "Toàn bộ dữ liệu trước khi chia fold"
+            }
+          ],
+          "feedback": "Thống kê scaler phải độc lập với validation."
+        }
+      },
+      {
+        "id": "recall.20.b",
+        "title": "Feature tương lai",
+        "field": {
+          "kind": "choice",
+          "id": "answer",
+          "label": "Cờ xảy ra sau lúc dự báo có thể làm feature không?",
+          "expected": "right",
+          "options": [
+            {
+              "id": "other",
+              "label": "Có nếu tăng chỉ số CV"
+            },
+            {
+              "id": "right",
+              "label": "Không, outcome có thể dùng làm nhãn"
+            }
+          ],
+          "feedback": "Feature phải có tại thời điểm dự báo."
+        }
+      }
+    ]
+  },
+  {
+    "topicId": 21,
+    "lessonRevision": 1,
+    "variants": [
+      {
+        "id": "recall.21.a",
+        "title": "Tham số lồng",
+        "field": {
+          "kind": "choice",
+          "id": "answer",
+          "label": "Bước model có tham số C. Tên truyền vào GridSearchCV?",
+          "expected": "correct",
+          "options": [
+            {
+              "id": "correct",
+              "label": "model__C"
+            },
+            {
+              "id": "wrong",
+              "label": "C__model"
+            }
+          ],
+          "feedback": "Tên bước trước hai dấu gạch dưới."
+        }
+      },
+      {
+        "id": "recall.21.b",
+        "title": "Artifact học",
+        "field": {
+          "kind": "choice",
+          "id": "answer",
+          "label": "Lưu gì để predict trên raw?",
+          "expected": "correct",
+          "options": [
+            {
+              "id": "wrong",
+              "label": "Chỉ mô hình sau preprocessing"
+            },
+            {
+              "id": "correct",
+              "label": "Cả pipeline"
+            }
+          ],
+          "feedback": "Raw input cần cả biến đổi đã fit."
+        }
+      }
+    ]
+  },
+  {
+    "topicId": 22,
+    "lessonRevision": 1,
+    "variants": [
+      {
+        "id": "recall.22.a",
+        "title": "CV và held",
+        "field": {
+          "kind": "choice",
+          "id": "answer",
+          "label": "Dùng held để lựa chọn độ sâu được không?",
+          "expected": "correct",
+          "options": [
+            {
+              "id": "correct",
+              "label": "Không, chọn trong CV train"
+            },
+            {
+              "id": "wrong",
+              "label": "Có, nếu sâu hơn tốt"
+            }
+          ],
+          "feedback": "Giữ held dùng một lần sau chọn."
+        }
+      },
+      {
+        "id": "recall.22.b",
+        "title": "Search results",
+        "field": {
+          "kind": "choice",
+          "id": "answer",
+          "label": "Đọc điểm theo từng cấu hình ở đâu?",
+          "expected": "correct",
+          "options": [
+            {
+              "id": "wrong",
+              "label": "predict_proba()"
+            },
+            {
+              "id": "correct",
+              "label": "cv_results_"
+            }
+          ],
+          "feedback": "cv_results_ lưu kết quả thử nghiệm."
+        }
+      }
+    ]
+  },
+  {
+    "topicId": 23,
+    "lessonRevision": 1,
+    "variants": [
+      {
+        "id": "recall.23.a",
+        "title": "Phạm vi",
+        "field": {
+          "kind": "choice",
+          "id": "answer",
+          "label": "Resample trong train hay cả held?",
+          "expected": "correct",
+          "options": [
+            {
+              "id": "correct",
+              "label": "Chỉ train của từng fold"
+            },
+            {
+              "id": "wrong",
+              "label": "Cả hai để cân bằng"
+            }
+          ],
+          "feedback": "Held phải phản ánh tình huống đánh giá."
+        }
+      },
+      {
+        "id": "recall.23.b",
+        "title": "Ngưỡng",
+        "field": {
+          "kind": "choice",
+          "id": "answer",
+          "label": "Đổi ngưỡng có đổi AP nếu score không đổi không?",
+          "expected": "correct",
+          "options": [
+            {
+              "id": "wrong",
+              "label": "Có"
+            },
+            {
+              "id": "correct",
+              "label": "Không"
+            }
+          ],
+          "feedback": "AP đo ranking score gốc."
+        }
+      }
+    ]
+  },
+  {
+    "topicId": 24,
+    "lessonRevision": 1,
+    "variants": [
+      {
+        "id": "recall.24.a",
+        "title": "Inertia",
+        "field": {
+          "kind": "choice",
+          "id": "answer",
+          "label": "Vì sao không chọn k chỉ dựa vào inertia thấp?",
+          "expected": "correct",
+          "options": [
+            {
+              "id": "correct",
+              "label": "Inertia thường giảm khi có nhiều cụm"
+            },
+            {
+              "id": "wrong",
+              "label": "Inertia luôn tăng theo k"
+            }
+          ],
+          "feedback": "Nhiều cụm giúp điểm gần centroid hơn."
+        }
+      },
+      {
+        "id": "recall.24.b",
+        "title": "Profile",
+        "field": {
+          "kind": "choice",
+          "id": "answer",
+          "label": "Nên mô tả profile theo đơn vị nào?",
+          "expected": "correct",
+          "options": [
+            {
+              "id": "wrong",
+              "label": "Chỉ z-score không ghi đơn vị"
+            },
+            {
+              "id": "correct",
+              "label": "Đơn vị gốc người dùng hiểu"
+            }
+          ],
+          "feedback": "Đổi về đơn vị quan sát giúp đọc hành vi."
+        }
+      }
+    ]
+  },
+  {
+    "topicId": 25,
+    "lessonRevision": 1,
+    "variants": [
+      {
+        "id": "recall.25.a",
+        "title": "Ranking",
+        "field": {
+          "kind": "choice",
+          "id": "answer",
+          "label": "Trong IsolationForest score_samples, điểm nào xếp trước để review?",
+          "expected": "correct",
+          "options": [
+            {
+              "id": "correct",
+              "label": "Điểm thấp nhất"
+            },
+            {
+              "id": "wrong",
+              "label": "Điểm cao nhất"
+            }
+          ],
+          "feedback": "Giá trị thấp biểu thị bất thường hơn."
+        }
+      },
+      {
+        "id": "recall.25.b",
+        "title": "Ground truth",
+        "field": {
+          "kind": "choice",
+          "id": "answer",
+          "label": "Detector gắn −1 có chứng minh fraud?",
+          "expected": "correct",
+          "options": [
+            {
+              "id": "wrong",
+              "label": "Có, nhãn model là ground truth"
+            },
+            {
+              "id": "correct",
+              "label": "Cần xác minh theo quy tắc và domain"
+            }
+          ],
+          "feedback": "Anomaly là bằng chứng ưu tiên kiểm."
+        }
+      }
+    ]
+  },
+  {
+    "topicId": 26,
+    "lessonRevision": 1,
+    "variants": [
+      {
+        "id": "recall.26.a",
+        "title": "SHAP",
+        "field": {
+          "kind": "choice",
+          "id": "answer",
+          "label": "Waterfall giải thích gì?",
+          "expected": "correct",
+          "options": [
+            {
+              "id": "correct",
+              "label": "Một dự đoán so với giá trị nền"
+            },
+            {
+              "id": "wrong",
+              "label": "Hiệu ứng nhân quả"
+            }
+          ],
+          "feedback": "Waterfall là decomposition dự đoán."
+        }
+      },
+      {
+        "id": "recall.26.b",
+        "title": "Proxy",
+        "field": {
+          "kind": "choice",
+          "id": "answer",
+          "label": "Nếu hai biến tương quan mạnh, làm gì?",
+          "expected": "correct",
+          "options": [
+            {
+              "id": "wrong",
+              "label": "Đọc attribution như đóng góp duy nhất"
+            },
+            {
+              "id": "correct",
+              "label": "Xem ổn định qua fold và ghi vai trò masking"
+            }
+          ],
+          "feedback": "Proxy ảnh hưởng cách phân bổ điểm."
+        }
+      }
+    ]
+  },
+  {
+    "topicId": 27,
+    "lessonRevision": 1,
+    "variants": [
+      {
+        "id": "recall.27.a",
+        "title": "Lag",
+        "field": {
+          "kind": "choice",
+          "id": "answer",
+          "label": "Feature ngày t được dùng nhãn t+1 không?",
+          "expected": "correct",
+          "options": [
+            {
+              "id": "correct",
+              "label": "Chỉ dùng dữ liệu tới prediction time"
+            },
+            {
+              "id": "wrong",
+              "label": "Có nếu score cao"
+            }
+          ],
+          "feedback": "Nhãn tương lai tạo leakage."
+        }
+      },
+      {
+        "id": "recall.27.b",
+        "title": "Horizon",
+        "field": {
+          "kind": "choice",
+          "id": "answer",
+          "label": "Business đặt forecast 7 ngày, chấm kiểu nào?",
+          "expected": "correct",
+          "options": [
+            {
+              "id": "wrong",
+              "label": "One-step có nhãn mới sau mỗi bước"
+            },
+            {
+              "id": "correct",
+              "label": "Cùng mốc, dự báo trọn 7 bước"
+            }
+          ],
+          "feedback": "Phép kiểm phải khớp quá trình sử dụng."
+        }
+      }
+    ]
+  },
+  {
+    "topicId": 28,
+    "lessonRevision": 1,
+    "variants": [
+      {
+        "id": "recall.28.a",
+        "title": "Tokenizer",
+        "field": {
+          "kind": "choice",
+          "id": "answer",
+          "label": "Attention mask cần để làm gì trong batch có padding?",
+          "expected": "correct",
+          "options": [
+            {
+              "id": "correct",
+              "label": "Báo token padding để model xử lý đúng"
+            },
+            {
+              "id": "wrong",
+              "label": "Chứa ground truth"
+            }
+          ],
+          "feedback": "Mask và labels giữ vai trò khác nhau."
+        }
+      },
+      {
+        "id": "recall.28.b",
+        "title": "Text split",
+        "field": {
+          "kind": "choice",
+          "id": "answer",
+          "label": "Fit IDF từ tập nào?",
+          "expected": "correct",
+          "options": [
+            {
+              "id": "wrong",
+              "label": "Test cùng train"
+            },
+            {
+              "id": "correct",
+              "label": "Train"
+            }
+          ],
+          "feedback": "Từ vựng và IDF học phân bố input."
+        }
+      }
+    ]
+  },
+  {
+    "topicId": 29,
+    "lessonRevision": 1,
+    "variants": [
+      {
+        "id": "recall.29.a",
+        "title": "eval",
+        "field": {
+          "kind": "choice",
+          "id": "answer",
+          "label": "torch.no_grad() có tự tắt dropout không?",
+          "expected": "correct",
+          "options": [
+            {
+              "id": "correct",
+              "label": "Dùng model.eval() để đổi dropout mode"
+            },
+            {
+              "id": "wrong",
+              "label": "Có, hai thao tác tương đương"
+            }
+          ],
+          "feedback": "Gradient context và mode có vai trò riêng."
+        }
+      },
+      {
+        "id": "recall.29.b",
+        "title": "Checkpoint",
+        "field": {
+          "kind": "choice",
+          "id": "answer",
+          "label": "Nên chọn epoch tốt theo phần nào?",
+          "expected": "correct",
+          "options": [
+            {
+              "id": "wrong",
+              "label": "Test tốt nhất qua mỗi epoch"
+            },
+            {
+              "id": "correct",
+              "label": "Validation đã chọn trước"
+            }
+          ],
+          "feedback": "Test giữ cho phép đo cuối."
+        }
+      }
+    ]
+  },
+  {
+    "topicId": 30,
+    "lessonRevision": 1,
+    "variants": [
+      {
+        "id": "recall.30.a",
+        "title": "Index",
+        "field": {
+          "kind": "choice",
+          "id": "answer",
+          "label": "Xem phần đã stage bằng lệnh nào?",
+          "expected": "correct",
+          "options": [
+            {
+              "id": "correct",
+              "label": "git diff --cached"
+            },
+            {
+              "id": "wrong",
+              "label": "git diff"
+            }
+          ],
+          "feedback": "git diff mặc định xem phần chưa stage."
+        }
+      },
+      {
+        "id": "recall.30.b",
+        "title": "Conflict",
+        "field": {
+          "kind": "choice",
+          "id": "answer",
+          "label": "Sau khi sửa marker và chạy test, làm gì?",
+          "expected": "correct",
+          "options": [
+            {
+              "id": "wrong",
+              "label": "Push ngay"
+            },
+            {
+              "id": "correct",
+              "label": "Stage tệp đã xử lý rồi hoàn tất merge"
+            }
+          ],
+          "feedback": "Git cần index ghi nhận nội dung đã giải quyết."
+        }
+      }
+    ]
+  },
+  {
+    "topicId": 31,
+    "lessonRevision": 1,
+    "variants": [
+      {
+        "id": "recall.31.a",
+        "title": "Chuyển hướng",
+        "field": {
+          "kind": "choice",
+          "id": "answer",
+          "label": "Toán tử nào ghi nối?",
+          "expected": "correct",
+          "options": [
+            {
+              "id": "correct",
+              "label": ">>"
+            },
+            {
+              "id": "wrong",
+              "label": ">"
+            }
+          ],
+          "feedback": ">> mở tệp đầu ra để ghi nối."
+        }
+      },
+      {
+        "id": "recall.31.b",
+        "title": "Mẫu đầu dòng",
+        "field": {
+          "kind": "choice",
+          "id": "answer",
+          "label": "Mẫu nào chỉ khớp ERROR ở đầu dòng?",
+          "expected": "correct",
+          "options": [
+            {
+              "id": "wrong",
+              "label": "ERROR"
+            },
+            {
+              "id": "correct",
+              "label": "^ERROR "
+            }
+          ],
+          "feedback": "Mỏ neo ^ buộc khớp tại đầu dòng."
+        }
+      }
+    ]
+  },
+  {
+    "topicId": 32,
+    "lessonRevision": 1,
+    "variants": [
+      {
+        "id": "recall.32.a",
+        "title": "Status",
+        "field": {
+          "kind": "choice",
+          "id": "answer",
+          "label": "Có nên parse và ghi OK trước kiểm status?",
+          "expected": "correct",
+          "options": [
+            {
+              "id": "correct",
+              "label": "Kiểm HTTP rồi kiểm schema"
+            },
+            {
+              "id": "wrong",
+              "label": "Có, 200 và 429 đều như nhau"
+            }
+          ],
+          "feedback": "Mã HTTP và schema là hai hợp đồng."
+        }
+      },
+      {
+        "id": "recall.32.b",
+        "title": "Link",
+        "field": {
+          "kind": "choice",
+          "id": "answer",
+          "label": "Lấy URL trang sau từ đâu?",
+          "expected": "correct",
+          "options": [
+            {
+              "id": "wrong",
+              "label": "Tự tăng số trang trên mọi API"
+            },
+            {
+              "id": "correct",
+              "label": "rel=next hoặc cursor do API trả"
+            }
+          ],
+          "feedback": "Theo hợp đồng phân trang của nguồn."
+        }
+      }
+    ]
+  },
+  {
+    "topicId": 33,
+    "lessonRevision": 1,
+    "variants": [
+      {
+        "id": "recall.33.a",
+        "title": "Param",
+        "field": {
+          "kind": "choice",
+          "id": "answer",
+          "label": "Nhập giá trị động vào SQL bằng cách nào?",
+          "expected": "correct",
+          "options": [
+            {
+              "id": "correct",
+              "label": "Bind params"
+            },
+            {
+              "id": "wrong",
+              "label": "Chèn f-string"
+            }
+          ],
+          "feedback": "Binding giữ dữ liệu ngoài cú pháp."
+        }
+      },
+      {
+        "id": "recall.33.b",
+        "title": "Chunks",
+        "field": {
+          "kind": "choice",
+          "id": "answer",
+          "label": "Tổng doanh thu cần cộng qua những chunk nào?",
+          "expected": "correct",
+          "options": [
+            {
+              "id": "wrong",
+              "label": "Chỉ chunk đầu"
+            },
+            {
+              "id": "correct",
+              "label": "Tất cả chunk trong query"
+            }
+          ],
+          "feedback": "Chunk không thay phạm vi tập dữ liệu."
+        }
+      }
+    ]
+  },
+  {
+    "topicId": 34,
+    "lessonRevision": 1,
+    "variants": [
+      {
+        "id": "recall.34.a",
+        "title": "Lazy",
+        "field": {
+          "kind": "choice",
+          "id": "answer",
+          "label": "select() có trả dữ liệu hoàn chỉnh ngay không?",
+          "expected": "correct",
+          "options": [
+            {
+              "id": "correct",
+              "label": "Nó thêm vào kế hoạch"
+            },
+            {
+              "id": "wrong",
+              "label": "Có, load hết vào driver"
+            }
+          ],
+          "feedback": "Action mới đòi Spark tính kết quả."
+        }
+      },
+      {
+        "id": "recall.34.b",
+        "title": "Exchange",
+        "field": {
+          "kind": "choice",
+          "id": "answer",
+          "label": "Trong explain, Exchange gợi ý gì?",
+          "expected": "correct",
+          "options": [
+            {
+              "id": "wrong",
+              "label": "Một lỗi bắt buộc"
+            },
+            {
+              "id": "correct",
+              "label": "Phân phối lại dữ liệu giữa partition"
+            }
+          ],
+          "feedback": "Planner có thể cần shuffle theo key."
+        }
+      }
+    ]
+  },
+  {
+    "topicId": 35,
+    "lessonRevision": 1,
+    "variants": [
+      {
+        "id": "recall.35.a",
+        "title": "Artifact tin cậy",
+        "field": {
+          "kind": "choice",
+          "id": "answer",
+          "label": "Nạp joblib chưa xác thực khi nào?",
+          "expected": "correct",
+          "options": [
+            {
+              "id": "correct",
+              "label": "Sau khi xác minh nguồn qua quy trình phát hành"
+            },
+            {
+              "id": "wrong",
+              "label": "Ngay khi cần xem mô hình bên trong"
+            }
+          ],
+          "feedback": "Cơ chế joblib dựa trên pickle có thể chạy mã khi nạp."
+        }
+      },
+      {
+        "id": "recall.35.b",
+        "title": "Input thô",
+        "field": {
+          "kind": "choice",
+          "id": "answer",
+          "label": "Preprocessor đã fit nằm ở đâu?",
+          "expected": "correct",
+          "options": [
+            {
+              "id": "wrong",
+              "label": "Chỉ trong tập train"
+            },
+            {
+              "id": "correct",
+              "label": "Trong Pipeline được lưu cùng estimator"
+            }
+          ],
+          "feedback": "Restore cần cùng tập phép biến đổi đã fit."
+        }
+      }
+    ]
+  },
+  {
+    "topicId": 36,
+    "lessonRevision": 1,
+    "variants": [
+      {
+        "id": "recall.36.a",
+        "title": "Startup",
+        "field": {
+          "kind": "choice",
+          "id": "answer",
+          "label": "Model nên nạp ở đâu?",
+          "expected": "correct",
+          "options": [
+            {
+              "id": "correct",
+              "label": "Trong lifespan startup"
+            },
+            {
+              "id": "wrong",
+              "label": "Mỗi request"
+            }
+          ],
+          "feedback": "Artifact phục vụ có thể dùng chung trong process."
+        }
+      },
+      {
+        "id": "recall.36.b",
+        "title": "Contract",
+        "field": {
+          "kind": "choice",
+          "id": "answer",
+          "label": "Endpoint nào mô tả schema máy đọc được?",
+          "expected": "correct",
+          "options": [
+            {
+              "id": "wrong",
+              "label": "Chỉ log startup"
+            },
+            {
+              "id": "correct",
+              "label": "OpenAPI"
+            }
+          ],
+          "feedback": "OpenAPI phản ánh request và response."
+        }
+      }
+    ]
+  },
+  {
+    "topicId": 37,
+    "lessonRevision": 1,
+    "variants": [
+      {
+        "id": "recall.37.a",
+        "title": "Port",
+        "field": {
+          "kind": "choice",
+          "id": "answer",
+          "label": "8080:8000 có cổng host nào?",
+          "expected": "correct",
+          "options": [
+            {
+              "id": "correct",
+              "label": "8080"
+            },
+            {
+              "id": "wrong",
+              "label": "8000"
+            }
+          ],
+          "feedback": "Số đầu là cổng host."
+        }
+      },
+      {
+        "id": "recall.37.b",
+        "title": "Layer",
+        "field": {
+          "kind": "choice",
+          "id": "answer",
+          "label": "Có nên COPY secret rồi xóa ở lệnh RUN sau?",
+          "expected": "correct",
+          "options": [
+            {
+              "id": "wrong",
+              "label": "Có, layer sau xóa hết lịch sử"
+            },
+            {
+              "id": "correct",
+              "label": "Giữ secret ngoài build context và layer"
+            }
+          ],
+          "feedback": "Layer dưới có thể còn chứa dữ liệu."
+        }
+      }
+    ]
+  },
+  {
+    "topicId": 38,
+    "lessonRevision": 1,
+    "variants": [
+      {
+        "id": "recall.38.a",
+        "title": "Tracking",
+        "field": {
+          "kind": "choice",
+          "id": "answer",
+          "label": "File report nên log bằng gì?",
+          "expected": "correct",
+          "options": [
+            {
+              "id": "correct",
+              "label": "mlflow.log_artifact()"
+            },
+            {
+              "id": "wrong",
+              "label": "mlflow.log_metric()"
+            }
+          ],
+          "feedback": "Metric lưu số đo, artifact lưu file."
+        }
+      },
+      {
+        "id": "recall.38.b",
+        "title": "Selection",
+        "field": {
+          "kind": "choice",
+          "id": "answer",
+          "label": "Chọn run theo train loss hay validation loss?",
+          "expected": "correct",
+          "options": [
+            {
+              "id": "wrong",
+              "label": "Train loss nhỏ nhất"
+            },
+            {
+              "id": "correct",
+              "label": "Validation loss với split cố định"
+            }
+          ],
+          "feedback": "Selection đo dữ liệu ngoài tập fit."
+        }
+      }
+    ]
+  },
+  {
+    "topicId": 39,
+    "lessonRevision": 1,
+    "variants": [
+      {
+        "id": "recall.39.a",
+        "title": "Nhãn trễ",
+        "field": {
+          "kind": "choice",
+          "id": "answer",
+          "label": "Chưa có nhãn thì accuracy bằng bao nhiêu?",
+          "expected": "correct",
+          "options": [
+            {
+              "id": "correct",
+              "label": "Chưa xác định"
+            },
+            {
+              "id": "wrong",
+              "label": "0"
+            }
+          ],
+          "feedback": "Không có mẫu số để tính."
+        }
+      },
+      {
+        "id": "recall.39.b",
+        "title": "Alert",
+        "field": {
+          "kind": "choice",
+          "id": "answer",
+          "label": "Drift alert nên gây hành động nào trước tiên?",
+          "expected": "correct",
+          "options": [
+            {
+              "id": "wrong",
+              "label": "Tự retrain ngay"
+            },
+            {
+              "id": "correct",
+              "label": "Điều tra dữ liệu và lát theo runbook"
+            }
+          ],
+          "feedback": "Cảnh báo mở bước xác minh."
+        }
+      }
+    ]
+  },
+  {
+    "topicId": 40,
+    "lessonRevision": 1,
+    "variants": [
+      {
+        "id": "recall.40.a",
+        "title": "Build",
+        "field": {
+          "kind": "choice",
+          "id": "answer",
+          "label": "Job build đợi quality check dùng gì?",
+          "expected": "correct",
+          "options": [
+            {
+              "id": "correct",
+              "label": "needs"
+            },
+            {
+              "id": "wrong",
+              "label": "env"
+            }
+          ],
+          "feedback": "needs nối phụ thuộc job."
+        }
+      },
+      {
+        "id": "recall.40.b",
+        "title": "Rollback",
+        "field": {
+          "kind": "choice",
+          "id": "answer",
+          "label": "Khôi phục phiên bản bằng gì?",
+          "expected": "correct",
+          "options": [
+            {
+              "id": "wrong",
+              "label": "Luôn build mới từ latest"
+            },
+            {
+              "id": "correct",
+              "label": "Digest image đã chạy ổn trước đó"
+            }
+          ],
+          "feedback": "Digest xác định artifact chính xác."
+        }
+      }
+    ]
+  },
+  {
+    "topicId": 41,
+    "lessonRevision": 1,
+    "variants": [
+      {
+        "id": "recall.41.a",
+        "title": "Regression",
+        "field": {
+          "kind": "choice",
+          "id": "answer",
+          "label": "Bộ test cần làm gì trên phiên bản chứa lỗi?",
+          "expected": "correct",
+          "options": [
+            {
+              "id": "correct",
+              "label": "Thất bại vì điều kiện bị vi phạm"
+            },
+            {
+              "id": "wrong",
+              "label": "Đạt nếu hàm chạy được"
+            }
+          ],
+          "feedback": "Test phải phân biệt phiên bản đúng và sai."
+        }
+      },
+      {
+        "id": "recall.41.b",
+        "title": "API",
+        "field": {
+          "kind": "choice",
+          "id": "answer",
+          "label": "Test đường input rỗng nên kiểm gì?",
+          "expected": "correct",
+          "options": [
+            {
+              "id": "wrong",
+              "label": "Đối tượng đáp ứng có tồn tại"
+            },
+            {
+              "id": "correct",
+              "label": "Trạng thái và payload lỗi cụ thể"
+            }
+          ],
+          "feedback": "Đáp ứng vẫn tồn tại khi trả nhầm 200."
+        }
+      }
+    ]
+  },
+  {
+    "topicId": 42,
+    "lessonRevision": 1,
+    "variants": [
+      {
+        "id": "recall.42.a",
+        "title": "Prediction time",
+        "field": {
+          "kind": "choice",
+          "id": "answer",
+          "label": "Feature phải có vào lúc nào?",
+          "expected": "correct",
+          "options": [
+            {
+              "id": "correct",
+              "label": "Trước hoặc tại lúc ra quyết định"
+            },
+            {
+              "id": "wrong",
+              "label": "Khi toàn bộ nhãn đã thu xong"
+            }
+          ],
+          "feedback": "Feature phục vụ inference phải có ở thời điểm inference."
+        }
+      },
+      {
+        "id": "recall.42.b",
+        "title": "Decision log",
+        "field": {
+          "kind": "choice",
+          "id": "answer",
+          "label": "MAE model thấp hơn baseline 1.25 khi yêu cầu ít nhất 1.5. Chọn gì?",
+          "expected": "correct",
+          "options": [
+            {
+              "id": "wrong",
+              "label": "Chạy shadow vì MAE có giảm"
+            },
+            {
+              "id": "correct",
+              "label": "Giữ baseline và ghi lý do"
+            }
+          ],
+          "feedback": "Hiệu quả cần đạt cổng đã chốt."
+        }
+      }
+    ]
+  },
+  {
+    "topicId": 43,
+    "lessonRevision": 1,
+    "variants": [
+      {
+        "id": "recall.43.a",
+        "title": "Shape",
+        "field": {
+          "kind": "choice",
+          "id": "answer",
+          "label": "X (n,d) nhân w dài d cho gì?",
+          "expected": "correct",
+          "options": [
+            {
+              "id": "correct",
+              "label": "Vector dài n"
+            },
+            {
+              "id": "wrong",
+              "label": "Vector dài d"
+            }
+          ],
+          "feedback": "Chiều trong triệt tiêu khi nhân."
+        }
+      },
+      {
+        "id": "recall.43.b",
+        "title": "SVD",
+        "field": {
+          "kind": "choice",
+          "id": "answer",
+          "label": "Sai số nén rank-k đo trên gì?",
+          "expected": "correct",
+          "options": [
+            {
+              "id": "wrong",
+              "label": "Chỉ nhìn số cột ban đầu"
+            },
+            {
+              "id": "correct",
+              "label": "Ma trận gốc trừ ma trận tái dựng"
+            }
+          ],
+          "feedback": "Error đo phần bị mất."
+        }
+      }
+    ]
+  },
+  {
+    "topicId": 44,
+    "lessonRevision": 1,
+    "variants": [
+      {
+        "id": "recall.44.a",
+        "title": "Gradient",
+        "field": {
+          "kind": "choice",
+          "id": "answer",
+          "label": "Gradient là hướng tăng hay giảm nhanh?",
+          "expected": "correct",
+          "options": [
+            {
+              "id": "correct",
+              "label": "Tăng theo local slope"
+            },
+            {
+              "id": "wrong",
+              "label": "Giảm theo local slope"
+            }
+          ],
+          "feedback": "Gradient descent trừ gradient."
+        }
+      },
+      {
+        "id": "recall.44.b",
+        "title": "Chain rule",
+        "field": {
+          "kind": "choice",
+          "id": "answer",
+          "label": "Hai đạo hàm cục bộ ghép qua một đường dùng gì?",
+          "expected": "correct",
+          "options": [
+            {
+              "id": "wrong",
+              "label": "Cộng"
+            },
+            {
+              "id": "correct",
+              "label": "Nhân"
+            }
+          ],
+          "feedback": "Hàm ghép áp dụng tích đạo hàm."
+        }
+      }
+    ]
+  },
+  {
+    "topicId": 45,
+    "lessonRevision": 1,
+    "variants": [
+      {
+        "id": "recall.45.a",
+        "title": "Optimizer",
+        "field": {
+          "kind": "choice",
+          "id": "answer",
+          "label": "Trước step cần làm gì?",
+          "expected": "correct",
+          "options": [
+            {
+              "id": "correct",
+              "label": "Tính gradient qua backward"
+            },
+            {
+              "id": "wrong",
+              "label": "Chỉ gọi zero_grad"
+            }
+          ],
+          "feedback": "step dùng gradient hiện tại."
+        }
+      },
+      {
+        "id": "recall.45.b",
+        "title": "Divergence",
+        "field": {
+          "kind": "choice",
+          "id": "answer",
+          "label": "Dấu hiệu bước quá lớn?",
+          "expected": "correct",
+          "options": [
+            {
+              "id": "wrong",
+              "label": "Loss giảm ổn định"
+            },
+            {
+              "id": "correct",
+              "label": "Loss tăng hoặc dao động lớn dần"
+            }
+          ],
+          "feedback": "Đọc toàn đường học."
+        }
+      }
+    ]
+  },
+  {
+    "topicId": 46,
+    "lessonRevision": 1,
+    "variants": [
+      {
+        "id": "recall.46.a",
+        "title": "Conditional",
+        "field": {
+          "kind": "choice",
+          "id": "answer",
+          "label": "Trộn entropy các nhánh theo gì?",
+          "expected": "correct",
+          "options": [
+            {
+              "id": "correct",
+              "label": "Tỷ trọng số quan sát mỗi nhánh"
+            },
+            {
+              "id": "wrong",
+              "label": "Trung bình đều mọi nhánh"
+            }
+          ],
+          "feedback": "Nhánh lớn đóng góp nhiều hơn."
+        }
+      },
+      {
+        "id": "recall.46.b",
+        "title": "Wrong confidence",
+        "field": {
+          "kind": "choice",
+          "id": "answer",
+          "label": "Nhãn thật có xác suất dự đoán rất thấp, loss thế nào?",
+          "expected": "correct",
+          "options": [
+            {
+              "id": "wrong",
+              "label": "Bằng 0"
+            },
+            {
+              "id": "correct",
+              "label": "Tăng mạnh"
+            }
+          ],
+          "feedback": "Cross entropy phạt dự đoán tự tin sai."
+        }
+      }
+    ]
+  },
+  {
+    "topicId": 47,
+    "lessonRevision": 1,
+    "variants": [
+      {
+        "id": "recall.47.a",
+        "title": "Beta prior",
+        "field": {
+          "kind": "choice",
+          "id": "answer",
+          "label": "Failure cộng vào tham số nào?",
+          "expected": "correct",
+          "options": [
+            {
+              "id": "correct",
+              "label": "b"
+            },
+            {
+              "id": "wrong",
+              "label": "a"
+            }
+          ],
+          "feedback": "a mang thông tin success."
+        }
+      },
+      {
+        "id": "recall.47.b",
+        "title": "Credible",
+        "field": {
+          "kind": "choice",
+          "id": "answer",
+          "label": "Credible interval nói gì?",
+          "expected": "correct",
+          "options": [
+            {
+              "id": "wrong",
+              "label": "Bảo đảm tần suất outcome mới"
+            },
+            {
+              "id": "correct",
+              "label": "Khối lượng posterior theo model"
+            }
+          ],
+          "feedback": "Cần predictive riêng cho outcome."
+        }
+      }
+    ]
+  },
+  {
+    "topicId": 48,
+    "lessonRevision": 1,
+    "variants": [
+      {
+        "id": "recall.48.a",
+        "title": "Bootstrap",
+        "field": {
+          "kind": "choice",
+          "id": "answer",
+          "label": "Có lấy dữ liệu mới từ phân bố đã fit không?",
+          "expected": "correct",
+          "options": [
+            {
+              "id": "correct",
+              "label": "Lấy có hoàn lại từ mẫu quan sát"
+            },
+            {
+              "id": "wrong",
+              "label": "Bắt buộc fit phân bố chuẩn"
+            }
+          ],
+          "feedback": "Bootstrap phi tham số resample dữ liệu."
+        }
+      },
+      {
+        "id": "recall.48.b",
+        "title": "Tail",
+        "field": {
+          "kind": "choice",
+          "id": "answer",
+          "label": "Mean profit dương có loại rủi ro lỗ?",
+          "expected": "correct",
+          "options": [
+            {
+              "id": "wrong",
+              "label": "Có, mean dương là không lỗ"
+            },
+            {
+              "id": "correct",
+              "label": "Cần đọc loss rate và percentile"
+            }
+          ],
+          "feedback": "Một phân bố vẫn có đuôi âm."
+        }
+      }
+    ]
+  },
+  {
+    "topicId": 49,
+    "lessonRevision": 1,
+    "variants": [
+      {
+        "id": "recall.49.a",
+        "title": "DiD",
+        "field": {
+          "kind": "choice",
+          "id": "answer",
+          "label": "So những gì?",
+          "expected": "correct",
+          "options": [
+            {
+              "id": "correct",
+              "label": "Thay đổi treatment trừ thay đổi control"
+            },
+            {
+              "id": "wrong",
+              "label": "Mức sau treatment so với một mình trước treatment"
+            }
+          ],
+          "feedback": "Thành phần control giúp loại xu thế chung."
+        }
+      },
+      {
+        "id": "recall.49.b",
+        "title": "DAG",
+        "field": {
+          "kind": "choice",
+          "id": "answer",
+          "label": "Thêm collider tự động có tốt?",
+          "expected": "correct",
+          "options": [
+            {
+              "id": "wrong",
+              "label": "Thêm mọi biến liên quan"
+            },
+            {
+              "id": "correct",
+              "label": "Chọn adjustment theo DAG"
+            }
+          ],
+          "feedback": "Condition collider có thể mở đường backdoor."
+        }
+      }
+    ]
+  },
+  {
+    "topicId": 50,
+    "lessonRevision": 1,
+    "variants": [
+      {
+        "id": "recall.50.a",
+        "title": "Reliability",
+        "field": {
+          "kind": "choice",
+          "id": "answer",
+          "label": "Điểm dưới đường chéo thường biểu thị gì?",
+          "expected": "correct",
+          "options": [
+            {
+              "id": "correct",
+              "label": "Xác suất dự đoán cao hơn tỷ lệ quan sát"
+            },
+            {
+              "id": "wrong",
+              "label": "Luôn thiếu tự tin"
+            }
+          ],
+          "feedback": "Observed thấp hơn predicted."
+        }
+      },
+      {
+        "id": "recall.50.b",
+        "title": "Test",
+        "field": {
+          "kind": "choice",
+          "id": "answer",
+          "label": "Calibrator fit trên dữ liệu nào?",
+          "expected": "correct",
+          "options": [
+            {
+              "id": "wrong",
+              "label": "Tập test cuối"
+            },
+            {
+              "id": "correct",
+              "label": "Validation hoặc CV trong train"
+            }
+          ],
+          "feedback": "Test chỉ đo sau khóa lựa chọn."
+        }
+      }
+    ]
+  },
+  {
+    "topicId": 51,
+    "lessonRevision": 1,
+    "variants": [
+      {
+        "id": "recall.51.a",
+        "title": "Điểm bằng ngưỡng",
+        "field": {
+          "kind": "number",
+          "id": "answer",
+          "label": "Quy tắc dự đoán dương khi score ≥ ngưỡng. Score bằng ngưỡng được xếp lớp nào?",
+          "expected": 1,
+          "tolerance": 0.001,
+          "feedback": "Dấu ≥ bao gồm giá trị bằng ngưỡng."
+        }
+      },
+      {
+        "id": "recall.51.b",
+        "title": "Tách validation",
+        "field": {
+          "kind": "choice",
+          "id": "answer",
+          "label": "Dùng tập nào để tối ưu chi phí và quota trước khi đánh giá cuối?",
+          "expected": "right",
+          "options": [
+            {
+              "id": "other",
+              "label": "Test"
+            },
+            {
+              "id": "right",
+              "label": "Validation"
+            }
+          ],
+          "feedback": "Khóa ngưỡng trước khi mở test."
+        }
+      }
+    ]
+  },
+  {
+    "topicId": 52,
+    "lessonRevision": 1,
+    "variants": [
+      {
+        "id": "recall.52.a",
+        "title": "Cost",
+        "field": {
+          "kind": "choice",
+          "id": "answer",
+          "label": "Class weight có chọn luôn threshold vận hành?",
+          "expected": "correct",
+          "options": [
+            {
+              "id": "correct",
+              "label": "Vẫn cần chọn theo validation và chi phí"
+            },
+            {
+              "id": "wrong",
+              "label": "Có, ngưỡng luôn là 0.5"
+            }
+          ],
+          "feedback": "Training và decision có vai trò riêng."
+        }
+      },
+      {
+        "id": "recall.52.b",
+        "title": "Scorer",
+        "field": {
+          "kind": "choice",
+          "id": "answer",
+          "label": "Cost càng thấp càng tốt. Chọn greater_is_better?",
+          "expected": "correct",
+          "options": [
+            {
+              "id": "wrong",
+              "label": "True"
+            },
+            {
+              "id": "correct",
+              "label": "False"
+            }
+          ],
+          "feedback": "SearchCV tối đa scorer."
+        }
+      }
+    ]
+  },
+  {
+    "topicId": 53,
+    "lessonRevision": 1,
+    "variants": [
+      {
+        "id": "recall.53.a",
+        "title": "Coverage",
+        "field": {
+          "kind": "choice",
+          "id": "answer",
+          "label": "Một khoảng 95% có đảm bảo từng ca?",
+          "expected": "correct",
+          "options": [
+            {
+              "id": "correct",
+              "label": "Đọc coverage trên nhóm và giả định"
+            },
+            {
+              "id": "wrong",
+              "label": "Có, mỗi ca chắc chắn 95% không cần kiểm"
+            }
+          ],
+          "feedback": "Coverage là phép đo theo tập."
+        }
+      },
+      {
+        "id": "recall.53.b",
+        "title": "Width",
+        "field": {
+          "kind": "choice",
+          "id": "answer",
+          "label": "Báo khoảng cần thêm gì?",
+          "expected": "correct",
+          "options": [
+            {
+              "id": "wrong",
+              "label": "Chỉ một point estimate"
+            },
+            {
+              "id": "correct",
+              "label": "Coverage và độ rộng"
+            }
+          ],
+          "feedback": "Khoảng rộng/hẹp cần diễn giải theo độ phủ."
+        }
+      }
+    ]
+  },
+  {
+    "topicId": 54,
+    "lessonRevision": 1,
+    "variants": [
+      {
+        "id": "recall.54.a",
+        "title": "Mẫu thuận tiện",
+        "field": {
+          "kind": "choice",
+          "id": "answer",
+          "label": "Chia train/test có sửa frame bị thiếu vùng không?",
+          "expected": "correct",
+          "options": [
+            {
+              "id": "correct",
+              "label": "Frame vẫn thiếu vùng, cần sửa quá trình thu thập."
+            },
+            {
+              "id": "wrong",
+              "label": "Có, chỉ cần tăng test size."
+            }
+          ],
+          "feedback": "Hai tập giữ cùng giới hạn coverage."
+        }
+      },
+      {
+        "id": "recall.54.b",
+        "title": "Trọng số",
+        "field": {
+          "kind": "choice",
+          "id": "answer",
+          "label": "Tầng N=200 và n=20 có trọng số thiết kế nào?",
+          "expected": "correct",
+          "options": [
+            {
+              "id": "wrong",
+              "label": "0.1"
+            },
+            {
+              "id": "correct",
+              "label": "10"
+            }
+          ],
+          "feedback": "Mỗi phần tử mẫu đại diện N/n phần tử."
+        }
+      }
+    ]
+  },
+  {
+    "topicId": 55,
+    "lessonRevision": 1,
+    "variants": [
+      {
+        "id": "recall.55.a",
+        "title": "Quarantine",
+        "field": {
+          "kind": "choice",
+          "id": "answer",
+          "label": "Thay đổi phân bố với schema hợp lệ thường xử lý thế nào?",
+          "expected": "correct",
+          "options": [
+            {
+              "id": "correct",
+              "label": "Cảnh báo và kiểm nguyên nhân"
+            },
+            {
+              "id": "wrong",
+              "label": "Xóa tất cả giá trị hiếm"
+            }
+          ],
+          "feedback": "Giá trị hiếm hoặc dịch chuyển có thể là dữ liệu thật."
+        }
+      },
+      {
+        "id": "recall.55.b",
+        "title": "Null có điều kiện",
+        "field": {
+          "kind": "choice",
+          "id": "answer",
+          "label": "paid_at bắt buộc khi nào?",
+          "expected": "correct",
+          "options": [
+            {
+              "id": "wrong",
+              "label": "Mọi trạng thái"
+            },
+            {
+              "id": "correct",
+              "label": "Khi đơn đã paid theo hợp đồng"
+            }
+          ],
+          "feedback": "Đơn chưa thanh toán có thể chưa có ngày."
+        }
+      }
+    ]
+  },
+  {
+    "topicId": 56,
+    "lessonRevision": 1,
+    "variants": [
+      {
+        "id": "recall.56.a",
+        "title": "Owner",
+        "field": {
+          "kind": "choice",
+          "id": "answer",
+          "label": "Ai chốt định nghĩa dữ liệu?",
+          "expected": "correct",
+          "options": [
+            {
+              "id": "correct",
+              "label": "Owner được chỉ định"
+            },
+            {
+              "id": "wrong",
+              "label": "Mọi consumer tự chọn"
+            }
+          ],
+          "feedback": "Cần trách nhiệm rõ."
+        }
+      },
+      {
+        "id": "recall.56.b",
+        "title": "Lineage",
+        "field": {
+          "kind": "choice",
+          "id": "answer",
+          "label": "Dùng để trả lời gì?",
+          "expected": "correct",
+          "options": [
+            {
+              "id": "wrong",
+              "label": "Chỉ quyền truy cập vào repo"
+            },
+            {
+              "id": "correct",
+              "label": "Output phụ thuộc nguồn và transform nào"
+            }
+          ],
+          "feedback": "Lineage giữ đường đi dữ liệu."
+        }
+      }
+    ]
+  },
+  {
+    "topicId": 57,
+    "lessonRevision": 1,
+    "variants": [
+      {
+        "id": "recall.57.a",
+        "title": "Dữ liệu tối thiểu",
+        "field": {
+          "kind": "choice",
+          "id": "answer",
+          "label": "Báo cáo tổng theo vùng có cần giữ toàn bộ địa chỉ không?",
+          "expected": "correct",
+          "options": [
+            {
+              "id": "correct",
+              "label": "Dùng vùng đủ độ chi tiết, bỏ địa chỉ khỏi bảng phân tích"
+            },
+            {
+              "id": "wrong",
+              "label": "Giữ địa chỉ để phòng khi cần"
+            }
+          ],
+          "feedback": "Tối thiểu hóa theo grain và mục đích."
+        }
+      },
+      {
+        "id": "recall.57.b",
+        "title": "Log",
+        "field": {
+          "kind": "choice",
+          "id": "answer",
+          "label": "Lỗi parse có cần log nguyên dòng chứa email không?",
+          "expected": "correct",
+          "options": [
+            {
+              "id": "wrong",
+              "label": "Ghi email nếu không đổi dtype"
+            },
+            {
+              "id": "correct",
+              "label": "Dùng mã lỗi và mã job đủ để điều tra"
+            }
+          ],
+          "feedback": "Log cần bảo vệ dữ liệu như kho chính."
+        }
+      }
+    ]
+  },
+  {
+    "topicId": 58,
+    "lessonRevision": 1,
+    "variants": [
+      {
+        "id": "recall.58.a",
+        "title": "Precision",
+        "field": {
+          "kind": "choice",
+          "id": "answer",
+          "label": "Precision dùng mẫu số nào?",
+          "expected": "correct",
+          "options": [
+            {
+              "id": "correct",
+              "label": "TP+FP"
+            },
+            {
+              "id": "wrong",
+              "label": "TP+FN"
+            }
+          ],
+          "feedback": "Precision điều kiện trên dự báo dương."
+        }
+      },
+      {
+        "id": "recall.58.b",
+        "title": "Caveat",
+        "field": {
+          "kind": "choice",
+          "id": "answer",
+          "label": "Slice giao nhau có 5 mẫu nên báo gì?",
+          "expected": "correct",
+          "options": [
+            {
+              "id": "wrong",
+              "label": "Cam kết parity trên toàn dân số"
+            },
+            {
+              "id": "correct",
+              "label": "Cỡ mẫu và mức độ bất định"
+            }
+          ],
+          "feedback": "Mẫu nhỏ cần giới hạn diễn giải."
+        }
+      }
+    ]
+  },
+  {
+    "topicId": 59,
+    "lessonRevision": 1,
+    "variants": [
+      {
+        "id": "recall.59.a",
+        "title": "Capacity",
+        "field": {
+          "kind": "choice",
+          "id": "answer",
+          "label": "Chỉ gọi được 50 người. Chỉ số trực tiếp cho chất lượng danh sách là gì?",
+          "expected": "correct",
+          "options": [
+            {
+              "id": "correct",
+              "label": "Precision tại top 50"
+            },
+            {
+              "id": "wrong",
+              "label": "Accuracy toàn bộ"
+            }
+          ],
+          "feedback": "Danh sách gọi là tập 50 đối tượng đầu."
+        }
+      },
+      {
+        "id": "recall.59.b",
+        "title": "Horizon",
+        "field": {
+          "kind": "choice",
+          "id": "answer",
+          "label": "Tại sao phải ghi prediction time?",
+          "expected": "correct",
+          "options": [
+            {
+              "id": "wrong",
+              "label": "Để tăng số lượng feature tương lai"
+            },
+            {
+              "id": "correct",
+              "label": "Nó xác định cửa sổ nhãn và thông tin nào có sẵn"
+            }
+          ],
+          "feedback": "Mốc thời gian giúp đánh giá đúng công việc sẽ triển khai."
+        }
+      }
+    ]
+  },
+  {
+    "topicId": 60,
+    "lessonRevision": 1,
+    "variants": [
+      {
+        "id": "recall.60.a",
+        "title": "AOV",
+        "field": {
+          "kind": "choice",
+          "id": "answer",
+          "label": "Có thể AVG giữa hai AOV có số đơn khác nhau không?",
+          "expected": "correct",
+          "options": [
+            {
+              "id": "correct",
+              "label": "Dùng tổng revenue chia tổng orders"
+            },
+            {
+              "id": "wrong",
+              "label": "Dùng AVG hai AOV theo kênh"
+            }
+          ],
+          "feedback": "Tỷ lệ gộp lấy trọng số theo mẫu số."
+        }
+      },
+      {
+        "id": "recall.60.b",
+        "title": "Retention",
+        "field": {
+          "kind": "choice",
+          "id": "answer",
+          "label": "Mẫu số của retention khách mua là gì?",
+          "expected": "correct",
+          "options": [
+            {
+              "id": "wrong",
+              "label": "Toàn bộ khách truy cập kỳ kế tiếp"
+            },
+            {
+              "id": "correct",
+              "label": "Toàn bộ buyer của cohort kỳ gốc"
+            }
+          ],
+          "feedback": "Theo dõi sự quay lại của chính cohort kỳ gốc."
+        }
+      }
+    ]
+  },
+  {
+    "topicId": 61,
+    "lessonRevision": 1,
+    "variants": [
+      {
+        "id": "recall.61.a",
+        "title": "Censoring",
+        "field": {
+          "kind": "choice",
+          "id": "answer",
+          "label": "Ô M3 chưa kịp quan sát là gì?",
+          "expected": "correct",
+          "options": [
+            {
+              "id": "correct",
+              "label": "Null"
+            },
+            {
+              "id": "wrong",
+              "label": "0"
+            }
+          ],
+          "feedback": "0 có nghĩa đã đo và thấy không hoạt động."
+        }
+      },
+      {
+        "id": "recall.61.b",
+        "title": "Cohort",
+        "field": {
+          "kind": "choice",
+          "id": "answer",
+          "label": "Mẫu số user retention có thay theo tuổi?",
+          "expected": "correct",
+          "options": [
+            {
+              "id": "wrong",
+              "label": "Dùng người active ở tuổi k"
+            },
+            {
+              "id": "correct",
+              "label": "Giữ số user gốc của cohort"
+            }
+          ],
+          "feedback": "Giữ mẫu số giúp so tỷ lệ."
+        }
+      }
+    ]
+  },
+  {
+    "topicId": 62,
+    "lessonRevision": 1,
+    "variants": [
+      {
+        "id": "recall.62.a",
+        "title": "Step conversion",
+        "field": {
+          "kind": "choice",
+          "id": "answer",
+          "label": "Biểu thức conversion từ cart tới checkout?",
+          "expected": "correct",
+          "options": [
+            {
+              "id": "correct",
+              "label": "Checkout users / cart users"
+            },
+            {
+              "id": "wrong",
+              "label": "Checkout users / visit users"
+            }
+          ],
+          "feedback": "Mẫu số là bước trước."
+        }
+      },
+      {
+        "id": "recall.62.b",
+        "title": "Device",
+        "field": {
+          "kind": "choice",
+          "id": "answer",
+          "label": "User đổi device giữa luồng. Phân ở đâu?",
+          "expected": "correct",
+          "options": [
+            {
+              "id": "wrong",
+              "label": "Đếm một lần ở mỗi device"
+            },
+            {
+              "id": "correct",
+              "label": "Theo device tại visit đầu nếu contract đã chốt"
+            }
+          ],
+          "feedback": "Giữ grain user."
+        }
+      }
+    ]
+  },
+  {
+    "topicId": 63,
+    "lessonRevision": 1,
+    "variants": [
+      {
+        "id": "recall.63.a",
+        "title": "RFM cutoff",
+        "field": {
+          "kind": "choice",
+          "id": "answer",
+          "label": "Giữ giao dịch sau as_of để tính RFM?",
+          "expected": "correct",
+          "options": [
+            {
+              "id": "correct",
+              "label": "Chỉ dùng giao dịch tới as_of"
+            },
+            {
+              "id": "wrong",
+              "label": "Giữ mọi giao dịch đã có trong kho"
+            }
+          ],
+          "feedback": "Snapshot phải khớp thời điểm hành động."
+        }
+      },
+      {
+        "id": "recall.63.b",
+        "title": "Recency",
+        "field": {
+          "kind": "choice",
+          "id": "answer",
+          "label": "R nhỏ hơn nghĩa là gì?",
+          "expected": "correct",
+          "options": [
+            {
+              "id": "wrong",
+              "label": "Doanh thu thấp hơn"
+            },
+            {
+              "id": "correct",
+              "label": "Lần mua gần hơn"
+            }
+          ],
+          "feedback": "R là số ngày đã qua."
+        }
+      }
+    ]
+  },
+  {
+    "topicId": 64,
+    "lessonRevision": 1,
+    "variants": [
+      {
+        "id": "recall.64.a",
+        "title": "Censor",
+        "field": {
+          "kind": "choice",
+          "id": "answer",
+          "label": "Censor có làm S(t) rơi không?",
+          "expected": "correct",
+          "options": [
+            {
+              "id": "correct",
+              "label": "Không trực tiếp; chỉ đổi risk sau mốc"
+            },
+            {
+              "id": "wrong",
+              "label": "Có, luôn như event"
+            }
+          ],
+          "feedback": "KM chỉ rơi khi có event."
+        }
+      },
+      {
+        "id": "recall.64.b",
+        "title": "Median",
+        "field": {
+          "kind": "choice",
+          "id": "answer",
+          "label": "Nếu S chưa xuống 0,5?",
+          "expected": "correct",
+          "options": [
+            {
+              "id": "wrong",
+              "label": "Median bằng ngày cuối"
+            },
+            {
+              "id": "correct",
+              "label": "Median chưa ước lượng được"
+            }
+          ],
+          "feedback": "Đường chưa đạt ngưỡng."
+        }
+      }
+    ]
+  },
+  {
+    "topicId": 65,
+    "lessonRevision": 1,
+    "variants": [
+      {
+        "id": "recall.65.a",
+        "title": "Cutoff",
+        "field": {
+          "kind": "choice",
+          "id": "answer",
+          "label": "Item truth có được dùng tạo profile?",
+          "expected": "correct",
+          "options": [
+            {
+              "id": "correct",
+              "label": "Chỉ dùng sau cutoff để đo"
+            },
+            {
+              "id": "wrong",
+              "label": "Có, giúp score nhanh hơn"
+            }
+          ],
+          "feedback": "Giữ tách đánh giá."
+        }
+      },
+      {
+        "id": "recall.65.b",
+        "title": "Top K",
+        "field": {
+          "kind": "choice",
+          "id": "answer",
+          "label": "Recall@K chia theo gì?",
+          "expected": "correct",
+          "options": [
+            {
+              "id": "wrong",
+              "label": "K luôn luôn"
+            },
+            {
+              "id": "correct",
+              "label": "Số item liên quan trong truth"
+            }
+          ],
+          "feedback": "Precision mới dùng K."
+        }
+      }
+    ]
+  },
+  {
+    "topicId": 66,
+    "lessonRevision": 1,
+    "variants": [
+      {
+        "id": "recall.66.a",
+        "title": "Dangling",
+        "field": {
+          "kind": "choice",
+          "id": "answer",
+          "label": "Node không có cạnh được xử lý như thế nào khi PageRank?",
+          "expected": "correct",
+          "options": [
+            {
+              "id": "correct",
+              "label": "Phân bổ đều rank của nó theo cấu hình"
+            },
+            {
+              "id": "wrong",
+              "label": "Làm mất rank"
+            }
+          ],
+          "feedback": "Giữ tổng xác suất."
+        }
+      },
+      {
+        "id": "recall.66.b",
+        "title": "Topology",
+        "field": {
+          "kind": "choice",
+          "id": "answer",
+          "label": "Centrality có đo tác động causal?",
+          "expected": "correct",
+          "options": [
+            {
+              "id": "wrong",
+              "label": "Có"
+            },
+            {
+              "id": "correct",
+              "label": "Chỉ mô tả cấu trúc theo metric"
+            }
+          ],
+          "feedback": "Causal cần thiết kế khác."
+        }
+      }
+    ]
+  },
+  {
+    "topicId": 67,
+    "lessonRevision": 1,
+    "variants": [
+      {
+        "id": "recall.67.a",
+        "title": "Distance",
+        "field": {
+          "kind": "choice",
+          "id": "answer",
+          "label": "Lat/lon có dùng Euclid như mét không?",
+          "expected": "correct",
+          "options": [
+            {
+              "id": "correct",
+              "label": "Cần chiếu phù hợp hoặc tính geodesic"
+            },
+            {
+              "id": "wrong",
+              "label": "Có, độ là mét"
+            }
+          ],
+          "feedback": "Đơn vị phải khớp phương pháp."
+        }
+      },
+      {
+        "id": "recall.67.b",
+        "title": "Join",
+        "field": {
+          "kind": "choice",
+          "id": "answer",
+          "label": "Trước khi spatial join làm gì?",
+          "expected": "correct",
+          "options": [
+            {
+              "id": "wrong",
+              "label": "Đổi nhãn tùy ý"
+            },
+            {
+              "id": "correct",
+              "label": "Kiểm hai CRS tương thích"
+            }
+          ],
+          "feedback": "Các layer phải quy về hệ phù hợp."
+        }
+      }
+    ]
+  },
+  {
+    "topicId": 68,
+    "lessonRevision": 1,
+    "variants": [
+      {
+        "id": "recall.68.a",
+        "title": "Grain",
+        "field": {
+          "kind": "choice",
+          "id": "answer",
+          "label": "Một fact order item có một dòng cho gì?",
+          "expected": "correct",
+          "options": [
+            {
+              "id": "correct",
+              "label": "Một mục hàng trong đơn"
+            },
+            {
+              "id": "wrong",
+              "label": "Một đơn và các dòng dưới cùng"
+            }
+          ],
+          "feedback": "Mỗi bảng cần một grain duy nhất."
+        }
+      },
+      {
+        "id": "recall.68.b",
+        "title": "Fan-out",
+        "field": {
+          "kind": "choice",
+          "id": "answer",
+          "label": "Kiểm gì khi join nhân doanh thu?",
+          "expected": "correct",
+          "options": [
+            {
+              "id": "wrong",
+              "label": "Bỏ cột revenue"
+            },
+            {
+              "id": "correct",
+              "label": "Uniqueness dimension ở khóa nối"
+            }
+          ],
+          "feedback": "Khóa trùng nhân các dòng fact."
+        }
+      }
+    ]
+  },
+  {
+    "topicId": 69,
+    "lessonRevision": 1,
+    "variants": [
+      {
+        "id": "recall.69.a",
+        "title": "Rerun",
+        "field": {
+          "kind": "choice",
+          "id": "answer",
+          "label": "Kỳ vọng khi cùng batch chạy lại?",
+          "expected": "correct",
+          "options": [
+            {
+              "id": "correct",
+              "label": "Target giữ nguyên và không duplicate"
+            },
+            {
+              "id": "wrong",
+              "label": "Số dòng tăng gấp đôi"
+            }
+          ],
+          "feedback": "Idempotency giữ kết quả."
+        }
+      },
+      {
+        "id": "recall.69.b",
+        "title": "Watermark",
+        "field": {
+          "kind": "choice",
+          "id": "answer",
+          "label": "Checkpoint cập nhật trước hay sau dữ liệu?",
+          "expected": "correct",
+          "options": [
+            {
+              "id": "wrong",
+              "label": "Trước mọi thao tác ghi"
+            },
+            {
+              "id": "correct",
+              "label": "Sau validate/ghi thành công, ưu tiên cùng commit"
+            }
+          ],
+          "feedback": "Tránh bỏ qua batch sau sự cố."
+        }
+      }
+    ]
+  },
+  {
+    "topicId": 70,
+    "lessonRevision": 1,
+    "variants": [
+      {
+        "id": "recall.70.a",
+        "title": "Failure",
+        "field": {
+          "kind": "choice",
+          "id": "answer",
+          "label": "Validate failed thì train làm gì?",
+          "expected": "correct",
+          "options": [
+            {
+              "id": "correct",
+              "label": "Bị skip theo dependency"
+            },
+            {
+              "id": "wrong",
+              "label": "Luôn chạy"
+            }
+          ],
+          "feedback": "Không fit dữ liệu sai."
+        }
+      },
+      {
+        "id": "recall.70.b",
+        "title": "Idempotent",
+        "field": {
+          "kind": "choice",
+          "id": "answer",
+          "label": "Retry có thể ghi gì?",
+          "expected": "correct",
+          "options": [
+            {
+              "id": "wrong",
+              "label": "Thêm duplicate để chắc chắn"
+            },
+            {
+              "id": "correct",
+              "label": "Cùng output cuối theo khóa"
+            }
+          ],
+          "feedback": "Replay an toàn."
+        }
+      }
+    ]
+  },
+  {
+    "topicId": 71,
+    "lessonRevision": 1,
+    "variants": [
+      {
+        "id": "recall.71.a",
+        "title": "Clock",
+        "field": {
+          "kind": "choice",
+          "id": "answer",
+          "label": "Event time là gì?",
+          "expected": "correct",
+          "options": [
+            {
+              "id": "correct",
+              "label": "Mốc sự kiện ở nguồn"
+            },
+            {
+              "id": "wrong",
+              "label": "Thời điểm job bắt đầu"
+            }
+          ],
+          "feedback": "Window thường bám event time."
+        }
+      },
+      {
+        "id": "recall.71.b",
+        "title": "Retry",
+        "field": {
+          "kind": "choice",
+          "id": "answer",
+          "label": "At-least-once có thể đưa trùng không?",
+          "expected": "correct",
+          "options": [
+            {
+              "id": "wrong",
+              "label": "Không bao giờ"
+            },
+            {
+              "id": "correct",
+              "label": "Có, cần dedupe/merge"
+            }
+          ],
+          "feedback": "Retry có thể phát lại."
+        }
+      }
+    ]
+  },
+  {
+    "topicId": 72,
+    "lessonRevision": 1,
+    "variants": [
+      {
+        "id": "recall.72.a",
+        "title": "Availability",
+        "field": {
+          "kind": "choice",
+          "id": "answer",
+          "label": "Order xảy ra trước nhưng tới sau as_of có dùng?",
+          "expected": "correct",
+          "options": [
+            {
+              "id": "correct",
+              "label": "Không dùng cho quyết định tại as_of"
+            },
+            {
+              "id": "wrong",
+              "label": "Dùng vì event time sớm"
+            }
+          ],
+          "feedback": "Phải có trong hệ thống lúc đó."
+        }
+      },
+      {
+        "id": "recall.72.b",
+        "title": "Parity",
+        "field": {
+          "kind": "choice",
+          "id": "answer",
+          "label": "Dùng feature khác công thức ở inference gọi vấn đề gì?",
+          "expected": "correct",
+          "options": [
+            {
+              "id": "wrong",
+              "label": "Cold start"
+            },
+            {
+              "id": "correct",
+              "label": "Training-serving skew"
+            }
+          ],
+          "feedback": "Kiểm logic theo version."
+        }
+      }
+    ]
+  },
+  {
+    "topicId": 73,
+    "lessonRevision": 1,
+    "variants": [
+      {
+        "id": "recall.73.a",
+        "title": "Snapshot",
+        "field": {
+          "kind": "choice",
+          "id": "answer",
+          "label": "Vì sao ghi tên bảng chưa đủ để tái lập?",
+          "expected": "correct",
+          "options": [
+            {
+              "id": "correct",
+              "label": "Dữ liệu có thể thay đổi sau lần chạy"
+            },
+            {
+              "id": "wrong",
+              "label": "Tên bảng tự ghi nội dung mọi phiên bản"
+            }
+          ],
+          "feedback": "Snapshot và checksum xác nhận phiên bản input."
+        }
+      },
+      {
+        "id": "recall.73.b",
+        "title": "Seed",
+        "field": {
+          "kind": "choice",
+          "id": "answer",
+          "label": "Cùng seed có bảo đảm bitwise trên mọi phần cứng?",
+          "expected": "correct",
+          "options": [
+            {
+              "id": "wrong",
+              "label": "Có, nếu seed là số nguyên"
+            },
+            {
+              "id": "correct",
+              "label": "Cần ghi môi trường và kiểm dung sai"
+            }
+          ],
+          "feedback": "Tính toán có thể khác backend và thứ tự cộng."
+        }
+      }
+    ]
+  },
+  {
+    "topicId": 74,
+    "lessonRevision": 1,
+    "variants": [
+      {
+        "id": "recall.74.a",
+        "title": "Unknown key",
+        "field": {
+          "kind": "choice",
+          "id": "answer",
+          "label": "Khóa typo nên áp default im lặng không?",
+          "expected": "correct",
+          "options": [
+            {
+              "id": "correct",
+              "label": "Báo lỗi schema"
+            },
+            {
+              "id": "wrong",
+              "label": "Có, dễ chạy hơn"
+            }
+          ],
+          "feedback": "Silent fallback gây mô hình sai."
+        }
+      },
+      {
+        "id": "recall.74.b",
+        "title": "Env",
+        "field": {
+          "kind": "choice",
+          "id": "answer",
+          "label": "os.getenv thường trả dạng gì?",
+          "expected": "correct",
+          "options": [
+            {
+              "id": "wrong",
+              "label": "Luôn số"
+            },
+            {
+              "id": "correct",
+              "label": "Chuỗi hoặc None"
+            }
+          ],
+          "feedback": "Chuyển kiểu và kiểm miền."
+        }
+      }
+    ]
+  },
+  {
+    "topicId": 75,
+    "lessonRevision": 1,
+    "variants": [
+      {
+        "id": "recall.75.a",
+        "title": "Log level",
+        "field": {
+          "kind": "choice",
+          "id": "answer",
+          "label": "Hoàn tất một request bình thường ghi mức nào?",
+          "expected": "correct",
+          "options": [
+            {
+              "id": "correct",
+              "label": "INFO"
+            },
+            {
+              "id": "wrong",
+              "label": "CRITICAL"
+            }
+          ],
+          "feedback": "Mức INFO ghi hoạt động bình thường."
+        }
+      },
+      {
+        "id": "recall.75.b",
+        "title": "Stack trace",
+        "field": {
+          "kind": "choice",
+          "id": "answer",
+          "label": "API nào thêm thông tin exception trong except?",
+          "expected": "correct",
+          "options": [
+            {
+              "id": "wrong",
+              "label": "logger.info()"
+            },
+            {
+              "id": "correct",
+              "label": "logger.exception()"
+            }
+          ],
+          "feedback": "LogRecord có exc_info khi dùng logger.exception."
+        }
+      }
+    ]
+  },
+  {
+    "topicId": 76,
+    "lessonRevision": 1,
+    "variants": [
+      {
+        "id": "recall.76.a",
+        "title": "Entry point",
+        "field": {
+          "kind": "choice",
+          "id": "answer",
+          "label": "Cách chạy train.py trong package có import tương đối?",
+          "expected": "correct",
+          "options": [
+            {
+              "id": "correct",
+              "label": "python -m package.train"
+            },
+            {
+              "id": "wrong",
+              "label": "python -m package/train.py"
+            }
+          ],
+          "feedback": "-m nhận tên module."
+        }
+      },
+      {
+        "id": "recall.76.b",
+        "title": "Ranh giới",
+        "field": {
+          "kind": "choice",
+          "id": "answer",
+          "label": "Đặt feature dùng ở train và predict ở đâu?",
+          "expected": "correct",
+          "options": [
+            {
+              "id": "wrong",
+              "label": "Trong hai bản sao notebook"
+            },
+            {
+              "id": "correct",
+              "label": "Trong một module dùng chung"
+            }
+          ],
+          "feedback": "Cùng biến đổi giúp tránh sai khác."
+        }
+      }
+    ]
+  },
+  {
+    "topicId": 77,
+    "lessonRevision": 1,
+    "variants": [
+      {
+        "id": "recall.77.a",
+        "title": "Type hint",
+        "field": {
+          "kind": "choice",
+          "id": "answer",
+          "label": "Kiểu phù hợp cho danh sách ID chuỗi?",
+          "expected": "correct",
+          "options": [
+            {
+              "id": "correct",
+              "label": "list[str]"
+            },
+            {
+              "id": "wrong",
+              "label": "list[int]"
+            }
+          ],
+          "feedback": "Giữ kiểu phù hợp hợp đồng dữ liệu."
+        }
+      },
+      {
+        "id": "recall.77.b",
+        "title": "Side effect",
+        "field": {
+          "kind": "choice",
+          "id": "answer",
+          "label": "Hàm tính điểm nên thay đổi input không?",
+          "expected": "correct",
+          "options": [
+            {
+              "id": "wrong",
+              "label": "Sửa input ngầm để giảm vài dòng"
+            },
+            {
+              "id": "correct",
+              "label": "Chỉ trả điểm theo hợp đồng hàm thuần"
+            }
+          ],
+          "feedback": "Hàm thuần giữ yêu cầu của caller."
+        }
+      }
+    ]
+  },
+  {
+    "topicId": 78,
+    "lessonRevision": 1,
+    "variants": [
+      {
+        "id": "recall.78.a",
+        "title": "README",
+        "field": {
+          "kind": "choice",
+          "id": "answer",
+          "label": "Một lệnh chạy cần ghi kèm gì?",
+          "expected": "correct",
+          "options": [
+            {
+              "id": "correct",
+              "label": "Môi trường, thư mục chạy và đầu ra dự kiến"
+            },
+            {
+              "id": "wrong",
+              "label": "Chỉ tên project"
+            }
+          ],
+          "feedback": "Người mới tái lập theo các điều kiện thực tế."
+        }
+      },
+      {
+        "id": "recall.78.b",
+        "title": "Data card",
+        "field": {
+          "kind": "choice",
+          "id": "answer",
+          "label": "Thông tin nào giúp đánh giá dữ liệu dùng lại?",
+          "expected": "correct",
+          "options": [
+            {
+              "id": "wrong",
+              "label": "Chỉ tên model"
+            },
+            {
+              "id": "correct",
+              "label": "Nguồn, schema, điều kiện dùng và giới hạn"
+            }
+          ],
+          "feedback": "Data card ghi thông tin về dữ liệu."
+        }
+      }
+    ]
+  },
+  {
+    "topicId": 79,
+    "lessonRevision": 1,
+    "variants": [
+      {
+        "id": "recall.79.a",
+        "title": "Mẫu số",
+        "field": {
+          "kind": "choice",
+          "id": "answer",
+          "label": "So tỷ lệ bỏ sót trong nhóm nên chia theo gì?",
+          "expected": "correct",
+          "options": [
+            {
+              "id": "correct",
+              "label": "Tổng nhãn dương trong nhóm"
+            },
+            {
+              "id": "wrong",
+              "label": "Toàn bộ mẫu gồm các nhóm khác"
+            }
+          ],
+          "feedback": "FNR dùng TP + FN của nhóm."
+        }
+      },
+      {
+        "id": "recall.79.b",
+        "title": "Label review",
+        "field": {
+          "kind": "choice",
+          "id": "answer",
+          "label": "Cờ nhãn nghi vấn cho biết gì?",
+          "expected": "correct",
+          "options": [
+            {
+              "id": "wrong",
+              "label": "Nhãn chắc chắn sai"
+            },
+            {
+              "id": "correct",
+              "label": "Trường hợp cần kiểm nhãn"
+            }
+          ],
+          "feedback": "Audit tạo giả thuyết có thể kiểm."
+        }
+      }
+    ]
+  },
+  {
+    "topicId": 80,
+    "lessonRevision": 1,
+    "variants": [
+      {
+        "id": "recall.80.a",
+        "title": "Baseline",
+        "field": {
+          "kind": "choice",
+          "id": "answer",
+          "label": "Dùng central tendency nào cho dự đoán hằng với MAE?",
+          "expected": "correct",
+          "options": [
+            {
+              "id": "correct",
+              "label": "Median train"
+            },
+            {
+              "id": "wrong",
+              "label": "Mean holdout"
+            }
+          ],
+          "feedback": "Chỉ fit trên train."
+        }
+      },
+      {
+        "id": "recall.80.b",
+        "title": "Seasonal naive",
+        "field": {
+          "kind": "choice",
+          "id": "answer",
+          "label": "Dự đoán thứ Hai với bước mùa vụ tuần dùng gì?",
+          "expected": "correct",
+          "options": [
+            {
+              "id": "wrong",
+              "label": "Nhìn trước kết quả thứ Hai"
+            },
+            {
+              "id": "correct",
+              "label": "Thứ Hai tuần trước"
+            }
+          ],
+          "feedback": "Baseline cần dữ liệu có tại lúc dự báo."
+        }
+      }
+    ]
+  },
+  {
+    "topicId": 81,
+    "lessonRevision": 1,
+    "variants": [
+      {
+        "id": "recall.81.a",
+        "title": "Learning curve",
+        "field": {
+          "kind": "choice",
+          "id": "answer",
+          "label": "Trục X thường là gì?",
+          "expected": "correct",
+          "options": [
+            {
+              "id": "correct",
+              "label": "Số mẫu train"
+            },
+            {
+              "id": "wrong",
+              "label": "max_depth"
+            }
+          ],
+          "feedback": "Validation curve thay hyperparameter."
+        }
+      },
+      {
+        "id": "recall.81.b",
+        "title": "Uncertainty",
+        "field": {
+          "kind": "choice",
+          "id": "answer",
+          "label": "Chỉ một seed có đủ đọc biến động?",
+          "expected": "correct",
+          "options": [
+            {
+              "id": "wrong",
+              "label": "Có, vì trung bình train xác định"
+            },
+            {
+              "id": "correct",
+              "label": "Dùng nhiều split có quy tắc"
+            }
+          ],
+          "feedback": "Có nhiều nguồn biến động từ mẫu."
+        }
+      }
+    ]
+  },
+  {
+    "topicId": 82,
+    "lessonRevision": 1,
+    "variants": [
+      {
+        "id": "recall.82.a",
+        "title": "Sweep",
+        "field": {
+          "kind": "choice",
+          "id": "answer",
+          "label": "Validation curve thay bao nhiêu tham số mỗi lượt?",
+          "expected": "correct",
+          "options": [
+            {
+              "id": "correct",
+              "label": "Một"
+            },
+            {
+              "id": "wrong",
+              "label": "Nhiều tham số không ghi"
+            }
+          ],
+          "feedback": "Giữ điều kiện khác cố định để đọc."
+        }
+      },
+      {
+        "id": "recall.82.b",
+        "title": "Gap",
+        "field": {
+          "kind": "choice",
+          "id": "answer",
+          "label": "Depth tăng khiến train tốt, validation xấu. Gợi ý gì?",
+          "expected": "correct",
+          "options": [
+            {
+              "id": "wrong",
+              "label": "Underfit"
+            },
+            {
+              "id": "correct",
+              "label": "Overfit"
+            }
+          ],
+          "feedback": "Model học train tốt nhưng yếu ở ngoài tập fit."
+        }
+      }
+    ]
+  },
+  {
+    "topicId": 83,
+    "lessonRevision": 1,
+    "variants": [
+      {
+        "id": "recall.83.a",
+        "title": "AUC",
+        "field": {
+          "kind": "choice",
+          "id": "answer",
+          "label": "0.005 AUC là bao nhiêu điểm phần trăm?",
+          "expected": "correct",
+          "options": [
+            {
+              "id": "correct",
+              "label": "0,5"
+            },
+            {
+              "id": "wrong",
+              "label": "5"
+            }
+          ],
+          "feedback": "Nhân 100 khi chuyển sang điểm %."
+        }
+      },
+      {
+        "id": "recall.83.b",
+        "title": "Post-hoc",
+        "field": {
+          "kind": "choice",
+          "id": "answer",
+          "label": "SHAP có thay yêu cầu minh bạch model?",
+          "expected": "correct",
+          "options": [
+            {
+              "id": "wrong",
+              "label": "Có, tự đảm bảo minh bạch hoàn toàn"
+            },
+            {
+              "id": "correct",
+              "label": "Cần đánh giá phạm vi giải thích và yêu cầu riêng"
+            }
+          ],
+          "feedback": "Post-hoc mô tả model theo điều kiện."
+        }
+      }
+    ]
+  },
+  {
+    "topicId": 84,
+    "lessonRevision": 1,
+    "variants": [
+      {
+        "id": "recall.84.a",
+        "title": "Grounding",
+        "field": {
+          "kind": "choice",
+          "id": "answer",
+          "label": "RAG có bypass đánh giá output?",
+          "expected": "correct",
+          "options": [
+            {
+              "id": "correct",
+              "label": "Vẫn cần kiểm retrieved evidence và answer"
+            },
+            {
+              "id": "wrong",
+              "label": "Có, mọi câu trả lời có retrieval đều đúng"
+            }
+          ],
+          "feedback": "Retrieve và generation có thể lỗi riêng."
+        }
+      },
+      {
+        "id": "recall.84.b",
+        "title": "Tokenizer",
+        "field": {
+          "kind": "choice",
+          "id": "answer",
+          "label": "Tăng context theo đơn vị nào?",
+          "expected": "correct",
+          "options": [
+            {
+              "id": "wrong",
+              "label": "Số ký tự tuyệt đối"
+            },
+            {
+              "id": "correct",
+              "label": "Token theo tokenizer"
+            }
+          ],
+          "feedback": "Mỗi tokenizer chia token khác nhau."
+        }
+      }
+    ]
+  },
+  {
+    "topicId": 85,
+    "lessonRevision": 1,
+    "variants": [
+      {
+        "id": "recall.85.a",
+        "title": "Cosine",
+        "field": {
+          "kind": "choice",
+          "id": "answer",
+          "label": "Có dùng cosine trực tiếp cho zero vector?",
+          "expected": "correct",
+          "options": [
+            {
+              "id": "correct",
+              "label": "Không có norm khác 0, cần xử lý riêng"
+            },
+            {
+              "id": "wrong",
+              "label": "Luôn ra 1"
+            }
+          ],
+          "feedback": "Chia cho 0 không xác định."
+        }
+      },
+      {
+        "id": "recall.85.b",
+        "title": "Retrieval",
+        "field": {
+          "kind": "choice",
+          "id": "answer",
+          "label": "Test retrieval tốt cần gì?",
+          "expected": "correct",
+          "options": [
+            {
+              "id": "wrong",
+              "label": "Chỉ một ví dụ giống từ"
+            },
+            {
+              "id": "correct",
+              "label": "Labeled queries và số đo top-K"
+            }
+          ],
+          "feedback": "Giữ dữ liệu đánh giá có evidence."
+        }
+      }
+    ]
+  },
+  {
+    "topicId": 86,
+    "lessonRevision": 1,
+    "variants": [
+      {
+        "id": "recall.86.a",
+        "title": "Filter",
+        "field": {
+          "kind": "choice",
+          "id": "answer",
+          "label": "Metadata filter có vai trò gì?",
+          "expected": "correct",
+          "options": [
+            {
+              "id": "correct",
+              "label": "Thu hẹp tập ứng viên theo thuộc tính"
+            },
+            {
+              "id": "wrong",
+              "label": "Chỉ thay phép tính cosine"
+            }
+          ],
+          "feedback": "Filter là điều kiện truy vấn."
+        }
+      },
+      {
+        "id": "recall.86.b",
+        "title": "ANN",
+        "field": {
+          "kind": "choice",
+          "id": "answer",
+          "label": "Đo recall ANN so với gì?",
+          "expected": "correct",
+          "options": [
+            {
+              "id": "wrong",
+              "label": "Kết quả ANN lần trước duy nhất"
+            },
+            {
+              "id": "correct",
+              "label": "Chuẩn exact"
+            }
+          ],
+          "feedback": "Exact dùng làm oracle."
+        }
+      }
+    ]
+  },
+  {
+    "topicId": 87,
+    "lessonRevision": 1,
+    "variants": [
+      {
+        "id": "recall.87.a",
+        "title": "Debug",
+        "field": {
+          "kind": "choice",
+          "id": "answer",
+          "label": "Nguồn đúng thiếu khỏi top-k, sửa phần nào trước?",
+          "expected": "correct",
+          "options": [
+            {
+              "id": "correct",
+              "label": "Retriever/split/filter"
+            },
+            {
+              "id": "wrong",
+              "label": "Chỉ thay style output"
+            }
+          ],
+          "feedback": "Cần tìm đúng evidence."
+        }
+      },
+      {
+        "id": "recall.87.b",
+        "title": "Citation",
+        "field": {
+          "kind": "choice",
+          "id": "answer",
+          "label": "Citation có đủ chỉ cần đúng domain?",
+          "expected": "correct",
+          "options": [
+            {
+              "id": "wrong",
+              "label": "Chỉ cần domain gần"
+            },
+            {
+              "id": "correct",
+              "label": "Cần hỗ trợ claim cụ thể"
+            }
+          ],
+          "feedback": "Đoạn trích phải gắn câu trả lời."
+        }
+      }
+    ]
+  },
+  {
+    "topicId": 88,
+    "lessonRevision": 1,
+    "variants": [
+      {
+        "id": "recall.88.a",
+        "title": "MRR",
+        "field": {
+          "kind": "choice",
+          "id": "answer",
+          "label": "Nguồn đúng đầu tiên hạng 4, RR?",
+          "expected": "correct",
+          "options": [
+            {
+              "id": "correct",
+              "label": "0.25"
+            },
+            {
+              "id": "wrong",
+              "label": "4"
+            }
+          ],
+          "feedback": "Reciprocal rank là 1/hạng."
+        }
+      },
+      {
+        "id": "recall.88.b",
+        "title": "Grounded",
+        "field": {
+          "kind": "choice",
+          "id": "answer",
+          "label": "Có thể đúng đáp án mà thiếu grounding?",
+          "expected": "correct",
+          "options": [
+            {
+              "id": "wrong",
+              "label": "Không"
+            },
+            {
+              "id": "correct",
+              "label": "Có, nếu không có nguồn hỗ trợ"
+            }
+          ],
+          "feedback": "Correctness và faithfulness khác điều kiện."
+        }
+      }
+    ]
+  },
+  {
+    "topicId": 89,
+    "lessonRevision": 1,
+    "variants": [
+      {
+        "id": "recall.89.a",
+        "title": "Schema",
+        "field": {
+          "kind": "choice",
+          "id": "answer",
+          "label": "JSON đúng cấu trúc có chắc đúng ý nghĩa?",
+          "expected": "correct",
+          "options": [
+            {
+              "id": "correct",
+              "label": "Cần đối chiếu với expected/evidence"
+            },
+            {
+              "id": "wrong",
+              "label": "Có, parse là đủ"
+            }
+          ],
+          "feedback": "Hai phép kiểm có vai trò riêng."
+        }
+      },
+      {
+        "id": "recall.89.b",
+        "title": "Version",
+        "field": {
+          "kind": "choice",
+          "id": "answer",
+          "label": "Khi sửa prompt làm gì tiếp?",
+          "expected": "correct",
+          "options": [
+            {
+              "id": "wrong",
+              "label": "Xóa các lỗi cũ"
+            },
+            {
+              "id": "correct",
+              "label": "Ghi revision và chạy lại bộ eval"
+            }
+          ],
+          "feedback": "Giữ cơ sở so sánh."
+        }
+      }
+    ]
+  },
+  {
+    "topicId": 90,
+    "lessonRevision": 1,
+    "variants": [
+      {
+        "id": "recall.90.a",
+        "title": "Least privilege",
+        "field": {
+          "kind": "choice",
+          "id": "answer",
+          "label": "Task chỉ cần đọc thì cấp quyền gì?",
+          "expected": "correct",
+          "options": [
+            {
+              "id": "correct",
+              "label": "Chỉ quyền đọc phạm vi cần"
+            },
+            {
+              "id": "wrong",
+              "label": "Toàn quyền ghi/xóa"
+            }
+          ],
+          "feedback": "Giới hạn quyền để giảm phạm vi tác động."
+        }
+      },
+      {
+        "id": "recall.90.b",
+        "title": "Approval",
+        "field": {
+          "kind": "choice",
+          "id": "answer",
+          "label": "Model tự ghi approved có đủ không?",
+          "expected": "correct",
+          "options": [
+            {
+              "id": "wrong",
+              "label": "Đủ nếu JSON hợp schema"
+            },
+            {
+              "id": "correct",
+              "label": "Phải xác minh qua nguồn tin cậy"
+            }
+          ],
+          "feedback": "Schema và quyền là hai điều kiện khác nhau."
+        }
+      }
+    ]
+  },
+  {
+    "topicId": 91,
+    "lessonRevision": 1,
+    "variants": [
+      {
+        "id": "recall.91.a",
+        "title": "Stakeholder",
+        "field": {
+          "kind": "choice",
+          "id": "answer",
+          "label": "Tài liệu điều hành bắt đầu từ gì?",
+          "expected": "correct",
+          "options": [
+            {
+              "id": "correct",
+              "label": "Quyết định người đọc cần chốt"
+            },
+            {
+              "id": "wrong",
+              "label": "Danh sách thư viện dùng để phân tích"
+            }
+          ],
+          "feedback": "Đưa ngữ cảnh quyết định lên đầu."
+        }
+      },
+      {
+        "id": "recall.91.b",
+        "title": "Ngôn ngữ nguyên nhân",
+        "field": {
+          "kind": "choice",
+          "id": "answer",
+          "label": "Chỉ có log quan sát. Diễn đạt gì?",
+          "expected": "correct",
+          "options": [
+            {
+              "id": "wrong",
+              "label": "Chênh lệch chứng minh thay đổi đã gây tác động"
+            },
+            {
+              "id": "correct",
+              "label": "Có chênh lệch và cần kiểm giả thuyết nguyên nhân"
+            }
+          ],
+          "feedback": "Cần bằng chứng phù hợp để kết luận tác động."
+        }
+      }
+    ]
+  },
+  {
+    "topicId": 92,
+    "lessonRevision": 1,
+    "variants": [
+      {
+        "id": "recall.92.a",
+        "title": "Câu hỏi đầu",
+        "field": {
+          "kind": "choice",
+          "id": "answer",
+          "label": "Yêu cầu “dự đoán churn” cần làm rõ gì trước nhất?",
+          "expected": "correct",
+          "options": [
+            {
+              "id": "correct",
+              "label": "Ai dùng kết quả và quyết định gì"
+            },
+            {
+              "id": "wrong",
+              "label": "Chọn thư viện huấn luyện"
+            }
+          ],
+          "feedback": "Chất lượng deliverable phụ thuộc quyết định."
+        }
+      },
+      {
+        "id": "recall.92.b",
+        "title": "Blocker",
+        "field": {
+          "kind": "choice",
+          "id": "answer",
+          "label": "Khi nguồn nhãn đe dọa deadline, báo khi nào?",
+          "expected": "correct",
+          "options": [
+            {
+              "id": "wrong",
+              "label": "Chờ buổi tổng kết"
+            },
+            {
+              "id": "correct",
+              "label": "Báo khi nhận ra tác động và đưa phương án"
+            }
+          ],
+          "feedback": "Stakeholder còn thời gian đổi phạm vi hoặc mốc."
+        }
+      }
+    ]
+  },
+  {
+    "topicId": 93,
+    "lessonRevision": 1,
+    "variants": [
+      {
+        "id": "recall.93.a",
+        "title": "Capstone",
+        "field": {
+          "kind": "choice",
+          "id": "answer",
+          "label": "Tối thiểu capstone vận hành cần bằng chứng gì?",
+          "expected": "correct",
+          "options": [
+            {
+              "id": "correct",
+              "label": "Một luồng có dữ liệu, baseline, đánh giá, entry point và cách chạy"
+            },
+            {
+              "id": "wrong",
+              "label": "Một notebook có point accuracy"
+            }
+          ],
+          "feedback": "Artifact và kiểm thử cho thấy luồng có thể chạy lại."
+        }
+      },
+      {
+        "id": "recall.93.b",
+        "title": "Monitoring",
+        "field": {
+          "kind": "choice",
+          "id": "answer",
+          "label": "Nhãn tới trễ, kiểm gì ngay khi serve?",
+          "expected": "correct",
+          "options": [
+            {
+              "id": "wrong",
+              "label": "F1 thật ngay ở mỗi request"
+            },
+            {
+              "id": "correct",
+              "label": "Schema, lỗi request và phân bố feature"
+            }
+          ],
+          "feedback": "Chất lượng dự đoán cần nhãn khi chúng đã đến."
+        }
+      }
+    ]
+  },
+  {
+    "topicId": 94,
+    "lessonRevision": 1,
+    "variants": [
+      {
+        "id": "recall.94.a",
+        "title": "Stopping",
+        "field": {
+          "kind": "choice",
+          "id": "answer",
+          "label": "Ghi stopping rule khi nào?",
+          "expected": "correct",
+          "options": [
+            {
+              "id": "correct",
+              "label": "Trước khi dữ liệu thử nghiệm được đọc"
+            },
+            {
+              "id": "wrong",
+              "label": "Sau khi p-value xuống dưới .05"
+            }
+          ],
+          "feedback": "Pre-analysis giảm thiên lệch chọn mốc."
+        }
+      },
+      {
+        "id": "recall.94.b",
+        "title": "Unit",
+        "field": {
+          "kind": "choice",
+          "id": "answer",
+          "label": "Randomize theo nhóm nhưng đo cá nhân độc lập được không?",
+          "expected": "correct",
+          "options": [
+            {
+              "id": "wrong",
+              "label": "Luôn được nếu nhiều cá nhân"
+            },
+            {
+              "id": "correct",
+              "label": "Cần phân tích theo cụm hoặc điều chỉnh phụ thuộc"
+            }
+          ],
+          "feedback": "Cỡ mẫu hiệu dụng phụ thuộc tương quan nội cụm."
+        }
+      }
+    ]
+  },
+  {
+    "topicId": 95,
+    "lessonRevision": 1,
+    "variants": [
+      {
+        "id": "recall.95.a",
+        "title": "FWER",
+        "field": {
+          "kind": "choice",
+          "id": "answer",
+          "label": "FWER đo sự kiện nào?",
+          "expected": "correct",
+          "options": [
+            {
+              "id": "correct",
+              "label": "Ít nhất một false positive"
+            },
+            {
+              "id": "wrong",
+              "label": "Tỷ lệ false trên số reject"
+            }
+          ],
+          "feedback": "FWER theo family."
+        }
+      },
+      {
+        "id": "recall.95.b",
+        "title": "BH",
+        "field": {
+          "kind": "choice",
+          "id": "answer",
+          "label": "BH kiểm soát gì theo giả định phù hợp?",
+          "expected": "correct",
+          "options": [
+            {
+              "id": "wrong",
+              "label": "Không bao giờ có một false positive"
+            },
+            {
+              "id": "correct",
+              "label": "FDR"
+            }
+          ],
+          "feedback": "FDR không phải FWER."
+        }
+      }
+    ]
+  },
+  {
+    "topicId": 96,
+    "lessonRevision": 1,
+    "variants": [
+      {
+        "id": "recall.96.a",
+        "title": "MAR",
+        "field": {
+          "kind": "choice",
+          "id": "answer",
+          "label": "MAR cho phép thiếu phụ thuộc gì?",
+          "expected": "correct",
+          "options": [
+            {
+              "id": "correct",
+              "label": "Biến quan sát sau khi condition"
+            },
+            {
+              "id": "wrong",
+              "label": "Chỉ ngẫu nhiên tuyệt đối"
+            }
+          ],
+          "feedback": "MCAR mới nghiêm ngặt hơn."
+        }
+      },
+      {
+        "id": "recall.96.b",
+        "title": "Imputation",
+        "field": {
+          "kind": "choice",
+          "id": "answer",
+          "label": "Mean imputation có bảo toàn variance?",
+          "expected": "correct",
+          "options": [
+            {
+              "id": "wrong",
+              "label": "Luôn giữ nguyên"
+            },
+            {
+              "id": "correct",
+              "label": "Có thể giảm variance giả"
+            }
+          ],
+          "feedback": "Điền cùng một số làm mất biến động."
+        }
+      }
+    ]
+  },
+  {
+    "topicId": 97,
+    "lessonRevision": 1,
+    "variants": [
+      {
+        "id": "recall.97.a",
+        "title": "VIF",
+        "field": {
+          "kind": "choice",
+          "id": "answer",
+          "label": "VIF cao trực tiếp cảnh báo gì?",
+          "expected": "correct",
+          "options": [
+            {
+              "id": "correct",
+              "label": "Hệ số dễ bất ổn khi biến phụ thuộc"
+            },
+            {
+              "id": "wrong",
+              "label": "Dự đoán chắc chắn sai"
+            }
+          ],
+          "feedback": "Dự đoán và inference có tiêu chí riêng."
+        }
+      },
+      {
+        "id": "recall.97.b",
+        "title": "Ridge",
+        "field": {
+          "kind": "choice",
+          "id": "answer",
+          "label": "Ridge hỗ trợ gì?",
+          "expected": "correct",
+          "options": [
+            {
+              "id": "wrong",
+              "label": "Xác nhận quan hệ nhân quả"
+            },
+            {
+              "id": "correct",
+              "label": "Regularize và giảm độ biến động hệ số"
+            }
+          ],
+          "feedback": "Regularization giúp ổn định theo design."
+        }
+      }
+    ]
+  },
+  {
+    "topicId": 98,
+    "lessonRevision": 1,
+    "variants": [
+      {
+        "id": "recall.98.a",
+        "title": "Điểm phần trăm",
+        "field": {
+          "kind": "choice",
+          "id": "answer",
+          "label": "+0,05 điểm % viết dạng tỷ lệ là bao nhiêu?",
+          "expected": "correct",
+          "options": [
+            {
+              "id": "correct",
+              "label": "0,0005"
+            },
+            {
+              "id": "wrong",
+              "label": "0,05"
+            }
+          ],
+          "feedback": "Chia điểm phần trăm cho 100."
+        }
+      },
+      {
+        "id": "recall.98.b",
+        "title": "Khoảng rộng",
+        "field": {
+          "kind": "choice",
+          "id": "answer",
+          "label": "CI chứa 0 và chứa mức tăng đáng làm. Nói gì?",
+          "expected": "correct",
+          "options": [
+            {
+              "id": "wrong",
+              "label": "Đã chứng minh hiệu ứng bằng 0"
+            },
+            {
+              "id": "correct",
+              "label": "Khoảng còn bao gồm cả không cải thiện và cải thiện đáng làm"
+            }
+          ],
+          "feedback": "Không đủ chính xác để loại một trong hai trường hợp."
+        }
+      }
+    ]
+  },
+  {
+    "topicId": 99,
+    "lessonRevision": 1,
+    "variants": [
+      {
+        "id": "recall.99.a",
+        "title": "Semantic",
+        "field": {
+          "kind": "choice",
+          "id": "answer",
+          "label": "Kiểu number giữ nguyên nhưng đơn vị đổi có cần gate?",
+          "expected": "correct",
+          "options": [
+            {
+              "id": "correct",
+              "label": "Có, kiểm contract/version"
+            },
+            {
+              "id": "wrong",
+              "label": "Không vì dtype đúng"
+            }
+          ],
+          "feedback": "Semantics khác làm model sai."
+        }
+      },
+      {
+        "id": "recall.99.b",
+        "title": "Freshness",
+        "field": {
+          "kind": "choice",
+          "id": "answer",
+          "label": "Tại sao age là một phần contract?",
+          "expected": "correct",
+          "options": [
+            {
+              "id": "wrong",
+              "label": "Age chỉ làm đẹp metadata"
+            },
+            {
+              "id": "correct",
+              "label": "Feature có thể quá cũ cho quyết định"
+            }
+          ],
+          "feedback": "Thời điểm là một điều kiện của inference."
+        }
+      }
+    ]
+  },
+  {
+    "topicId": 100,
+    "lessonRevision": 1,
+    "variants": [
+      {
+        "id": "recall.100.a",
+        "title": "SLO",
+        "field": {
+          "kind": "choice",
+          "id": "answer",
+          "label": "Kiểm độ trễ theo thống kê nào?",
+          "expected": "correct",
+          "options": [
+            {
+              "id": "correct",
+              "label": "Theo tail như p95 với tải đã ghi"
+            },
+            {
+              "id": "wrong",
+              "label": "Chỉ nhìn mean"
+            }
+          ],
+          "feedback": "Mean che request chậm."
+        }
+      },
+      {
+        "id": "recall.100.b",
+        "title": "Fallback",
+        "field": {
+          "kind": "choice",
+          "id": "answer",
+          "label": "Dùng prediction cũ khi feature stale có cần gì?",
+          "expected": "correct",
+          "options": [
+            {
+              "id": "wrong",
+              "label": "Trả như dữ liệu mới"
+            },
+            {
+              "id": "correct",
+              "label": "Policy, nhãn stale và giám sát"
+            }
+          ],
+          "feedback": "Caller cần biết nguồn và độ mới."
+        }
+      }
+    ]
+  }
+]

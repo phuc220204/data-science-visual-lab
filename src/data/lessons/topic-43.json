@@ -1,0 +1,1015 @@
+{
+  "lesson": {
+    "schemaVersion": 1,
+    "id": "topic.43",
+    "topicId": 43,
+    "scope": "topic",
+    "status": "review",
+    "revision": 1,
+    "title": "Toán cho Machine Learning: Đại số tuyến tính",
+    "objectives": [
+      {
+        "id": "linear-algebra.concept",
+        "text": "Giải thích phép tính vector và basis."
+      },
+      {
+        "id": "linear-algebra.tool",
+        "text": "Chọn norm, transpose, det, eig, SVD và solve."
+      },
+      {
+        "id": "linear-algebra.bug",
+        "text": "Kiểm chiều trong và chọn solve."
+      },
+      {
+        "id": "linear-algebra.practice",
+        "text": "Đo dot, norm, singular values và reconstruction error."
+      }
+    ],
+    "sourceRefs": [
+      {
+        "section": "objective",
+        "itemIndex": 0
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 0
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 1
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 2
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 3
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 4
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 5
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 6
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 0
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 1
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 2
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 0
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 1
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 0
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 1
+      },
+      {
+        "section": "doneCriteria",
+        "itemIndex": 0
+      }
+    ],
+    "sources": [
+      "linear-algebra.source1"
+    ],
+    "game": {
+      "type": "CODE_REFACTOR_LAB",
+      "language": "python",
+      "mode": "runtime",
+      "starterRef": "linear.shapes.0",
+      "allowedCommandIds": [
+        "run",
+        "submit"
+      ]
+    },
+    "challenges": [
+      {
+        "id": "linear-algebra.concept",
+        "pillar": "essence",
+        "required": true,
+        "prompt": "Đọc shape, dot và hạng",
+        "variantSetId": "linear-algebra.concept.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "linear-algebra.concept.fixtures"
+        },
+        "hints": [
+          "Đọc tình huống.",
+          "Xác định điều cần kiểm.",
+          "Đối chiếu với ví dụ trong Khám phá."
+        ]
+      },
+      {
+        "id": "linear-algebra.tool",
+        "pillar": "tooling",
+        "required": true,
+        "prompt": "Ghép API NumPy theo phép toán",
+        "variantSetId": "linear-algebra.tool.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "linear-algebra.tool.fixtures"
+        },
+        "hints": [
+          "Đọc tình huống.",
+          "Xác định điều cần kiểm.",
+          "Đối chiếu với ví dụ trong Khám phá."
+        ]
+      },
+      {
+        "id": "linear-algebra.bug",
+        "pillar": "pitfall",
+        "required": true,
+        "prompt": "Bắt shape sai và nghịch đảo không phù hợp",
+        "variantSetId": "linear-algebra.bug.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "linear-algebra.bug.fixtures"
+        },
+        "hints": [
+          "Đọc tình huống.",
+          "Xác định điều cần kiểm.",
+          "Đối chiếu với ví dụ trong Khám phá."
+        ]
+      },
+      {
+        "id": "linear-algebra.practice",
+        "pillar": "practice",
+        "required": true,
+        "prompt": "Tính cosine và xấp xỉ rank-k",
+        "variantSetId": "linear-algebra.practice.variants",
+        "validator": {
+          "id": "runtime.code",
+          "version": 1,
+          "fixtureRef": "linear-algebra.practice.fixtures"
+        },
+        "hints": [
+          "Đọc tên cột và hợp đồng đầu ra.",
+          "Chạy thử với fixture đang mở.",
+          "Kiểm trường hợp biên trước khi nộp."
+        ]
+      }
+    ],
+    "coverage": [
+      {
+        "section": "objective",
+        "itemIndex": 0,
+        "competencyId": "linear-algebra.concept",
+        "challengeIds": [
+          "linear-algebra.concept",
+          "linear-algebra.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 0,
+        "competencyId": "linear-algebra.concept",
+        "challengeIds": [
+          "linear-algebra.concept"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 1,
+        "competencyId": "linear-algebra.concept",
+        "challengeIds": [
+          "linear-algebra.concept",
+          "linear-algebra.tool",
+          "linear-algebra.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 2,
+        "competencyId": "linear-algebra.concept",
+        "challengeIds": [
+          "linear-algebra.concept",
+          "linear-algebra.bug"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 3,
+        "competencyId": "linear-algebra.concept",
+        "challengeIds": [
+          "linear-algebra.concept",
+          "linear-algebra.tool",
+          "linear-algebra.bug"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 4,
+        "competencyId": "linear-algebra.concept",
+        "challengeIds": [
+          "linear-algebra.concept"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 5,
+        "competencyId": "linear-algebra.tool",
+        "challengeIds": [
+          "linear-algebra.tool"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 6,
+        "competencyId": "linear-algebra.tool",
+        "challengeIds": [
+          "linear-algebra.tool",
+          "linear-algebra.practice"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 0,
+        "competencyId": "linear-algebra.tool",
+        "challengeIds": [
+          "linear-algebra.tool",
+          "linear-algebra.practice"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 1,
+        "competencyId": "linear-algebra.tool",
+        "challengeIds": [
+          "linear-algebra.tool",
+          "linear-algebra.bug"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 2,
+        "competencyId": "linear-algebra.tool",
+        "challengeIds": [
+          "linear-algebra.tool",
+          "linear-algebra.practice"
+        ]
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 0,
+        "competencyId": "linear-algebra.practice",
+        "challengeIds": [
+          "linear-algebra.practice"
+        ]
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 1,
+        "competencyId": "linear-algebra.practice",
+        "challengeIds": [
+          "linear-algebra.practice"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 0,
+        "competencyId": "linear-algebra.concept",
+        "challengeIds": [
+          "linear-algebra.concept",
+          "linear-algebra.bug"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 1,
+        "competencyId": "linear-algebra.bug",
+        "challengeIds": [
+          "linear-algebra.bug"
+        ]
+      },
+      {
+        "section": "doneCriteria",
+        "itemIndex": 0,
+        "competencyId": "linear-algebra.concept",
+        "challengeIds": [
+          "linear-algebra.concept",
+          "linear-algebra.practice"
+        ]
+      }
+    ],
+    "passPolicy": {
+      "requiredPillars": [
+        "essence",
+        "tooling",
+        "pitfall",
+        "practice"
+      ]
+    }
+  },
+  "labs": [
+    {
+      "kind": "decision",
+      "id": "linear.shapes.0",
+      "title": "Lắp shape và chọn cách giải hệ",
+      "description": "Thay thao tác để xem yếu tố cần nhất quán về shape và rank.",
+      "stages": [
+        {
+          "id": "shapes",
+          "label": "Nhân X với vector w",
+          "options": [
+            {
+              "id": "a",
+              "label": "X (n,d) @ w (d,) → (n,)",
+              "note": "Hai chiều trong phải trùng."
+            },
+            {
+              "id": "b",
+              "label": "X (n,d) @ w (n,) luôn hợp lệ",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "compression",
+          "label": "Giữ k singular components",
+          "options": [
+            {
+              "id": "a",
+              "label": "Chỉ cắt k cột đầu của ma trận",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "b",
+              "label": "U[:, :k] × s[:k] nhân Vt[:k, :]",
+              "note": "SVD giữ hướng có phương sai/energy lớn."
+            }
+          ]
+        },
+        {
+          "id": "solve",
+          "label": "Hệ vuông khả nghịch",
+          "options": [
+            {
+              "id": "a",
+              "label": "np.linalg.solve(A,b)",
+              "note": "Giải trực tiếp giảm chi phí và sai số làm tròn."
+            },
+            {
+              "id": "b",
+              "label": "inv(A) @ b cho mọi trường hợp",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "kind": "table",
+        "columns": [
+          "Đối tượng",
+          "Shape",
+          "Diễn giải"
+        ],
+        "rows": [
+          [
+            "X",
+            "(4,3)",
+            "mẫu × feature"
+          ],
+          [
+            "w",
+            "(3,)",
+            "trọng số"
+          ],
+          [
+            "X @ w",
+            "(4,)",
+            "dự đoán"
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "decision",
+      "id": "linear.shapes.1",
+      "title": "Lắp shape và chọn cách giải hệ",
+      "description": "Thay thao tác để xem yếu tố cần nhất quán về shape và rank.",
+      "stages": [
+        {
+          "id": "shapes",
+          "label": "Nhân X với vector w",
+          "options": [
+            {
+              "id": "a",
+              "label": "X (n,d) @ w (d,) → (n,)",
+              "note": "Hai chiều trong phải trùng."
+            },
+            {
+              "id": "b",
+              "label": "X (n,d) @ w (n,) luôn hợp lệ",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "compression",
+          "label": "Giữ k singular components",
+          "options": [
+            {
+              "id": "a",
+              "label": "Chỉ cắt k cột đầu của ma trận",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "b",
+              "label": "U[:, :k] × s[:k] nhân Vt[:k, :]",
+              "note": "SVD giữ hướng có phương sai/energy lớn."
+            }
+          ]
+        },
+        {
+          "id": "solve",
+          "label": "Hệ vuông khả nghịch",
+          "options": [
+            {
+              "id": "a",
+              "label": "np.linalg.solve(A,b)",
+              "note": "Giải trực tiếp giảm chi phí và sai số làm tròn."
+            },
+            {
+              "id": "b",
+              "label": "inv(A) @ b cho mọi trường hợp",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "kind": "table",
+        "columns": [
+          "Đối tượng",
+          "Shape",
+          "Diễn giải"
+        ],
+        "rows": [
+          [
+            "X",
+            "(6,3)",
+            "mẫu × feature"
+          ],
+          [
+            "w",
+            "(3,)",
+            "trọng số"
+          ],
+          [
+            "X @ w",
+            "(6,)",
+            "dự đoán"
+          ]
+        ]
+      }
+    }
+  ],
+  "guide": {
+    "intro": "Dot, shape và SVD là các phép tính nằm sau regression, embeddings và PCA. Kiểm shape trước khi thực hiện toán.",
+    "next": "Chọn phép toán trong Khám phá, rồi so phép tính tay và NumPy.",
+    "methods": [
+      {
+        "label": "Từ scalar đến tensor",
+        "description": "Scalar là một số, vector là một trục, matrix có hai trục và tensor có thể nhiều trục. Norm đo độ dài. Dot xem độ trùng hướng có tính độ lớn. Cosine chuẩn hóa theo hai norm."
+      },
+      {
+        "label": "Shape, rank và phép giải",
+        "description": "Phép nhân ma trận khớp hai chiều giữa. Transpose đổi hàng/cột. Hạng là số chiều độc lập. Basis sinh không gian, determinant 0 của ma trận vuông báo suy biến. Dùng solve cho hệ khả nghịch, least squares khi phù hợp."
+      },
+      {
+        "label": "Giá trị riêng và SVD",
+        "description": "Eigenvector của ma trận vuông giữ hướng theo phép nhân, eigenvalue là hệ số scale. SVD áp dụng cả ma trận chữ nhật. Giữ singular values lớn nhất tạo xấp xỉ rank thấp. Đo sai số Frobenius."
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "linear-algebra.source1",
+      "publisher": "NumPy",
+      "title": "Linear algebra",
+      "url": "https://numpy.org/doc/stable/reference/routines.linalg.html",
+      "purpose": "Đọc shape, norm, rank, solve và SVD.",
+      "versionScope": "Tài liệu tham chiếu",
+      "retrievedOn": "2026-11-26",
+      "topicIds": [
+        43
+      ],
+      "licenseStatus": "reference_link_only_no_copied_assets",
+      "attribution": "NumPy",
+      "notes": "Đọc sâu tùy chọn."
+    }
+  ],
+  "variantSets": [
+    {
+      "id": "linear-algebra.concept.variants",
+      "fixtureRef": "linear-algebra.concept.fixtures",
+      "variants": [
+        {
+          "id": "linear-algebra.concept.a",
+          "context": "Embedding u=[1,2], v=[2,1].",
+          "solution": "Dot bằng 4 ở ví dụ. Hạng giảm khi cột phụ thuộc tuyến tính.",
+          "fields": [
+            {
+              "kind": "number",
+              "id": "dot",
+              "label": "Dot của [1,2] và [2,1]",
+              "expected": 4,
+              "tolerance": 0,
+              "feedback": "Cộng tích theo tọa độ."
+            },
+            {
+              "kind": "choice",
+              "id": "rank",
+              "label": "Cột phụ thuộc tuyến tính làm gì với rank?",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Luôn tăng hạng thêm 1"
+                },
+                {
+                  "id": "correct",
+                  "label": "Không tăng hạng"
+                }
+              ],
+              "feedback": "Hạng đếm số hướng độc lập."
+            }
+          ]
+        },
+        {
+          "id": "linear-algebra.concept.b",
+          "context": "Một ma trận có các cột phụ thuộc tuyến tính.",
+          "solution": "Dot bằng 4 ở ví dụ. Hạng giảm khi cột phụ thuộc tuyến tính.",
+          "fields": [
+            {
+              "kind": "number",
+              "id": "dot",
+              "label": "Dot của [1,2] và [2,1]",
+              "expected": 4,
+              "tolerance": 0,
+              "feedback": "Cộng tích theo tọa độ."
+            },
+            {
+              "kind": "choice",
+              "id": "rank",
+              "label": "Cột phụ thuộc tuyến tính làm gì với rank?",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Không tăng hạng"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Luôn tăng hạng thêm 1"
+                }
+              ],
+              "feedback": "Hạng đếm số hướng độc lập."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "linear-algebra.tool.variants",
+      "fixtureRef": "linear-algebra.tool.fixtures",
+      "variants": [
+        {
+          "id": "linear-algebra.tool.a",
+          "context": "Cần norm vector rồi cosine.",
+          "solution": "Dùng np.linalg.norm và dot. SVD hỗ trợ ma trận chữ nhật.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "norm",
+              "label": "Norm vector Euclid",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "np.linalg.norm(v)"
+                },
+                {
+                  "id": "wrong",
+                  "label": "v.T"
+                }
+              ],
+              "feedback": "Transpose không tính độ lớn."
+            },
+            {
+              "kind": "choice",
+              "id": "eig",
+              "label": "Hướng riêng ma trận vuông",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "np.linalg.matrix_rank(A)"
+                },
+                {
+                  "id": "correct",
+                  "label": "np.linalg.eig(A)"
+                }
+              ],
+              "feedback": "eig trả trị và vector riêng."
+            },
+            {
+              "kind": "choice",
+              "id": "svd",
+              "label": "Nén ma trận chữ nhật",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "np.linalg.svd(A)"
+                },
+                {
+                  "id": "wrong",
+                  "label": "np.linalg.det(A)"
+                }
+              ],
+              "feedback": "Determinant yêu cầu ma trận vuông."
+            }
+          ]
+        },
+        {
+          "id": "linear-algebra.tool.b",
+          "context": "Cần nén ma trận chữ nhật.",
+          "solution": "Dùng np.linalg.norm và dot. SVD hỗ trợ ma trận chữ nhật.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "norm",
+              "label": "Norm vector Euclid",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "v.T"
+                },
+                {
+                  "id": "correct",
+                  "label": "np.linalg.norm(v)"
+                }
+              ],
+              "feedback": "Transpose không tính độ lớn."
+            },
+            {
+              "kind": "choice",
+              "id": "eig",
+              "label": "Hướng riêng ma trận vuông",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "np.linalg.eig(A)"
+                },
+                {
+                  "id": "wrong",
+                  "label": "np.linalg.matrix_rank(A)"
+                }
+              ],
+              "feedback": "eig trả trị và vector riêng."
+            },
+            {
+              "kind": "choice",
+              "id": "svd",
+              "label": "Nén ma trận chữ nhật",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "np.linalg.det(A)"
+                },
+                {
+                  "id": "correct",
+                  "label": "np.linalg.svd(A)"
+                }
+              ],
+              "feedback": "Determinant yêu cầu ma trận vuông."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "linear-algebra.bug.variants",
+      "fixtureRef": "linear-algebra.bug.fixtures",
+      "variants": [
+        {
+          "id": "linear-algebra.bug.a",
+          "context": "Nhân X (8,4) với w (8,).",
+          "solution": "Chọn w có 4 phần tử. Dùng solve cho hệ phù hợp hoặc least squares khi mục tiêu là xấp xỉ.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "shape",
+              "label": "w tương thích X (8,4)",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "(4,)"
+                },
+                {
+                  "id": "wrong",
+                  "label": "(8,)"
+                }
+              ],
+              "feedback": "Chiều feature phải trùng."
+            },
+            {
+              "kind": "choice",
+              "id": "solve",
+              "label": "Giải hệ vuông khả nghịch",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Tính nghịch đảo vô điều kiện"
+                },
+                {
+                  "id": "correct",
+                  "label": "np.linalg.solve(A,b)"
+                }
+              ],
+              "feedback": "Solve giải trực tiếp hệ đúng hợp đồng."
+            }
+          ]
+        },
+        {
+          "id": "linear-algebra.bug.b",
+          "context": "Dùng inv cho mọi hệ, kể cả ma trận suy biến.",
+          "solution": "Chọn w có 4 phần tử. Dùng solve cho hệ phù hợp hoặc least squares khi mục tiêu là xấp xỉ.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "shape",
+              "label": "w tương thích X (8,4)",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "(8,)"
+                },
+                {
+                  "id": "correct",
+                  "label": "(4,)"
+                }
+              ],
+              "feedback": "Chiều feature phải trùng."
+            },
+            {
+              "kind": "choice",
+              "id": "solve",
+              "label": "Giải hệ vuông khả nghịch",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "np.linalg.solve(A,b)"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Tính nghịch đảo vô điều kiện"
+                }
+              ],
+              "feedback": "Solve giải trực tiếp hệ đúng hợp đồng."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "linear-algebra.practice.variants",
+      "fixtureRef": "linear-algebra.practice.fixtures",
+      "variants": [
+        {
+          "id": "linear-algebra.practice.a",
+          "context": "Nén ma trận chéo.",
+          "solution": "Dựng lại từ U, s, Vt sau cắt rank và đối chiếu chuẩn Frobenius.",
+          "fields": [],
+          "exercise": {
+            "kind": "code",
+            "lab": {
+              "kind": "code",
+              "id": "linear.compress.0",
+              "title": "Dot, cosine và nén SVD",
+              "description": "Viết linear_report(case). Tính dot và cosine, SVD kinh tế full_matrices=False, rank. Dựng reconstruction từ k singular components đầu. Trả dot,cosine,singular,rank,reconstruction,error với error là Frobenius norm của phần dư. Không đổi dữ liệu gốc.",
+              "language": "python",
+              "packages": "numpy",
+              "starter": "# Viết lời giải ở đây.\n",
+              "fixtures": [
+                {
+                  "id": "case.0",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"u\":[1,2,2],\"v\":[2,2,1],\"matrix\":[[5,0,0],[0,3,0],[0,0,1]],\"k\":2}"
+                    }
+                  ],
+                  "tables": []
+                },
+                {
+                  "id": "case.1",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"u\":[4,1,0],\"v\":[1,0,0],\"matrix\":[[3,2],[3,2]],\"k\":1}"
+                    }
+                  ],
+                  "tables": []
+                }
+              ],
+              "contract": {
+                "output": "result",
+                "functions": [
+                  "linear_report"
+                ],
+                "vectorized": false
+              }
+            },
+            "expected": [
+              {
+                "dot": 8,
+                "cosine": 0.8888888888888888,
+                "singular": [
+                  5,
+                  3,
+                  1
+                ],
+                "rank": 3,
+                "reconstruction": [
+                  [
+                    5,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    3,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    0
+                  ]
+                ],
+                "error": 1
+              },
+              {
+                "dot": 4,
+                "cosine": 0.9701425001453319,
+                "singular": [
+                  5.0990195135927845,
+                  1.8475227888400255e-16
+                ],
+                "rank": 1,
+                "reconstruction": [
+                  [
+                    3.0000000000000013,
+                    2.0000000000000004
+                  ],
+                  [
+                    3.0000000000000013,
+                    2.0000000000000004
+                  ]
+                ],
+                "error": 1.9860273225978185e-15
+              }
+            ],
+            "solution": "import json\nfrom pathlib import Path\nimport numpy as np\n\ndef linear_report(case):\n    u, v = np.array(case[\"u\"]), np.array(case[\"v\"])\n    a = np.array(case[\"matrix\"])\n    left, singular, right = np.linalg.svd(a, full_matrices=False)\n    k = case[\"k\"]\n    approx = (left[:, :k] * singular[:k]) @ right[:k, :]\n    return {\"dot\": float(u @ v), \"cosine\": float(u @ v / (np.linalg.norm(u) * np.linalg.norm(v))),\n            \"singular\": singular.tolist(), \"rank\": int(np.linalg.matrix_rank(a)),\n            \"reconstruction\": approx.tolist(), \"error\": float(np.linalg.norm(a-approx))}\n\nresult = linear_report(json.loads(Path(\"data.json\").read_text(encoding=\"utf8\")))\n",
+            "tolerance": 1e-8,
+            "feedback": "Đối chiếu đầu ra trên các bộ dữ liệu. Kiểm tên biến hoặc tệp, đơn vị và trường hợp biên."
+          }
+        },
+        {
+          "id": "linear-algebra.practice.b",
+          "context": "Nén ma trận chữ nhật.",
+          "solution": "Dựng lại từ U, s, Vt sau cắt rank và đối chiếu chuẩn Frobenius.",
+          "fields": [],
+          "exercise": {
+            "kind": "code",
+            "lab": {
+              "kind": "code",
+              "id": "linear.compress.1",
+              "title": "Dot, cosine và nén SVD",
+              "description": "Viết linear_report(case). Tính dot và cosine, SVD kinh tế full_matrices=False, rank. Dựng reconstruction từ k singular components đầu. Trả dot,cosine,singular,rank,reconstruction,error với error là Frobenius norm của phần dư. Không đổi dữ liệu gốc.",
+              "language": "python",
+              "packages": "numpy",
+              "starter": "# Viết lời giải ở đây.\n",
+              "fixtures": [
+                {
+                  "id": "case.0",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"u\":[2,-1,2],\"v\":[3,0,-1],\"matrix\":[[4,2],[2,4],[0,0]],\"k\":1}"
+                    }
+                  ],
+                  "tables": []
+                },
+                {
+                  "id": "case.1",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"u\":[4,1,0],\"v\":[1,0,0],\"matrix\":[[3,2],[3,2]],\"k\":1}"
+                    }
+                  ],
+                  "tables": []
+                }
+              ],
+              "contract": {
+                "output": "result",
+                "functions": [
+                  "linear_report"
+                ],
+                "vectorized": false
+              }
+            },
+            "expected": [
+              {
+                "dot": 4,
+                "cosine": 0.4216370213557839,
+                "singular": [
+                  5.999999999999999,
+                  2.0000000000000004
+                ],
+                "rank": 2,
+                "reconstruction": [
+                  [
+                    2.999999999999999,
+                    2.9999999999999987
+                  ],
+                  [
+                    2.999999999999999,
+                    2.9999999999999987
+                  ],
+                  [
+                    0,
+                    0
+                  ]
+                ],
+                "error": 2
+              },
+              {
+                "dot": 4,
+                "cosine": 0.9701425001453319,
+                "singular": [
+                  5.0990195135927845,
+                  1.8475227888400255e-16
+                ],
+                "rank": 1,
+                "reconstruction": [
+                  [
+                    3.0000000000000013,
+                    2.0000000000000004
+                  ],
+                  [
+                    3.0000000000000013,
+                    2.0000000000000004
+                  ]
+                ],
+                "error": 1.9860273225978185e-15
+              }
+            ],
+            "solution": "import json\nfrom pathlib import Path\nimport numpy as np\n\ndef linear_report(case):\n    u, v = np.array(case[\"u\"]), np.array(case[\"v\"])\n    a = np.array(case[\"matrix\"])\n    left, singular, right = np.linalg.svd(a, full_matrices=False)\n    k = case[\"k\"]\n    approx = (left[:, :k] * singular[:k]) @ right[:k, :]\n    return {\"dot\": float(u @ v), \"cosine\": float(u @ v / (np.linalg.norm(u) * np.linalg.norm(v))),\n            \"singular\": singular.tolist(), \"rank\": int(np.linalg.matrix_rank(a)),\n            \"reconstruction\": approx.tolist(), \"error\": float(np.linalg.norm(a-approx))}\n\nresult = linear_report(json.loads(Path(\"data.json\").read_text(encoding=\"utf8\")))\n",
+            "tolerance": 1e-8,
+            "feedback": "Đối chiếu đầu ra trên các bộ dữ liệu. Kiểm tên biến hoặc tệp, đơn vị và trường hợp biên."
+          }
+        }
+      ]
+    }
+  ],
+  "integrity": {
+    "sha256": "e5af974d1d9bb63c4a8a671638ebc3ec13e54878985ffc22e458610f660c1b52",
+    "sizeBytes": 12076
+  }
+}

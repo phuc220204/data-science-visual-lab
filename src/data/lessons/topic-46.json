@@ -1,0 +1,875 @@
+{
+  "lesson": {
+    "schemaVersion": 1,
+    "id": "topic.46",
+    "topicId": 46,
+    "scope": "topic",
+    "status": "review",
+    "revision": 1,
+    "title": "Information Theory",
+    "objectives": [
+      {
+        "id": "information.concept",
+        "text": "Phân biệt nhánh tinh khiết và phối hợp."
+      },
+      {
+        "id": "information.tool",
+        "text": "Dùng đúng distribution, logits và base."
+      },
+      {
+        "id": "information.bug",
+        "text": "So hướng và dự đoán."
+      },
+      {
+        "id": "information.practice",
+        "text": "Đối chiếu entropy, gain, cross-entropy và KL hai chiều."
+      }
+    ],
+    "sourceRefs": [
+      {
+        "section": "objective",
+        "itemIndex": 0
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 0
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 1
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 2
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 3
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 4
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 5
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 0
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 1
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 0
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 1
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 0
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 1
+      },
+      {
+        "section": "doneCriteria",
+        "itemIndex": 0
+      }
+    ],
+    "sources": [
+      "information.source1"
+    ],
+    "game": {
+      "type": "CODE_REFACTOR_LAB",
+      "language": "python",
+      "mode": "runtime",
+      "starterRef": "information.split.0",
+      "allowedCommandIds": [
+        "run",
+        "submit"
+      ]
+    },
+    "challenges": [
+      {
+        "id": "information.concept",
+        "pillar": "essence",
+        "required": true,
+        "prompt": "Đọc entropy và gain",
+        "variantSetId": "information.concept.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "information.concept.fixtures"
+        },
+        "hints": [
+          "Đọc tình huống.",
+          "Xác định điều cần kiểm.",
+          "Đối chiếu với ví dụ trong Khám phá."
+        ]
+      },
+      {
+        "id": "information.tool",
+        "pillar": "tooling",
+        "required": true,
+        "prompt": "Ghép entropy và CrossEntropyLoss",
+        "variantSetId": "information.tool.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "information.tool.fixtures"
+        },
+        "hints": [
+          "Đọc tình huống.",
+          "Xác định điều cần kiểm.",
+          "Đối chiếu với ví dụ trong Khám phá."
+        ]
+      },
+      {
+        "id": "information.bug",
+        "pillar": "pitfall",
+        "required": true,
+        "prompt": "Sửa nhầm KL đối xứng và label entropy",
+        "variantSetId": "information.bug.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "information.bug.fixtures"
+        },
+        "hints": [
+          "Đọc tình huống.",
+          "Xác định điều cần kiểm.",
+          "Đối chiếu với ví dụ trong Khám phá."
+        ]
+      },
+      {
+        "id": "information.practice",
+        "pillar": "practice",
+        "required": true,
+        "prompt": "Tính entropy split và phạt dự đoán sai",
+        "variantSetId": "information.practice.variants",
+        "validator": {
+          "id": "runtime.code",
+          "version": 1,
+          "fixtureRef": "information.practice.fixtures"
+        },
+        "hints": [
+          "Đọc tên cột và hợp đồng đầu ra.",
+          "Chạy thử với fixture đang mở.",
+          "Kiểm trường hợp biên trước khi nộp."
+        ]
+      }
+    ],
+    "coverage": [
+      {
+        "section": "objective",
+        "itemIndex": 0,
+        "competencyId": "information.practice",
+        "challengeIds": [
+          "information.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 0,
+        "competencyId": "information.concept",
+        "challengeIds": [
+          "information.concept",
+          "information.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 1,
+        "competencyId": "information.concept",
+        "challengeIds": [
+          "information.concept",
+          "information.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 2,
+        "competencyId": "information.concept",
+        "challengeIds": [
+          "information.concept",
+          "information.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 3,
+        "competencyId": "information.bug",
+        "challengeIds": [
+          "information.bug",
+          "information.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 4,
+        "competencyId": "information.tool",
+        "challengeIds": [
+          "information.tool",
+          "information.bug",
+          "information.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 5,
+        "competencyId": "information.tool",
+        "challengeIds": [
+          "information.tool",
+          "information.practice"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 0,
+        "competencyId": "information.tool",
+        "challengeIds": [
+          "information.tool",
+          "information.practice"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 1,
+        "competencyId": "information.tool",
+        "challengeIds": [
+          "information.tool"
+        ]
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 0,
+        "competencyId": "information.practice",
+        "challengeIds": [
+          "information.practice"
+        ]
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 1,
+        "competencyId": "information.practice",
+        "challengeIds": [
+          "information.practice"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 0,
+        "competencyId": "information.concept",
+        "challengeIds": [
+          "information.concept",
+          "information.bug"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 1,
+        "competencyId": "information.bug",
+        "challengeIds": [
+          "information.bug",
+          "information.practice"
+        ]
+      },
+      {
+        "section": "doneCriteria",
+        "itemIndex": 0,
+        "competencyId": "information.practice",
+        "challengeIds": [
+          "information.practice"
+        ]
+      }
+    ],
+    "passPolicy": {
+      "requiredPillars": [
+        "essence",
+        "tooling",
+        "pitfall",
+        "practice"
+      ]
+    }
+  },
+  "labs": [
+    {
+      "kind": "decision",
+      "id": "information.split.0",
+      "title": "Đọc split làm giảm entropy",
+      "description": "So phân bố nhãn ở hai nhánh và xem phạt khi dự đoán quá tự tin sai.",
+      "stages": [
+        {
+          "id": "weight",
+          "label": "Entropy sau split",
+          "options": [
+            {
+              "id": "a",
+              "label": "Trung bình theo số mẫu từng nhánh",
+              "note": "Cond entropy gắn xác suất rơi vào nhánh."
+            },
+            {
+              "id": "b",
+              "label": "Trung bình không trọng số bất kể kích thước",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "prediction",
+          "label": "Nhãn thật lớp 0, dự đoán p0 rất nhỏ",
+          "options": [
+            {
+              "id": "a",
+              "label": "Cross entropy gần 0",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "b",
+              "label": "Cross entropy lớn",
+              "note": "−log p tăng khi p giảm."
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "kind": "table",
+        "columns": [
+          "Nhánh",
+          "Lớp 0",
+          "Lớp 1"
+        ],
+        "rows": [
+          [
+            "Trái",
+            3,
+            1
+          ],
+          [
+            "Phải",
+            1,
+            3
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "decision",
+      "id": "information.split.1",
+      "title": "Đọc split làm giảm entropy",
+      "description": "So phân bố nhãn ở hai nhánh và xem phạt khi dự đoán quá tự tin sai.",
+      "stages": [
+        {
+          "id": "weight",
+          "label": "Entropy sau split",
+          "options": [
+            {
+              "id": "a",
+              "label": "Trung bình theo số mẫu từng nhánh",
+              "note": "Cond entropy gắn xác suất rơi vào nhánh."
+            },
+            {
+              "id": "b",
+              "label": "Trung bình không trọng số bất kể kích thước",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "prediction",
+          "label": "Nhãn thật lớp 0, dự đoán p0 rất nhỏ",
+          "options": [
+            {
+              "id": "a",
+              "label": "Cross entropy gần 0",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "b",
+              "label": "Cross entropy lớn",
+              "note": "−log p tăng khi p giảm."
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "kind": "table",
+        "columns": [
+          "Nhánh",
+          "Lớp 0",
+          "Lớp 1"
+        ],
+        "rows": [
+          [
+            "Trái",
+            6,
+            2
+          ],
+          [
+            "Phải",
+            1,
+            5
+          ]
+        ]
+      }
+    }
+  ],
+  "guide": {
+    "intro": "Entropy mô tả độ bất định của phân bố. Information gain đo mức giảm sau split, cross-entropy đo mức phạt của xác suất dự đoán.",
+    "next": "Thử tình huống trong Khám phá, rồi áp dụng trên dữ liệu mới ở Thực hành.",
+    "methods": [
+      {
+        "label": "Entropy và điều kiện",
+        "description": "H(P)=−Σp log p. Tính conditional entropy qua trọng số theo giá trị điều kiện. Information gain là phần giảm bất định sau khi biết nhánh."
+      },
+      {
+        "label": "Cross-entropy và KL",
+        "description": "H(P,Q)=−Σp log q. KL(P||Q)=H(P,Q)−H(P), có hướng và không đối xứng. Với nhãn one-hot, loss là −log xác suất lớp thật."
+      },
+      {
+        "label": "Ứng dụng trong ML",
+        "description": "Tree chọn split giảm impurity theo objective khai báo. CrossEntropyLoss dùng logits và log tự nhiên, trong lab dùng log2 để đọc bits."
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "information.source1",
+      "publisher": "SciPy",
+      "title": "Statistical functions",
+      "url": "https://docs.scipy.org/doc/scipy/reference/stats.html",
+      "purpose": "Đối chiếu entropy và các phân phối thống kê.",
+      "versionScope": "Tài liệu tham chiếu",
+      "retrievedOn": "2026-11-26",
+      "topicIds": [
+        46
+      ],
+      "licenseStatus": "reference_link_only_no_copied_assets",
+      "attribution": "SciPy",
+      "notes": "Đọc sâu tùy chọn."
+    }
+  ],
+  "variantSets": [
+    {
+      "id": "information.concept.variants",
+      "fixtureRef": "information.concept.fixtures",
+      "variants": [
+        {
+          "id": "information.concept.a",
+          "context": "Nhánh có duy nhất một lớp.",
+          "solution": "Entropy nhánh tinh khiết bằng 0. Cond entropy có trọng số.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "pure",
+              "label": "Entropy một lớp duy nhất",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "0"
+                },
+                {
+                  "id": "wrong",
+                  "label": "1 bit"
+                }
+              ],
+              "feedback": "Không còn bất định với nhãn đã cố định."
+            },
+            {
+              "kind": "choice",
+              "id": "gain",
+              "label": "Gain của split",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Entropy gốc + entropy điều kiện"
+                },
+                {
+                  "id": "correct",
+                  "label": "Entropy gốc − entropy điều kiện"
+                }
+              ],
+              "feedback": "Gain là mức giảm."
+            }
+          ]
+        },
+        {
+          "id": "information.concept.b",
+          "context": "Hai nhánh có kích thước khác.",
+          "solution": "Entropy nhánh tinh khiết bằng 0. Cond entropy có trọng số.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "pure",
+              "label": "Entropy một lớp duy nhất",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "1 bit"
+                },
+                {
+                  "id": "correct",
+                  "label": "0"
+                }
+              ],
+              "feedback": "Không còn bất định với nhãn đã cố định."
+            },
+            {
+              "kind": "choice",
+              "id": "gain",
+              "label": "Gain của split",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Entropy gốc − entropy điều kiện"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Entropy gốc + entropy điều kiện"
+                }
+              ],
+              "feedback": "Gain là mức giảm."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "information.tool.variants",
+      "fixtureRef": "information.tool.fixtures",
+      "variants": [
+        {
+          "id": "information.tool.a",
+          "context": "Đo KL.",
+          "solution": "entropy(P,Q) cho KL. PyTorch loss nhận logits.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "kl",
+              "label": "Đo KL có hướng P||Q",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "scipy.stats.entropy(P,Q)"
+                },
+                {
+                  "id": "wrong",
+                  "label": "entropy(P) trừ Q"
+                }
+              ],
+              "feedback": "P và Q là phân bố chuẩn hóa."
+            },
+            {
+              "kind": "choice",
+              "id": "loss",
+              "label": "Input PyTorch CrossEntropyLoss",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Chỉ xác suất vô nhãn"
+                },
+                {
+                  "id": "correct",
+                  "label": "Logits và nhãn"
+                }
+              ],
+              "feedback": "Loss dùng nhãn để chọn class thật."
+            }
+          ]
+        },
+        {
+          "id": "information.tool.b",
+          "context": "Dự báo phân lớp bằng logits.",
+          "solution": "entropy(P,Q) cho KL. PyTorch loss nhận logits.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "kl",
+              "label": "Đo KL có hướng P||Q",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "entropy(P) trừ Q"
+                },
+                {
+                  "id": "correct",
+                  "label": "scipy.stats.entropy(P,Q)"
+                }
+              ],
+              "feedback": "P và Q là phân bố chuẩn hóa."
+            },
+            {
+              "kind": "choice",
+              "id": "loss",
+              "label": "Input PyTorch CrossEntropyLoss",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Logits và nhãn"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Chỉ xác suất vô nhãn"
+                }
+              ],
+              "feedback": "Loss dùng nhãn để chọn class thật."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "information.bug.variants",
+      "fixtureRef": "information.bug.fixtures",
+      "variants": [
+        {
+          "id": "information.bug.a",
+          "context": "KL(P||Q) khác KL(Q||P).",
+          "solution": "KL có hướng. Cross entropy phụ thuộc p dự đoán tại nhãn thật.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "direction",
+              "label": "KL có đối xứng?",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Thường khác khi đổi vai P và Q"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Luôn bằng nhau"
+                }
+              ],
+              "feedback": "Hai phân bố đổi vai trong log tỷ số."
+            },
+            {
+              "kind": "choice",
+              "id": "penalty",
+              "label": "p lớp thật càng nhỏ",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Loss giảm"
+                },
+                {
+                  "id": "correct",
+                  "label": "Loss càng cao"
+                }
+              ],
+              "feedback": "−log p tăng khi p gần 0."
+            }
+          ]
+        },
+        {
+          "id": "information.bug.b",
+          "context": "Model dự đoán p thật gần 0.",
+          "solution": "KL có hướng. Cross entropy phụ thuộc p dự đoán tại nhãn thật.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "direction",
+              "label": "KL có đối xứng?",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Luôn bằng nhau"
+                },
+                {
+                  "id": "correct",
+                  "label": "Thường khác khi đổi vai P và Q"
+                }
+              ],
+              "feedback": "Hai phân bố đổi vai trong log tỷ số."
+            },
+            {
+              "kind": "choice",
+              "id": "penalty",
+              "label": "p lớp thật càng nhỏ",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Loss càng cao"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Loss giảm"
+                }
+              ],
+              "feedback": "−log p tăng khi p gần 0."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "information.practice.variants",
+      "fixtureRef": "information.practice.fixtures",
+      "variants": [
+        {
+          "id": "information.practice.a",
+          "context": "Hai nhánh cân đối cỡ mẫu.",
+          "solution": "Trọng số theo số mẫu, dùng một log base và đọc hướng KL.",
+          "fields": [],
+          "exercise": {
+            "kind": "code",
+            "lab": {
+              "kind": "code",
+              "id": "information.calc.0",
+              "title": "Information gain và cross-entropy",
+              "description": "Viết information(case). Dùng scipy.stats.entropy với log cơ số 2. Tính entropy tổng, conditional là trung bình có trọng số theo cỡ nhánh, gain là hiệu. Nhãn thật là lớp 0, trả good và bad là -log2(p0). Trả kl_good_bad và kl_bad_good theo thứ tự hai phân bố.",
+              "language": "python",
+              "packages": "scipy",
+              "starter": "# Viết lời giải ở đây.\n",
+              "fixtures": [
+                {
+                  "id": "case.0",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"left\":[3,1],\"right\":[1,3],\"good\":[0.8,0.2],\"bad\":[0.02,0.98]}"
+                    }
+                  ],
+                  "tables": []
+                },
+                {
+                  "id": "case.1",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"left\":[8,0],\"right\":[0,2],\"good\":[0.9,0.1],\"bad\":[0.001,0.999]}"
+                    }
+                  ],
+                  "tables": []
+                }
+              ],
+              "contract": {
+                "output": "result",
+                "functions": [
+                  "information"
+                ],
+                "vectorized": false
+              }
+            },
+            "expected": [
+              {
+                "entropy": 1,
+                "conditional": 0.8112781244591328,
+                "gain": 0.18872187554086717,
+                "good": 0.3219280948873623,
+                "bad": 5.643856189774724,
+                "kl_good_bad": 3.798986126064321,
+                "kl_bad_good": 2.1404875523455416
+              },
+              {
+                "entropy": 0.7219280948873623,
+                "conditional": 0,
+                "gain": 0.7219280948873623,
+                "good": 0.15200309344504995,
+                "bad": 9.965784284662087,
+                "kl_good_bad": 8.500354604293566,
+                "kl_bad_good": 3.307350412148459
+              }
+            ],
+            "solution": "import json\nfrom pathlib import Path\nfrom math import log2\nfrom scipy.stats import entropy\n\ndef information(case):\n    a,b=case[\"left\"],case[\"right\"]\n    total=[a[0]+b[0],a[1]+b[1]]\n    before=float(entropy(total,base=2))\n    after=(sum(a)*float(entropy(a,base=2))+sum(b)*float(entropy(b,base=2)))/sum(total)\n    return {\"entropy\":before,\"conditional\":after,\"gain\":before-after,\"good\":-log2(case[\"good\"][0]),\n            \"bad\":-log2(case[\"bad\"][0]),\"kl_good_bad\":float(entropy(case[\"good\"],case[\"bad\"],base=2)),\n            \"kl_bad_good\":float(entropy(case[\"bad\"],case[\"good\"],base=2))}\nresult=information(json.loads(Path(\"data.json\").read_text(encoding=\"utf8\")))\n",
+            "tolerance": 0.000001,
+            "feedback": "Đối chiếu đầu ra trên các bộ dữ liệu. Kiểm tên biến hoặc tệp, đơn vị và trường hợp biên."
+          }
+        },
+        {
+          "id": "information.practice.b",
+          "context": "Hai nhánh không đều.",
+          "solution": "Trọng số theo số mẫu, dùng một log base và đọc hướng KL.",
+          "fields": [],
+          "exercise": {
+            "kind": "code",
+            "lab": {
+              "kind": "code",
+              "id": "information.calc.1",
+              "title": "Information gain và cross-entropy",
+              "description": "Viết information(case). Dùng scipy.stats.entropy với log cơ số 2. Tính entropy tổng, conditional là trung bình có trọng số theo cỡ nhánh, gain là hiệu. Nhãn thật là lớp 0, trả good và bad là -log2(p0). Trả kl_good_bad và kl_bad_good theo thứ tự hai phân bố.",
+              "language": "python",
+              "packages": "scipy",
+              "starter": "# Viết lời giải ở đây.\n",
+              "fixtures": [
+                {
+                  "id": "case.0",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"left\":[6,2],\"right\":[1,5],\"good\":[0.7,0.3],\"bad\":[0.1,0.9]}"
+                    }
+                  ],
+                  "tables": []
+                },
+                {
+                  "id": "case.1",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"left\":[8,0],\"right\":[0,2],\"good\":[0.9,0.1],\"bad\":[0.001,0.999]}"
+                    }
+                  ],
+                  "tables": []
+                }
+              ],
+              "contract": {
+                "output": "result",
+                "functions": [
+                  "information"
+                ],
+                "vectorized": false
+              }
+            },
+            "expected": [
+              {
+                "entropy": 1,
+                "conditional": 0.7421685375402277,
+                "gain": 0.2578314624597723,
+                "good": 0.5145731728297583,
+                "bad": 3.321928094887362,
+                "kl_good_bad": 1.4896596952239758,
+                "kl_bad_good": 1.1457307584432803
+              },
+              {
+                "entropy": 0.7219280948873623,
+                "conditional": 0,
+                "gain": 0.7219280948873623,
+                "good": 0.15200309344504995,
+                "bad": 9.965784284662087,
+                "kl_good_bad": 8.500354604293566,
+                "kl_bad_good": 3.307350412148459
+              }
+            ],
+            "solution": "import json\nfrom pathlib import Path\nfrom math import log2\nfrom scipy.stats import entropy\n\ndef information(case):\n    a,b=case[\"left\"],case[\"right\"]\n    total=[a[0]+b[0],a[1]+b[1]]\n    before=float(entropy(total,base=2))\n    after=(sum(a)*float(entropy(a,base=2))+sum(b)*float(entropy(b,base=2)))/sum(total)\n    return {\"entropy\":before,\"conditional\":after,\"gain\":before-after,\"good\":-log2(case[\"good\"][0]),\n            \"bad\":-log2(case[\"bad\"][0]),\"kl_good_bad\":float(entropy(case[\"good\"],case[\"bad\"],base=2)),\n            \"kl_bad_good\":float(entropy(case[\"bad\"],case[\"good\"],base=2))}\nresult=information(json.loads(Path(\"data.json\").read_text(encoding=\"utf8\")))\n",
+            "tolerance": 0.000001,
+            "feedback": "Đối chiếu đầu ra trên các bộ dữ liệu. Kiểm tên biến hoặc tệp, đơn vị và trường hợp biên."
+          }
+        }
+      ]
+    }
+  ],
+  "integrity": {
+    "sha256": "71c3ad0bcab38373cc117647dcfc4ef7edf29470352894c6e0be14a3bff0a3bd",
+    "sizeBytes": 10902
+  }
+}

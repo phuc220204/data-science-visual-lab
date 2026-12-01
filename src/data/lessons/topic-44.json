@@ -1,0 +1,928 @@
+{
+  "lesson": {
+    "schemaVersion": 1,
+    "id": "topic.44",
+    "topicId": 44,
+    "scope": "topic",
+    "status": "review",
+    "revision": 1,
+    "title": "Calculus cho Machine Learning",
+    "objectives": [
+      {
+        "id": "derivatives.concept",
+        "text": "Phân biệt dấu gradient và update."
+      },
+      {
+        "id": "derivatives.tool",
+        "text": "Chọn phép kiểm và dạng output."
+      },
+      {
+        "id": "derivatives.bug",
+        "text": "Kiểm dấu và cập nhật với ví dụ."
+      },
+      {
+        "id": "derivatives.practice",
+        "text": "Đo slope, gradient và hướng update."
+      }
+    ],
+    "sourceRefs": [
+      {
+        "section": "objective",
+        "itemIndex": 0
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 0
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 1
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 2
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 3
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 4
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 5
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 6
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 0
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 1
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 0
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 0
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 1
+      },
+      {
+        "section": "doneCriteria",
+        "itemIndex": 0
+      }
+    ],
+    "sources": [
+      "derivatives.source1"
+    ],
+    "game": {
+      "type": "CODE_REFACTOR_LAB",
+      "language": "python",
+      "mode": "runtime",
+      "starterRef": "calculus.slope.0",
+      "allowedCommandIds": [
+        "run",
+        "submit"
+      ]
+    },
+    "challenges": [
+      {
+        "id": "derivatives.concept",
+        "pillar": "essence",
+        "required": true,
+        "prompt": "Đọc slope và hướng chỉnh",
+        "variantSetId": "derivatives.concept.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "derivatives.concept.fixtures"
+        },
+        "hints": [
+          "Đọc tình huống.",
+          "Xác định điều cần kiểm.",
+          "Đối chiếu với ví dụ trong Khám phá."
+        ]
+      },
+      {
+        "id": "derivatives.tool",
+        "pillar": "tooling",
+        "required": true,
+        "prompt": "Ghép partial, Jacobian và Hessian",
+        "variantSetId": "derivatives.tool.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "derivatives.tool.fixtures"
+        },
+        "hints": [
+          "Đọc tình huống.",
+          "Xác định điều cần kiểm.",
+          "Đối chiếu với ví dụ trong Khám phá."
+        ]
+      },
+      {
+        "id": "derivatives.bug",
+        "pillar": "pitfall",
+        "required": true,
+        "prompt": "Bắt chain rule sai dấu",
+        "variantSetId": "derivatives.bug.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "derivatives.bug.fixtures"
+        },
+        "hints": [
+          "Đọc tình huống.",
+          "Xác định điều cần kiểm.",
+          "Đối chiếu với ví dụ trong Khám phá."
+        ]
+      },
+      {
+        "id": "derivatives.practice",
+        "pillar": "practice",
+        "required": true,
+        "prompt": "Tính MSE gradient và mô phỏng cập nhật",
+        "variantSetId": "derivatives.practice.variants",
+        "validator": {
+          "id": "runtime.code",
+          "version": 1,
+          "fixtureRef": "derivatives.practice.fixtures"
+        },
+        "hints": [
+          "Đọc tên cột và hợp đồng đầu ra.",
+          "Chạy thử với fixture đang mở.",
+          "Kiểm trường hợp biên trước khi nộp."
+        ]
+      }
+    ],
+    "coverage": [
+      {
+        "section": "objective",
+        "itemIndex": 0,
+        "competencyId": "derivatives.practice",
+        "challengeIds": [
+          "derivatives.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 0,
+        "competencyId": "derivatives.concept",
+        "challengeIds": [
+          "derivatives.concept"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 1,
+        "competencyId": "derivatives.concept",
+        "challengeIds": [
+          "derivatives.concept",
+          "derivatives.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 2,
+        "competencyId": "derivatives.concept",
+        "challengeIds": [
+          "derivatives.concept"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 3,
+        "competencyId": "derivatives.concept",
+        "challengeIds": [
+          "derivatives.concept",
+          "derivatives.tool",
+          "derivatives.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 4,
+        "competencyId": "derivatives.bug",
+        "challengeIds": [
+          "derivatives.bug",
+          "derivatives.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 5,
+        "competencyId": "derivatives.tool",
+        "challengeIds": [
+          "derivatives.tool"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 6,
+        "competencyId": "derivatives.practice",
+        "challengeIds": [
+          "derivatives.practice"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 0,
+        "competencyId": "derivatives.tool",
+        "challengeIds": [
+          "derivatives.tool",
+          "derivatives.practice"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 1,
+        "competencyId": "derivatives.tool",
+        "challengeIds": [
+          "derivatives.tool",
+          "derivatives.practice"
+        ]
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 0,
+        "competencyId": "derivatives.practice",
+        "challengeIds": [
+          "derivatives.practice"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 0,
+        "competencyId": "derivatives.concept",
+        "challengeIds": [
+          "derivatives.concept"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 1,
+        "competencyId": "derivatives.bug",
+        "challengeIds": [
+          "derivatives.bug",
+          "derivatives.practice"
+        ]
+      },
+      {
+        "section": "doneCriteria",
+        "itemIndex": 0,
+        "competencyId": "derivatives.practice",
+        "challengeIds": [
+          "derivatives.practice"
+        ]
+      }
+    ],
+    "passPolicy": {
+      "requiredPillars": [
+        "essence",
+        "tooling",
+        "pitfall",
+        "practice"
+      ]
+    }
+  },
+  "labs": [
+    {
+      "kind": "decision",
+      "id": "calculus.slope.0",
+      "title": "Dự đoán hướng cập nhật",
+      "description": "Một loss L(w)=(w−2)². Chọn hướng ở hai phía nghiệm.",
+      "stages": [
+        {
+          "id": "left",
+          "label": "Ở w=1, đạo hàm −2",
+          "options": [
+            {
+              "id": "a",
+              "label": "Tăng w khi trừ learning rate × gradient",
+              "note": "Trừ số âm làm w tăng."
+            },
+            {
+              "id": "b",
+              "label": "Giảm w",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "chain",
+          "label": "Loss đi qua residual",
+          "options": [
+            {
+              "id": "a",
+              "label": "Cộng các đạo hàm cục bộ",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "b",
+              "label": "Nhân đạo hàm ngoài với đạo hàm residual theo w",
+              "note": "Chain rule nhân theo đường tính."
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "kind": "table",
+        "columns": [
+          "w",
+          "Loss",
+          "Đạo hàm"
+        ],
+        "rows": [
+          [
+            1,
+            1,
+            -2
+          ],
+          [
+            2,
+            0,
+            0
+          ],
+          [
+            3,
+            1,
+            2
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "decision",
+      "id": "calculus.slope.1",
+      "title": "Dự đoán hướng cập nhật",
+      "description": "Một loss L(w)=(w−2)². Chọn hướng ở hai phía nghiệm.",
+      "stages": [
+        {
+          "id": "left",
+          "label": "Ở w=1, đạo hàm −2",
+          "options": [
+            {
+              "id": "a",
+              "label": "Tăng w khi trừ learning rate × gradient",
+              "note": "Trừ số âm làm w tăng."
+            },
+            {
+              "id": "b",
+              "label": "Giảm w",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "chain",
+          "label": "Loss đi qua residual",
+          "options": [
+            {
+              "id": "a",
+              "label": "Cộng các đạo hàm cục bộ",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "b",
+              "label": "Nhân đạo hàm ngoài với đạo hàm residual theo w",
+              "note": "Chain rule nhân theo đường tính."
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "kind": "table",
+        "columns": [
+          "w",
+          "Loss",
+          "Đạo hàm"
+        ],
+        "rows": [
+          [
+            0,
+            4,
+            -4
+          ],
+          [
+            2,
+            0,
+            0
+          ],
+          [
+            4,
+            4,
+            4
+          ]
+        ]
+      }
+    }
+  ],
+  "guide": {
+    "intro": "Đạo hàm nói loss đổi ra sao khi dịch parameter. Tính MSE theo một trọng số và kiểm bước đi xuống dốc.",
+    "next": "Thử tình huống trong Khám phá, rồi áp dụng trên dữ liệu mới ở Thực hành.",
+    "methods": [
+      {
+        "label": "Slope và gradient",
+        "description": "Slope là tốc độ thay đổi khi dịch input. Partial giữ các biến khác cố định. Gradient là vector các partial. Jacobian gom đạo hàm nhiều output. Hessian gom đạo hàm bậc hai."
+      },
+      {
+        "label": "Chain rule trong MSE",
+        "description": "Với residual r=wx−y, d(r²)/dw=2r·x. Backprop truyền đạo hàm qua các hàm ghép để tính gradient parameter."
+      },
+      {
+        "label": "Kiểm số học",
+        "description": "Sai phân trung tâm dùng hai điểm quanh vị trí hiện tại. PyTorch autograd có thể đối chiếu phép tính. Learning rate cân độ lớn bước update."
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "derivatives.source1",
+      "publisher": "PyTorch",
+      "title": "Optimization tutorial",
+      "url": "https://docs.pytorch.org/tutorials/beginner/basics/optimization_tutorial.html",
+      "purpose": "Đối chiếu gradient và optimizer.",
+      "versionScope": "Tài liệu tham chiếu",
+      "retrievedOn": "2026-11-26",
+      "topicIds": [
+        44
+      ],
+      "licenseStatus": "reference_link_only_no_copied_assets",
+      "attribution": "PyTorch",
+      "notes": "Đọc sâu tùy chọn."
+    }
+  ],
+  "variantSets": [
+    {
+      "id": "derivatives.concept.variants",
+      "fixtureRef": "derivatives.concept.fixtures",
+      "variants": [
+        {
+          "id": "derivatives.concept.a",
+          "context": "w ở bên trái nghiệm.",
+          "solution": "Update đi theo gradient âm.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "shift",
+              "label": "g=-2, lr>0",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "w tăng"
+                },
+                {
+                  "id": "wrong",
+                  "label": "w giảm"
+                }
+              ],
+              "feedback": "Update lấy w − lr×g."
+            }
+          ]
+        },
+        {
+          "id": "derivatives.concept.b",
+          "context": "w ở bên phải nghiệm.",
+          "solution": "Update đi theo gradient âm.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "shift",
+              "label": "g=2, lr>0",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "w tăng"
+                },
+                {
+                  "id": "correct",
+                  "label": "w giảm"
+                }
+              ],
+              "feedback": "Update lấy w − lr×g."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "derivatives.tool.variants",
+      "fixtureRef": "derivatives.tool.fixtures",
+      "variants": [
+        {
+          "id": "derivatives.tool.a",
+          "context": "Loss là scalar, parameter là vector.",
+          "solution": "Gradient cho scalar, Jacobian cho nhiều output.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "shape",
+              "label": "Đạo hàm scalar theo vector tham số",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Gradient vector"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Ma trận nhãn"
+                }
+              ],
+              "feedback": "Gradient chứa partial theo từng tham số."
+            },
+            {
+              "kind": "choice",
+              "id": "second",
+              "label": "Đạo hàm bậc hai đa biến",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Learning rate"
+                },
+                {
+                  "id": "correct",
+                  "label": "Hessian"
+                }
+              ],
+              "feedback": "Hessian mô tả độ cong cục bộ."
+            }
+          ]
+        },
+        {
+          "id": "derivatives.tool.b",
+          "context": "Hàm có nhiều đầu ra.",
+          "solution": "Gradient cho scalar, Jacobian cho nhiều output.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "shape",
+              "label": "Đạo hàm scalar theo vector tham số",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Ma trận nhãn"
+                },
+                {
+                  "id": "correct",
+                  "label": "Gradient vector"
+                }
+              ],
+              "feedback": "Gradient chứa partial theo từng tham số."
+            },
+            {
+              "kind": "choice",
+              "id": "second",
+              "label": "Đạo hàm bậc hai đa biến",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Hessian"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Learning rate"
+                }
+              ],
+              "feedback": "Hessian mô tả độ cong cục bộ."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "derivatives.bug.variants",
+      "fixtureRef": "derivatives.bug.fixtures",
+      "variants": [
+        {
+          "id": "derivatives.bug.a",
+          "context": "Tính đạo hàm r² theo w.",
+          "solution": "Nhân 2r với dr/dw, kiểm dấu và step.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "chain",
+              "label": "r=wx−y, d(r²)/dw",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "2r×x"
+                },
+                {
+                  "id": "wrong",
+                  "label": "2r+x"
+                }
+              ],
+              "feedback": "Chain rule nhân đạo hàm cục bộ."
+            },
+            {
+              "kind": "choice",
+              "id": "step",
+              "label": "Bước quá dài làm vượt vùng tốt",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Chỉ tăng thêm learning rate"
+                },
+                {
+                  "id": "correct",
+                  "label": "Thử bước ngắn và xem loss"
+                }
+              ],
+              "feedback": "Bước lớn có thể vượt cực tiểu."
+            }
+          ]
+        },
+        {
+          "id": "derivatives.bug.b",
+          "context": "Gradient đúng nhưng update làm loss tăng.",
+          "solution": "Nhân 2r với dr/dw, kiểm dấu và step.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "chain",
+              "label": "r=wx−y, d(r²)/dw",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "2r+x"
+                },
+                {
+                  "id": "correct",
+                  "label": "2r×x"
+                }
+              ],
+              "feedback": "Chain rule nhân đạo hàm cục bộ."
+            },
+            {
+              "kind": "choice",
+              "id": "step",
+              "label": "Bước quá dài làm vượt vùng tốt",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Thử bước ngắn và xem loss"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Chỉ tăng thêm learning rate"
+                }
+              ],
+              "feedback": "Bước lớn có thể vượt cực tiểu."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "derivatives.practice.variants",
+      "fixtureRef": "derivatives.practice.fixtures",
+      "variants": [
+        {
+          "id": "derivatives.practice.a",
+          "context": "MSE trên dữ liệu A.",
+          "solution": "Đối chiếu gradient giải tích với sai phân trước mỗi bước.",
+          "fields": [],
+          "exercise": {
+            "kind": "code",
+            "lab": {
+              "kind": "code",
+              "id": "calculus.mse.0",
+              "title": "So đạo hàm và sai phân trung tâm",
+              "description": "Viết descend(case) với MSE của yhat=w*x, b=0. Lặp 4 lần, mỗi lần ghi steps=[w,loss,gradient,finite_difference]. Dùng gradient=2mean(x×(w*x−y)), finite difference h=.0001, cập nhật w−lr*g. Trả steps và final.",
+              "language": "python",
+              "packages": "standard",
+              "starter": "# Viết lời giải ở đây.\n",
+              "fixtures": [
+                {
+                  "id": "case.0",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"x\":[1,2,3],\"y\":[1,3,3],\"w\":0.5,\"lr\":0.035}"
+                    }
+                  ],
+                  "tables": []
+                },
+                {
+                  "id": "case.1",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"x\":[1,2],\"y\":[0,3],\"w\":0,\"lr\":0.08}"
+                    }
+                  ],
+                  "tables": []
+                }
+              ],
+              "contract": {
+                "output": "result",
+                "functions": [
+                  "descend"
+                ],
+                "vectorized": false
+              }
+            },
+            "expected": [
+              {
+                "steps": [
+                  [
+                    0.5,
+                    2.1666666666666665,
+                    -6,
+                    -5.999999999997119
+                  ],
+                  [
+                    0.71,
+                    1.112466666666667,
+                    -4.04,
+                    -4.04000000000071
+                  ],
+                  [
+                    0.8513999999999999,
+                    0.6345158133333335,
+                    -2.7202666666666673,
+                    -2.720266666667026
+                  ],
+                  [
+                    0.9466093333333333,
+                    0.41782351756207414,
+                    -1.8316462222222227,
+                    -1.8316462222220387
+                  ]
+                ],
+                "final": 1.0107169511111112
+              },
+              {
+                "steps": [
+                  [
+                    0,
+                    4.5,
+                    -6,
+                    -5.999999999999339
+                  ],
+                  [
+                    0.48,
+                    2.196,
+                    -3.6,
+                    -3.5999999999991594
+                  ],
+                  [
+                    0.768,
+                    1.36656,
+                    -2.16,
+                    -2.1599999999999397
+                  ],
+                  [
+                    0.9408000000000001,
+                    1.0679615999999998,
+                    -1.2959999999999996,
+                    -1.2959999999995198
+                  ]
+                ],
+                "final": 1.04448
+              }
+            ],
+            "solution": "import json\nfrom pathlib import Path\n\ndef descend(case):\n    x,y,w,rate=case[\"x\"],case[\"y\"],case[\"w\"],case[\"lr\"]\n    n=len(x)\n    def loss(v):\n        return sum((v*a-b)**2 for a,b in zip(x,y))/n\n    trace=[]\n    for _ in range(4):\n        grad=2*sum(a*(w*a-b) for a,b in zip(x,y))/n\n        epsilon=0.0001\n        check=(loss(w+epsilon)-loss(w-epsilon))/(2*epsilon)\n        trace.append([w,loss(w),grad,check])\n        w -= rate*grad\n    return {\"steps\":trace,\"final\":w}\nresult=descend(json.loads(Path(\"data.json\").read_text(encoding=\"utf8\")))\n",
+            "tolerance": 0.000001,
+            "feedback": "Đối chiếu đầu ra trên các bộ dữ liệu. Kiểm tên biến hoặc tệp, đơn vị và trường hợp biên."
+          }
+        },
+        {
+          "id": "derivatives.practice.b",
+          "context": "MSE trên dữ liệu B.",
+          "solution": "Đối chiếu gradient giải tích với sai phân trước mỗi bước.",
+          "fields": [],
+          "exercise": {
+            "kind": "code",
+            "lab": {
+              "kind": "code",
+              "id": "calculus.mse.1",
+              "title": "So đạo hàm và sai phân trung tâm",
+              "description": "Viết descend(case) với MSE của yhat=w*x, b=0. Lặp 4 lần, mỗi lần ghi steps=[w,loss,gradient,finite_difference]. Dùng gradient=2mean(x×(w*x−y)), finite difference h=.0001, cập nhật w−lr*g. Trả steps và final.",
+              "language": "python",
+              "packages": "standard",
+              "starter": "# Viết lời giải ở đây.\n",
+              "fixtures": [
+                {
+                  "id": "case.0",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"x\":[2,1,4],\"y\":[4,1,5],\"w\":1.7,\"lr\":0.025}"
+                    }
+                  ],
+                  "tables": []
+                },
+                {
+                  "id": "case.1",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"x\":[1,2],\"y\":[0,3],\"w\":0,\"lr\":0.08}"
+                    }
+                  ],
+                  "tables": []
+                }
+              ],
+              "contract": {
+                "output": "result",
+                "functions": [
+                  "descend"
+                ],
+                "vectorized": false
+              }
+            },
+            "expected": [
+              {
+                "steps": [
+                  [
+                    1.7,
+                    1.363333333333333,
+                    4.466666666666666,
+                    4.466666666665953
+                  ],
+                  [
+                    1.5883333333333334,
+                    0.9518416666666668,
+                    2.9033333333333338,
+                    2.9033333333328137
+                  ],
+                  [
+                    1.51575,
+                    0.7779864374999997,
+                    1.8871666666666655,
+                    1.88716666666644
+                  ],
+                  [
+                    1.4685708333333334,
+                    0.7045326031770833,
+                    1.226658333333334,
+                    1.2266583333331305
+                  ]
+                ],
+                "final": 1.437904375
+              },
+              {
+                "steps": [
+                  [
+                    0,
+                    4.5,
+                    -6,
+                    -5.999999999999339
+                  ],
+                  [
+                    0.48,
+                    2.196,
+                    -3.6,
+                    -3.5999999999991594
+                  ],
+                  [
+                    0.768,
+                    1.36656,
+                    -2.16,
+                    -2.1599999999999397
+                  ],
+                  [
+                    0.9408000000000001,
+                    1.0679615999999998,
+                    -1.2959999999999996,
+                    -1.2959999999995198
+                  ]
+                ],
+                "final": 1.04448
+              }
+            ],
+            "solution": "import json\nfrom pathlib import Path\n\ndef descend(case):\n    x,y,w,rate=case[\"x\"],case[\"y\"],case[\"w\"],case[\"lr\"]\n    n=len(x)\n    def loss(v):\n        return sum((v*a-b)**2 for a,b in zip(x,y))/n\n    trace=[]\n    for _ in range(4):\n        grad=2*sum(a*(w*a-b) for a,b in zip(x,y))/n\n        epsilon=0.0001\n        check=(loss(w+epsilon)-loss(w-epsilon))/(2*epsilon)\n        trace.append([w,loss(w),grad,check])\n        w -= rate*grad\n    return {\"steps\":trace,\"final\":w}\nresult=descend(json.loads(Path(\"data.json\").read_text(encoding=\"utf8\")))\n",
+            "tolerance": 0.000001,
+            "feedback": "Đối chiếu đầu ra trên các bộ dữ liệu. Kiểm tên biến hoặc tệp, đơn vị và trường hợp biên."
+          }
+        }
+      ]
+    }
+  ],
+  "integrity": {
+    "sha256": "0ee2898f69170643817710a3c2f2e8f6ec5959a218f816962f90d2ee1347800f",
+    "sizeBytes": 9858
+  }
+}

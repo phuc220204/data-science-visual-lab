@@ -1,4 +1,3911 @@
 {
   "schemaVersion": 1,
-  "competencies": []
+  "competencies": [
+    {
+      "id": "stats.center",
+      "nameVi": "Trung tâm",
+      "nameEn": "Center",
+      "definitionVi": "Mean dùng mọi giá trị, median dùng thứ tự, mode dùng tần số.",
+      "firstTeachingTopicId": 7,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "stats.spread",
+      "nameVi": "Độ phân tán",
+      "nameEn": "Dispersion",
+      "definitionVi": "Range dùng hai đầu mút. IQR đo nửa giữa. Độ lệch chuẩn là căn bậc hai của phương sai.",
+      "firstTeachingTopicId": 7,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "stats.shape",
+      "nameVi": "Hình dạng phân phối",
+      "nameEn": "Distribution shape",
+      "definitionVi": "Skewness mô tả hướng lệch. Kurtosis nhạy với giá trị xa ở đuôi.",
+      "firstTeachingTopicId": 7,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "stats.scale",
+      "nameVi": "Thang đo",
+      "nameEn": "Measurement scale",
+      "definitionVi": "Dùng tần số hoặc mode cho nhãn và cân nhắc mức giữa với dữ liệu có thứ tự.",
+      "firstTeachingTopicId": 7,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "stats.sample",
+      "nameVi": "Mẫu và tổng thể",
+      "nameEn": "Sample and population",
+      "definitionVi": "Phương sai tổng thể dùng ddof=0. Phương sai mẫu dùng ddof=1.",
+      "firstTeachingTopicId": 7,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "stats.tools",
+      "nameVi": "Công cụ mô tả",
+      "nameEn": "Summary tools",
+      "definitionVi": "Chọn API theo kiểu dữ liệu, chỉ số cần đo và quy ước mẫu.",
+      "firstTeachingTopicId": 7,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "stats.robust",
+      "nameVi": "Thống kê bền vững",
+      "nameEn": "Robust statistics",
+      "definitionVi": "Khi có ngoại lệ, kết hợp median, phân vị và biểu đồ với các chỉ số nhạy với độ lớn.",
+      "firstTeachingTopicId": 7,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "stats.segment",
+      "nameVi": "Tóm tắt theo nhóm",
+      "nameEn": "Grouped summary",
+      "definitionVi": "Giữ một hàng mỗi nhóm và so sánh cả trung tâm lẫn độ phân tán.",
+      "firstTeachingTopicId": 7,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "np.center",
+      "nameVi": "Tạo mảng từ yêu cầu",
+      "nameEn": "Array metadata",
+      "definitionVi": "Shape, ndim, size và dtype mô tả các khía cạnh khác nhau của ndarray.",
+      "firstTeachingTopicId": 2,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "np.geometry",
+      "nameVi": "Đổi hình và kiểm thứ tự",
+      "nameEn": "Shape and indexing",
+      "definitionVi": "Reshape giữ số phần tử. Hoán vị trục thay cách phần tử xuất hiện trong kết quả.",
+      "firstTeachingTopicId": 2,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "np.mask",
+      "nameVi": "Viết điều kiện lọc điểm",
+      "nameEn": "Boolean masking",
+      "definitionVi": "Boolean mask giữ những phần tử thỏa cùng một điều kiện vector hóa.",
+      "firstTeachingTopicId": 2,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "np.broadcast",
+      "nameVi": "Cộng theo chiều đúng",
+      "nameEn": "Broadcasting",
+      "definitionVi": "Broadcasting căn các chiều từ phải và mở rộng chiều bằng 1.",
+      "firstTeachingTopicId": 2,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "np.missing",
+      "nameVi": "Tính thống kê khi thiếu điểm",
+      "nameEn": "Missing values",
+      "definitionVi": "Chọn phép tổng hợp bỏ NaN khi yêu cầu tóm tắt những điểm thực sự có.",
+      "firstTeachingTopicId": 2,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "np.conditions",
+      "nameVi": "Chọn hàm biến đổi và sắp xếp",
+      "nameEn": "Vectorized tooling",
+      "definitionVi": "Chọn hàm theo số nhánh và loại đầu ra cần dùng.",
+      "firstTeachingTopicId": 2,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "np.algebra",
+      "nameVi": "Đọc kết quả đại số tuyến tính",
+      "nameEn": "Linear algebra",
+      "definitionVi": "Tích vô hướng, phép nhân ma trận, norm, trị riêng và SVD trả các đầu ra khác nhau.",
+      "firstTeachingTopicId": 2,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "np.pitfall",
+      "nameVi": "Sửa bốn lỗi khi thao tác mảng",
+      "nameEn": "Array pitfalls",
+      "definitionVi": "Kiểm trục, ý nghĩa broadcasting, vectorization và cách giải hệ trước khi tin kết quả.",
+      "firstTeachingTopicId": 2,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "np.grades",
+      "nameVi": "Tính trung bình từng môn",
+      "nameEn": "Vectorized grade report",
+      "definitionVi": "Lập mảng điểm và gộp theo trục sinh viên để tạo một vector theo môn.",
+      "firstTeachingTopicId": 2,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "np.normal",
+      "nameVi": "Mô phỏng Normal 10.000 lượt",
+      "nameEn": "Seeded normal sampling",
+      "definitionVi": "Seed giúp tái lập mẫu. Mean và SD thực nghiệm dao động quanh giá trị lý thuyết.",
+      "firstTeachingTopicId": 2,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "np.binomial",
+      "nameVi": "Mô phỏng Binomial 10.000 lượt",
+      "nameEn": "Seeded binomial sampling",
+      "definitionVi": "Seed giúp tái lập mẫu. Mean và SD thực nghiệm dao động quanh giá trị lý thuyết.",
+      "firstTeachingTopicId": 2,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "pd.schema",
+      "nameVi": "Kiểm schema trước khi xử lý",
+      "nameEn": "Schema and missingness",
+      "definitionVi": "Đọc cột và số dòng, nhận diện giá trị thiếu, tách nhãn chỉ mục khỏi vị trí.",
+      "firstTeachingTopicId": 3,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "pd.io",
+      "nameVi": "Chọn hàm đọc và ghi theo định dạng",
+      "nameEn": "Data I/O tooling",
+      "definitionVi": "Chọn đúng đầu đọc và đầu ghi cho CSV, Excel, JSON, SQL và Parquet.",
+      "firstTeachingTopicId": 3,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "pd.filter",
+      "nameVi": "Lọc theo hai điều kiện",
+      "nameEn": "Selection and filters",
+      "definitionVi": "Dùng loc theo nhãn, iloc theo vị trí và dùng mask kết hợp để giữ đúng các hàng.",
+      "firstTeachingTopicId": 3,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "pd.clean",
+      "nameVi": "Đổi kiểu trước khi sắp xếp",
+      "nameEn": "Types and dates",
+      "definitionVi": "Chuyển giá trị lỗi thành thiếu có chủ đích rồi mới sắp số, chuẩn hóa nhãn hoặc gom ngày.",
+      "firstTeachingTopicId": 3,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "pd.group",
+      "nameVi": "So size, count và transform",
+      "nameEn": "GroupBy grain",
+      "definitionVi": "GroupBy chia theo khóa, tổng hợp về một dòng mỗi nhóm hoặc đưa chỉ số trở về từng dòng.",
+      "firstTeachingTopicId": 3,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "pd.reshape",
+      "nameVi": "Dựng pivot và đọc cách đổi chiều",
+      "nameEn": "Reshaping tables",
+      "definitionVi": "Pivot cần cặp khóa duy nhất. Pivot table tổng hợp các cặp trùng và melt chuyển bảng rộng về dài.",
+      "firstTeachingTopicId": 3,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "pd.time",
+      "nameVi": "Chọn cửa sổ theo câu hỏi thời gian",
+      "nameEn": "Windows and resampling",
+      "definitionVi": "Rolling dùng một cửa sổ gần nhất, expanding dùng từ đầu, resample nhóm theo tần suất thời gian.",
+      "firstTeachingTopicId": 3,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "pd.pitfall",
+      "nameVi": "Ngăn bốn lỗi wrangling",
+      "nameEn": "Wrangling pitfalls",
+      "definitionVi": "Kiểm cardinality, phép vector hóa, ý nghĩa của missing và khả năng giữ khóa khi đổi index.",
+      "firstTeachingTopicId": 3,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "pd.revenue",
+      "nameVi": "Lập báo cáo doanh thu từ CSV",
+      "nameEn": "Sales report",
+      "definitionVi": "Tạo các bảng doanh thu theo tháng, khách và sản phẩm với một hàng trên mỗi nhóm.",
+      "firstTeachingTopicId": 3,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "pd.join",
+      "nameVi": "Ghép customer, order và product",
+      "nameEn": "Order lineage",
+      "definitionVi": "Kiểm cardinality từng lần ghép và giữ mức hạt một hàng trên một đơn.",
+      "firstTeachingTopicId": 3,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "leak.features",
+      "nameVi": "Ngăn cột mục tiêu và feature tương lai",
+      "nameEn": "Feature availability",
+      "definitionVi": "Feature được dùng khi nó thật sự có ở thời điểm dự đoán. Nhãn mục tiêu thuộc đường chấm và huấn luyện có giám sát.",
+      "firstTeachingTopicId": 20,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "leak.tooling",
+      "nameVi": "Nối đúng fit và transform",
+      "nameEn": "Fit and transform",
+      "definitionVi": "Pipeline và ColumnTransformer học tham số trên train của từng fold, dùng lại tham số cho validation/test.",
+      "firstTeachingTopicId": 20,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "leak.smote",
+      "nameVi": "Sửa leakage do tiền xử lý và SMOTE",
+      "nameEn": "Leakage pitfalls",
+      "definitionVi": "SMOTE, scaling, imputation, selection và target encoding phải độc lập với phần giữ riêng.",
+      "firstTeachingTopicId": 20,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "leak.repair",
+      "nameVi": "Tạo và sửa ví dụ CV bị rò rỉ",
+      "nameEn": "Repairing cross-validation",
+      "definitionVi": "Sửa split theo thời gian và thực thể, rồi kiểm lại chênh lệch giữa đánh giá bị rò rỉ và đánh giá giữ riêng.",
+      "firstTeachingTopicId": 20,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "leak.audit",
+      "nameVi": "Lập checklist feature và fold",
+      "nameEn": "Feature audit checklist",
+      "definitionVi": "Ghi availability của từng feature, xác định đường fit và tách khóa thực thể trước khi tin điểm.",
+      "firstTeachingTopicId": 20,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "threshold.boundary",
+      "nameVi": "Đọc ma trận nhầm lẫn tại ngưỡng",
+      "nameEn": "Confusion and rates",
+      "definitionVi": "Ngưỡng đổi điểm thành nhãn. Precision dùng các dự đoán dương; sensitivity và specificity dùng nhãn thật.",
+      "firstTeachingTopicId": 51,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "threshold.curves",
+      "nameVi": "Đọc xác suất và hai họ đường cong",
+      "nameEn": "Probability and curves",
+      "definitionVi": "Dùng xác suất của lớp dương để vẽ precision-recall và ROC qua nhiều ngưỡng.",
+      "firstTeachingTopicId": 51,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "threshold.pitfall",
+      "nameVi": "Tách chọn ngưỡng khỏi đánh giá cuối",
+      "nameEn": "Threshold pitfalls",
+      "definitionVi": "Chọn ngưỡng theo mục tiêu và ràng buộc trên validation. Test giữ cho đánh giá sau khi đã khóa quy tắc.",
+      "firstTeachingTopicId": 51,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "threshold.cost",
+      "nameVi": "Chọn ngưỡng fraud theo chi phí và quota",
+      "nameEn": "Cost-aware threshold rule",
+      "definitionVi": "Lập bảng chi phí trên validation, lọc theo quota, khóa ngưỡng tối ưu và báo cáo test giữ riêng.",
+      "firstTeachingTopicId": 51,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "py.types",
+      "nameVi": "Đọc kiểu và cấu trúc dữ liệu",
+      "nameEn": "py.types",
+      "definitionVi": "Chọn cấu trúc phù hợp và dự đoán kết quả indexing, slicing và comprehension.",
+      "firstTeachingTopicId": 1,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "py.tooling",
+      "nameVi": "Lắp công cụ cho vòng xử lý",
+      "nameEn": "py.tooling",
+      "definitionVi": "Chọn type/isinstance, enumerate/zip, phương thức chuỗi và thao tác collection theo ngữ cảnh.",
+      "firstTeachingTopicId": 1,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "py.structure",
+      "nameVi": "Tách giao diện terminal khỏi logic",
+      "nameEn": "py.structure",
+      "definitionVi": "Giải thích scope, mặc định, *args, **kwargs, import guard, venv và dependencies.",
+      "firstTeachingTopicId": 1,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "py.debug",
+      "nameVi": "Sửa lỗi bị giấu và tác dụng phụ",
+      "nameEn": "py.debug",
+      "definitionVi": "Đọc traceback và thay đường dẫn cứng, except rỗng cùng thao tác sửa nhầm dữ liệu gốc.",
+      "firstTeachingTopicId": 1,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "py.write",
+      "nameVi": "Viết script JSON đầu vào và đầu ra",
+      "nameEn": "py.write",
+      "definitionVi": "Viết script Python xử lý tệp, kiểm loại/miền và ghi kết quả đúng.",
+      "firstTeachingTopicId": 1,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "py.refactor",
+      "nameVi": "Refactor quy trình thành ba hàm",
+      "nameEn": "py.refactor",
+      "definitionVi": "Refactor bằng hàm có trách nhiệm riêng và dùng giá trị trả về.",
+      "firstTeachingTopicId": 1,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "sql.conditions",
+      "nameVi": "Đọc kết quả lọc và aggregate",
+      "nameEn": "sql.conditions",
+      "definitionVi": "Phân biệt lọc hàng với lọc nhóm, NULL với giá trị rỗng, CASE và phép gộp.",
+      "firstTeachingTopicId": 6,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "sql.tools",
+      "nameVi": "Chọn hàm theo dialect và grain",
+      "nameEn": "sql.tools",
+      "definitionVi": "Dùng trường NULL, xếp hạng, hàm cửa sổ và hàm ngày theo SQLite.",
+      "firstTeachingTopicId": 6,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "sql.debug",
+      "nameVi": "Tìm nguyên nhân số dòng tăng",
+      "nameEn": "sql.debug",
+      "definitionVi": "Xác định grain, khóa trùng và NULL trước khi sửa truy vấn.",
+      "firstTeachingTopicId": 6,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "sql.month",
+      "nameVi": "Tính doanh thu theo tháng",
+      "nameEn": "sql.month",
+      "definitionVi": "Gom đơn thành một dòng mỗi tháng.",
+      "firstTeachingTopicId": 6,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "sql.top",
+      "nameVi": "Tìm hai khách doanh thu cao nhất",
+      "nameEn": "sql.top",
+      "definitionVi": "Tổng hợp theo khách rồi xếp hạng theo doanh thu.",
+      "firstTeachingTopicId": 6,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "sql.mom",
+      "nameVi": "Tính tăng trưởng MoM có tháng trống",
+      "nameEn": "sql.mom",
+      "definitionVi": "Tính tăng trưởng từ tháng liền trước với mẫu số hợp lệ.",
+      "firstTeachingTopicId": 6,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "sql.retention",
+      "nameVi": "Tính retention bằng CTE và window",
+      "nameEn": "sql.retention",
+      "definitionVi": "Khử lượt trùng theo user/tháng trước khi tính quay lại.",
+      "firstTeachingTopicId": 6,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "sql.join",
+      "nameVi": "Kiểm số dòng sau khi ghép",
+      "nameEn": "sql.join",
+      "definitionVi": "Đo cardinality của LEFT JOIN và xác định khi nào grain đổi.",
+      "firstTeachingTopicId": 6,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "eda.quality",
+      "nameVi": "Phân biệt grain, thiếu dữ liệu và trùng lặp",
+      "nameEn": "eda.quality",
+      "definitionVi": "Lập checklist cho schema, khóa, missing, duplicate, miền và đơn vị.",
+      "firstTeachingTopicId": 4,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "eda.distribution",
+      "nameVi": "Kiểm ngoại lệ và các phân khúc",
+      "nameEn": "eda.distribution",
+      "definitionVi": "Dùng IQR, skewness, kurtosis và phân tích theo nhóm/time để đặt giả thuyết.",
+      "firstTeachingTopicId": 4,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "eda.tooling",
+      "nameVi": "Chọn thao tác kiểm chất lượng",
+      "nameEn": "eda.tooling",
+      "definitionVi": "Ghép thao tác kiểm schema, thiếu, trùng, ngoại lệ và biểu đồ với câu hỏi.",
+      "firstTeachingTopicId": 4,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "eda.pitfall",
+      "nameVi": "Chặn kết luận EDA sai",
+      "nameEn": "eda.pitfall",
+      "definitionVi": "Giữ test riêng và đánh giá thiếu, ngoại lệ, phân khúc theo bối cảnh.",
+      "firstTeachingTopicId": 4,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "eda.report",
+      "nameVi": "Viết báo cáo 10 phát hiện có bằng chứng",
+      "nameEn": "eda.report",
+      "definitionVi": "Lập báo cáo có 10 phát hiện định lượng đúng grain và nêu giới hạn mẫu.",
+      "firstTeachingTopicId": 4,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "eda.rules",
+      "nameVi": "Lập bảng đếm vi phạm nghiệp vụ",
+      "nameEn": "eda.rules",
+      "definitionVi": "Đếm từng quy tắc độc lập và nêu ngoại lệ hợp lệ theo nghiệp vụ.",
+      "firstTeachingTopicId": 4,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "viz.mapping",
+      "nameVi": "Ghép câu hỏi với biểu đồ",
+      "nameEn": "viz.mapping",
+      "definitionVi": "Ánh xạ thời gian, so sánh, phân phối, quan hệ và cơ cấu vào encoding phù hợp.",
+      "firstTeachingTopicId": 5,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "viz.tooling",
+      "nameVi": "Chọn API vẽ và đặt nhãn",
+      "nameEn": "viz.tooling",
+      "definitionVi": "Chọn Matplotlib Axes và Seaborn theo câu hỏi, ghi title/trục/đơn vị.",
+      "firstTeachingTopicId": 5,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "viz.pitfall",
+      "nameVi": "Phát hiện mã hóa gây hiểu nhầm",
+      "nameEn": "viz.pitfall",
+      "definitionVi": "Sửa baseline, cách sắp xếp, lựa chọn màu và thông điệp khi dữ liệu lệch.",
+      "firstTeachingTopicId": 5,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "viz.five",
+      "nameVi": "Tạo năm biểu đồ cùng dữ liệu",
+      "nameEn": "viz.five",
+      "definitionVi": "Tạo năm chart có lý do, tên, biến và đơn vị phù hợp.",
+      "firstTeachingTopicId": 5,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "viz.story",
+      "nameVi": "Ghép trang dashboard tĩnh",
+      "nameEn": "viz.story",
+      "definitionVi": "Tạo trang tĩnh có bằng chứng, phân khúc và khuyến nghị có caveat.",
+      "firstTeachingTopicId": 5,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "prob.events",
+      "nameVi": "Lắp biến cố từ không gian mẫu",
+      "nameEn": "prob.events",
+      "definitionVi": "Giải thích complement, union, intersection, independence và mutually exclusive.",
+      "firstTeachingTopicId": 8,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "prob.distribution",
+      "nameVi": "Chọn PMF, PDF, CDF hoặc phân vị",
+      "nameEn": "prob.distribution",
+      "definitionVi": "Phân biệt xác suất rời rạc, mật độ liên tục, tích lũy và ppf.",
+      "firstTeachingTopicId": 8,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "prob.pitfall",
+      "nameVi": "Sửa ba lỗi diễn giải xác suất",
+      "nameEn": "prob.pitfall",
+      "definitionVi": "Nhận diện đảo điều kiện, mật độ tại điểm và nhầm loại trừ với độc lập.",
+      "firstTeachingTopicId": 8,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "prob.bayes",
+      "nameVi": "Tính xác suất mắc bệnh sau test dương",
+      "nameEn": "prob.bayes",
+      "definitionVi": "Dùng total probability và Bayes để tính hậu nghiệm.",
+      "firstTeachingTopicId": 8,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "prob.sim",
+      "nameVi": "Đối chiếu đồng xu hoặc xúc xắc với lý thuyết",
+      "nameEn": "prob.sim",
+      "definitionVi": "Đo tần suất có seed và giải thích kỳ vọng, phương sai.",
+      "firstTeachingTopicId": 8,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "inf.sampling",
+      "nameVi": "Phân biệt mẫu, tổng thể và sai số chuẩn",
+      "nameEn": "inf.sampling",
+      "definitionVi": "Giải thích sampling distribution, CLT và tác động của cỡ mẫu lên SE.",
+      "firstTeachingTopicId": 9,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "inf.tooling",
+      "nameVi": "Chọn phép kiểm theo thiết kế",
+      "nameEn": "inf.tooling",
+      "definitionVi": "Ghép mẫu ghép cặp, nhóm độc lập, loại biến và test phi tham số với API.",
+      "firstTeachingTopicId": 9,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "inf.pitfall",
+      "nameVi": "Sửa bốn diễn giải sai khi kiểm định",
+      "nameEn": "inf.pitfall",
+      "definitionVi": "Giải thích p-value, ý nghĩa thực tế, multiple comparisons và kiểm giả định.",
+      "firstTeachingTopicId": 9,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "inf.report",
+      "nameVi": "Lập báo cáo kiểm định end-to-end",
+      "nameEn": "inf.report",
+      "definitionVi": "Chọn Welch, báo p-value, CI và effect size rồi kết luận theo ngữ cảnh.",
+      "firstTeachingTopicId": 9,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "inf.compare",
+      "nameVi": "So phép kiểm thường và phép kiểm hạng",
+      "nameEn": "inf.compare",
+      "definitionVi": "So MEAN với phân phối trên hai mẫu lệch và ghi giới hạn.",
+      "firstTeachingTopicId": 9,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "corr.shape",
+      "nameVi": "Đọc hệ số cùng hình dạng",
+      "nameEn": "corr.shape",
+      "definitionVi": "Phân biệt tuyến tính, đơn điệu và quan hệ đối xứng có r gần 0.",
+      "firstTeachingTopicId": 10,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "corr.tools",
+      "nameVi": "Chọn hệ số và biểu diễn ma trận",
+      "nameEn": "corr.tools",
+      "definitionVi": "Dùng scipy.stats, DataFrame.corr và heatmap theo nhu cầu.",
+      "firstTeachingTopicId": 10,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "corr.pitfall",
+      "nameVi": "Sửa diễn giải nhân quả",
+      "nameEn": "corr.pitfall",
+      "definitionVi": "Nhận diện confounding, reverse causality, quan hệ giả và ngưỡng r tùy bối cảnh.",
+      "firstTeachingTopicId": 10,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "corr.make",
+      "nameVi": "Tạo và so bốn dạng quan hệ",
+      "nameEn": "corr.make",
+      "definitionVi": "Tạo bốn dạng, đọc Pearson/Spearman và lưu báo cáo đối chiếu.",
+      "firstTeachingTopicId": 10,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "ab.design",
+      "nameVi": "Chọn đơn vị và metric trước khi chạy",
+      "nameEn": "ab.design",
+      "definitionVi": "Xác định đơn vị ngẫu nhiên hóa, mục tiêu, guardrail và giả thuyết.",
+      "firstTeachingTopicId": 11,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "ab.tooling",
+      "nameVi": "Chọn test conversion và tính power",
+      "nameEn": "ab.tooling",
+      "definitionVi": "Chọn công cụ cho tỷ lệ, metric liên tục và cỡ mẫu thiết kế.",
+      "firstTeachingTopicId": 11,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "ab.pitfall",
+      "nameVi": "Ngăn peeking và đổi metric sau kết quả",
+      "nameEn": "ab.pitfall",
+      "definitionVi": "Giữ thời điểm định trước, metric và đơn vị đúng thiết kế, xem novelty và nhiều test.",
+      "firstTeachingTopicId": 11,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "ab.report",
+      "nameVi": "Phân tích conversion, lift và CI",
+      "nameEn": "ab.report",
+      "definitionVi": "Tính chênh tuyệt đối, lift, p-value và CI rồi so với ý nghĩa kinh doanh.",
+      "firstTeachingTopicId": 11,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "ab.memo",
+      "nameVi": "Viết experiment memo trước khi chạy",
+      "nameEn": "ab.memo",
+      "definitionVi": "Lắp hypothesis, unit, metric, MDE, duration và stopping rule thành memo.",
+      "firstTeachingTopicId": 11,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "ml.targets",
+      "nameVi": "Nhận diện target, loại bài toán và grain",
+      "nameEn": "ml.targets",
+      "definitionVi": "Phân biệt supervised, regression, classification và clustering.",
+      "firstTeachingTopicId": 15,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "ml.api",
+      "nameVi": "Chọn API theo vai trò",
+      "nameEn": "ml.api",
+      "definitionVi": "Phân vai train_test_split, fit, predict, predict_proba và score.",
+      "firstTeachingTopicId": 15,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "ml.diagnose",
+      "nameVi": "Tách dấu hiệu overfit khỏi đánh giá sai",
+      "nameEn": "ml.diagnose",
+      "definitionVi": "Phân biệt bias/variance, độ tổng quát và sai do tune trên test.",
+      "firstTeachingTopicId": 15,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "ml.frame",
+      "nameVi": "Xuất thiết kế bài toán và đối chiếu baseline",
+      "nameEn": "ml.frame",
+      "definitionVi": "Định nghĩa target, unit, split, metric và baseline từ tình huống mới.",
+      "firstTeachingTopicId": 15,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "eval.regression",
+      "nameVi": "So sai số hồi quy và đơn vị",
+      "nameEn": "eval.regression",
+      "definitionVi": "Tự đọc MAE, MSE/RMSE, R² và hạn chế MAPE.",
+      "firstTeachingTopicId": 18,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "eval.tooling",
+      "nameVi": "Chọn hàm và cách gộp metric",
+      "nameEn": "eval.tooling",
+      "definitionVi": "Ghép API đánh giá với loại kết quả và cách gộp nhiều lớp.",
+      "firstTeachingTopicId": 18,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "eval.pitfall",
+      "nameVi": "Phát hiện kết luận lạc quan",
+      "nameEn": "eval.pitfall",
+      "definitionVi": "Sửa lựa chọn metric sau khi xem, MAPE gần 0, accuracy lệch và ROC-AUC dùng sai.",
+      "firstTeachingTopicId": 18,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "eval.card",
+      "nameVi": "Lập model card có đánh giá từng nhóm",
+      "nameEn": "eval.card",
+      "definitionVi": "Báo confusion, overall, theo segment và ngưỡng vận hành.",
+      "firstTeachingTopicId": 18,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "reg.concept",
+      "nameVi": "Đọc hệ số, residue và dấu hiệu mô hình sai",
+      "nameEn": "reg.concept",
+      "definitionVi": "Giải thích đường thẳng và nhận diện cấu trúc sai số.",
+      "firstTeachingTopicId": 16,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "reg.tools",
+      "nameVi": "Ghép regularization và ensemble với nhu cầu",
+      "nameEn": "reg.tools",
+      "definitionVi": "Chọn LinearRegression, Ridge, Lasso, ElasticNet và mô hình cây theo ngữ cảnh.",
+      "firstTeachingTopicId": 16,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "reg.pitfall",
+      "nameVi": "Sửa đọc R², residual và biến đổi ngược",
+      "nameEn": "reg.pitfall",
+      "definitionVi": "Tránh suy nhân quả, quên residual và báo sai đơn vị.",
+      "firstTeachingTopicId": 16,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "reg.fit",
+      "nameVi": "Huấn luyện và so baseline, linear, Ridge, forest",
+      "nameEn": "reg.fit",
+      "definitionVi": "Thực thi trên cùng dữ liệu, giữ split và báo MAE/RMSE.",
+      "firstTeachingTopicId": 16,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "cls.odds",
+      "nameVi": "Đọc log-odds, xác suất và lớp",
+      "nameEn": "cls.odds",
+      "definitionVi": "Phân biệt binary/multiclass và score/label.",
+      "firstTeachingTopicId": 17,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "cls.tools",
+      "nameVi": "Chọn classifier đủ phù hợp với dữ liệu",
+      "nameEn": "cls.tools",
+      "definitionVi": "Chọn API cho khoảng cách, phân bố, SVM và ensemble.",
+      "firstTeachingTopicId": 17,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "cls.pitfall",
+      "nameVi": "Tránh bẫy accuracy, mã nhãn và ngưỡng mặc định",
+      "nameEn": "cls.pitfall",
+      "definitionVi": "Nhận lỗi trong dữ liệu lệch và mã hóa nominal.",
+      "firstTeachingTopicId": 17,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "cls.fit",
+      "nameVi": "Huấn luyện bốn model và báo PR-AUC, ROC-AUC, F1",
+      "nameEn": "cls.fit",
+      "definitionVi": "So bốn họ bằng xác suất lớp dương và ngưỡng quy định.",
+      "firstTeachingTopicId": 17,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "features.time",
+      "nameVi": "Xác định ý nghĩa, grain và thời điểm feature",
+      "nameEn": "features.time",
+      "definitionVi": "Phân biệt feature lịch, ratio, binning và missing indicator với future leakage.",
+      "firstTeachingTopicId": 12,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "features.tools",
+      "nameVi": "Chọn encoder, scaler và biến đổi theo miền",
+      "nameEn": "features.tools",
+      "definitionVi": "Chọn API cho nominal, ordinal, scale, biến đổi, bin và thời gian.",
+      "firstTeachingTopicId": 12,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "features.pitfall",
+      "nameVi": "Ngăn target leakage và feature vô tội vạ",
+      "nameEn": "features.pitfall",
+      "definitionVi": "Phát hiện future feature, target encoding toàn tập và thử quá nhiều feature.",
+      "firstTeachingTopicId": 12,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "features.build",
+      "nameVi": "Tạo 10 feature và giải thích ý nghĩa",
+      "nameEn": "features.build",
+      "definitionVi": "Tạo 10 cột có thời điểm và đúng miền giá trị, gồm ngày giờ, tenure, tương tác, binning, text và missing.",
+      "firstTeachingTopicId": 12,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "features.cv",
+      "nameVi": "So baseline và feature tương tác trong CV",
+      "nameEn": "features.cv",
+      "definitionVi": "Tính AP qua cùng ba fold cho baseline và một pipeline tương tác.",
+      "firstTeachingTopicId": 12,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "cvx.split",
+      "nameVi": "Chọn splitter theo cách sinh dữ liệu",
+      "nameEn": "cvx.split",
+      "definitionVi": "Phân biệt IID, stratify, group, time và nested CV.",
+      "firstTeachingTopicId": 19,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "cvx.tools",
+      "nameVi": "Đọc API chấm, nhiều metric và dự đoán held-out",
+      "nameEn": "cvx.tools",
+      "definitionVi": "Chọn cross_val_score, cross_validate, cross_val_predict.",
+      "firstTeachingTopicId": 19,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "cvx.pitfall",
+      "nameVi": "Bắt trùng khách, leak thời gian và khác biệt fold",
+      "nameEn": "cvx.pitfall",
+      "definitionVi": "Kiểm thực thể, thời gian và variance trước kết luận.",
+      "firstTeachingTopicId": 19,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "cvx.compare",
+      "nameVi": "Chạy KFold, StratifiedKFold và GroupKFold",
+      "nameEn": "cvx.compare",
+      "definitionVi": "Đo tỷ lệ lớp giữ lại và xác minh không giao group bằng dữ liệu thực thi.",
+      "firstTeachingTopicId": 19,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "column.flow",
+      "nameVi": "Theo dấu raw input từ fit tới dự đoán",
+      "nameEn": "column.flow",
+      "definitionVi": "Phân biệt transformer, estimator và thứ tự preprocess/model.",
+      "firstTeachingTopicId": 21,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "column.api",
+      "nameVi": "Đóng gói preprocessing và chọn tham số lồng",
+      "nameEn": "column.api",
+      "definitionVi": "Ghép Pipeline, ColumnTransformer, imputer, scaler, names và deep params.",
+      "firstTeachingTopicId": 21,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "column.pitfall",
+      "nameVi": "Chặn preprocess trước CV và lỗi lưu model",
+      "nameEn": "column.pitfall",
+      "definitionVi": "Nhận diện rủi ro CV, artifacts và dùng dense cho category nhiều.",
+      "firstTeachingTopicId": 21,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "column.fit",
+      "nameVi": "Fit ColumnTransformer và dự đoán raw input",
+      "nameEn": "column.fit",
+      "definitionVi": "Xây hai nhánh và chấm tên feature cùng label đầu ra.",
+      "firstTeachingTopicId": 21,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "column.tune",
+      "nameVi": "Tune model__C trên chính Pipeline",
+      "nameEn": "column.tune",
+      "definitionVi": "Chọn hyperparameter giữ preprocessing trong train từng fold.",
+      "firstTeachingTopicId": 21,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "tune.space",
+      "nameVi": "Chọn ngân sách và loại search",
+      "nameEn": "tune.space",
+      "definitionVi": "Tách parameter, hyperparameter, baseline, budget và early stopping.",
+      "firstTeachingTopicId": 22,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "tune.api",
+      "nameVi": "Đọc GridSearch, RandomizedSearch và Optuna",
+      "nameEn": "tune.api",
+      "definitionVi": "Ghép search API với cài đặt và đầu ra thực.",
+      "firstTeachingTopicId": 22,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "tune.pitfall",
+      "nameVi": "Tránh báo nhầm CV là điểm cuối",
+      "nameEn": "tune.pitfall",
+      "definitionVi": "Nhận search rộng, tune test, báo best CV và so khác seed.",
+      "firstTeachingTopicId": 22,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "tune.fit",
+      "nameVi": "Tune RandomForest trong pipeline trên CV",
+      "nameEn": "tune.fit",
+      "definitionVi": "Chạy grid, khóa độ sâu và so AP với baseline trên held.",
+      "firstTeachingTopicId": 22,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "imb.prior",
+      "nameVi": "Đọc tỷ lệ lớp, AP và F1",
+      "nameEn": "imb.prior",
+      "definitionVi": "Phân biệt prevalence, ranking, threshold và cost-sensitive learning.",
+      "firstTeachingTopicId": 23,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "imb.tools",
+      "nameVi": "Ghép sampler, class weight và pipeline",
+      "nameEn": "imb.tools",
+      "definitionVi": "Chọn theo thao tác và ràng buộc dữ liệu.",
+      "firstTeachingTopicId": 23,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "imb.pitfall",
+      "nameVi": "Chặn resampling trước split, sai metric và nội suy vô nghĩa",
+      "nameEn": "imb.pitfall",
+      "definitionVi": "Giữ đánh giá sạch và chứng minh miền nội suy.",
+      "firstTeachingTopicId": 23,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "imb.fit",
+      "nameVi": "Chạy ba phương án trên cùng stratified CV",
+      "nameEn": "imb.fit",
+      "definitionVi": "So khoảng cách, cost và threshold qua outputs cố định, không thay held.",
+      "firstTeachingTopicId": 23,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "git.states",
+      "nameVi": "Đọc working tree, index và commit",
+      "nameEn": "git.states",
+      "definitionVi": "Xác định phiên bản commit sẽ ghi từ trạng thái thực trong Git.",
+      "firstTeachingTopicId": 30,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "git.commands",
+      "nameVi": "Ghép lệnh Git với thao tác",
+      "nameEn": "git.commands",
+      "definitionVi": "Chọn lệnh tạo repo, lấy lịch sử, tạm cất thay đổi và làm việc với remote.",
+      "firstTeachingTopicId": 30,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "git.risks",
+      "nameVi": "Ngăn commit lẫn tệp ngoài phạm vi",
+      "nameEn": "git.risks",
+      "definitionVi": "Tách logic, loại dữ liệu nhạy cảm và đọc staged diff.",
+      "firstTeachingTopicId": 30,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "git.merge",
+      "nameVi": "Lập và thực hiện quy trình hợp nhất",
+      "nameEn": "git.merge",
+      "definitionVi": "Chuẩn bị commit, hòa giải conflict và kiểm đường push.",
+      "firstTeachingTopicId": 30,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "shell.streams",
+      "nameVi": "Dự đoán đầu ra của pipe và chuyển hướng",
+      "nameEn": "shell.streams",
+      "definitionVi": "Tính số dòng và lựa chọn cách ghi giữ dòng cũ.",
+      "firstTeachingTopicId": 31,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "shell.commands",
+      "nameVi": "Ghép lệnh với mục đích điều tra",
+      "nameEn": "shell.commands",
+      "definitionVi": "Chọn thao tác file, quan sát log, tìm path, đọc tiến trình và cấu hình.",
+      "firstTeachingTopicId": 31,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "shell.safe",
+      "nameVi": "Sửa lệnh có rủi ro sai đường dẫn",
+      "nameEn": "shell.safe",
+      "definitionVi": "Kiểm cwd, quoting và nơi lưu giá trị nhạy cảm.",
+      "firstTeachingTopicId": 31,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "shell.trace",
+      "nameVi": "Tìm, lọc, đếm và lưu kết quả log",
+      "nameEn": "shell.trace",
+      "definitionVi": "Ghép command pipeline với công việc chạy Python trên log mẫu.",
+      "firstTeachingTopicId": 31,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "artifact.contract",
+      "nameVi": "Xác định thành phần phải lưu",
+      "nameEn": "artifact.contract",
+      "definitionVi": "Nhận diện trạng thái train và metadata cần cho input thô.",
+      "firstTeachingTopicId": 35,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "artifact.tools",
+      "nameVi": "Chọn cơ chế lưu theo môi trường chạy",
+      "nameEn": "artifact.tools",
+      "definitionVi": "Phân biệt joblib, pickle và đường chuyển sang ONNX.",
+      "firstTeachingTopicId": 35,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "artifact.audit",
+      "nameVi": "Phát hiện lỗi sau khi chuyển giao mô hình",
+      "nameEn": "artifact.audit",
+      "definitionVi": "Chặn artifact chưa xác thực, thiếu preprocess và lệch phiên bản.",
+      "firstTeachingTopicId": 35,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "artifact.restore",
+      "nameVi": "Lưu, nạp và kiểm dự đoán trên input thô",
+      "nameEn": "artifact.restore",
+      "definitionVi": "Đọc một Pipeline đã lưu bằng đường restore độc lập và đối chiếu metadata.",
+      "firstTeachingTopicId": 35,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "testing.layers",
+      "nameVi": "Chọn tầng của từng phép kiểm",
+      "nameEn": "testing.layers",
+      "definitionVi": "Phân biệt unit, integration, data, regression và model sanity.",
+      "firstTeachingTopicId": 41,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "testing.api",
+      "nameVi": "Viết điều kiện kiểm cụ thể",
+      "nameEn": "testing.api",
+      "definitionVi": "Chọn pytest, fixture, mock, assert và exception check có nghĩa.",
+      "firstTeachingTopicId": 41,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "testing.pitfalls",
+      "nameVi": "Sửa bộ test dễ bỏ lọt hồi quy",
+      "nameEn": "testing.pitfalls",
+      "definitionVi": "Bắt invalid path, phụ thuộc dữ liệu vận hành và assertion quá lỏng.",
+      "firstTeachingTopicId": 41,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "testing.regression",
+      "nameVi": "Làm bộ test bắt lỗi làm sạch, feature và predict",
+      "nameEn": "testing.regression",
+      "definitionVi": "Chạy test trên hàm chuẩn và phiên bản đang có regression.",
+      "firstTeachingTopicId": 41,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "dsflow.framing",
+      "nameVi": "Viết grain, target và thời gian hành động",
+      "nameEn": "dsflow.framing",
+      "definitionVi": "Gắn công việc vận hành với prediction time và feature availability.",
+      "firstTeachingTopicId": 42,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "dsflow.tools",
+      "nameVi": "Chọn nơi lưu từng bằng chứng",
+      "nameEn": "dsflow.tools",
+      "definitionVi": "Ghép README, config, tests, Pipeline, Git và MLflow với trách nhiệm.",
+      "firstTeachingTopicId": 42,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "dsflow.audit",
+      "nameVi": "Phát hiện nguy cơ khiến điểm không dùng được",
+      "nameEn": "dsflow.audit",
+      "definitionVi": "Kiểm event time, baseline, chi phí sai và khả năng hành động.",
+      "firstTeachingTopicId": 42,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "dsflow.log",
+      "nameVi": "Hoàn thành decision log với số liệu giữ riêng",
+      "nameEn": "dsflow.log",
+      "definitionVi": "Đưa dữ liệu, phương pháp, sai số, hạn chế và quyết định vào một bản ghi.",
+      "firstTeachingTopicId": 42,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "sampling.design",
+      "nameVi": "Chọn thiết kế và đọc nguy cơ mất nhóm",
+      "nameEn": "sampling.design",
+      "definitionVi": "Phân biệt random, stratified, cluster, systematic và convenience theo frame.",
+      "firstTeachingTopicId": 54,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "sampling.api",
+      "nameVi": "Dùng API cho lấy mẫu và chia dữ liệu",
+      "nameEn": "sampling.api",
+      "definitionVi": "Phân biệt sample ngẫu nhiên các hàng và split giữ tỷ lệ nhãn.",
+      "firstTeachingTopicId": 54,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "sampling.bias",
+      "nameVi": "Chẩn đoán frame và phản hồi lệch",
+      "nameEn": "sampling.bias",
+      "definitionVi": "Phân biệt convenience, non-response và survivorship với lệch tỷ lệ nhãn nội bộ.",
+      "firstTeachingTopicId": 54,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "sampling.weights",
+      "nameVi": "Thiết kế và báo ước lượng có trọng số",
+      "nameEn": "sampling.weights",
+      "definitionVi": "Tính trọng số tầng và tỷ lệ population từ dữ liệu nhiều vùng.",
+      "firstTeachingTopicId": 54,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "quality.rules",
+      "nameVi": "Phân loại các kiểu rule kiểm dữ liệu",
+      "nameEn": "quality.rules",
+      "definitionVi": "Đọc schema, range, key, cross-field và distribution cùng mức xử lý.",
+      "firstTeachingTopicId": 55,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "quality.api",
+      "nameVi": "Ghép pandas và công cụ kiểm với rule",
+      "nameEn": "quality.api",
+      "definitionVi": "Chọn assert, isin, ge/le, is_unique, Pandera và Great Expectations theo nhu cầu.",
+      "firstTeachingTopicId": 55,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "quality.pitfalls",
+      "nameVi": "Giữ rule thực tế qua mọi batch",
+      "nameEn": "quality.pitfalls",
+      "definitionVi": "Đưa kiểm vào runtime và xử lý hợp đồng theo trạng thái.",
+      "firstTeachingTopicId": 55,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "quality.report",
+      "nameVi": "Chạy 10 rule và báo hàng cần cách ly",
+      "nameEn": "quality.report",
+      "definitionVi": "Viết báo cáo deterministic cho dữ liệu hợp lệ và nhiều lỗi.",
+      "firstTeachingTopicId": 55,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "privacy.identity",
+      "nameVi": "Nhận ra dữ liệu có thể định danh và liên kết",
+      "nameEn": "privacy.identity",
+      "definitionVi": "Phân loại định danh trực tiếp, mã thay thế và rủi ro kết hợp nhiều cột.",
+      "firstTeachingTopicId": 57,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "privacy.tools",
+      "nameVi": "Chọn cơ chế truy cập và mã thay thế",
+      "nameEn": "privacy.tools",
+      "definitionVi": "Dùng secret manager và token hóa theo nhu cầu nối bảng.",
+      "firstTeachingTopicId": 57,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "privacy.pitfalls",
+      "nameVi": "Phát hiện đường rò dữ liệu ngoài bảng chính",
+      "nameEn": "privacy.pitfalls",
+      "definitionVi": "Sửa notebook public, log chứa raw PII và lưu vô thời hạn.",
+      "firstTeachingTopicId": 57,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "privacy.audit",
+      "nameVi": "Xuất phiếu rà soát quyền riêng tư",
+      "nameEn": "privacy.audit",
+      "definitionVi": "Chọn cột cần dùng, người truy cập, log và retention theo mục đích.",
+      "firstTeachingTopicId": 57,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "business.decision",
+      "nameVi": "Chốt stakeholder, đối tượng và mốc dự đoán",
+      "nameEn": "business.decision",
+      "definitionVi": "Gắn churn với hành động, horizon và capacity.",
+      "firstTeachingTopicId": 59,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "business.checklist",
+      "nameVi": "Dùng khung xác định bài toán một trang",
+      "nameEn": "business.checklist",
+      "definitionVi": "Ghép dữ liệu cần tìm, baseline, metric và khi nào ra quyết định.",
+      "firstTeachingTopicId": 59,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "business.pitfalls",
+      "nameVi": "Phát hiện target dễ đo nhưng thiếu hành động",
+      "nameEn": "business.pitfalls",
+      "definitionVi": "Loại lẫn lộn giữa dự đoán rủi ro, khả năng tiếp cận và hiệu quả can thiệp.",
+      "firstTeachingTopicId": 59,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "business.spec",
+      "nameVi": "Hoàn thành bản problem framing cho churn",
+      "nameEn": "business.spec",
+      "definitionVi": "Chốt đủ target, horizon, action, eligibility, metric, baseline, cost và feasibility.",
+      "firstTeachingTopicId": 59,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "kpi.tree",
+      "nameVi": "Đọc cây KPI và vai trò chỉ số",
+      "nameEn": "kpi.tree",
+      "definitionVi": "Phân biệt metric, KPI, count/rate, leading/lagging và guardrail.",
+      "firstTeachingTopicId": 60,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "kpi.api",
+      "nameVi": "Tính tỷ lệ đúng từ tổng tử và mẫu",
+      "nameEn": "kpi.api",
+      "definitionVi": "Dùng SQL/Pandas aggregate đúng grain và xử lý mẫu số 0.",
+      "firstTeachingTopicId": 60,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "kpi.pitfalls",
+      "nameVi": "Sửa chỉ số cùng tên nhưng khác hợp đồng",
+      "nameEn": "kpi.pitfalls",
+      "definitionVi": "Bắt sai average-of-averages, denominator shift và definition drift.",
+      "firstTeachingTopicId": 60,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "kpi.dictionary",
+      "nameVi": "Xuất từ điển cho sáu KPI",
+      "nameEn": "kpi.dictionary",
+      "definitionVi": "Định nghĩa công thức, grain, filter, window, owner và nguồn.",
+      "firstTeachingTopicId": 60,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "kpi.compute",
+      "nameVi": "Đối chiếu từ điển bằng truy vấn",
+      "nameEn": "kpi.compute",
+      "definitionVi": "Tính sáu phép đo trên bảng SQLite có đơn trùng và mẫu số rỗng.",
+      "firstTeachingTopicId": 60,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "story.audience",
+      "nameVi": "Chọn thông điệp cho người có quyết định",
+      "nameEn": "story.audience",
+      "definitionVi": "Nối đối tượng, finding và hành động có thể kiểm.",
+      "firstTeachingTopicId": 91,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "story.choices",
+      "nameVi": "Chọn biểu đồ và hình thức báo cáo",
+      "nameEn": "story.choices",
+      "definitionVi": "Dùng tài liệu tóm tắt, dashboard hoặc slide theo mục tiêu.",
+      "firstTeachingTopicId": 91,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "story.pitfalls",
+      "nameVi": "Sửa data dump và suy diễn nguyên nhân",
+      "nameEn": "story.pitfalls",
+      "definitionVi": "Lược biểu đồ rời rạc và dùng đúng ngôn ngữ khi chỉ có tương quan.",
+      "firstTeachingTopicId": 91,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "story.brief",
+      "nameVi": "Xuất bản tóm tắt điều hành theo dữ liệu mới",
+      "nameEn": "story.brief",
+      "definitionVi": "Tạo bản một trang có vấn đề, phát hiện, số liệu, giới hạn và hành động.",
+      "firstTeachingTopicId": 91,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "stakeholder.intake",
+      "nameVi": "Hỏi đúng người và xác định quyết định",
+      "nameEn": "stakeholder.intake",
+      "definitionVi": "Làm rõ action, định nghĩa, thời gian và giới hạn trước đề xuất model.",
+      "firstTeachingTopicId": 92,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "stakeholder.notes",
+      "nameVi": "Lập biên bản, decision log và nhịp cập nhật",
+      "nameEn": "stakeholder.notes",
+      "definitionVi": "Ghi phạm vi, lý do, giả định và đường theo dõi.",
+      "firstTeachingTopicId": 92,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "stakeholder.pitfalls",
+      "nameVi": "Sửa cam kết vượt dữ liệu và thời gian",
+      "nameEn": "stakeholder.pitfalls",
+      "definitionVi": "Giảm phạm vi và làm rõ định nghĩa thay vì hứa rộng.",
+      "firstTeachingTopicId": 92,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "stakeholder.minutes",
+      "nameVi": "Hoàn thành intake meeting và biên bản",
+      "nameEn": "stakeholder.minutes",
+      "definitionVi": "Lập scope, metric, deliverable, owner, blocker và nhịp cập nhật.",
+      "firstTeachingTopicId": 92,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "practical.reading",
+      "nameVi": "Đọc ý nghĩa thống kê và độ lớn tuyệt đối",
+      "nameEn": "practical.reading",
+      "definitionVi": "Phân biệt p-value, chênh lệch, CI và ngưỡng ý nghĩa thực tế.",
+      "firstTeachingTopicId": 98,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "practical.tools",
+      "nameVi": "Chọn phép tính thống kê và giá trị ròng",
+      "nameEn": "practical.tools",
+      "definitionVi": "Kết hợp kiểm hai tỷ lệ, Cohen h, CI và contribution margin.",
+      "firstTeachingTopicId": 98,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "practical.pitfalls",
+      "nameVi": "Sửa kết luận quá mạnh từ p-value",
+      "nameEn": "practical.pitfalls",
+      "definitionVi": "Ghi giới hạn của kết quả n lớn hoặc CI còn gồm nhiều khả năng.",
+      "firstTeachingTopicId": 98,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "practical.impact",
+      "nameVi": "Tính hiệu ứng, khoảng và impact trên fixture",
+      "nameEn": "practical.impact",
+      "definitionVi": "Tính giá trị ròng ở ước lượng và hai cận trước khi khuyến nghị.",
+      "firstTeachingTopicId": 98,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "repro.lineage",
+      "nameVi": "Đọc thông tin cần để tái lập một run",
+      "nameEn": "repro.lineage",
+      "definitionVi": "Xác định code, dữ liệu, config, môi trường và artifact.",
+      "firstTeachingTopicId": 73,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "repro.tools",
+      "nameVi": "Ghép công cụ với thông tin lưu",
+      "nameEn": "repro.tools",
+      "definitionVi": "Chọn Git, lockfile, seed và MLflow theo trách nhiệm.",
+      "firstTeachingTopicId": 73,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "repro.pitfalls",
+      "nameVi": "Tìm lý do cùng seed nhưng ra kết quả khác",
+      "nameEn": "repro.pitfalls",
+      "definitionVi": "Phát hiện dữ liệu mutable, dependency lệch và sai khác phần cứng.",
+      "firstTeachingTopicId": 73,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "repro.manifest",
+      "nameVi": "Tạo run manifest từ dữ liệu cố định",
+      "nameEn": "repro.manifest",
+      "definitionVi": "Chạy phép tính tái lập và liên kết artifact với đầu vào.",
+      "firstTeachingTopicId": 73,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "logging.concept",
+      "nameVi": "Phân loại sự kiện và ngữ cảnh",
+      "nameEn": "logging.concept",
+      "definitionVi": "Chọn mức log và trường ghép một lần chạy.",
+      "firstTeachingTopicId": 75,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "logging.tool",
+      "nameVi": "Ghép API logging theo chức năng",
+      "nameEn": "logging.tool",
+      "definitionVi": "Dùng getLogger, handler và exception.",
+      "firstTeachingTopicId": 75,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "logging.bug",
+      "nameVi": "Rà log lộ dữ liệu và mất stack",
+      "nameEn": "logging.bug",
+      "definitionVi": "Chọn trường an toàn và giữ dấu vết lỗi.",
+      "firstTeachingTopicId": 75,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "logging.practice",
+      "nameVi": "Thu kết quả logger theo run và request",
+      "nameEn": "logging.practice",
+      "definitionVi": "Sinh chuỗi sự kiện xác định và có trace khi lỗi.",
+      "firstTeachingTopicId": 75,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "modules.concept",
+      "nameVi": "Chọn ranh giới module và notebook",
+      "nameEn": "modules.concept",
+      "definitionVi": "Phân biệt EDA, feature, train, evaluate và artifact.",
+      "firstTeachingTopicId": 76,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "modules.tool",
+      "nameVi": "Ghép -m, __init__.py và pyproject",
+      "nameEn": "modules.tool",
+      "definitionVi": "Chọn đúng cơ chế import và khai báo package.",
+      "firstTeachingTopicId": 76,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "modules.bug",
+      "nameVi": "Sửa notebook phải sao mã hoặc phụ thuộc cwd",
+      "nameEn": "modules.bug",
+      "definitionVi": "Di chuyển logic và làm đường dẫn độc lập.",
+      "firstTeachingTopicId": 76,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "modules.practice",
+      "nameVi": "Tách bốn trách nhiệm và chạy lại",
+      "nameEn": "modules.practice",
+      "definitionVi": "Tạo các hàm đọc, biến đổi, train và evaluate với fixture biên.",
+      "firstTeachingTopicId": 76,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "clean-code.concept",
+      "nameVi": "Chọn hàm theo một trách nhiệm",
+      "nameEn": "clean-code.concept",
+      "definitionVi": "Phân biệt tách hợp lý với abstraction thừa.",
+      "firstTeachingTopicId": 77,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "clean-code.tool",
+      "nameVi": "Ghép type hint, formatter và linter",
+      "nameEn": "clean-code.tool",
+      "definitionVi": "Chọn đúng lệnh kiểm cho Python.",
+      "firstTeachingTopicId": 77,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "clean-code.bug",
+      "nameVi": "Sửa one-liner khó đọc và tác dụng phụ",
+      "nameEn": "clean-code.bug",
+      "definitionVi": "Giữ input, đặt tên bước trung gian và tránh abstraction quá sớm.",
+      "firstTeachingTopicId": 77,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "clean-code.practice",
+      "nameVi": "Tách validate, score và summarize",
+      "nameEn": "clean-code.practice",
+      "definitionVi": "Bảo toàn định dạng đầu ra và hành vi trên dữ liệu biên.",
+      "firstTeachingTopicId": 77,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "project-docs.concept",
+      "nameVi": "Kiểm README trả lời nhu cầu người mới",
+      "nameEn": "project-docs.concept",
+      "definitionVi": "Tìm vấn đề, phương pháp, bằng chứng và giới hạn.",
+      "firstTeachingTopicId": 78,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "project-docs.tool",
+      "nameVi": "Đặt Markdown, docstring và card đúng chỗ",
+      "nameEn": "project-docs.tool",
+      "definitionVi": "Ghép tài liệu theo đối tượng sử dụng.",
+      "firstTeachingTopicId": 78,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "project-docs.bug",
+      "nameVi": "Rà tài liệu thiếu nguồn và giới hạn",
+      "nameEn": "project-docs.bug",
+      "definitionVi": "Tìm chỗ không thể chạy hoặc kiểm kết quả.",
+      "firstTeachingTopicId": 78,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "project-docs.practice",
+      "nameVi": "Hoàn thiện README có thể thực hiện",
+      "nameEn": "project-docs.practice",
+      "definitionVi": "Lắp đủ hướng dẫn, liên kết bằng chứng và giới hạn.",
+      "firstTeachingTopicId": 78,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "errors.concept",
+      "nameVi": "Đọc FP, FN và residual",
+      "nameEn": "errors.concept",
+      "definitionVi": "Nhận diện loại sai có hướng và mối liên hệ với hành động.",
+      "firstTeachingTopicId": 79,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "errors.tool",
+      "nameVi": "Tạo bảng slice có mẫu số",
+      "nameEn": "errors.tool",
+      "definitionVi": "Dùng groupby, confusion và residual đúng đầu vào.",
+      "firstTeachingTopicId": 79,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "errors.bug",
+      "nameVi": "Sửa kết luận từ ví dụ chọn tay",
+      "nameEn": "errors.bug",
+      "definitionVi": "Đối chiếu đại diện, nhãn và dữ liệu trước sửa mô hình.",
+      "firstTeachingTopicId": 79,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "errors.practice",
+      "nameVi": "Tạo bảng 100 lỗi ưu tiên theo chi phí",
+      "nameEn": "errors.practice",
+      "definitionVi": "Xếp FN trước, áp taxonomy có thứ tự và báo mẫu số theo kênh.",
+      "firstTeachingTopicId": 79,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "baseline.concept",
+      "nameVi": "Chọn đường chuẩn cho từng objective",
+      "nameEn": "baseline.concept",
+      "definitionVi": "Phân biệt nghiệp vụ, mean, median, lớp phổ biến và mùa vụ.",
+      "firstTeachingTopicId": 80,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "baseline.tool",
+      "nameVi": "Ghép DummyRegressor và DummyClassifier",
+      "nameEn": "baseline.tool",
+      "definitionVi": "Chọn API và chiến lược khi biết mục tiêu.",
+      "firstTeachingTopicId": 80,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "baseline.bug",
+      "nameVi": "Phát hiện baseline đo lạc quan hoặc quá yếu",
+      "nameEn": "baseline.bug",
+      "definitionVi": "Kiểm timing và so quy trình vận hành.",
+      "firstTeachingTopicId": 80,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "baseline.practice",
+      "nameVi": "Đo baseline trên holdout và đọc hai loại metric",
+      "nameEn": "baseline.practice",
+      "definitionVi": "Đo F1 và MAE cho dummy, heuristic/seasonal naive và model.",
+      "firstTeachingTopicId": 80,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "capstone.concept",
+      "nameVi": "Nối bài toán với bằng chứng vận hành",
+      "nameEn": "capstone.concept",
+      "definitionVi": "Phân biệt bước xây đường dữ liệu, baseline và khả năng phục vụ.",
+      "firstTeachingTopicId": 93,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "capstone.tool",
+      "nameVi": "Dùng checklist và tài liệu dự án",
+      "nameEn": "capstone.tool",
+      "definitionVi": "Chọn artifact, test, README và monitoring cần cho một capstone.",
+      "firstTeachingTopicId": 93,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "capstone.bug",
+      "nameVi": "Cắt phạm vi mà giữ luồng end-to-end",
+      "nameEn": "capstone.bug",
+      "definitionVi": "Nhận diện capstone phụ thuộc notebook và thiếu điểm đưa vào vận hành.",
+      "firstTeachingTopicId": 93,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "capstone.practice",
+      "nameVi": "Thiết kế capstone và chạy bản local",
+      "nameEn": "capstone.practice",
+      "definitionVi": "Lắp một đề cương từ raw data tới monitoring mock.",
+      "firstTeachingTopicId": 93,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "selection.concept",
+      "nameVi": "Phân loại filter, wrapper và embedded",
+      "nameEn": "selection.concept",
+      "definitionVi": "Chọn phương pháp phù hợp với mục tiêu.",
+      "firstTeachingTopicId": 13,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "selection.tool",
+      "nameVi": "Chọn score function cho SelectKBest",
+      "nameEn": "selection.tool",
+      "definitionVi": "Ghép thống kê và kiểu đầu vào đúng.",
+      "firstTeachingTopicId": 13,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "selection.bug",
+      "nameVi": "Phát hiện leakage và importance gây hiểu sai",
+      "nameEn": "selection.bug",
+      "definitionVi": "Giữ scope train và kiểm ý nghĩa của proxy.",
+      "firstTeachingTopicId": 13,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "selection.practice",
+      "nameVi": "Đo full so với top-k và báo tần suất chọn",
+      "nameEn": "selection.practice",
+      "definitionVi": "Chạy hai Pipeline trên cùng ba fold, báo điểm và feature selected.",
+      "firstTeachingTopicId": 13,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "projection.concept",
+      "nameVi": "Đọc explained variance và mục tiêu giảm chiều",
+      "nameEn": "projection.concept",
+      "definitionVi": "Đếm số thành phần và hiểu PCA tuyến tính.",
+      "firstTeachingTopicId": 14,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "projection.tool",
+      "nameVi": "Ghép công cụ với mục đích chiếu",
+      "nameEn": "projection.tool",
+      "definitionVi": "Chọn PCA transform hoặc phép chiếu lân cận để khám phá.",
+      "firstTeachingTopicId": 14,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "projection.bug",
+      "nameVi": "Chẩn đoán scale, leakage và hình học",
+      "nameEn": "projection.bug",
+      "definitionVi": "Chọn phạm vi fit và cách đọc visualization.",
+      "firstTeachingTopicId": 14,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "projection.practice",
+      "nameVi": "Chọn số chiều và so PCA với t-SNE",
+      "nameEn": "projection.practice",
+      "definitionVi": "Đo variance và accuracy giữ riêng, so lân cận trên train.",
+      "firstTeachingTopicId": 14,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "segments.concept",
+      "nameVi": "Phân biệt centroid, linkage và density",
+      "nameEn": "segments.concept",
+      "definitionVi": "Ghép mục tiêu với ba họ clustering.",
+      "firstTeachingTopicId": 24,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "segments.tool",
+      "nameVi": "Chọn tham số và phép đo silhouette",
+      "nameEn": "segments.tool",
+      "definitionVi": "Phân biệt input, labels và tham số đặc thù.",
+      "firstTeachingTopicId": 24,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "segments.bug",
+      "nameVi": "Sửa chọn cụm đẹp nhưng thiếu ý nghĩa",
+      "nameEn": "segments.bug",
+      "definitionVi": "Cân scale, độ ổn định và hành động.",
+      "firstTeachingTopicId": 24,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "segments.practice",
+      "nameVi": "So k và viết profile cụm",
+      "nameEn": "segments.practice",
+      "definitionVi": "Chạy K-Means, hierarchical và DBSCAN, mô tả nhóm ở đơn vị gốc.",
+      "firstTeachingTopicId": 24,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "anomaly.concept",
+      "nameVi": "Phân loại point, contextual và collective",
+      "nameEn": "anomaly.concept",
+      "definitionVi": "Đọc ngữ cảnh và loại dấu hiệu.",
+      "firstTeachingTopicId": 25,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "anomaly.tool",
+      "nameVi": "Ghép model, score và đầu ra nhãn",
+      "nameEn": "anomaly.tool",
+      "definitionVi": "Chọn đúng cách đọc Isolation Forest và LOF.",
+      "firstTeachingTopicId": 25,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "anomaly.bug",
+      "nameVi": "Chặn kết luận sai từ contamination và xóa dữ liệu",
+      "nameEn": "anomaly.bug",
+      "definitionVi": "Giữ nhãn kiểm, quota review và domain.",
+      "firstTeachingTopicId": 25,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "anomaly.practice",
+      "nameVi": "Sinh hàng review từ hai detector",
+      "nameEn": "anomaly.practice",
+      "definitionVi": "Xếp hạng Isolation Forest và so số điểm LOF gắn nhãn.",
+      "firstTeachingTopicId": 25,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "interpret.concept",
+      "nameVi": "Đọc giải thích global và local",
+      "nameEn": "interpret.concept",
+      "definitionVi": "Phân biệt hệ số, permutation, PDP và một dự đoán.",
+      "firstTeachingTopicId": 26,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "interpret.tool",
+      "nameVi": "Ghép API và phép đo interpretation",
+      "nameEn": "interpret.tool",
+      "definitionVi": "Chọn thuộc tính model, permutation, PDP và SHAP.",
+      "firstTeachingTopicId": 26,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "interpret.bug",
+      "nameVi": "Kiểm high-cardinality, proxy và causal claim",
+      "nameEn": "interpret.bug",
+      "definitionVi": "Giữ attribution đúng phạm vi model.",
+      "firstTeachingTopicId": 26,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "interpret.practice",
+      "nameVi": "Giải thích năm đúng/sai và đối chiếu background",
+      "nameEn": "interpret.practice",
+      "definitionVi": "Tính decomposition tuyến tính và mean |SHAP|.",
+      "firstTeachingTopicId": 26,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "temporal.concept",
+      "nameVi": "Phân biệt xu thế, mùa vụ và lag",
+      "nameEn": "temporal.concept",
+      "definitionVi": "Hiểu ACF/PACF và vai trò differencing.",
+      "firstTeachingTopicId": 27,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "temporal.tool",
+      "nameVi": "Ghép pandas và statsmodels theo bước",
+      "nameEn": "temporal.tool",
+      "definitionVi": "Chọn resample, lag, ACF/PACF, ARIMA và splitter.",
+      "firstTeachingTopicId": 27,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "temporal.bug",
+      "nameVi": "Chặn time leakage và horizon sai",
+      "nameEn": "temporal.bug",
+      "definitionVi": "Tách thứ tự và chạy đúng số bước.",
+      "firstTeachingTopicId": 27,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "temporal.practice",
+      "nameVi": "So ba dự báo bảy bước",
+      "nameEn": "temporal.practice",
+      "definitionVi": "Tính seasonal naive, mô hình lag và ARIMA.",
+      "firstTeachingTopicId": 27,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "text-nlp.concept",
+      "nameVi": "Đọc n-gram, TF-IDF và embedding",
+      "nameEn": "text-nlp.concept",
+      "definitionVi": "Phân biệt biểu diễn văn bản và nhiệm vụ.",
+      "firstTeachingTopicId": 28,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "text-nlp.tool",
+      "nameVi": "Ghép tokenizer, vectorizer và model head",
+      "nameEn": "text-nlp.tool",
+      "definitionVi": "Chọn công cụ theo đầu vào và đầu ra.",
+      "firstTeachingTopicId": 28,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "text-nlp.bug",
+      "nameVi": "Kiểm preprocessing và so mô hình công bằng",
+      "nameEn": "text-nlp.bug",
+      "definitionVi": "Giữ token contract, nhãn và metric.",
+      "firstTeachingTopicId": 28,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "text-nlp.practice",
+      "nameVi": "Fit baseline text và báo lỗi theo lát",
+      "nameEn": "text-nlp.practice",
+      "definitionVi": "Huấn luyện TF-IDF đủ pipeline và đánh giá giữ riêng.",
+      "firstTeachingTopicId": 28,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "neural.concept",
+      "nameVi": "Đọc neuron, loss, batch và epoch",
+      "nameEn": "neural.concept",
+      "definitionVi": "Phân biệt forward, backward và cập nhật.",
+      "firstTeachingTopicId": 29,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "neural.tool",
+      "nameVi": "Ghép PyTorch API theo bước",
+      "nameEn": "neural.tool",
+      "definitionVi": "Chọn module, loss, optimizer, mode và checkpoint.",
+      "firstTeachingTopicId": 29,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "neural.bug",
+      "nameVi": "Sửa eval, gradient, normalize và lựa chọn baseline",
+      "nameEn": "neural.bug",
+      "definitionVi": "Giữ validation đúng và tránh model thừa.",
+      "firstTeachingTopicId": 29,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "neural.practice",
+      "nameVi": "Tính gradient batch và cập nhật tham số",
+      "nameEn": "neural.practice",
+      "definitionVi": "Làm kiểm thử số học trước khi chạy MLP local.",
+      "firstTeachingTopicId": 29,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "collector.concept",
+      "nameVi": "Ghép method, status và payload",
+      "nameEn": "collector.concept",
+      "definitionVi": "Phân biệt GET, POST, PUT, PATCH, DELETE và lỗi tạm thời.",
+      "firstTeachingTopicId": 32,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "collector.tool",
+      "nameVi": "Chọn API requests và chuẩn hóa JSON",
+      "nameEn": "collector.tool",
+      "definitionVi": "Ghép timeout, error check và split kết cấu.",
+      "firstTeachingTopicId": 32,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "collector.bug",
+      "nameVi": "Chặn token hard-code và lỗi mất trang",
+      "nameEn": "collector.bug",
+      "definitionVi": "Rà retry, secret và schema.",
+      "firstTeachingTopicId": 32,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "collector.practice",
+      "nameVi": "Thu đủ trang và chuẩn hóa dữ liệu",
+      "nameEn": "collector.practice",
+      "definitionVi": "Áp retry giới hạn, giữ raw và bỏ trùng.",
+      "firstTeachingTopicId": 32,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "db-python.concept",
+      "nameVi": "Phân biệt engine, connection và transaction",
+      "nameEn": "db-python.concept",
+      "definitionVi": "Quản lý lifecycle và chuyển xử lý vào SQL.",
+      "firstTeachingTopicId": 33,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "db-python.tool",
+      "nameVi": "Ghép create_engine, read_sql và to_sql",
+      "nameEn": "db-python.tool",
+      "definitionVi": "Chọn API theo lifecycle.",
+      "firstTeachingTopicId": 33,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "db-python.bug",
+      "nameVi": "Sửa ghép chuỗi và lộ credential",
+      "nameEn": "db-python.bug",
+      "definitionVi": "Giữ giá trị input ngoài cú pháp query và nguồn code.",
+      "firstTeachingTopicId": 33,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "db-python.practice",
+      "nameVi": "Chạy truy vấn bind và xác minh staging",
+      "nameEn": "db-python.practice",
+      "definitionVi": "Đọc theo chunk rồi ghi và đọc lại bảng.",
+      "firstTeachingTopicId": 33,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "spark.concept",
+      "nameVi": "Đọc lazy evaluation và partition",
+      "nameEn": "spark.concept",
+      "definitionVi": "Phân biệt kế hoạch, action và shuffle.",
+      "firstTeachingTopicId": 34,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "spark.tool",
+      "nameVi": "Ghép SparkSession, read và explain",
+      "nameEn": "spark.tool",
+      "definitionVi": "Chọn API dựng plan và tổng đúng.",
+      "firstTeachingTopicId": 34,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "spark.bug",
+      "nameVi": "Chặn collect toàn bảng và UDF dư",
+      "nameEn": "spark.bug",
+      "definitionVi": "Chọn built-in, kích thước kết quả và xem shuffle.",
+      "firstTeachingTopicId": 34,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "spark.practice",
+      "nameVi": "Lập plan Spark và chạy so kết quả",
+      "nameEn": "spark.practice",
+      "definitionVi": "Giữ output nhỏ, tìm shuffle và đối chiếu pandas.",
+      "firstTeachingTopicId": 34,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "inference-api.concept",
+      "nameVi": "Đọc vòng đời model và HTTP",
+      "nameEn": "inference-api.concept",
+      "definitionVi": "Ghép request, validate, predict và response.",
+      "firstTeachingTopicId": 36,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "inference-api.tool",
+      "nameVi": "Ghép FastAPI, BaseModel và Uvicorn",
+      "nameEn": "inference-api.tool",
+      "definitionVi": "Chọn API dựng route và chạy thử.",
+      "firstTeachingTopicId": 36,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "inference-api.bug",
+      "nameVi": "Chặn load lặp và lỗi raw traceback",
+      "nameEn": "inference-api.bug",
+      "definitionVi": "Cân an toàn lỗi, input và môi trường.",
+      "firstTeachingTopicId": 36,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "inference-api.practice",
+      "nameVi": "Chốt hợp đồng và chạy kiểm endpoint",
+      "nameEn": "inference-api.practice",
+      "definitionVi": "Lắp /health, /predict, input sai và docs có schema.",
+      "firstTeachingTopicId": 36,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "container.concept",
+      "nameVi": "Phân biệt image, layer và container",
+      "nameEn": "container.concept",
+      "definitionVi": "Hiểu artifact tĩnh và instance chạy.",
+      "firstTeachingTopicId": 37,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "container.tool",
+      "nameVi": "Ghép Docker build, run, logs và stop",
+      "nameEn": "container.tool",
+      "definitionVi": "Chọn lệnh đúng lớp thao tác.",
+      "firstTeachingTopicId": 37,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "container.bug",
+      "nameVi": "Phát hiện context dư và bind sai",
+      "nameEn": "container.bug",
+      "definitionVi": "Giữ secrets khỏi image và bảo đảm host vào được.",
+      "firstTeachingTopicId": 37,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "container.practice",
+      "nameVi": "Containerize service và kiểm trên host",
+      "nameEn": "container.practice",
+      "definitionVi": "Lắp build/run, kiểm /predict, log và dừng.",
+      "firstTeachingTopicId": 37,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "run-tracking.concept",
+      "nameVi": "Ghép experiment, run, metric và artifact",
+      "nameEn": "run-tracking.concept",
+      "definitionVi": "Hiểu quan hệ giữa tuning và sản phẩm.",
+      "firstTeachingTopicId": 38,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "run-tracking.tool",
+      "nameVi": "Ghép API tracking",
+      "nameEn": "run-tracking.tool",
+      "definitionVi": "Chọn lệnh ghi đúng loại dữ liệu.",
+      "firstTeachingTopicId": 38,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "run-tracking.bug",
+      "nameVi": "Phát hiện phép so metric không nhất quán",
+      "nameEn": "run-tracking.bug",
+      "definitionVi": "Giữ metric, data version và tiêu chí chọn.",
+      "firstTeachingTopicId": 38,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "run-tracking.practice",
+      "nameVi": "Theo dõi 10 run và rà ứng viên",
+      "nameEn": "run-tracking.practice",
+      "definitionVi": "Chốt URI, metadata, số đo, artifact và tiêu chí.",
+      "firstTeachingTopicId": 38,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "monitor-model.concept",
+      "nameVi": "Phân biệt health, data drift và concept drift",
+      "nameEn": "monitor-model.concept",
+      "definitionVi": "Xác định tín hiệu phù hợp với nguyên nhân khả dĩ.",
+      "firstTeachingTopicId": 39,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "monitor-model.tool",
+      "nameVi": "Chọn reference và phép đo drift",
+      "nameEn": "monitor-model.tool",
+      "definitionVi": "Chọn bảng tuần, phân bố và kiểm định thích hợp.",
+      "firstTeachingTopicId": 39,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "monitor-model.bug",
+      "nameVi": "Đọc cảnh báo và chọn điều tra",
+      "nameEn": "monitor-model.bug",
+      "definitionVi": "Đặt reference, trả lời ở đúng nhóm, tránh retrain tự động.",
+      "firstTeachingTopicId": 39,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "monitor-model.practice",
+      "nameVi": "Tạo báo cáo tuần có prediction và accuracy",
+      "nameEn": "monitor-model.practice",
+      "definitionVi": "Giữ mẫu số cho input, prediction và outcome riêng.",
+      "firstTeachingTopicId": 39,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "model-ci.concept",
+      "nameVi": "Phân biệt CI, delivery và deployment",
+      "nameEn": "model-ci.concept",
+      "definitionVi": "Đặt quality gate theo môi trường.",
+      "firstTeachingTopicId": 40,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "model-ci.tool",
+      "nameVi": "Chọn syntax YAML và lệnh kiểm",
+      "nameEn": "model-ci.tool",
+      "definitionVi": "Dùng triggers, needs, test, format và docker build.",
+      "firstTeachingTopicId": 40,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "model-ci.bug",
+      "nameVi": "Phát hiện release thiếu gate hoặc lộ secret",
+      "nameEn": "model-ci.bug",
+      "definitionVi": "Giữ cổng dữ liệu/model và phiên bản đã ghim.",
+      "firstTeachingTopicId": 40,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "model-ci.practice",
+      "nameVi": "Hoàn thành workflow và đường rollback",
+      "nameEn": "model-ci.practice",
+      "definitionVi": "Chốt trigger PR/main, quality gate, image tag và rollback.",
+      "firstTeachingTopicId": 40,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "linear-algebra.concept",
+      "nameVi": "Đọc shape, dot và hạng",
+      "nameEn": "linear-algebra.concept",
+      "definitionVi": "Giải thích phép tính vector và basis.",
+      "firstTeachingTopicId": 43,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "linear-algebra.tool",
+      "nameVi": "Ghép API NumPy theo phép toán",
+      "nameEn": "linear-algebra.tool",
+      "definitionVi": "Chọn norm, transpose, det, eig, SVD và solve.",
+      "firstTeachingTopicId": 43,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "linear-algebra.bug",
+      "nameVi": "Bắt shape sai và nghịch đảo không phù hợp",
+      "nameEn": "linear-algebra.bug",
+      "definitionVi": "Kiểm chiều trong và chọn solve.",
+      "firstTeachingTopicId": 43,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "linear-algebra.practice",
+      "nameVi": "Tính cosine và xấp xỉ rank-k",
+      "nameEn": "linear-algebra.practice",
+      "definitionVi": "Đo dot, norm, singular values và reconstruction error.",
+      "firstTeachingTopicId": 43,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "calibration.concept",
+      "nameVi": "Đọc mức tự tin và Brier",
+      "nameEn": "calibration.concept",
+      "definitionVi": "Giải thích quan hệ giữa p và tần suất.",
+      "firstTeachingTopicId": 50,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "calibration.tool",
+      "nameVi": "Ghép calibration_curve, Brier và calibrator",
+      "nameEn": "calibration.tool",
+      "definitionVi": "Chọn đúng API đo lường và fit hiệu chỉnh.",
+      "firstTeachingTopicId": 50,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "calibration.bug",
+      "nameVi": "Chặn fit calibrator trên test",
+      "nameEn": "calibration.bug",
+      "definitionVi": "Giữ test độc lập và tách calibration khỏi ranking.",
+      "firstTeachingTopicId": 50,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "calibration.practice",
+      "nameVi": "So khả năng calibration của ba pipeline",
+      "nameEn": "calibration.practice",
+      "definitionVi": "Tính Brier và tọa độ diagram trên test untouched.",
+      "firstTeachingTopicId": 50,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "model-cost.concept",
+      "nameVi": "Tính chi phí từ confusion",
+      "nameEn": "model-cost.concept",
+      "definitionVi": "Nối hai loại sai với cost đã chốt.",
+      "firstTeachingTopicId": 52,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "model-cost.tool",
+      "nameVi": "Ghép class_weight, sample_weight và scorer",
+      "nameEn": "model-cost.tool",
+      "definitionVi": "Chọn mức trọng số và chiều metric.",
+      "firstTeachingTopicId": 52,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "model-cost.bug",
+      "nameVi": "Rà đơn giá và điểm vận hành",
+      "nameEn": "model-cost.bug",
+      "definitionVi": "Kiểm cost thực và ngưỡng sau fit.",
+      "firstTeachingTopicId": 52,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "model-cost.practice",
+      "nameVi": "So model qua cost và accuracy trên test",
+      "nameEn": "model-cost.practice",
+      "definitionVi": "Fit hai model, tune và giữ ngưỡng đã chọn.",
+      "firstTeachingTopicId": 52,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "cohorts.concept",
+      "nameVi": "Đọc gốc cohort và tuổi hoạt động",
+      "nameEn": "cohorts.concept",
+      "definitionVi": "Tính tuổi, mẫu số và kiểu retention.",
+      "firstTeachingTopicId": 61,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "cohorts.tool",
+      "nameVi": "Ghép Period, groupby và pivot",
+      "nameEn": "cohorts.tool",
+      "definitionVi": "Vận dụng cách chuyển và nhóm theo tháng.",
+      "firstTeachingTopicId": 61,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "cohorts.bug",
+      "nameVi": "Chặn trộn tuổi và đổi active event",
+      "nameEn": "cohorts.bug",
+      "definitionVi": "Giữ canonical event và bỏ so chỗ censored.",
+      "firstTeachingTopicId": 61,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "cohorts.practice",
+      "nameVi": "Tạo ma trận retention theo user và doanh thu",
+      "nameEn": "cohorts.practice",
+      "definitionVi": "Dựng cohort theo tháng và xử lý tuổi chưa quan sát.",
+      "firstTeachingTopicId": 61,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "funnel.concept",
+      "nameVi": "Đọc step conversion và overall conversion",
+      "nameEn": "funnel.concept",
+      "definitionVi": "Tính mẫu số và hiểu thời gian hành trình.",
+      "firstTeachingTopicId": 62,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "funnel.tool",
+      "nameVi": "Ghép CTE, window và groupby",
+      "nameEn": "funnel.tool",
+      "definitionVi": "Tìm bước đầu và tổng hợp theo device.",
+      "firstTeachingTopicId": 62,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "funnel.bug",
+      "nameVi": "Sửa event đếm lặp và ngoài cửa sổ",
+      "nameEn": "funnel.bug",
+      "definitionVi": "Bảo toàn grain user và horizon.",
+      "firstTeachingTopicId": 62,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "funnel.practice",
+      "nameVi": "Truy vấn funnel năm bước theo device",
+      "nameEn": "funnel.practice",
+      "definitionVi": "Kiểm strict sequence, horizon và visit device.",
+      "firstTeachingTopicId": 62,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "customer-cycle.concept",
+      "nameVi": "Đọc RFM, cohort và churn",
+      "nameEn": "customer-cycle.concept",
+      "definitionVi": "Phân biệt số đo và hành động theo vòng đời.",
+      "firstTeachingTopicId": 63,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "customer-cycle.tool",
+      "nameVi": "Ghép agg, qcut và phân cụm",
+      "nameEn": "customer-cycle.tool",
+      "definitionVi": "Chọn công cụ phù hợp với grain và dữ liệu.",
+      "firstTeachingTopicId": 63,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "customer-cycle.bug",
+      "nameVi": "Chặn lifetime leakage và công thức CLV lệch",
+      "nameEn": "customer-cycle.bug",
+      "definitionVi": "Giữ snapshot, tài chính và mốc ra quyết định.",
+      "firstTeachingTopicId": 63,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "customer-cycle.practice",
+      "nameVi": "Lập profile năm nhóm và định nghĩa churn",
+      "nameEn": "customer-cycle.practice",
+      "definitionVi": "Tính RFM, cohort và action từ cùng snapshot.",
+      "firstTeachingTopicId": 63,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "warehouse.concept",
+      "nameVi": "Đọc fact, dimension và grain",
+      "nameEn": "warehouse.concept",
+      "definitionVi": "Phân biệt OLTP/OLAP và schema phân tích.",
+      "firstTeachingTopicId": 68,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "warehouse.tool",
+      "nameVi": "Ghép khóa, DDL và aggregate",
+      "nameEn": "warehouse.tool",
+      "definitionVi": "Chọn khóa join và cách đếm đúng.",
+      "firstTeachingTopicId": 68,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "warehouse.bug",
+      "nameVi": "Tìm nguyên nhân nhân số dòng fact",
+      "nameEn": "warehouse.bug",
+      "definitionVi": "Rà grain, uniqueness và measure.",
+      "firstTeachingTopicId": 68,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "warehouse.practice",
+      "nameVi": "Chạy query star schema để kiểm tổng",
+      "nameEn": "warehouse.practice",
+      "definitionVi": "Tổng theo month/category từ fact item và dimension unique.",
+      "firstTeachingTopicId": 68,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "incremental.concept",
+      "nameVi": "Phân biệt ETL, ELT, full load và CDC",
+      "nameEn": "incremental.concept",
+      "definitionVi": "Chọn độ chi tiết theo nhu cầu.",
+      "firstTeachingTopicId": 69,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "incremental.tool",
+      "nameVi": "Chọn SQL/Python/Spark theo bước",
+      "nameEn": "incremental.tool",
+      "definitionVi": "Ghép phép merge, staging và kiểm dữ liệu.",
+      "firstTeachingTopicId": 69,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "incremental.bug",
+      "nameVi": "Sửa rerun và dữ liệu đến trễ",
+      "nameEn": "incremental.bug",
+      "definitionVi": "Chặn watermark vượt qua dữ liệu và bảo toàn raw.",
+      "firstTeachingTopicId": 69,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "incremental.practice",
+      "nameVi": "Chạy batch incremental và chứng minh rerun an toàn",
+      "nameEn": "incremental.practice",
+      "definitionVi": "Giữ watermark, xử lý upsert/delete và audit số applied.",
+      "firstTeachingTopicId": 69,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "config-layer.concept",
+      "nameVi": "Đọc cấu hình chung và môi trường",
+      "nameEn": "config-layer.concept",
+      "definitionVi": "Phân biệt logic, giá trị config, secret và precedence.",
+      "firstTeachingTopicId": 74,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "config-layer.tool",
+      "nameVi": "Ghép safe_load, getenv và argparse",
+      "nameEn": "config-layer.tool",
+      "definitionVi": "Chọn API parse, chuyển kiểu và nguồn CLI.",
+      "firstTeachingTopicId": 74,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "config-layer.bug",
+      "nameVi": "Sửa key sai và mật khẩu commit",
+      "nameEn": "config-layer.bug",
+      "definitionVi": "Kiểm unknown key, defaults và log.",
+      "firstTeachingTopicId": 74,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "config-layer.practice",
+      "nameVi": "Đổi env và CLI rồi chạy resolver",
+      "nameEn": "config-layer.practice",
+      "definitionVi": "Lấy giá trị cuối cùng theo precedence và schema.",
+      "firstTeachingTopicId": 74,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "learning-curve.concept",
+      "nameVi": "Đọc khoảng cách bias và variance",
+      "nameEn": "learning-curve.concept",
+      "definitionVi": "Chọn hướng thử từ pattern learning curve.",
+      "firstTeachingTopicId": 81,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "learning-curve.tool",
+      "nameVi": "Chọn learning_curve, scorer và CV",
+      "nameEn": "learning-curve.tool",
+      "definitionVi": "Lặp điều kiện thay số mẫu train.",
+      "firstTeachingTopicId": 81,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "learning-curve.bug",
+      "nameVi": "Sửa sai khi so khác metric hoặc một seed",
+      "nameEn": "learning-curve.bug",
+      "definitionVi": "Kiểm comparability và tính lặp lại.",
+      "firstTeachingTopicId": 81,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "learning-curve.practice",
+      "nameVi": "So learning curve của hai họ model",
+      "nameEn": "learning-curve.practice",
+      "definitionVi": "Tính điểm theo ba cỡ mẫu và độ lệch validation.",
+      "firstTeachingTopicId": 81,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "validation-curve.concept",
+      "nameVi": "Nhận ra underfit và overfit theo depth",
+      "nameEn": "validation-curve.concept",
+      "definitionVi": "Phân biệt độ phức tạp với số mẫu.",
+      "firstTeachingTopicId": 82,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "validation-curve.tool",
+      "nameVi": "Gọi validation_curve theo một tham số",
+      "nameEn": "validation-curve.tool",
+      "definitionVi": "Chọn param_name, param_range và scoring.",
+      "firstTeachingTopicId": 82,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "validation-curve.bug",
+      "nameVi": "Sửa sweep nhiều tham số gây khó đọc",
+      "nameEn": "validation-curve.bug",
+      "definitionVi": "Tách điểm tác động đơn và giữ test.",
+      "firstTeachingTopicId": 82,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "validation-curve.practice",
+      "nameVi": "Tạo validation curve và chọn vùng depth",
+      "nameEn": "validation-curve.practice",
+      "definitionVi": "Đo mean train/validation và uncertainty từng depth.",
+      "firstTeachingTopicId": 82,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "model-choice.concept",
+      "nameVi": "Đọc trade-off performance và giải thích",
+      "nameEn": "model-choice.concept",
+      "definitionVi": "Phân biệt transparent, post-hoc và quan sát AUC.",
+      "firstTeachingTopicId": 83,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "model-choice.tool",
+      "nameVi": "Chọn công cụ đo và kiểm giải thích",
+      "nameEn": "model-choice.tool",
+      "definitionVi": "Nối logistic, cây, boosting và SHAP với yêu cầu.",
+      "firstTeachingTopicId": 83,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "model-choice.bug",
+      "nameVi": "Sửa lựa chọn chỉ vì model phức tạp hơn",
+      "nameEn": "model-choice.bug",
+      "definitionVi": "Xem mục tiêu vận hành và độ tin cậy.",
+      "firstTeachingTopicId": 83,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "model-choice.practice",
+      "nameVi": "Xuất memo chọn model theo constraint",
+      "nameEn": "model-choice.practice",
+      "definitionVi": "Viết bằng chứng, giới hạn và đề xuất có thể kiểm.",
+      "firstTeachingTopicId": 83,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "prompt-contract.concept",
+      "nameVi": "Phân vai task, context, constraint và ví dụ",
+      "nameEn": "prompt-contract.concept",
+      "definitionVi": "Tạo hợp đồng đọc được và biết xử lý input dạng chỉ dẫn.",
+      "firstTeachingTopicId": 89,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "prompt-contract.tool",
+      "nameVi": "Ghép template và validator theo lớp",
+      "nameEn": "prompt-contract.tool",
+      "definitionVi": "Chọn schema định dạng và phép kiểm ý nghĩa.",
+      "firstTeachingTopicId": 89,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "prompt-contract.bug",
+      "nameVi": "Bắt prompt mâu thuẫn và không version",
+      "nameEn": "prompt-contract.bug",
+      "definitionVi": "Giữ giới hạn, ví dụ và record thử nghiệm.",
+      "firstTeachingTopicId": 89,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "prompt-contract.practice",
+      "nameVi": "Chấm 30 ca trích JSON có lỗi biên",
+      "nameEn": "prompt-contract.practice",
+      "definitionVi": "Đánh giá parse, schema và semantics.",
+      "firstTeachingTopicId": 89,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "experiment-design.concept",
+      "nameVi": "Ghép randomization, unit và MDE",
+      "nameEn": "experiment-design.concept",
+      "definitionVi": "Chọn đơn vị và hiểu tác dụng của power.",
+      "firstTeachingTopicId": 94,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "experiment-design.tool",
+      "nameVi": "Chọn input power và kỹ thuật gán ổn định",
+      "nameEn": "experiment-design.tool",
+      "definitionVi": "Kết hợp baseline, alpha, power, MDE và hash.",
+      "firstTeachingTopicId": 94,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "experiment-design.bug",
+      "nameVi": "Chặn peeking và sai đơn vị phân tích",
+      "nameEn": "experiment-design.bug",
+      "definitionVi": "Sửa kế hoạch dừng và split.",
+      "firstTeachingTopicId": 94,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "experiment-design.plan",
+      "nameVi": "Xuất experiment design có stopping và guardrail",
+      "nameEn": "experiment-design.plan",
+      "definitionVi": "Lắp kế hoạch giả thuyết, unit, cỡ mẫu và tiêu chí.",
+      "firstTeachingTopicId": 94,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "experiment-design.practice",
+      "nameVi": "Tính cỡ mẫu và gán nhóm thử",
+      "nameEn": "experiment-design.practice",
+      "definitionVi": "Tính power xấp xỉ và assignment có thể lặp lại.",
+      "firstTeachingTopicId": 94,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "vif.concept",
+      "nameVi": "Đọc VIF và dummy trap",
+      "nameEn": "vif.concept",
+      "definitionVi": "Phân biệt phụ thuộc nhiều chiều với từng cặp.",
+      "firstTeachingTopicId": 97,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "vif.tool",
+      "nameVi": "Tính VIF và chọn regularization",
+      "nameEn": "vif.tool",
+      "definitionVi": "Dùng variance_inflation_factor, Ridge hoặc Lasso.",
+      "firstTeachingTopicId": 97,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "vif.bug",
+      "nameVi": "Tránh áp ngưỡng VIF cứng và xóa tự động",
+      "nameEn": "vif.bug",
+      "definitionVi": "Chọn hành động theo mục tiêu inference hoặc prediction.",
+      "firstTeachingTopicId": 97,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "vif.practice",
+      "nameVi": "So full, reduced và Ridge bằng dữ liệu tương quan",
+      "nameEn": "vif.practice",
+      "definitionVi": "Tính corr, VIF và hệ số ba mô hình.",
+      "firstTeachingTopicId": 97,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "derivatives.concept",
+      "nameVi": "Đọc slope và hướng chỉnh",
+      "nameEn": "derivatives.concept",
+      "definitionVi": "Phân biệt dấu gradient và update.",
+      "firstTeachingTopicId": 44,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "derivatives.tool",
+      "nameVi": "Ghép partial, Jacobian và Hessian",
+      "nameEn": "derivatives.tool",
+      "definitionVi": "Chọn phép kiểm và dạng output.",
+      "firstTeachingTopicId": 44,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "derivatives.bug",
+      "nameVi": "Bắt chain rule sai dấu",
+      "nameEn": "derivatives.bug",
+      "definitionVi": "Kiểm dấu và cập nhật với ví dụ.",
+      "firstTeachingTopicId": 44,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "derivatives.practice",
+      "nameVi": "Tính MSE gradient và mô phỏng cập nhật",
+      "nameEn": "derivatives.practice",
+      "definitionVi": "Đo slope, gradient và hướng update.",
+      "firstTeachingTopicId": 44,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "optimization.concept",
+      "nameVi": "Đọc bề mặt và đường loss",
+      "nameEn": "optimization.concept",
+      "definitionVi": "Phân biệt hội tụ và phân kỳ.",
+      "firstTeachingTopicId": 45,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "optimization.tool",
+      "nameVi": "Ghép các bước optimizer",
+      "nameEn": "optimization.tool",
+      "definitionVi": "Chọn thứ tự và scheduler.",
+      "firstTeachingTopicId": 45,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "optimization.bug",
+      "nameVi": "Giữ phép so công bằng",
+      "nameEn": "optimization.bug",
+      "definitionVi": "Khoanh failure do bước hoặc generalization.",
+      "firstTeachingTopicId": 45,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "optimization.practice",
+      "nameVi": "Chạy cùng objective với ba LR",
+      "nameEn": "optimization.practice",
+      "definitionVi": "Đo đường loss ngay từ bước 0.",
+      "firstTeachingTopicId": 45,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "information.concept",
+      "nameVi": "Đọc entropy và gain",
+      "nameEn": "information.concept",
+      "definitionVi": "Phân biệt nhánh tinh khiết và phối hợp.",
+      "firstTeachingTopicId": 46,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "information.tool",
+      "nameVi": "Ghép entropy và CrossEntropyLoss",
+      "nameEn": "information.tool",
+      "definitionVi": "Dùng đúng distribution, logits và base.",
+      "firstTeachingTopicId": 46,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "information.bug",
+      "nameVi": "Sửa nhầm KL đối xứng và label entropy",
+      "nameEn": "information.bug",
+      "definitionVi": "So hướng và dự đoán.",
+      "firstTeachingTopicId": 46,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "information.practice",
+      "nameVi": "Tính entropy split và phạt dự đoán sai",
+      "nameEn": "information.practice",
+      "definitionVi": "Đối chiếu entropy, gain, cross-entropy và KL hai chiều.",
+      "firstTeachingTopicId": 46,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "bayes-posterior.concept",
+      "nameVi": "Đọc prior, likelihood và posterior",
+      "nameEn": "bayes-posterior.concept",
+      "definitionVi": "Tính cập nhật a, b.",
+      "firstTeachingTopicId": 47,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "bayes-posterior.tool",
+      "nameVi": "Ghép phân phối và phép đo",
+      "nameEn": "bayes-posterior.tool",
+      "definitionVi": "Chọn công cụ cho interval và predictive.",
+      "firstTeachingTopicId": 47,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "bayes-posterior.bug",
+      "nameVi": "Sửa diễn giải khoảng và prior mạnh",
+      "nameEn": "bayes-posterior.bug",
+      "definitionVi": "Giữ giả định và sensitivity.",
+      "firstTeachingTopicId": 47,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "bayes-posterior.practice",
+      "nameVi": "Cập nhật conversion rate và dự báo batch mới",
+      "nameEn": "bayes-posterior.practice",
+      "definitionVi": "Tính posterior, MLE/MAP, credible và predictive.",
+      "firstTeachingTopicId": 47,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "mc-simulation.concept",
+      "nameVi": "Phân biệt simulation và bootstrap",
+      "nameEn": "mc-simulation.concept",
+      "definitionVi": "Chọn nguồn ngẫu nhiên phù hợp.",
+      "firstTeachingTopicId": 48,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "mc-simulation.tool",
+      "nameVi": "Chọn default_rng và percentile",
+      "nameEn": "mc-simulation.tool",
+      "definitionVi": "Ghi seed và mốc đuôi.",
+      "firstTeachingTopicId": 48,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "mc-simulation.bug",
+      "nameVi": "Rà giả định và số lẻ khi kết quả dao động",
+      "nameEn": "mc-simulation.bug",
+      "definitionVi": "Nêu uncertainty do model lẫn mô phỏng.",
+      "firstTeachingTopicId": 48,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "mc-simulation.practice",
+      "nameVi": "Báo rủi ro mô phỏng và bootstrap CI",
+      "nameEn": "mc-simulation.practice",
+      "definitionVi": "Đo 10.000 profit scenarios và median bootstrap.",
+      "firstTeachingTopicId": 48,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "causal-impact.concept",
+      "nameVi": "Đọc treatment, outcome và ATE/ATT",
+      "nameEn": "causal-impact.concept",
+      "definitionVi": "Chọn đại lượng mục tiêu.",
+      "firstTeachingTopicId": 49,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "causal-impact.tool",
+      "nameVi": "Chọn regression interaction và công cụ causal",
+      "nameEn": "causal-impact.tool",
+      "definitionVi": "Ghép hệ số với DiD và kiểm assumptions.",
+      "firstTeachingTopicId": 49,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "causal-impact.bug",
+      "nameVi": "Chặn collider và diễn giải DiD quá mức",
+      "nameEn": "causal-impact.bug",
+      "definitionVi": "Ghi giả định trước claim.",
+      "firstTeachingTopicId": 49,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "causal-impact.practice",
+      "nameVi": "Ước lượng DiD trên toy data",
+      "nameEn": "causal-impact.practice",
+      "definitionVi": "So chênh thay đổi và hệ số tương tác.",
+      "firstTeachingTopicId": 49,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "prediction-uncertainty.concept",
+      "nameVi": "Đọc interval theo mục đích",
+      "nameEn": "prediction-uncertainty.concept",
+      "definitionVi": "Phân biệt mean và outcome mới.",
+      "firstTeachingTopicId": 53,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "prediction-uncertainty.tool",
+      "nameVi": "Chọn API và phép kiểm coverage",
+      "nameEn": "prediction-uncertainty.tool",
+      "definitionVi": "Ghép quantile, bootstrap, statsmodels.",
+      "firstTeachingTopicId": 53,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "prediction-uncertainty.bug",
+      "nameVi": "Chặn trình bày quá chắc chắn",
+      "nameEn": "prediction-uncertainty.bug",
+      "definitionVi": "Kiểm OOD và assumptions.",
+      "firstTeachingTopicId": 53,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "prediction-uncertainty.practice",
+      "nameVi": "Báo point forecast, khoảng 80/95% và coverage",
+      "nameEn": "prediction-uncertainty.practice",
+      "definitionVi": "Tạo interval từ residual và đo trên test.",
+      "firstTeachingTopicId": 53,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "governance.concept",
+      "nameVi": "Định vị owner, steward và catalog",
+      "nameEn": "governance.concept",
+      "definitionVi": "Ghép vai trò với hành động.",
+      "firstTeachingTopicId": 56,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "governance.tool",
+      "nameVi": "Đọc lineage và reference data",
+      "nameEn": "governance.tool",
+      "definitionVi": "Dùng bản đồ và metadata để xử lý sự cố.",
+      "firstTeachingTopicId": 56,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "governance.bug",
+      "nameVi": "Chặn nhiều nguồn sự thật và mở quyền rộng",
+      "nameEn": "governance.bug",
+      "definitionVi": "Rà copy, access và retention.",
+      "firstTeachingTopicId": 56,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "governance.practice",
+      "nameVi": "Vẽ lineage và xuất phiếu quản trị",
+      "nameEn": "governance.practice",
+      "definitionVi": "Tạo đường dẫn từ nguồn tới output kèm trách nhiệm.",
+      "firstTeachingTopicId": 56,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "group-performance.concept",
+      "nameVi": "Đọc demographic parity, opportunity và odds",
+      "nameEn": "group-performance.concept",
+      "definitionVi": "Ghép metric với mẫu số phù hợp.",
+      "firstTeachingTopicId": 58,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "group-performance.tool",
+      "nameVi": "Ghép groupby và confusion metrics",
+      "nameEn": "group-performance.tool",
+      "definitionVi": "Giữ mẫu số tương ứng từng nhóm.",
+      "firstTeachingTopicId": 58,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "group-performance.bug",
+      "nameVi": "Rà nguy cơ do data-generating process",
+      "nameEn": "group-performance.bug",
+      "definitionVi": "Kiểm nhóm nhỏ, nhãn và mục tiêu.",
+      "firstTeachingTopicId": 58,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "group-performance.practice",
+      "nameVi": "Xây bảng precision, recall và FPR theo nhóm",
+      "nameEn": "group-performance.practice",
+      "definitionVi": "Tách metric toàn nhóm và nhóm giao nhau.",
+      "firstTeachingTopicId": 58,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "survival.concept",
+      "nameVi": "Đọc risk set và censor",
+      "nameEn": "survival.concept",
+      "definitionVi": "Phân biệt event với kết thúc quan sát.",
+      "firstTeachingTopicId": 64,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "survival.tool",
+      "nameVi": "Ghép KaplanMeierFitter, CoxPHFitter và log-rank",
+      "nameEn": "survival.tool",
+      "definitionVi": "Chọn công cụ theo câu hỏi.",
+      "firstTeachingTopicId": 64,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "survival.bug",
+      "nameVi": "Sửa bỏ censored và đọc hazard sai",
+      "nameEn": "survival.bug",
+      "definitionVi": "Giữ assumptions và so tỷ lệ đúng.",
+      "firstTeachingTopicId": 64,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "survival.practice",
+      "nameVi": "Ước lượng survival và median theo nhóm",
+      "nameEn": "survival.practice",
+      "definitionVi": "Giữ censored, xây bậc KM và giải thích median.",
+      "firstTeachingTopicId": 64,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "recommend-ranking.concept",
+      "nameVi": "Phân biệt content và collaborative",
+      "nameEn": "recommend-ranking.concept",
+      "definitionVi": "Hiểu dữ liệu dùng trong ranking.",
+      "firstTeachingTopicId": 65,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "recommend-ranking.tool",
+      "nameVi": "Ghép TF-IDF, cosine và top-K metric",
+      "nameEn": "recommend-ranking.tool",
+      "definitionVi": "Dùng API và công thức đúng.",
+      "firstTeachingTopicId": 65,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "recommend-ranking.bug",
+      "nameVi": "Sửa temporal leakage và metric sai mục tiêu",
+      "nameEn": "recommend-ranking.bug",
+      "definitionVi": "Không fit từ holdout interaction.",
+      "firstTeachingTopicId": 65,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "recommend-ranking.practice",
+      "nameVi": "Xếp top-k và so popularity",
+      "nameEn": "recommend-ranking.practice",
+      "definitionVi": "Đo candidate list và metric trên truth giữ riêng.",
+      "firstTeachingTopicId": 65,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "graph-metrics.concept",
+      "nameVi": "Đọc degree, path và component",
+      "nameEn": "graph-metrics.concept",
+      "definitionVi": "Dùng hướng và trọng số đúng ý nghĩa.",
+      "firstTeachingTopicId": 66,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "graph-metrics.tool",
+      "nameVi": "Ghép API NetworkX và metric",
+      "nameEn": "graph-metrics.tool",
+      "definitionVi": "Chọn Graph/DiGraph và hàm tương ứng.",
+      "firstTeachingTopicId": 66,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "graph-metrics.bug",
+      "nameVi": "Chặn mất quan hệ và suy causal",
+      "nameEn": "graph-metrics.bug",
+      "definitionVi": "Giữ thông tin cạnh và đọc đúng centrality.",
+      "firstTeachingTopicId": 66,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "graph-metrics.practice",
+      "nameVi": "Tính graph metrics và xếp rank",
+      "nameEn": "graph-metrics.practice",
+      "definitionVi": "Đo degree, component và PageRank.",
+      "firstTeachingTopicId": 66,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "geospatial.concept",
+      "nameVi": "Phân biệt latitude, longitude và phép chiếu",
+      "nameEn": "geospatial.concept",
+      "definitionVi": "Chọn đơn vị đúng cho distance.",
+      "firstTeachingTopicId": 67,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "geospatial.tool",
+      "nameVi": "Ghép GeoDataFrame, to_crs, sjoin và geometry",
+      "nameEn": "geospatial.tool",
+      "definitionVi": "Chọn thao tác đọc, chiếu và join.",
+      "firstTeachingTopicId": 67,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "geospatial.bug",
+      "nameVi": "Chặn tính độ như mét và join sai CRS",
+      "nameEn": "geospatial.bug",
+      "definitionVi": "Kiểm metric unit và điểm ở biên.",
+      "firstTeachingTopicId": 67,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "geospatial.practice",
+      "nameVi": "Gán vào vùng và tìm nearest service",
+      "nameEn": "geospatial.practice",
+      "definitionVi": "Dùng đơn vị mét, kiểm điểm ngoài vùng và radius.",
+      "firstTeachingTopicId": 67,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "multiple-testing.concept",
+      "nameVi": "Phân biệt FWER và FDR",
+      "nameEn": "multiple-testing.concept",
+      "definitionVi": "Chọn câu hỏi cần kiểm soát.",
+      "firstTeachingTopicId": 95,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "multiple-testing.tool",
+      "nameVi": "Ghép multipletests và tên method",
+      "nameEn": "multiple-testing.tool",
+      "definitionVi": "Dùng đúng Holm, BH và alpha.",
+      "firstTeachingTopicId": 95,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "multiple-testing.bug",
+      "nameVi": "Bắt cherry-pick và correction máy móc",
+      "nameEn": "multiple-testing.bug",
+      "definitionVi": "Nêu số test và mục đích.",
+      "firstTeachingTopicId": 95,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "multiple-testing.practice",
+      "nameVi": "Mô phỏng null tests và so correction",
+      "nameEn": "multiple-testing.practice",
+      "definitionVi": "Đo false positives trung bình và tỷ lệ có ít nhất một.",
+      "firstTeachingTopicId": 95,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "missingness.concept",
+      "nameVi": "Đọc MCAR, MAR và MNAR",
+      "nameEn": "missingness.concept",
+      "definitionVi": "Nối xác suất thiếu với biến quan sát và không quan sát.",
+      "firstTeachingTopicId": 96,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "missingness.tool",
+      "nameVi": "Chọn Simple, KNN hoặc IterativeImputer",
+      "nameEn": "missingness.tool",
+      "definitionVi": "Đo missing theo lát trước imputation.",
+      "firstTeachingTopicId": 96,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "missingness.bug",
+      "nameVi": "Sửa tuyên bố MCAR và uncertainty sai",
+      "nameEn": "missingness.bug",
+      "definitionVi": "Giữ caveat và thử kịch bản nhạy.",
+      "firstTeachingTopicId": 96,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "missingness.practice",
+      "nameVi": "Audit missing theo nhóm và thử shift",
+      "nameEn": "missingness.practice",
+      "definitionVi": "Đo complete-case và ba kịch bản imputation.",
+      "firstTeachingTopicId": 96,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "data-contract.concept",
+      "nameVi": "Đọc schema, semantic và freshness",
+      "nameEn": "data-contract.concept",
+      "definitionVi": "Nhận diện thay đổi không hiện qua kiểu dữ liệu.",
+      "firstTeachingTopicId": 99,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "data-contract.tool",
+      "nameVi": "Chọn JSON Schema và rule runtime",
+      "nameEn": "data-contract.tool",
+      "definitionVi": "Ghép contract tới nơi kiểm.",
+      "firstTeachingTopicId": 99,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "data-contract.bug",
+      "nameVi": "Bắt breaking change thiếu version",
+      "nameEn": "data-contract.bug",
+      "definitionVi": "Bảo vệ downstream khỏi đổi âm thầm.",
+      "firstTeachingTopicId": 99,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "data-contract.practice",
+      "nameVi": "Kiểm contract và danh sách dòng bị chặn",
+      "nameEn": "data-contract.practice",
+      "definitionVi": "Tạo lỗi có thứ tự cho type, range, semantics, freshness và version.",
+      "firstTeachingTopicId": 99,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "ml-system.concept",
+      "nameVi": "Phân biệt batch, online và độ trễ",
+      "nameEn": "ml-system.concept",
+      "definitionVi": "Chọn kiến trúc theo nhu cầu ra quyết định.",
+      "firstTeachingTopicId": 100,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "ml-system.tool",
+      "nameVi": "Ghép SLO, registry, cache và monitoring",
+      "nameEn": "ml-system.tool",
+      "definitionVi": "Dùng checklist để phát hiện mắt xích thiếu.",
+      "firstTeachingTopicId": 100,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "ml-system.bug",
+      "nameVi": "Bắt thiếu data, monitoring và fallback",
+      "nameEn": "ml-system.bug",
+      "definitionVi": "Sửa thiết kế vượt phạm vi hoặc bỏ dependency.",
+      "firstTeachingTopicId": 100,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "ml-system.practice",
+      "nameVi": "Thiết kế batch và online cùng điều kiện failure",
+      "nameEn": "ml-system.practice",
+      "definitionVi": "Lắp luồng data đến monitor và vạch rõ chi phí, SLO, fallback.",
+      "firstTeachingTopicId": 100,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "orchestration.concept",
+      "nameVi": "Đọc DAG, schedule và backfill",
+      "nameEn": "orchestration.concept",
+      "definitionVi": "Phân biệt dependency và lịch chạy.",
+      "firstTeachingTopicId": 70,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "orchestration.tool",
+      "nameVi": "Chọn operator/decorator theo stack",
+      "nameEn": "orchestration.tool",
+      "definitionVi": "Ghép orchestration với business logic.",
+      "firstTeachingTopicId": 70,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "orchestration.bug",
+      "nameVi": "Bắt duplicate và lỗi bị bỏ qua",
+      "nameEn": "orchestration.bug",
+      "definitionVi": "Giữ downstream phụ thuộc vào trạng thái.",
+      "firstTeachingTopicId": 70,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "orchestration.practice",
+      "nameVi": "Thực thi DAG và xuất trace retry",
+      "nameEn": "orchestration.practice",
+      "definitionVi": "Xem trạng thái success/failed/skipped và notification.",
+      "firstTeachingTopicId": 70,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "stream-windows.concept",
+      "nameVi": "Chọn batch hay stream",
+      "nameEn": "stream-windows.concept",
+      "definitionVi": "Tách yêu cầu latency và timeline validation.",
+      "firstTeachingTopicId": 71,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "stream-windows.tool",
+      "nameVi": "Chọn event time, window và watermark",
+      "nameEn": "stream-windows.tool",
+      "definitionVi": "Phân biệt APIs và thành phần stream.",
+      "firstTeachingTopicId": 71,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "stream-windows.bug",
+      "nameVi": "Bắt lựa chọn vì xu hướng và late event",
+      "nameEn": "stream-windows.bug",
+      "definitionVi": "Giữ SLO, state và dedupe.",
+      "firstTeachingTopicId": 71,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "stream-windows.practice",
+      "nameVi": "Tạo bucket event time có dedupe",
+      "nameEn": "stream-windows.practice",
+      "definitionVi": "Đếm event hợp lệ và ghi late/duplicate.",
+      "firstTeachingTopicId": 71,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "feature-store.concept",
+      "nameVi": "Đọc offline, online và registry",
+      "nameEn": "feature-store.concept",
+      "definitionVi": "Chọn store đúng use case.",
+      "firstTeachingTopicId": 72,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "feature-store.tool",
+      "nameVi": "Ghép as-of join và freshness check",
+      "nameEn": "feature-store.tool",
+      "definitionVi": "Đọc hai mốc và TTL.",
+      "firstTeachingTopicId": 72,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "feature-store.bug",
+      "nameVi": "Sửa future feature và training-serving skew",
+      "nameEn": "feature-store.bug",
+      "definitionVi": "Giữ logic và cutoff tương thích.",
+      "firstTeachingTopicId": 72,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "feature-store.practice",
+      "nameVi": "Point-in-time join cho last_30d_orders",
+      "nameEn": "feature-store.practice",
+      "definitionVi": "Tính feature theo cửa sổ và availability.",
+      "firstTeachingTopicId": 72,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "language-model.concept",
+      "nameVi": "Đọc token, embedding và attention",
+      "nameEn": "language-model.concept",
+      "definitionVi": "Phân biệt representation và context.",
+      "firstTeachingTopicId": 84,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "language-model.tool",
+      "nameVi": "Ghép Auto classes, generation và API",
+      "nameEn": "language-model.tool",
+      "definitionVi": "Chọn loader và phương pháp cấp evidence.",
+      "firstTeachingTopicId": 84,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "language-model.bug",
+      "nameVi": "Chặn dữ liệu nhạy cảm và đánh giá cảm tính",
+      "nameEn": "language-model.bug",
+      "definitionVi": "Giữ dữ liệu có quyền và tiêu chí khách quan.",
+      "firstTeachingTopicId": 84,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "language-model.practice",
+      "nameVi": "So prompting, RAG và ghi failure",
+      "nameEn": "language-model.practice",
+      "definitionVi": "Chọn cách cấp nguồn, giới hạn token và tiêu chí đối chiếu.",
+      "firstTeachingTopicId": 84,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "embeddings.concept",
+      "nameVi": "Đọc cosine, dot và L2",
+      "nameEn": "embeddings.concept",
+      "definitionVi": "Giải thích vai trò normalization.",
+      "firstTeachingTopicId": 85,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "embeddings.tool",
+      "nameVi": "Ghép encode và cosine_similarity",
+      "nameEn": "embeddings.tool",
+      "definitionVi": "Chọn công cụ sinh và xếp vector.",
+      "firstTeachingTopicId": 85,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "embeddings.bug",
+      "nameVi": "Rà false positive và drift phiên bản",
+      "nameEn": "embeddings.bug",
+      "definitionVi": "Kiểm intent, model và dimension.",
+      "firstTeachingTopicId": 85,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "embeddings.practice",
+      "nameVi": "Search top-k và xem false positives",
+      "nameEn": "embeddings.practice",
+      "definitionVi": "Tính cosine, tie-break và recall.",
+      "firstTeachingTopicId": 85,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "vector-index.concept",
+      "nameVi": "Đọc metric và exact/ANN",
+      "nameEn": "vector-index.concept",
+      "definitionVi": "Nối mục tiêu recall với tài nguyên.",
+      "firstTeachingTopicId": 86,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "vector-index.tool",
+      "nameVi": "Chọn schema vector và metadata",
+      "nameEn": "vector-index.tool",
+      "definitionVi": "Ghép upsert, payload, filter.",
+      "firstTeachingTopicId": 86,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "vector-index.bug",
+      "nameVi": "Giữ version và tránh chọn DB quá sớm",
+      "nameEn": "vector-index.bug",
+      "definitionVi": "Đo scale/latency và reindex khi đổi encoder.",
+      "firstTeachingTopicId": 86,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "vector-index.practice",
+      "nameVi": "Chạy vector query có bộ lọc",
+      "nameEn": "vector-index.practice",
+      "definitionVi": "Tạo oracle top-K để đối chiếu Qdrant local.",
+      "firstTeachingTopicId": 86,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "rag-pipeline.concept",
+      "nameVi": "Đọc trách nhiệm từng stage RAG",
+      "nameEn": "rag-pipeline.concept",
+      "definitionVi": "Phân biệt thiếu retrieval với generation sai.",
+      "firstTeachingTopicId": 87,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "rag-pipeline.tool",
+      "nameVi": "Chọn splitter, filter và reranker",
+      "nameEn": "rag-pipeline.tool",
+      "definitionVi": "Ghép tool theo stage.",
+      "firstTeachingTopicId": 87,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "rag-pipeline.bug",
+      "nameVi": "Bắt context quá dài và citation lỏng",
+      "nameEn": "rag-pipeline.bug",
+      "definitionVi": "Giữ budget và đánh giá retrieval riêng.",
+      "firstTeachingTopicId": 87,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "rag-pipeline.practice",
+      "nameVi": "Theo dõi pipeline và chạy companion 80 tài liệu",
+      "nameEn": "rag-pipeline.practice",
+      "definitionVi": "Xác minh top-K, budget và citation.",
+      "firstTeachingTopicId": 87,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "rag-evaluation.concept",
+      "nameVi": "Đọc retrieval recall, precision và MRR",
+      "nameEn": "rag-evaluation.concept",
+      "definitionVi": "Phân biệt hit, bao phủ và vị trí.",
+      "firstTeachingTopicId": 88,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "rag-evaluation.tool",
+      "nameVi": "Chọn golden set và tiêu chí trả lời",
+      "nameEn": "rag-evaluation.tool",
+      "definitionVi": "Tách đúng fact với grounded.",
+      "firstTeachingTopicId": 88,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "rag-evaluation.bug",
+      "nameVi": "Bắt judge độc quyền và changing test set",
+      "nameEn": "rag-evaluation.bug",
+      "definitionVi": "Giữ phép đo so được theo version.",
+      "firstTeachingTopicId": 88,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "rag-evaluation.practice",
+      "nameVi": "Chấm 50 câu với nguồn kỳ vọng",
+      "nameEn": "rag-evaluation.practice",
+      "definitionVi": "Tính retrieval, correctness, grounding đại diện và latency.",
+      "firstTeachingTopicId": 88,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "app-guard.concept",
+      "nameVi": "Xác định tài liệu untrusted và hành động nhạy cảm",
+      "nameEn": "app-guard.concept",
+      "definitionVi": "Đọc biên quyền của tool gateway.",
+      "firstTeachingTopicId": 90,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "app-guard.tool",
+      "nameVi": "Ghép output schema, RBAC và audit",
+      "nameEn": "app-guard.tool",
+      "definitionVi": "Tổ chức policy theo lớp.",
+      "firstTeachingTopicId": 90,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "app-guard.bug",
+      "nameVi": "Phát hiện prompt-only và tool permission quá rộng",
+      "nameEn": "app-guard.bug",
+      "definitionVi": "Dùng control khách quan và human gate.",
+      "firstTeachingTopicId": 90,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    },
+    {
+      "id": "app-guard.practice",
+      "nameVi": "Lập threat model và chấm quyền trên fixture",
+      "nameEn": "app-guard.practice",
+      "definitionVi": "Phân loại action theo nguồn, scope, role và approval.",
+      "firstTeachingTopicId": 90,
+      "deepeningTopicIds": [],
+      "prerequisiteCompetencyIds": []
+    }
+  ]
 }

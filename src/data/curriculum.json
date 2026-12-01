@@ -88,8 +88,8 @@
         ]
       },
       "content": {
-        "status": "planned",
-        "lessonRef": null,
+        "status": "review",
+        "lessonRef": "topic.01",
         "primaryArchetype": "CODE_REFACTOR_LAB",
         "revision": 1
       },
@@ -142,10 +142,10 @@
         ]
       },
       "content": {
-        "status": "planned",
-        "lessonRef": null,
+        "status": "review",
+        "lessonRef": "topic.02",
         "primaryArchetype": "MATRIX_SHAPER",
-        "revision": 1
+        "revision": 2
       },
       "prerequisites": []
     },
@@ -199,10 +199,10 @@
         ]
       },
       "content": {
-        "status": "planned",
-        "lessonRef": null,
+        "status": "review",
+        "lessonRef": "topic.03",
         "primaryArchetype": "MATRIX_SHAPER",
-        "revision": 1
+        "revision": 2
       },
       "prerequisites": []
     },
@@ -249,9 +249,9 @@
         ]
       },
       "content": {
-        "status": "planned",
-        "lessonRef": null,
-        "primaryArchetype": "MATRIX_SHAPER",
+        "status": "review",
+        "lessonRef": "topic.04",
+        "primaryArchetype": "DECISION_SCENARIO",
         "revision": 1
       },
       "prerequisites": []
@@ -298,9 +298,9 @@
         ]
       },
       "content": {
-        "status": "planned",
-        "lessonRef": null,
-        "primaryArchetype": "PARAMETER_SIMULATOR",
+        "status": "review",
+        "lessonRef": "topic.05",
+        "primaryArchetype": "DECISION_SCENARIO",
         "revision": 1
       },
       "prerequisites": []
@@ -356,9 +356,9 @@
         ]
       },
       "content": {
-        "status": "planned",
-        "lessonRef": null,
-        "primaryArchetype": "MATRIX_SHAPER",
+        "status": "review",
+        "lessonRef": "topic.06",
+        "primaryArchetype": "CODE_REFACTOR_LAB",
         "revision": 1
       },
       "prerequisites": []
@@ -404,10 +404,10 @@
         ]
       },
       "content": {
-        "status": "planned",
-        "lessonRef": null,
+        "status": "review",
+        "lessonRef": "topic.07",
         "primaryArchetype": "PARAMETER_SIMULATOR",
-        "revision": 1
+        "revision": 2
       },
       "prerequisites": []
     },
@@ -452,9 +452,9 @@
         ]
       },
       "content": {
-        "status": "planned",
-        "lessonRef": null,
-        "primaryArchetype": "PARAMETER_SIMULATOR",
+        "status": "review",
+        "lessonRef": "topic.08",
+        "primaryArchetype": "DECISION_SCENARIO",
         "revision": 1
       },
       "prerequisites": []
@@ -504,9 +504,9 @@
         ]
       },
       "content": {
-        "status": "planned",
-        "lessonRef": null,
-        "primaryArchetype": "PARAMETER_SIMULATOR",
+        "status": "review",
+        "lessonRef": "topic.09",
+        "primaryArchetype": "DECISION_SCENARIO",
         "revision": 1
       },
       "prerequisites": []
@@ -550,9 +550,9 @@
         ]
       },
       "content": {
-        "status": "planned",
-        "lessonRef": null,
-        "primaryArchetype": "PARAMETER_SIMULATOR",
+        "status": "review",
+        "lessonRef": "topic.10",
+        "primaryArchetype": "DECISION_SCENARIO",
         "revision": 1
       },
       "prerequisites": []
@@ -598,9 +598,9 @@
         ]
       },
       "content": {
-        "status": "planned",
-        "lessonRef": null,
-        "primaryArchetype": "PARAMETER_SIMULATOR",
+        "status": "review",
+        "lessonRef": "topic.11",
+        "primaryArchetype": "DECISION_SCENARIO",
         "revision": 1
       },
       "prerequisites": []
@@ -647,9 +647,9 @@
         ]
       },
       "content": {
-        "status": "planned",
-        "lessonRef": null,
-        "primaryArchetype": "MATRIX_SHAPER",
+        "status": "review",
+        "lessonRef": "topic.12",
+        "primaryArchetype": "CODE_REFACTOR_LAB",
         "revision": 1
       },
       "prerequisites": []
@@ -694,9 +694,9 @@
         ]
       },
       "content": {
-        "status": "planned",
-        "lessonRef": null,
-        "primaryArchetype": "MATRIX_SHAPER",
+        "status": "review",
+        "lessonRef": "topic.13",
+        "primaryArchetype": "CODE_REFACTOR_LAB",
         "revision": 1
       },
       "prerequisites": []
@@ -740,9 +740,9 @@
         ]
       },
       "content": {
-        "status": "planned",
-        "lessonRef": null,
-        "primaryArchetype": "MATRIX_SHAPER",
+        "status": "review",
+        "lessonRef": "topic.14",
+        "primaryArchetype": "CODE_REFACTOR_LAB",
         "revision": 1
       },
       "prerequisites": []
@@ -787,9 +787,9 @@
         ]
       },
       "content": {
-        "status": "planned",
-        "lessonRef": null,
-        "primaryArchetype": "PARAMETER_SIMULATOR",
+        "status": "review",
+        "lessonRef": "topic.15",
+        "primaryArchetype": "DECISION_SCENARIO",
         "revision": 1
       },
       "prerequisites": []
@@ -832,8 +832,8 @@
         ]
       },
       "content": {
-        "status": "planned",
-        "lessonRef": null,
+        "status": "review",
+        "lessonRef": "topic.16",
         "primaryArchetype": "PARAMETER_SIMULATOR",
         "revision": 1
       },
@@ -880,8 +880,8 @@
         ]
       },
       "content": {
-        "status": "planned",
-        "lessonRef": null,
+        "status": "review",
+        "lessonRef": "topic.17",
         "primaryArchetype": "PARAMETER_SIMULATOR",
         "revision": 1
       },
@@ -927,8 +927,8 @@
         ]
       },
       "content": {
-        "status": "planned",
-        "lessonRef": null,
+        "status": "review",
+        "lessonRef": "topic.18",
         "primaryArchetype": "PARAMETER_SIMULATOR",
         "revision": 1
       },
@@ -973,8 +973,8 @@
         ]
       },
       "content": {
-        "status": "planned",
-        "lessonRef": null,
+        "status": "review",
+        "lessonRef": "topic.19",
         "primaryArchetype": "PARAMETER_SIMULATOR",
         "revision": 1
       },
@@ -1021,8 +1021,8 @@
         ]
       },
       "content": {
-        "status": "planned",
-        "lessonRef": null,
+        "status": "review",
+        "lessonRef": "topic.20",
         "primaryArchetype": "PIPELINE_ARCHITECT",
         "revision": 1
       },
@@ -1072,9 +1072,9 @@
         ]
       },
       "content": {
-        "status": "planned",
-        "lessonRef": null,
-        "primaryArchetype": "PIPELINE_ARCHITECT",
+        "status": "review",
+        "lessonRef": "topic.21",
+        "primaryArchetype": "CODE_REFACTOR_LAB",
         "revision": 1
       },
       "prerequisites": []
@@ -1120,9 +1120,9 @@
         ]
       },
       "content": {
-        "status": "planned",
-        "lessonRef": null,
-        "primaryArchetype": "PARAMETER_SIMULATOR",
+        "status": "review",
+        "lessonRef": "topic.22",
+        "primaryArchetype": "CODE_REFACTOR_LAB",
         "revision": 1
       },
       "prerequisites": []
@@ -1169,9 +1169,9 @@
         ]
       },
       "content": {
-        "status": "planned",
-        "lessonRef": null,
-        "primaryArchetype": "PARAMETER_SIMULATOR",
+        "status": "review",
+        "lessonRef": "topic.23",
+        "primaryArchetype": "CODE_REFACTOR_LAB",
         "revision": 1
       },
       "prerequisites": []
@@ -1214,9 +1214,9 @@
         ]
       },
       "content": {
-        "status": "planned",
-        "lessonRef": null,
-        "primaryArchetype": "PARAMETER_SIMULATOR",
+        "status": "review",
+        "lessonRef": "topic.24",
+        "primaryArchetype": "CODE_REFACTOR_LAB",
         "revision": 1
       },
       "prerequisites": []
@@ -1259,9 +1259,9 @@
         ]
       },
       "content": {
-        "status": "planned",
-        "lessonRef": null,
-        "primaryArchetype": "PARAMETER_SIMULATOR",
+        "status": "review",
+        "lessonRef": "topic.25",
+        "primaryArchetype": "CODE_REFACTOR_LAB",
         "revision": 1
       },
       "prerequisites": []
@@ -1307,9 +1307,9 @@
         ]
       },
       "content": {
-        "status": "planned",
-        "lessonRef": null,
-        "primaryArchetype": "PARAMETER_SIMULATOR",
+        "status": "review",
+        "lessonRef": "topic.26",
+        "primaryArchetype": "CODE_REFACTOR_LAB",
         "revision": 1
       },
       "prerequisites": []
@@ -1356,8 +1356,8 @@
         ]
       },
       "content": {
-        "status": "planned",
-        "lessonRef": null,
+        "status": "review",
+        "lessonRef": "topic.27",
         "primaryArchetype": "PARAMETER_SIMULATOR",
         "revision": 1
       },
@@ -1407,8 +1407,8 @@
         ]
       },
       "content": {
-        "status": "planned",
-        "lessonRef": null,
+        "status": "review",
+        "lessonRef": "topic.28",
         "primaryArchetype": "CODE_REFACTOR_LAB",
         "revision": 1
       },
@@ -1460,9 +1460,9 @@
         ]
       },
       "content": {
-        "status": "planned",
-        "lessonRef": null,
-        "primaryArchetype": "PARAMETER_SIMULATOR",
+        "status": "review",
+        "lessonRef": "topic.29",
+        "primaryArchetype": "CODE_REFACTOR_LAB",
         "revision": 1
       },
       "prerequisites": []
@@ -1507,9 +1507,9 @@
         ]
       },
       "content": {
-        "status": "planned",
-        "lessonRef": null,
-        "primaryArchetype": "CODE_REFACTOR_LAB",
+        "status": "review",
+        "lessonRef": "topic.30",
+        "primaryArchetype": "DECISION_SCENARIO",
         "revision": 1
       },
       "prerequisites": []
@@ -1557,9 +1557,9 @@
         ]
       },
       "content": {
-        "status": "planned",
-        "lessonRef": null,
-        "primaryArchetype": "CODE_REFACTOR_LAB",
+        "status": "review",
+        "lessonRef": "topic.31",
+        "primaryArchetype": "DECISION_SCENARIO",
         "revision": 1
       },
       "prerequisites": []
@@ -1605,9 +1605,9 @@
         ]
       },
       "content": {
-        "status": "planned",
-        "lessonRef": null,
-        "primaryArchetype": "PIPELINE_ARCHITECT",
+        "status": "review",
+        "lessonRef": "topic.32",
+        "primaryArchetype": "CODE_REFACTOR_LAB",
         "revision": 1
       },
       "prerequisites": []
@@ -1650,9 +1650,9 @@
         ]
       },
       "content": {
-        "status": "planned",
-        "lessonRef": null,
-        "primaryArchetype": "MATRIX_SHAPER",
+        "status": "review",
+        "lessonRef": "topic.33",
+        "primaryArchetype": "CODE_REFACTOR_LAB",
         "revision": 1
       },
       "prerequisites": []
@@ -1699,9 +1699,9 @@
         ]
       },
       "content": {
-        "status": "planned",
-        "lessonRef": null,
-        "primaryArchetype": "MATRIX_SHAPER",
+        "status": "review",
+        "lessonRef": "topic.34",
+        "primaryArchetype": "DECISION_SCENARIO",
         "revision": 1
       },
       "prerequisites": []
@@ -1745,9 +1745,9 @@
         ]
       },
       "content": {
-        "status": "planned",
-        "lessonRef": null,
-        "primaryArchetype": "PIPELINE_ARCHITECT",
+        "status": "review",
+        "lessonRef": "topic.35",
+        "primaryArchetype": "CODE_REFACTOR_LAB",
         "revision": 1
       },
       "prerequisites": []
@@ -1795,9 +1795,9 @@
         ]
       },
       "content": {
-        "status": "planned",
-        "lessonRef": null,
-        "primaryArchetype": "PIPELINE_ARCHITECT",
+        "status": "review",
+        "lessonRef": "topic.36",
+        "primaryArchetype": "DECISION_SCENARIO",
         "revision": 1
       },
       "prerequisites": []
@@ -1844,9 +1844,9 @@
         ]
       },
       "content": {
-        "status": "planned",
-        "lessonRef": null,
-        "primaryArchetype": "PIPELINE_ARCHITECT",
+        "status": "review",
+        "lessonRef": "topic.37",
+        "primaryArchetype": "DECISION_SCENARIO",
         "revision": 1
       },
       "prerequisites": []
@@ -1890,9 +1890,9 @@
         ]
       },
       "content": {
-        "status": "planned",
-        "lessonRef": null,
-        "primaryArchetype": "PIPELINE_ARCHITECT",
+        "status": "review",
+        "lessonRef": "topic.38",
+        "primaryArchetype": "DECISION_SCENARIO",
         "revision": 1
       },
       "prerequisites": []
@@ -1936,9 +1936,9 @@
         ]
       },
       "content": {
-        "status": "planned",
-        "lessonRef": null,
-        "primaryArchetype": "PIPELINE_ARCHITECT",
+        "status": "review",
+        "lessonRef": "topic.39",
+        "primaryArchetype": "CODE_REFACTOR_LAB",
         "revision": 1
       },
       "prerequisites": []
@@ -1983,9 +1983,9 @@
         ]
       },
       "content": {
-        "status": "planned",
-        "lessonRef": null,
-        "primaryArchetype": "PIPELINE_ARCHITECT",
+        "status": "review",
+        "lessonRef": "topic.40",
+        "primaryArchetype": "DECISION_SCENARIO",
         "revision": 1
       },
       "prerequisites": []
@@ -2031,8 +2031,8 @@
         ]
       },
       "content": {
-        "status": "planned",
-        "lessonRef": null,
+        "status": "review",
+        "lessonRef": "topic.41",
         "primaryArchetype": "CODE_REFACTOR_LAB",
         "revision": 1
       },
@@ -2081,9 +2081,9 @@
         ]
       },
       "content": {
-        "status": "planned",
-        "lessonRef": null,
-        "primaryArchetype": "PIPELINE_ARCHITECT",
+        "status": "review",
+        "lessonRef": "topic.42",
+        "primaryArchetype": "DECISION_SCENARIO",
         "revision": 1
       },
       "prerequisites": []
@@ -2128,9 +2128,9 @@
         ]
       },
       "content": {
-        "status": "planned",
-        "lessonRef": null,
-        "primaryArchetype": "MATRIX_SHAPER",
+        "status": "review",
+        "lessonRef": "topic.43",
+        "primaryArchetype": "CODE_REFACTOR_LAB",
         "revision": 1
       },
       "prerequisites": []
@@ -2173,9 +2173,9 @@
         ]
       },
       "content": {
-        "status": "planned",
-        "lessonRef": null,
-        "primaryArchetype": "PARAMETER_SIMULATOR",
+        "status": "review",
+        "lessonRef": "topic.44",
+        "primaryArchetype": "CODE_REFACTOR_LAB",
         "revision": 1
       },
       "prerequisites": []
@@ -2219,9 +2219,9 @@
         ]
       },
       "content": {
-        "status": "planned",
-        "lessonRef": null,
-        "primaryArchetype": "PARAMETER_SIMULATOR",
+        "status": "review",
+        "lessonRef": "topic.45",
+        "primaryArchetype": "CODE_REFACTOR_LAB",
         "revision": 1
       },
       "prerequisites": []
@@ -2264,9 +2264,9 @@
         ]
       },
       "content": {
-        "status": "planned",
-        "lessonRef": null,
-        "primaryArchetype": "PARAMETER_SIMULATOR",
+        "status": "review",
+        "lessonRef": "topic.46",
+        "primaryArchetype": "CODE_REFACTOR_LAB",
         "revision": 1
       },
       "prerequisites": []
@@ -2309,9 +2309,9 @@
         ]
       },
       "content": {
-        "status": "planned",
-        "lessonRef": null,
-        "primaryArchetype": "PARAMETER_SIMULATOR",
+        "status": "review",
+        "lessonRef": "topic.47",
+        "primaryArchetype": "CODE_REFACTOR_LAB",
         "revision": 1
       },
       "prerequisites": []
@@ -2355,9 +2355,9 @@
         ]
       },
       "content": {
-        "status": "planned",
-        "lessonRef": null,
-        "primaryArchetype": "PARAMETER_SIMULATOR",
+        "status": "review",
+        "lessonRef": "topic.48",
+        "primaryArchetype": "CODE_REFACTOR_LAB",
         "revision": 1
       },
       "prerequisites": []
@@ -2403,9 +2403,9 @@
         ]
       },
       "content": {
-        "status": "planned",
-        "lessonRef": null,
-        "primaryArchetype": "PARAMETER_SIMULATOR",
+        "status": "review",
+        "lessonRef": "topic.49",
+        "primaryArchetype": "CODE_REFACTOR_LAB",
         "revision": 1
       },
       "prerequisites": []
@@ -2448,9 +2448,9 @@
         ]
       },
       "content": {
-        "status": "planned",
-        "lessonRef": null,
-        "primaryArchetype": "PARAMETER_SIMULATOR",
+        "status": "review",
+        "lessonRef": "topic.50",
+        "primaryArchetype": "CODE_REFACTOR_LAB",
         "revision": 1
       },
       "prerequisites": []
@@ -2494,8 +2494,8 @@
         ]
       },
       "content": {
-        "status": "planned",
-        "lessonRef": null,
+        "status": "review",
+        "lessonRef": "topic.51",
         "primaryArchetype": "PARAMETER_SIMULATOR",
         "revision": 1
       },
@@ -2538,9 +2538,9 @@
         ]
       },
       "content": {
-        "status": "planned",
-        "lessonRef": null,
-        "primaryArchetype": "PARAMETER_SIMULATOR",
+        "status": "review",
+        "lessonRef": "topic.52",
+        "primaryArchetype": "CODE_REFACTOR_LAB",
         "revision": 1
       },
       "prerequisites": []
@@ -2583,9 +2583,9 @@
         ]
       },
       "content": {
-        "status": "planned",
-        "lessonRef": null,
-        "primaryArchetype": "PARAMETER_SIMULATOR",
+        "status": "review",
+        "lessonRef": "topic.53",
+        "primaryArchetype": "CODE_REFACTOR_LAB",
         "revision": 1
       },
       "prerequisites": []
@@ -2626,9 +2626,9 @@
         ]
       },
       "content": {
-        "status": "planned",
-        "lessonRef": null,
-        "primaryArchetype": "MATRIX_SHAPER",
+        "status": "review",
+        "lessonRef": "topic.54",
+        "primaryArchetype": "PARAMETER_SIMULATOR",
         "revision": 1
       },
       "prerequisites": []
@@ -2671,9 +2671,9 @@
         ]
       },
       "content": {
-        "status": "planned",
-        "lessonRef": null,
-        "primaryArchetype": "MATRIX_SHAPER",
+        "status": "review",
+        "lessonRef": "topic.55",
+        "primaryArchetype": "CODE_REFACTOR_LAB",
         "revision": 1
       },
       "prerequisites": []
@@ -2715,8 +2715,8 @@
         ]
       },
       "content": {
-        "status": "planned",
-        "lessonRef": null,
+        "status": "review",
+        "lessonRef": "topic.56",
         "primaryArchetype": "DECISION_SCENARIO",
         "revision": 1
       },
@@ -2761,8 +2761,8 @@
         ]
       },
       "content": {
-        "status": "planned",
-        "lessonRef": null,
+        "status": "review",
+        "lessonRef": "topic.57",
         "primaryArchetype": "DECISION_SCENARIO",
         "revision": 1
       },
@@ -2804,9 +2804,9 @@
         ]
       },
       "content": {
-        "status": "planned",
-        "lessonRef": null,
-        "primaryArchetype": "PARAMETER_SIMULATOR",
+        "status": "review",
+        "lessonRef": "topic.58",
+        "primaryArchetype": "CODE_REFACTOR_LAB",
         "revision": 1
       },
       "prerequisites": []
@@ -2849,8 +2849,8 @@
         ]
       },
       "content": {
-        "status": "planned",
-        "lessonRef": null,
+        "status": "review",
+        "lessonRef": "topic.59",
         "primaryArchetype": "DECISION_SCENARIO",
         "revision": 1
       },
@@ -2895,9 +2895,9 @@
         ]
       },
       "content": {
-        "status": "planned",
-        "lessonRef": null,
-        "primaryArchetype": "DECISION_SCENARIO",
+        "status": "review",
+        "lessonRef": "topic.60",
+        "primaryArchetype": "CODE_REFACTOR_LAB",
         "revision": 1
       },
       "prerequisites": []
@@ -2937,9 +2937,9 @@
         ]
       },
       "content": {
-        "status": "planned",
-        "lessonRef": null,
-        "primaryArchetype": "MATRIX_SHAPER",
+        "status": "review",
+        "lessonRef": "topic.61",
+        "primaryArchetype": "CODE_REFACTOR_LAB",
         "revision": 1
       },
       "prerequisites": []
@@ -2980,9 +2980,9 @@
         ]
       },
       "content": {
-        "status": "planned",
-        "lessonRef": null,
-        "primaryArchetype": "MATRIX_SHAPER",
+        "status": "review",
+        "lessonRef": "topic.62",
+        "primaryArchetype": "CODE_REFACTOR_LAB",
         "revision": 1
       },
       "prerequisites": []
@@ -3025,9 +3025,9 @@
         ]
       },
       "content": {
-        "status": "planned",
-        "lessonRef": null,
-        "primaryArchetype": "MATRIX_SHAPER",
+        "status": "review",
+        "lessonRef": "topic.63",
+        "primaryArchetype": "CODE_REFACTOR_LAB",
         "revision": 1
       },
       "prerequisites": []
@@ -3071,9 +3071,9 @@
         ]
       },
       "content": {
-        "status": "planned",
-        "lessonRef": null,
-        "primaryArchetype": "PARAMETER_SIMULATOR",
+        "status": "review",
+        "lessonRef": "topic.64",
+        "primaryArchetype": "CODE_REFACTOR_LAB",
         "revision": 1
       },
       "prerequisites": []
@@ -3118,9 +3118,9 @@
         ]
       },
       "content": {
-        "status": "planned",
-        "lessonRef": null,
-        "primaryArchetype": "MATRIX_SHAPER",
+        "status": "review",
+        "lessonRef": "topic.65",
+        "primaryArchetype": "CODE_REFACTOR_LAB",
         "revision": 1
       },
       "prerequisites": []
@@ -3162,9 +3162,9 @@
         ]
       },
       "content": {
-        "status": "planned",
-        "lessonRef": null,
-        "primaryArchetype": "MATRIX_SHAPER",
+        "status": "review",
+        "lessonRef": "topic.66",
+        "primaryArchetype": "CODE_REFACTOR_LAB",
         "revision": 1
       },
       "prerequisites": []
@@ -3208,9 +3208,9 @@
         ]
       },
       "content": {
-        "status": "planned",
-        "lessonRef": null,
-        "primaryArchetype": "MATRIX_SHAPER",
+        "status": "review",
+        "lessonRef": "topic.67",
+        "primaryArchetype": "CODE_REFACTOR_LAB",
         "revision": 1
       },
       "prerequisites": []
@@ -3253,9 +3253,9 @@
         ]
       },
       "content": {
-        "status": "planned",
-        "lessonRef": null,
-        "primaryArchetype": "MATRIX_SHAPER",
+        "status": "review",
+        "lessonRef": "topic.68",
+        "primaryArchetype": "CODE_REFACTOR_LAB",
         "revision": 1
       },
       "prerequisites": []
@@ -3298,9 +3298,9 @@
         ]
       },
       "content": {
-        "status": "planned",
-        "lessonRef": null,
-        "primaryArchetype": "PIPELINE_ARCHITECT",
+        "status": "review",
+        "lessonRef": "topic.69",
+        "primaryArchetype": "CODE_REFACTOR_LAB",
         "revision": 1
       },
       "prerequisites": []
@@ -3344,9 +3344,9 @@
         ]
       },
       "content": {
-        "status": "planned",
-        "lessonRef": null,
-        "primaryArchetype": "PIPELINE_ARCHITECT",
+        "status": "review",
+        "lessonRef": "topic.70",
+        "primaryArchetype": "CODE_REFACTOR_LAB",
         "revision": 1
       },
       "prerequisites": []
@@ -3388,9 +3388,9 @@
         ]
       },
       "content": {
-        "status": "planned",
-        "lessonRef": null,
-        "primaryArchetype": "PIPELINE_ARCHITECT",
+        "status": "review",
+        "lessonRef": "topic.71",
+        "primaryArchetype": "CODE_REFACTOR_LAB",
         "revision": 1
       },
       "prerequisites": []
@@ -3431,9 +3431,9 @@
         ]
       },
       "content": {
-        "status": "planned",
-        "lessonRef": null,
-        "primaryArchetype": "PIPELINE_ARCHITECT",
+        "status": "review",
+        "lessonRef": "topic.72",
+        "primaryArchetype": "CODE_REFACTOR_LAB",
         "revision": 1
       },
       "prerequisites": []
@@ -3478,9 +3478,9 @@
         ]
       },
       "content": {
-        "status": "planned",
-        "lessonRef": null,
-        "primaryArchetype": "PIPELINE_ARCHITECT",
+        "status": "review",
+        "lessonRef": "topic.73",
+        "primaryArchetype": "CODE_REFACTOR_LAB",
         "revision": 1
       },
       "prerequisites": []
@@ -3523,8 +3523,8 @@
         ]
       },
       "content": {
-        "status": "planned",
-        "lessonRef": null,
+        "status": "review",
+        "lessonRef": "topic.74",
         "primaryArchetype": "CODE_REFACTOR_LAB",
         "revision": 1
       },
@@ -3568,8 +3568,8 @@
         ]
       },
       "content": {
-        "status": "planned",
-        "lessonRef": null,
+        "status": "review",
+        "lessonRef": "topic.75",
         "primaryArchetype": "CODE_REFACTOR_LAB",
         "revision": 1
       },
@@ -3612,8 +3612,8 @@
         ]
       },
       "content": {
-        "status": "planned",
-        "lessonRef": null,
+        "status": "review",
+        "lessonRef": "topic.76",
         "primaryArchetype": "CODE_REFACTOR_LAB",
         "revision": 1
       },
@@ -3658,8 +3658,8 @@
         ]
       },
       "content": {
-        "status": "planned",
-        "lessonRef": null,
+        "status": "review",
+        "lessonRef": "topic.77",
         "primaryArchetype": "CODE_REFACTOR_LAB",
         "revision": 1
       },
@@ -3702,9 +3702,9 @@
         ]
       },
       "content": {
-        "status": "planned",
-        "lessonRef": null,
-        "primaryArchetype": "CODE_REFACTOR_LAB",
+        "status": "review",
+        "lessonRef": "topic.78",
+        "primaryArchetype": "DECISION_SCENARIO",
         "revision": 1
       },
       "prerequisites": []
@@ -3747,9 +3747,9 @@
         ]
       },
       "content": {
-        "status": "planned",
-        "lessonRef": null,
-        "primaryArchetype": "PARAMETER_SIMULATOR",
+        "status": "review",
+        "lessonRef": "topic.79",
+        "primaryArchetype": "CODE_REFACTOR_LAB",
         "revision": 1
       },
       "prerequisites": []
@@ -3789,9 +3789,9 @@
         ]
       },
       "content": {
-        "status": "planned",
-        "lessonRef": null,
-        "primaryArchetype": "PARAMETER_SIMULATOR",
+        "status": "review",
+        "lessonRef": "topic.80",
+        "primaryArchetype": "CODE_REFACTOR_LAB",
         "revision": 1
       },
       "prerequisites": []
@@ -3830,9 +3830,9 @@
         ]
       },
       "content": {
-        "status": "planned",
-        "lessonRef": null,
-        "primaryArchetype": "PARAMETER_SIMULATOR",
+        "status": "review",
+        "lessonRef": "topic.81",
+        "primaryArchetype": "CODE_REFACTOR_LAB",
         "revision": 1
       },
       "prerequisites": []
@@ -3870,9 +3870,9 @@
         ]
       },
       "content": {
-        "status": "planned",
-        "lessonRef": null,
-        "primaryArchetype": "PARAMETER_SIMULATOR",
+        "status": "review",
+        "lessonRef": "topic.82",
+        "primaryArchetype": "CODE_REFACTOR_LAB",
         "revision": 1
       },
       "prerequisites": []
@@ -3912,9 +3912,9 @@
         ]
       },
       "content": {
-        "status": "planned",
-        "lessonRef": null,
-        "primaryArchetype": "PARAMETER_SIMULATOR",
+        "status": "review",
+        "lessonRef": "topic.83",
+        "primaryArchetype": "DECISION_SCENARIO",
         "revision": 1
       },
       "prerequisites": []
@@ -3958,9 +3958,9 @@
         ]
       },
       "content": {
-        "status": "planned",
-        "lessonRef": null,
-        "primaryArchetype": "PIPELINE_ARCHITECT",
+        "status": "review",
+        "lessonRef": "topic.84",
+        "primaryArchetype": "DECISION_SCENARIO",
         "revision": 1
       },
       "prerequisites": []
@@ -4003,9 +4003,9 @@
         ]
       },
       "content": {
-        "status": "planned",
-        "lessonRef": null,
-        "primaryArchetype": "MATRIX_SHAPER",
+        "status": "review",
+        "lessonRef": "topic.85",
+        "primaryArchetype": "CODE_REFACTOR_LAB",
         "revision": 1
       },
       "prerequisites": []
@@ -4047,9 +4047,9 @@
         ]
       },
       "content": {
-        "status": "planned",
-        "lessonRef": null,
-        "primaryArchetype": "MATRIX_SHAPER",
+        "status": "review",
+        "lessonRef": "topic.86",
+        "primaryArchetype": "CODE_REFACTOR_LAB",
         "revision": 1
       },
       "prerequisites": []
@@ -4095,9 +4095,9 @@
         ]
       },
       "content": {
-        "status": "planned",
-        "lessonRef": null,
-        "primaryArchetype": "PIPELINE_ARCHITECT",
+        "status": "review",
+        "lessonRef": "topic.87",
+        "primaryArchetype": "CODE_REFACTOR_LAB",
         "revision": 1
       },
       "prerequisites": []
@@ -4139,9 +4139,9 @@
         ]
       },
       "content": {
-        "status": "planned",
-        "lessonRef": null,
-        "primaryArchetype": "PIPELINE_ARCHITECT",
+        "status": "review",
+        "lessonRef": "topic.88",
+        "primaryArchetype": "CODE_REFACTOR_LAB",
         "revision": 1
       },
       "prerequisites": []
@@ -4184,8 +4184,8 @@
         ]
       },
       "content": {
-        "status": "planned",
-        "lessonRef": null,
+        "status": "review",
+        "lessonRef": "topic.89",
         "primaryArchetype": "CODE_REFACTOR_LAB",
         "revision": 1
       },
@@ -4229,9 +4229,9 @@
         ]
       },
       "content": {
-        "status": "planned",
-        "lessonRef": null,
-        "primaryArchetype": "PIPELINE_ARCHITECT",
+        "status": "review",
+        "lessonRef": "topic.90",
+        "primaryArchetype": "CODE_REFACTOR_LAB",
         "revision": 1
       },
       "prerequisites": []
@@ -4273,8 +4273,8 @@
         ]
       },
       "content": {
-        "status": "planned",
-        "lessonRef": null,
+        "status": "review",
+        "lessonRef": "topic.91",
         "primaryArchetype": "DECISION_SCENARIO",
         "revision": 1
       },
@@ -4317,8 +4317,8 @@
         ]
       },
       "content": {
-        "status": "planned",
-        "lessonRef": null,
+        "status": "review",
+        "lessonRef": "topic.92",
         "primaryArchetype": "DECISION_SCENARIO",
         "revision": 1
       },
@@ -4363,8 +4363,8 @@
         ]
       },
       "content": {
-        "status": "planned",
-        "lessonRef": null,
+        "status": "review",
+        "lessonRef": "topic.93",
         "primaryArchetype": "DECISION_SCENARIO",
         "revision": 1
       },
@@ -4409,9 +4409,9 @@
         ]
       },
       "content": {
-        "status": "planned",
-        "lessonRef": null,
-        "primaryArchetype": "PARAMETER_SIMULATOR",
+        "status": "review",
+        "lessonRef": "topic.94",
+        "primaryArchetype": "CODE_REFACTOR_LAB",
         "revision": 1
       },
       "prerequisites": []
@@ -4451,9 +4451,9 @@
         ]
       },
       "content": {
-        "status": "planned",
-        "lessonRef": null,
-        "primaryArchetype": "PARAMETER_SIMULATOR",
+        "status": "review",
+        "lessonRef": "topic.95",
+        "primaryArchetype": "CODE_REFACTOR_LAB",
         "revision": 1
       },
       "prerequisites": []
@@ -4495,9 +4495,9 @@
         ]
       },
       "content": {
-        "status": "planned",
-        "lessonRef": null,
-        "primaryArchetype": "MATRIX_SHAPER",
+        "status": "review",
+        "lessonRef": "topic.96",
+        "primaryArchetype": "CODE_REFACTOR_LAB",
         "revision": 1
       },
       "prerequisites": []
@@ -4539,9 +4539,9 @@
         ]
       },
       "content": {
-        "status": "planned",
-        "lessonRef": null,
-        "primaryArchetype": "MATRIX_SHAPER",
+        "status": "review",
+        "lessonRef": "topic.97",
+        "primaryArchetype": "PARAMETER_SIMULATOR",
         "revision": 1
       },
       "prerequisites": []
@@ -4583,8 +4583,8 @@
         ]
       },
       "content": {
-        "status": "planned",
-        "lessonRef": null,
+        "status": "review",
+        "lessonRef": "topic.98",
         "primaryArchetype": "PARAMETER_SIMULATOR",
         "revision": 1
       },
@@ -4629,9 +4629,9 @@
         ]
       },
       "content": {
-        "status": "planned",
-        "lessonRef": null,
-        "primaryArchetype": "MATRIX_SHAPER",
+        "status": "review",
+        "lessonRef": "topic.99",
+        "primaryArchetype": "CODE_REFACTOR_LAB",
         "revision": 1
       },
       "prerequisites": []
@@ -4679,9 +4679,9 @@
         ]
       },
       "content": {
-        "status": "planned",
-        "lessonRef": null,
-        "primaryArchetype": "PIPELINE_ARCHITECT",
+        "status": "review",
+        "lessonRef": "topic.100",
+        "primaryArchetype": "DECISION_SCENARIO",
         "revision": 1
       },
       "prerequisites": []

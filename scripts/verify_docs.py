@@ -83,7 +83,7 @@ def verify_map():
     require([int(n) for n in rows] == list(range(1, 101)), 'Markdown map coverage/order')
     for topic in source['topics']:
         require(f"| {topic['code']}. {topic['title']} | {topic['priority']} |" in markdown, f'Map differs from source {topic["id"]}')
-    return '100 map entries match exact source titles/priorities; five engine families, all planned.'
+    return '100 curriculum blueprint entries match exact source titles and priorities across five engine families.'
 
 
 def verify_lesson_refs():

@@ -1,0 +1,970 @@
+{
+  "lesson": {
+    "schemaVersion": 1,
+    "id": "topic.67",
+    "topicId": 67,
+    "scope": "topic",
+    "status": "review",
+    "revision": 1,
+    "title": "Geospatial Data",
+    "objectives": [
+      {
+        "id": "geospatial.concept",
+        "text": "Chọn đơn vị đúng cho distance."
+      },
+      {
+        "id": "geospatial.tool",
+        "text": "Chọn thao tác đọc, chiếu và join."
+      },
+      {
+        "id": "geospatial.bug",
+        "text": "Kiểm metric unit và điểm ở biên."
+      },
+      {
+        "id": "geospatial.practice",
+        "text": "Dùng đơn vị mét, kiểm điểm ngoài vùng và radius."
+      }
+    ],
+    "sourceRefs": [
+      {
+        "section": "objective",
+        "itemIndex": 0
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 0
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 1
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 2
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 3
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 4
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 5
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 0
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 1
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 2
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 3
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 0
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 0
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 1
+      },
+      {
+        "section": "doneCriteria",
+        "itemIndex": 0
+      }
+    ],
+    "sources": [
+      "geospatial.source1"
+    ],
+    "game": {
+      "type": "CODE_REFACTOR_LAB",
+      "language": "python",
+      "mode": "runtime",
+      "starterRef": "geo.crs.0",
+      "allowedCommandIds": [
+        "run",
+        "submit"
+      ]
+    },
+    "challenges": [
+      {
+        "id": "geospatial.concept",
+        "pillar": "essence",
+        "required": true,
+        "prompt": "Phân biệt latitude, longitude và phép chiếu",
+        "variantSetId": "geospatial.concept.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "geospatial.concept.fixtures"
+        },
+        "hints": [
+          "Đọc tình huống.",
+          "Xác định điều cần kiểm.",
+          "Đối chiếu với ví dụ trong Khám phá."
+        ]
+      },
+      {
+        "id": "geospatial.tool",
+        "pillar": "tooling",
+        "required": true,
+        "prompt": "Ghép GeoDataFrame, to_crs, sjoin và geometry",
+        "variantSetId": "geospatial.tool.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "geospatial.tool.fixtures"
+        },
+        "hints": [
+          "Đọc tình huống.",
+          "Xác định điều cần kiểm.",
+          "Đối chiếu với ví dụ trong Khám phá."
+        ]
+      },
+      {
+        "id": "geospatial.bug",
+        "pillar": "pitfall",
+        "required": true,
+        "prompt": "Chặn tính độ như mét và join sai CRS",
+        "variantSetId": "geospatial.bug.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "geospatial.bug.fixtures"
+        },
+        "hints": [
+          "Đọc tình huống.",
+          "Xác định điều cần kiểm.",
+          "Đối chiếu với ví dụ trong Khám phá."
+        ]
+      },
+      {
+        "id": "geospatial.practice",
+        "pillar": "practice",
+        "required": true,
+        "prompt": "Gán vào vùng và tìm nearest service",
+        "variantSetId": "geospatial.practice.variants",
+        "validator": {
+          "id": "runtime.code",
+          "version": 1,
+          "fixtureRef": "geospatial.practice.fixtures"
+        },
+        "hints": [
+          "Đọc tên cột và hợp đồng đầu ra.",
+          "Chạy thử với fixture đang mở.",
+          "Kiểm trường hợp biên trước khi nộp."
+        ]
+      }
+    ],
+    "coverage": [
+      {
+        "section": "objective",
+        "itemIndex": 0,
+        "competencyId": "geospatial.practice",
+        "challengeIds": [
+          "geospatial.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 0,
+        "competencyId": "geospatial.concept",
+        "challengeIds": [
+          "geospatial.concept"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 1,
+        "competencyId": "geospatial.concept",
+        "challengeIds": [
+          "geospatial.concept"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 2,
+        "competencyId": "geospatial.concept",
+        "challengeIds": [
+          "geospatial.concept",
+          "geospatial.tool"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 3,
+        "competencyId": "geospatial.tool",
+        "challengeIds": [
+          "geospatial.tool",
+          "geospatial.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 4,
+        "competencyId": "geospatial.concept",
+        "challengeIds": [
+          "geospatial.concept",
+          "geospatial.bug",
+          "geospatial.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 5,
+        "competencyId": "geospatial.bug",
+        "challengeIds": [
+          "geospatial.bug"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 0,
+        "competencyId": "geospatial.tool",
+        "challengeIds": [
+          "geospatial.tool"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 1,
+        "competencyId": "geospatial.tool",
+        "challengeIds": [
+          "geospatial.tool",
+          "geospatial.practice"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 2,
+        "competencyId": "geospatial.tool",
+        "challengeIds": [
+          "geospatial.tool",
+          "geospatial.practice"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 3,
+        "competencyId": "geospatial.concept",
+        "challengeIds": [
+          "geospatial.concept",
+          "geospatial.tool"
+        ]
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 0,
+        "competencyId": "geospatial.practice",
+        "challengeIds": [
+          "geospatial.practice"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 0,
+        "competencyId": "geospatial.concept",
+        "challengeIds": [
+          "geospatial.concept",
+          "geospatial.bug"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 1,
+        "competencyId": "geospatial.tool",
+        "challengeIds": [
+          "geospatial.tool",
+          "geospatial.bug"
+        ]
+      },
+      {
+        "section": "doneCriteria",
+        "itemIndex": 0,
+        "competencyId": "geospatial.practice",
+        "challengeIds": [
+          "geospatial.practice"
+        ]
+      }
+    ],
+    "passPolicy": {
+      "requiredPillars": [
+        "essence",
+        "tooling",
+        "pitfall",
+        "practice"
+      ]
+    }
+  },
+  "labs": [
+    {
+      "kind": "decision",
+      "id": "geo.crs.0",
+      "title": "Chọn CRS và spatial predicate",
+      "description": "Các lớp là customer point, district polygon và service point. Chốt CRS trước join hoặc buffer.",
+      "stages": [
+        {
+          "id": "crs",
+          "label": "Cùng event nhưng hai layer có CRS khác",
+          "options": [
+            {
+              "id": "a",
+              "label": "to_crs cùng hệ phù hợp trước join",
+              "note": "to_crs thực hiện phép chiếu."
+            },
+            {
+              "id": "b",
+              "label": "Đổi tên CRS bằng set_crs mà không đổi tọa độ",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "distance",
+          "label": "Tính buffer theo mét",
+          "options": [
+            {
+              "id": "a",
+              "label": "Tính Euclid trực tiếp trên kinh/vĩ độ",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "b",
+              "label": "Chọn projected CRS thích hợp vùng",
+              "note": "Độ góc không phải mét."
+            }
+          ]
+        },
+        {
+          "id": "map",
+          "label": "So choropleth các quận khác dân số",
+          "options": [
+            {
+              "id": "a",
+              "label": "Dùng tỷ lệ theo mẫu số phù hợp",
+              "note": "Vùng lớn có thể có nhiều case vì nhiều dân."
+            },
+            {
+              "id": "b",
+              "label": "Tô theo count rồi đọc thành tỷ lệ",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "kind": "table",
+        "columns": [
+          "Customer",
+          "x (m)",
+          "y (m)"
+        ],
+        "rows": [
+          [
+            "c1",
+            3,
+            4
+          ],
+          [
+            "c2",
+            16,
+            8
+          ],
+          [
+            "c3",
+            30,
+            2
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "decision",
+      "id": "geo.crs.1",
+      "title": "Chọn CRS và spatial predicate",
+      "description": "Các lớp là customer point, district polygon và service point. Chốt CRS trước join hoặc buffer.",
+      "stages": [
+        {
+          "id": "crs",
+          "label": "Cùng event nhưng hai layer có CRS khác",
+          "options": [
+            {
+              "id": "a",
+              "label": "to_crs cùng hệ phù hợp trước join",
+              "note": "to_crs thực hiện phép chiếu."
+            },
+            {
+              "id": "b",
+              "label": "Đổi tên CRS bằng set_crs mà không đổi tọa độ",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "distance",
+          "label": "Tính buffer theo mét",
+          "options": [
+            {
+              "id": "a",
+              "label": "Tính Euclid trực tiếp trên kinh/vĩ độ",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "b",
+              "label": "Chọn projected CRS thích hợp vùng",
+              "note": "Độ góc không phải mét."
+            }
+          ]
+        },
+        {
+          "id": "map",
+          "label": "So choropleth các quận khác dân số",
+          "options": [
+            {
+              "id": "a",
+              "label": "Dùng tỷ lệ theo mẫu số phù hợp",
+              "note": "Vùng lớn có thể có nhiều case vì nhiều dân."
+            },
+            {
+              "id": "b",
+              "label": "Tô theo count rồi đọc thành tỷ lệ",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "kind": "table",
+        "columns": [
+          "Customer",
+          "x (m)",
+          "y (m)"
+        ],
+        "rows": [
+          [
+            "c2",
+            1,
+            -3
+          ],
+          [
+            "c4",
+            3,
+            8
+          ],
+          [
+            "c0",
+            12,
+            0
+          ]
+        ]
+      }
+    }
+  ],
+  "guide": {
+    "intro": "Kiểm CRS trước khi ghép điểm vào quận và tính khoảng cách. Dùng fixture tọa độ mét và đối chiếu GeoPandas thật tại máy.",
+    "next": "Thử tình huống trong Khám phá, rồi áp dụng trên dữ liệu mới ở Thực hành.",
+    "methods": [
+      {
+        "label": "Tọa độ và hình học",
+        "description": "Kinh độ/vĩ độ là góc. Point, line và polygon mô tả hình học. CRS mô tả tọa độ. Phép chiếu địa phương phù hợp khi cần đo mét."
+      },
+      {
+        "label": "Spatial join và buffer",
+        "description": "GeoPandas đọc layer và to_crs đổi hệ. sjoin dùng predicate như within/intersects; điểm biên cần policy. Shapely tính geometry, buffer và khoảng cách trong đơn vị layer."
+      },
+      {
+        "label": "Choropleth và sai lệch không gian",
+        "description": "Tô màu tỷ lệ sau khi chọn denominator. Spatial bias có thể đến từ coverage không đồng đều. Folium dựng bản đồ tương tác, cần cẩn trọng hệ tọa độ và nguồn tile."
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "geospatial.source1",
+      "publisher": "GeoPandas",
+      "title": "Spatial joins",
+      "url": "https://geopandas.org/en/stable/docs/user_guide/mergingdata.html#spatial-joins",
+      "purpose": "Đối chiếu predicate và merge dữ liệu không gian.",
+      "versionScope": "Tài liệu tham chiếu",
+      "retrievedOn": "2026-11-26",
+      "topicIds": [
+        67
+      ],
+      "licenseStatus": "reference_link_only_no_copied_assets",
+      "attribution": "GeoPandas",
+      "notes": "Đọc sâu tùy chọn."
+    }
+  ],
+  "variantSets": [
+    {
+      "id": "geospatial.concept.variants",
+      "fixtureRef": "geospatial.concept.fixtures",
+      "variants": [
+        {
+          "id": "geospatial.concept.a",
+          "context": "Điểm EPSG:4326 có coord độ.",
+          "solution": "Đổi CRS chiếu phù hợp, dùng mét cho buffer.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "degrees",
+              "label": "EPSG:4326 dùng đơn vị của tọa độ nào?",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Độ"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Mét"
+                }
+              ],
+              "feedback": "Layer địa lý dùng góc."
+            },
+            {
+              "kind": "choice",
+              "id": "shape",
+              "label": "Biểu diễn khu vực quận",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Point duy nhất đủ cho join vùng"
+                },
+                {
+                  "id": "correct",
+                  "label": "Polygon"
+                }
+              ],
+              "feedback": "Khu vực cần đường biên."
+            }
+          ]
+        },
+        {
+          "id": "geospatial.concept.b",
+          "context": "Service cần coverage 500 m.",
+          "solution": "Đổi CRS chiếu phù hợp, dùng mét cho buffer.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "degrees",
+              "label": "EPSG:4326 dùng đơn vị của tọa độ nào?",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Mét"
+                },
+                {
+                  "id": "correct",
+                  "label": "Độ"
+                }
+              ],
+              "feedback": "Layer địa lý dùng góc."
+            },
+            {
+              "kind": "choice",
+              "id": "shape",
+              "label": "Biểu diễn khu vực quận",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Polygon"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Point duy nhất đủ cho join vùng"
+                }
+              ],
+              "feedback": "Khu vực cần đường biên."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "geospatial.tool.variants",
+      "fixtureRef": "geospatial.tool.fixtures",
+      "variants": [
+        {
+          "id": "geospatial.tool.a",
+          "context": "Hai layer có CRS khác nhau.",
+          "solution": "to_crs chuyển tọa độ. sjoin với predicate phù hợp gán điểm vào quận.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "project",
+              "label": "Chuyển hệ tọa độ thật",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "gdf.to_crs(...)"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Chỉ đổi CRS label"
+                }
+              ],
+              "feedback": "Đổi label không biến đổi tọa độ."
+            },
+            {
+              "kind": "choice",
+              "id": "join",
+              "label": "Tìm điểm ở trong polygon",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "join theo tên file"
+                },
+                {
+                  "id": "correct",
+                  "label": "gpd.sjoin(..., predicate=\"within\")"
+                }
+              ],
+              "feedback": "Spatial join dùng quan hệ hình học."
+            }
+          ]
+        },
+        {
+          "id": "geospatial.tool.b",
+          "context": "Tìm điểm thuộc polygon.",
+          "solution": "to_crs chuyển tọa độ. sjoin với predicate phù hợp gán điểm vào quận.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "project",
+              "label": "Chuyển hệ tọa độ thật",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Chỉ đổi CRS label"
+                },
+                {
+                  "id": "correct",
+                  "label": "gdf.to_crs(...)"
+                }
+              ],
+              "feedback": "Đổi label không biến đổi tọa độ."
+            },
+            {
+              "kind": "choice",
+              "id": "join",
+              "label": "Tìm điểm ở trong polygon",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "gpd.sjoin(..., predicate=\"within\")"
+                },
+                {
+                  "id": "wrong",
+                  "label": "join theo tên file"
+                }
+              ],
+              "feedback": "Spatial join dùng quan hệ hình học."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "geospatial.bug.variants",
+      "fixtureRef": "geospatial.bug.fixtures",
+      "variants": [
+        {
+          "id": "geospatial.bug.a",
+          "context": "Khoảng cách Euclid computed trên độ.",
+          "solution": "Chọn projected CRS và policy biên trước join.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "unit",
+              "label": "Khoảng cách theo mét",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Tính trong projected CRS phù hợp"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Tính diff lat/lon rồi ghi m"
+                }
+              ],
+              "feedback": "Lat/lon khác đơn vị."
+            },
+            {
+              "kind": "choice",
+              "id": "boundary",
+              "label": "Điểm nằm đúng biên polygon",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Nhân điểm vào mọi nhóm vô tình"
+                },
+                {
+                  "id": "correct",
+                  "label": "Ghi quy tắc predicate và tie-break"
+                }
+              ],
+              "feedback": "Các predicate xử lý biên khác nhau."
+            }
+          ]
+        },
+        {
+          "id": "geospatial.bug.b",
+          "context": "Điểm nằm đúng biên quận.",
+          "solution": "Chọn projected CRS và policy biên trước join.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "unit",
+              "label": "Khoảng cách theo mét",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Tính diff lat/lon rồi ghi m"
+                },
+                {
+                  "id": "correct",
+                  "label": "Tính trong projected CRS phù hợp"
+                }
+              ],
+              "feedback": "Lat/lon khác đơn vị."
+            },
+            {
+              "kind": "choice",
+              "id": "boundary",
+              "label": "Điểm nằm đúng biên polygon",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Ghi quy tắc predicate và tie-break"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Nhân điểm vào mọi nhóm vô tình"
+                }
+              ],
+              "feedback": "Các predicate xử lý biên khác nhau."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "geospatial.practice.variants",
+      "fixtureRef": "geospatial.practice.fixtures",
+      "variants": [
+        {
+          "id": "geospatial.practice.a",
+          "context": "Khách phía đông và tây.",
+          "solution": "Đọc boundary, tìm nearest và so radius với khoảng cách.",
+          "fields": [],
+          "exercise": {
+            "kind": "code",
+            "lab": {
+              "kind": "code",
+              "id": "geo.projected.0",
+              "title": "Gán point vào quận và tìm dịch vụ gần",
+              "description": "Viết spatial(case) với tọa độ phẳng quy ước đơn vị mét. districts [name,xmin,xmax,ymin,ymax], miền nửa kín [min,max) mỗi trục. Gán customer vào quận hoặc null. Tìm service gần nhất bằng Euclid, hòa theo tên. Trả list {id,district,service,meters,within_radius} theo input. Không dùng đây như khoảng cách trực tiếp trên lat/lon. Gói local chạy GeoPandas với CRS thực.",
+              "language": "python",
+              "packages": "standard",
+              "starter": "# Viết lời giải ở đây.\n",
+              "fixtures": [
+                {
+                  "id": "case.0",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"districts\":[[\"east\",0,10,0,9],[\"west\",10,22,0,9]],\"customers\":[[\"c1\",3,4],[\"c2\",16,8],[\"c3\",30,2]],\"services\":[[\"A\",0,0],[\"B\",15,7]],\"radius\":5}"
+                    }
+                  ],
+                  "tables": []
+                },
+                {
+                  "id": "case.1",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"districts\":[[\"center\",0,5,0,5]],\"customers\":[[\"edge\",5,5],[\"near\",1,1]],\"services\":[[\"s\",2,2]],\"radius\":2}"
+                    }
+                  ],
+                  "tables": []
+                }
+              ],
+              "contract": {
+                "output": "result",
+                "functions": [
+                  "spatial"
+                ],
+                "vectorized": false
+              }
+            },
+            "expected": [
+              [
+                {
+                  "id": "c1",
+                  "district": "east",
+                  "service": "A",
+                  "meters": 5,
+                  "within_radius": true
+                },
+                {
+                  "id": "c2",
+                  "district": "west",
+                  "service": "B",
+                  "meters": 1.4142135623730951,
+                  "within_radius": true
+                },
+                {
+                  "id": "c3",
+                  "district": null,
+                  "service": "B",
+                  "meters": 15.811388300841896,
+                  "within_radius": false
+                }
+              ],
+              [
+                {
+                  "id": "edge",
+                  "district": null,
+                  "service": "s",
+                  "meters": 4.242640687119285,
+                  "within_radius": false
+                },
+                {
+                  "id": "near",
+                  "district": "center",
+                  "service": "s",
+                  "meters": 1.4142135623730951,
+                  "within_radius": true
+                }
+              ]
+            ],
+            "solution": "import json\nfrom pathlib import Path\nfrom math import hypot\n\ndef spatial(case):\n    result=[]\n    for customer,x,y in case[\"customers\"]:\n        area=next((name for name,a,b,c,d in case[\"districts\"] if a<=x<b and c<=y<d),None)\n        candidates=[(hypot(x-sx,y-sy),name) for name,sx,sy in case[\"services\"]]\n        nearest,service=min(candidates)\n        result.append({\"id\":customer,\"district\":area,\"service\":service,\"meters\":nearest,\n                       \"within_radius\":nearest<=case[\"radius\"]})\n    return result\nresult=spatial(json.loads(Path(\"data.json\").read_text(encoding=\"utf8\")))\n",
+            "tolerance": 0.000001,
+            "feedback": "Đối chiếu đầu ra trên các bộ dữ liệu. Kiểm tên biến hoặc tệp, đơn vị và trường hợp biên."
+          }
+        },
+        {
+          "id": "geospatial.practice.b",
+          "context": "Khách phía bắc và nam.",
+          "solution": "Đọc boundary, tìm nearest và so radius với khoảng cách.",
+          "fields": [],
+          "exercise": {
+            "kind": "code",
+            "lab": {
+              "kind": "code",
+              "id": "geo.projected.1",
+              "title": "Gán point vào quận và tìm dịch vụ gần",
+              "description": "Viết spatial(case) với tọa độ phẳng quy ước đơn vị mét. districts [name,xmin,xmax,ymin,ymax], miền nửa kín [min,max) mỗi trục. Gán customer vào quận hoặc null. Tìm service gần nhất bằng Euclid, hòa theo tên. Trả list {id,district,service,meters,within_radius} theo input. Không dùng đây như khoảng cách trực tiếp trên lat/lon. Gói local chạy GeoPandas với CRS thực.",
+              "language": "python",
+              "packages": "standard",
+              "starter": "# Viết lời giải ở đây.\n",
+              "fixtures": [
+                {
+                  "id": "case.0",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"districts\":[[\"north\",-5,10,0,12],[\"south\",-5,10,-12,0]],\"customers\":[[\"c2\",1,-3],[\"c4\",3,8],[\"c0\",12,0]],\"services\":[[\"X\",3,6],[\"Y\",2,-5]],\"radius\":3}"
+                    }
+                  ],
+                  "tables": []
+                },
+                {
+                  "id": "case.1",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"districts\":[[\"center\",0,5,0,5]],\"customers\":[[\"edge\",5,5],[\"near\",1,1]],\"services\":[[\"s\",2,2]],\"radius\":2}"
+                    }
+                  ],
+                  "tables": []
+                }
+              ],
+              "contract": {
+                "output": "result",
+                "functions": [
+                  "spatial"
+                ],
+                "vectorized": false
+              }
+            },
+            "expected": [
+              [
+                {
+                  "id": "c2",
+                  "district": "south",
+                  "service": "Y",
+                  "meters": 2.23606797749979,
+                  "within_radius": true
+                },
+                {
+                  "id": "c4",
+                  "district": "north",
+                  "service": "X",
+                  "meters": 2,
+                  "within_radius": true
+                },
+                {
+                  "id": "c0",
+                  "district": null,
+                  "service": "X",
+                  "meters": 10.816653826391969,
+                  "within_radius": false
+                }
+              ],
+              [
+                {
+                  "id": "edge",
+                  "district": null,
+                  "service": "s",
+                  "meters": 4.242640687119285,
+                  "within_radius": false
+                },
+                {
+                  "id": "near",
+                  "district": "center",
+                  "service": "s",
+                  "meters": 1.4142135623730951,
+                  "within_radius": true
+                }
+              ]
+            ],
+            "solution": "import json\nfrom pathlib import Path\nfrom math import hypot\n\ndef spatial(case):\n    result=[]\n    for customer,x,y in case[\"customers\"]:\n        area=next((name for name,a,b,c,d in case[\"districts\"] if a<=x<b and c<=y<d),None)\n        candidates=[(hypot(x-sx,y-sy),name) for name,sx,sy in case[\"services\"]]\n        nearest,service=min(candidates)\n        result.append({\"id\":customer,\"district\":area,\"service\":service,\"meters\":nearest,\n                       \"within_radius\":nearest<=case[\"radius\"]})\n    return result\nresult=spatial(json.loads(Path(\"data.json\").read_text(encoding=\"utf8\")))\n",
+            "tolerance": 0.000001,
+            "feedback": "Đối chiếu đầu ra trên các bộ dữ liệu. Kiểm tên biến hoặc tệp, đơn vị và trường hợp biên."
+          }
+        }
+      ]
+    }
+  ],
+  "integrity": {
+    "sha256": "90f023737116f739f11a34c9264aca82857d5fd7a689839a0a06599d6f592ca9",
+    "sizeBytes": 12425
+  }
+}

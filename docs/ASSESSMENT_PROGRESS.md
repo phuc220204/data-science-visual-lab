@@ -66,7 +66,7 @@ Decision scenario có nhiều đáp án: constraints + critical requirements + u
 
 ## 6. Persistence và hydration
 
-Dùng persist `version`, migration thuần, validator runtime và hydration status. [Zustand persist](https://zustand.docs.pmnd.rs/reference/middlewares/persist.html) cung cấp cơ chế lưu/migrate nhưng dữ liệu vẫn cần validation do dự án triển khai.
+M1 dùng Zustand với adapter lưu trữ riêng. Adapter quản lý phiên bản envelope, kiểm tra runtime và hydration trước khi công bố tiến độ. V2 giữ khả năng mở bản lưu V1 và bổ sung lịch ôn cùng sổ lỗi. Các trường lịch V1 sẽ được suy lại từ bằng chứng DONE hiện hành. Phiên bản chưa hỗ trợ ở nguyên dạng gốc để có thể tải về.
 
 Read storage trong client, parse/schema, migrate trên bản sao, revalidate, rồi commit state. Lỗi JSON/schema/migration: giữ raw backup, cho export, dùng memory-only nếu cần. Không wipe storage để hết lỗi. Quota exceeded hiển thị chưa lưu, không nói “Saved”. Multi-tab phát hiện revision lệch yêu cầu reload/merge qua luồng có preview; không silent overwrite.
 
@@ -82,6 +82,6 @@ Nếu hash/source khác, không cố map title gần giống để nhận progre
 
 ## 8. Review và metric
 
-Lịch ban đầu 1–3–7–14 ngày sau lần pass/review, theo local timezone; UTC lưu timestamp. Không bắt buộc clock đúng để học tiếp. Đến hạn không thu hồi mastery. Review fail gợi phần cần ôn; pass review mới có thể dời due date. Không để một click “đã ôn” cấp evidence topic.
+Lịch bắt đầu một ngày sau khi đủ bằng chứng DONE. Trả lời đạt chuyển lần lượt 3, 7 và 14 ngày rồi giữ khoảng 14 ngày. Trình duyệt tính ngày theo múi giờ của máy và lưu timestamp UTC. Không bắt buộc clock đúng để học tiếp. Đến hạn không thu hồi mastery. Review fail gợi phần cần ôn; pass review mới có thể dời due date. Không để một click “đã ôn” cấp evidence topic.
 
 Dashboard hiển thị `doneTopicCount/100`, `doneCoreCount/41`, `publishedTopicCount`, `inProgressCount` và review due. Denominator của route lọc phải được ghi nhãn rõ. Không gọi phần trăm core là “khả năng đỗ phỏng vấn”.

@@ -5,6 +5,8 @@
 
 # testing
 /coverage
+/playwright-report
+/test-results
 
 # next.js
 /.next/
@@ -33,6 +35,10 @@ yarn-error.log*
 
 # typescript
 *.tsbuildinfo
+
+# generated browser runtime assets
+/public/runtime-assets/3*/
+/public/runtime-assets/monaco/
 
 # local agent execution logs
 /docs/harness/runs/

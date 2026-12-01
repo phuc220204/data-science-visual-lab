@@ -1,0 +1,1148 @@
+{
+  "lesson": {
+    "schemaVersion": 1,
+    "id": "topic.36",
+    "topicId": 36,
+    "scope": "topic",
+    "status": "review",
+    "revision": 1,
+    "title": "FastAPI",
+    "objectives": [
+      {
+        "id": "inference-api.concept",
+        "text": "Ghép request, validate, predict và response."
+      },
+      {
+        "id": "inference-api.tool",
+        "text": "Chọn API dựng route và chạy thử."
+      },
+      {
+        "id": "inference-api.bug",
+        "text": "Cân an toàn lỗi, input và môi trường."
+      },
+      {
+        "id": "inference-api.practice",
+        "text": "Lắp /health, /predict, input sai và docs có schema."
+      }
+    ],
+    "sourceRefs": [
+      {
+        "section": "objective",
+        "itemIndex": 0
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 0
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 1
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 2
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 3
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 4
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 5
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 6
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 0
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 1
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 2
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 3
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 4
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 0
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 0
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 1
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 2
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 3
+      },
+      {
+        "section": "doneCriteria",
+        "itemIndex": 0
+      }
+    ],
+    "sources": [
+      "inference-api.source1"
+    ],
+    "game": {
+      "type": "DECISION_SCENARIO",
+      "scenarioRef": "serve.contract.0",
+      "objectiveMetricIds": [
+        "evidence"
+      ],
+      "allowMultipleSolutions": true
+    },
+    "challenges": [
+      {
+        "id": "inference-api.concept",
+        "pillar": "essence",
+        "required": true,
+        "prompt": "Đọc vòng đời model và HTTP",
+        "variantSetId": "inference-api.concept.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "inference-api.concept.fixtures"
+        },
+        "hints": [
+          "Đọc tình huống.",
+          "Xác định điều cần kiểm.",
+          "Đối chiếu với ví dụ trong Khám phá."
+        ]
+      },
+      {
+        "id": "inference-api.tool",
+        "pillar": "tooling",
+        "required": true,
+        "prompt": "Ghép FastAPI, BaseModel và Uvicorn",
+        "variantSetId": "inference-api.tool.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "inference-api.tool.fixtures"
+        },
+        "hints": [
+          "Đọc tình huống.",
+          "Xác định điều cần kiểm.",
+          "Đối chiếu với ví dụ trong Khám phá."
+        ]
+      },
+      {
+        "id": "inference-api.bug",
+        "pillar": "pitfall",
+        "required": true,
+        "prompt": "Chặn load lặp và lỗi raw traceback",
+        "variantSetId": "inference-api.bug.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "inference-api.bug.fixtures"
+        },
+        "hints": [
+          "Đọc tình huống.",
+          "Xác định điều cần kiểm.",
+          "Đối chiếu với ví dụ trong Khám phá."
+        ]
+      },
+      {
+        "id": "inference-api.practice",
+        "pillar": "practice",
+        "required": true,
+        "prompt": "Chốt hợp đồng và chạy kiểm endpoint",
+        "variantSetId": "inference-api.practice.variants",
+        "validator": {
+          "id": "engine.artifact",
+          "version": 1,
+          "fixtureRef": "inference-api.practice.fixtures"
+        },
+        "hints": [
+          "Đọc payload hợp lệ.",
+          "Chọn response cho dữ liệu sai.",
+          "Đối chiếu dự đoán cùng model_version."
+        ]
+      }
+    ],
+    "coverage": [
+      {
+        "section": "objective",
+        "itemIndex": 0,
+        "competencyId": "inference-api.practice",
+        "challengeIds": [
+          "inference-api.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 0,
+        "competencyId": "inference-api.concept",
+        "challengeIds": [
+          "inference-api.concept",
+          "inference-api.tool"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 1,
+        "competencyId": "inference-api.tool",
+        "challengeIds": [
+          "inference-api.tool",
+          "inference-api.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 2,
+        "competencyId": "inference-api.concept",
+        "challengeIds": [
+          "inference-api.concept",
+          "inference-api.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 3,
+        "competencyId": "inference-api.concept",
+        "challengeIds": [
+          "inference-api.concept",
+          "inference-api.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 4,
+        "competencyId": "inference-api.concept",
+        "challengeIds": [
+          "inference-api.concept",
+          "inference-api.bug",
+          "inference-api.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 5,
+        "competencyId": "inference-api.bug",
+        "challengeIds": [
+          "inference-api.bug",
+          "inference-api.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 6,
+        "competencyId": "inference-api.tool",
+        "challengeIds": [
+          "inference-api.tool",
+          "inference-api.practice"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 0,
+        "competencyId": "inference-api.tool",
+        "challengeIds": [
+          "inference-api.tool"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 1,
+        "competencyId": "inference-api.tool",
+        "challengeIds": [
+          "inference-api.tool"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 2,
+        "competencyId": "inference-api.tool",
+        "challengeIds": [
+          "inference-api.tool"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 3,
+        "competencyId": "inference-api.tool",
+        "challengeIds": [
+          "inference-api.tool",
+          "inference-api.practice"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 4,
+        "competencyId": "inference-api.tool",
+        "challengeIds": [
+          "inference-api.tool"
+        ]
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 0,
+        "competencyId": "inference-api.practice",
+        "challengeIds": [
+          "inference-api.practice"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 0,
+        "competencyId": "inference-api.bug",
+        "challengeIds": [
+          "inference-api.bug",
+          "inference-api.practice"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 1,
+        "competencyId": "inference-api.concept",
+        "challengeIds": [
+          "inference-api.concept",
+          "inference-api.bug",
+          "inference-api.practice"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 2,
+        "competencyId": "inference-api.bug",
+        "challengeIds": [
+          "inference-api.bug"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 3,
+        "competencyId": "inference-api.tool",
+        "challengeIds": [
+          "inference-api.tool",
+          "inference-api.bug"
+        ]
+      },
+      {
+        "section": "doneCriteria",
+        "itemIndex": 0,
+        "competencyId": "inference-api.practice",
+        "challengeIds": [
+          "inference-api.practice"
+        ]
+      }
+    ],
+    "passPolicy": {
+      "requiredPillars": [
+        "essence",
+        "tooling",
+        "pitfall",
+        "practice"
+      ]
+    }
+  },
+  "labs": [
+    {
+      "kind": "decision",
+      "id": "serve.contract.0",
+      "title": "Thiết kế hợp đồng /predict",
+      "description": "Model ticket lấy hai số nguyên. Chọn behavior cho request hợp lệ, input sai và model chưa nạp. Gói chạy thật trên máy nằm trong labs/local/ops-basics.",
+      "stages": [
+        {
+          "id": "load",
+          "label": "Nạp model",
+          "options": [
+            {
+              "id": "a",
+              "label": "Load artifact đã xác thực trong lifespan",
+              "note": "Lifespan chạy từ lúc startup."
+            },
+            {
+              "id": "b",
+              "label": "Load hoặc train trong từng request",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "payload",
+          "label": "Schema input",
+          "options": [
+            {
+              "id": "a",
+              "label": "Dùng dict rồi ép mọi giá trị kiểu chuỗi",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "b",
+              "label": "Pydantic kiểm backlog ≥0 và priority 0..2",
+              "note": "Schema rõ giúp từ chối input ngoài hợp đồng."
+            }
+          ]
+        },
+        {
+          "id": "routes",
+          "label": "Đường cấp phát",
+          "options": [
+            {
+              "id": "a",
+              "label": "GET /health, POST /predict và docs OpenAPI",
+              "note": "Path operation mô tả rõ HTTP và schema."
+            },
+            {
+              "id": "b",
+              "label": "GET /predict chấp nhận mọi body và bỏ docs",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "error",
+          "label": "Input ngoài miền",
+          "options": [
+            {
+              "id": "a",
+              "label": "Trả traceback nội bộ cho client",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "b",
+              "label": "Trả lỗi validation 422 và response schema rõ",
+              "note": "Client cần lỗi đúng hợp đồng, server lưu detail cần thiết."
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "kind": "table",
+        "columns": [
+          "Backlog",
+          "Priority",
+          "Response mong đợi"
+        ],
+        "rows": [
+          [
+            8,
+            2,
+            200
+          ],
+          [
+            -1,
+            0,
+            422
+          ]
+        ]
+      },
+      "exportTitle": "Phiếu hợp đồng FastAPI"
+    },
+    {
+      "kind": "decision",
+      "id": "serve.contract.1",
+      "title": "Thiết kế hợp đồng /predict",
+      "description": "Model ticket lấy hai số nguyên. Chọn behavior cho request hợp lệ, input sai và model chưa nạp. Gói chạy thật trên máy nằm trong labs/local/ops-basics.",
+      "stages": [
+        {
+          "id": "load",
+          "label": "Nạp model",
+          "options": [
+            {
+              "id": "a",
+              "label": "Load artifact đã xác thực trong lifespan",
+              "note": "Lifespan chạy từ lúc startup."
+            },
+            {
+              "id": "b",
+              "label": "Load hoặc train trong từng request",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "payload",
+          "label": "Schema input",
+          "options": [
+            {
+              "id": "a",
+              "label": "Dùng dict rồi ép mọi giá trị kiểu chuỗi",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "b",
+              "label": "Pydantic kiểm backlog ≥0 và priority 0..2",
+              "note": "Schema rõ giúp từ chối input ngoài hợp đồng."
+            }
+          ]
+        },
+        {
+          "id": "routes",
+          "label": "Đường cấp phát",
+          "options": [
+            {
+              "id": "a",
+              "label": "GET /health, POST /predict và docs OpenAPI",
+              "note": "Path operation mô tả rõ HTTP và schema."
+            },
+            {
+              "id": "b",
+              "label": "GET /predict chấp nhận mọi body và bỏ docs",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "error",
+          "label": "Input ngoài miền",
+          "options": [
+            {
+              "id": "a",
+              "label": "Trả traceback nội bộ cho client",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "b",
+              "label": "Trả lỗi validation 422 và response schema rõ",
+              "note": "Client cần lỗi đúng hợp đồng, server lưu detail cần thiết."
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "kind": "table",
+        "columns": [
+          "Backlog",
+          "Priority",
+          "Response mong đợi"
+        ],
+        "rows": [
+          [
+            9,
+            1,
+            200
+          ],
+          [
+            0,
+            6,
+            422
+          ]
+        ]
+      },
+      "exportTitle": "Phiếu hợp đồng FastAPI"
+    }
+  ],
+  "guide": {
+    "intro": "Một endpoint dự đoán có hợp đồng input, kiểu output và trạng thái model rõ. Gói local chạy FastAPI thật với scikit-learn Pipeline.",
+    "next": "Lắp hợp đồng rồi thử /health, /predict và /docs trong gói local.",
+    "methods": [
+      {
+        "label": "Path operation và schema",
+        "description": "FastAPI() khởi tạo app. @app.get dùng đọc trạng thái. @app.post nhận JSON để dự đoán. BaseModel mô tả kiểu, miền và response."
+      },
+      {
+        "label": "Lifespan và lỗi",
+        "description": "Nạp artifact một lần mỗi process lúc startup. Request dùng lại model đó. Input schema sai trả validation. Lỗi nội bộ ghi phía server và dùng status đúng để client xử lý."
+      },
+      {
+        "label": "Run và kiểm hợp đồng",
+        "description": "uvicorn service:app chạy app. Với development có thể thêm --reload. /docs hiển thị OpenAPI. Test hợp lệ, ngoài miền và thiếu trường. Ghim dependencies để tái lập chạy."
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "inference-api.source1",
+      "publisher": "FastAPI",
+      "title": "Lifespan events",
+      "url": "https://fastapi.tiangolo.com/advanced/events/",
+      "purpose": "Đối chiếu cách khởi tạo model trong lifespan.",
+      "versionScope": "Tài liệu tham chiếu",
+      "retrievedOn": "2026-11-26",
+      "topicIds": [
+        36
+      ],
+      "licenseStatus": "reference_link_only_no_copied_assets",
+      "attribution": "FastAPI",
+      "notes": "Đọc sâu tùy chọn."
+    }
+  ],
+  "variantSets": [
+    {
+      "id": "inference-api.concept.variants",
+      "fixtureRef": "inference-api.concept.fixtures",
+      "variants": [
+        {
+          "id": "inference-api.concept.a",
+          "context": "Service có nhiều request dùng cùng model.",
+          "solution": "Nạp lúc startup. Validate request trước predict. Trả lỗi dễ xử lý.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "load",
+              "label": "Nạp artifact khi nào?",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Trong lifespan startup"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Trong mỗi request"
+                }
+              ],
+              "feedback": "Startup giữ model lại trong process."
+            },
+            {
+              "kind": "choice",
+              "id": "schema",
+              "label": "JSON sai kiểu hoặc thiếu trường",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Cho predict tiếp và mong kiểm sau"
+                },
+                {
+                  "id": "correct",
+                  "label": "Báo lỗi validation"
+                }
+              ],
+              "feedback": "Validation kiểm contract trước inference."
+            }
+          ]
+        },
+        {
+          "id": "inference-api.concept.b",
+          "context": "Client gửi dữ liệu thiếu priority.",
+          "solution": "Nạp lúc startup. Validate request trước predict. Trả lỗi dễ xử lý.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "load",
+              "label": "Nạp artifact khi nào?",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Trong mỗi request"
+                },
+                {
+                  "id": "correct",
+                  "label": "Trong lifespan startup"
+                }
+              ],
+              "feedback": "Startup giữ model lại trong process."
+            },
+            {
+              "kind": "choice",
+              "id": "schema",
+              "label": "JSON sai kiểu hoặc thiếu trường",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Báo lỗi validation"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Cho predict tiếp và mong kiểm sau"
+                }
+              ],
+              "feedback": "Validation kiểm contract trước inference."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "inference-api.tool.variants",
+      "fixtureRef": "inference-api.tool.fixtures",
+      "variants": [
+        {
+          "id": "inference-api.tool.a",
+          "context": "Tạo endpoint theo dõi sức khỏe.",
+          "solution": "FastAPI và decorators mô tả route, BaseModel mô tả schema, uvicorn phục vụ.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "route",
+              "label": "Health path operation",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "@app.get(\"/health\")"
+                },
+                {
+                  "id": "wrong",
+                  "label": "@app.delete(\"/health\")"
+                }
+              ],
+              "feedback": "Health dùng để đọc trạng thái."
+            },
+            {
+              "kind": "choice",
+              "id": "cli",
+              "label": "Chạy app trong service.py",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "uvicorn service/app.py"
+                },
+                {
+                  "id": "correct",
+                  "label": "uvicorn service:app"
+                }
+              ],
+              "feedback": "Uvicorn nhận module:object."
+            },
+            {
+              "kind": "choice",
+              "id": "docs",
+              "label": "Đọc từng payload chuẩn",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "OpenAPI hoặc /docs"
+                },
+                {
+                  "id": "wrong",
+                  "label": "stdout duy nhất"
+                }
+              ],
+              "feedback": "Docs mô tả request/response schema."
+            }
+          ]
+        },
+        {
+          "id": "inference-api.tool.b",
+          "context": "Khởi động từ module service.py.",
+          "solution": "FastAPI và decorators mô tả route, BaseModel mô tả schema, uvicorn phục vụ.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "route",
+              "label": "Health path operation",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "@app.delete(\"/health\")"
+                },
+                {
+                  "id": "correct",
+                  "label": "@app.get(\"/health\")"
+                }
+              ],
+              "feedback": "Health dùng để đọc trạng thái."
+            },
+            {
+              "kind": "choice",
+              "id": "cli",
+              "label": "Chạy app trong service.py",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "uvicorn service:app"
+                },
+                {
+                  "id": "wrong",
+                  "label": "uvicorn service/app.py"
+                }
+              ],
+              "feedback": "Uvicorn nhận module:object."
+            },
+            {
+              "kind": "choice",
+              "id": "docs",
+              "label": "Đọc từng payload chuẩn",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "stdout duy nhất"
+                },
+                {
+                  "id": "correct",
+                  "label": "OpenAPI hoặc /docs"
+                }
+              ],
+              "feedback": "Docs mô tả request/response schema."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "inference-api.bug.variants",
+      "fixtureRef": "inference-api.bug.fixtures",
+      "variants": [
+        {
+          "id": "inference-api.bug.a",
+          "context": "Dự đoán chậm vì mỗi request load lại.",
+          "solution": "Giữ model tại lifespan, log nội bộ và giữ response schema cố định.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "startup",
+              "label": "Sửa load trên hot path",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Nạp lúc startup"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Thêm timeout rồi vẫn load mọi request"
+                }
+              ],
+              "feedback": "Nạp một lần tránh chi phí lặp."
+            },
+            {
+              "kind": "choice",
+              "id": "errors",
+              "label": "Giao diện lỗi cho client",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Gửi raw traceback"
+                },
+                {
+                  "id": "correct",
+                  "label": "Mã lỗi gọn và log có context ở server"
+                }
+              ],
+              "feedback": "Stack có thông tin nội bộ không cần cho request."
+            }
+          ]
+        },
+        {
+          "id": "inference-api.bug.b",
+          "context": "Client nhận cả stack trace trong 500.",
+          "solution": "Giữ model tại lifespan, log nội bộ và giữ response schema cố định.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "startup",
+              "label": "Sửa load trên hot path",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Thêm timeout rồi vẫn load mọi request"
+                },
+                {
+                  "id": "correct",
+                  "label": "Nạp lúc startup"
+                }
+              ],
+              "feedback": "Nạp một lần tránh chi phí lặp."
+            },
+            {
+              "kind": "choice",
+              "id": "errors",
+              "label": "Giao diện lỗi cho client",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Mã lỗi gọn và log có context ở server"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Gửi raw traceback"
+                }
+              ],
+              "feedback": "Stack có thông tin nội bộ không cần cho request."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "inference-api.practice.variants",
+      "fixtureRef": "inference-api.practice.fixtures",
+      "variants": [
+        {
+          "id": "inference-api.practice.a",
+          "context": "Thiết kế service ticket chat.",
+          "solution": "Gói local có lệnh train artifact, chạy app và test request hợp lệ/sai.",
+          "fields": [],
+          "exercise": {
+            "kind": "decision",
+            "lab": {
+              "kind": "decision",
+              "id": "serve.contract.0",
+              "title": "Thiết kế hợp đồng /predict",
+              "description": "Model ticket lấy hai số nguyên. Chọn behavior cho request hợp lệ, input sai và model chưa nạp. Gói chạy thật trên máy nằm trong labs/local/ops-basics.",
+              "stages": [
+                {
+                  "id": "load",
+                  "label": "Nạp model",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "Load artifact đã xác thực trong lifespan",
+                      "note": "Lifespan chạy từ lúc startup."
+                    },
+                    {
+                      "id": "b",
+                      "label": "Load hoặc train trong từng request",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    }
+                  ]
+                },
+                {
+                  "id": "payload",
+                  "label": "Schema input",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "Dùng dict rồi ép mọi giá trị kiểu chuỗi",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    },
+                    {
+                      "id": "b",
+                      "label": "Pydantic kiểm backlog ≥0 và priority 0..2",
+                      "note": "Schema rõ giúp từ chối input ngoài hợp đồng."
+                    }
+                  ]
+                },
+                {
+                  "id": "routes",
+                  "label": "Đường cấp phát",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "GET /health, POST /predict và docs OpenAPI",
+                      "note": "Path operation mô tả rõ HTTP và schema."
+                    },
+                    {
+                      "id": "b",
+                      "label": "GET /predict chấp nhận mọi body và bỏ docs",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    }
+                  ]
+                },
+                {
+                  "id": "error",
+                  "label": "Input ngoài miền",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "Trả traceback nội bộ cho client",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    },
+                    {
+                      "id": "b",
+                      "label": "Trả lỗi validation 422 và response schema rõ",
+                      "note": "Client cần lỗi đúng hợp đồng, server lưu detail cần thiết."
+                    }
+                  ]
+                }
+              ],
+              "analysis": {
+                "kind": "table",
+                "columns": [
+                  "Backlog",
+                  "Priority",
+                  "Response mong đợi"
+                ],
+                "rows": [
+                  [
+                    8,
+                    2,
+                    200
+                  ],
+                  [
+                    -1,
+                    0,
+                    422
+                  ]
+                ]
+              },
+              "exportTitle": "Phiếu hợp đồng FastAPI"
+            },
+            "accepted": {
+              "load": [
+                "a"
+              ],
+              "payload": [
+                "b"
+              ],
+              "routes": [
+                "a"
+              ],
+              "error": [
+                "b"
+              ]
+            },
+            "solution": {
+              "kind": "decision",
+              "choices": {
+                "load": "a",
+                "payload": "b",
+                "routes": "a",
+                "error": "b"
+              }
+            },
+            "feedback": "So sánh từng lựa chọn với câu hỏi, bảng số liệu và điều kiện của tình huống."
+          }
+        },
+        {
+          "id": "inference-api.practice.b",
+          "context": "Thiết kế service ticket email.",
+          "solution": "Gói local có lệnh train artifact, chạy app và test request hợp lệ/sai.",
+          "fields": [],
+          "exercise": {
+            "kind": "decision",
+            "lab": {
+              "kind": "decision",
+              "id": "serve.contract.1",
+              "title": "Thiết kế hợp đồng /predict",
+              "description": "Model ticket lấy hai số nguyên. Chọn behavior cho request hợp lệ, input sai và model chưa nạp. Gói chạy thật trên máy nằm trong labs/local/ops-basics.",
+              "stages": [
+                {
+                  "id": "load",
+                  "label": "Nạp model",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "Load artifact đã xác thực trong lifespan",
+                      "note": "Lifespan chạy từ lúc startup."
+                    },
+                    {
+                      "id": "b",
+                      "label": "Load hoặc train trong từng request",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    }
+                  ]
+                },
+                {
+                  "id": "payload",
+                  "label": "Schema input",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "Dùng dict rồi ép mọi giá trị kiểu chuỗi",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    },
+                    {
+                      "id": "b",
+                      "label": "Pydantic kiểm backlog ≥0 và priority 0..2",
+                      "note": "Schema rõ giúp từ chối input ngoài hợp đồng."
+                    }
+                  ]
+                },
+                {
+                  "id": "routes",
+                  "label": "Đường cấp phát",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "GET /health, POST /predict và docs OpenAPI",
+                      "note": "Path operation mô tả rõ HTTP và schema."
+                    },
+                    {
+                      "id": "b",
+                      "label": "GET /predict chấp nhận mọi body và bỏ docs",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    }
+                  ]
+                },
+                {
+                  "id": "error",
+                  "label": "Input ngoài miền",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "Trả traceback nội bộ cho client",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    },
+                    {
+                      "id": "b",
+                      "label": "Trả lỗi validation 422 và response schema rõ",
+                      "note": "Client cần lỗi đúng hợp đồng, server lưu detail cần thiết."
+                    }
+                  ]
+                }
+              ],
+              "analysis": {
+                "kind": "table",
+                "columns": [
+                  "Backlog",
+                  "Priority",
+                  "Response mong đợi"
+                ],
+                "rows": [
+                  [
+                    9,
+                    1,
+                    200
+                  ],
+                  [
+                    0,
+                    6,
+                    422
+                  ]
+                ]
+              },
+              "exportTitle": "Phiếu hợp đồng FastAPI"
+            },
+            "accepted": {
+              "load": [
+                "a"
+              ],
+              "payload": [
+                "b"
+              ],
+              "routes": [
+                "a"
+              ],
+              "error": [
+                "b"
+              ]
+            },
+            "solution": {
+              "kind": "decision",
+              "choices": {
+                "load": "a",
+                "payload": "b",
+                "routes": "a",
+                "error": "b"
+              }
+            },
+            "feedback": "So sánh từng lựa chọn với câu hỏi, bảng số liệu và điều kiện của tình huống."
+          }
+        }
+      ]
+    }
+  ],
+  "integrity": {
+    "sha256": "04545ebb02cc8886294b77cf0775f5233934f68893052ee05991059dcbcf1707",
+    "sizeBytes": 13401
+  }
+}

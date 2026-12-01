@@ -1,0 +1,1154 @@
+{
+  "lesson": {
+    "schemaVersion": 1,
+    "id": "topic.21",
+    "topicId": 21,
+    "scope": "topic",
+    "status": "review",
+    "revision": 1,
+    "title": "Pipeline và ColumnTransformer",
+    "objectives": [
+      {
+        "id": "column.flow",
+        "text": "Phân biệt transformer, estimator và thứ tự preprocess/model."
+      },
+      {
+        "id": "column.api",
+        "text": "Ghép Pipeline, ColumnTransformer, imputer, scaler, names và deep params."
+      },
+      {
+        "id": "column.pitfall",
+        "text": "Nhận diện rủi ro CV, artifacts và dùng dense cho category nhiều."
+      },
+      {
+        "id": "column.fit",
+        "text": "Xây hai nhánh và chấm tên feature cùng label đầu ra."
+      },
+      {
+        "id": "column.tune",
+        "text": "Chọn hyperparameter giữ preprocessing trong train từng fold."
+      }
+    ],
+    "sourceRefs": [
+      {
+        "section": "objective",
+        "itemIndex": 0
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 0
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 1
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 2
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 3
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 4
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 5
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 6
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 0
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 1
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 2
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 3
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 4
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 5
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 0
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 1
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 0
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 1
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 2
+      },
+      {
+        "section": "doneCriteria",
+        "itemIndex": 0
+      }
+    ],
+    "sources": [
+      "column.source1"
+    ],
+    "game": {
+      "type": "CODE_REFACTOR_LAB",
+      "language": "python",
+      "mode": "runtime",
+      "starterRef": "column.demo",
+      "allowedCommandIds": [
+        "run",
+        "submit"
+      ]
+    },
+    "challenges": [
+      {
+        "id": "column.flow",
+        "pillar": "essence",
+        "required": true,
+        "prompt": "Theo dấu raw input từ fit tới dự đoán",
+        "variantSetId": "column.flow.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "column.flow.fixtures"
+        },
+        "hints": [
+          "Fit học tham số.",
+          "Transform dùng tham số đã học.",
+          "Model nhận cột sau biến đổi."
+        ]
+      },
+      {
+        "id": "column.api",
+        "pillar": "tooling",
+        "required": true,
+        "prompt": "Đóng gói preprocessing và chọn tham số lồng",
+        "variantSetId": "column.api.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "column.api.fixtures"
+        },
+        "hints": [
+          "Pipeline lắp theo bước.",
+          "ColumnTransformer lắp theo cột.",
+          "Tên bước đứng trước __."
+        ]
+      },
+      {
+        "id": "column.pitfall",
+        "pillar": "pitfall",
+        "required": true,
+        "prompt": "Chặn preprocess trước CV và lỗi lưu model",
+        "variantSetId": "column.pitfall.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "column.pitfall.fixtures"
+        },
+        "hints": [
+          "Fit trong từng train fold.",
+          "Ghi preprocessing cùng model.",
+          "Đo kích thước ma trận."
+        ]
+      },
+      {
+        "id": "column.fit",
+        "pillar": "practice",
+        "required": true,
+        "prompt": "Fit ColumnTransformer và dự đoán raw input",
+        "variantSetId": "column.fit.variants",
+        "validator": {
+          "id": "runtime.code",
+          "version": 1,
+          "fixtureRef": "column.fit.fixtures"
+        },
+        "hints": [
+          "Xem cột raw.",
+          "Xử lý None đúng cho nhánh chữ.",
+          "Dùng handle_unknown rồi predict trực tiếp."
+        ]
+      },
+      {
+        "id": "column.tune",
+        "pillar": "practice",
+        "required": true,
+        "prompt": "Tune model__C trên chính Pipeline",
+        "variantSetId": "column.tune.variants",
+        "validator": {
+          "id": "runtime.code",
+          "version": 1,
+          "fixtureRef": "column.tune.fixtures"
+        },
+        "hints": [
+          "Dùng step__parameter.",
+          "Giữ held ngoài search.",
+          "Báo best C và nhãn dự báo."
+        ]
+      }
+    ],
+    "coverage": [
+      {
+        "section": "objective",
+        "itemIndex": 0,
+        "competencyId": "column.fit",
+        "challengeIds": [
+          "column.fit",
+          "column.tune",
+          "column.pitfall"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 0,
+        "competencyId": "column.flow",
+        "challengeIds": [
+          "column.flow"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 1,
+        "competencyId": "column.flow",
+        "challengeIds": [
+          "column.flow",
+          "column.fit"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 2,
+        "competencyId": "column.flow",
+        "challengeIds": [
+          "column.flow",
+          "column.fit"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 3,
+        "competencyId": "column.flow",
+        "challengeIds": [
+          "column.flow",
+          "column.fit"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 4,
+        "competencyId": "column.flow",
+        "challengeIds": [
+          "column.flow",
+          "column.api",
+          "column.fit"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 5,
+        "competencyId": "column.api",
+        "challengeIds": [
+          "column.api",
+          "column.tune"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 6,
+        "competencyId": "column.pitfall",
+        "challengeIds": [
+          "column.pitfall"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 0,
+        "competencyId": "column.api",
+        "challengeIds": [
+          "column.api",
+          "column.fit"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 1,
+        "competencyId": "column.api",
+        "challengeIds": [
+          "column.api",
+          "column.fit"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 2,
+        "competencyId": "column.flow",
+        "challengeIds": [
+          "column.flow",
+          "column.fit"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 3,
+        "competencyId": "column.fit",
+        "challengeIds": [
+          "column.fit"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 4,
+        "competencyId": "column.flow",
+        "challengeIds": [
+          "column.flow",
+          "column.fit"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 5,
+        "competencyId": "column.api",
+        "challengeIds": [
+          "column.api",
+          "column.fit"
+        ]
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 0,
+        "competencyId": "column.fit",
+        "challengeIds": [
+          "column.fit"
+        ]
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 1,
+        "competencyId": "column.tune",
+        "challengeIds": [
+          "column.tune"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 0,
+        "competencyId": "column.pitfall",
+        "challengeIds": [
+          "column.pitfall",
+          "column.tune"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 1,
+        "competencyId": "column.pitfall",
+        "challengeIds": [
+          "column.pitfall"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 2,
+        "competencyId": "column.pitfall",
+        "challengeIds": [
+          "column.pitfall"
+        ]
+      },
+      {
+        "section": "doneCriteria",
+        "itemIndex": 0,
+        "competencyId": "column.fit",
+        "challengeIds": [
+          "column.fit",
+          "column.tune",
+          "column.pitfall"
+        ]
+      }
+    ],
+    "passPolicy": {
+      "requiredPillars": [
+        "essence",
+        "tooling",
+        "pitfall",
+        "practice"
+      ]
+    }
+  },
+  "labs": [
+    {
+      "kind": "code",
+      "id": "column.demo",
+      "title": "Lắp số và danh mục vào một Pipeline",
+      "description": "data.json gồm train, labels, held. Cột 0/1 dùng SimpleImputer median rồi StandardScaler. Cột 2 dùng SimpleImputer(missing_values=None, most_frequent) rồi OneHotEncoder ignore. Đặt nhánh num và cat, bước prep và model. Fit LogisticRegression(max_iter=500). result gồm names từ get_feature_names_out và labels dự đoán trực tiếp trên held thô.",
+      "language": "python",
+      "packages": "sklearn",
+      "starter": "import json\nimport numpy as np\nfrom sklearn.compose import ColumnTransformer\nfrom sklearn.impute import SimpleImputer\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.pipeline import Pipeline\nfrom sklearn.preprocessing import OneHotEncoder, StandardScaler\ndata = json.load(open(\"data.json\", encoding=\"utf8\"))\ndata[\"train\"] = np.array(data[\"train\"], dtype=object)\ndata[\"held\"] = np.array(data[\"held\"], dtype=object)\nnumeric = Pipeline([(\"impute\", SimpleImputer(strategy=\"median\")), (\"scale\", StandardScaler())])\ncategory = Pipeline([(\"impute\", SimpleImputer(missing_values=None, strategy=\"most_frequent\")),\n                     (\"onehot\", OneHotEncoder(handle_unknown=\"ignore\"))])\npreprocess = ColumnTransformer([(\"num\", numeric, [0, 1]), (\"cat\", category, [2])])\nmodel = Pipeline([(\"prep\", preprocess), (\"model\", LogisticRegression(max_iter=500))])\nmodel.fit(data[\"train\"], data[\"labels\"])\nresult = {\"names\": model.named_steps[\"prep\"].get_feature_names_out().tolist(),\n          \"labels\": model.predict(data[\"held\"]).tolist()}\n",
+      "fixtures": [
+        {
+          "id": "case.0",
+          "files": [
+            {
+              "name": "data.json",
+              "text": "{\"train\":[[4,null,null],[7,5,\"Ứng dụng\"],[null,6,\"Cửa hàng\"],[13,7,\"Web\"],[16,null,null],[0,9,\"Ứng dụng\"],[3,0,\"Cửa hàng\"],[6,1,\"Web\"],[null,null,null],[12,3,\"Ứng dụng\"],[15,4,\"Cửa hàng\"],[18,5,\"Web\"],[2,null,null],[5,7,\"Ứng dụng\"],[null,8,\"Cửa hàng\"],[11,9,\"Web\"],[14,null,null],[17,1,\"Ứng dụng\"],[1,2,\"Cửa hàng\"],[4,3,\"Web\"]],\"labels\":[0,1,0,1,1,1,0,0,0,1,1,1,0,1,0,1,1,1,0,0],\"held\":[[null,2,\"Kiosk\"],[16,3,\"Web\"],[7,null,null],[0,1,\"Cửa hàng\"]]}"
+            }
+          ],
+          "tables": []
+        },
+        {
+          "id": "case.1",
+          "files": [
+            {
+              "name": "data.json",
+              "text": "{\"train\":[[5,null,\"Ứng dụng\"],[null,6,\"Cửa hàng\"],[11,7,\"Web\"],[14,8,null],[17,null,\"Ứng dụng\"],[1,0,\"Cửa hàng\"],[4,1,\"Web\"],[null,2,null],[10,null,\"Ứng dụng\"],[13,4,\"Cửa hàng\"],[16,5,\"Web\"],[0,6,null],[3,null,\"Ứng dụng\"],[null,8,\"Cửa hàng\"],[9,9,\"Web\"],[12,0,null],[15,null,\"Ứng dụng\"],[18,2,\"Cửa hàng\"],[2,3,\"Web\"],[null,4,null]],\"labels\":[0,0,1,1,1,0,0,0,1,1,1,0,0,0,1,0,1,1,0,0],\"held\":[[null,2,\"Kiosk\"],[16,3,\"Web\"],[7,null,null],[0,1,\"Cửa hàng\"]]}"
+            }
+          ],
+          "tables": []
+        }
+      ],
+      "contract": {
+        "output": "result",
+        "functions": [],
+        "vectorized": false
+      }
+    }
+  ],
+  "guide": {
+    "intro": "Nhận dữ liệu raw có cả số và category. Fit các bộ biến đổi cùng estimator rồi dự đoán trực tiếp trên dữ liệu mới.",
+    "next": "Chạy ví dụ có category chưa thấy và xem tên các cột sau biến đổi.",
+    "methods": [
+      {
+        "label": "Nhánh số",
+        "description": "Imputer median rồi scaler. Cả hai học từ dữ liệu train."
+      },
+      {
+        "label": "Nhánh danh mục",
+        "description": "Điền mode rồi OHE với handle_unknown phù hợp. remainder là quyết định đưa cột khác đi đâu."
+      },
+      {
+        "label": "Giữ cả pipeline",
+        "description": "Tune model__C bên trong quy trình. Lưu chung encoder, scaler và model. Sparse có lợi khi danh mục sinh nhiều cột."
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "column.source1",
+      "publisher": "scikit-learn",
+      "title": "Scikit-learn user guide",
+      "url": "https://scikit-learn.org/stable/user_guide.html",
+      "purpose": "Đối chiếu ngữ nghĩa estimator, split, pipeline và phép đo.",
+      "versionScope": "Tài liệu tham chiếu",
+      "retrievedOn": "2026-11-26",
+      "topicIds": [
+        21
+      ],
+      "licenseStatus": "reference_link_only_no_copied_assets",
+      "attribution": "scikit-learn",
+      "notes": "Đọc sâu tùy chọn."
+    }
+  ],
+  "variantSets": [
+    {
+      "id": "column.flow.variants",
+      "fixtureRef": "column.flow.fixtures",
+      "variants": [
+        {
+          "id": "column.flow.a",
+          "context": "Một khách có giá trị số thiếu.",
+          "solution": "ColumnTransformer áp dụng nhánh theo cột. Pipeline học theo thứ tự và dự đoán raw input bằng cùng quy trình.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "fit",
+              "label": "Training",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Fit imputer/scaler/encoder và model trong pipeline"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Fit riêng từng input giữ lại"
+                }
+              ],
+              "feedback": "Tham số phải dùng train."
+            },
+            {
+              "kind": "choice",
+              "id": "unknown",
+              "label": "Danh mục mới khi predict",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Fit lại encoder trên một dòng"
+                },
+                {
+                  "id": "correct",
+                  "label": "Dùng encoder đã fit với chính sách unknown"
+                }
+              ],
+              "feedback": "Feature names và cột phải giữ nhất quán."
+            },
+            {
+              "kind": "choice",
+              "id": "unused",
+              "label": "Cột không thuộc nhánh",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Khai báo remainder phù hợp"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Tự động coi mọi cột là input"
+                }
+              ],
+              "feedback": "Chọn drop hoặc passthrough có chủ đích."
+            }
+          ]
+        },
+        {
+          "id": "column.flow.b",
+          "context": "Một khách ở kênh chưa gặp.",
+          "solution": "ColumnTransformer áp dụng nhánh theo cột. Pipeline học theo thứ tự và dự đoán raw input bằng cùng quy trình.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "fit",
+              "label": "Training",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Fit riêng từng input giữ lại"
+                },
+                {
+                  "id": "correct",
+                  "label": "Fit imputer/scaler/encoder và model trong pipeline"
+                }
+              ],
+              "feedback": "Tham số phải dùng train."
+            },
+            {
+              "kind": "choice",
+              "id": "unknown",
+              "label": "Danh mục mới khi predict",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Dùng encoder đã fit với chính sách unknown"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Fit lại encoder trên một dòng"
+                }
+              ],
+              "feedback": "Feature names và cột phải giữ nhất quán."
+            },
+            {
+              "kind": "choice",
+              "id": "unused",
+              "label": "Cột không thuộc nhánh",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Tự động coi mọi cột là input"
+                },
+                {
+                  "id": "correct",
+                  "label": "Khai báo remainder phù hợp"
+                }
+              ],
+              "feedback": "Chọn drop hoặc passthrough có chủ đích."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "column.api.variants",
+      "fixtureRef": "column.api.fixtures",
+      "variants": [
+        {
+          "id": "column.api.a",
+          "context": "Tạo API cho dữ liệu pha số và chữ.",
+          "solution": "Dùng ColumnTransformer rồi Pipeline. Dùng model__C và lấy tên feature được xuất.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "columns",
+              "label": "Áp dụng khác nhau trên hai nhóm cột",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "ColumnTransformer([...])"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Pipeline tuần tự chạy cùng hàm trên mọi cột"
+                }
+              ],
+              "feedback": "Nhánh theo nhóm cột."
+            },
+            {
+              "kind": "choice",
+              "id": "param",
+              "label": "Tune C của bước model",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "column__predict"
+                },
+                {
+                  "id": "correct",
+                  "label": "model__C"
+                }
+              ],
+              "feedback": "Hai dấu gạch dưới định vị tham số step."
+            },
+            {
+              "kind": "choice",
+              "id": "names",
+              "label": "Tên sau biến đổi",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "get_feature_names_out() khi hỗ trợ"
+                },
+                {
+                  "id": "wrong",
+                  "label": "predict_proba()"
+                }
+              ],
+              "feedback": "Dự đoán không trả tên cột."
+            }
+          ]
+        },
+        {
+          "id": "column.api.b",
+          "context": "Thêm search cho LogisticRegression.",
+          "solution": "Dùng ColumnTransformer rồi Pipeline. Dùng model__C và lấy tên feature được xuất.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "columns",
+              "label": "Áp dụng khác nhau trên hai nhóm cột",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Pipeline tuần tự chạy cùng hàm trên mọi cột"
+                },
+                {
+                  "id": "correct",
+                  "label": "ColumnTransformer([...])"
+                }
+              ],
+              "feedback": "Nhánh theo nhóm cột."
+            },
+            {
+              "kind": "choice",
+              "id": "param",
+              "label": "Tune C của bước model",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "model__C"
+                },
+                {
+                  "id": "wrong",
+                  "label": "column__predict"
+                }
+              ],
+              "feedback": "Hai dấu gạch dưới định vị tham số step."
+            },
+            {
+              "kind": "choice",
+              "id": "names",
+              "label": "Tên sau biến đổi",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "predict_proba()"
+                },
+                {
+                  "id": "correct",
+                  "label": "get_feature_names_out() khi hỗ trợ"
+                }
+              ],
+              "feedback": "Dự đoán không trả tên cột."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "column.pitfall.variants",
+      "fixtureRef": "column.pitfall.fixtures",
+      "variants": [
+        {
+          "id": "column.pitfall.a",
+          "context": "Encoder học trước CV.",
+          "solution": "Tune cả pipeline và lưu nguyên pipeline. Chọn sparse/dense theo bộ nhớ và estimator.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "cv",
+              "label": "Preprocess để CV",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Fit bên trong Pipeline của từng fold"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Fit toàn tập trước rồi CV model"
+                }
+              ],
+              "feedback": "Thông số dựa trên held làm kết quả lạc quan."
+            },
+            {
+              "kind": "choice",
+              "id": "persist",
+              "label": "Artifact triển khai",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Lưu mỗi weights cuối"
+                },
+                {
+                  "id": "correct",
+                  "label": "Lưu pipeline preprocessing và model cùng nhau"
+                }
+              ],
+              "feedback": "Raw input cần biến đổi đúng phiên bản."
+            },
+            {
+              "kind": "choice",
+              "id": "memory",
+              "label": "OHE hàng nghìn mức",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Đo sparsity và estimator trước khi chọn dense"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Luôn chuyển dense"
+                }
+              ],
+              "feedback": "Dense có thể tốn đáng kể bộ nhớ."
+            }
+          ]
+        },
+        {
+          "id": "column.pitfall.b",
+          "context": "Deploy chỉ lưu model cuối.",
+          "solution": "Tune cả pipeline và lưu nguyên pipeline. Chọn sparse/dense theo bộ nhớ và estimator.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "cv",
+              "label": "Preprocess để CV",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Fit toàn tập trước rồi CV model"
+                },
+                {
+                  "id": "correct",
+                  "label": "Fit bên trong Pipeline của từng fold"
+                }
+              ],
+              "feedback": "Thông số dựa trên held làm kết quả lạc quan."
+            },
+            {
+              "kind": "choice",
+              "id": "persist",
+              "label": "Artifact triển khai",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Lưu pipeline preprocessing và model cùng nhau"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Lưu mỗi weights cuối"
+                }
+              ],
+              "feedback": "Raw input cần biến đổi đúng phiên bản."
+            },
+            {
+              "kind": "choice",
+              "id": "memory",
+              "label": "OHE hàng nghìn mức",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Luôn chuyển dense"
+                },
+                {
+                  "id": "correct",
+                  "label": "Đo sparsity và estimator trước khi chọn dense"
+                }
+              ],
+              "feedback": "Dense có thể tốn đáng kể bộ nhớ."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "column.fit.variants",
+      "fixtureRef": "column.fit.fixtures",
+      "variants": [
+        {
+          "id": "column.fit.a",
+          "context": "Tạo pipeline trên dữ liệu mới.",
+          "solution": "Học hai nhánh cùng model. Kiểm tên feature và dự đoán với category chưa thấy.",
+          "fields": [],
+          "exercise": {
+            "kind": "code",
+            "lab": {
+              "kind": "code",
+              "id": "column.fit.0",
+              "title": "Lắp số và danh mục vào một Pipeline",
+              "description": "data.json gồm train, labels, held. Cột 0/1 dùng SimpleImputer median rồi StandardScaler. Cột 2 dùng SimpleImputer(missing_values=None, most_frequent) rồi OneHotEncoder ignore. Đặt nhánh num và cat, bước prep và model. Fit LogisticRegression(max_iter=500). result gồm names từ get_feature_names_out và labels dự đoán trực tiếp trên held thô.",
+              "language": "python",
+              "packages": "sklearn",
+              "starter": "import json\nfrom sklearn.pipeline import Pipeline\n",
+              "fixtures": [
+                {
+                  "id": "case.0",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"train\":[[null,null,null],[3,1,\"Ứng dụng\"],[6,2,\"Cửa hàng\"],[9,3,\"Web\"],[12,null,null],[15,5,\"Ứng dụng\"],[null,6,\"Cửa hàng\"],[2,7,\"Web\"],[5,null,null],[8,9,\"Ứng dụng\"],[11,0,\"Cửa hàng\"],[14,1,\"Web\"],[null,null,null],[1,3,\"Ứng dụng\"],[4,4,\"Cửa hàng\"],[7,5,\"Web\"],[10,null,null],[13,7,\"Ứng dụng\"],[null,8,\"Cửa hàng\"],[0,9,\"Web\"]],\"labels\":[0,0,0,0,1,1,0,0,0,1,0,1,0,0,0,0,1,1,0,0],\"held\":[[null,2,\"Kiosk\"],[16,3,\"Web\"],[7,null,null],[0,1,\"Cửa hàng\"]]}"
+                    }
+                  ],
+                  "tables": []
+                },
+                {
+                  "id": "case.1",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"train\":[[1,null,\"Ứng dụng\"],[4,2,\"Cửa hàng\"],[7,3,\"Web\"],[10,4,null],[13,null,\"Ứng dụng\"],[null,6,\"Cửa hàng\"],[0,7,\"Web\"],[3,8,null],[6,null,\"Ứng dụng\"],[9,0,\"Cửa hàng\"],[12,1,\"Web\"],[null,2,null],[18,null,\"Ứng dụng\"],[2,4,\"Cửa hàng\"],[5,5,\"Web\"],[8,6,null],[11,null,\"Ứng dụng\"],[null,8,\"Cửa hàng\"],[17,9,\"Web\"],[1,0,null]],\"labels\":[0,0,0,1,1,0,0,0,1,0,1,0,1,0,0,1,1,0,1,0],\"held\":[[null,2,\"Kiosk\"],[16,3,\"Web\"],[7,null,null],[0,1,\"Cửa hàng\"]]}"
+                    }
+                  ],
+                  "tables": []
+                }
+              ],
+              "contract": {
+                "output": "result",
+                "functions": [],
+                "vectorized": false
+              }
+            },
+            "expected": [
+              {
+                "names": [
+                  "num__x0",
+                  "num__x1",
+                  "cat__x2_Cửa hàng",
+                  "cat__x2_Web",
+                  "cat__x2_Ứng dụng"
+                ],
+                "labels": [
+                  0,
+                  1,
+                  0,
+                  0
+                ]
+              },
+              {
+                "names": [
+                  "num__x0",
+                  "num__x1",
+                  "cat__x2_Cửa hàng",
+                  "cat__x2_Web",
+                  "cat__x2_Ứng dụng"
+                ],
+                "labels": [
+                  0,
+                  1,
+                  0,
+                  0
+                ]
+              }
+            ],
+            "solution": "import json\nimport numpy as np\nfrom sklearn.compose import ColumnTransformer\nfrom sklearn.impute import SimpleImputer\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.pipeline import Pipeline\nfrom sklearn.preprocessing import OneHotEncoder, StandardScaler\ndata = json.load(open(\"data.json\", encoding=\"utf8\"))\ndata[\"train\"] = np.array(data[\"train\"], dtype=object)\ndata[\"held\"] = np.array(data[\"held\"], dtype=object)\nnumeric = Pipeline([(\"impute\", SimpleImputer(strategy=\"median\")), (\"scale\", StandardScaler())])\ncategory = Pipeline([(\"impute\", SimpleImputer(missing_values=None, strategy=\"most_frequent\")),\n                     (\"onehot\", OneHotEncoder(handle_unknown=\"ignore\"))])\npreprocess = ColumnTransformer([(\"num\", numeric, [0, 1]), (\"cat\", category, [2])])\nmodel = Pipeline([(\"prep\", preprocess), (\"model\", LogisticRegression(max_iter=500))])\nmodel.fit(data[\"train\"], data[\"labels\"])\nresult = {\"names\": model.named_steps[\"prep\"].get_feature_names_out().tolist(),\n          \"labels\": model.predict(data[\"held\"]).tolist()}\n",
+            "tolerance": 1e-8,
+            "feedback": "Đối chiếu đầu ra trên các bộ dữ liệu. Kiểm tên biến hoặc tệp, đơn vị và trường hợp biên."
+          }
+        },
+        {
+          "id": "column.fit.b",
+          "context": "Tạo pipeline trên dữ liệu mới.",
+          "solution": "Học hai nhánh cùng model. Kiểm tên feature và dự đoán với category chưa thấy.",
+          "fields": [],
+          "exercise": {
+            "kind": "code",
+            "lab": {
+              "kind": "code",
+              "id": "column.fit.1",
+              "title": "Lắp số và danh mục vào một Pipeline",
+              "description": "data.json gồm train, labels, held. Cột 0/1 dùng SimpleImputer median rồi StandardScaler. Cột 2 dùng SimpleImputer(missing_values=None, most_frequent) rồi OneHotEncoder ignore. Đặt nhánh num và cat, bước prep và model. Fit LogisticRegression(max_iter=500). result gồm names từ get_feature_names_out và labels dự đoán trực tiếp trên held thô.",
+              "language": "python",
+              "packages": "sklearn",
+              "starter": "import json\nfrom sklearn.pipeline import Pipeline\n",
+              "fixtures": [
+                {
+                  "id": "case.0",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"train\":[[2,null,\"Cửa hàng\"],[5,3,\"Web\"],[8,4,null],[11,5,\"Ứng dụng\"],[null,null,\"Cửa hàng\"],[17,7,\"Web\"],[1,8,null],[4,9,\"Ứng dụng\"],[7,null,\"Cửa hàng\"],[10,1,\"Web\"],[null,2,null],[16,3,\"Ứng dụng\"],[0,null,\"Cửa hàng\"],[3,5,\"Web\"],[6,6,null],[9,7,\"Ứng dụng\"],[null,null,\"Cửa hàng\"],[15,9,\"Web\"],[18,0,null],[2,1,\"Ứng dụng\"]],\"labels\":[0,0,0,1,0,1,0,1,0,0,0,1,0,0,0,1,0,1,1,0],\"held\":[[null,2,\"Kiosk\"],[16,3,\"Web\"],[7,null,null],[0,1,\"Cửa hàng\"]]}"
+                    }
+                  ],
+                  "tables": []
+                },
+                {
+                  "id": "case.1",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"train\":[[3,null,\"Web\"],[6,4,null],[9,5,\"Ứng dụng\"],[null,6,\"Cửa hàng\"],[15,null,\"Web\"],[18,8,null],[2,9,\"Ứng dụng\"],[5,0,\"Cửa hàng\"],[8,null,\"Web\"],[null,2,null],[14,3,\"Ứng dụng\"],[17,4,\"Cửa hàng\"],[1,null,\"Web\"],[4,6,null],[7,7,\"Ứng dụng\"],[null,8,\"Cửa hàng\"],[13,null,\"Web\"],[16,0,null],[0,1,\"Ứng dụng\"],[3,2,\"Cửa hàng\"]],\"labels\":[0,0,1,0,1,1,1,0,0,0,1,1,0,0,1,0,1,1,0,0],\"held\":[[null,2,\"Kiosk\"],[16,3,\"Web\"],[7,null,null],[0,1,\"Cửa hàng\"]]}"
+                    }
+                  ],
+                  "tables": []
+                }
+              ],
+              "contract": {
+                "output": "result",
+                "functions": [],
+                "vectorized": false
+              }
+            },
+            "expected": [
+              {
+                "names": [
+                  "num__x0",
+                  "num__x1",
+                  "cat__x2_Cửa hàng",
+                  "cat__x2_Web",
+                  "cat__x2_Ứng dụng"
+                ],
+                "labels": [
+                  0,
+                  1,
+                  0,
+                  0
+                ]
+              },
+              {
+                "names": [
+                  "num__x0",
+                  "num__x1",
+                  "cat__x2_Cửa hàng",
+                  "cat__x2_Web",
+                  "cat__x2_Ứng dụng"
+                ],
+                "labels": [
+                  0,
+                  1,
+                  0,
+                  0
+                ]
+              }
+            ],
+            "solution": "import json\nimport numpy as np\nfrom sklearn.compose import ColumnTransformer\nfrom sklearn.impute import SimpleImputer\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.pipeline import Pipeline\nfrom sklearn.preprocessing import OneHotEncoder, StandardScaler\ndata = json.load(open(\"data.json\", encoding=\"utf8\"))\ndata[\"train\"] = np.array(data[\"train\"], dtype=object)\ndata[\"held\"] = np.array(data[\"held\"], dtype=object)\nnumeric = Pipeline([(\"impute\", SimpleImputer(strategy=\"median\")), (\"scale\", StandardScaler())])\ncategory = Pipeline([(\"impute\", SimpleImputer(missing_values=None, strategy=\"most_frequent\")),\n                     (\"onehot\", OneHotEncoder(handle_unknown=\"ignore\"))])\npreprocess = ColumnTransformer([(\"num\", numeric, [0, 1]), (\"cat\", category, [2])])\nmodel = Pipeline([(\"prep\", preprocess), (\"model\", LogisticRegression(max_iter=500))])\nmodel.fit(data[\"train\"], data[\"labels\"])\nresult = {\"names\": model.named_steps[\"prep\"].get_feature_names_out().tolist(),\n          \"labels\": model.predict(data[\"held\"]).tolist()}\n",
+            "tolerance": 1e-8,
+            "feedback": "Đối chiếu đầu ra trên các bộ dữ liệu. Kiểm tên biến hoặc tệp, đơn vị và trường hợp biên."
+          }
+        }
+      ]
+    },
+    {
+      "id": "column.tune.variants",
+      "fixtureRef": "column.tune.fixtures",
+      "variants": [
+        {
+          "id": "column.tune.a",
+          "context": "Bắt đầu bằng pipeline hai nhánh.",
+          "solution": "GridSearchCV fit cả pipeline từ raw train rồi chạy cấu hình khóa trên held.",
+          "fields": [],
+          "exercise": {
+            "kind": "code",
+            "lab": {
+              "kind": "code",
+              "id": "column.tune.0",
+              "title": "Tune bước model bên trong Pipeline",
+              "description": "Dùng đúng Pipeline ở bài lắp cột. GridSearchCV model__C trong [0.1,1.0,10.0], StratifiedKFold(3, shuffle=True, random_state=7) và balanced_accuracy. result gồm c là best value và labels trên held.",
+              "language": "python",
+              "packages": "sklearn",
+              "starter": "import json\nimport numpy as np\nfrom sklearn.compose import ColumnTransformer\nfrom sklearn.impute import SimpleImputer\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.pipeline import Pipeline\nfrom sklearn.preprocessing import OneHotEncoder, StandardScaler\ndata = json.load(open(\"data.json\", encoding=\"utf8\"))\ndata[\"train\"] = np.array(data[\"train\"], dtype=object)\ndata[\"held\"] = np.array(data[\"held\"], dtype=object)\nnumeric = Pipeline([(\"impute\", SimpleImputer(strategy=\"median\")), (\"scale\", StandardScaler())])\ncategory = Pipeline([(\"impute\", SimpleImputer(missing_values=None, strategy=\"most_frequent\")),\n                     (\"onehot\", OneHotEncoder(handle_unknown=\"ignore\"))])\npreprocess = ColumnTransformer([(\"num\", numeric, [0, 1]), (\"cat\", category, [2])])\nmodel = Pipeline([(\"prep\", preprocess), (\"model\", LogisticRegression(max_iter=500))])\n",
+              "fixtures": [
+                {
+                  "id": "case.0",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"train\":[[null,null,null],[3,1,\"Ứng dụng\"],[6,2,\"Cửa hàng\"],[9,3,\"Web\"],[12,null,null],[15,5,\"Ứng dụng\"],[null,6,\"Cửa hàng\"],[2,7,\"Web\"],[5,null,null],[8,9,\"Ứng dụng\"],[11,0,\"Cửa hàng\"],[14,1,\"Web\"],[null,null,null],[1,3,\"Ứng dụng\"],[4,4,\"Cửa hàng\"],[7,5,\"Web\"],[10,null,null],[13,7,\"Ứng dụng\"],[null,8,\"Cửa hàng\"],[0,9,\"Web\"]],\"labels\":[0,0,0,0,1,1,0,0,0,1,0,1,0,0,0,0,1,1,0,0],\"held\":[[null,2,\"Kiosk\"],[16,3,\"Web\"],[7,null,null],[0,1,\"Cửa hàng\"]]}"
+                    }
+                  ],
+                  "tables": []
+                },
+                {
+                  "id": "case.1",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"train\":[[1,null,\"Ứng dụng\"],[4,2,\"Cửa hàng\"],[7,3,\"Web\"],[10,4,null],[13,null,\"Ứng dụng\"],[null,6,\"Cửa hàng\"],[0,7,\"Web\"],[3,8,null],[6,null,\"Ứng dụng\"],[9,0,\"Cửa hàng\"],[12,1,\"Web\"],[null,2,null],[18,null,\"Ứng dụng\"],[2,4,\"Cửa hàng\"],[5,5,\"Web\"],[8,6,null],[11,null,\"Ứng dụng\"],[null,8,\"Cửa hàng\"],[17,9,\"Web\"],[1,0,null]],\"labels\":[0,0,0,1,1,0,0,0,1,0,1,0,1,0,0,1,1,0,1,0],\"held\":[[null,2,\"Kiosk\"],[16,3,\"Web\"],[7,null,null],[0,1,\"Cửa hàng\"]]}"
+                    }
+                  ],
+                  "tables": []
+                }
+              ],
+              "contract": {
+                "output": "result",
+                "functions": [],
+                "vectorized": false
+              }
+            },
+            "expected": [
+              {
+                "c": 1,
+                "labels": [
+                  0,
+                  1,
+                  0,
+                  0
+                ]
+              },
+              {
+                "c": 10,
+                "labels": [
+                  0,
+                  1,
+                  0,
+                  0
+                ]
+              }
+            ],
+            "solution": "import json\nimport numpy as np\nfrom sklearn.compose import ColumnTransformer\nfrom sklearn.impute import SimpleImputer\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.pipeline import Pipeline\nfrom sklearn.preprocessing import OneHotEncoder, StandardScaler\ndata = json.load(open(\"data.json\", encoding=\"utf8\"))\ndata[\"train\"] = np.array(data[\"train\"], dtype=object)\ndata[\"held\"] = np.array(data[\"held\"], dtype=object)\nnumeric = Pipeline([(\"impute\", SimpleImputer(strategy=\"median\")), (\"scale\", StandardScaler())])\ncategory = Pipeline([(\"impute\", SimpleImputer(missing_values=None, strategy=\"most_frequent\")),\n                     (\"onehot\", OneHotEncoder(handle_unknown=\"ignore\"))])\npreprocess = ColumnTransformer([(\"num\", numeric, [0, 1]), (\"cat\", category, [2])])\nmodel = Pipeline([(\"prep\", preprocess), (\"model\", LogisticRegression(max_iter=500))])\nfrom sklearn.model_selection import GridSearchCV, StratifiedKFold\nsearch = GridSearchCV(model, {\"model__C\": [0.1, 1.0, 10.0]},\n                      cv=StratifiedKFold(3, shuffle=True, random_state=7), scoring=\"balanced_accuracy\")\nsearch.fit(data[\"train\"], data[\"labels\"])\nresult = {\"c\": search.best_params_[\"model__C\"], \"labels\": search.predict(data[\"held\"]).tolist()}\n",
+            "tolerance": 1e-8,
+            "feedback": "Đối chiếu đầu ra trên các bộ dữ liệu. Kiểm tên biến hoặc tệp, đơn vị và trường hợp biên."
+          }
+        },
+        {
+          "id": "column.tune.b",
+          "context": "Bắt đầu bằng pipeline hai nhánh.",
+          "solution": "GridSearchCV fit cả pipeline từ raw train rồi chạy cấu hình khóa trên held.",
+          "fields": [],
+          "exercise": {
+            "kind": "code",
+            "lab": {
+              "kind": "code",
+              "id": "column.tune.1",
+              "title": "Tune bước model bên trong Pipeline",
+              "description": "Dùng đúng Pipeline ở bài lắp cột. GridSearchCV model__C trong [0.1,1.0,10.0], StratifiedKFold(3, shuffle=True, random_state=7) và balanced_accuracy. result gồm c là best value và labels trên held.",
+              "language": "python",
+              "packages": "sklearn",
+              "starter": "import json\nimport numpy as np\nfrom sklearn.compose import ColumnTransformer\nfrom sklearn.impute import SimpleImputer\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.pipeline import Pipeline\nfrom sklearn.preprocessing import OneHotEncoder, StandardScaler\ndata = json.load(open(\"data.json\", encoding=\"utf8\"))\ndata[\"train\"] = np.array(data[\"train\"], dtype=object)\ndata[\"held\"] = np.array(data[\"held\"], dtype=object)\nnumeric = Pipeline([(\"impute\", SimpleImputer(strategy=\"median\")), (\"scale\", StandardScaler())])\ncategory = Pipeline([(\"impute\", SimpleImputer(missing_values=None, strategy=\"most_frequent\")),\n                     (\"onehot\", OneHotEncoder(handle_unknown=\"ignore\"))])\npreprocess = ColumnTransformer([(\"num\", numeric, [0, 1]), (\"cat\", category, [2])])\nmodel = Pipeline([(\"prep\", preprocess), (\"model\", LogisticRegression(max_iter=500))])\n",
+              "fixtures": [
+                {
+                  "id": "case.0",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"train\":[[2,null,\"Cửa hàng\"],[5,3,\"Web\"],[8,4,null],[11,5,\"Ứng dụng\"],[null,null,\"Cửa hàng\"],[17,7,\"Web\"],[1,8,null],[4,9,\"Ứng dụng\"],[7,null,\"Cửa hàng\"],[10,1,\"Web\"],[null,2,null],[16,3,\"Ứng dụng\"],[0,null,\"Cửa hàng\"],[3,5,\"Web\"],[6,6,null],[9,7,\"Ứng dụng\"],[null,null,\"Cửa hàng\"],[15,9,\"Web\"],[18,0,null],[2,1,\"Ứng dụng\"]],\"labels\":[0,0,0,1,0,1,0,1,0,0,0,1,0,0,0,1,0,1,1,0],\"held\":[[null,2,\"Kiosk\"],[16,3,\"Web\"],[7,null,null],[0,1,\"Cửa hàng\"]]}"
+                    }
+                  ],
+                  "tables": []
+                },
+                {
+                  "id": "case.1",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"train\":[[3,null,\"Web\"],[6,4,null],[9,5,\"Ứng dụng\"],[null,6,\"Cửa hàng\"],[15,null,\"Web\"],[18,8,null],[2,9,\"Ứng dụng\"],[5,0,\"Cửa hàng\"],[8,null,\"Web\"],[null,2,null],[14,3,\"Ứng dụng\"],[17,4,\"Cửa hàng\"],[1,null,\"Web\"],[4,6,null],[7,7,\"Ứng dụng\"],[null,8,\"Cửa hàng\"],[13,null,\"Web\"],[16,0,null],[0,1,\"Ứng dụng\"],[3,2,\"Cửa hàng\"]],\"labels\":[0,0,1,0,1,1,1,0,0,0,1,1,0,0,1,0,1,1,0,0],\"held\":[[null,2,\"Kiosk\"],[16,3,\"Web\"],[7,null,null],[0,1,\"Cửa hàng\"]]}"
+                    }
+                  ],
+                  "tables": []
+                }
+              ],
+              "contract": {
+                "output": "result",
+                "functions": [],
+                "vectorized": false
+              }
+            },
+            "expected": [
+              {
+                "c": 10,
+                "labels": [
+                  0,
+                  1,
+                  0,
+                  0
+                ]
+              },
+              {
+                "c": 1,
+                "labels": [
+                  0,
+                  1,
+                  0,
+                  0
+                ]
+              }
+            ],
+            "solution": "import json\nimport numpy as np\nfrom sklearn.compose import ColumnTransformer\nfrom sklearn.impute import SimpleImputer\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.pipeline import Pipeline\nfrom sklearn.preprocessing import OneHotEncoder, StandardScaler\ndata = json.load(open(\"data.json\", encoding=\"utf8\"))\ndata[\"train\"] = np.array(data[\"train\"], dtype=object)\ndata[\"held\"] = np.array(data[\"held\"], dtype=object)\nnumeric = Pipeline([(\"impute\", SimpleImputer(strategy=\"median\")), (\"scale\", StandardScaler())])\ncategory = Pipeline([(\"impute\", SimpleImputer(missing_values=None, strategy=\"most_frequent\")),\n                     (\"onehot\", OneHotEncoder(handle_unknown=\"ignore\"))])\npreprocess = ColumnTransformer([(\"num\", numeric, [0, 1]), (\"cat\", category, [2])])\nmodel = Pipeline([(\"prep\", preprocess), (\"model\", LogisticRegression(max_iter=500))])\nfrom sklearn.model_selection import GridSearchCV, StratifiedKFold\nsearch = GridSearchCV(model, {\"model__C\": [0.1, 1.0, 10.0]},\n                      cv=StratifiedKFold(3, shuffle=True, random_state=7), scoring=\"balanced_accuracy\")\nsearch.fit(data[\"train\"], data[\"labels\"])\nresult = {\"c\": search.best_params_[\"model__C\"], \"labels\": search.predict(data[\"held\"]).tolist()}\n",
+            "tolerance": 1e-8,
+            "feedback": "Đối chiếu đầu ra trên các bộ dữ liệu. Kiểm tên biến hoặc tệp, đơn vị và trường hợp biên."
+          }
+        }
+      ]
+    }
+  ],
+  "integrity": {
+    "sha256": "e69538b786ba4a6afde69e8942be0b81e1538466bc07ddd381a06d28160d1756",
+    "sizeBytes": 25435
+  }
+}

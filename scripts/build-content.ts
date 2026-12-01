@@ -9,6 +9,10 @@ import type {
   TopicRecord,
 } from '../src/domain/curriculum/types';
 import { validateCurriculum } from '../src/domain/curriculum/validator';
+import { CompetencyRegistrySchema } from '../src/domain/curriculum/schema';
+import { lessonMeta } from '../src/domain/lesson-content';
+import { auditLessonFiles } from './lesson-integrity';
+import { lessonRegistry } from '../src/data/lessons/registry';
 
 function runBuild(): void {
   const rootDir = process.cwd();
@@ -34,6 +38,15 @@ function runBuild(): void {
     process.exit(1);
   }
   const sourceData = sourceParse.data;
+  const competencies = fs.existsSync(compPath)
+    ? CompetencyRegistrySchema.parse(JSON.parse(fs.readFileSync(compPath, 'utf-8'))).competencies
+    : [];
+  for (const bundle of lessonRegistry.byTopic.values()) {
+    const topic = sourceData.topics.find(item => item.id === bundle.lesson.topicId);
+    if (!topic) throw new Error(`Unknown lesson topic: ${bundle.lesson.topicId}`);
+    const errors = auditLessonFiles(bundle, topic, competencies);
+    if (errors.length) throw new Error(errors.join('\n'));
+  }
 
   if (!fs.existsSync(planPath)) {
     console.error(`[build-content] Plan file missing: ${planPath}`);
@@ -73,6 +86,10 @@ function runBuild(): void {
       process.exit(1);
     }
 
+    const authored = lessonRegistry.byTopic.get(sourceTopic.id);
+    if (authored && authored.lesson.game.type !== planItem.engine) {
+      throw new Error(`Lesson engine differs from curriculum plan for topic ${sourceTopic.id}`);
+    }
     const record: TopicRecord = {
       id: sourceTopic.id,
       code: sourceTopic.code,
@@ -90,7 +107,7 @@ function runBuild(): void {
         commonPitfalls: [...sourceTopic.sections.commonPitfalls],
         doneCriteria: [...sourceTopic.sections.doneCriteria],
       },
-      content: {
+      content: authored ? lessonMeta(authored, planItem.engine) : {
         status: 'planned',
         lessonRef: null,
         primaryArchetype: planItem.engine,
@@ -115,6 +132,7 @@ function runBuild(): void {
   const validation = validateCurriculum(runtimeCurriculum, {
     expectedSourceSha256: sourceData.sourceSha256,
     canonicalSource: sourceData,
+    ...lessonRegistry,
   });
 
   if (!validation.valid) {

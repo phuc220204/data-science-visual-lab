@@ -1,0 +1,902 @@
+{
+  "lesson": {
+    "schemaVersion": 1,
+    "id": "topic.52",
+    "topicId": 52,
+    "scope": "topic",
+    "status": "review",
+    "revision": 1,
+    "title": "Cost-Sensitive Learning",
+    "objectives": [
+      {
+        "id": "model-cost.concept",
+        "text": "Nối hai loại sai với cost đã chốt."
+      },
+      {
+        "id": "model-cost.tool",
+        "text": "Chọn mức trọng số và chiều metric."
+      },
+      {
+        "id": "model-cost.bug",
+        "text": "Kiểm cost thực và ngưỡng sau fit."
+      },
+      {
+        "id": "model-cost.practice",
+        "text": "Fit hai model, tune và giữ ngưỡng đã chọn."
+      }
+    ],
+    "sourceRefs": [
+      {
+        "section": "objective",
+        "itemIndex": 0
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 0
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 1
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 2
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 3
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 4
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 0
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 1
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 2
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 0
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 0
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 1
+      },
+      {
+        "section": "doneCriteria",
+        "itemIndex": 0
+      }
+    ],
+    "sources": [
+      "model-cost.source1"
+    ],
+    "game": {
+      "type": "CODE_REFACTOR_LAB",
+      "language": "python",
+      "mode": "runtime",
+      "starterRef": "cost.matrix.0",
+      "allowedCommandIds": [
+        "run",
+        "submit"
+      ]
+    },
+    "challenges": [
+      {
+        "id": "model-cost.concept",
+        "pillar": "essence",
+        "required": true,
+        "prompt": "Tính chi phí từ confusion",
+        "variantSetId": "model-cost.concept.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "model-cost.concept.fixtures"
+        },
+        "hints": [
+          "Đọc tình huống.",
+          "Xác định điều cần kiểm.",
+          "Đối chiếu với ví dụ trong Khám phá."
+        ]
+      },
+      {
+        "id": "model-cost.tool",
+        "pillar": "tooling",
+        "required": true,
+        "prompt": "Ghép class_weight, sample_weight và scorer",
+        "variantSetId": "model-cost.tool.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "model-cost.tool.fixtures"
+        },
+        "hints": [
+          "Đọc tình huống.",
+          "Xác định điều cần kiểm.",
+          "Đối chiếu với ví dụ trong Khám phá."
+        ]
+      },
+      {
+        "id": "model-cost.bug",
+        "pillar": "pitfall",
+        "required": true,
+        "prompt": "Rà đơn giá và điểm vận hành",
+        "variantSetId": "model-cost.bug.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "model-cost.bug.fixtures"
+        },
+        "hints": [
+          "Đọc tình huống.",
+          "Xác định điều cần kiểm.",
+          "Đối chiếu với ví dụ trong Khám phá."
+        ]
+      },
+      {
+        "id": "model-cost.practice",
+        "pillar": "practice",
+        "required": true,
+        "prompt": "So model qua cost và accuracy trên test",
+        "variantSetId": "model-cost.practice.variants",
+        "validator": {
+          "id": "runtime.code",
+          "version": 1,
+          "fixtureRef": "model-cost.practice.fixtures"
+        },
+        "hints": [
+          "Đọc tên cột và hợp đồng đầu ra.",
+          "Chạy thử với fixture đang mở.",
+          "Kiểm trường hợp biên trước khi nộp."
+        ]
+      }
+    ],
+    "coverage": [
+      {
+        "section": "objective",
+        "itemIndex": 0,
+        "competencyId": "model-cost.practice",
+        "challengeIds": [
+          "model-cost.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 0,
+        "competencyId": "model-cost.concept",
+        "challengeIds": [
+          "model-cost.concept",
+          "model-cost.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 1,
+        "competencyId": "model-cost.tool",
+        "challengeIds": [
+          "model-cost.tool",
+          "model-cost.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 2,
+        "competencyId": "model-cost.tool",
+        "challengeIds": [
+          "model-cost.tool"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 3,
+        "competencyId": "model-cost.tool",
+        "challengeIds": [
+          "model-cost.tool",
+          "model-cost.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 4,
+        "competencyId": "model-cost.concept",
+        "challengeIds": [
+          "model-cost.concept",
+          "model-cost.bug",
+          "model-cost.practice"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 0,
+        "competencyId": "model-cost.tool",
+        "challengeIds": [
+          "model-cost.tool",
+          "model-cost.practice"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 1,
+        "competencyId": "model-cost.tool",
+        "challengeIds": [
+          "model-cost.tool"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 2,
+        "competencyId": "model-cost.tool",
+        "challengeIds": [
+          "model-cost.tool"
+        ]
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 0,
+        "competencyId": "model-cost.practice",
+        "challengeIds": [
+          "model-cost.practice"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 0,
+        "competencyId": "model-cost.bug",
+        "challengeIds": [
+          "model-cost.bug"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 1,
+        "competencyId": "model-cost.bug",
+        "challengeIds": [
+          "model-cost.bug",
+          "model-cost.practice"
+        ]
+      },
+      {
+        "section": "doneCriteria",
+        "itemIndex": 0,
+        "competencyId": "model-cost.practice",
+        "challengeIds": [
+          "model-cost.practice"
+        ]
+      }
+    ],
+    "passPolicy": {
+      "requiredPillars": [
+        "essence",
+        "tooling",
+        "pitfall",
+        "practice"
+      ]
+    }
+  },
+  "labs": [
+    {
+      "kind": "decision",
+      "id": "cost.matrix.0",
+      "title": "Ra quyết định theo chi phí",
+      "description": "Mỗi FP và FN có ngân sách/hậu quả khác nhau. So với accuracy trên cùng tập.",
+      "stages": [
+        {
+          "id": "cost",
+          "label": "Thống nhất cost",
+          "options": [
+            {
+              "id": "a",
+              "label": "Ghi đơn vị và hỏi stakeholder hậu quả thực tế",
+              "note": "Cost tác động trực tiếp tới lựa chọn."
+            },
+            {
+              "id": "b",
+              "label": "Gán số cho đẹp score",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "fit",
+          "label": "Chọn cách đưa chi phí vào fit",
+          "options": [
+            {
+              "id": "a",
+              "label": "Coi mọi positive có chi phí như nhau dù khách khác",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "b",
+              "label": "class_weight hoặc sample_weight theo giả định",
+              "note": "Trọng số lớp và mẫu phục vụ cấu trúc chi phí khác nhau."
+            }
+          ]
+        },
+        {
+          "id": "threshold",
+          "label": "Sau khi fit có trọng số",
+          "options": [
+            {
+              "id": "a",
+              "label": "Tune ngưỡng trên validation với expected cost",
+              "note": "Class weights không tự chọn điểm vận hành."
+            },
+            {
+              "id": "b",
+              "label": "Giữ 0.5 mọi trường hợp",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "kind": "table",
+        "columns": [
+          "Lỗi",
+          "Chi phí một case",
+          "Nguồn"
+        ],
+        "rows": [
+          [
+            "FP",
+            2,
+            "Tốn lượt kiểm"
+          ],
+          [
+            "FN",
+            9,
+            "Bỏ sót sự kiện"
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "decision",
+      "id": "cost.matrix.1",
+      "title": "Ra quyết định theo chi phí",
+      "description": "Mỗi FP và FN có ngân sách/hậu quả khác nhau. So với accuracy trên cùng tập.",
+      "stages": [
+        {
+          "id": "cost",
+          "label": "Thống nhất cost",
+          "options": [
+            {
+              "id": "a",
+              "label": "Ghi đơn vị và hỏi stakeholder hậu quả thực tế",
+              "note": "Cost tác động trực tiếp tới lựa chọn."
+            },
+            {
+              "id": "b",
+              "label": "Gán số cho đẹp score",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "fit",
+          "label": "Chọn cách đưa chi phí vào fit",
+          "options": [
+            {
+              "id": "a",
+              "label": "Coi mọi positive có chi phí như nhau dù khách khác",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "b",
+              "label": "class_weight hoặc sample_weight theo giả định",
+              "note": "Trọng số lớp và mẫu phục vụ cấu trúc chi phí khác nhau."
+            }
+          ]
+        },
+        {
+          "id": "threshold",
+          "label": "Sau khi fit có trọng số",
+          "options": [
+            {
+              "id": "a",
+              "label": "Tune ngưỡng trên validation với expected cost",
+              "note": "Class weights không tự chọn điểm vận hành."
+            },
+            {
+              "id": "b",
+              "label": "Giữ 0.5 mọi trường hợp",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "kind": "table",
+        "columns": [
+          "Lỗi",
+          "Chi phí một case",
+          "Nguồn"
+        ],
+        "rows": [
+          [
+            "FP",
+            6,
+            "Tốn lượt kiểm"
+          ],
+          [
+            "FN",
+            4,
+            "Bỏ sót sự kiện"
+          ]
+        ]
+      }
+    }
+  ],
+  "guide": {
+    "intro": "Hai lỗi thường có hậu quả khác nhau. Chuyển chi phí thành phép đo fit hoặc chọn ngưỡng, rồi so trên dữ liệu giữ riêng.",
+    "next": "Gắn cost matrix vào tình huống rồi kiểm model và ngưỡng trên ba split.",
+    "methods": [
+      {
+        "label": "Chi phí trên mỗi quyết định",
+        "description": "FP là can thiệp không cần, FN là bỏ sót. Gắn đơn vị cùng stakeholder. Tổng chi phí = FP×cFP+FN×cFN. Expected cost chia số trường hợp nếu cần so quy mô."
+      },
+      {
+        "label": "Class weight và sample weight",
+        "description": "class_weight điều chỉnh đóng góp theo lớp. sample_weight điều chỉnh từng mẫu khi estimator/metric hỗ trợ. make_scorer cho custom metric, chọn đúng chiều đang tối ưu như greater_is_better=False với loss."
+      },
+      {
+        "label": "Tách model và điểm vận hành",
+        "description": "Fit trọng số có thể đổi ranking hoặc thang xác suất. Tìm ngưỡng và capacity theo validation. Khóa trước test. Báo chi phí kèm confusion để kiểm khác biệt."
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "model-cost.source1",
+      "publisher": "scikit-learn",
+      "title": "Metrics and scoring",
+      "url": "https://scikit-learn.org/stable/modules/model_evaluation.html",
+      "purpose": "Đối chiếu API và giả định của phương pháp.",
+      "versionScope": "Tài liệu tham chiếu",
+      "retrievedOn": "2026-11-26",
+      "topicIds": [
+        52
+      ],
+      "licenseStatus": "reference_link_only_no_copied_assets",
+      "attribution": "scikit-learn",
+      "notes": "Đọc sâu tùy chọn."
+    }
+  ],
+  "variantSets": [
+    {
+      "id": "model-cost.concept.variants",
+      "fixtureRef": "model-cost.concept.fixtures",
+      "variants": [
+        {
+          "id": "model-cost.concept.a",
+          "context": "FP=2, FN=1 với chi phí 2 và 9.",
+          "solution": "Nhân số lỗi theo đơn giá và cộng.",
+          "fields": [
+            {
+              "kind": "number",
+              "id": "sum",
+              "label": "Tổng chi phí của tình huống",
+              "expected": 13,
+              "tolerance": 0,
+              "feedback": "2 × cFP + 1 × cFN."
+            },
+            {
+              "kind": "choice",
+              "id": "objective",
+              "label": "Chọn model khi hậu quả lệch",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Chỉ tối đa accuracy"
+                },
+                {
+                  "id": "correct",
+                  "label": "So cost trên cùng tập"
+                }
+              ],
+              "feedback": "Accuracy coi mỗi sai như nhau."
+            }
+          ]
+        },
+        {
+          "id": "model-cost.concept.b",
+          "context": "FP=2, FN=1 với chi phí 6 và 4.",
+          "solution": "Nhân số lỗi theo đơn giá và cộng.",
+          "fields": [
+            {
+              "kind": "number",
+              "id": "sum",
+              "label": "Tổng chi phí của tình huống",
+              "expected": 16,
+              "tolerance": 0,
+              "feedback": "2 × cFP + 1 × cFN."
+            },
+            {
+              "kind": "choice",
+              "id": "objective",
+              "label": "Chọn model khi hậu quả lệch",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "So cost trên cùng tập"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Chỉ tối đa accuracy"
+                }
+              ],
+              "feedback": "Accuracy coi mỗi sai như nhau."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "model-cost.tool.variants",
+      "fixtureRef": "model-cost.tool.fixtures",
+      "variants": [
+        {
+          "id": "model-cost.tool.a",
+          "context": "Chi phí phụ thuộc từng khách hàng.",
+          "solution": "Sample weight cho từng dòng. Scorer dùng chiều minimize thích hợp.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "sample",
+              "label": "Mỗi record có mức cost khác",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "sample_weight nếu estimator hỗ trợ"
+                },
+                {
+                  "id": "wrong",
+                  "label": "class_weight duy nhất luôn đủ"
+                }
+              ],
+              "feedback": "Lớp không phân biệt chi phí nội lớp."
+            },
+            {
+              "kind": "choice",
+              "id": "scorer",
+              "label": "Dùng loss với make_scorer",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Luôn greater_is_better=True"
+                },
+                {
+                  "id": "correct",
+                  "label": "greater_is_better=False"
+                }
+              ],
+              "feedback": "Search tối đa score, dấu âm giúp tối thiểu loss."
+            }
+          ]
+        },
+        {
+          "id": "model-cost.tool.b",
+          "context": "Search CV cần chọn cost nhỏ.",
+          "solution": "Sample weight cho từng dòng. Scorer dùng chiều minimize thích hợp.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "sample",
+              "label": "Mỗi record có mức cost khác",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "class_weight duy nhất luôn đủ"
+                },
+                {
+                  "id": "correct",
+                  "label": "sample_weight nếu estimator hỗ trợ"
+                }
+              ],
+              "feedback": "Lớp không phân biệt chi phí nội lớp."
+            },
+            {
+              "kind": "choice",
+              "id": "scorer",
+              "label": "Dùng loss với make_scorer",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "greater_is_better=False"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Luôn greater_is_better=True"
+                }
+              ],
+              "feedback": "Search tối đa score, dấu âm giúp tối thiểu loss."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "model-cost.bug.variants",
+      "fixtureRef": "model-cost.bug.fixtures",
+      "variants": [
+        {
+          "id": "model-cost.bug.a",
+          "context": "Stakeholder chưa xác nhận mức bỏ sót.",
+          "solution": "Xác minh cost và tune ngưỡng trên validation.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "stake",
+              "label": "Chốt cost",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Hỏi đơn vị và chi phí từ quy trình thực"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Suy từ tỷ lệ label duy nhất"
+                }
+              ],
+              "feedback": "Lệch lớp và chi phí tác động khác nhau."
+            },
+            {
+              "kind": "choice",
+              "id": "tune",
+              "label": "Sau khi fit weighted",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Mặc định 0.5 luôn tối ưu"
+                },
+                {
+                  "id": "correct",
+                  "label": "Chọn ngưỡng theo cost trên validation"
+                }
+              ],
+              "feedback": "Điểm tối ưu tùy phản ứng và phân bố score."
+            }
+          ]
+        },
+        {
+          "id": "model-cost.bug.b",
+          "context": "Model weighted dùng 0.5 mặc định.",
+          "solution": "Xác minh cost và tune ngưỡng trên validation.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "stake",
+              "label": "Chốt cost",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Suy từ tỷ lệ label duy nhất"
+                },
+                {
+                  "id": "correct",
+                  "label": "Hỏi đơn vị và chi phí từ quy trình thực"
+                }
+              ],
+              "feedback": "Lệch lớp và chi phí tác động khác nhau."
+            },
+            {
+              "kind": "choice",
+              "id": "tune",
+              "label": "Sau khi fit weighted",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Chọn ngưỡng theo cost trên validation"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Mặc định 0.5 luôn tối ưu"
+                }
+              ],
+              "feedback": "Điểm tối ưu tùy phản ứng và phân bố score."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "model-cost.practice.variants",
+      "fixtureRef": "model-cost.practice.fixtures",
+      "variants": [
+        {
+          "id": "model-cost.practice.a",
+          "context": "Cost bỏ sót cao.",
+          "solution": "Tính confusion, chọn ngưỡng ở validation, đọc cost ở test.",
+          "fields": [],
+          "exercise": {
+            "kind": "code",
+            "lab": {
+              "kind": "code",
+              "id": "cost.policy.0",
+              "title": "Huấn luyện theo trọng số và khóa ngưỡng",
+              "description": "Viết costs(case) dùng LogisticRegression(max_iter=300) với class_weight=None và {0:fp,1:fn}. Fit train, feature cột đầu, nhãn cột sau. Chọn ngưỡng trong [0.25,0.5,0.75] trên valid sao cho FP×fp + FN×fn nhỏ nhất, hòa chọn ngưỡng nhỏ. Trên test giữ ngưỡng, trả unweighted và weighted → threshold,fp,fn,cost,accuracy. Positive nếu p>=ngưỡng.",
+              "language": "python",
+              "packages": "sklearn",
+              "starter": "# Viết lời giải ở đây.\n",
+              "fixtures": [
+                {
+                  "id": "case.0",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"train\":[[0,0],[1,0],[2,0],[3,1],[4,0],[5,0],[6,1],[7,1]],\"valid\":[[0,0],[1,0],[3,1],[4,0],[7,1]],\"test\":[[1,0],[2,1],[4,0],[5,1],[8,1]],\"fp\":2,\"fn\":9}"
+                    }
+                  ],
+                  "tables": []
+                },
+                {
+                  "id": "case.1",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"train\":[[0,0],[1,1],[2,0],[3,0],[4,0],[5,1],[6,0],[7,1]],\"valid\":[[0,0],[3,1],[4,0],[6,1]],\"test\":[[1,0],[2,1],[5,0],[8,1]],\"fp\":1,\"fn\":7}"
+                    }
+                  ],
+                  "tables": []
+                }
+              ],
+              "contract": {
+                "output": "result",
+                "functions": [
+                  "costs"
+                ],
+                "vectorized": false
+              }
+            },
+            "expected": [
+              {
+                "unweighted": {
+                  "threshold": 0.25,
+                  "fp": 1,
+                  "fn": 1,
+                  "cost": 11,
+                  "accuracy": 0.6
+                },
+                "weighted": {
+                  "threshold": 0.25,
+                  "fp": 1,
+                  "fn": 0,
+                  "cost": 2,
+                  "accuracy": 0.8
+                }
+              },
+              {
+                "unweighted": {
+                  "threshold": 0.25,
+                  "fp": 1,
+                  "fn": 0,
+                  "cost": 1,
+                  "accuracy": 0.75
+                },
+                "weighted": {
+                  "threshold": 0.75,
+                  "fp": 1,
+                  "fn": 1,
+                  "cost": 8,
+                  "accuracy": 0.5
+                }
+              }
+            ],
+            "solution": "import json\nfrom pathlib import Path\nimport numpy as np\nfrom sklearn.linear_model import LogisticRegression\n\ndef costs(case):\n    train, valid, test = (np.asarray(case[key]) for key in (\"train\", \"valid\", \"test\"))\n    def evaluate(labels, flags):\n        fp = int(((labels == 0) & flags).sum())\n        fn = int(((labels == 1) & ~flags).sum())\n        return {\"fp\":fp, \"fn\":fn, \"cost\":case[\"fp\"]*fp+case[\"fn\"]*fn, \"accuracy\":float((labels == flags).mean())}\n    models = {\"unweighted\": None, \"weighted\": {0:case[\"fp\"], 1:case[\"fn\"]}}\n    result = {}\n    for key, weights in models.items():\n        model = LogisticRegression(class_weight=weights, max_iter=300).fit(train[:, :1], train[:, -1])\n        valid_score = model.predict_proba(valid[:, :1])[:, 1]\n        cut = min([0.25,0.5,0.75], key=lambda t:(evaluate(valid[:, -1], valid_score >= t)[\"cost\"], t))\n        test_score = model.predict_proba(test[:, :1])[:, 1]\n        result[key] = {\"threshold\":cut, **evaluate(test[:, -1], test_score >= cut)}\n    return result\n\nresult = costs(json.loads(Path(\"data.json\").read_text(encoding=\"utf8\")))\n",
+            "tolerance": 1e-8,
+            "feedback": "Đối chiếu đầu ra trên các bộ dữ liệu. Kiểm tên biến hoặc tệp, đơn vị và trường hợp biên."
+          }
+        },
+        {
+          "id": "model-cost.practice.b",
+          "context": "Cost can thiệp sai cao.",
+          "solution": "Tính confusion, chọn ngưỡng ở validation, đọc cost ở test.",
+          "fields": [],
+          "exercise": {
+            "kind": "code",
+            "lab": {
+              "kind": "code",
+              "id": "cost.policy.1",
+              "title": "Huấn luyện theo trọng số và khóa ngưỡng",
+              "description": "Viết costs(case) dùng LogisticRegression(max_iter=300) với class_weight=None và {0:fp,1:fn}. Fit train, feature cột đầu, nhãn cột sau. Chọn ngưỡng trong [0.25,0.5,0.75] trên valid sao cho FP×fp + FN×fn nhỏ nhất, hòa chọn ngưỡng nhỏ. Trên test giữ ngưỡng, trả unweighted và weighted → threshold,fp,fn,cost,accuracy. Positive nếu p>=ngưỡng.",
+              "language": "python",
+              "packages": "sklearn",
+              "starter": "# Viết lời giải ở đây.\n",
+              "fixtures": [
+                {
+                  "id": "case.0",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"train\":[[0,0],[1,0],[2,0],[3,1],[5,1],[6,0],[7,1],[8,1]],\"valid\":[[0,0],[2,1],[4,0],[6,0],[8,1]],\"test\":[[0,0],[1,0],[4,1],[5,0],[9,1]],\"fp\":6,\"fn\":4}"
+                    }
+                  ],
+                  "tables": []
+                },
+                {
+                  "id": "case.1",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"train\":[[0,0],[1,1],[2,0],[3,0],[4,0],[5,1],[6,0],[7,1]],\"valid\":[[0,0],[3,1],[4,0],[6,1]],\"test\":[[1,0],[2,1],[5,0],[8,1]],\"fp\":1,\"fn\":7}"
+                    }
+                  ],
+                  "tables": []
+                }
+              ],
+              "contract": {
+                "output": "result",
+                "functions": [
+                  "costs"
+                ],
+                "vectorized": false
+              }
+            },
+            "expected": [
+              {
+                "unweighted": {
+                  "threshold": 0.75,
+                  "fp": 0,
+                  "fn": 1,
+                  "cost": 4,
+                  "accuracy": 0.8
+                },
+                "weighted": {
+                  "threshold": 0.75,
+                  "fp": 0,
+                  "fn": 1,
+                  "cost": 4,
+                  "accuracy": 0.8
+                }
+              },
+              {
+                "unweighted": {
+                  "threshold": 0.25,
+                  "fp": 1,
+                  "fn": 0,
+                  "cost": 1,
+                  "accuracy": 0.75
+                },
+                "weighted": {
+                  "threshold": 0.75,
+                  "fp": 1,
+                  "fn": 1,
+                  "cost": 8,
+                  "accuracy": 0.5
+                }
+              }
+            ],
+            "solution": "import json\nfrom pathlib import Path\nimport numpy as np\nfrom sklearn.linear_model import LogisticRegression\n\ndef costs(case):\n    train, valid, test = (np.asarray(case[key]) for key in (\"train\", \"valid\", \"test\"))\n    def evaluate(labels, flags):\n        fp = int(((labels == 0) & flags).sum())\n        fn = int(((labels == 1) & ~flags).sum())\n        return {\"fp\":fp, \"fn\":fn, \"cost\":case[\"fp\"]*fp+case[\"fn\"]*fn, \"accuracy\":float((labels == flags).mean())}\n    models = {\"unweighted\": None, \"weighted\": {0:case[\"fp\"], 1:case[\"fn\"]}}\n    result = {}\n    for key, weights in models.items():\n        model = LogisticRegression(class_weight=weights, max_iter=300).fit(train[:, :1], train[:, -1])\n        valid_score = model.predict_proba(valid[:, :1])[:, 1]\n        cut = min([0.25,0.5,0.75], key=lambda t:(evaluate(valid[:, -1], valid_score >= t)[\"cost\"], t))\n        test_score = model.predict_proba(test[:, :1])[:, 1]\n        result[key] = {\"threshold\":cut, **evaluate(test[:, -1], test_score >= cut)}\n    return result\n\nresult = costs(json.loads(Path(\"data.json\").read_text(encoding=\"utf8\")))\n",
+            "tolerance": 1e-8,
+            "feedback": "Đối chiếu đầu ra trên các bộ dữ liệu. Kiểm tên biến hoặc tệp, đơn vị và trường hợp biên."
+          }
+        }
+      ]
+    }
+  ],
+  "integrity": {
+    "sha256": "143ee1f859b07c24b5a0c149b2d757480e15de703349aced26c4b0a045b9c955",
+    "sizeBytes": 13200
+  }
+}

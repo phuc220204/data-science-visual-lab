@@ -1,0 +1,960 @@
+{
+  "lesson": {
+    "schemaVersion": 1,
+    "id": "topic.41",
+    "topicId": 41,
+    "scope": "topic",
+    "status": "review",
+    "revision": 1,
+    "title": "Testing",
+    "objectives": [
+      {
+        "id": "testing.layers",
+        "text": "Phân biệt unit, integration, data, regression và model sanity."
+      },
+      {
+        "id": "testing.api",
+        "text": "Chọn pytest, fixture, mock, assert và exception check có nghĩa."
+      },
+      {
+        "id": "testing.pitfalls",
+        "text": "Bắt invalid path, phụ thuộc dữ liệu vận hành và assertion quá lỏng."
+      },
+      {
+        "id": "testing.regression",
+        "text": "Chạy test trên hàm chuẩn và phiên bản đang có regression."
+      }
+    ],
+    "sourceRefs": [
+      {
+        "section": "objective",
+        "itemIndex": 0
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 0
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 1
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 2
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 3
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 4
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 5
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 6
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 0
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 1
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 2
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 3
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 0
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 0
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 1
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 2
+      },
+      {
+        "section": "doneCriteria",
+        "itemIndex": 0
+      }
+    ],
+    "sources": [
+      "testing.source1"
+    ],
+    "game": {
+      "type": "CODE_REFACTOR_LAB",
+      "language": "python",
+      "mode": "runtime",
+      "starterRef": "test.mutations.0",
+      "allowedCommandIds": [
+        "run",
+        "submit"
+      ]
+    },
+    "challenges": [
+      {
+        "id": "testing.layers",
+        "pillar": "essence",
+        "required": true,
+        "prompt": "Chọn tầng của từng phép kiểm",
+        "variantSetId": "testing.layers.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "testing.layers.fixtures"
+        },
+        "hints": [
+          "Nhìn các thành phần bị gọi.",
+          "Một kiểm tra dữ liệu nhìn kiểu và miền.",
+          "Điểm số mô hình có thể cần kiểm miền."
+        ]
+      },
+      {
+        "id": "testing.api",
+        "pillar": "tooling",
+        "required": true,
+        "prompt": "Viết điều kiện kiểm cụ thể",
+        "variantSetId": "testing.api.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "testing.api.fixtures"
+        },
+        "hints": [
+          "Chỉ định kiểu exception.",
+          "Giữ input cố định.",
+          "Khẳng định giá trị có ý nghĩa."
+        ]
+      },
+      {
+        "id": "testing.pitfalls",
+        "pillar": "pitfall",
+        "required": true,
+        "prompt": "Sửa bộ test dễ bỏ lọt hồi quy",
+        "variantSetId": "testing.pitfalls.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "testing.pitfalls.fixtures"
+        },
+        "hints": [
+          "Tạo ít nhất một lỗi đã biết.",
+          "Đọc assertion hiện tại.",
+          "Kiểm chi tiết status và payload."
+        ]
+      },
+      {
+        "id": "testing.regression",
+        "pillar": "practice",
+        "required": true,
+        "prompt": "Làm bộ test bắt lỗi làm sạch, feature và predict",
+        "variantSetId": "testing.regression.variants",
+        "validator": {
+          "id": "runtime.code",
+          "version": 1,
+          "fixtureRef": "testing.regression.fixtures"
+        },
+        "hints": [
+          "Bản đúng phải vượt qua.",
+          "Bản lỗi phải làm assertion thất bại.",
+          "Kiểm cả dữ liệu rỗng."
+        ]
+      }
+    ],
+    "coverage": [
+      {
+        "section": "objective",
+        "itemIndex": 0,
+        "competencyId": "testing.layers",
+        "challengeIds": [
+          "testing.layers",
+          "testing.regression"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 0,
+        "competencyId": "testing.layers",
+        "challengeIds": [
+          "testing.layers",
+          "testing.regression"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 1,
+        "competencyId": "testing.layers",
+        "challengeIds": [
+          "testing.layers",
+          "testing.regression"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 2,
+        "competencyId": "testing.layers",
+        "challengeIds": [
+          "testing.layers"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 3,
+        "competencyId": "testing.layers",
+        "challengeIds": [
+          "testing.layers",
+          "testing.regression"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 4,
+        "competencyId": "testing.api",
+        "challengeIds": [
+          "testing.api",
+          "testing.regression"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 5,
+        "competencyId": "testing.api",
+        "challengeIds": [
+          "testing.api"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 6,
+        "competencyId": "testing.layers",
+        "challengeIds": [
+          "testing.layers"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 0,
+        "competencyId": "testing.api",
+        "challengeIds": [
+          "testing.api",
+          "testing.regression"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 1,
+        "competencyId": "testing.api",
+        "challengeIds": [
+          "testing.api"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 2,
+        "competencyId": "testing.api",
+        "challengeIds": [
+          "testing.api"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 3,
+        "competencyId": "testing.api",
+        "challengeIds": [
+          "testing.api"
+        ]
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 0,
+        "competencyId": "testing.regression",
+        "challengeIds": [
+          "testing.regression"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 0,
+        "competencyId": "testing.pitfalls",
+        "challengeIds": [
+          "testing.pitfalls",
+          "testing.regression"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 1,
+        "competencyId": "testing.pitfalls",
+        "challengeIds": [
+          "testing.pitfalls"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 2,
+        "competencyId": "testing.pitfalls",
+        "challengeIds": [
+          "testing.pitfalls",
+          "testing.regression"
+        ]
+      },
+      {
+        "section": "doneCriteria",
+        "itemIndex": 0,
+        "competencyId": "testing.layers",
+        "challengeIds": [
+          "testing.layers",
+          "testing.regression"
+        ]
+      }
+    ],
+    "passPolicy": {
+      "requiredPillars": [
+        "essence",
+        "tooling",
+        "pitfall",
+        "practice"
+      ]
+    }
+  },
+  "labs": [
+    {
+      "kind": "code",
+      "id": "test.mutations.0",
+      "title": "Viết test bắt ba regression",
+      "description": "Hoàn thiện test_clean(clean_data, case), test_feature(make_feature, case) và test_predict(predict, case). Kiểm clean_data cho số có dấu cách và phải ném ValueError khi rỗng. make_feature phải nhân đôi. predict trả (200, {\"score\": số đã nhân đôi}) hoặc (400, {\"error\": \"invalid_input\"}). Kiểm output chính xác theo case[\"clean\"], [\"missing\"], [\"weight\"] và [\"expected\"]. Giữ đoạn audit cuối. Hàm audit chạy test với bản đúng và bản lỗi. predict ở đây mô phỏng handler độc lập.",
+      "language": "python",
+      "packages": "standard",
+      "starter": "def clean_data(raw):\n    text = raw.strip()\n    if not text:\n        raise ValueError(\"missing\")\n    return int(text)\n\ndef make_feature(n):\n    return n * 2\n\ndef predict(body):\n    try:\n        return 200, {\"score\": make_feature(clean_data(body[\"value\"]))}\n    except (KeyError, TypeError, ValueError):\n        return 400, {\"error\": \"invalid_input\"}\n\ndef audit(test, good, bad, case):\n    test(good, case)\n    try:\n        test(bad, case)\n    except AssertionError:\n        return True\n    return False\n\ndef bad_clean(raw):\n    return int(raw.strip() or \"0\")\n\ndef bad_feature(n):\n    return n + 2\n\ndef bad_predict(body):\n    if not body[\"value\"].strip():\n        return 200, {\"score\": 0}\n    return predict(body)\n\nmutants = [bad_clean, bad_feature, bad_predict]\nimport json\nfrom pathlib import Path\n\ndef test_clean(clean_data, case):\n    pass\n\ndef test_feature(make_feature, case):\n    pass\n\ndef test_predict(predict, case):\n    pass\n\ncase = json.loads(Path(\"data.json\").read_text(encoding=\"utf8\"))\n\nresult = {\"clean\": audit(test_clean, clean_data, mutants[0], case),\n          \"feature\": audit(test_feature, make_feature, mutants[1], case),\n          \"predict\": audit(test_predict, predict, mutants[2], case)}\n",
+      "fixtures": [
+        {
+          "id": "case.0",
+          "files": [
+            {
+              "name": "data.json",
+              "text": "{\"weight\":4,\"clean\":\" 4 \",\"missing\":\" \",\"expected\":8,\"threshold\":3}"
+            }
+          ],
+          "tables": []
+        },
+        {
+          "id": "case.1",
+          "files": [
+            {
+              "name": "data.json",
+              "text": "{\"weight\":9,\"clean\":\" 9 \",\"missing\":\"   \",\"expected\":18,\"threshold\":7}"
+            }
+          ],
+          "tables": []
+        }
+      ],
+      "contract": {
+        "output": "result",
+        "functions": [
+          "test_clean",
+          "test_feature",
+          "test_predict"
+        ],
+        "vectorized": false
+      }
+    },
+    {
+      "kind": "code",
+      "id": "test.mutations.1",
+      "title": "Viết test bắt ba regression",
+      "description": "Hoàn thiện test_clean(clean_data, case), test_feature(make_feature, case) và test_predict(predict, case). Kiểm clean_data cho số có dấu cách và phải ném ValueError khi rỗng. make_feature phải nhân đôi. predict trả (200, {\"score\": số đã nhân đôi}) hoặc (400, {\"error\": \"invalid_input\"}). Kiểm output chính xác theo case[\"clean\"], [\"missing\"], [\"weight\"] và [\"expected\"]. Giữ đoạn audit cuối. Hàm audit chạy test với bản đúng và bản lỗi. predict ở đây mô phỏng handler độc lập.",
+      "language": "python",
+      "packages": "standard",
+      "starter": "def clean_data(raw):\n    text = raw.strip()\n    if not text:\n        raise ValueError(\"missing\")\n    return int(text)\n\ndef make_feature(n):\n    return n * 2\n\ndef predict(body):\n    try:\n        return 200, {\"score\": make_feature(clean_data(body[\"value\"]))}\n    except (KeyError, TypeError, ValueError):\n        return 400, {\"error\": \"invalid_input\"}\n\ndef audit(test, good, bad, case):\n    test(good, case)\n    try:\n        test(bad, case)\n    except AssertionError:\n        return True\n    return False\n\ndef bad_clean(raw):\n    return int(raw.strip() or \"0\")\n\ndef bad_feature(n):\n    return n + 2\n\ndef bad_predict(body):\n    if not body[\"value\"].strip():\n        return 200, {\"score\": 0}\n    return predict(body)\n\nmutants = [bad_clean, bad_feature, bad_predict]\nimport json\nfrom pathlib import Path\n\ndef test_clean(clean_data, case):\n    pass\n\ndef test_feature(make_feature, case):\n    pass\n\ndef test_predict(predict, case):\n    pass\n\ncase = json.loads(Path(\"data.json\").read_text(encoding=\"utf8\"))\n\nresult = {\"clean\": audit(test_clean, clean_data, mutants[0], case),\n          \"feature\": audit(test_feature, make_feature, mutants[1], case),\n          \"predict\": audit(test_predict, predict, mutants[2], case)}\n",
+      "fixtures": [
+        {
+          "id": "case.0",
+          "files": [
+            {
+              "name": "data.json",
+              "text": "{\"weight\":6,\"clean\":\" 6 \",\"missing\":\"\",\"expected\":12,\"threshold\":5}"
+            }
+          ],
+          "tables": []
+        },
+        {
+          "id": "case.1",
+          "files": [
+            {
+              "name": "data.json",
+              "text": "{\"weight\":9,\"clean\":\" 9 \",\"missing\":\"   \",\"expected\":18,\"threshold\":7}"
+            }
+          ],
+          "tables": []
+        }
+      ],
+      "contract": {
+        "output": "result",
+        "functions": [
+          "test_clean",
+          "test_feature",
+          "test_predict"
+        ],
+        "vectorized": false
+      }
+    }
+  ],
+  "guide": {
+    "intro": "Test cần xác nhận điều gì phải đúng khi input thay đổi. Arena chạy bộ test bạn viết trên hàm đạt và ba biến thể lỗi để đo khả năng bắt regression.",
+    "next": "Chạy test mẫu, rồi viết điều kiện cho dữ liệu rỗng và đáp ứng predict trên fixture mới.",
+    "methods": [
+      {
+        "label": "Kiểm từng tầng",
+        "description": "Unit test gọi hàm độc lập trên input nhỏ. Integration test kiểm phối hợp nhiều phần, chẳng hạn handler gọi validate, feature và model. Data test kiểm kiểu, miền hoặc uniqueness. Sanity test model có thể kiểm score hữu hạn và đúng shape."
+      },
+      {
+        "label": "Fixture và tính lặp lại",
+        "description": "Fixture nhỏ cố định làm thất bại tái hiện được. Dùng mock hoặc dependency injection để thay mạng, clock và model thật khi phạm vi test không cần chúng."
+      },
+      {
+        "label": "Assert đúng điều kiện",
+        "description": "assert so giá trị cụ thể. pytest.raises kiểm exception mong đợi. Regression test lưu lại điều kiện tái hiện lỗi đã sửa. Kiểm mã lỗi và payload ở đường xử lý không hợp lệ."
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "testing.source1",
+      "publisher": "pytest",
+      "title": "How to write assertions",
+      "url": "https://docs.pytest.org/en/stable/how-to/assert.html",
+      "purpose": "Đối chiếu assert, exception và chẩn đoán lỗi kiểm thử.",
+      "versionScope": "Tài liệu tham chiếu",
+      "retrievedOn": "2026-11-26",
+      "topicIds": [
+        41
+      ],
+      "licenseStatus": "reference_link_only_no_copied_assets",
+      "attribution": "pytest",
+      "notes": "Đọc sâu tùy chọn."
+    }
+  ],
+  "variantSets": [
+    {
+      "id": "testing.layers.variants",
+      "fixtureRef": "testing.layers.fixtures",
+      "variants": [
+        {
+          "id": "testing.layers.a",
+          "context": "Chuyển đổi điểm từ dữ liệu thô và xử lý POST /predict.",
+          "solution": "Một hàm là unit. Nhiều bước phối hợp là integration. Kiểu/miền là data check. Lỗi tái hiện thành regression.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "unit",
+              "label": "Kiểm một hàm chuyển đổi thuần",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Unit test"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Integration test toàn dịch vụ"
+                }
+              ],
+              "feedback": "Phạm vi chỉ có một hàm."
+            },
+            {
+              "kind": "choice",
+              "id": "int",
+              "label": "Kiểm handler gọi đúng validate và predict",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Kiểm lint"
+                },
+                {
+                  "id": "correct",
+                  "label": "Integration test"
+                }
+              ],
+              "feedback": "Cần quan sát phối hợp giữa các phần."
+            },
+            {
+              "kind": "choice",
+              "id": "data",
+              "label": "Kiểm key không rỗng và duy nhất",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Data validation test"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Thay đổi metric huấn luyện"
+                }
+              ],
+              "feedback": "Kiểm tính hợp lệ của dữ liệu."
+            },
+            {
+              "kind": "choice",
+              "id": "sanity",
+              "label": "Kiểm nhãn dự đoán thuộc tập cho phép",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Chỉ snapshot toàn bộ log"
+                },
+                {
+                  "id": "correct",
+                  "label": "Model sanity test"
+                }
+              ],
+              "feedback": "Nêu trực tiếp miền đầu ra."
+            }
+          ]
+        },
+        {
+          "id": "testing.layers.b",
+          "context": "Pipeline load feature, model và trả dự đoán.",
+          "solution": "Một hàm là unit. Nhiều bước phối hợp là integration. Kiểu/miền là data check. Lỗi tái hiện thành regression.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "unit",
+              "label": "Kiểm một hàm chuyển đổi thuần",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Integration test toàn dịch vụ"
+                },
+                {
+                  "id": "correct",
+                  "label": "Unit test"
+                }
+              ],
+              "feedback": "Phạm vi chỉ có một hàm."
+            },
+            {
+              "kind": "choice",
+              "id": "int",
+              "label": "Kiểm handler gọi đúng validate và predict",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Integration test"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Kiểm lint"
+                }
+              ],
+              "feedback": "Cần quan sát phối hợp giữa các phần."
+            },
+            {
+              "kind": "choice",
+              "id": "data",
+              "label": "Kiểm key không rỗng và duy nhất",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Thay đổi metric huấn luyện"
+                },
+                {
+                  "id": "correct",
+                  "label": "Data validation test"
+                }
+              ],
+              "feedback": "Kiểm tính hợp lệ của dữ liệu."
+            },
+            {
+              "kind": "choice",
+              "id": "sanity",
+              "label": "Kiểm nhãn dự đoán thuộc tập cho phép",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Model sanity test"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Chỉ snapshot toàn bộ log"
+                }
+              ],
+              "feedback": "Nêu trực tiếp miền đầu ra."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "testing.api.variants",
+      "fixtureRef": "testing.api.fixtures",
+      "variants": [
+        {
+          "id": "testing.api.a",
+          "context": "clean_data chấp nhận chuỗi số và từ chối rỗng.",
+          "solution": "Kiểm đầu ra bằng assert. pytest.raises(ValueError) chỉ bắt đúng lỗi mong đợi. Fixture cố định và mock tách phụ thuộc.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "raises",
+              "label": "Xác nhận input rỗng phải ném ValueError",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "with pytest.raises(ValueError): clean_data(\"\")"
+                },
+                {
+                  "id": "wrong",
+                  "label": "assert clean_data(\"\") is not None"
+                }
+              ],
+              "feedback": "Bài yêu cầu exception, không yêu cầu giá trị trả về."
+            },
+            {
+              "kind": "choice",
+              "id": "fixture",
+              "label": "Tạo input lặp lại giữa các test",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Tải phiên bản hiện tại của dữ liệu production"
+                },
+                {
+                  "id": "correct",
+                  "label": "Dùng fixture dữ liệu nhỏ cố định"
+                }
+              ],
+              "feedback": "Fixture tránh thay đổi ngoại sinh."
+            },
+            {
+              "kind": "choice",
+              "id": "mock",
+              "label": "Cô lập call sang dịch vụ khác",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Thay dependency bằng fake có đáp ứng đã biết"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Cho test chờ mạng thật ở mọi lần chạy"
+                }
+              ],
+              "feedback": "Mock hoặc fake giúp cô lập phạm vi."
+            }
+          ]
+        },
+        {
+          "id": "testing.api.b",
+          "context": "API hoạt động với model xác định cục bộ.",
+          "solution": "Kiểm đầu ra bằng assert. pytest.raises(ValueError) chỉ bắt đúng lỗi mong đợi. Fixture cố định và mock tách phụ thuộc.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "raises",
+              "label": "Xác nhận input rỗng phải ném ValueError",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "assert clean_data(\"\") is not None"
+                },
+                {
+                  "id": "correct",
+                  "label": "with pytest.raises(ValueError): clean_data(\"\")"
+                }
+              ],
+              "feedback": "Bài yêu cầu exception, không yêu cầu giá trị trả về."
+            },
+            {
+              "kind": "choice",
+              "id": "fixture",
+              "label": "Tạo input lặp lại giữa các test",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Dùng fixture dữ liệu nhỏ cố định"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Tải phiên bản hiện tại của dữ liệu production"
+                }
+              ],
+              "feedback": "Fixture tránh thay đổi ngoại sinh."
+            },
+            {
+              "kind": "choice",
+              "id": "mock",
+              "label": "Cô lập call sang dịch vụ khác",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Cho test chờ mạng thật ở mọi lần chạy"
+                },
+                {
+                  "id": "correct",
+                  "label": "Thay dependency bằng fake có đáp ứng đã biết"
+                }
+              ],
+              "feedback": "Mock hoặc fake giúp cô lập phạm vi."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "testing.pitfalls.variants",
+      "fixtureRef": "testing.pitfalls.fixtures",
+      "variants": [
+        {
+          "id": "testing.pitfalls.a",
+          "context": "Test cũ chỉ assert response tồn tại.",
+          "solution": "Thêm trường hợp rỗng, kiểm status và nội dung cụ thể, chuyển phụ thuộc về fixture cố định.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "status",
+              "label": "Củng cố test API",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "assert đúng 400 và mã invalid_input khi input rỗng"
+                },
+                {
+                  "id": "wrong",
+                  "label": "assert response is not None"
+                }
+              ],
+              "feedback": "Một đáp ứng 200 sai vẫn có thể tồn tại."
+            },
+            {
+              "kind": "choice",
+              "id": "network",
+              "label": "Giữ kết quả lặp lại",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Chỉ chạy lại khi mạng lỗi"
+                },
+                {
+                  "id": "correct",
+                  "label": "Dùng fixture hoặc fake đã xác định trước"
+                }
+              ],
+              "feedback": "Phụ thuộc thật tạo biến động không liên quan."
+            }
+          ]
+        },
+        {
+          "id": "testing.pitfalls.b",
+          "context": "Test chạy lúc được lúc không vì gọi dịch vụ thật.",
+          "solution": "Thêm trường hợp rỗng, kiểm status và nội dung cụ thể, chuyển phụ thuộc về fixture cố định.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "status",
+              "label": "Củng cố test API",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "assert response is not None"
+                },
+                {
+                  "id": "correct",
+                  "label": "assert đúng 400 và mã invalid_input khi input rỗng"
+                }
+              ],
+              "feedback": "Một đáp ứng 200 sai vẫn có thể tồn tại."
+            },
+            {
+              "kind": "choice",
+              "id": "network",
+              "label": "Giữ kết quả lặp lại",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Dùng fixture hoặc fake đã xác định trước"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Chỉ chạy lại khi mạng lỗi"
+                }
+              ],
+              "feedback": "Phụ thuộc thật tạo biến động không liên quan."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "testing.regression.variants",
+      "fixtureRef": "testing.regression.fixtures",
+      "variants": [
+        {
+          "id": "testing.regression.a",
+          "context": "Viết kiểm thử cho giao dịch có trọng số 4.",
+          "solution": "Kiểm đầu ra sạch, hệ số 2 và status/payload cụ thể cho hai đường predict.",
+          "fields": [],
+          "exercise": {
+            "kind": "code",
+            "lab": {
+              "kind": "code",
+              "id": "test.mutations.0",
+              "title": "Viết test bắt ba regression",
+              "description": "Hoàn thiện test_clean(clean_data, case), test_feature(make_feature, case) và test_predict(predict, case). Kiểm clean_data cho số có dấu cách và phải ném ValueError khi rỗng. make_feature phải nhân đôi. predict trả (200, {\"score\": số đã nhân đôi}) hoặc (400, {\"error\": \"invalid_input\"}). Kiểm output chính xác theo case[\"clean\"], [\"missing\"], [\"weight\"] và [\"expected\"]. Giữ đoạn audit cuối. Hàm audit chạy test với bản đúng và bản lỗi. predict ở đây mô phỏng handler độc lập.",
+              "language": "python",
+              "packages": "standard",
+              "starter": "def clean_data(raw):\n    text = raw.strip()\n    if not text:\n        raise ValueError(\"missing\")\n    return int(text)\n\ndef make_feature(n):\n    return n * 2\n\ndef predict(body):\n    try:\n        return 200, {\"score\": make_feature(clean_data(body[\"value\"]))}\n    except (KeyError, TypeError, ValueError):\n        return 400, {\"error\": \"invalid_input\"}\n\ndef audit(test, good, bad, case):\n    test(good, case)\n    try:\n        test(bad, case)\n    except AssertionError:\n        return True\n    return False\n\ndef bad_clean(raw):\n    return int(raw.strip() or \"0\")\n\ndef bad_feature(n):\n    return n + 2\n\ndef bad_predict(body):\n    if not body[\"value\"].strip():\n        return 200, {\"score\": 0}\n    return predict(body)\n\nmutants = [bad_clean, bad_feature, bad_predict]\nimport json\nfrom pathlib import Path\n\ndef test_clean(clean_data, case):\n    pass\n\ndef test_feature(make_feature, case):\n    pass\n\ndef test_predict(predict, case):\n    pass\n\ncase = json.loads(Path(\"data.json\").read_text(encoding=\"utf8\"))\n\nresult = {\"clean\": audit(test_clean, clean_data, mutants[0], case),\n          \"feature\": audit(test_feature, make_feature, mutants[1], case),\n          \"predict\": audit(test_predict, predict, mutants[2], case)}\n",
+              "fixtures": [
+                {
+                  "id": "case.0",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"weight\":4,\"clean\":\" 4 \",\"missing\":\" \",\"expected\":8,\"threshold\":3}"
+                    }
+                  ],
+                  "tables": []
+                },
+                {
+                  "id": "case.1",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"weight\":9,\"clean\":\" 9 \",\"missing\":\"   \",\"expected\":18,\"threshold\":7}"
+                    }
+                  ],
+                  "tables": []
+                }
+              ],
+              "contract": {
+                "output": "result",
+                "functions": [
+                  "test_clean",
+                  "test_feature",
+                  "test_predict"
+                ],
+                "vectorized": false
+              }
+            },
+            "expected": [
+              {
+                "clean": true,
+                "feature": true,
+                "predict": true
+              },
+              {
+                "clean": true,
+                "feature": true,
+                "predict": true
+              }
+            ],
+            "solution": "def clean_data(raw):\n    text = raw.strip()\n    if not text:\n        raise ValueError(\"missing\")\n    return int(text)\n\ndef make_feature(n):\n    return n * 2\n\ndef predict(body):\n    try:\n        return 200, {\"score\": make_feature(clean_data(body[\"value\"]))}\n    except (KeyError, TypeError, ValueError):\n        return 400, {\"error\": \"invalid_input\"}\n\ndef audit(test, good, bad, case):\n    test(good, case)\n    try:\n        test(bad, case)\n    except AssertionError:\n        return True\n    return False\n\ndef bad_clean(raw):\n    return int(raw.strip() or \"0\")\n\ndef bad_feature(n):\n    return n + 2\n\ndef bad_predict(body):\n    if not body[\"value\"].strip():\n        return 200, {\"score\": 0}\n    return predict(body)\n\nmutants = [bad_clean, bad_feature, bad_predict]\nimport json\nfrom pathlib import Path\n\ndef test_clean(clean_data, case):\n    assert clean_data(case[\"clean\"]) == case[\"weight\"]\n    try:\n        clean_data(case[\"missing\"])\n    except ValueError:\n        return\n    raise AssertionError(\"Thiếu ValueError với giá trị rỗng.\")\n\ndef test_feature(make_feature, case):\n    assert make_feature(case[\"weight\"]) == case[\"expected\"]\n\ndef test_predict(predict, case):\n    assert predict({\"value\": case[\"clean\"]}) == (200, {\"score\": case[\"expected\"]})\n    assert predict({\"value\": case[\"missing\"]}) == (400, {\"error\": \"invalid_input\"})\n\ncase = json.loads(Path(\"data.json\").read_text(encoding=\"utf8\"))\n\nresult = {\"clean\": audit(test_clean, clean_data, mutants[0], case),\n          \"feature\": audit(test_feature, make_feature, mutants[1], case),\n          \"predict\": audit(test_predict, predict, mutants[2], case)}\n",
+            "tolerance": 1e-8,
+            "feedback": "Đối chiếu đầu ra trên các bộ dữ liệu. Kiểm tên biến hoặc tệp, đơn vị và trường hợp biên."
+          }
+        },
+        {
+          "id": "testing.regression.b",
+          "context": "Viết kiểm thử cho giao dịch có trọng số 6.",
+          "solution": "Kiểm đầu ra sạch, hệ số 2 và status/payload cụ thể cho hai đường predict.",
+          "fields": [],
+          "exercise": {
+            "kind": "code",
+            "lab": {
+              "kind": "code",
+              "id": "test.mutations.1",
+              "title": "Viết test bắt ba regression",
+              "description": "Hoàn thiện test_clean(clean_data, case), test_feature(make_feature, case) và test_predict(predict, case). Kiểm clean_data cho số có dấu cách và phải ném ValueError khi rỗng. make_feature phải nhân đôi. predict trả (200, {\"score\": số đã nhân đôi}) hoặc (400, {\"error\": \"invalid_input\"}). Kiểm output chính xác theo case[\"clean\"], [\"missing\"], [\"weight\"] và [\"expected\"]. Giữ đoạn audit cuối. Hàm audit chạy test với bản đúng và bản lỗi. predict ở đây mô phỏng handler độc lập.",
+              "language": "python",
+              "packages": "standard",
+              "starter": "def clean_data(raw):\n    text = raw.strip()\n    if not text:\n        raise ValueError(\"missing\")\n    return int(text)\n\ndef make_feature(n):\n    return n * 2\n\ndef predict(body):\n    try:\n        return 200, {\"score\": make_feature(clean_data(body[\"value\"]))}\n    except (KeyError, TypeError, ValueError):\n        return 400, {\"error\": \"invalid_input\"}\n\ndef audit(test, good, bad, case):\n    test(good, case)\n    try:\n        test(bad, case)\n    except AssertionError:\n        return True\n    return False\n\ndef bad_clean(raw):\n    return int(raw.strip() or \"0\")\n\ndef bad_feature(n):\n    return n + 2\n\ndef bad_predict(body):\n    if not body[\"value\"].strip():\n        return 200, {\"score\": 0}\n    return predict(body)\n\nmutants = [bad_clean, bad_feature, bad_predict]\nimport json\nfrom pathlib import Path\n\ndef test_clean(clean_data, case):\n    pass\n\ndef test_feature(make_feature, case):\n    pass\n\ndef test_predict(predict, case):\n    pass\n\ncase = json.loads(Path(\"data.json\").read_text(encoding=\"utf8\"))\n\nresult = {\"clean\": audit(test_clean, clean_data, mutants[0], case),\n          \"feature\": audit(test_feature, make_feature, mutants[1], case),\n          \"predict\": audit(test_predict, predict, mutants[2], case)}\n",
+              "fixtures": [
+                {
+                  "id": "case.0",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"weight\":6,\"clean\":\" 6 \",\"missing\":\"\",\"expected\":12,\"threshold\":5}"
+                    }
+                  ],
+                  "tables": []
+                },
+                {
+                  "id": "case.1",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"weight\":9,\"clean\":\" 9 \",\"missing\":\"   \",\"expected\":18,\"threshold\":7}"
+                    }
+                  ],
+                  "tables": []
+                }
+              ],
+              "contract": {
+                "output": "result",
+                "functions": [
+                  "test_clean",
+                  "test_feature",
+                  "test_predict"
+                ],
+                "vectorized": false
+              }
+            },
+            "expected": [
+              {
+                "clean": true,
+                "feature": true,
+                "predict": true
+              },
+              {
+                "clean": true,
+                "feature": true,
+                "predict": true
+              }
+            ],
+            "solution": "def clean_data(raw):\n    text = raw.strip()\n    if not text:\n        raise ValueError(\"missing\")\n    return int(text)\n\ndef make_feature(n):\n    return n * 2\n\ndef predict(body):\n    try:\n        return 200, {\"score\": make_feature(clean_data(body[\"value\"]))}\n    except (KeyError, TypeError, ValueError):\n        return 400, {\"error\": \"invalid_input\"}\n\ndef audit(test, good, bad, case):\n    test(good, case)\n    try:\n        test(bad, case)\n    except AssertionError:\n        return True\n    return False\n\ndef bad_clean(raw):\n    return int(raw.strip() or \"0\")\n\ndef bad_feature(n):\n    return n + 2\n\ndef bad_predict(body):\n    if not body[\"value\"].strip():\n        return 200, {\"score\": 0}\n    return predict(body)\n\nmutants = [bad_clean, bad_feature, bad_predict]\nimport json\nfrom pathlib import Path\n\ndef test_clean(clean_data, case):\n    assert clean_data(case[\"clean\"]) == case[\"weight\"]\n    try:\n        clean_data(case[\"missing\"])\n    except ValueError:\n        return\n    raise AssertionError(\"Thiếu ValueError với giá trị rỗng.\")\n\ndef test_feature(make_feature, case):\n    assert make_feature(case[\"weight\"]) == case[\"expected\"]\n\ndef test_predict(predict, case):\n    assert predict({\"value\": case[\"clean\"]}) == (200, {\"score\": case[\"expected\"]})\n    assert predict({\"value\": case[\"missing\"]}) == (400, {\"error\": \"invalid_input\"})\n\ncase = json.loads(Path(\"data.json\").read_text(encoding=\"utf8\"))\n\nresult = {\"clean\": audit(test_clean, clean_data, mutants[0], case),\n          \"feature\": audit(test_feature, make_feature, mutants[1], case),\n          \"predict\": audit(test_predict, predict, mutants[2], case)}\n",
+            "tolerance": 1e-8,
+            "feedback": "Đối chiếu đầu ra trên các bộ dữ liệu. Kiểm tên biến hoặc tệp, đơn vị và trường hợp biên."
+          }
+        }
+      ]
+    }
+  ],
+  "integrity": {
+    "sha256": "07f893663448afc03e5dd2c9ffbb1476383f06a878b6986b518c6d98bdb0788e",
+    "sizeBytes": 21499
+  }
+}

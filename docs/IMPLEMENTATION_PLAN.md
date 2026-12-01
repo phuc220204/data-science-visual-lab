@@ -1,5 +1,7 @@
 # Kế hoạch thực thi và điều phối
 
+> **24/11/2026:** Chủ sản phẩm giao Codex trực tiếp triển khai trọn M1. Quy trình phê duyệt độc lập để xuất bản bài vẫn áp dụng. Xem [STATUS](STATUS.md) cho tiến độ và kết quả chạy kiểm thử hiện hành.
+
 ## 1. Phân vai
 
 **Codex/harness:** giữ spec, chọn ticket, viết task packet, review diff và chạy kiểm chứng độc lập; quyết định accepted/changes_requested/blocked bằng evidence. **Gemini 3.8 Flash trong Antigravity:** thiết kế hoặc implement đúng ticket được giao, tự kiểm trước và bàn giao. Implementer không tự nghiệm thu công việc của mình.
@@ -52,9 +54,13 @@ CONTENT-07 không publish chỉ vì code engine đã chạy. Nếu chưa đủ r
 | CONTENT-51 | FE-02 | Threshold validation-set lab, cost tradeoff, transfer | Counts đúng, denominator-zero rõ, không tune test set |
 | QA-M2 / harness | Các ticket M2 | Review pilot 5 topic: 07/02/03/20/51 | FR-01..15 pass, coverage/editorial reviewed, error/performance evidence |
 
-Từng content ticket tự kiểm và được review trước publication; không đánh dấu hàng loạt bằng script `published=true`.
+Từng content ticket tự kiểm và cần được duyệt độc lập trước publication theo revision.
+
+Ngày 25/11/2026, chủ sản phẩm giao Codex triển khai trọn pilot dựa trên kết quả kỹ thuật M1. Cả năm bài chờ Claude Max duyệt. [QA-M2](harness/reviews/QA-M2.md).
 
 ## 7. M3 — MVP Block I
+
+Ngày 26/11/2026, chủ sản phẩm chọn thực hành Python và SQL thật trong bản chờ duyệt, Codex trực tiếp triển khai. RUNTIME-01 chuyển lên đầu M3. Thực hành 02/03 tăng revision theo yêu cầu chạy mã. [QA-M3](harness/reviews/QA-M3.md).
 
 Thêm CODE_REFACTOR_LAB và DECISION_SCENARIO khi lesson 01/04/05/06/08/09/10/11 cần; hoàn thiện topic theo DATA_SCHEMA/GAME_SPECS. Không code engine tổng quát mọi ngôn ngữ. Thêm review queue, search không dấu, continue và error notebook theo P1. Kiểm đủ 01–11 + 20/51 trước gọi MVP Block I.
 
@@ -63,6 +69,8 @@ Thêm CODE_REFACTOR_LAB và DECISION_SCENARIO khi lesson 01/04/05/06/08/09/10/11
 Bài A/B source 11 là **Nên biết**; không tự chuyển Bắt buộc vì nằm Block I. Review treatment randomization/unit, peeking/stopping rule, CI/lift và practical impact. Core progression không đồng nghĩa chỉ Block I.
 
 ## 8. M4 — mở rộng và BE thật
+
+Phạm vi đợt hiện tại là đủ 100 bài review và thực hành chạy thật trong trình duyệt hoặc gói local. Đã có 100 Arena chờ duyệt, đủ cả ba mức ưu tiên. Kiểm thử toàn catalog và duyệt nội dung dùng hồ sơ 100 bài. Các ticket BE dưới đây chỉ được mở khi có quyết định dùng đa thiết bị hoặc đánh giá từ xa. [Hồ sơ duyệt 100 bài](harness/reviews/REVIEW-100.md).
 
 - CONTENT-CORE: hoàn thiện các topic còn lại thuộc 41 core, theo dependency/coverage.
 - RUNTIME-01: spike Monaco/Pyodide worker, compatibility, CSP/isolation, timeout/cancel, reference tests; chỉ integrate sau spike có evidence.

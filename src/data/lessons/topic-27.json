@@ -1,0 +1,1165 @@
+{
+  "lesson": {
+    "schemaVersion": 1,
+    "id": "topic.27",
+    "topicId": 27,
+    "scope": "topic",
+    "status": "review",
+    "revision": 1,
+    "title": "Time Series",
+    "objectives": [
+      {
+        "id": "temporal.concept",
+        "text": "Hiểu ACF/PACF và vai trò differencing."
+      },
+      {
+        "id": "temporal.tool",
+        "text": "Chọn resample, lag, ACF/PACF, ARIMA và splitter."
+      },
+      {
+        "id": "temporal.bug",
+        "text": "Tách thứ tự và chạy đúng số bước."
+      },
+      {
+        "id": "temporal.practice",
+        "text": "Tính seasonal naive, mô hình lag và ARIMA."
+      }
+    ],
+    "sourceRefs": [
+      {
+        "section": "objective",
+        "itemIndex": 0
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 0
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 1
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 2
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 3
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 4
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 5
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 6
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 7
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 0
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 1
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 2
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 3
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 0
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 0
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 1
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 2
+      },
+      {
+        "section": "doneCriteria",
+        "itemIndex": 0
+      }
+    ],
+    "sources": [
+      "temporal.source1"
+    ],
+    "game": {
+      "type": "PARAMETER_SIMULATOR",
+      "datasetRef": "timeseries.split.0",
+      "simulationId": "regression",
+      "controls": [
+        {
+          "id": "display",
+          "label": "Tình huống",
+          "min": 0,
+          "max": 1,
+          "step": 1,
+          "initial": 0
+        }
+      ]
+    },
+    "challenges": [
+      {
+        "id": "temporal.concept",
+        "pillar": "essence",
+        "required": true,
+        "prompt": "Phân biệt xu thế, mùa vụ và lag",
+        "variantSetId": "temporal.concept.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "temporal.concept.fixtures"
+        },
+        "hints": [
+          "Đọc tình huống.",
+          "Xác định điều cần kiểm.",
+          "Đối chiếu với ví dụ trong Khám phá."
+        ]
+      },
+      {
+        "id": "temporal.tool",
+        "pillar": "tooling",
+        "required": true,
+        "prompt": "Ghép pandas và statsmodels theo bước",
+        "variantSetId": "temporal.tool.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "temporal.tool.fixtures"
+        },
+        "hints": [
+          "Đọc tình huống.",
+          "Xác định điều cần kiểm.",
+          "Đối chiếu với ví dụ trong Khám phá."
+        ]
+      },
+      {
+        "id": "temporal.bug",
+        "pillar": "pitfall",
+        "required": true,
+        "prompt": "Chặn time leakage và horizon sai",
+        "variantSetId": "temporal.bug.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "temporal.bug.fixtures"
+        },
+        "hints": [
+          "Đọc tình huống.",
+          "Xác định điều cần kiểm.",
+          "Đối chiếu với ví dụ trong Khám phá."
+        ]
+      },
+      {
+        "id": "temporal.practice",
+        "pillar": "practice",
+        "required": true,
+        "prompt": "So ba dự báo bảy bước",
+        "variantSetId": "temporal.practice.variants",
+        "validator": {
+          "id": "runtime.code",
+          "version": 1,
+          "fixtureRef": "temporal.practice.fixtures"
+        },
+        "hints": [
+          "Đọc tên cột và hợp đồng đầu ra.",
+          "Chạy thử với fixture đang mở.",
+          "Kiểm trường hợp biên trước khi nộp."
+        ]
+      }
+    ],
+    "coverage": [
+      {
+        "section": "objective",
+        "itemIndex": 0,
+        "competencyId": "temporal.practice",
+        "challengeIds": [
+          "temporal.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 0,
+        "competencyId": "temporal.tool",
+        "challengeIds": [
+          "temporal.tool"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 1,
+        "competencyId": "temporal.concept",
+        "challengeIds": [
+          "temporal.concept"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 2,
+        "competencyId": "temporal.tool",
+        "challengeIds": [
+          "temporal.tool",
+          "temporal.bug",
+          "temporal.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 3,
+        "competencyId": "temporal.concept",
+        "challengeIds": [
+          "temporal.concept"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 4,
+        "competencyId": "temporal.concept",
+        "challengeIds": [
+          "temporal.concept",
+          "temporal.tool"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 5,
+        "competencyId": "temporal.tool",
+        "challengeIds": [
+          "temporal.tool",
+          "temporal.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 6,
+        "competencyId": "temporal.bug",
+        "challengeIds": [
+          "temporal.bug",
+          "temporal.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 7,
+        "competencyId": "temporal.bug",
+        "challengeIds": [
+          "temporal.bug",
+          "temporal.practice"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 0,
+        "competencyId": "temporal.tool",
+        "challengeIds": [
+          "temporal.tool",
+          "temporal.practice"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 1,
+        "competencyId": "temporal.concept",
+        "challengeIds": [
+          "temporal.concept",
+          "temporal.tool"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 2,
+        "competencyId": "temporal.tool",
+        "challengeIds": [
+          "temporal.tool",
+          "temporal.practice"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 3,
+        "competencyId": "temporal.bug",
+        "challengeIds": [
+          "temporal.bug"
+        ]
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 0,
+        "competencyId": "temporal.practice",
+        "challengeIds": [
+          "temporal.practice"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 0,
+        "competencyId": "temporal.bug",
+        "challengeIds": [
+          "temporal.bug"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 1,
+        "competencyId": "temporal.bug",
+        "challengeIds": [
+          "temporal.bug",
+          "temporal.practice"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 2,
+        "competencyId": "temporal.bug",
+        "challengeIds": [
+          "temporal.bug",
+          "temporal.practice"
+        ]
+      },
+      {
+        "section": "doneCriteria",
+        "itemIndex": 0,
+        "competencyId": "temporal.practice",
+        "challengeIds": [
+          "temporal.practice"
+        ]
+      }
+    ],
+    "passPolicy": {
+      "requiredPillars": [
+        "essence",
+        "tooling",
+        "pitfall",
+        "practice"
+      ]
+    }
+  },
+  "labs": [
+    {
+      "kind": "decision",
+      "id": "timeseries.split.0",
+      "title": "Xem feature có sẵn ở mốc dự báo",
+      "description": "Mô phỏng nhu cầu hằng ngày, cần dự báo trọn tuần từ ngày cuối train.",
+      "stages": [
+        {
+          "id": "calendar",
+          "label": "Thiếu ngày cuối tuần",
+          "options": [
+            {
+              "id": "a",
+              "label": "Đặt frequency và phân biệt missing với zero demand",
+              "note": "Lag 7 phải ứng với cùng nhịp tuần."
+            },
+            {
+              "id": "b",
+              "label": "Nén bỏ ngày thiếu",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "roll",
+          "label": "Rolling mean làm input dự báo ngày t",
+          "options": [
+            {
+              "id": "a",
+              "label": "rolling centered quanh t",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "b",
+              "label": "shift(1).rolling(window).mean()",
+              "note": "Dịch trước để chỉ dùng quá khứ."
+            }
+          ]
+        },
+        {
+          "id": "split",
+          "label": "Đánh giá bảy bước",
+          "options": [
+            {
+              "id": "a",
+              "label": "Walk-forward theo ngày, dự báo đủ horizon trong mỗi fold",
+              "note": "Validation tái hiện độ trễ của quyết định."
+            },
+            {
+              "id": "b",
+              "label": "Trộn mẫu và dự báo một bước",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "kind": "table",
+        "columns": [
+          "Ngày tương đối",
+          "Demand",
+          "Nguồn được dùng"
+        ],
+        "rows": [
+          [
+            -7,
+            20,
+            "Baseline mùa vụ"
+          ],
+          [
+            -1,
+            24,
+            "Lag 1 cuối kỳ"
+          ],
+          [
+            0,
+            null,
+            "Mốc khóa dữ liệu"
+          ],
+          [
+            1,
+            null,
+            "Dự báo đầu horizon"
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "decision",
+      "id": "timeseries.split.1",
+      "title": "Xem feature có sẵn ở mốc dự báo",
+      "description": "Mô phỏng nhu cầu hằng ngày, cần dự báo trọn tuần từ ngày cuối train.",
+      "stages": [
+        {
+          "id": "calendar",
+          "label": "Thiếu ngày cuối tuần",
+          "options": [
+            {
+              "id": "a",
+              "label": "Đặt frequency và phân biệt missing với zero demand",
+              "note": "Lag 7 phải ứng với cùng nhịp tuần."
+            },
+            {
+              "id": "b",
+              "label": "Nén bỏ ngày thiếu",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "roll",
+          "label": "Rolling mean làm input dự báo ngày t",
+          "options": [
+            {
+              "id": "a",
+              "label": "rolling centered quanh t",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "b",
+              "label": "shift(1).rolling(window).mean()",
+              "note": "Dịch trước để chỉ dùng quá khứ."
+            }
+          ]
+        },
+        {
+          "id": "split",
+          "label": "Đánh giá bảy bước",
+          "options": [
+            {
+              "id": "a",
+              "label": "Walk-forward theo ngày, dự báo đủ horizon trong mỗi fold",
+              "note": "Validation tái hiện độ trễ của quyết định."
+            },
+            {
+              "id": "b",
+              "label": "Trộn mẫu và dự báo một bước",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "kind": "table",
+        "columns": [
+          "Ngày tương đối",
+          "Demand",
+          "Nguồn được dùng"
+        ],
+        "rows": [
+          [
+            -7,
+            18,
+            "Baseline mùa vụ"
+          ],
+          [
+            -1,
+            30,
+            "Lag 1 cuối kỳ"
+          ],
+          [
+            0,
+            null,
+            "Mốc khóa dữ liệu"
+          ],
+          [
+            1,
+            null,
+            "Dự báo đầu horizon"
+          ]
+        ]
+      }
+    }
+  ],
+  "guide": {
+    "intro": "Cố định mốc dự báo và horizon trước khi tạo lag. So naive, mô hình lag và ARIMA trên cùng bảy ngày giữ riêng.",
+    "next": "Kiểm đường đi feature rồi chạy ba phương pháp trên fixture khác.",
+    "methods": [
+      {
+        "label": "Nhịp thời gian và thành phần chuỗi",
+        "description": "to_datetime, set_index và resample giúp đặt tần suất. Trend thay dài hạn, seasonality có chu kỳ lịch, cycle có nhịp thay đổi và noise là phần còn lại. Kiểm missing trước khi tạo lag."
+      },
+      {
+        "label": "Stationarity và model",
+        "description": "Differencing giảm xu thế trong các tình huống phù hợp. ADF hỗ trợ đọc unit root theo giả định. ACF xem tự tương quan, PACF xem quan hệ trực tiếp ở từng lag khi đã xét lag ngắn. ARIMA dựa sai phân và tự hồi quy/trung bình trượt. SARIMA thêm thành phần mùa vụ, exponential smoothing dùng trọng số giảm dần."
+      },
+      {
+        "label": "Giữ thời gian trong kiểm thử",
+        "description": "Tạo shift và rolling causal. TimeSeriesSplit hoặc walk-forward giữ thứ tự. Nếu dự báo nhiều bước, ở t+2 cần dùng dự đoán t+1 khi nhãn thật chưa có. So lỗi đúng horizon."
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "temporal.source1",
+      "publisher": "statsmodels",
+      "title": "Forecasting in statsmodels",
+      "url": "https://www.statsmodels.org/stable/examples/notebooks/generated/statespace_forecasting.html",
+      "purpose": "Đối chiếu dự báo ngoài mẫu và đánh giá theo thời gian.",
+      "versionScope": "Tài liệu tham chiếu",
+      "retrievedOn": "2026-11-26",
+      "topicIds": [
+        27
+      ],
+      "licenseStatus": "reference_link_only_no_copied_assets",
+      "attribution": "statsmodels",
+      "notes": "Đọc sâu tùy chọn."
+    }
+  ],
+  "variantSets": [
+    {
+      "id": "temporal.concept.variants",
+      "fixtureRef": "temporal.concept.fixtures",
+      "variants": [
+        {
+          "id": "temporal.concept.a",
+          "context": "Nhu cầu lặp theo thứ Hai.",
+          "solution": "Mùa vụ lặp theo lịch. Differencing có thể giảm trend. ACF/PACF mô tả cấu trúc tương quan theo lag.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "cycle",
+              "label": "Mẫu lặp mỗi tuần theo ngày",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Seasonality"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Nhiễu không có cấu trúc"
+                }
+              ],
+              "feedback": "Chu kỳ theo lịch là mùa vụ."
+            },
+            {
+              "kind": "choice",
+              "id": "differencing",
+              "label": "Phép biến đổi giảm xu thế tuyến tính điển hình",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Đảo ngẫu nhiên hàng"
+                },
+                {
+                  "id": "correct",
+                  "label": "Sai phân bậc một"
+                }
+              ],
+              "feedback": "Sai phân giữ thứ tự khi lấy chênh."
+            },
+            {
+              "kind": "choice",
+              "id": "acf",
+              "label": "Kiểm liên hệ với giá trị lag",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "ACF và PACF theo giả định"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Accuracy phân lớp trên hàng xáo"
+                }
+              ],
+              "feedback": "ACF/PACF mô tả cấu trúc phụ thuộc."
+            }
+          ]
+        },
+        {
+          "id": "temporal.concept.b",
+          "context": "Nhu cầu có trend dương chậm.",
+          "solution": "Mùa vụ lặp theo lịch. Differencing có thể giảm trend. ACF/PACF mô tả cấu trúc tương quan theo lag.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "cycle",
+              "label": "Mẫu lặp mỗi tuần theo ngày",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Nhiễu không có cấu trúc"
+                },
+                {
+                  "id": "correct",
+                  "label": "Seasonality"
+                }
+              ],
+              "feedback": "Chu kỳ theo lịch là mùa vụ."
+            },
+            {
+              "kind": "choice",
+              "id": "differencing",
+              "label": "Phép biến đổi giảm xu thế tuyến tính điển hình",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Sai phân bậc một"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Đảo ngẫu nhiên hàng"
+                }
+              ],
+              "feedback": "Sai phân giữ thứ tự khi lấy chênh."
+            },
+            {
+              "kind": "choice",
+              "id": "acf",
+              "label": "Kiểm liên hệ với giá trị lag",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Accuracy phân lớp trên hàng xáo"
+                },
+                {
+                  "id": "correct",
+                  "label": "ACF và PACF theo giả định"
+                }
+              ],
+              "feedback": "ACF/PACF mô tả cấu trúc phụ thuộc."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "temporal.tool.variants",
+      "fixtureRef": "temporal.tool.fixtures",
+      "variants": [
+        {
+          "id": "temporal.tool.a",
+          "context": "Đổi tick sang ngày, sau đó làm feature.",
+          "solution": "Chuyển index datetime, resample. shift tạo lag. Chọn ARIMA hoặc SARIMAX theo giả định và dùng TimeSeriesSplit.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "time",
+              "label": "Tổng hợp từ timestamp theo ngày",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "to_datetime, set_index, resample"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Chia train/test shuffle trước"
+                }
+              ],
+              "feedback": "Resample làm việc theo time index."
+            },
+            {
+              "kind": "choice",
+              "id": "feature",
+              "label": "Rolling mean causal cho dòng t",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "rolling(7, center=True).mean()"
+                },
+                {
+                  "id": "correct",
+                  "label": "shift(1).rolling(7).mean()"
+                }
+              ],
+              "feedback": "Dịch trước để không dùng t/tương lai."
+            },
+            {
+              "kind": "choice",
+              "id": "model",
+              "label": "Model thêm seasonal order",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "SARIMAX"
+                },
+                {
+                  "id": "wrong",
+                  "label": "DummyClassifier"
+                }
+              ],
+              "feedback": "SARIMAX mô tả cả thành phần mùa vụ."
+            }
+          ]
+        },
+        {
+          "id": "temporal.tool.b",
+          "context": "Đo forecast có thứ tự.",
+          "solution": "Chuyển index datetime, resample. shift tạo lag. Chọn ARIMA hoặc SARIMAX theo giả định và dùng TimeSeriesSplit.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "time",
+              "label": "Tổng hợp từ timestamp theo ngày",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Chia train/test shuffle trước"
+                },
+                {
+                  "id": "correct",
+                  "label": "to_datetime, set_index, resample"
+                }
+              ],
+              "feedback": "Resample làm việc theo time index."
+            },
+            {
+              "kind": "choice",
+              "id": "feature",
+              "label": "Rolling mean causal cho dòng t",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "shift(1).rolling(7).mean()"
+                },
+                {
+                  "id": "wrong",
+                  "label": "rolling(7, center=True).mean()"
+                }
+              ],
+              "feedback": "Dịch trước để không dùng t/tương lai."
+            },
+            {
+              "kind": "choice",
+              "id": "model",
+              "label": "Model thêm seasonal order",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "DummyClassifier"
+                },
+                {
+                  "id": "correct",
+                  "label": "SARIMAX"
+                }
+              ],
+              "feedback": "SARIMAX mô tả cả thành phần mùa vụ."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "temporal.bug.variants",
+      "fixtureRef": "temporal.bug.fixtures",
+      "variants": [
+        {
+          "id": "temporal.bug.a",
+          "context": "Validation hiện dùng split ngẫu nhiên.",
+          "solution": "Walk-forward giữ thứ tự. Dự báo bảy bước ở từng mốc, chỉ dùng quan sát tới mốc.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "split",
+              "label": "Chọn splitter",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "TimeSeriesSplit hoặc walk-forward"
+                },
+                {
+                  "id": "wrong",
+                  "label": "train_test_split(shuffle=True)"
+                }
+              ],
+              "feedback": "Giữ thứ tự mô phỏng dữ liệu tương lai."
+            },
+            {
+              "kind": "choice",
+              "id": "horizon",
+              "label": "Tại bước hai khi không có nhãn bước một",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Dùng nhãn thật bước một trong holdout"
+                },
+                {
+                  "id": "correct",
+                  "label": "Dùng dự đoán bước một nếu model lag đệ quy"
+                }
+              ],
+              "feedback": "Đọc nhãn làm forecast thuận lợi giả."
+            }
+          ]
+        },
+        {
+          "id": "temporal.bug.b",
+          "context": "Yêu cầu dự báo bảy bước nhưng bài chấm one-step.",
+          "solution": "Walk-forward giữ thứ tự. Dự báo bảy bước ở từng mốc, chỉ dùng quan sát tới mốc.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "split",
+              "label": "Chọn splitter",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "train_test_split(shuffle=True)"
+                },
+                {
+                  "id": "correct",
+                  "label": "TimeSeriesSplit hoặc walk-forward"
+                }
+              ],
+              "feedback": "Giữ thứ tự mô phỏng dữ liệu tương lai."
+            },
+            {
+              "kind": "choice",
+              "id": "horizon",
+              "label": "Tại bước hai khi không có nhãn bước một",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Dùng dự đoán bước một nếu model lag đệ quy"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Dùng nhãn thật bước một trong holdout"
+                }
+              ],
+              "feedback": "Đọc nhãn làm forecast thuận lợi giả."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "temporal.practice.variants",
+      "fixtureRef": "temporal.practice.fixtures",
+      "variants": [
+        {
+          "id": "temporal.practice.a",
+          "context": "Dự báo cho chuỗi tuần A.",
+          "solution": "Fit chỉ train, so sai số trên horizon khóa.",
+          "fields": [],
+          "exercise": {
+            "kind": "code",
+            "lab": {
+              "kind": "code",
+              "id": "timeseries.forecast.0",
+              "title": "Dự báo nhu cầu cố định bảy bước",
+              "description": "Viết forecast(case). Dùng train trước split. Seasonal naive lặp bảy điểm cuối. Lag model là numpy.linalg.lstsq với intercept và lag 1, lag 7, fit tại t=7..len(train)-1. Dự báo đệ quy bảy bước bằng chính dự đoán trước, không lấy nhãn holdout. Fit statsmodels ARIMA(train,order=(1,1,0),enforce_stationarity=False) rồi forecast(horizon). Trả seasonal_naive, lags, arima, mỗi khóa gồm forecast và mae trên horizon giữ riêng. Giữ số thực chưa làm tròn.",
+              "language": "python",
+              "packages": "statsmodels",
+              "starter": "# Viết lời giải ở đây.\n",
+              "fixtures": [
+                {
+                  "id": "case.0",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"values\":[22,19.51,24.02,21.53,23.04,19.55,19.63,24.14,21.65,26.16,23.67,23.75,20.26,21.77,26.28,23.79,28.3,24.38,25.89,22.4,23.91,28.42,24.5,29.01,26.52,28.03,24.54,26.05,29.13,26.64,31.15,28.66,30.17,25.25],\"split\":27,\"horizon\":7}"
+                    }
+                  ],
+                  "tables": []
+                },
+                {
+                  "id": "case.1",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"values\":[30.26,27.77,32.28,29.79,31.3,26.38,27.89,32.4,29.91,34.42,30.5,32.01,28.52,30.03,34.54,32.05,35.13,32.64,34.15,30.66,32.17,35.25,32.76,37.27,34.78,36.29,32.8,32.88,37.39,34.9,39.41,36.92,37,33.51],\"split\":27,\"horizon\":7}"
+                    }
+                  ],
+                  "tables": []
+                }
+              ],
+              "contract": {
+                "output": "result",
+                "functions": [
+                  "forecast"
+                ],
+                "vectorized": false
+              }
+            },
+            "expected": [
+              {
+                "seasonal_naive": {
+                  "forecast": [
+                    23.91,
+                    28.42,
+                    24.5,
+                    29.01,
+                    26.52,
+                    28.03,
+                    24.54
+                  ],
+                  "mae": 1.731428571428571
+                },
+                "lags": {
+                  "forecast": [
+                    25.674877085977187,
+                    30.0043072933688,
+                    25.959887395361992,
+                    30.563457742983044,
+                    27.89632005215509,
+                    29.507146581278683,
+                    26.02513336426115
+                  ],
+                  "mae": 0.673964542839137
+                },
+                "arima": {
+                  "forecast": [
+                    26.82968713857485,
+                    25.32749023526218,
+                    26.313037779424363,
+                    25.666448800534727,
+                    26.09065695781541,
+                    25.812346367040266,
+                    25.99493782269292
+                  ],
+                  "mae": 2.5806635458844034
+                }
+              },
+              {
+                "seasonal_naive": {
+                  "forecast": [
+                    32.17,
+                    35.25,
+                    32.76,
+                    37.27,
+                    34.78,
+                    36.29,
+                    32.8
+                  ],
+                  "mae": 1.527142857142857
+                },
+                "lags": {
+                  "forecast": [
+                    33.86668197625275,
+                    36.691876551326814,
+                    34.406319013957,
+                    38.544831253599455,
+                    36.25872067561135,
+                    37.64498273555082,
+                    34.44261433126027
+                  ],
+                  "mae": 0.7546473640813167
+                },
+                "arima": {
+                  "forecast": [
+                    35.08070080998427,
+                    33.59027210377713,
+                    34.564261203338866,
+                    33.92776328692445,
+                    34.34371208735988,
+                    34.0718912374845,
+                    34.24952505767974
+                  ],
+                  "mae": 2.5803322783970253
+                }
+              }
+            ],
+            "solution": "import json\nfrom pathlib import Path\nimport numpy as np\nfrom numpy.linalg import lstsq\nfrom statsmodels.tsa.arima.model import ARIMA\n\ndef forecast(case):\n    series = np.asarray(case[\"values\"])\n    cut, horizon = case[\"split\"], case[\"horizon\"]\n    train = series[:cut]\n    target = series[cut:cut+horizon]\n    rows = [[1, train[t-1], train[t-7]] for t in range(7, len(train))]\n    coeff = lstsq(rows, train[7:], rcond=None)[0]\n    known = train.tolist()\n    lag = []\n    for _ in range(horizon):\n        next_y = float(np.dot(coeff, [1, known[-1], known[-7]]))\n        lag.append(next_y)\n        known.append(next_y)\n    arima = ARIMA(train, order=(1, 1, 0), enforce_stationarity=False).fit().forecast(horizon)\n    methods = {\"seasonal_naive\": train[-7:].tolist(), \"lags\": lag, \"arima\": arima.tolist()}\n    return {key: {\"forecast\": prediction, \"mae\": float(np.mean(np.abs(np.asarray(prediction)-target)))}\n            for key, prediction in methods.items()}\n\nresult = forecast(json.loads(Path(\"data.json\").read_text(encoding=\"utf8\")))\n",
+            "tolerance": 0.00015,
+            "feedback": "Đối chiếu đầu ra trên các bộ dữ liệu. Kiểm tên biến hoặc tệp, đơn vị và trường hợp biên."
+          }
+        },
+        {
+          "id": "temporal.practice.b",
+          "context": "Dự báo cho chuỗi tuần B.",
+          "solution": "Fit chỉ train, so sai số trên horizon khóa.",
+          "fields": [],
+          "exercise": {
+            "kind": "code",
+            "lab": {
+              "kind": "code",
+              "id": "timeseries.forecast.1",
+              "title": "Dự báo nhu cầu cố định bảy bước",
+              "description": "Viết forecast(case). Dùng train trước split. Seasonal naive lặp bảy điểm cuối. Lag model là numpy.linalg.lstsq với intercept và lag 1, lag 7, fit tại t=7..len(train)-1. Dự báo đệ quy bảy bước bằng chính dự đoán trước, không lấy nhãn holdout. Fit statsmodels ARIMA(train,order=(1,1,0),enforce_stationarity=False) rồi forecast(horizon). Trả seasonal_naive, lags, arima, mỗi khóa gồm forecast và mae trên horizon giữ riêng. Giữ số thực chưa làm tròn.",
+              "language": "python",
+              "packages": "statsmodels",
+              "starter": "# Viết lời giải ở đây.\n",
+              "fixtures": [
+                {
+                  "id": "case.0",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"values\":[26.13,23.64,28.15,25.66,27.17,22.25,23.76,28.27,25.78,30.29,27.8,27.88,24.39,25.9,30.41,27.92,31,28.51,30.02,26.53,28.04,32.55,28.63,33.14,30.65,32.16,28.67,28.75,33.26,30.77,35.28,32.79,34.3,29.38],\"split\":27,\"horizon\":7}"
+                    }
+                  ],
+                  "tables": []
+                },
+                {
+                  "id": "case.1",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"values\":[30.26,27.77,32.28,29.79,31.3,26.38,27.89,32.4,29.91,34.42,30.5,32.01,28.52,30.03,34.54,32.05,35.13,32.64,34.15,30.66,32.17,35.25,32.76,37.27,34.78,36.29,32.8,32.88,37.39,34.9,39.41,36.92,37,33.51],\"split\":27,\"horizon\":7}"
+                    }
+                  ],
+                  "tables": []
+                }
+              ],
+              "contract": {
+                "output": "result",
+                "functions": [
+                  "forecast"
+                ],
+                "vectorized": false
+              }
+            },
+            "expected": [
+              {
+                "seasonal_naive": {
+                  "forecast": [
+                    28.04,
+                    32.55,
+                    28.63,
+                    33.14,
+                    30.65,
+                    32.16,
+                    28.67
+                  ],
+                  "mae": 1.5271428571428574
+                },
+                "lags": {
+                  "forecast": [
+                    29.841801816094588,
+                    34.05843249863751,
+                    30.18015456657532,
+                    34.60251496436716,
+                    32.067972539565716,
+                    33.59898389952107,
+                    30.236692984912047
+                  ],
+                  "mae": 0.7767573328021246
+                },
+                "arima": {
+                  "forecast": [
+                    30.833693951677244,
+                    29.49226944837504,
+                    30.323911879442843,
+                    29.808318842749557,
+                    30.127970858514647,
+                    29.929796321794772,
+                    30.052658512762463
+                  ],
+                  "mae": 2.782012159080406
+                }
+              },
+              {
+                "seasonal_naive": {
+                  "forecast": [
+                    32.17,
+                    35.25,
+                    32.76,
+                    37.27,
+                    34.78,
+                    36.29,
+                    32.8
+                  ],
+                  "mae": 1.527142857142857
+                },
+                "lags": {
+                  "forecast": [
+                    33.86668197625275,
+                    36.691876551326814,
+                    34.406319013957,
+                    38.544831253599455,
+                    36.25872067561135,
+                    37.64498273555082,
+                    34.44261433126027
+                  ],
+                  "mae": 0.7546473640813167
+                },
+                "arima": {
+                  "forecast": [
+                    35.08070080998427,
+                    33.59027210377713,
+                    34.564261203338866,
+                    33.92776328692445,
+                    34.34371208735988,
+                    34.0718912374845,
+                    34.24952505767974
+                  ],
+                  "mae": 2.5803322783970253
+                }
+              }
+            ],
+            "solution": "import json\nfrom pathlib import Path\nimport numpy as np\nfrom numpy.linalg import lstsq\nfrom statsmodels.tsa.arima.model import ARIMA\n\ndef forecast(case):\n    series = np.asarray(case[\"values\"])\n    cut, horizon = case[\"split\"], case[\"horizon\"]\n    train = series[:cut]\n    target = series[cut:cut+horizon]\n    rows = [[1, train[t-1], train[t-7]] for t in range(7, len(train))]\n    coeff = lstsq(rows, train[7:], rcond=None)[0]\n    known = train.tolist()\n    lag = []\n    for _ in range(horizon):\n        next_y = float(np.dot(coeff, [1, known[-1], known[-7]]))\n        lag.append(next_y)\n        known.append(next_y)\n    arima = ARIMA(train, order=(1, 1, 0), enforce_stationarity=False).fit().forecast(horizon)\n    methods = {\"seasonal_naive\": train[-7:].tolist(), \"lags\": lag, \"arima\": arima.tolist()}\n    return {key: {\"forecast\": prediction, \"mae\": float(np.mean(np.abs(np.asarray(prediction)-target)))}\n            for key, prediction in methods.items()}\n\nresult = forecast(json.loads(Path(\"data.json\").read_text(encoding=\"utf8\")))\n",
+            "tolerance": 0.00015,
+            "feedback": "Đối chiếu đầu ra trên các bộ dữ liệu. Kiểm tên biến hoặc tệp, đơn vị và trường hợp biên."
+          }
+        }
+      ]
+    }
+  ],
+  "integrity": {
+    "sha256": "56a3fbf25ac05b82bd2a953c1e7d4c6fbd4899e9f41ce9af297f285133f7d3c5",
+    "sizeBytes": 16707
+  }
+}

@@ -1,0 +1,1134 @@
+{
+  "lesson": {
+    "schemaVersion": 1,
+    "id": "topic.19",
+    "topicId": 19,
+    "scope": "topic",
+    "status": "review",
+    "revision": 1,
+    "title": "Cross-Validation",
+    "objectives": [
+      {
+        "id": "cvx.split",
+        "text": "Phân biệt IID, stratify, group, time và nested CV."
+      },
+      {
+        "id": "cvx.tools",
+        "text": "Chọn cross_val_score, cross_validate, cross_val_predict."
+      },
+      {
+        "id": "cvx.pitfall",
+        "text": "Kiểm thực thể, thời gian và variance trước kết luận."
+      },
+      {
+        "id": "cvx.compare",
+        "text": "Đo tỷ lệ lớp giữ lại và xác minh không giao group bằng dữ liệu thực thi."
+      }
+    ],
+    "sourceRefs": [
+      {
+        "section": "objective",
+        "itemIndex": 0
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 0
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 1
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 2
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 3
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 4
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 5
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 0
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 1
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 0
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 1
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 0
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 1
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 2
+      },
+      {
+        "section": "doneCriteria",
+        "itemIndex": 0
+      }
+    ],
+    "sources": [
+      "cvx.source1"
+    ],
+    "game": {
+      "type": "PARAMETER_SIMULATOR",
+      "datasetRef": "cv.audit",
+      "simulationId": "sampling",
+      "controls": [
+        {
+          "id": "display",
+          "label": "Tình huống",
+          "min": 0,
+          "max": 1,
+          "step": 1,
+          "initial": 0
+        }
+      ]
+    },
+    "challenges": [
+      {
+        "id": "cvx.split",
+        "pillar": "essence",
+        "required": true,
+        "prompt": "Chọn splitter theo cách sinh dữ liệu",
+        "variantSetId": "cvx.split.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "cvx.split.fixtures"
+        },
+        "hints": [
+          "Tìm khóa thực thể.",
+          "Xác định thứ tự thời gian.",
+          "Vòng trong tune, vòng ngoài đánh giá."
+        ]
+      },
+      {
+        "id": "cvx.tools",
+        "pillar": "tooling",
+        "required": true,
+        "prompt": "Đọc API chấm, nhiều metric và dự đoán held-out",
+        "variantSetId": "cvx.tools.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "cvx.tools.fixtures"
+        },
+        "hints": [
+          "score trả điểm từng fold.",
+          "validate hỗ trợ nhiều chỉ số.",
+          "predict trả dự đoán ra khỏi fold với partition phù hợp."
+        ]
+      },
+      {
+        "id": "cvx.pitfall",
+        "pillar": "pitfall",
+        "required": true,
+        "prompt": "Bắt trùng khách, leak thời gian và khác biệt fold",
+        "variantSetId": "cvx.pitfall.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "cvx.pitfall.fixtures"
+        },
+        "hints": [
+          "Kiểm tập giao của group.",
+          "So timestamp sau khi chia.",
+          "Đọc dãy điểm thay vì một trung bình."
+        ]
+      },
+      {
+        "id": "cvx.compare",
+        "pillar": "practice",
+        "required": true,
+        "prompt": "Chạy KFold, StratifiedKFold và GroupKFold",
+        "variantSetId": "cvx.compare.variants",
+        "validator": {
+          "id": "runtime.code",
+          "version": 1,
+          "fixtureRef": "cvx.compare.fixtures"
+        },
+        "hints": [
+          "Tách nhãn và mã khách.",
+          "Đếm nhãn dương phía held.",
+          "Giao tập khách phải bằng 0 cho GroupKFold."
+        ]
+      }
+    ],
+    "coverage": [
+      {
+        "section": "objective",
+        "itemIndex": 0,
+        "competencyId": "cvx.split",
+        "challengeIds": [
+          "cvx.split",
+          "cvx.compare",
+          "cvx.pitfall"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 0,
+        "competencyId": "cvx.split",
+        "challengeIds": [
+          "cvx.split",
+          "cvx.compare"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 1,
+        "competencyId": "cvx.split",
+        "challengeIds": [
+          "cvx.split",
+          "cvx.compare"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 2,
+        "competencyId": "cvx.split",
+        "challengeIds": [
+          "cvx.split",
+          "cvx.compare"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 3,
+        "competencyId": "cvx.split",
+        "challengeIds": [
+          "cvx.split",
+          "cvx.pitfall"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 4,
+        "competencyId": "cvx.tools",
+        "challengeIds": [
+          "cvx.tools",
+          "cvx.pitfall"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 5,
+        "competencyId": "cvx.split",
+        "challengeIds": [
+          "cvx.split"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 0,
+        "competencyId": "cvx.split",
+        "challengeIds": [
+          "cvx.split",
+          "cvx.compare"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 1,
+        "competencyId": "cvx.tools",
+        "challengeIds": [
+          "cvx.tools"
+        ]
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 0,
+        "competencyId": "cvx.compare",
+        "challengeIds": [
+          "cvx.compare"
+        ]
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 1,
+        "competencyId": "cvx.compare",
+        "challengeIds": [
+          "cvx.compare"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 0,
+        "competencyId": "cvx.pitfall",
+        "challengeIds": [
+          "cvx.pitfall"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 1,
+        "competencyId": "cvx.pitfall",
+        "challengeIds": [
+          "cvx.pitfall",
+          "cvx.compare"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 2,
+        "competencyId": "cvx.pitfall",
+        "challengeIds": [
+          "cvx.pitfall"
+        ]
+      },
+      {
+        "section": "doneCriteria",
+        "itemIndex": 0,
+        "competencyId": "cvx.split",
+        "challengeIds": [
+          "cvx.split",
+          "cvx.compare",
+          "cvx.pitfall"
+        ]
+      }
+    ],
+    "passPolicy": {
+      "requiredPillars": [
+        "essence",
+        "tooling",
+        "pitfall",
+        "practice"
+      ]
+    }
+  },
+  "labs": [
+    {
+      "kind": "decision",
+      "id": "cv.audit",
+      "title": "Kiểm một split qua dữ liệu",
+      "description": "Xem tỷ lệ dương mỗi fold, thực thể giao nhau và thứ tự thời gian.",
+      "stages": [
+        {
+          "id": "strategy",
+          "label": "Chọn cấu trúc chia",
+          "options": [
+            {
+              "id": "blocks",
+              "label": "Theo khối dòng",
+              "note": "Có thể trùng khách giữa các tập.",
+              "effect": {
+                "kind": "inspect-model",
+                "id": "blocks"
+              }
+            },
+            {
+              "id": "entities",
+              "label": "Theo khách",
+              "note": "Các dòng cùng khách được giữ chung.",
+              "effect": {
+                "kind": "inspect-model",
+                "id": "entities"
+              }
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "kind": "fold-audit",
+        "rows": [
+          {
+            "id": "r0",
+            "label": 1,
+            "entity": "u0",
+            "time": 0
+          },
+          {
+            "id": "r1",
+            "label": 0,
+            "entity": "u1",
+            "time": 1
+          },
+          {
+            "id": "r2",
+            "label": 0,
+            "entity": "u2",
+            "time": 2
+          },
+          {
+            "id": "r3",
+            "label": 0,
+            "entity": "u0",
+            "time": 3
+          },
+          {
+            "id": "r4",
+            "label": 0,
+            "entity": "u1",
+            "time": 4
+          },
+          {
+            "id": "r5",
+            "label": 1,
+            "entity": "u2",
+            "time": 5
+          },
+          {
+            "id": "r6",
+            "label": 0,
+            "entity": "u0",
+            "time": 6
+          },
+          {
+            "id": "r7",
+            "label": 0,
+            "entity": "u1",
+            "time": 7
+          },
+          {
+            "id": "r8",
+            "label": 0,
+            "entity": "u2",
+            "time": 8
+          },
+          {
+            "id": "r9",
+            "label": 0,
+            "entity": "u0",
+            "time": 9
+          },
+          {
+            "id": "r10",
+            "label": 1,
+            "entity": "u1",
+            "time": 10
+          },
+          {
+            "id": "r11",
+            "label": 0,
+            "entity": "u2",
+            "time": 11
+          }
+        ],
+        "splits": [
+          {
+            "id": "blocks",
+            "label": "Theo khối dòng",
+            "folds": [
+              {
+                "held": [
+                  "r0",
+                  "r1",
+                  "r2",
+                  "r3"
+                ],
+                "train": [
+                  "r4",
+                  "r5",
+                  "r6",
+                  "r7",
+                  "r8",
+                  "r9",
+                  "r10",
+                  "r11"
+                ]
+              },
+              {
+                "held": [
+                  "r4",
+                  "r5",
+                  "r6",
+                  "r7"
+                ],
+                "train": [
+                  "r0",
+                  "r1",
+                  "r2",
+                  "r3",
+                  "r8",
+                  "r9",
+                  "r10",
+                  "r11"
+                ]
+              },
+              {
+                "held": [
+                  "r8",
+                  "r9",
+                  "r10",
+                  "r11"
+                ],
+                "train": [
+                  "r0",
+                  "r1",
+                  "r2",
+                  "r3",
+                  "r4",
+                  "r5",
+                  "r6",
+                  "r7"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "entities",
+            "label": "Theo khách",
+            "folds": [
+              {
+                "held": [
+                  "r0",
+                  "r3",
+                  "r6",
+                  "r9"
+                ],
+                "train": [
+                  "r1",
+                  "r2",
+                  "r4",
+                  "r5",
+                  "r7",
+                  "r8",
+                  "r10",
+                  "r11"
+                ]
+              },
+              {
+                "held": [
+                  "r1",
+                  "r4",
+                  "r7",
+                  "r10"
+                ],
+                "train": [
+                  "r0",
+                  "r2",
+                  "r3",
+                  "r5",
+                  "r6",
+                  "r8",
+                  "r9",
+                  "r11"
+                ]
+              },
+              {
+                "held": [
+                  "r2",
+                  "r5",
+                  "r8",
+                  "r11"
+                ],
+                "train": [
+                  "r0",
+                  "r1",
+                  "r3",
+                  "r4",
+                  "r6",
+                  "r7",
+                  "r9",
+                  "r10"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "guide": {
+    "intro": "Kiểm cách chia dữ liệu đổi cả tỷ lệ lớp, biên thời gian và việc khách hàng có xuất hiện lặp lại hay không.",
+    "next": "So hai kiểu chia trong Khám phá rồi kiểm ba splitter trên dữ liệu mới.",
+    "methods": [
+      {
+        "label": "Đơn vị sinh dữ liệu",
+        "description": "Nếu dòng độc lập, dùng KFold khi phù hợp. Stratified giữ tỷ lệ lớp tương đối. GroupKFold giữ cùng khách trong một nhánh."
+      },
+      {
+        "label": "Thời gian có hướng",
+        "description": "Train trước validation. TimeSeriesSplit mô phỏng dữ liệu đến sau. Dùng gap khi tạo cửa sổ có thể chồng lấn."
+      },
+      {
+        "label": "So điểm từng fold",
+        "description": "Báo mean và độ phân tán hoặc mỗi fold. Nested CV dùng vòng trong để tune, vòng ngoài để đo lại quá trình."
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "cvx.source1",
+      "publisher": "scikit-learn",
+      "title": "Scikit-learn user guide",
+      "url": "https://scikit-learn.org/stable/user_guide.html",
+      "purpose": "Đối chiếu ngữ nghĩa estimator, split, pipeline và phép đo.",
+      "versionScope": "Tài liệu tham chiếu",
+      "retrievedOn": "2026-11-26",
+      "topicIds": [
+        19
+      ],
+      "licenseStatus": "reference_link_only_no_copied_assets",
+      "attribution": "scikit-learn",
+      "notes": "Đọc sâu tùy chọn."
+    }
+  ],
+  "variantSets": [
+    {
+      "id": "cvx.split.variants",
+      "fixtureRef": "cvx.split.fixtures",
+      "variants": [
+        {
+          "id": "cvx.split.a",
+          "context": "Khách có nhiều hóa đơn.",
+          "solution": "Chia theo thực thể khi các dòng phụ thuộc khách; với thời gian chỉ fit trên quá khứ. Giữ tỷ lệ lớp khi các dòng độc lập và lệch lớp.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "structure",
+              "label": "Dữ liệu của tình huống",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "GroupKFold()"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Row KFold"
+                }
+              ],
+              "feedback": "Chọn cách chia giữ cấu trúc phụ thuộc."
+            },
+            {
+              "kind": "choice",
+              "id": "imbalance",
+              "label": "IID và lớp hiếm",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "TimeSeriesSplit() dù không có thời gian"
+                },
+                {
+                  "id": "correct",
+                  "label": "StratifiedKFold()"
+                }
+              ],
+              "feedback": "Stratification giữ tỷ lệ tương đối."
+            },
+            {
+              "kind": "choice",
+              "id": "nested",
+              "label": "Vòng ngoài nested CV",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Đánh giá sau khi tune trong vòng trong"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Tối ưu theo điểm vòng ngoài"
+                }
+              ],
+              "feedback": "Nếu tối ưu vòng ngoài thì mất đánh giá giữ riêng."
+            }
+          ]
+        },
+        {
+          "id": "cvx.split.b",
+          "context": "Một sensor đo liên tục mỗi giờ.",
+          "solution": "Chia theo thực thể khi các dòng phụ thuộc khách; với thời gian chỉ fit trên quá khứ. Giữ tỷ lệ lớp khi các dòng độc lập và lệch lớp.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "structure",
+              "label": "Dữ liệu của tình huống",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Shuffle KFold"
+                },
+                {
+                  "id": "correct",
+                  "label": "TimeSeriesSplit()"
+                }
+              ],
+              "feedback": "Chọn cách chia giữ cấu trúc phụ thuộc."
+            },
+            {
+              "kind": "choice",
+              "id": "imbalance",
+              "label": "IID và lớp hiếm",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "StratifiedKFold()"
+                },
+                {
+                  "id": "wrong",
+                  "label": "TimeSeriesSplit() dù không có thời gian"
+                }
+              ],
+              "feedback": "Stratification giữ tỷ lệ tương đối."
+            },
+            {
+              "kind": "choice",
+              "id": "nested",
+              "label": "Vòng ngoài nested CV",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Tối ưu theo điểm vòng ngoài"
+                },
+                {
+                  "id": "correct",
+                  "label": "Đánh giá sau khi tune trong vòng trong"
+                }
+              ],
+              "feedback": "Nếu tối ưu vòng ngoài thì mất đánh giá giữ riêng."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cvx.tools.variants",
+      "fixtureRef": "cvx.tools.fixtures",
+      "variants": [
+        {
+          "id": "cvx.tools.a",
+          "context": "Cần báo nhiều metric.",
+          "solution": "Chọn API theo đầu ra cần dùng và splitter phù hợp.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "metric",
+              "label": "Nhiều chỉ số và thời gian fit",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "cross_validate()"
+                },
+                {
+                  "id": "wrong",
+                  "label": "cross_val_predict()"
+                }
+              ],
+              "feedback": "predict trả dự đoán, không trả điểm theo metric."
+            },
+            {
+              "kind": "choice",
+              "id": "fold",
+              "label": "Một metric cho từng fold",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "predict_proba() trên toàn train"
+                },
+                {
+                  "id": "correct",
+                  "label": "cross_val_score()"
+                }
+              ],
+              "feedback": "fit toàn train không phải held-out."
+            },
+            {
+              "kind": "choice",
+              "id": "pred",
+              "label": "Một dự đoán out-of-fold trên mỗi dòng",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "cross_val_predict() với partition phù hợp"
+                },
+                {
+                  "id": "wrong",
+                  "label": "cross_validate() tự cho bảng dự đoán"
+                }
+              ],
+              "feedback": "cross_validate tập trung kết quả chấm."
+            }
+          ]
+        },
+        {
+          "id": "cvx.tools.b",
+          "context": "Cần tạo dự đoán held-out để xem lỗi.",
+          "solution": "Chọn API theo đầu ra cần dùng và splitter phù hợp.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "metric",
+              "label": "Nhiều chỉ số và thời gian fit",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "cross_val_predict()"
+                },
+                {
+                  "id": "correct",
+                  "label": "cross_validate()"
+                }
+              ],
+              "feedback": "predict trả dự đoán, không trả điểm theo metric."
+            },
+            {
+              "kind": "choice",
+              "id": "fold",
+              "label": "Một metric cho từng fold",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "cross_val_score()"
+                },
+                {
+                  "id": "wrong",
+                  "label": "predict_proba() trên toàn train"
+                }
+              ],
+              "feedback": "fit toàn train không phải held-out."
+            },
+            {
+              "kind": "choice",
+              "id": "pred",
+              "label": "Một dự đoán out-of-fold trên mỗi dòng",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "cross_validate() tự cho bảng dự đoán"
+                },
+                {
+                  "id": "correct",
+                  "label": "cross_val_predict() với partition phù hợp"
+                }
+              ],
+              "feedback": "cross_validate tập trung kết quả chấm."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cvx.pitfall.variants",
+      "fixtureRef": "cvx.pitfall.fixtures",
+      "variants": [
+        {
+          "id": "cvx.pitfall.a",
+          "context": "Hai fold có cùng khách.",
+          "solution": "Kiểm trùng nhóm và thứ tự. Báo điểm từng fold cùng độ phân tán, giải thích fold yếu.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "group",
+              "label": "Vẫn thấy cùng mã group ở train và held",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Sửa splitter theo group"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Xóa cột group khỏi feature rồi giữ split"
+                }
+              ],
+              "feedback": "Phụ thuộc tồn tại dù group không là feature."
+            },
+            {
+              "kind": "choice",
+              "id": "past",
+              "label": "Dự đoán tuần tới",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Cho tuần sau vào train khi shuffle"
+                },
+                {
+                  "id": "correct",
+                  "label": "Train chỉ dùng mốc sớm hơn held"
+                }
+              ],
+              "feedback": "Mô hình triển khai chưa có tuần sau."
+            },
+            {
+              "kind": "choice",
+              "id": "spread",
+              "label": "Mean CV ổn nhưng fold kém",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Báo spread và xem thành phần từng fold"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Giấu fold kém vì mean đủ cao"
+                }
+              ],
+              "feedback": "Mean có thể che dữ liệu chưa ổn định."
+            }
+          ]
+        },
+        {
+          "id": "cvx.pitfall.b",
+          "context": "Mean CV ổn nhưng một fold rất thấp.",
+          "solution": "Kiểm trùng nhóm và thứ tự. Báo điểm từng fold cùng độ phân tán, giải thích fold yếu.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "group",
+              "label": "Vẫn thấy cùng mã group ở train và held",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Xóa cột group khỏi feature rồi giữ split"
+                },
+                {
+                  "id": "correct",
+                  "label": "Sửa splitter theo group"
+                }
+              ],
+              "feedback": "Phụ thuộc tồn tại dù group không là feature."
+            },
+            {
+              "kind": "choice",
+              "id": "past",
+              "label": "Dự đoán tuần tới",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Train chỉ dùng mốc sớm hơn held"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Cho tuần sau vào train khi shuffle"
+                }
+              ],
+              "feedback": "Mô hình triển khai chưa có tuần sau."
+            },
+            {
+              "kind": "choice",
+              "id": "spread",
+              "label": "Mean CV ổn nhưng fold kém",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Giấu fold kém vì mean đủ cao"
+                },
+                {
+                  "id": "correct",
+                  "label": "Báo spread và xem thành phần từng fold"
+                }
+              ],
+              "feedback": "Mean có thể che dữ liệu chưa ổn định."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cvx.compare.variants",
+      "fixtureRef": "cvx.compare.fixtures",
+      "variants": [
+        {
+          "id": "cvx.compare.a",
+          "context": "So ba cách chia trên danh sách khách mới.",
+          "solution": "Stratified phân lớp theo fold, GroupKFold loại giao khách bằng cách giữ nhóm nguyên vẹn.",
+          "fields": [],
+          "exercise": {
+            "kind": "code",
+            "lab": {
+              "kind": "code",
+              "id": "cv.run.0",
+              "title": "Đếm nhãn giữ lại và giao thực thể trong 3 fold",
+              "description": "Mỗi dòng là [time, customer_id, nhãn 0/1]. So KFold, StratifiedKFold (n_splits=3, shuffle=False mặc định) và GroupKFold theo khách. Gán result gồm kfold và stratified chứa số nhãn dương giữ lại theo từng fold, group_overlap chứa số khách trùng train/held từng fold.",
+              "language": "python",
+              "packages": "sklearn",
+              "starter": "import json\nfrom sklearn.model_selection import KFold, StratifiedKFold, GroupKFold\n",
+              "fixtures": [
+                {
+                  "id": "case.0",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "[[0,\"g0\",1],[1,\"g5\",1],[2,\"g4\",1],[3,\"g3\",0],[4,\"g2\",0],[5,\"g1\",0],[6,\"g0\",0],[7,\"g5\",0],[8,\"g4\",0],[9,\"g3\",0],[10,\"g2\",0],[11,\"g1\",0],[12,\"g0\",0],[13,\"g5\",0],[14,\"g4\",0],[15,\"g3\",0],[16,\"g2\",0],[17,\"g1\",0]]"
+                    }
+                  ],
+                  "tables": []
+                },
+                {
+                  "id": "case.1",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "[[0,\"g1\",1],[1,\"g0\",1],[2,\"g5\",1],[3,\"g4\",0],[4,\"g3\",0],[5,\"g2\",0],[6,\"g1\",0],[7,\"g0\",0],[8,\"g5\",0],[9,\"g4\",0],[10,\"g3\",0],[11,\"g2\",0],[12,\"g1\",0],[13,\"g0\",0],[14,\"g5\",0],[15,\"g4\",0],[16,\"g3\",0],[17,\"g2\",1]]"
+                    }
+                  ],
+                  "tables": []
+                }
+              ],
+              "contract": {
+                "output": "result",
+                "functions": [],
+                "vectorized": false
+              }
+            },
+            "expected": [
+              {
+                "kfold": [
+                  3,
+                  0,
+                  0
+                ],
+                "stratified": [
+                  1,
+                  1,
+                  1
+                ],
+                "group_overlap": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              {
+                "kfold": [
+                  3,
+                  0,
+                  1
+                ],
+                "stratified": [
+                  2,
+                  1,
+                  1
+                ],
+                "group_overlap": [
+                  0,
+                  0,
+                  0
+                ]
+              }
+            ],
+            "solution": "import json\nfrom sklearn.model_selection import KFold, StratifiedKFold, GroupKFold\ndata = json.load(open(\"data.json\", encoding=\"utf8\"))\ny = [r[2] for r in data]\ngroups = [r[1] for r in data]\nx = [[r[0]] for r in data]\ncounts = lambda splits: [sum(y[j] for j in held) for _, held in splits]\nresult = {\n    \"kfold\": [int(n) for n in counts(KFold(n_splits=3).split(x, y))],\n    \"stratified\": [int(n) for n in counts(StratifiedKFold(n_splits=3).split(x, y))],\n    \"group_overlap\": [len(set(groups[j] for j in train) & set(groups[j] for j in held))\n                      for train, held in GroupKFold(n_splits=3).split(x, y, groups)],\n}\n",
+            "tolerance": 1e-8,
+            "feedback": "Đối chiếu đầu ra trên các bộ dữ liệu. Kiểm tên biến hoặc tệp, đơn vị và trường hợp biên."
+          }
+        },
+        {
+          "id": "cvx.compare.b",
+          "context": "So ba cách chia trên danh sách khách mới.",
+          "solution": "Stratified phân lớp theo fold, GroupKFold loại giao khách bằng cách giữ nhóm nguyên vẹn.",
+          "fields": [],
+          "exercise": {
+            "kind": "code",
+            "lab": {
+              "kind": "code",
+              "id": "cv.run.1",
+              "title": "Đếm nhãn giữ lại và giao thực thể trong 3 fold",
+              "description": "Mỗi dòng là [time, customer_id, nhãn 0/1]. So KFold, StratifiedKFold (n_splits=3, shuffle=False mặc định) và GroupKFold theo khách. Gán result gồm kfold và stratified chứa số nhãn dương giữ lại theo từng fold, group_overlap chứa số khách trùng train/held từng fold.",
+              "language": "python",
+              "packages": "sklearn",
+              "starter": "import json\nfrom sklearn.model_selection import KFold, StratifiedKFold, GroupKFold\n",
+              "fixtures": [
+                {
+                  "id": "case.0",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "[[0,\"g2\",1],[1,\"g1\",0],[2,\"g0\",0],[3,\"g5\",0],[4,\"g4\",0],[5,\"g3\",0],[6,\"g2\",0],[7,\"g1\",0],[8,\"g0\",0],[9,\"g5\",0],[10,\"g4\",0],[11,\"g3\",0],[12,\"g2\",0],[13,\"g1\",0],[14,\"g0\",0],[15,\"g5\",0],[16,\"g4\",1],[17,\"g3\",1]]"
+                    }
+                  ],
+                  "tables": []
+                },
+                {
+                  "id": "case.1",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "[[0,\"g3\",1],[1,\"g2\",0],[2,\"g1\",0],[3,\"g0\",0],[4,\"g5\",0],[5,\"g4\",0],[6,\"g3\",0],[7,\"g2\",0],[8,\"g1\",0],[9,\"g0\",0],[10,\"g5\",0],[11,\"g4\",0],[12,\"g3\",0],[13,\"g2\",0],[14,\"g1\",0],[15,\"g0\",1],[16,\"g5\",1],[17,\"g4\",1]]"
+                    }
+                  ],
+                  "tables": []
+                }
+              ],
+              "contract": {
+                "output": "result",
+                "functions": [],
+                "vectorized": false
+              }
+            },
+            "expected": [
+              {
+                "kfold": [
+                  1,
+                  0,
+                  2
+                ],
+                "stratified": [
+                  1,
+                  1,
+                  1
+                ],
+                "group_overlap": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              {
+                "kfold": [
+                  1,
+                  0,
+                  3
+                ],
+                "stratified": [
+                  2,
+                  1,
+                  1
+                ],
+                "group_overlap": [
+                  0,
+                  0,
+                  0
+                ]
+              }
+            ],
+            "solution": "import json\nfrom sklearn.model_selection import KFold, StratifiedKFold, GroupKFold\ndata = json.load(open(\"data.json\", encoding=\"utf8\"))\ny = [r[2] for r in data]\ngroups = [r[1] for r in data]\nx = [[r[0]] for r in data]\ncounts = lambda splits: [sum(y[j] for j in held) for _, held in splits]\nresult = {\n    \"kfold\": [int(n) for n in counts(KFold(n_splits=3).split(x, y))],\n    \"stratified\": [int(n) for n in counts(StratifiedKFold(n_splits=3).split(x, y))],\n    \"group_overlap\": [len(set(groups[j] for j in train) & set(groups[j] for j in held))\n                      for train, held in GroupKFold(n_splits=3).split(x, y, groups)],\n}\n",
+            "tolerance": 1e-8,
+            "feedback": "Đối chiếu đầu ra trên các bộ dữ liệu. Kiểm tên biến hoặc tệp, đơn vị và trường hợp biên."
+          }
+        }
+      ]
+    }
+  ],
+  "integrity": {
+    "sha256": "208c126fdec34d055f26642fc562a48eddc396179b9a9e84df64d150dd5b962c",
+    "sizeBytes": 13489
+  }
+}

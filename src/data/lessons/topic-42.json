@@ -1,0 +1,1385 @@
+{
+  "lesson": {
+    "schemaVersion": 1,
+    "id": "topic.42",
+    "topicId": 42,
+    "scope": "topic",
+    "status": "review",
+    "revision": 1,
+    "title": "Workflow dự án Data Science",
+    "objectives": [
+      {
+        "id": "dsflow.framing",
+        "text": "Gắn công việc vận hành với prediction time và feature availability."
+      },
+      {
+        "id": "dsflow.tools",
+        "text": "Ghép README, config, tests, Pipeline, Git và MLflow với trách nhiệm."
+      },
+      {
+        "id": "dsflow.audit",
+        "text": "Kiểm event time, baseline, chi phí sai và khả năng hành động."
+      },
+      {
+        "id": "dsflow.log",
+        "text": "Đưa dữ liệu, phương pháp, sai số, hạn chế và quyết định vào một bản ghi."
+      }
+    ],
+    "sourceRefs": [
+      {
+        "section": "objective",
+        "itemIndex": 0
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 0
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 1
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 2
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 3
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 4
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 5
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 6
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 7
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 8
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 9
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 0
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 1
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 0
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 0
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 1
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 2
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 3
+      },
+      {
+        "section": "doneCriteria",
+        "itemIndex": 0
+      }
+    ],
+    "sources": [
+      "dsflow.source1"
+    ],
+    "game": {
+      "type": "DECISION_SCENARIO",
+      "scenarioRef": "dsflow.log.0",
+      "objectiveMetricIds": [
+        "evidence"
+      ],
+      "allowMultipleSolutions": true
+    },
+    "challenges": [
+      {
+        "id": "dsflow.framing",
+        "pillar": "essence",
+        "required": true,
+        "prompt": "Viết grain, target và thời gian hành động",
+        "variantSetId": "dsflow.framing.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "dsflow.framing.fixtures"
+        },
+        "hints": [
+          "Xác định người ra quyết định.",
+          "Một dòng có một entity và thời điểm.",
+          "Nhãn có thể tới sau."
+        ]
+      },
+      {
+        "id": "dsflow.tools",
+        "pillar": "tooling",
+        "required": true,
+        "prompt": "Chọn nơi lưu từng bằng chứng",
+        "variantSetId": "dsflow.tools.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "dsflow.tools.fixtures"
+        },
+        "hints": [
+          "Để cách chạy lại trong README.",
+          "Đặt thông số ở config.",
+          "Run cần tham số, metric hoặc artifact."
+        ]
+      },
+      {
+        "id": "dsflow.audit",
+        "pillar": "pitfall",
+        "required": true,
+        "prompt": "Phát hiện nguy cơ khiến điểm không dùng được",
+        "variantSetId": "dsflow.audit.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "dsflow.audit.fixtures"
+        },
+        "hints": [
+          "Đặt giả thuyết trước thuật toán.",
+          "Giữ dữ liệu tương lai ngoài đặc trưng.",
+          "Xem ngưỡng của hành động thật."
+        ]
+      },
+      {
+        "id": "dsflow.log",
+        "pillar": "practice",
+        "required": true,
+        "prompt": "Hoàn thành decision log với số liệu giữ riêng",
+        "variantSetId": "dsflow.log.variants",
+        "validator": {
+          "id": "engine.artifact",
+          "version": 1,
+          "fixtureRef": "dsflow.log.fixtures"
+        },
+        "hints": [
+          "Tính sai số tuyệt đối từng dòng.",
+          "So cải thiện với cổng shadow.",
+          "Ghi tín hiệu theo dõi khi nhãn có."
+        ]
+      }
+    ],
+    "coverage": [
+      {
+        "section": "objective",
+        "itemIndex": 0,
+        "competencyId": "dsflow.log",
+        "challengeIds": [
+          "dsflow.log"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 0,
+        "competencyId": "dsflow.framing",
+        "challengeIds": [
+          "dsflow.framing",
+          "dsflow.log"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 1,
+        "competencyId": "dsflow.framing",
+        "challengeIds": [
+          "dsflow.framing",
+          "dsflow.audit"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 2,
+        "competencyId": "dsflow.framing",
+        "challengeIds": [
+          "dsflow.framing",
+          "dsflow.log"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 3,
+        "competencyId": "dsflow.log",
+        "challengeIds": [
+          "dsflow.log"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 4,
+        "competencyId": "dsflow.audit",
+        "challengeIds": [
+          "dsflow.audit",
+          "dsflow.log"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 5,
+        "competencyId": "dsflow.audit",
+        "challengeIds": [
+          "dsflow.audit",
+          "dsflow.tools",
+          "dsflow.log"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 6,
+        "competencyId": "dsflow.log",
+        "challengeIds": [
+          "dsflow.log"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 7,
+        "competencyId": "dsflow.log",
+        "challengeIds": [
+          "dsflow.log"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 8,
+        "competencyId": "dsflow.log",
+        "challengeIds": [
+          "dsflow.log"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 9,
+        "competencyId": "dsflow.framing",
+        "challengeIds": [
+          "dsflow.framing",
+          "dsflow.audit",
+          "dsflow.log"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 0,
+        "competencyId": "dsflow.log",
+        "challengeIds": [
+          "dsflow.log"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 1,
+        "competencyId": "dsflow.tools",
+        "challengeIds": [
+          "dsflow.tools"
+        ]
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 0,
+        "competencyId": "dsflow.log",
+        "challengeIds": [
+          "dsflow.log"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 0,
+        "competencyId": "dsflow.framing",
+        "challengeIds": [
+          "dsflow.framing",
+          "dsflow.audit"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 1,
+        "competencyId": "dsflow.framing",
+        "challengeIds": [
+          "dsflow.framing",
+          "dsflow.audit"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 2,
+        "competencyId": "dsflow.audit",
+        "challengeIds": [
+          "dsflow.audit",
+          "dsflow.log"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 3,
+        "competencyId": "dsflow.audit",
+        "challengeIds": [
+          "dsflow.audit",
+          "dsflow.log"
+        ]
+      },
+      {
+        "section": "doneCriteria",
+        "itemIndex": 0,
+        "competencyId": "dsflow.log",
+        "challengeIds": [
+          "dsflow.log"
+        ]
+      }
+    ],
+    "passPolicy": {
+      "requiredPillars": [
+        "essence",
+        "tooling",
+        "pitfall",
+        "practice"
+      ]
+    }
+  },
+  "labs": [
+    {
+      "kind": "decision",
+      "id": "dsflow.log.0",
+      "title": "Decision log dự án",
+      "description": "Dự án nhu cầu theo tuần. Chỉ đưa model mới vào shadow khi MAE thấp hơn baseline và giảm ít nhất 1.5 trên dữ liệu giữ riêng.",
+      "stages": [
+        {
+          "id": "problem",
+          "label": "Problem và hành động",
+          "options": [
+            {
+              "id": "a",
+              "label": "Chuẩn bị đủ nguồn lực cho kỳ tới",
+              "note": "Đầu ra phải dẫn đến quyết định điều phối."
+            },
+            {
+              "id": "b",
+              "label": "Đổi thuật toán trước khi đặt hành động",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "grain",
+          "label": "Data, target và grain",
+          "options": [
+            {
+              "id": "a",
+              "label": "Một dòng cho mọi quan sát gộp lẫn thời gian",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "b",
+              "label": "Một cửa hàng ở cuối tuần t → Số đơn ở tuần t+1",
+              "note": "Chốt đơn vị và thời điểm có thể lấy feature."
+            }
+          ]
+        },
+        {
+          "id": "split",
+          "label": "Method và split",
+          "options": [
+            {
+              "id": "a",
+              "label": "Theo thời gian. Lượng kỳ trước làm baseline",
+              "note": "Mô phỏng việc dự đoán trên tương lai."
+            },
+            {
+              "id": "b",
+              "label": "Shuffle tất cả rồi đánh giá ở train",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "evidence",
+          "label": "Evidence",
+          "options": [
+            {
+              "id": "a",
+              "label": "Baseline MAE 1.25, model MAE 2.5",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "b",
+              "label": "Baseline MAE 2.5, model MAE 1.25",
+              "note": "MAE bằng trung bình trị tuyệt đối của dự đoán trừ nhãn."
+            }
+          ]
+        },
+        {
+          "id": "limits",
+          "label": "Limitations",
+          "options": [
+            {
+              "id": "a",
+              "label": "Bốn dự đoán chưa đủ để kết luận tác động vận hành tổng quát",
+              "note": "Report thêm cỡ mẫu, mùa vụ và lát có sai lệch."
+            },
+            {
+              "id": "b",
+              "label": "Độ chính xác trên bốn dòng bảo đảm mọi kỳ",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "release",
+          "label": "Recommendation và deployment plan",
+          "options": [
+            {
+              "id": "a",
+              "label": "Tắt đường chuẩn và triển khai tự động dựa trên một bảng điểm",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "b",
+              "label": "Giữ baseline, chạy lại khi có dữ liệu; theo dõi MAE khi nhãn tuần t+1 đến và tỷ lệ thiếu feature mỗi tuần",
+              "note": "Model A chỉ giảm 1.25, dưới yêu cầu 1.5. Model B còn tệ hơn baseline."
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "kind": "table",
+        "columns": [
+          "Đơn vị theo kỳ",
+          "Kỳ trước",
+          "Nhãn",
+          "Dự đoán mới"
+        ],
+        "rows": [
+          [
+            "1",
+            10,
+            11,
+            12
+          ],
+          [
+            "2",
+            12,
+            16,
+            15
+          ],
+          [
+            "3",
+            18,
+            19,
+            18
+          ],
+          [
+            "4",
+            14,
+            18,
+            16
+          ]
+        ]
+      },
+      "exportTitle": "Decision log dự án Data Science"
+    },
+    {
+      "kind": "decision",
+      "id": "dsflow.log.1",
+      "title": "Decision log dự án",
+      "description": "Dự án khối lượng ticket. Chỉ đưa model mới vào shadow khi MAE thấp hơn baseline và giảm ít nhất 1 trên dữ liệu giữ riêng.",
+      "stages": [
+        {
+          "id": "problem",
+          "label": "Problem và hành động",
+          "options": [
+            {
+              "id": "b",
+              "label": "Chuẩn bị đủ nguồn lực cho kỳ tới",
+              "note": "Đầu ra phải dẫn đến quyết định điều phối."
+            },
+            {
+              "id": "a",
+              "label": "Đổi thuật toán trước khi đặt hành động",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "grain",
+          "label": "Data, target và grain",
+          "options": [
+            {
+              "id": "b",
+              "label": "Một dòng cho mọi quan sát gộp lẫn thời gian",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "a",
+              "label": "Một hàng đợi tại cuối ngày t → Số ticket nhận ngày t+1",
+              "note": "Chốt đơn vị và thời điểm có thể lấy feature."
+            }
+          ]
+        },
+        {
+          "id": "split",
+          "label": "Method và split",
+          "options": [
+            {
+              "id": "b",
+              "label": "Theo thời gian. Lượng kỳ trước làm baseline",
+              "note": "Mô phỏng việc dự đoán trên tương lai."
+            },
+            {
+              "id": "a",
+              "label": "Shuffle tất cả rồi đánh giá ở train",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "evidence",
+          "label": "Evidence",
+          "options": [
+            {
+              "id": "b",
+              "label": "Baseline MAE 2.75, model MAE 2.0",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "a",
+              "label": "Baseline MAE 2.0, model MAE 2.75",
+              "note": "MAE bằng trung bình trị tuyệt đối của dự đoán trừ nhãn."
+            }
+          ]
+        },
+        {
+          "id": "limits",
+          "label": "Limitations",
+          "options": [
+            {
+              "id": "b",
+              "label": "Bốn dự đoán chưa đủ để kết luận tác động vận hành tổng quát",
+              "note": "Report thêm cỡ mẫu, mùa vụ và lát có sai lệch."
+            },
+            {
+              "id": "a",
+              "label": "Độ chính xác trên bốn dòng bảo đảm mọi kỳ",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "release",
+          "label": "Recommendation và deployment plan",
+          "options": [
+            {
+              "id": "b",
+              "label": "Tắt đường chuẩn và triển khai tự động dựa trên một bảng điểm",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "a",
+              "label": "Giữ baseline, chạy lại khi có dữ liệu; theo dõi MAE khi ticket ngày t+1 đóng kỳ và tỷ lệ ngày thiếu dữ liệu",
+              "note": "Model A chỉ giảm 1.25, dưới yêu cầu 1.5. Model B còn tệ hơn baseline."
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "kind": "table",
+        "columns": [
+          "Đơn vị theo kỳ",
+          "Kỳ trước",
+          "Nhãn",
+          "Dự đoán mới"
+        ],
+        "rows": [
+          [
+            "1",
+            7,
+            8,
+            9
+          ],
+          [
+            "2",
+            10,
+            12,
+            8
+          ],
+          [
+            "3",
+            20,
+            15,
+            21
+          ],
+          [
+            "4",
+            11,
+            11,
+            11
+          ]
+        ]
+      },
+      "exportTitle": "Decision log dự án Data Science"
+    }
+  ],
+  "guide": {
+    "intro": "Thiết kế dự án từ quyết định cần hỗ trợ đến theo dõi kết quả. Arena có bốn dự đoán, một baseline và một cổng để bạn quyết định có chạy shadow hay giữ quy trình hiện tại.",
+    "next": "Đọc bảng sai số, lập decision log và tải bản HTML để bạn trình bày.",
+    "methods": [
+      {
+        "label": "Problem và Data",
+        "description": "Đặt câu hỏi ai quyết định gì và khi nào. Mỗi hàng là một lần tiên đoán cho một entity xác định. Chỉ lấy feature có sẵn tại prediction time. Đo lỗi theo chi phí hoặc đơn vị của hành động."
+      },
+      {
+        "label": "Method và Evidence",
+        "description": "Kiểm dữ liệu và EDA trước split. Giữ thời gian hoặc group nếu việc dùng chung gây leakage. Fit Pipeline và so với baseline, rồi đọc lỗi theo nhóm và giới hạn dữ liệu."
+      },
+      {
+        "label": "Recommendation và Delivery",
+        "description": "Decision log giữ lý do và bằng chứng. README giải thích cách chạy, config lưu lựa chọn, Git lưu phiên bản, test xác minh biến đổi. MLflow có thể lưu run và artifact. Chọn batch/realtime theo độ trễ cần và theo dõi sau khi nhãn đến."
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "dsflow.source1",
+      "publisher": "scikit-learn",
+      "title": "Scikit-learn user guide",
+      "url": "https://scikit-learn.org/stable/user_guide.html",
+      "purpose": "Đối chiếu ngữ nghĩa estimator, split, pipeline và phép đo.",
+      "versionScope": "Tài liệu tham chiếu",
+      "retrievedOn": "2026-11-26",
+      "topicIds": [
+        42
+      ],
+      "licenseStatus": "reference_link_only_no_copied_assets",
+      "attribution": "scikit-learn",
+      "notes": "Đọc sâu tùy chọn."
+    }
+  ],
+  "variantSets": [
+    {
+      "id": "dsflow.framing.variants",
+      "fixtureRef": "dsflow.framing.fixtures",
+      "variants": [
+        {
+          "id": "dsflow.framing.a",
+          "context": "Chuẩn bị nhân sự tuần tới cho cửa hàng.",
+          "solution": "Unit gắn với nơi và thời điểm quyết định. Target quan sát ở kỳ sau. Feature chỉ dùng thông tin đến thời điểm quyết định.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "grain",
+              "label": "Grain thích hợp",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Một cửa hàng ở cuối tuần t"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Một hàng cho mỗi sự kiện trong mọi kỳ"
+                }
+              ],
+              "feedback": "Grain phải khớp quyết định."
+            },
+            {
+              "kind": "choice",
+              "id": "timing",
+              "label": "Thông tin hợp lệ để dự đoán",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Tổng thực tế kỳ t+1"
+                },
+                {
+                  "id": "correct",
+                  "label": "Dữ liệu kết thúc kỳ t"
+                }
+              ],
+              "feedback": "Tổng kỳ t+1 chỉ dùng làm nhãn."
+            },
+            {
+              "kind": "choice",
+              "id": "mode",
+              "label": "Chọn kiểu phục vụ khi lập lịch mỗi kỳ",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Batch cuối kỳ"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Một request cho từng event realtime"
+                }
+              ],
+              "feedback": "Yêu cầu chỉ tạo một quyết định tổng mỗi kỳ."
+            }
+          ]
+        },
+        {
+          "id": "dsflow.framing.b",
+          "context": "Chuẩn bị hỗ trợ ngày tới cho hàng đợi.",
+          "solution": "Unit gắn với nơi và thời điểm quyết định. Target quan sát ở kỳ sau. Feature chỉ dùng thông tin đến thời điểm quyết định.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "grain",
+              "label": "Grain thích hợp",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Một hàng cho mỗi sự kiện trong mọi kỳ"
+                },
+                {
+                  "id": "correct",
+                  "label": "Một hàng đợi tại cuối ngày t"
+                }
+              ],
+              "feedback": "Grain phải khớp quyết định."
+            },
+            {
+              "kind": "choice",
+              "id": "timing",
+              "label": "Thông tin hợp lệ để dự đoán",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Dữ liệu kết thúc kỳ t"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Tổng thực tế kỳ t+1"
+                }
+              ],
+              "feedback": "Tổng kỳ t+1 chỉ dùng làm nhãn."
+            },
+            {
+              "kind": "choice",
+              "id": "mode",
+              "label": "Chọn kiểu phục vụ khi lập lịch mỗi kỳ",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Một request cho từng event realtime"
+                },
+                {
+                  "id": "correct",
+                  "label": "Batch cuối kỳ"
+                }
+              ],
+              "feedback": "Yêu cầu chỉ tạo một quyết định tổng mỗi kỳ."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dsflow.tools.variants",
+      "fixtureRef": "dsflow.tools.fixtures",
+      "variants": [
+        {
+          "id": "dsflow.tools.a",
+          "context": "Đồng đội cần tái lập một lượt đánh giá.",
+          "solution": "Dùng README/config để chạy lại. Pipeline quản lý transform và model. Git version code. MLflow có thể lưu dữ liệu run.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "setup",
+              "label": "Ghi cách chạy lại và seed",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "README cùng config"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Ảnh chụp chart duy nhất"
+                }
+              ],
+              "feedback": "Người khác cần lệnh chạy và phiên bản cấu hình."
+            },
+            {
+              "kind": "choice",
+              "id": "transform",
+              "label": "Chuyển preprocess đã fit giữa train và predict",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Viết lại feature ở API theo trí nhớ"
+                },
+                {
+                  "id": "correct",
+                  "label": "Pipeline cùng test kiểm fixture"
+                }
+              ],
+              "feedback": "Pipeline giữ trạng thái transform."
+            },
+            {
+              "kind": "choice",
+              "id": "history",
+              "label": "Gắn metric và artifact với phiên bản code",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "MLflow run và mã commit Git"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Đổi tên các file thủ công"
+                }
+              ],
+              "feedback": "Run metadata khớp commit để tìm lại được."
+            }
+          ]
+        },
+        {
+          "id": "dsflow.tools.b",
+          "context": "Dịch vụ cần dùng chính transform lúc huấn luyện.",
+          "solution": "Dùng README/config để chạy lại. Pipeline quản lý transform và model. Git version code. MLflow có thể lưu dữ liệu run.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "setup",
+              "label": "Ghi cách chạy lại và seed",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Ảnh chụp chart duy nhất"
+                },
+                {
+                  "id": "correct",
+                  "label": "README cùng config"
+                }
+              ],
+              "feedback": "Người khác cần lệnh chạy và phiên bản cấu hình."
+            },
+            {
+              "kind": "choice",
+              "id": "transform",
+              "label": "Chuyển preprocess đã fit giữa train và predict",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Pipeline cùng test kiểm fixture"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Viết lại feature ở API theo trí nhớ"
+                }
+              ],
+              "feedback": "Pipeline giữ trạng thái transform."
+            },
+            {
+              "kind": "choice",
+              "id": "history",
+              "label": "Gắn metric và artifact với phiên bản code",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Đổi tên các file thủ công"
+                },
+                {
+                  "id": "correct",
+                  "label": "MLflow run và mã commit Git"
+                }
+              ],
+              "feedback": "Run metadata khớp commit để tìm lại được."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dsflow.audit.variants",
+      "fixtureRef": "dsflow.audit.fixtures",
+      "variants": [
+        {
+          "id": "dsflow.audit.a",
+          "context": "Model báo validation tốt nhưng dùng tổng kỳ dự đoán.",
+          "solution": "Dùng split theo thời gian và baseline đã định nghĩa. Báo lỗi theo hành động. Thiếu cải thiện thì giữ quy trình hiện tại.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "leakage",
+              "label": "Loại nguyên nhân dẫn tới điểm lạc quan",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Bỏ cột chỉ có sau quyết định và đánh giá lại"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Giữ cột rồi đổi metric"
+                }
+              ],
+              "feedback": "Đổi metric không sửa leakage."
+            },
+            {
+              "kind": "choice",
+              "id": "baseline",
+              "label": "Kiểm model có ích cho đội vận hành",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Chọn model có train score cao nhất"
+                },
+                {
+                  "id": "correct",
+                  "label": "So với baseline và cổng hành động đã chốt"
+                }
+              ],
+              "feedback": "Kết quả phải vượt cách đang làm theo tiêu chí thực."
+            }
+          ]
+        },
+        {
+          "id": "dsflow.audit.b",
+          "context": "Điểm kỹ thuật tốt nhưng không giảm lỗi so với quy trình cũ.",
+          "solution": "Dùng split theo thời gian và baseline đã định nghĩa. Báo lỗi theo hành động. Thiếu cải thiện thì giữ quy trình hiện tại.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "leakage",
+              "label": "Loại nguyên nhân dẫn tới điểm lạc quan",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Giữ cột rồi đổi metric"
+                },
+                {
+                  "id": "correct",
+                  "label": "Bỏ cột chỉ có sau quyết định và đánh giá lại"
+                }
+              ],
+              "feedback": "Đổi metric không sửa leakage."
+            },
+            {
+              "kind": "choice",
+              "id": "baseline",
+              "label": "Kiểm model có ích cho đội vận hành",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "So với baseline và cổng hành động đã chốt"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Chọn model có train score cao nhất"
+                }
+              ],
+              "feedback": "Kết quả phải vượt cách đang làm theo tiêu chí thực."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dsflow.log.variants",
+      "fixtureRef": "dsflow.log.fixtures",
+      "variants": [
+        {
+          "id": "dsflow.log.a",
+          "context": "Lập decision log về nhu cầu cửa hàng.",
+          "solution": "Chốt hành động và grain, đối chiếu MAE với baseline, ghi giới hạn cỡ mẫu và kế hoạch giám sát.",
+          "fields": [],
+          "exercise": {
+            "kind": "decision",
+            "lab": {
+              "kind": "decision",
+              "id": "dsflow.log.0",
+              "title": "Decision log dự án",
+              "description": "Dự án nhu cầu theo tuần. Chỉ đưa model mới vào shadow khi MAE thấp hơn baseline và giảm ít nhất 1.5 trên dữ liệu giữ riêng.",
+              "stages": [
+                {
+                  "id": "problem",
+                  "label": "Problem và hành động",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "Chuẩn bị đủ nguồn lực cho kỳ tới",
+                      "note": "Đầu ra phải dẫn đến quyết định điều phối."
+                    },
+                    {
+                      "id": "b",
+                      "label": "Đổi thuật toán trước khi đặt hành động",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    }
+                  ]
+                },
+                {
+                  "id": "grain",
+                  "label": "Data, target và grain",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "Một dòng cho mọi quan sát gộp lẫn thời gian",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    },
+                    {
+                      "id": "b",
+                      "label": "Một cửa hàng ở cuối tuần t → Số đơn ở tuần t+1",
+                      "note": "Chốt đơn vị và thời điểm có thể lấy feature."
+                    }
+                  ]
+                },
+                {
+                  "id": "split",
+                  "label": "Method và split",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "Theo thời gian. Lượng kỳ trước làm baseline",
+                      "note": "Mô phỏng việc dự đoán trên tương lai."
+                    },
+                    {
+                      "id": "b",
+                      "label": "Shuffle tất cả rồi đánh giá ở train",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    }
+                  ]
+                },
+                {
+                  "id": "evidence",
+                  "label": "Evidence",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "Baseline MAE 1.25, model MAE 2.5",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    },
+                    {
+                      "id": "b",
+                      "label": "Baseline MAE 2.5, model MAE 1.25",
+                      "note": "MAE bằng trung bình trị tuyệt đối của dự đoán trừ nhãn."
+                    }
+                  ]
+                },
+                {
+                  "id": "limits",
+                  "label": "Limitations",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "Bốn dự đoán chưa đủ để kết luận tác động vận hành tổng quát",
+                      "note": "Report thêm cỡ mẫu, mùa vụ và lát có sai lệch."
+                    },
+                    {
+                      "id": "b",
+                      "label": "Độ chính xác trên bốn dòng bảo đảm mọi kỳ",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    }
+                  ]
+                },
+                {
+                  "id": "release",
+                  "label": "Recommendation và deployment plan",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "Tắt đường chuẩn và triển khai tự động dựa trên một bảng điểm",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    },
+                    {
+                      "id": "b",
+                      "label": "Giữ baseline, chạy lại khi có dữ liệu; theo dõi MAE khi nhãn tuần t+1 đến và tỷ lệ thiếu feature mỗi tuần",
+                      "note": "Model A chỉ giảm 1.25, dưới yêu cầu 1.5. Model B còn tệ hơn baseline."
+                    }
+                  ]
+                }
+              ],
+              "analysis": {
+                "kind": "table",
+                "columns": [
+                  "Đơn vị theo kỳ",
+                  "Kỳ trước",
+                  "Nhãn",
+                  "Dự đoán mới"
+                ],
+                "rows": [
+                  [
+                    "1",
+                    10,
+                    11,
+                    12
+                  ],
+                  [
+                    "2",
+                    12,
+                    16,
+                    15
+                  ],
+                  [
+                    "3",
+                    18,
+                    19,
+                    18
+                  ],
+                  [
+                    "4",
+                    14,
+                    18,
+                    16
+                  ]
+                ]
+              },
+              "exportTitle": "Decision log dự án Data Science"
+            },
+            "accepted": {
+              "problem": [
+                "a"
+              ],
+              "grain": [
+                "b"
+              ],
+              "split": [
+                "a"
+              ],
+              "evidence": [
+                "b"
+              ],
+              "limits": [
+                "a"
+              ],
+              "release": [
+                "b"
+              ]
+            },
+            "solution": {
+              "kind": "decision",
+              "choices": {
+                "problem": "a",
+                "grain": "b",
+                "split": "a",
+                "evidence": "b",
+                "limits": "a",
+                "release": "b"
+              }
+            },
+            "feedback": "So sánh từng lựa chọn với câu hỏi, bảng số liệu và điều kiện của tình huống."
+          }
+        },
+        {
+          "id": "dsflow.log.b",
+          "context": "Lập decision log về khối lượng ticket.",
+          "solution": "Chốt hành động và grain, đối chiếu MAE với baseline, ghi giới hạn cỡ mẫu và kế hoạch giám sát.",
+          "fields": [],
+          "exercise": {
+            "kind": "decision",
+            "lab": {
+              "kind": "decision",
+              "id": "dsflow.log.1",
+              "title": "Decision log dự án",
+              "description": "Dự án khối lượng ticket. Chỉ đưa model mới vào shadow khi MAE thấp hơn baseline và giảm ít nhất 1 trên dữ liệu giữ riêng.",
+              "stages": [
+                {
+                  "id": "problem",
+                  "label": "Problem và hành động",
+                  "options": [
+                    {
+                      "id": "b",
+                      "label": "Chuẩn bị đủ nguồn lực cho kỳ tới",
+                      "note": "Đầu ra phải dẫn đến quyết định điều phối."
+                    },
+                    {
+                      "id": "a",
+                      "label": "Đổi thuật toán trước khi đặt hành động",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    }
+                  ]
+                },
+                {
+                  "id": "grain",
+                  "label": "Data, target và grain",
+                  "options": [
+                    {
+                      "id": "b",
+                      "label": "Một dòng cho mọi quan sát gộp lẫn thời gian",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    },
+                    {
+                      "id": "a",
+                      "label": "Một hàng đợi tại cuối ngày t → Số ticket nhận ngày t+1",
+                      "note": "Chốt đơn vị và thời điểm có thể lấy feature."
+                    }
+                  ]
+                },
+                {
+                  "id": "split",
+                  "label": "Method và split",
+                  "options": [
+                    {
+                      "id": "b",
+                      "label": "Theo thời gian. Lượng kỳ trước làm baseline",
+                      "note": "Mô phỏng việc dự đoán trên tương lai."
+                    },
+                    {
+                      "id": "a",
+                      "label": "Shuffle tất cả rồi đánh giá ở train",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    }
+                  ]
+                },
+                {
+                  "id": "evidence",
+                  "label": "Evidence",
+                  "options": [
+                    {
+                      "id": "b",
+                      "label": "Baseline MAE 2.75, model MAE 2.0",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    },
+                    {
+                      "id": "a",
+                      "label": "Baseline MAE 2.0, model MAE 2.75",
+                      "note": "MAE bằng trung bình trị tuyệt đối của dự đoán trừ nhãn."
+                    }
+                  ]
+                },
+                {
+                  "id": "limits",
+                  "label": "Limitations",
+                  "options": [
+                    {
+                      "id": "b",
+                      "label": "Bốn dự đoán chưa đủ để kết luận tác động vận hành tổng quát",
+                      "note": "Report thêm cỡ mẫu, mùa vụ và lát có sai lệch."
+                    },
+                    {
+                      "id": "a",
+                      "label": "Độ chính xác trên bốn dòng bảo đảm mọi kỳ",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    }
+                  ]
+                },
+                {
+                  "id": "release",
+                  "label": "Recommendation và deployment plan",
+                  "options": [
+                    {
+                      "id": "b",
+                      "label": "Tắt đường chuẩn và triển khai tự động dựa trên một bảng điểm",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    },
+                    {
+                      "id": "a",
+                      "label": "Giữ baseline, chạy lại khi có dữ liệu; theo dõi MAE khi ticket ngày t+1 đóng kỳ và tỷ lệ ngày thiếu dữ liệu",
+                      "note": "Model A chỉ giảm 1.25, dưới yêu cầu 1.5. Model B còn tệ hơn baseline."
+                    }
+                  ]
+                }
+              ],
+              "analysis": {
+                "kind": "table",
+                "columns": [
+                  "Đơn vị theo kỳ",
+                  "Kỳ trước",
+                  "Nhãn",
+                  "Dự đoán mới"
+                ],
+                "rows": [
+                  [
+                    "1",
+                    7,
+                    8,
+                    9
+                  ],
+                  [
+                    "2",
+                    10,
+                    12,
+                    8
+                  ],
+                  [
+                    "3",
+                    20,
+                    15,
+                    21
+                  ],
+                  [
+                    "4",
+                    11,
+                    11,
+                    11
+                  ]
+                ]
+              },
+              "exportTitle": "Decision log dự án Data Science"
+            },
+            "accepted": {
+              "problem": [
+                "b"
+              ],
+              "grain": [
+                "a"
+              ],
+              "split": [
+                "b"
+              ],
+              "evidence": [
+                "a"
+              ],
+              "limits": [
+                "b"
+              ],
+              "release": [
+                "a"
+              ]
+            },
+            "solution": {
+              "kind": "decision",
+              "choices": {
+                "problem": "b",
+                "grain": "a",
+                "split": "b",
+                "evidence": "a",
+                "limits": "b",
+                "release": "a"
+              }
+            },
+            "feedback": "So sánh từng lựa chọn với câu hỏi, bảng số liệu và điều kiện của tình huống."
+          }
+        }
+      ]
+    }
+  ],
+  "integrity": {
+    "sha256": "a2d4cd36476159fa0813e0639994fa5e4a22106a1ce9695eeece2639e1443a4b",
+    "sizeBytes": 19320
+  }
+}

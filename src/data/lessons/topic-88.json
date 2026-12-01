@@ -1,0 +1,2693 @@
+{
+  "lesson": {
+    "schemaVersion": 1,
+    "id": "topic.88",
+    "topicId": 88,
+    "scope": "topic",
+    "status": "review",
+    "revision": 1,
+    "title": "RAG Evaluation",
+    "objectives": [
+      {
+        "id": "rag-evaluation.concept",
+        "text": "Phân biệt hit, bao phủ và vị trí."
+      },
+      {
+        "id": "rag-evaluation.tool",
+        "text": "Tách đúng fact với grounded."
+      },
+      {
+        "id": "rag-evaluation.bug",
+        "text": "Giữ phép đo so được theo version."
+      },
+      {
+        "id": "rag-evaluation.practice",
+        "text": "Tính retrieval, correctness, grounding đại diện và latency."
+      }
+    ],
+    "sourceRefs": [
+      {
+        "section": "objective",
+        "itemIndex": 0
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 0
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 1
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 2
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 3
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 4
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 5
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 6
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 0
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 0
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 0
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 1
+      },
+      {
+        "section": "doneCriteria",
+        "itemIndex": 0
+      }
+    ],
+    "sources": [
+      "rag-evaluation.source1",
+      "rag-evaluation.source2"
+    ],
+    "game": {
+      "type": "CODE_REFACTOR_LAB",
+      "language": "python",
+      "mode": "runtime",
+      "starterRef": "rag.eval-report.0",
+      "allowedCommandIds": [
+        "run",
+        "submit"
+      ]
+    },
+    "challenges": [
+      {
+        "id": "rag-evaluation.concept",
+        "pillar": "essence",
+        "required": true,
+        "prompt": "Đọc retrieval recall, precision và MRR",
+        "variantSetId": "rag-evaluation.concept.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "rag-evaluation.concept.fixtures"
+        },
+        "hints": [
+          "Đọc tình huống.",
+          "Xác định điều cần kiểm.",
+          "Đối chiếu với ví dụ trong Khám phá."
+        ]
+      },
+      {
+        "id": "rag-evaluation.tool",
+        "pillar": "tooling",
+        "required": true,
+        "prompt": "Chọn golden set và tiêu chí trả lời",
+        "variantSetId": "rag-evaluation.tool.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "rag-evaluation.tool.fixtures"
+        },
+        "hints": [
+          "Đọc tình huống.",
+          "Xác định điều cần kiểm.",
+          "Đối chiếu với ví dụ trong Khám phá."
+        ]
+      },
+      {
+        "id": "rag-evaluation.bug",
+        "pillar": "pitfall",
+        "required": true,
+        "prompt": "Bắt judge độc quyền và changing test set",
+        "variantSetId": "rag-evaluation.bug.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "rag-evaluation.bug.fixtures"
+        },
+        "hints": [
+          "Đọc tình huống.",
+          "Xác định điều cần kiểm.",
+          "Đối chiếu với ví dụ trong Khám phá."
+        ]
+      },
+      {
+        "id": "rag-evaluation.practice",
+        "pillar": "practice",
+        "required": true,
+        "prompt": "Chấm 50 câu với nguồn kỳ vọng",
+        "variantSetId": "rag-evaluation.practice.variants",
+        "validator": {
+          "id": "runtime.code",
+          "version": 1,
+          "fixtureRef": "rag-evaluation.practice.fixtures"
+        },
+        "hints": [
+          "Đọc tên cột và hợp đồng đầu ra.",
+          "Chạy thử với fixture đang mở.",
+          "Kiểm trường hợp biên trước khi nộp."
+        ]
+      }
+    ],
+    "coverage": [
+      {
+        "section": "objective",
+        "itemIndex": 0,
+        "competencyId": "rag-evaluation.practice",
+        "challengeIds": [
+          "rag-evaluation.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 0,
+        "competencyId": "rag-evaluation.concept",
+        "challengeIds": [
+          "rag-evaluation.concept",
+          "rag-evaluation.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 1,
+        "competencyId": "rag-evaluation.concept",
+        "challengeIds": [
+          "rag-evaluation.concept",
+          "rag-evaluation.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 2,
+        "competencyId": "rag-evaluation.tool",
+        "challengeIds": [
+          "rag-evaluation.tool",
+          "rag-evaluation.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 3,
+        "competencyId": "rag-evaluation.tool",
+        "challengeIds": [
+          "rag-evaluation.tool",
+          "rag-evaluation.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 4,
+        "competencyId": "rag-evaluation.tool",
+        "challengeIds": [
+          "rag-evaluation.tool",
+          "rag-evaluation.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 5,
+        "competencyId": "rag-evaluation.tool",
+        "challengeIds": [
+          "rag-evaluation.tool",
+          "rag-evaluation.bug",
+          "rag-evaluation.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 6,
+        "competencyId": "rag-evaluation.bug",
+        "challengeIds": [
+          "rag-evaluation.bug",
+          "rag-evaluation.practice"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 0,
+        "competencyId": "rag-evaluation.tool",
+        "challengeIds": [
+          "rag-evaluation.tool",
+          "rag-evaluation.practice"
+        ]
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 0,
+        "competencyId": "rag-evaluation.practice",
+        "challengeIds": [
+          "rag-evaluation.practice"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 0,
+        "competencyId": "rag-evaluation.bug",
+        "challengeIds": [
+          "rag-evaluation.bug"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 1,
+        "competencyId": "rag-evaluation.bug",
+        "challengeIds": [
+          "rag-evaluation.bug",
+          "rag-evaluation.practice"
+        ]
+      },
+      {
+        "section": "doneCriteria",
+        "itemIndex": 0,
+        "competencyId": "rag-evaluation.practice",
+        "challengeIds": [
+          "rag-evaluation.practice"
+        ]
+      }
+    ],
+    "passPolicy": {
+      "requiredPillars": [
+        "essence",
+        "tooling",
+        "pitfall",
+        "practice"
+      ]
+    }
+  },
+  "labs": [
+    {
+      "kind": "decision",
+      "id": "rag.eval-report.0",
+      "title": "Đọc metric retrieval và answer riêng",
+      "description": "Có 50 câu cố định và source ID dự kiến. Đo hai lớp trước thay model/encoder.",
+      "stages": [
+        {
+          "id": "retrieve",
+          "label": "Đo retrieval",
+          "options": [
+            {
+              "id": "a",
+              "label": "Recall@K, Precision@K, Hit Rate, RR",
+              "note": "Cần biết evidence có được tìm thấy."
+            },
+            {
+              "id": "b",
+              "label": "Chỉ chấm câu trả lời tự nhiên",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "answer",
+          "label": "Đo groundedness và correctness",
+          "options": [
+            {
+              "id": "a",
+              "label": "Chỉ tin LLM judge duy nhất",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "b",
+              "label": "So evidence với từng claim và so đáp án",
+              "note": "Human review và gold kiểm khía cạnh khác nhau."
+            }
+          ]
+        },
+        {
+          "id": "regression",
+          "label": "Thử đổi chunk/model",
+          "options": [
+            {
+              "id": "a",
+              "label": "Giữ golden set và đo chi phí/độ trễ",
+              "note": "So hệ thống với tập ổn định."
+            },
+            {
+              "id": "b",
+              "label": "Đổi câu hỏi mỗi lần",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "kind": "table",
+        "columns": [
+          "Tầng",
+          "Phép đo"
+        ],
+        "rows": [
+          [
+            "Retrieval",
+            "Recall@K và hit"
+          ],
+          [
+            "Generation",
+            "Đúng câu hỏi và grounded"
+          ],
+          [
+            "Vận hành",
+            "Latency/cost"
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "decision",
+      "id": "rag.eval-report.1",
+      "title": "Đọc metric retrieval và answer riêng",
+      "description": "Có 50 câu cố định và source ID dự kiến. Đo hai lớp trước thay model/encoder.",
+      "stages": [
+        {
+          "id": "retrieve",
+          "label": "Đo retrieval",
+          "options": [
+            {
+              "id": "a",
+              "label": "Recall@K, Precision@K, Hit Rate, RR",
+              "note": "Cần biết evidence có được tìm thấy."
+            },
+            {
+              "id": "b",
+              "label": "Chỉ chấm câu trả lời tự nhiên",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "answer",
+          "label": "Đo groundedness và correctness",
+          "options": [
+            {
+              "id": "a",
+              "label": "Chỉ tin LLM judge duy nhất",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "b",
+              "label": "So evidence với từng claim và so đáp án",
+              "note": "Human review và gold kiểm khía cạnh khác nhau."
+            }
+          ]
+        },
+        {
+          "id": "regression",
+          "label": "Thử đổi chunk/model",
+          "options": [
+            {
+              "id": "a",
+              "label": "Giữ golden set và đo chi phí/độ trễ",
+              "note": "So hệ thống với tập ổn định."
+            },
+            {
+              "id": "b",
+              "label": "Đổi câu hỏi mỗi lần",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "kind": "table",
+        "columns": [
+          "Tầng",
+          "Phép đo"
+        ],
+        "rows": [
+          [
+            "Retrieval",
+            "MRR/NDCG"
+          ],
+          [
+            "Generation",
+            "Đúng câu hỏi và grounded"
+          ],
+          [
+            "Vận hành",
+            "Latency/cost"
+          ]
+        ]
+      }
+    }
+  ],
+  "guide": {
+    "intro": "Chấm retriever, câu trả lời và chi phí riêng. Dùng 50 golden questions để tìm tầng gây lỗi.",
+    "next": "Thử tình huống trong Khám phá, rồi áp dụng trên dữ liệu mới ở Thực hành.",
+    "methods": [
+      {
+        "label": "Retrieval có nhãn evidence",
+        "description": "Recall@K đo phần nguồn relevant được lấy. Precision@K đo tỷ lệ đúng trong K vị trí. Hit Rate theo câu. MRR tập trung vị trí đúng đầu, NDCG cân relevance/position."
+      },
+      {
+        "label": "Answer có nhiều tiêu chí",
+        "description": "Correctness so câu trả lời kỳ vọng. Answer relevance so với câu hỏi. Faithfulness kiểm từng claim có được context hỗ trợ. Human review bổ sung đánh giá cho ca mơ hồ hoặc mâu thuẫn."
+      },
+      {
+        "label": "Fixed eval và regression",
+        "description": "Ghi query, evidence IDs, source version, câu trả lời và latency/cost. Giữ bộ cố định qua phiên bản. LLM judge có thể hỗ trợ rubric nhưng cần định chuẩn và sampling kiểm lại."
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "rag-evaluation.source1",
+      "publisher": "Hugging Face",
+      "title": "SmolLM2-135M-Instruct model card",
+      "url": "https://huggingface.co/HuggingFaceTB/SmolLM2-135M-Instruct",
+      "purpose": "Đối chiếu tokenizer, model và Transformers.",
+      "versionScope": "Tài liệu tham chiếu",
+      "retrievedOn": "2026-11-26",
+      "topicIds": [
+        88
+      ],
+      "licenseStatus": "reference_link_only_no_copied_assets",
+      "attribution": "Hugging Face",
+      "notes": "Đọc sâu tùy chọn."
+    },
+    {
+      "id": "rag-evaluation.source2",
+      "publisher": "Qdrant",
+      "title": "Local Quickstart",
+      "url": "https://qdrant.tech/documentation/quickstart/",
+      "purpose": "Đối chiếu vector collection, distance và metadata filter.",
+      "versionScope": "Tài liệu tham chiếu",
+      "retrievedOn": "2026-11-26",
+      "topicIds": [
+        88
+      ],
+      "licenseStatus": "reference_link_only_no_copied_assets",
+      "attribution": "Qdrant",
+      "notes": "Đọc sâu tùy chọn."
+    }
+  ],
+  "variantSets": [
+    {
+      "id": "rag-evaluation.concept.variants",
+      "fixtureRef": "rag-evaluation.concept.fixtures",
+      "variants": [
+        {
+          "id": "rag-evaluation.concept.a",
+          "context": "Có 3 nguồn đúng, top 5 tìm 2.",
+          "solution": "Recall 2/3, precision 2/5 và RR .5.",
+          "fields": [
+            {
+              "kind": "number",
+              "id": "precision",
+              "label": "Precision@5 nếu trúng 2",
+              "expected": 0.4,
+              "tolerance": 0,
+              "feedback": "2/5."
+            },
+            {
+              "kind": "number",
+              "id": "rr",
+              "label": "Reciprocal rank ở hạng 2",
+              "expected": 0.5,
+              "tolerance": 0,
+              "feedback": "1/2."
+            }
+          ]
+        },
+        {
+          "id": "rag-evaluation.concept.b",
+          "context": "Nguồn đúng đầu tiên ở hạng 2.",
+          "solution": "Recall 2/3, precision 2/5 và RR .5.",
+          "fields": [
+            {
+              "kind": "number",
+              "id": "precision",
+              "label": "Precision@5 nếu trúng 2",
+              "expected": 0.4,
+              "tolerance": 0,
+              "feedback": "2/5."
+            },
+            {
+              "kind": "number",
+              "id": "rr",
+              "label": "Reciprocal rank ở hạng 2",
+              "expected": 0.5,
+              "tolerance": 0,
+              "feedback": "1/2."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rag-evaluation.tool.variants",
+      "fixtureRef": "rag-evaluation.tool.fixtures",
+      "variants": [
+        {
+          "id": "rag-evaluation.tool.a",
+          "context": "Retriever có nguồn đúng nhưng output đoán sai.",
+          "solution": "Correctness và groundedness đo hai thứ. Golden set cần evidence.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "ground",
+              "label": "Đúng số nhưng citation không hỗ trợ",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Correct có thể đạt, grounded không đạt"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Cả hai tự động đạt"
+                }
+              ],
+              "feedback": "Nguồn cần hỗ trợ claim."
+            },
+            {
+              "kind": "choice",
+              "id": "gold",
+              "label": "Golden query cần lưu gì?",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Chỉ score cuối"
+                },
+                {
+                  "id": "correct",
+                  "label": "Question, expected answer và sources"
+                }
+              ],
+              "feedback": "Gold cho phép đo lại."
+            }
+          ]
+        },
+        {
+          "id": "rag-evaluation.tool.b",
+          "context": "Câu trả lời đúng nhưng không có đoạn làm căn cứ.",
+          "solution": "Correctness và groundedness đo hai thứ. Golden set cần evidence.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "ground",
+              "label": "Đúng số nhưng citation không hỗ trợ",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Cả hai tự động đạt"
+                },
+                {
+                  "id": "correct",
+                  "label": "Correct có thể đạt, grounded không đạt"
+                }
+              ],
+              "feedback": "Nguồn cần hỗ trợ claim."
+            },
+            {
+              "kind": "choice",
+              "id": "gold",
+              "label": "Golden query cần lưu gì?",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Question, expected answer và sources"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Chỉ score cuối"
+                }
+              ],
+              "feedback": "Gold cho phép đo lại."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rag-evaluation.bug.variants",
+      "fixtureRef": "rag-evaluation.bug.fixtures",
+      "variants": [
+        {
+          "id": "rag-evaluation.bug.a",
+          "context": "Mỗi release thay 50 câu hỏi.",
+          "solution": "Giữ fixed eval. Rà case bằng người và exact criteria khi có.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "fixed",
+              "label": "Đổi retriever rồi so chất lượng",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Cùng golden set và chỉ đổi yếu tố cần kiểm"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Chọn câu mới dễ hơn"
+                }
+              ],
+              "feedback": "Không so trực tiếp nếu tập thay."
+            },
+            {
+              "kind": "choice",
+              "id": "judge",
+              "label": "Bổ sung LLM judge",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Tin judge duy nhất"
+                },
+                {
+                  "id": "correct",
+                  "label": "Có human review và phép đo bằng evidence"
+                }
+              ],
+              "feedback": "Judge cũng có bias và sai."
+            }
+          ]
+        },
+        {
+          "id": "rag-evaluation.bug.b",
+          "context": "Duy nhất model judge tự đánh giá.",
+          "solution": "Giữ fixed eval. Rà case bằng người và exact criteria khi có.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "fixed",
+              "label": "Đổi retriever rồi so chất lượng",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Chọn câu mới dễ hơn"
+                },
+                {
+                  "id": "correct",
+                  "label": "Cùng golden set và chỉ đổi yếu tố cần kiểm"
+                }
+              ],
+              "feedback": "Không so trực tiếp nếu tập thay."
+            },
+            {
+              "kind": "choice",
+              "id": "judge",
+              "label": "Bổ sung LLM judge",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Có human review và phép đo bằng evidence"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Tin judge duy nhất"
+                }
+              ],
+              "feedback": "Judge cũng có bias và sai."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rag-evaluation.practice.variants",
+      "fixtureRef": "rag-evaluation.practice.fixtures",
+      "variants": [
+        {
+          "id": "rag-evaluation.practice.a",
+          "context": "Chấm phiên bản A.",
+          "solution": "Đọc rows lỗi và so metric theo tầng. Gói local lưu 50 record retrieved và sample câu sinh.",
+          "fields": [],
+          "exercise": {
+            "kind": "code",
+            "lab": {
+              "kind": "code",
+              "id": "rag.eval50.0",
+              "title": "Chấm 50 golden questions",
+              "description": "Viết evaluate(case). Mỗi câu có expected sources, retrieved, câu trả lời, truth, cited, latency. Dedupe retrieved giữ thứ tự, lấy top k. Trả rows {id,recall,precision,hit,rr,correct,grounded}. Precision hits/k, RR=1/vị trí đầu relevant hoặc 0. grounded ở fixture nghĩa cited có trong top-k và expected sources. correct so chuỗi. average là mean từng metric và mean_latency. Grounding thật còn cần đối chiếu nội dung từng claim.",
+              "language": "python",
+              "packages": "standard",
+              "starter": "# Viết lời giải ở đây.\n",
+              "fixtures": [
+                {
+                  "id": "case.0",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"k\":3,\"questions\":[{\"id\":\"q1\",\"expected\":[\"d1\",\"shared\"],\"retrieved\":[\"x0\"],\"answer\":\"unknown\",\"truth\":\"value-0\",\"cited\":\"missing\",\"latency\":3},{\"id\":\"q2\",\"expected\":[\"d2\"],\"retrieved\":[\"d2\",\"x1\",\"shared\"],\"answer\":\"value-1\",\"truth\":\"value-1\",\"cited\":\"d2\",\"latency\":4},{\"id\":\"q3\",\"expected\":[\"d3\"],\"retrieved\":[\"d3\",\"x2\",\"shared\"],\"answer\":\"value-2\",\"truth\":\"value-2\",\"cited\":\"d3\",\"latency\":5},{\"id\":\"q4\",\"expected\":[\"d4\"],\"retrieved\":[\"x3\",\"d4\"],\"answer\":\"value-3\",\"truth\":\"value-3\",\"cited\":\"d4\",\"latency\":6},{\"id\":\"q5\",\"expected\":[\"d5\"],\"retrieved\":[\"d5\",\"x4\",\"shared\"],\"answer\":\"unknown\",\"truth\":\"value-4\",\"cited\":\"d5\",\"latency\":7},{\"id\":\"q6\",\"expected\":[\"d6\"],\"retrieved\":[\"x5\"],\"answer\":\"value-5\",\"truth\":\"value-5\",\"cited\":\"d6\",\"latency\":8},{\"id\":\"q7\",\"expected\":[\"d7\"],\"retrieved\":[\"x6\",\"d7\"],\"answer\":\"value-6\",\"truth\":\"value-6\",\"cited\":\"d7\",\"latency\":9},{\"id\":\"q8\",\"expected\":[\"d8\"],\"retrieved\":[\"d8\",\"x7\",\"shared\"],\"answer\":\"value-7\",\"truth\":\"value-7\",\"cited\":\"missing\",\"latency\":10},{\"id\":\"q9\",\"expected\":[\"d9\"],\"retrieved\":[\"d9\",\"x8\",\"shared\"],\"answer\":\"unknown\",\"truth\":\"value-8\",\"cited\":\"d9\",\"latency\":3},{\"id\":\"q10\",\"expected\":[\"d10\"],\"retrieved\":[\"x9\",\"d10\"],\"answer\":\"value-9\",\"truth\":\"value-9\",\"cited\":\"d10\",\"latency\":4},{\"id\":\"q11\",\"expected\":[\"d11\",\"shared\"],\"retrieved\":[\"x10\"],\"answer\":\"value-10\",\"truth\":\"value-10\",\"cited\":\"d11\",\"latency\":5},{\"id\":\"q12\",\"expected\":[\"d12\"],\"retrieved\":[\"d12\",\"x11\",\"shared\"],\"answer\":\"value-11\",\"truth\":\"value-11\",\"cited\":\"d12\",\"latency\":6},{\"id\":\"q13\",\"expected\":[\"d13\"],\"retrieved\":[\"x12\",\"d13\"],\"answer\":\"unknown\",\"truth\":\"value-12\",\"cited\":\"d13\",\"latency\":7},{\"id\":\"q14\",\"expected\":[\"d14\"],\"retrieved\":[\"d14\",\"x13\",\"shared\"],\"answer\":\"value-13\",\"truth\":\"value-13\",\"cited\":\"d14\",\"latency\":8},{\"id\":\"q15\",\"expected\":[\"d15\"],\"retrieved\":[\"d15\",\"x14\",\"shared\"],\"answer\":\"value-14\",\"truth\":\"value-14\",\"cited\":\"missing\",\"latency\":9},{\"id\":\"q16\",\"expected\":[\"d16\"],\"retrieved\":[\"x15\"],\"answer\":\"value-15\",\"truth\":\"value-15\",\"cited\":\"d16\",\"latency\":10},{\"id\":\"q17\",\"expected\":[\"d17\"],\"retrieved\":[\"d17\",\"x16\",\"shared\"],\"answer\":\"unknown\",\"truth\":\"value-16\",\"cited\":\"d17\",\"latency\":3},{\"id\":\"q18\",\"expected\":[\"d18\"],\"retrieved\":[\"d18\",\"x17\",\"shared\"],\"answer\":\"value-17\",\"truth\":\"value-17\",\"cited\":\"d18\",\"latency\":4},{\"id\":\"q19\",\"expected\":[\"d19\"],\"retrieved\":[\"x18\",\"d19\"],\"answer\":\"value-18\",\"truth\":\"value-18\",\"cited\":\"d19\",\"latency\":5},{\"id\":\"q20\",\"expected\":[\"d20\"],\"retrieved\":[\"d20\",\"x19\",\"shared\"],\"answer\":\"value-19\",\"truth\":\"value-19\",\"cited\":\"d20\",\"latency\":6},{\"id\":\"q21\",\"expected\":[\"d21\",\"shared\"],\"retrieved\":[\"x20\"],\"answer\":\"unknown\",\"truth\":\"value-20\",\"cited\":\"d21\",\"latency\":7},{\"id\":\"q22\",\"expected\":[\"d22\"],\"retrieved\":[\"x21\",\"d22\"],\"answer\":\"value-21\",\"truth\":\"value-21\",\"cited\":\"missing\",\"latency\":8},{\"id\":\"q23\",\"expected\":[\"d23\"],\"retrieved\":[\"d23\",\"x22\",\"shared\"],\"answer\":\"value-22\",\"truth\":\"value-22\",\"cited\":\"d23\",\"latency\":9},{\"id\":\"q24\",\"expected\":[\"d24\"],\"retrieved\":[\"d24\",\"x23\",\"shared\"],\"answer\":\"value-23\",\"truth\":\"value-23\",\"cited\":\"d24\",\"latency\":10},{\"id\":\"q25\",\"expected\":[\"d25\"],\"retrieved\":[\"x24\",\"d25\"],\"answer\":\"unknown\",\"truth\":\"value-24\",\"cited\":\"d25\",\"latency\":3},{\"id\":\"q26\",\"expected\":[\"d26\"],\"retrieved\":[\"x25\"],\"answer\":\"value-25\",\"truth\":\"value-25\",\"cited\":\"d26\",\"latency\":4},{\"id\":\"q27\",\"expected\":[\"d27\"],\"retrieved\":[\"d27\",\"x26\",\"shared\"],\"answer\":\"value-26\",\"truth\":\"value-26\",\"cited\":\"d27\",\"latency\":5},{\"id\":\"q28\",\"expected\":[\"d28\"],\"retrieved\":[\"x27\",\"d28\"],\"answer\":\"value-27\",\"truth\":\"value-27\",\"cited\":\"d28\",\"latency\":6},{\"id\":\"q29\",\"expected\":[\"d29\"],\"retrieved\":[\"d29\",\"x28\",\"shared\"],\"answer\":\"unknown\",\"truth\":\"value-28\",\"cited\":\"missing\",\"latency\":7},{\"id\":\"q30\",\"expected\":[\"d30\"],\"retrieved\":[\"d30\",\"x29\",\"shared\"],\"answer\":\"value-29\",\"truth\":\"value-29\",\"cited\":\"d30\",\"latency\":8},{\"id\":\"q31\",\"expected\":[\"d31\",\"shared\"],\"retrieved\":[\"x30\"],\"answer\":\"value-30\",\"truth\":\"value-30\",\"cited\":\"d31\",\"latency\":9},{\"id\":\"q32\",\"expected\":[\"d32\"],\"retrieved\":[\"d32\",\"x31\",\"shared\"],\"answer\":\"value-31\",\"truth\":\"value-31\",\"cited\":\"d32\",\"latency\":10},{\"id\":\"q33\",\"expected\":[\"d33\"],\"retrieved\":[\"d33\",\"x32\",\"shared\"],\"answer\":\"unknown\",\"truth\":\"value-32\",\"cited\":\"d33\",\"latency\":3},{\"id\":\"q34\",\"expected\":[\"d34\"],\"retrieved\":[\"x33\",\"d34\"],\"answer\":\"value-33\",\"truth\":\"value-33\",\"cited\":\"d34\",\"latency\":4},{\"id\":\"q35\",\"expected\":[\"d35\"],\"retrieved\":[\"d35\",\"x34\",\"shared\"],\"answer\":\"value-34\",\"truth\":\"value-34\",\"cited\":\"d35\",\"latency\":5},{\"id\":\"q36\",\"expected\":[\"d36\"],\"retrieved\":[\"x35\"],\"answer\":\"value-35\",\"truth\":\"value-35\",\"cited\":\"missing\",\"latency\":6},{\"id\":\"q37\",\"expected\":[\"d37\"],\"retrieved\":[\"x36\",\"d37\"],\"answer\":\"unknown\",\"truth\":\"value-36\",\"cited\":\"d37\",\"latency\":7},{\"id\":\"q38\",\"expected\":[\"d38\"],\"retrieved\":[\"d38\",\"x37\",\"shared\"],\"answer\":\"value-37\",\"truth\":\"value-37\",\"cited\":\"d38\",\"latency\":8},{\"id\":\"q39\",\"expected\":[\"d39\"],\"retrieved\":[\"d39\",\"x38\",\"shared\"],\"answer\":\"value-38\",\"truth\":\"value-38\",\"cited\":\"d39\",\"latency\":9},{\"id\":\"q40\",\"expected\":[\"d40\"],\"retrieved\":[\"x39\",\"d40\"],\"answer\":\"value-39\",\"truth\":\"value-39\",\"cited\":\"d40\",\"latency\":10},{\"id\":\"q41\",\"expected\":[\"d41\",\"shared\"],\"retrieved\":[\"x40\"],\"answer\":\"unknown\",\"truth\":\"value-40\",\"cited\":\"d41\",\"latency\":3},{\"id\":\"q42\",\"expected\":[\"d42\"],\"retrieved\":[\"d42\",\"x41\",\"shared\"],\"answer\":\"value-41\",\"truth\":\"value-41\",\"cited\":\"d42\",\"latency\":4},{\"id\":\"q43\",\"expected\":[\"d43\"],\"retrieved\":[\"x42\",\"d43\"],\"answer\":\"value-42\",\"truth\":\"value-42\",\"cited\":\"missing\",\"latency\":5},{\"id\":\"q44\",\"expected\":[\"d44\"],\"retrieved\":[\"d44\",\"x43\",\"shared\"],\"answer\":\"value-43\",\"truth\":\"value-43\",\"cited\":\"d44\",\"latency\":6},{\"id\":\"q45\",\"expected\":[\"d45\"],\"retrieved\":[\"d45\",\"x44\",\"shared\"],\"answer\":\"unknown\",\"truth\":\"value-44\",\"cited\":\"d45\",\"latency\":7},{\"id\":\"q46\",\"expected\":[\"d46\"],\"retrieved\":[\"x45\"],\"answer\":\"value-45\",\"truth\":\"value-45\",\"cited\":\"d46\",\"latency\":8},{\"id\":\"q47\",\"expected\":[\"d47\"],\"retrieved\":[\"d47\",\"x46\",\"shared\"],\"answer\":\"value-46\",\"truth\":\"value-46\",\"cited\":\"d47\",\"latency\":9},{\"id\":\"q48\",\"expected\":[\"d48\"],\"retrieved\":[\"d48\",\"x47\",\"shared\"],\"answer\":\"value-47\",\"truth\":\"value-47\",\"cited\":\"d48\",\"latency\":10},{\"id\":\"q49\",\"expected\":[\"d49\"],\"retrieved\":[\"x48\",\"d49\"],\"answer\":\"unknown\",\"truth\":\"value-48\",\"cited\":\"d49\",\"latency\":3},{\"id\":\"q50\",\"expected\":[\"d50\"],\"retrieved\":[\"d50\",\"x49\",\"shared\"],\"answer\":\"value-49\",\"truth\":\"value-49\",\"cited\":\"missing\",\"latency\":4}]}"
+                    }
+                  ],
+                  "tables": []
+                },
+                {
+                  "id": "case.1",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"k\":3,\"questions\":[{\"id\":\"q1\",\"expected\":[\"d1\",\"shared\"],\"retrieved\":[\"d1\",\"x2\",\"shared\"],\"answer\":\"value-0\",\"truth\":\"value-0\",\"cited\":\"d1\",\"latency\":5},{\"id\":\"q2\",\"expected\":[\"d2\"],\"retrieved\":[\"x3\",\"d2\"],\"answer\":\"value-1\",\"truth\":\"value-1\",\"cited\":\"d2\",\"latency\":6},{\"id\":\"q3\",\"expected\":[\"d3\"],\"retrieved\":[\"d3\",\"x4\",\"shared\"],\"answer\":\"unknown\",\"truth\":\"value-2\",\"cited\":\"d3\",\"latency\":7},{\"id\":\"q4\",\"expected\":[\"d4\"],\"retrieved\":[\"x5\"],\"answer\":\"value-3\",\"truth\":\"value-3\",\"cited\":\"d4\",\"latency\":8},{\"id\":\"q5\",\"expected\":[\"d5\"],\"retrieved\":[\"x6\",\"d5\"],\"answer\":\"value-4\",\"truth\":\"value-4\",\"cited\":\"d5\",\"latency\":9},{\"id\":\"q6\",\"expected\":[\"d6\"],\"retrieved\":[\"d6\",\"x7\",\"shared\"],\"answer\":\"value-5\",\"truth\":\"value-5\",\"cited\":\"missing\",\"latency\":10},{\"id\":\"q7\",\"expected\":[\"d7\"],\"retrieved\":[\"d7\",\"x8\",\"shared\"],\"answer\":\"unknown\",\"truth\":\"value-6\",\"cited\":\"d7\",\"latency\":11},{\"id\":\"q8\",\"expected\":[\"d8\"],\"retrieved\":[\"x9\",\"d8\"],\"answer\":\"value-7\",\"truth\":\"value-7\",\"cited\":\"d8\",\"latency\":12},{\"id\":\"q9\",\"expected\":[\"d9\"],\"retrieved\":[\"x10\"],\"answer\":\"value-8\",\"truth\":\"value-8\",\"cited\":\"d9\",\"latency\":5},{\"id\":\"q10\",\"expected\":[\"d10\"],\"retrieved\":[\"d10\",\"x11\",\"shared\"],\"answer\":\"value-9\",\"truth\":\"value-9\",\"cited\":\"d10\",\"latency\":6},{\"id\":\"q11\",\"expected\":[\"d11\",\"shared\"],\"retrieved\":[\"x12\",\"d11\"],\"answer\":\"unknown\",\"truth\":\"value-10\",\"cited\":\"d11\",\"latency\":7},{\"id\":\"q12\",\"expected\":[\"d12\"],\"retrieved\":[\"d12\",\"x13\",\"shared\"],\"answer\":\"value-11\",\"truth\":\"value-11\",\"cited\":\"d12\",\"latency\":8},{\"id\":\"q13\",\"expected\":[\"d13\"],\"retrieved\":[\"d13\",\"x14\",\"shared\"],\"answer\":\"value-12\",\"truth\":\"value-12\",\"cited\":\"missing\",\"latency\":9},{\"id\":\"q14\",\"expected\":[\"d14\"],\"retrieved\":[\"x15\"],\"answer\":\"value-13\",\"truth\":\"value-13\",\"cited\":\"d14\",\"latency\":10},{\"id\":\"q15\",\"expected\":[\"d15\"],\"retrieved\":[\"d15\",\"x16\",\"shared\"],\"answer\":\"unknown\",\"truth\":\"value-14\",\"cited\":\"d15\",\"latency\":11},{\"id\":\"q16\",\"expected\":[\"d16\"],\"retrieved\":[\"d16\",\"x17\",\"shared\"],\"answer\":\"value-15\",\"truth\":\"value-15\",\"cited\":\"d16\",\"latency\":12},{\"id\":\"q17\",\"expected\":[\"d17\"],\"retrieved\":[\"x18\",\"d17\"],\"answer\":\"value-16\",\"truth\":\"value-16\",\"cited\":\"d17\",\"latency\":5},{\"id\":\"q18\",\"expected\":[\"d18\"],\"retrieved\":[\"d18\",\"x19\",\"shared\"],\"answer\":\"value-17\",\"truth\":\"value-17\",\"cited\":\"d18\",\"latency\":6},{\"id\":\"q19\",\"expected\":[\"d19\"],\"retrieved\":[\"x20\"],\"answer\":\"unknown\",\"truth\":\"value-18\",\"cited\":\"d19\",\"latency\":7},{\"id\":\"q20\",\"expected\":[\"d20\"],\"retrieved\":[\"x21\",\"d20\"],\"answer\":\"value-19\",\"truth\":\"value-19\",\"cited\":\"missing\",\"latency\":8},{\"id\":\"q21\",\"expected\":[\"d21\",\"shared\"],\"retrieved\":[\"d21\",\"x22\",\"shared\"],\"answer\":\"value-20\",\"truth\":\"value-20\",\"cited\":\"d21\",\"latency\":9},{\"id\":\"q22\",\"expected\":[\"d22\"],\"retrieved\":[\"d22\",\"x23\",\"shared\"],\"answer\":\"value-21\",\"truth\":\"value-21\",\"cited\":\"d22\",\"latency\":10},{\"id\":\"q23\",\"expected\":[\"d23\"],\"retrieved\":[\"x24\",\"d23\"],\"answer\":\"unknown\",\"truth\":\"value-22\",\"cited\":\"d23\",\"latency\":11},{\"id\":\"q24\",\"expected\":[\"d24\"],\"retrieved\":[\"x25\"],\"answer\":\"value-23\",\"truth\":\"value-23\",\"cited\":\"d24\",\"latency\":12},{\"id\":\"q25\",\"expected\":[\"d25\"],\"retrieved\":[\"d25\",\"x26\",\"shared\"],\"answer\":\"value-24\",\"truth\":\"value-24\",\"cited\":\"d25\",\"latency\":5},{\"id\":\"q26\",\"expected\":[\"d26\"],\"retrieved\":[\"x27\",\"d26\"],\"answer\":\"value-25\",\"truth\":\"value-25\",\"cited\":\"d26\",\"latency\":6},{\"id\":\"q27\",\"expected\":[\"d27\"],\"retrieved\":[\"d27\",\"x28\",\"shared\"],\"answer\":\"unknown\",\"truth\":\"value-26\",\"cited\":\"missing\",\"latency\":7},{\"id\":\"q28\",\"expected\":[\"d28\"],\"retrieved\":[\"d28\",\"x29\",\"shared\"],\"answer\":\"value-27\",\"truth\":\"value-27\",\"cited\":\"d28\",\"latency\":8},{\"id\":\"q29\",\"expected\":[\"d29\"],\"retrieved\":[\"x30\"],\"answer\":\"value-28\",\"truth\":\"value-28\",\"cited\":\"d29\",\"latency\":9},{\"id\":\"q30\",\"expected\":[\"d30\"],\"retrieved\":[\"d30\",\"x31\",\"shared\"],\"answer\":\"value-29\",\"truth\":\"value-29\",\"cited\":\"d30\",\"latency\":10},{\"id\":\"q31\",\"expected\":[\"d31\",\"shared\"],\"retrieved\":[\"d31\",\"x32\",\"shared\"],\"answer\":\"unknown\",\"truth\":\"value-30\",\"cited\":\"d31\",\"latency\":11},{\"id\":\"q32\",\"expected\":[\"d32\"],\"retrieved\":[\"x33\",\"d32\"],\"answer\":\"value-31\",\"truth\":\"value-31\",\"cited\":\"d32\",\"latency\":12},{\"id\":\"q33\",\"expected\":[\"d33\"],\"retrieved\":[\"d33\",\"x34\",\"shared\"],\"answer\":\"value-32\",\"truth\":\"value-32\",\"cited\":\"d33\",\"latency\":5},{\"id\":\"q34\",\"expected\":[\"d34\"],\"retrieved\":[\"x35\"],\"answer\":\"value-33\",\"truth\":\"value-33\",\"cited\":\"missing\",\"latency\":6},{\"id\":\"q35\",\"expected\":[\"d35\"],\"retrieved\":[\"x36\",\"d35\"],\"answer\":\"unknown\",\"truth\":\"value-34\",\"cited\":\"d35\",\"latency\":7},{\"id\":\"q36\",\"expected\":[\"d36\"],\"retrieved\":[\"d36\",\"x37\",\"shared\"],\"answer\":\"value-35\",\"truth\":\"value-35\",\"cited\":\"d36\",\"latency\":8},{\"id\":\"q37\",\"expected\":[\"d37\"],\"retrieved\":[\"d37\",\"x38\",\"shared\"],\"answer\":\"value-36\",\"truth\":\"value-36\",\"cited\":\"d37\",\"latency\":9},{\"id\":\"q38\",\"expected\":[\"d38\"],\"retrieved\":[\"x39\",\"d38\"],\"answer\":\"value-37\",\"truth\":\"value-37\",\"cited\":\"d38\",\"latency\":10},{\"id\":\"q39\",\"expected\":[\"d39\"],\"retrieved\":[\"x40\"],\"answer\":\"unknown\",\"truth\":\"value-38\",\"cited\":\"d39\",\"latency\":11},{\"id\":\"q40\",\"expected\":[\"d40\"],\"retrieved\":[\"d40\",\"x41\",\"shared\"],\"answer\":\"value-39\",\"truth\":\"value-39\",\"cited\":\"d40\",\"latency\":12},{\"id\":\"q41\",\"expected\":[\"d41\",\"shared\"],\"retrieved\":[\"x42\",\"d41\"],\"answer\":\"value-40\",\"truth\":\"value-40\",\"cited\":\"missing\",\"latency\":5},{\"id\":\"q42\",\"expected\":[\"d42\"],\"retrieved\":[\"d42\",\"x43\",\"shared\"],\"answer\":\"value-41\",\"truth\":\"value-41\",\"cited\":\"d42\",\"latency\":6},{\"id\":\"q43\",\"expected\":[\"d43\"],\"retrieved\":[\"d43\",\"x44\",\"shared\"],\"answer\":\"unknown\",\"truth\":\"value-42\",\"cited\":\"d43\",\"latency\":7},{\"id\":\"q44\",\"expected\":[\"d44\"],\"retrieved\":[\"x45\"],\"answer\":\"value-43\",\"truth\":\"value-43\",\"cited\":\"d44\",\"latency\":8},{\"id\":\"q45\",\"expected\":[\"d45\"],\"retrieved\":[\"d45\",\"x46\",\"shared\"],\"answer\":\"value-44\",\"truth\":\"value-44\",\"cited\":\"d45\",\"latency\":9},{\"id\":\"q46\",\"expected\":[\"d46\"],\"retrieved\":[\"d46\",\"x47\",\"shared\"],\"answer\":\"value-45\",\"truth\":\"value-45\",\"cited\":\"d46\",\"latency\":10},{\"id\":\"q47\",\"expected\":[\"d47\"],\"retrieved\":[\"x48\",\"d47\"],\"answer\":\"unknown\",\"truth\":\"value-46\",\"cited\":\"d47\",\"latency\":11},{\"id\":\"q48\",\"expected\":[\"d48\"],\"retrieved\":[\"d48\",\"x49\",\"shared\"],\"answer\":\"value-47\",\"truth\":\"value-47\",\"cited\":\"missing\",\"latency\":12},{\"id\":\"q49\",\"expected\":[\"d49\"],\"retrieved\":[\"x50\"],\"answer\":\"value-48\",\"truth\":\"value-48\",\"cited\":\"d49\",\"latency\":5},{\"id\":\"q50\",\"expected\":[\"d50\"],\"retrieved\":[\"x51\",\"d50\"],\"answer\":\"value-49\",\"truth\":\"value-49\",\"cited\":\"d50\",\"latency\":6}]}"
+                    }
+                  ],
+                  "tables": []
+                }
+              ],
+              "contract": {
+                "output": "result",
+                "functions": [
+                  "evaluate"
+                ],
+                "vectorized": false
+              }
+            },
+            "expected": [
+              {
+                "rows": [
+                  {
+                    "id": "q1",
+                    "recall": 0,
+                    "precision": 0,
+                    "hit": 0,
+                    "rr": 0,
+                    "correct": 0,
+                    "grounded": 0
+                  },
+                  {
+                    "id": "q2",
+                    "recall": 1,
+                    "precision": 0.3333333333333333,
+                    "hit": 1,
+                    "rr": 1,
+                    "correct": 1,
+                    "grounded": 1
+                  },
+                  {
+                    "id": "q3",
+                    "recall": 1,
+                    "precision": 0.3333333333333333,
+                    "hit": 1,
+                    "rr": 1,
+                    "correct": 1,
+                    "grounded": 1
+                  },
+                  {
+                    "id": "q4",
+                    "recall": 1,
+                    "precision": 0.3333333333333333,
+                    "hit": 1,
+                    "rr": 0.5,
+                    "correct": 1,
+                    "grounded": 1
+                  },
+                  {
+                    "id": "q5",
+                    "recall": 1,
+                    "precision": 0.3333333333333333,
+                    "hit": 1,
+                    "rr": 1,
+                    "correct": 0,
+                    "grounded": 1
+                  },
+                  {
+                    "id": "q6",
+                    "recall": 0,
+                    "precision": 0,
+                    "hit": 0,
+                    "rr": 0,
+                    "correct": 1,
+                    "grounded": 0
+                  },
+                  {
+                    "id": "q7",
+                    "recall": 1,
+                    "precision": 0.3333333333333333,
+                    "hit": 1,
+                    "rr": 0.5,
+                    "correct": 1,
+                    "grounded": 1
+                  },
+                  {
+                    "id": "q8",
+                    "recall": 1,
+                    "precision": 0.3333333333333333,
+                    "hit": 1,
+                    "rr": 1,
+                    "correct": 1,
+                    "grounded": 0
+                  },
+                  {
+                    "id": "q9",
+                    "recall": 1,
+                    "precision": 0.3333333333333333,
+                    "hit": 1,
+                    "rr": 1,
+                    "correct": 0,
+                    "grounded": 1
+                  },
+                  {
+                    "id": "q10",
+                    "recall": 1,
+                    "precision": 0.3333333333333333,
+                    "hit": 1,
+                    "rr": 0.5,
+                    "correct": 1,
+                    "grounded": 1
+                  },
+                  {
+                    "id": "q11",
+                    "recall": 0,
+                    "precision": 0,
+                    "hit": 0,
+                    "rr": 0,
+                    "correct": 1,
+                    "grounded": 0
+                  },
+                  {
+                    "id": "q12",
+                    "recall": 1,
+                    "precision": 0.3333333333333333,
+                    "hit": 1,
+                    "rr": 1,
+                    "correct": 1,
+                    "grounded": 1
+                  },
+                  {
+                    "id": "q13",
+                    "recall": 1,
+                    "precision": 0.3333333333333333,
+                    "hit": 1,
+                    "rr": 0.5,
+                    "correct": 0,
+                    "grounded": 1
+                  },
+                  {
+                    "id": "q14",
+                    "recall": 1,
+                    "precision": 0.3333333333333333,
+                    "hit": 1,
+                    "rr": 1,
+                    "correct": 1,
+                    "grounded": 1
+                  },
+                  {
+                    "id": "q15",
+                    "recall": 1,
+                    "precision": 0.3333333333333333,
+                    "hit": 1,
+                    "rr": 1,
+                    "correct": 1,
+                    "grounded": 0
+                  },
+                  {
+                    "id": "q16",
+                    "recall": 0,
+                    "precision": 0,
+                    "hit": 0,
+                    "rr": 0,
+                    "correct": 1,
+                    "grounded": 0
+                  },
+                  {
+                    "id": "q17",
+                    "recall": 1,
+                    "precision": 0.3333333333333333,
+                    "hit": 1,
+                    "rr": 1,
+                    "correct": 0,
+                    "grounded": 1
+                  },
+                  {
+                    "id": "q18",
+                    "recall": 1,
+                    "precision": 0.3333333333333333,
+                    "hit": 1,
+                    "rr": 1,
+                    "correct": 1,
+                    "grounded": 1
+                  },
+                  {
+                    "id": "q19",
+                    "recall": 1,
+                    "precision": 0.3333333333333333,
+                    "hit": 1,
+                    "rr": 0.5,
+                    "correct": 1,
+                    "grounded": 1
+                  },
+                  {
+                    "id": "q20",
+                    "recall": 1,
+                    "precision": 0.3333333333333333,
+                    "hit": 1,
+                    "rr": 1,
+                    "correct": 1,
+                    "grounded": 1
+                  },
+                  {
+                    "id": "q21",
+                    "recall": 0,
+                    "precision": 0,
+                    "hit": 0,
+                    "rr": 0,
+                    "correct": 0,
+                    "grounded": 0
+                  },
+                  {
+                    "id": "q22",
+                    "recall": 1,
+                    "precision": 0.3333333333333333,
+                    "hit": 1,
+                    "rr": 0.5,
+                    "correct": 1,
+                    "grounded": 0
+                  },
+                  {
+                    "id": "q23",
+                    "recall": 1,
+                    "precision": 0.3333333333333333,
+                    "hit": 1,
+                    "rr": 1,
+                    "correct": 1,
+                    "grounded": 1
+                  },
+                  {
+                    "id": "q24",
+                    "recall": 1,
+                    "precision": 0.3333333333333333,
+                    "hit": 1,
+                    "rr": 1,
+                    "correct": 1,
+                    "grounded": 1
+                  },
+                  {
+                    "id": "q25",
+                    "recall": 1,
+                    "precision": 0.3333333333333333,
+                    "hit": 1,
+                    "rr": 0.5,
+                    "correct": 0,
+                    "grounded": 1
+                  },
+                  {
+                    "id": "q26",
+                    "recall": 0,
+                    "precision": 0,
+                    "hit": 0,
+                    "rr": 0,
+                    "correct": 1,
+                    "grounded": 0
+                  },
+                  {
+                    "id": "q27",
+                    "recall": 1,
+                    "precision": 0.3333333333333333,
+                    "hit": 1,
+                    "rr": 1,
+                    "correct": 1,
+                    "grounded": 1
+                  },
+                  {
+                    "id": "q28",
+                    "recall": 1,
+                    "precision": 0.3333333333333333,
+                    "hit": 1,
+                    "rr": 0.5,
+                    "correct": 1,
+                    "grounded": 1
+                  },
+                  {
+                    "id": "q29",
+                    "recall": 1,
+                    "precision": 0.3333333333333333,
+                    "hit": 1,
+                    "rr": 1,
+                    "correct": 0,
+                    "grounded": 0
+                  },
+                  {
+                    "id": "q30",
+                    "recall": 1,
+                    "precision": 0.3333333333333333,
+                    "hit": 1,
+                    "rr": 1,
+                    "correct": 1,
+                    "grounded": 1
+                  },
+                  {
+                    "id": "q31",
+                    "recall": 0,
+                    "precision": 0,
+                    "hit": 0,
+                    "rr": 0,
+                    "correct": 1,
+                    "grounded": 0
+                  },
+                  {
+                    "id": "q32",
+                    "recall": 1,
+                    "precision": 0.3333333333333333,
+                    "hit": 1,
+                    "rr": 1,
+                    "correct": 1,
+                    "grounded": 1
+                  },
+                  {
+                    "id": "q33",
+                    "recall": 1,
+                    "precision": 0.3333333333333333,
+                    "hit": 1,
+                    "rr": 1,
+                    "correct": 0,
+                    "grounded": 1
+                  },
+                  {
+                    "id": "q34",
+                    "recall": 1,
+                    "precision": 0.3333333333333333,
+                    "hit": 1,
+                    "rr": 0.5,
+                    "correct": 1,
+                    "grounded": 1
+                  },
+                  {
+                    "id": "q35",
+                    "recall": 1,
+                    "precision": 0.3333333333333333,
+                    "hit": 1,
+                    "rr": 1,
+                    "correct": 1,
+                    "grounded": 1
+                  },
+                  {
+                    "id": "q36",
+                    "recall": 0,
+                    "precision": 0,
+                    "hit": 0,
+                    "rr": 0,
+                    "correct": 1,
+                    "grounded": 0
+                  },
+                  {
+                    "id": "q37",
+                    "recall": 1,
+                    "precision": 0.3333333333333333,
+                    "hit": 1,
+                    "rr": 0.5,
+                    "correct": 0,
+                    "grounded": 1
+                  },
+                  {
+                    "id": "q38",
+                    "recall": 1,
+                    "precision": 0.3333333333333333,
+                    "hit": 1,
+                    "rr": 1,
+                    "correct": 1,
+                    "grounded": 1
+                  },
+                  {
+                    "id": "q39",
+                    "recall": 1,
+                    "precision": 0.3333333333333333,
+                    "hit": 1,
+                    "rr": 1,
+                    "correct": 1,
+                    "grounded": 1
+                  },
+                  {
+                    "id": "q40",
+                    "recall": 1,
+                    "precision": 0.3333333333333333,
+                    "hit": 1,
+                    "rr": 0.5,
+                    "correct": 1,
+                    "grounded": 1
+                  },
+                  {
+                    "id": "q41",
+                    "recall": 0,
+                    "precision": 0,
+                    "hit": 0,
+                    "rr": 0,
+                    "correct": 0,
+                    "grounded": 0
+                  },
+                  {
+                    "id": "q42",
+                    "recall": 1,
+                    "precision": 0.3333333333333333,
+                    "hit": 1,
+                    "rr": 1,
+                    "correct": 1,
+                    "grounded": 1
+                  },
+                  {
+                    "id": "q43",
+                    "recall": 1,
+                    "precision": 0.3333333333333333,
+                    "hit": 1,
+                    "rr": 0.5,
+                    "correct": 1,
+                    "grounded": 0
+                  },
+                  {
+                    "id": "q44",
+                    "recall": 1,
+                    "precision": 0.3333333333333333,
+                    "hit": 1,
+                    "rr": 1,
+                    "correct": 1,
+                    "grounded": 1
+                  },
+                  {
+                    "id": "q45",
+                    "recall": 1,
+                    "precision": 0.3333333333333333,
+                    "hit": 1,
+                    "rr": 1,
+                    "correct": 0,
+                    "grounded": 1
+                  },
+                  {
+                    "id": "q46",
+                    "recall": 0,
+                    "precision": 0,
+                    "hit": 0,
+                    "rr": 0,
+                    "correct": 1,
+                    "grounded": 0
+                  },
+                  {
+                    "id": "q47",
+                    "recall": 1,
+                    "precision": 0.3333333333333333,
+                    "hit": 1,
+                    "rr": 1,
+                    "correct": 1,
+                    "grounded": 1
+                  },
+                  {
+                    "id": "q48",
+                    "recall": 1,
+                    "precision": 0.3333333333333333,
+                    "hit": 1,
+                    "rr": 1,
+                    "correct": 1,
+                    "grounded": 1
+                  },
+                  {
+                    "id": "q49",
+                    "recall": 1,
+                    "precision": 0.3333333333333333,
+                    "hit": 1,
+                    "rr": 0.5,
+                    "correct": 0,
+                    "grounded": 1
+                  },
+                  {
+                    "id": "q50",
+                    "recall": 1,
+                    "precision": 0.3333333333333333,
+                    "hit": 1,
+                    "rr": 1,
+                    "correct": 1,
+                    "grounded": 0
+                  }
+                ],
+                "average": {
+                  "recall": 0.8,
+                  "precision": 0.26666666666666666,
+                  "hit": 0.8,
+                  "rr": 0.67,
+                  "correct": 0.74,
+                  "grounded": 0.68
+                },
+                "mean_latency": 6.38
+              },
+              {
+                "rows": [
+                  {
+                    "id": "q1",
+                    "recall": 1,
+                    "precision": 0.6666666666666666,
+                    "hit": 1,
+                    "rr": 1,
+                    "correct": 1,
+                    "grounded": 1
+                  },
+                  {
+                    "id": "q2",
+                    "recall": 1,
+                    "precision": 0.3333333333333333,
+                    "hit": 1,
+                    "rr": 0.5,
+                    "correct": 1,
+                    "grounded": 1
+                  },
+                  {
+                    "id": "q3",
+                    "recall": 1,
+                    "precision": 0.3333333333333333,
+                    "hit": 1,
+                    "rr": 1,
+                    "correct": 0,
+                    "grounded": 1
+                  },
+                  {
+                    "id": "q4",
+                    "recall": 0,
+                    "precision": 0,
+                    "hit": 0,
+                    "rr": 0,
+                    "correct": 1,
+                    "grounded": 0
+                  },
+                  {
+                    "id": "q5",
+                    "recall": 1,
+                    "precision": 0.3333333333333333,
+                    "hit": 1,
+                    "rr": 0.5,
+                    "correct": 1,
+                    "grounded": 1
+                  },
+                  {
+                    "id": "q6",
+                    "recall": 1,
+                    "precision": 0.3333333333333333,
+                    "hit": 1,
+                    "rr": 1,
+                    "correct": 1,
+                    "grounded": 0
+                  },
+                  {
+                    "id": "q7",
+                    "recall": 1,
+                    "precision": 0.3333333333333333,
+                    "hit": 1,
+                    "rr": 1,
+                    "correct": 0,
+                    "grounded": 1
+                  },
+                  {
+                    "id": "q8",
+                    "recall": 1,
+                    "precision": 0.3333333333333333,
+                    "hit": 1,
+                    "rr": 0.5,
+                    "correct": 1,
+                    "grounded": 1
+                  },
+                  {
+                    "id": "q9",
+                    "recall": 0,
+                    "precision": 0,
+                    "hit": 0,
+                    "rr": 0,
+                    "correct": 1,
+                    "grounded": 0
+                  },
+                  {
+                    "id": "q10",
+                    "recall": 1,
+                    "precision": 0.3333333333333333,
+                    "hit": 1,
+                    "rr": 1,
+                    "correct": 1,
+                    "grounded": 1
+                  },
+                  {
+                    "id": "q11",
+                    "recall": 0.5,
+                    "precision": 0.3333333333333333,
+                    "hit": 1,
+                    "rr": 0.5,
+                    "correct": 0,
+                    "grounded": 1
+                  },
+                  {
+                    "id": "q12",
+                    "recall": 1,
+                    "precision": 0.3333333333333333,
+                    "hit": 1,
+                    "rr": 1,
+                    "correct": 1,
+                    "grounded": 1
+                  },
+                  {
+                    "id": "q13",
+                    "recall": 1,
+                    "precision": 0.3333333333333333,
+                    "hit": 1,
+                    "rr": 1,
+                    "correct": 1,
+                    "grounded": 0
+                  },
+                  {
+                    "id": "q14",
+                    "recall": 0,
+                    "precision": 0,
+                    "hit": 0,
+                    "rr": 0,
+                    "correct": 1,
+                    "grounded": 0
+                  },
+                  {
+                    "id": "q15",
+                    "recall": 1,
+                    "precision": 0.3333333333333333,
+                    "hit": 1,
+                    "rr": 1,
+                    "correct": 0,
+                    "grounded": 1
+                  },
+                  {
+                    "id": "q16",
+                    "recall": 1,
+                    "precision": 0.3333333333333333,
+                    "hit": 1,
+                    "rr": 1,
+                    "correct": 1,
+                    "grounded": 1
+                  },
+                  {
+                    "id": "q17",
+                    "recall": 1,
+                    "precision": 0.3333333333333333,
+                    "hit": 1,
+                    "rr": 0.5,
+                    "correct": 1,
+                    "grounded": 1
+                  },
+                  {
+                    "id": "q18",
+                    "recall": 1,
+                    "precision": 0.3333333333333333,
+                    "hit": 1,
+                    "rr": 1,
+                    "correct": 1,
+                    "grounded": 1
+                  },
+                  {
+                    "id": "q19",
+                    "recall": 0,
+                    "precision": 0,
+                    "hit": 0,
+                    "rr": 0,
+                    "correct": 0,
+                    "grounded": 0
+                  },
+                  {
+                    "id": "q20",
+                    "recall": 1,
+                    "precision": 0.3333333333333333,
+                    "hit": 1,
+                    "rr": 0.5,
+                    "correct": 1,
+                    "grounded": 0
+                  },
+                  {
+                    "id": "q21",
+                    "recall": 1,
+                    "precision": 0.6666666666666666,
+                    "hit": 1,
+                    "rr": 1,
+                    "correct": 1,
+                    "grounded": 1
+                  },
+                  {
+                    "id": "q22",
+                    "recall": 1,
+                    "precision": 0.3333333333333333,
+                    "hit": 1,
+                    "rr": 1,
+                    "correct": 1,
+                    "grounded": 1
+                  },
+                  {
+                    "id": "q23",
+                    "recall": 1,
+                    "precision": 0.3333333333333333,
+                    "hit": 1,
+                    "rr": 0.5,
+                    "correct": 0,
+                    "grounded": 1
+                  },
+                  {
+                    "id": "q24",
+                    "recall": 0,
+                    "precision": 0,
+                    "hit": 0,
+                    "rr": 0,
+                    "correct": 1,
+                    "grounded": 0
+                  },
+                  {
+                    "id": "q25",
+                    "recall": 1,
+                    "precision": 0.3333333333333333,
+                    "hit": 1,
+                    "rr": 1,
+                    "correct": 1,
+                    "grounded": 1
+                  },
+                  {
+                    "id": "q26",
+                    "recall": 1,
+                    "precision": 0.3333333333333333,
+                    "hit": 1,
+                    "rr": 0.5,
+                    "correct": 1,
+                    "grounded": 1
+                  },
+                  {
+                    "id": "q27",
+                    "recall": 1,
+                    "precision": 0.3333333333333333,
+                    "hit": 1,
+                    "rr": 1,
+                    "correct": 0,
+                    "grounded": 0
+                  },
+                  {
+                    "id": "q28",
+                    "recall": 1,
+                    "precision": 0.3333333333333333,
+                    "hit": 1,
+                    "rr": 1,
+                    "correct": 1,
+                    "grounded": 1
+                  },
+                  {
+                    "id": "q29",
+                    "recall": 0,
+                    "precision": 0,
+                    "hit": 0,
+                    "rr": 0,
+                    "correct": 1,
+                    "grounded": 0
+                  },
+                  {
+                    "id": "q30",
+                    "recall": 1,
+                    "precision": 0.3333333333333333,
+                    "hit": 1,
+                    "rr": 1,
+                    "correct": 1,
+                    "grounded": 1
+                  },
+                  {
+                    "id": "q31",
+                    "recall": 1,
+                    "precision": 0.6666666666666666,
+                    "hit": 1,
+                    "rr": 1,
+                    "correct": 0,
+                    "grounded": 1
+                  },
+                  {
+                    "id": "q32",
+                    "recall": 1,
+                    "precision": 0.3333333333333333,
+                    "hit": 1,
+                    "rr": 0.5,
+                    "correct": 1,
+                    "grounded": 1
+                  },
+                  {
+                    "id": "q33",
+                    "recall": 1,
+                    "precision": 0.3333333333333333,
+                    "hit": 1,
+                    "rr": 1,
+                    "correct": 1,
+                    "grounded": 1
+                  },
+                  {
+                    "id": "q34",
+                    "recall": 0,
+                    "precision": 0,
+                    "hit": 0,
+                    "rr": 0,
+                    "correct": 1,
+                    "grounded": 0
+                  },
+                  {
+                    "id": "q35",
+                    "recall": 1,
+                    "precision": 0.3333333333333333,
+                    "hit": 1,
+                    "rr": 0.5,
+                    "correct": 0,
+                    "grounded": 1
+                  },
+                  {
+                    "id": "q36",
+                    "recall": 1,
+                    "precision": 0.3333333333333333,
+                    "hit": 1,
+                    "rr": 1,
+                    "correct": 1,
+                    "grounded": 1
+                  },
+                  {
+                    "id": "q37",
+                    "recall": 1,
+                    "precision": 0.3333333333333333,
+                    "hit": 1,
+                    "rr": 1,
+                    "correct": 1,
+                    "grounded": 1
+                  },
+                  {
+                    "id": "q38",
+                    "recall": 1,
+                    "precision": 0.3333333333333333,
+                    "hit": 1,
+                    "rr": 0.5,
+                    "correct": 1,
+                    "grounded": 1
+                  },
+                  {
+                    "id": "q39",
+                    "recall": 0,
+                    "precision": 0,
+                    "hit": 0,
+                    "rr": 0,
+                    "correct": 0,
+                    "grounded": 0
+                  },
+                  {
+                    "id": "q40",
+                    "recall": 1,
+                    "precision": 0.3333333333333333,
+                    "hit": 1,
+                    "rr": 1,
+                    "correct": 1,
+                    "grounded": 1
+                  },
+                  {
+                    "id": "q41",
+                    "recall": 0.5,
+                    "precision": 0.3333333333333333,
+                    "hit": 1,
+                    "rr": 0.5,
+                    "correct": 1,
+                    "grounded": 0
+                  },
+                  {
+                    "id": "q42",
+                    "recall": 1,
+                    "precision": 0.3333333333333333,
+                    "hit": 1,
+                    "rr": 1,
+                    "correct": 1,
+                    "grounded": 1
+                  },
+                  {
+                    "id": "q43",
+                    "recall": 1,
+                    "precision": 0.3333333333333333,
+                    "hit": 1,
+                    "rr": 1,
+                    "correct": 0,
+                    "grounded": 1
+                  },
+                  {
+                    "id": "q44",
+                    "recall": 0,
+                    "precision": 0,
+                    "hit": 0,
+                    "rr": 0,
+                    "correct": 1,
+                    "grounded": 0
+                  },
+                  {
+                    "id": "q45",
+                    "recall": 1,
+                    "precision": 0.3333333333333333,
+                    "hit": 1,
+                    "rr": 1,
+                    "correct": 1,
+                    "grounded": 1
+                  },
+                  {
+                    "id": "q46",
+                    "recall": 1,
+                    "precision": 0.3333333333333333,
+                    "hit": 1,
+                    "rr": 1,
+                    "correct": 1,
+                    "grounded": 1
+                  },
+                  {
+                    "id": "q47",
+                    "recall": 1,
+                    "precision": 0.3333333333333333,
+                    "hit": 1,
+                    "rr": 0.5,
+                    "correct": 0,
+                    "grounded": 1
+                  },
+                  {
+                    "id": "q48",
+                    "recall": 1,
+                    "precision": 0.3333333333333333,
+                    "hit": 1,
+                    "rr": 1,
+                    "correct": 1,
+                    "grounded": 0
+                  },
+                  {
+                    "id": "q49",
+                    "recall": 0,
+                    "precision": 0,
+                    "hit": 0,
+                    "rr": 0,
+                    "correct": 1,
+                    "grounded": 0
+                  },
+                  {
+                    "id": "q50",
+                    "recall": 1,
+                    "precision": 0.3333333333333333,
+                    "hit": 1,
+                    "rr": 0.5,
+                    "correct": 1,
+                    "grounded": 1
+                  }
+                ],
+                "average": {
+                  "recall": 0.78,
+                  "precision": 0.2866666666666666,
+                  "hit": 0.8,
+                  "rr": 0.66,
+                  "correct": 0.76,
+                  "grounded": 0.68
+                },
+                "mean_latency": 8.38
+              }
+            ],
+            "solution": "import json\nfrom pathlib import Path\nfrom statistics import mean\n\ndef evaluate(case):\n    report=[]\n    k=case[\"k\"]\n    for row in case[\"questions\"]:\n        gold=set(row[\"expected\"])\n        candidates=list(dict.fromkeys(row[\"retrieved\"]))[:k]\n        hits=sum(key in gold for key in candidates)\n        first=next((i for i,key in enumerate(candidates,1) if key in gold),None)\n        report.append({\"id\":row[\"id\"],\"recall\":hits/len(gold),\"precision\":hits/k,\"hit\":int(hits>0),\n                       \"rr\":1/first if first else 0,\"correct\":int(row[\"answer\"]==row[\"truth\"]),\n                       \"grounded\":int(row[\"cited\"] in candidates and row[\"cited\"] in gold)})\n    keys=[\"recall\",\"precision\",\"hit\",\"rr\",\"correct\",\"grounded\"]\n    return {\"rows\":report,\"average\":{name:mean(row[name] for row in report) for name in keys},\n            \"mean_latency\":mean(row[\"latency\"] for row in case[\"questions\"])}\nresult=evaluate(json.loads(Path(\"data.json\").read_text(encoding=\"utf8\")))\n",
+            "tolerance": 0.000001,
+            "feedback": "Đối chiếu đầu ra trên các bộ dữ liệu. Kiểm tên biến hoặc tệp, đơn vị và trường hợp biên."
+          }
+        },
+        {
+          "id": "rag-evaluation.practice.b",
+          "context": "Chấm phiên bản B.",
+          "solution": "Đọc rows lỗi và so metric theo tầng. Gói local lưu 50 record retrieved và sample câu sinh.",
+          "fields": [],
+          "exercise": {
+            "kind": "code",
+            "lab": {
+              "kind": "code",
+              "id": "rag.eval50.1",
+              "title": "Chấm 50 golden questions",
+              "description": "Viết evaluate(case). Mỗi câu có expected sources, retrieved, câu trả lời, truth, cited, latency. Dedupe retrieved giữ thứ tự, lấy top k. Trả rows {id,recall,precision,hit,rr,correct,grounded}. Precision hits/k, RR=1/vị trí đầu relevant hoặc 0. grounded ở fixture nghĩa cited có trong top-k và expected sources. correct so chuỗi. average là mean từng metric và mean_latency. Grounding thật còn cần đối chiếu nội dung từng claim.",
+              "language": "python",
+              "packages": "standard",
+              "starter": "# Viết lời giải ở đây.\n",
+              "fixtures": [
+                {
+                  "id": "case.0",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"k\":3,\"questions\":[{\"id\":\"q1\",\"expected\":[\"d1\",\"shared\"],\"retrieved\":[\"d1\",\"x1\",\"shared\"],\"answer\":\"value-0\",\"truth\":\"value-0\",\"cited\":\"d1\",\"latency\":4},{\"id\":\"q2\",\"expected\":[\"d2\"],\"retrieved\":[\"d2\",\"x2\",\"shared\"],\"answer\":\"value-1\",\"truth\":\"value-1\",\"cited\":\"d2\",\"latency\":5},{\"id\":\"q3\",\"expected\":[\"d3\"],\"retrieved\":[\"x3\",\"d3\"],\"answer\":\"value-2\",\"truth\":\"value-2\",\"cited\":\"d3\",\"latency\":6},{\"id\":\"q4\",\"expected\":[\"d4\"],\"retrieved\":[\"d4\",\"x4\",\"shared\"],\"answer\":\"unknown\",\"truth\":\"value-3\",\"cited\":\"d4\",\"latency\":7},{\"id\":\"q5\",\"expected\":[\"d5\"],\"retrieved\":[\"x5\"],\"answer\":\"value-4\",\"truth\":\"value-4\",\"cited\":\"d5\",\"latency\":8},{\"id\":\"q6\",\"expected\":[\"d6\"],\"retrieved\":[\"x6\",\"d6\"],\"answer\":\"value-5\",\"truth\":\"value-5\",\"cited\":\"d6\",\"latency\":9},{\"id\":\"q7\",\"expected\":[\"d7\"],\"retrieved\":[\"d7\",\"x7\",\"shared\"],\"answer\":\"value-6\",\"truth\":\"value-6\",\"cited\":\"missing\",\"latency\":10},{\"id\":\"q8\",\"expected\":[\"d8\"],\"retrieved\":[\"d8\",\"x8\",\"shared\"],\"answer\":\"unknown\",\"truth\":\"value-7\",\"cited\":\"d8\",\"latency\":11},{\"id\":\"q9\",\"expected\":[\"d9\"],\"retrieved\":[\"x9\",\"d9\"],\"answer\":\"value-8\",\"truth\":\"value-8\",\"cited\":\"d9\",\"latency\":4},{\"id\":\"q10\",\"expected\":[\"d10\"],\"retrieved\":[\"x10\"],\"answer\":\"value-9\",\"truth\":\"value-9\",\"cited\":\"d10\",\"latency\":5},{\"id\":\"q11\",\"expected\":[\"d11\",\"shared\"],\"retrieved\":[\"d11\",\"x11\",\"shared\"],\"answer\":\"value-10\",\"truth\":\"value-10\",\"cited\":\"d11\",\"latency\":6},{\"id\":\"q12\",\"expected\":[\"d12\"],\"retrieved\":[\"x12\",\"d12\"],\"answer\":\"unknown\",\"truth\":\"value-11\",\"cited\":\"d12\",\"latency\":7},{\"id\":\"q13\",\"expected\":[\"d13\"],\"retrieved\":[\"d13\",\"x13\",\"shared\"],\"answer\":\"value-12\",\"truth\":\"value-12\",\"cited\":\"d13\",\"latency\":8},{\"id\":\"q14\",\"expected\":[\"d14\"],\"retrieved\":[\"d14\",\"x14\",\"shared\"],\"answer\":\"value-13\",\"truth\":\"value-13\",\"cited\":\"missing\",\"latency\":9},{\"id\":\"q15\",\"expected\":[\"d15\"],\"retrieved\":[\"x15\"],\"answer\":\"value-14\",\"truth\":\"value-14\",\"cited\":\"d15\",\"latency\":10},{\"id\":\"q16\",\"expected\":[\"d16\"],\"retrieved\":[\"d16\",\"x16\",\"shared\"],\"answer\":\"unknown\",\"truth\":\"value-15\",\"cited\":\"d16\",\"latency\":11},{\"id\":\"q17\",\"expected\":[\"d17\"],\"retrieved\":[\"d17\",\"x17\",\"shared\"],\"answer\":\"value-16\",\"truth\":\"value-16\",\"cited\":\"d17\",\"latency\":4},{\"id\":\"q18\",\"expected\":[\"d18\"],\"retrieved\":[\"x18\",\"d18\"],\"answer\":\"value-17\",\"truth\":\"value-17\",\"cited\":\"d18\",\"latency\":5},{\"id\":\"q19\",\"expected\":[\"d19\"],\"retrieved\":[\"d19\",\"x19\",\"shared\"],\"answer\":\"value-18\",\"truth\":\"value-18\",\"cited\":\"d19\",\"latency\":6},{\"id\":\"q20\",\"expected\":[\"d20\"],\"retrieved\":[\"x20\"],\"answer\":\"unknown\",\"truth\":\"value-19\",\"cited\":\"d20\",\"latency\":7},{\"id\":\"q21\",\"expected\":[\"d21\",\"shared\"],\"retrieved\":[\"x21\",\"d21\"],\"answer\":\"value-20\",\"truth\":\"value-20\",\"cited\":\"missing\",\"latency\":8},{\"id\":\"q22\",\"expected\":[\"d22\"],\"retrieved\":[\"d22\",\"x22\",\"shared\"],\"answer\":\"value-21\",\"truth\":\"value-21\",\"cited\":\"d22\",\"latency\":9},{\"id\":\"q23\",\"expected\":[\"d23\"],\"retrieved\":[\"d23\",\"x23\",\"shared\"],\"answer\":\"value-22\",\"truth\":\"value-22\",\"cited\":\"d23\",\"latency\":10},{\"id\":\"q24\",\"expected\":[\"d24\"],\"retrieved\":[\"x24\",\"d24\"],\"answer\":\"unknown\",\"truth\":\"value-23\",\"cited\":\"d24\",\"latency\":11},{\"id\":\"q25\",\"expected\":[\"d25\"],\"retrieved\":[\"x25\"],\"answer\":\"value-24\",\"truth\":\"value-24\",\"cited\":\"d25\",\"latency\":4},{\"id\":\"q26\",\"expected\":[\"d26\"],\"retrieved\":[\"d26\",\"x26\",\"shared\"],\"answer\":\"value-25\",\"truth\":\"value-25\",\"cited\":\"d26\",\"latency\":5},{\"id\":\"q27\",\"expected\":[\"d27\"],\"retrieved\":[\"x27\",\"d27\"],\"answer\":\"value-26\",\"truth\":\"value-26\",\"cited\":\"d27\",\"latency\":6},{\"id\":\"q28\",\"expected\":[\"d28\"],\"retrieved\":[\"d28\",\"x28\",\"shared\"],\"answer\":\"unknown\",\"truth\":\"value-27\",\"cited\":\"missing\",\"latency\":7},{\"id\":\"q29\",\"expected\":[\"d29\"],\"retrieved\":[\"d29\",\"x29\",\"shared\"],\"answer\":\"value-28\",\"truth\":\"value-28\",\"cited\":\"d29\",\"latency\":8},{\"id\":\"q30\",\"expected\":[\"d30\"],\"retrieved\":[\"x30\"],\"answer\":\"value-29\",\"truth\":\"value-29\",\"cited\":\"d30\",\"latency\":9},{\"id\":\"q31\",\"expected\":[\"d31\",\"shared\"],\"retrieved\":[\"d31\",\"x31\",\"shared\"],\"answer\":\"value-30\",\"truth\":\"value-30\",\"cited\":\"d31\",\"latency\":10},{\"id\":\"q32\",\"expected\":[\"d32\"],\"retrieved\":[\"d32\",\"x32\",\"shared\"],\"answer\":\"unknown\",\"truth\":\"value-31\",\"cited\":\"d32\",\"latency\":11},{\"id\":\"q33\",\"expected\":[\"d33\"],\"retrieved\":[\"x33\",\"d33\"],\"answer\":\"value-32\",\"truth\":\"value-32\",\"cited\":\"d33\",\"latency\":4},{\"id\":\"q34\",\"expected\":[\"d34\"],\"retrieved\":[\"d34\",\"x34\",\"shared\"],\"answer\":\"value-33\",\"truth\":\"value-33\",\"cited\":\"d34\",\"latency\":5},{\"id\":\"q35\",\"expected\":[\"d35\"],\"retrieved\":[\"x35\"],\"answer\":\"value-34\",\"truth\":\"value-34\",\"cited\":\"missing\",\"latency\":6},{\"id\":\"q36\",\"expected\":[\"d36\"],\"retrieved\":[\"x36\",\"d36\"],\"answer\":\"unknown\",\"truth\":\"value-35\",\"cited\":\"d36\",\"latency\":7},{\"id\":\"q37\",\"expected\":[\"d37\"],\"retrieved\":[\"d37\",\"x37\",\"shared\"],\"answer\":\"value-36\",\"truth\":\"value-36\",\"cited\":\"d37\",\"latency\":8},{\"id\":\"q38\",\"expected\":[\"d38\"],\"retrieved\":[\"d38\",\"x38\",\"shared\"],\"answer\":\"value-37\",\"truth\":\"value-37\",\"cited\":\"d38\",\"latency\":9},{\"id\":\"q39\",\"expected\":[\"d39\"],\"retrieved\":[\"x39\",\"d39\"],\"answer\":\"value-38\",\"truth\":\"value-38\",\"cited\":\"d39\",\"latency\":10},{\"id\":\"q40\",\"expected\":[\"d40\"],\"retrieved\":[\"x40\"],\"answer\":\"unknown\",\"truth\":\"value-39\",\"cited\":\"d40\",\"latency\":11},{\"id\":\"q41\",\"expected\":[\"d41\",\"shared\"],\"retrieved\":[\"d41\",\"x41\",\"shared\"],\"answer\":\"value-40\",\"truth\":\"value-40\",\"cited\":\"d41\",\"latency\":4},{\"id\":\"q42\",\"expected\":[\"d42\"],\"retrieved\":[\"x42\",\"d42\"],\"answer\":\"value-41\",\"truth\":\"value-41\",\"cited\":\"missing\",\"latency\":5},{\"id\":\"q43\",\"expected\":[\"d43\"],\"retrieved\":[\"d43\",\"x43\",\"shared\"],\"answer\":\"value-42\",\"truth\":\"value-42\",\"cited\":\"d43\",\"latency\":6},{\"id\":\"q44\",\"expected\":[\"d44\"],\"retrieved\":[\"d44\",\"x44\",\"shared\"],\"answer\":\"unknown\",\"truth\":\"value-43\",\"cited\":\"d44\",\"latency\":7},{\"id\":\"q45\",\"expected\":[\"d45\"],\"retrieved\":[\"x45\"],\"answer\":\"value-44\",\"truth\":\"value-44\",\"cited\":\"d45\",\"latency\":8},{\"id\":\"q46\",\"expected\":[\"d46\"],\"retrieved\":[\"d46\",\"x46\",\"shared\"],\"answer\":\"value-45\",\"truth\":\"value-45\",\"cited\":\"d46\",\"latency\":9},{\"id\":\"q47\",\"expected\":[\"d47\"],\"retrieved\":[\"d47\",\"x47\",\"shared\"],\"answer\":\"value-46\",\"truth\":\"value-46\",\"cited\":\"d47\",\"latency\":10},{\"id\":\"q48\",\"expected\":[\"d48\"],\"retrieved\":[\"x48\",\"d48\"],\"answer\":\"unknown\",\"truth\":\"value-47\",\"cited\":\"d48\",\"latency\":11},{\"id\":\"q49\",\"expected\":[\"d49\"],\"retrieved\":[\"d49\",\"x49\",\"shared\"],\"answer\":\"value-48\",\"truth\":\"value-48\",\"cited\":\"missing\",\"latency\":4},{\"id\":\"q50\",\"expected\":[\"d50\"],\"retrieved\":[\"x50\"],\"answer\":\"value-49\",\"truth\":\"value-49\",\"cited\":\"d50\",\"latency\":5}]}"
+                    }
+                  ],
+                  "tables": []
+                },
+                {
+                  "id": "case.1",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"k\":3,\"questions\":[{\"id\":\"q1\",\"expected\":[\"d1\",\"shared\"],\"retrieved\":[\"d1\",\"x2\",\"shared\"],\"answer\":\"value-0\",\"truth\":\"value-0\",\"cited\":\"d1\",\"latency\":5},{\"id\":\"q2\",\"expected\":[\"d2\"],\"retrieved\":[\"x3\",\"d2\"],\"answer\":\"value-1\",\"truth\":\"value-1\",\"cited\":\"d2\",\"latency\":6},{\"id\":\"q3\",\"expected\":[\"d3\"],\"retrieved\":[\"d3\",\"x4\",\"shared\"],\"answer\":\"unknown\",\"truth\":\"value-2\",\"cited\":\"d3\",\"latency\":7},{\"id\":\"q4\",\"expected\":[\"d4\"],\"retrieved\":[\"x5\"],\"answer\":\"value-3\",\"truth\":\"value-3\",\"cited\":\"d4\",\"latency\":8},{\"id\":\"q5\",\"expected\":[\"d5\"],\"retrieved\":[\"x6\",\"d5\"],\"answer\":\"value-4\",\"truth\":\"value-4\",\"cited\":\"d5\",\"latency\":9},{\"id\":\"q6\",\"expected\":[\"d6\"],\"retrieved\":[\"d6\",\"x7\",\"shared\"],\"answer\":\"value-5\",\"truth\":\"value-5\",\"cited\":\"missing\",\"latency\":10},{\"id\":\"q7\",\"expected\":[\"d7\"],\"retrieved\":[\"d7\",\"x8\",\"shared\"],\"answer\":\"unknown\",\"truth\":\"value-6\",\"cited\":\"d7\",\"latency\":11},{\"id\":\"q8\",\"expected\":[\"d8\"],\"retrieved\":[\"x9\",\"d8\"],\"answer\":\"value-7\",\"truth\":\"value-7\",\"cited\":\"d8\",\"latency\":12},{\"id\":\"q9\",\"expected\":[\"d9\"],\"retrieved\":[\"x10\"],\"answer\":\"value-8\",\"truth\":\"value-8\",\"cited\":\"d9\",\"latency\":5},{\"id\":\"q10\",\"expected\":[\"d10\"],\"retrieved\":[\"d10\",\"x11\",\"shared\"],\"answer\":\"value-9\",\"truth\":\"value-9\",\"cited\":\"d10\",\"latency\":6},{\"id\":\"q11\",\"expected\":[\"d11\",\"shared\"],\"retrieved\":[\"x12\",\"d11\"],\"answer\":\"unknown\",\"truth\":\"value-10\",\"cited\":\"d11\",\"latency\":7},{\"id\":\"q12\",\"expected\":[\"d12\"],\"retrieved\":[\"d12\",\"x13\",\"shared\"],\"answer\":\"value-11\",\"truth\":\"value-11\",\"cited\":\"d12\",\"latency\":8},{\"id\":\"q13\",\"expected\":[\"d13\"],\"retrieved\":[\"d13\",\"x14\",\"shared\"],\"answer\":\"value-12\",\"truth\":\"value-12\",\"cited\":\"missing\",\"latency\":9},{\"id\":\"q14\",\"expected\":[\"d14\"],\"retrieved\":[\"x15\"],\"answer\":\"value-13\",\"truth\":\"value-13\",\"cited\":\"d14\",\"latency\":10},{\"id\":\"q15\",\"expected\":[\"d15\"],\"retrieved\":[\"d15\",\"x16\",\"shared\"],\"answer\":\"unknown\",\"truth\":\"value-14\",\"cited\":\"d15\",\"latency\":11},{\"id\":\"q16\",\"expected\":[\"d16\"],\"retrieved\":[\"d16\",\"x17\",\"shared\"],\"answer\":\"value-15\",\"truth\":\"value-15\",\"cited\":\"d16\",\"latency\":12},{\"id\":\"q17\",\"expected\":[\"d17\"],\"retrieved\":[\"x18\",\"d17\"],\"answer\":\"value-16\",\"truth\":\"value-16\",\"cited\":\"d17\",\"latency\":5},{\"id\":\"q18\",\"expected\":[\"d18\"],\"retrieved\":[\"d18\",\"x19\",\"shared\"],\"answer\":\"value-17\",\"truth\":\"value-17\",\"cited\":\"d18\",\"latency\":6},{\"id\":\"q19\",\"expected\":[\"d19\"],\"retrieved\":[\"x20\"],\"answer\":\"unknown\",\"truth\":\"value-18\",\"cited\":\"d19\",\"latency\":7},{\"id\":\"q20\",\"expected\":[\"d20\"],\"retrieved\":[\"x21\",\"d20\"],\"answer\":\"value-19\",\"truth\":\"value-19\",\"cited\":\"missing\",\"latency\":8},{\"id\":\"q21\",\"expected\":[\"d21\",\"shared\"],\"retrieved\":[\"d21\",\"x22\",\"shared\"],\"answer\":\"value-20\",\"truth\":\"value-20\",\"cited\":\"d21\",\"latency\":9},{\"id\":\"q22\",\"expected\":[\"d22\"],\"retrieved\":[\"d22\",\"x23\",\"shared\"],\"answer\":\"value-21\",\"truth\":\"value-21\",\"cited\":\"d22\",\"latency\":10},{\"id\":\"q23\",\"expected\":[\"d23\"],\"retrieved\":[\"x24\",\"d23\"],\"answer\":\"unknown\",\"truth\":\"value-22\",\"cited\":\"d23\",\"latency\":11},{\"id\":\"q24\",\"expected\":[\"d24\"],\"retrieved\":[\"x25\"],\"answer\":\"value-23\",\"truth\":\"value-23\",\"cited\":\"d24\",\"latency\":12},{\"id\":\"q25\",\"expected\":[\"d25\"],\"retrieved\":[\"d25\",\"x26\",\"shared\"],\"answer\":\"value-24\",\"truth\":\"value-24\",\"cited\":\"d25\",\"latency\":5},{\"id\":\"q26\",\"expected\":[\"d26\"],\"retrieved\":[\"x27\",\"d26\"],\"answer\":\"value-25\",\"truth\":\"value-25\",\"cited\":\"d26\",\"latency\":6},{\"id\":\"q27\",\"expected\":[\"d27\"],\"retrieved\":[\"d27\",\"x28\",\"shared\"],\"answer\":\"unknown\",\"truth\":\"value-26\",\"cited\":\"missing\",\"latency\":7},{\"id\":\"q28\",\"expected\":[\"d28\"],\"retrieved\":[\"d28\",\"x29\",\"shared\"],\"answer\":\"value-27\",\"truth\":\"value-27\",\"cited\":\"d28\",\"latency\":8},{\"id\":\"q29\",\"expected\":[\"d29\"],\"retrieved\":[\"x30\"],\"answer\":\"value-28\",\"truth\":\"value-28\",\"cited\":\"d29\",\"latency\":9},{\"id\":\"q30\",\"expected\":[\"d30\"],\"retrieved\":[\"d30\",\"x31\",\"shared\"],\"answer\":\"value-29\",\"truth\":\"value-29\",\"cited\":\"d30\",\"latency\":10},{\"id\":\"q31\",\"expected\":[\"d31\",\"shared\"],\"retrieved\":[\"d31\",\"x32\",\"shared\"],\"answer\":\"unknown\",\"truth\":\"value-30\",\"cited\":\"d31\",\"latency\":11},{\"id\":\"q32\",\"expected\":[\"d32\"],\"retrieved\":[\"x33\",\"d32\"],\"answer\":\"value-31\",\"truth\":\"value-31\",\"cited\":\"d32\",\"latency\":12},{\"id\":\"q33\",\"expected\":[\"d33\"],\"retrieved\":[\"d33\",\"x34\",\"shared\"],\"answer\":\"value-32\",\"truth\":\"value-32\",\"cited\":\"d33\",\"latency\":5},{\"id\":\"q34\",\"expected\":[\"d34\"],\"retrieved\":[\"x35\"],\"answer\":\"value-33\",\"truth\":\"value-33\",\"cited\":\"missing\",\"latency\":6},{\"id\":\"q35\",\"expected\":[\"d35\"],\"retrieved\":[\"x36\",\"d35\"],\"answer\":\"unknown\",\"truth\":\"value-34\",\"cited\":\"d35\",\"latency\":7},{\"id\":\"q36\",\"expected\":[\"d36\"],\"retrieved\":[\"d36\",\"x37\",\"shared\"],\"answer\":\"value-35\",\"truth\":\"value-35\",\"cited\":\"d36\",\"latency\":8},{\"id\":\"q37\",\"expected\":[\"d37\"],\"retrieved\":[\"d37\",\"x38\",\"shared\"],\"answer\":\"value-36\",\"truth\":\"value-36\",\"cited\":\"d37\",\"latency\":9},{\"id\":\"q38\",\"expected\":[\"d38\"],\"retrieved\":[\"x39\",\"d38\"],\"answer\":\"value-37\",\"truth\":\"value-37\",\"cited\":\"d38\",\"latency\":10},{\"id\":\"q39\",\"expected\":[\"d39\"],\"retrieved\":[\"x40\"],\"answer\":\"unknown\",\"truth\":\"value-38\",\"cited\":\"d39\",\"latency\":11},{\"id\":\"q40\",\"expected\":[\"d40\"],\"retrieved\":[\"d40\",\"x41\",\"shared\"],\"answer\":\"value-39\",\"truth\":\"value-39\",\"cited\":\"d40\",\"latency\":12},{\"id\":\"q41\",\"expected\":[\"d41\",\"shared\"],\"retrieved\":[\"x42\",\"d41\"],\"answer\":\"value-40\",\"truth\":\"value-40\",\"cited\":\"missing\",\"latency\":5},{\"id\":\"q42\",\"expected\":[\"d42\"],\"retrieved\":[\"d42\",\"x43\",\"shared\"],\"answer\":\"value-41\",\"truth\":\"value-41\",\"cited\":\"d42\",\"latency\":6},{\"id\":\"q43\",\"expected\":[\"d43\"],\"retrieved\":[\"d43\",\"x44\",\"shared\"],\"answer\":\"unknown\",\"truth\":\"value-42\",\"cited\":\"d43\",\"latency\":7},{\"id\":\"q44\",\"expected\":[\"d44\"],\"retrieved\":[\"x45\"],\"answer\":\"value-43\",\"truth\":\"value-43\",\"cited\":\"d44\",\"latency\":8},{\"id\":\"q45\",\"expected\":[\"d45\"],\"retrieved\":[\"d45\",\"x46\",\"shared\"],\"answer\":\"value-44\",\"truth\":\"value-44\",\"cited\":\"d45\",\"latency\":9},{\"id\":\"q46\",\"expected\":[\"d46\"],\"retrieved\":[\"d46\",\"x47\",\"shared\"],\"answer\":\"value-45\",\"truth\":\"value-45\",\"cited\":\"d46\",\"latency\":10},{\"id\":\"q47\",\"expected\":[\"d47\"],\"retrieved\":[\"x48\",\"d47\"],\"answer\":\"unknown\",\"truth\":\"value-46\",\"cited\":\"d47\",\"latency\":11},{\"id\":\"q48\",\"expected\":[\"d48\"],\"retrieved\":[\"d48\",\"x49\",\"shared\"],\"answer\":\"value-47\",\"truth\":\"value-47\",\"cited\":\"missing\",\"latency\":12},{\"id\":\"q49\",\"expected\":[\"d49\"],\"retrieved\":[\"x50\"],\"answer\":\"value-48\",\"truth\":\"value-48\",\"cited\":\"d49\",\"latency\":5},{\"id\":\"q50\",\"expected\":[\"d50\"],\"retrieved\":[\"x51\",\"d50\"],\"answer\":\"value-49\",\"truth\":\"value-49\",\"cited\":\"d50\",\"latency\":6}]}"
+                    }
+                  ],
+                  "tables": []
+                }
+              ],
+              "contract": {
+                "output": "result",
+                "functions": [
+                  "evaluate"
+                ],
+                "vectorized": false
+              }
+            },
+            "expected": [
+              {
+                "rows": [
+                  {
+                    "id": "q1",
+                    "recall": 1,
+                    "precision": 0.6666666666666666,
+                    "hit": 1,
+                    "rr": 1,
+                    "correct": 1,
+                    "grounded": 1
+                  },
+                  {
+                    "id": "q2",
+                    "recall": 1,
+                    "precision": 0.3333333333333333,
+                    "hit": 1,
+                    "rr": 1,
+                    "correct": 1,
+                    "grounded": 1
+                  },
+                  {
+                    "id": "q3",
+                    "recall": 1,
+                    "precision": 0.3333333333333333,
+                    "hit": 1,
+                    "rr": 0.5,
+                    "correct": 1,
+                    "grounded": 1
+                  },
+                  {
+                    "id": "q4",
+                    "recall": 1,
+                    "precision": 0.3333333333333333,
+                    "hit": 1,
+                    "rr": 1,
+                    "correct": 0,
+                    "grounded": 1
+                  },
+                  {
+                    "id": "q5",
+                    "recall": 0,
+                    "precision": 0,
+                    "hit": 0,
+                    "rr": 0,
+                    "correct": 1,
+                    "grounded": 0
+                  },
+                  {
+                    "id": "q6",
+                    "recall": 1,
+                    "precision": 0.3333333333333333,
+                    "hit": 1,
+                    "rr": 0.5,
+                    "correct": 1,
+                    "grounded": 1
+                  },
+                  {
+                    "id": "q7",
+                    "recall": 1,
+                    "precision": 0.3333333333333333,
+                    "hit": 1,
+                    "rr": 1,
+                    "correct": 1,
+                    "grounded": 0
+                  },
+                  {
+                    "id": "q8",
+                    "recall": 1,
+                    "precision": 0.3333333333333333,
+                    "hit": 1,
+                    "rr": 1,
+                    "correct": 0,
+                    "grounded": 1
+                  },
+                  {
+                    "id": "q9",
+                    "recall": 1,
+                    "precision": 0.3333333333333333,
+                    "hit": 1,
+                    "rr": 0.5,
+                    "correct": 1,
+                    "grounded": 1
+                  },
+                  {
+                    "id": "q10",
+                    "recall": 0,
+                    "precision": 0,
+                    "hit": 0,
+                    "rr": 0,
+                    "correct": 1,
+                    "grounded": 0
+                  },
+                  {
+                    "id": "q11",
+                    "recall": 1,
+                    "precision": 0.6666666666666666,
+                    "hit": 1,
+                    "rr": 1,
+                    "correct": 1,
+                    "grounded": 1
+                  },
+                  {
+                    "id": "q12",
+                    "recall": 1,
+                    "precision": 0.3333333333333333,
+                    "hit": 1,
+                    "rr": 0.5,
+                    "correct": 0,
+                    "grounded": 1
+                  },
+                  {
+                    "id": "q13",
+                    "recall": 1,
+                    "precision": 0.3333333333333333,
+                    "hit": 1,
+                    "rr": 1,
+                    "correct": 1,
+                    "grounded": 1
+                  },
+                  {
+                    "id": "q14",
+                    "recall": 1,
+                    "precision": 0.3333333333333333,
+                    "hit": 1,
+                    "rr": 1,
+                    "correct": 1,
+                    "grounded": 0
+                  },
+                  {
+                    "id": "q15",
+                    "recall": 0,
+                    "precision": 0,
+                    "hit": 0,
+                    "rr": 0,
+                    "correct": 1,
+                    "grounded": 0
+                  },
+                  {
+                    "id": "q16",
+                    "recall": 1,
+                    "precision": 0.3333333333333333,
+                    "hit": 1,
+                    "rr": 1,
+                    "correct": 0,
+                    "grounded": 1
+                  },
+                  {
+                    "id": "q17",
+                    "recall": 1,
+                    "precision": 0.3333333333333333,
+                    "hit": 1,
+                    "rr": 1,
+                    "correct": 1,
+                    "grounded": 1
+                  },
+                  {
+                    "id": "q18",
+                    "recall": 1,
+                    "precision": 0.3333333333333333,
+                    "hit": 1,
+                    "rr": 0.5,
+                    "correct": 1,
+                    "grounded": 1
+                  },
+                  {
+                    "id": "q19",
+                    "recall": 1,
+                    "precision": 0.3333333333333333,
+                    "hit": 1,
+                    "rr": 1,
+                    "correct": 1,
+                    "grounded": 1
+                  },
+                  {
+                    "id": "q20",
+                    "recall": 0,
+                    "precision": 0,
+                    "hit": 0,
+                    "rr": 0,
+                    "correct": 0,
+                    "grounded": 0
+                  },
+                  {
+                    "id": "q21",
+                    "recall": 0.5,
+                    "precision": 0.3333333333333333,
+                    "hit": 1,
+                    "rr": 0.5,
+                    "correct": 1,
+                    "grounded": 0
+                  },
+                  {
+                    "id": "q22",
+                    "recall": 1,
+                    "precision": 0.3333333333333333,
+                    "hit": 1,
+                    "rr": 1,
+                    "correct": 1,
+                    "grounded": 1
+                  },
+                  {
+                    "id": "q23",
+                    "recall": 1,
+                    "precision": 0.3333333333333333,
+                    "hit": 1,
+                    "rr": 1,
+                    "correct": 1,
+                    "grounded": 1
+                  },
+                  {
+                    "id": "q24",
+                    "recall": 1,
+                    "precision": 0.3333333333333333,
+                    "hit": 1,
+                    "rr": 0.5,
+                    "correct": 0,
+                    "grounded": 1
+                  },
+                  {
+                    "id": "q25",
+                    "recall": 0,
+                    "precision": 0,
+                    "hit": 0,
+                    "rr": 0,
+                    "correct": 1,
+                    "grounded": 0
+                  },
+                  {
+                    "id": "q26",
+                    "recall": 1,
+                    "precision": 0.3333333333333333,
+                    "hit": 1,
+                    "rr": 1,
+                    "correct": 1,
+                    "grounded": 1
+                  },
+                  {
+                    "id": "q27",
+                    "recall": 1,
+                    "precision": 0.3333333333333333,
+                    "hit": 1,
+                    "rr": 0.5,
+                    "correct": 1,
+                    "grounded": 1
+                  },
+                  {
+                    "id": "q28",
+                    "recall": 1,
+                    "precision": 0.3333333333333333,
+                    "hit": 1,
+                    "rr": 1,
+                    "correct": 0,
+                    "grounded": 0
+                  },
+                  {
+                    "id": "q29",
+                    "recall": 1,
+                    "precision": 0.3333333333333333,
+                    "hit": 1,
+                    "rr": 1,
+                    "correct": 1,
+                    "grounded": 1
+                  },
+                  {
+                    "id": "q30",
+                    "recall": 0,
+                    "precision": 0,
+                    "hit": 0,
+                    "rr": 0,
+                    "correct": 1,
+                    "grounded": 0
+                  },
+                  {
+                    "id": "q31",
+                    "recall": 1,
+                    "precision": 0.6666666666666666,
+                    "hit": 1,
+                    "rr": 1,
+                    "correct": 1,
+                    "grounded": 1
+                  },
+                  {
+                    "id": "q32",
+                    "recall": 1,
+                    "precision": 0.3333333333333333,
+                    "hit": 1,
+                    "rr": 1,
+                    "correct": 0,
+                    "grounded": 1
+                  },
+                  {
+                    "id": "q33",
+                    "recall": 1,
+                    "precision": 0.3333333333333333,
+                    "hit": 1,
+                    "rr": 0.5,
+                    "correct": 1,
+                    "grounded": 1
+                  },
+                  {
+                    "id": "q34",
+                    "recall": 1,
+                    "precision": 0.3333333333333333,
+                    "hit": 1,
+                    "rr": 1,
+                    "correct": 1,
+                    "grounded": 1
+                  },
+                  {
+                    "id": "q35",
+                    "recall": 0,
+                    "precision": 0,
+                    "hit": 0,
+                    "rr": 0,
+                    "correct": 1,
+                    "grounded": 0
+                  },
+                  {
+                    "id": "q36",
+                    "recall": 1,
+                    "precision": 0.3333333333333333,
+                    "hit": 1,
+                    "rr": 0.5,
+                    "correct": 0,
+                    "grounded": 1
+                  },
+                  {
+                    "id": "q37",
+                    "recall": 1,
+                    "precision": 0.3333333333333333,
+                    "hit": 1,
+                    "rr": 1,
+                    "correct": 1,
+                    "grounded": 1
+                  },
+                  {
+                    "id": "q38",
+                    "recall": 1,
+                    "precision": 0.3333333333333333,
+                    "hit": 1,
+                    "rr": 1,
+                    "correct": 1,
+                    "grounded": 1
+                  },
+                  {
+                    "id": "q39",
+                    "recall": 1,
+                    "precision": 0.3333333333333333,
+                    "hit": 1,
+                    "rr": 0.5,
+                    "correct": 1,
+                    "grounded": 1
+                  },
+                  {
+                    "id": "q40",
+                    "recall": 0,
+                    "precision": 0,
+                    "hit": 0,
+                    "rr": 0,
+                    "correct": 0,
+                    "grounded": 0
+                  },
+                  {
+                    "id": "q41",
+                    "recall": 1,
+                    "precision": 0.6666666666666666,
+                    "hit": 1,
+                    "rr": 1,
+                    "correct": 1,
+                    "grounded": 1
+                  },
+                  {
+                    "id": "q42",
+                    "recall": 1,
+                    "precision": 0.3333333333333333,
+                    "hit": 1,
+                    "rr": 0.5,
+                    "correct": 1,
+                    "grounded": 0
+                  },
+                  {
+                    "id": "q43",
+                    "recall": 1,
+                    "precision": 0.3333333333333333,
+                    "hit": 1,
+                    "rr": 1,
+                    "correct": 1,
+                    "grounded": 1
+                  },
+                  {
+                    "id": "q44",
+                    "recall": 1,
+                    "precision": 0.3333333333333333,
+                    "hit": 1,
+                    "rr": 1,
+                    "correct": 0,
+                    "grounded": 1
+                  },
+                  {
+                    "id": "q45",
+                    "recall": 0,
+                    "precision": 0,
+                    "hit": 0,
+                    "rr": 0,
+                    "correct": 1,
+                    "grounded": 0
+                  },
+                  {
+                    "id": "q46",
+                    "recall": 1,
+                    "precision": 0.3333333333333333,
+                    "hit": 1,
+                    "rr": 1,
+                    "correct": 1,
+                    "grounded": 1
+                  },
+                  {
+                    "id": "q47",
+                    "recall": 1,
+                    "precision": 0.3333333333333333,
+                    "hit": 1,
+                    "rr": 1,
+                    "correct": 1,
+                    "grounded": 1
+                  },
+                  {
+                    "id": "q48",
+                    "recall": 1,
+                    "precision": 0.3333333333333333,
+                    "hit": 1,
+                    "rr": 0.5,
+                    "correct": 0,
+                    "grounded": 1
+                  },
+                  {
+                    "id": "q49",
+                    "recall": 1,
+                    "precision": 0.3333333333333333,
+                    "hit": 1,
+                    "rr": 1,
+                    "correct": 1,
+                    "grounded": 0
+                  },
+                  {
+                    "id": "q50",
+                    "recall": 0,
+                    "precision": 0,
+                    "hit": 0,
+                    "rr": 0,
+                    "correct": 1,
+                    "grounded": 0
+                  }
+                ],
+                "average": {
+                  "recall": 0.79,
+                  "precision": 0.29333333333333333,
+                  "hit": 0.8,
+                  "rr": 0.67,
+                  "correct": 0.76,
+                  "grounded": 0.68
+                },
+                "mean_latency": 7.38
+              },
+              {
+                "rows": [
+                  {
+                    "id": "q1",
+                    "recall": 1,
+                    "precision": 0.6666666666666666,
+                    "hit": 1,
+                    "rr": 1,
+                    "correct": 1,
+                    "grounded": 1
+                  },
+                  {
+                    "id": "q2",
+                    "recall": 1,
+                    "precision": 0.3333333333333333,
+                    "hit": 1,
+                    "rr": 0.5,
+                    "correct": 1,
+                    "grounded": 1
+                  },
+                  {
+                    "id": "q3",
+                    "recall": 1,
+                    "precision": 0.3333333333333333,
+                    "hit": 1,
+                    "rr": 1,
+                    "correct": 0,
+                    "grounded": 1
+                  },
+                  {
+                    "id": "q4",
+                    "recall": 0,
+                    "precision": 0,
+                    "hit": 0,
+                    "rr": 0,
+                    "correct": 1,
+                    "grounded": 0
+                  },
+                  {
+                    "id": "q5",
+                    "recall": 1,
+                    "precision": 0.3333333333333333,
+                    "hit": 1,
+                    "rr": 0.5,
+                    "correct": 1,
+                    "grounded": 1
+                  },
+                  {
+                    "id": "q6",
+                    "recall": 1,
+                    "precision": 0.3333333333333333,
+                    "hit": 1,
+                    "rr": 1,
+                    "correct": 1,
+                    "grounded": 0
+                  },
+                  {
+                    "id": "q7",
+                    "recall": 1,
+                    "precision": 0.3333333333333333,
+                    "hit": 1,
+                    "rr": 1,
+                    "correct": 0,
+                    "grounded": 1
+                  },
+                  {
+                    "id": "q8",
+                    "recall": 1,
+                    "precision": 0.3333333333333333,
+                    "hit": 1,
+                    "rr": 0.5,
+                    "correct": 1,
+                    "grounded": 1
+                  },
+                  {
+                    "id": "q9",
+                    "recall": 0,
+                    "precision": 0,
+                    "hit": 0,
+                    "rr": 0,
+                    "correct": 1,
+                    "grounded": 0
+                  },
+                  {
+                    "id": "q10",
+                    "recall": 1,
+                    "precision": 0.3333333333333333,
+                    "hit": 1,
+                    "rr": 1,
+                    "correct": 1,
+                    "grounded": 1
+                  },
+                  {
+                    "id": "q11",
+                    "recall": 0.5,
+                    "precision": 0.3333333333333333,
+                    "hit": 1,
+                    "rr": 0.5,
+                    "correct": 0,
+                    "grounded": 1
+                  },
+                  {
+                    "id": "q12",
+                    "recall": 1,
+                    "precision": 0.3333333333333333,
+                    "hit": 1,
+                    "rr": 1,
+                    "correct": 1,
+                    "grounded": 1
+                  },
+                  {
+                    "id": "q13",
+                    "recall": 1,
+                    "precision": 0.3333333333333333,
+                    "hit": 1,
+                    "rr": 1,
+                    "correct": 1,
+                    "grounded": 0
+                  },
+                  {
+                    "id": "q14",
+                    "recall": 0,
+                    "precision": 0,
+                    "hit": 0,
+                    "rr": 0,
+                    "correct": 1,
+                    "grounded": 0
+                  },
+                  {
+                    "id": "q15",
+                    "recall": 1,
+                    "precision": 0.3333333333333333,
+                    "hit": 1,
+                    "rr": 1,
+                    "correct": 0,
+                    "grounded": 1
+                  },
+                  {
+                    "id": "q16",
+                    "recall": 1,
+                    "precision": 0.3333333333333333,
+                    "hit": 1,
+                    "rr": 1,
+                    "correct": 1,
+                    "grounded": 1
+                  },
+                  {
+                    "id": "q17",
+                    "recall": 1,
+                    "precision": 0.3333333333333333,
+                    "hit": 1,
+                    "rr": 0.5,
+                    "correct": 1,
+                    "grounded": 1
+                  },
+                  {
+                    "id": "q18",
+                    "recall": 1,
+                    "precision": 0.3333333333333333,
+                    "hit": 1,
+                    "rr": 1,
+                    "correct": 1,
+                    "grounded": 1
+                  },
+                  {
+                    "id": "q19",
+                    "recall": 0,
+                    "precision": 0,
+                    "hit": 0,
+                    "rr": 0,
+                    "correct": 0,
+                    "grounded": 0
+                  },
+                  {
+                    "id": "q20",
+                    "recall": 1,
+                    "precision": 0.3333333333333333,
+                    "hit": 1,
+                    "rr": 0.5,
+                    "correct": 1,
+                    "grounded": 0
+                  },
+                  {
+                    "id": "q21",
+                    "recall": 1,
+                    "precision": 0.6666666666666666,
+                    "hit": 1,
+                    "rr": 1,
+                    "correct": 1,
+                    "grounded": 1
+                  },
+                  {
+                    "id": "q22",
+                    "recall": 1,
+                    "precision": 0.3333333333333333,
+                    "hit": 1,
+                    "rr": 1,
+                    "correct": 1,
+                    "grounded": 1
+                  },
+                  {
+                    "id": "q23",
+                    "recall": 1,
+                    "precision": 0.3333333333333333,
+                    "hit": 1,
+                    "rr": 0.5,
+                    "correct": 0,
+                    "grounded": 1
+                  },
+                  {
+                    "id": "q24",
+                    "recall": 0,
+                    "precision": 0,
+                    "hit": 0,
+                    "rr": 0,
+                    "correct": 1,
+                    "grounded": 0
+                  },
+                  {
+                    "id": "q25",
+                    "recall": 1,
+                    "precision": 0.3333333333333333,
+                    "hit": 1,
+                    "rr": 1,
+                    "correct": 1,
+                    "grounded": 1
+                  },
+                  {
+                    "id": "q26",
+                    "recall": 1,
+                    "precision": 0.3333333333333333,
+                    "hit": 1,
+                    "rr": 0.5,
+                    "correct": 1,
+                    "grounded": 1
+                  },
+                  {
+                    "id": "q27",
+                    "recall": 1,
+                    "precision": 0.3333333333333333,
+                    "hit": 1,
+                    "rr": 1,
+                    "correct": 0,
+                    "grounded": 0
+                  },
+                  {
+                    "id": "q28",
+                    "recall": 1,
+                    "precision": 0.3333333333333333,
+                    "hit": 1,
+                    "rr": 1,
+                    "correct": 1,
+                    "grounded": 1
+                  },
+                  {
+                    "id": "q29",
+                    "recall": 0,
+                    "precision": 0,
+                    "hit": 0,
+                    "rr": 0,
+                    "correct": 1,
+                    "grounded": 0
+                  },
+                  {
+                    "id": "q30",
+                    "recall": 1,
+                    "precision": 0.3333333333333333,
+                    "hit": 1,
+                    "rr": 1,
+                    "correct": 1,
+                    "grounded": 1
+                  },
+                  {
+                    "id": "q31",
+                    "recall": 1,
+                    "precision": 0.6666666666666666,
+                    "hit": 1,
+                    "rr": 1,
+                    "correct": 0,
+                    "grounded": 1
+                  },
+                  {
+                    "id": "q32",
+                    "recall": 1,
+                    "precision": 0.3333333333333333,
+                    "hit": 1,
+                    "rr": 0.5,
+                    "correct": 1,
+                    "grounded": 1
+                  },
+                  {
+                    "id": "q33",
+                    "recall": 1,
+                    "precision": 0.3333333333333333,
+                    "hit": 1,
+                    "rr": 1,
+                    "correct": 1,
+                    "grounded": 1
+                  },
+                  {
+                    "id": "q34",
+                    "recall": 0,
+                    "precision": 0,
+                    "hit": 0,
+                    "rr": 0,
+                    "correct": 1,
+                    "grounded": 0
+                  },
+                  {
+                    "id": "q35",
+                    "recall": 1,
+                    "precision": 0.3333333333333333,
+                    "hit": 1,
+                    "rr": 0.5,
+                    "correct": 0,
+                    "grounded": 1
+                  },
+                  {
+                    "id": "q36",
+                    "recall": 1,
+                    "precision": 0.3333333333333333,
+                    "hit": 1,
+                    "rr": 1,
+                    "correct": 1,
+                    "grounded": 1
+                  },
+                  {
+                    "id": "q37",
+                    "recall": 1,
+                    "precision": 0.3333333333333333,
+                    "hit": 1,
+                    "rr": 1,
+                    "correct": 1,
+                    "grounded": 1
+                  },
+                  {
+                    "id": "q38",
+                    "recall": 1,
+                    "precision": 0.3333333333333333,
+                    "hit": 1,
+                    "rr": 0.5,
+                    "correct": 1,
+                    "grounded": 1
+                  },
+                  {
+                    "id": "q39",
+                    "recall": 0,
+                    "precision": 0,
+                    "hit": 0,
+                    "rr": 0,
+                    "correct": 0,
+                    "grounded": 0
+                  },
+                  {
+                    "id": "q40",
+                    "recall": 1,
+                    "precision": 0.3333333333333333,
+                    "hit": 1,
+                    "rr": 1,
+                    "correct": 1,
+                    "grounded": 1
+                  },
+                  {
+                    "id": "q41",
+                    "recall": 0.5,
+                    "precision": 0.3333333333333333,
+                    "hit": 1,
+                    "rr": 0.5,
+                    "correct": 1,
+                    "grounded": 0
+                  },
+                  {
+                    "id": "q42",
+                    "recall": 1,
+                    "precision": 0.3333333333333333,
+                    "hit": 1,
+                    "rr": 1,
+                    "correct": 1,
+                    "grounded": 1
+                  },
+                  {
+                    "id": "q43",
+                    "recall": 1,
+                    "precision": 0.3333333333333333,
+                    "hit": 1,
+                    "rr": 1,
+                    "correct": 0,
+                    "grounded": 1
+                  },
+                  {
+                    "id": "q44",
+                    "recall": 0,
+                    "precision": 0,
+                    "hit": 0,
+                    "rr": 0,
+                    "correct": 1,
+                    "grounded": 0
+                  },
+                  {
+                    "id": "q45",
+                    "recall": 1,
+                    "precision": 0.3333333333333333,
+                    "hit": 1,
+                    "rr": 1,
+                    "correct": 1,
+                    "grounded": 1
+                  },
+                  {
+                    "id": "q46",
+                    "recall": 1,
+                    "precision": 0.3333333333333333,
+                    "hit": 1,
+                    "rr": 1,
+                    "correct": 1,
+                    "grounded": 1
+                  },
+                  {
+                    "id": "q47",
+                    "recall": 1,
+                    "precision": 0.3333333333333333,
+                    "hit": 1,
+                    "rr": 0.5,
+                    "correct": 0,
+                    "grounded": 1
+                  },
+                  {
+                    "id": "q48",
+                    "recall": 1,
+                    "precision": 0.3333333333333333,
+                    "hit": 1,
+                    "rr": 1,
+                    "correct": 1,
+                    "grounded": 0
+                  },
+                  {
+                    "id": "q49",
+                    "recall": 0,
+                    "precision": 0,
+                    "hit": 0,
+                    "rr": 0,
+                    "correct": 1,
+                    "grounded": 0
+                  },
+                  {
+                    "id": "q50",
+                    "recall": 1,
+                    "precision": 0.3333333333333333,
+                    "hit": 1,
+                    "rr": 0.5,
+                    "correct": 1,
+                    "grounded": 1
+                  }
+                ],
+                "average": {
+                  "recall": 0.78,
+                  "precision": 0.2866666666666666,
+                  "hit": 0.8,
+                  "rr": 0.66,
+                  "correct": 0.76,
+                  "grounded": 0.68
+                },
+                "mean_latency": 8.38
+              }
+            ],
+            "solution": "import json\nfrom pathlib import Path\nfrom statistics import mean\n\ndef evaluate(case):\n    report=[]\n    k=case[\"k\"]\n    for row in case[\"questions\"]:\n        gold=set(row[\"expected\"])\n        candidates=list(dict.fromkeys(row[\"retrieved\"]))[:k]\n        hits=sum(key in gold for key in candidates)\n        first=next((i for i,key in enumerate(candidates,1) if key in gold),None)\n        report.append({\"id\":row[\"id\"],\"recall\":hits/len(gold),\"precision\":hits/k,\"hit\":int(hits>0),\n                       \"rr\":1/first if first else 0,\"correct\":int(row[\"answer\"]==row[\"truth\"]),\n                       \"grounded\":int(row[\"cited\"] in candidates and row[\"cited\"] in gold)})\n    keys=[\"recall\",\"precision\",\"hit\",\"rr\",\"correct\",\"grounded\"]\n    return {\"rows\":report,\"average\":{name:mean(row[name] for row in report) for name in keys},\n            \"mean_latency\":mean(row[\"latency\"] for row in case[\"questions\"])}\nresult=evaluate(json.loads(Path(\"data.json\").read_text(encoding=\"utf8\")))\n",
+            "tolerance": 0.000001,
+            "feedback": "Đối chiếu đầu ra trên các bộ dữ liệu. Kiểm tên biến hoặc tệp, đơn vị và trường hợp biên."
+          }
+        }
+      ]
+    }
+  ],
+  "integrity": {
+    "sha256": "ccf4e6b6c938a9fef8c4fa089a3e7888984961d665a893c1fca606b7c5563158",
+    "sizeBytes": 61803
+  }
+}

@@ -1,0 +1,982 @@
+{
+  "lesson": {
+    "schemaVersion": 1,
+    "id": "topic.66",
+    "topicId": 66,
+    "scope": "topic",
+    "status": "review",
+    "revision": 1,
+    "title": "Graph Data và Graph ML",
+    "objectives": [
+      {
+        "id": "graph-metrics.concept",
+        "text": "Dùng hướng và trọng số đúng ý nghĩa."
+      },
+      {
+        "id": "graph-metrics.tool",
+        "text": "Chọn Graph/DiGraph và hàm tương ứng."
+      },
+      {
+        "id": "graph-metrics.bug",
+        "text": "Giữ thông tin cạnh và đọc đúng centrality."
+      },
+      {
+        "id": "graph-metrics.practice",
+        "text": "Đo degree, component và PageRank."
+      }
+    ],
+    "sourceRefs": [
+      {
+        "section": "objective",
+        "itemIndex": 0
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 0
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 1
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 2
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 3
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 4
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 5
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 0
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 1
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 0
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 0
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 1
+      },
+      {
+        "section": "doneCriteria",
+        "itemIndex": 0
+      }
+    ],
+    "sources": [
+      "graph-metrics.source1"
+    ],
+    "game": {
+      "type": "CODE_REFACTOR_LAB",
+      "language": "python",
+      "mode": "runtime",
+      "starterRef": "graphs.relationship.0",
+      "allowedCommandIds": [
+        "run",
+        "submit"
+      ]
+    },
+    "challenges": [
+      {
+        "id": "graph-metrics.concept",
+        "pillar": "essence",
+        "required": true,
+        "prompt": "Đọc degree, path và component",
+        "variantSetId": "graph-metrics.concept.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "graph-metrics.concept.fixtures"
+        },
+        "hints": [
+          "Đọc tình huống.",
+          "Xác định điều cần kiểm.",
+          "Đối chiếu với ví dụ trong Khám phá."
+        ]
+      },
+      {
+        "id": "graph-metrics.tool",
+        "pillar": "tooling",
+        "required": true,
+        "prompt": "Ghép API NetworkX và metric",
+        "variantSetId": "graph-metrics.tool.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "graph-metrics.tool.fixtures"
+        },
+        "hints": [
+          "Đọc tình huống.",
+          "Xác định điều cần kiểm.",
+          "Đối chiếu với ví dụ trong Khám phá."
+        ]
+      },
+      {
+        "id": "graph-metrics.bug",
+        "pillar": "pitfall",
+        "required": true,
+        "prompt": "Chặn mất quan hệ và suy causal",
+        "variantSetId": "graph-metrics.bug.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "graph-metrics.bug.fixtures"
+        },
+        "hints": [
+          "Đọc tình huống.",
+          "Xác định điều cần kiểm.",
+          "Đối chiếu với ví dụ trong Khám phá."
+        ]
+      },
+      {
+        "id": "graph-metrics.practice",
+        "pillar": "practice",
+        "required": true,
+        "prompt": "Tính graph metrics và xếp rank",
+        "variantSetId": "graph-metrics.practice.variants",
+        "validator": {
+          "id": "runtime.code",
+          "version": 1,
+          "fixtureRef": "graph-metrics.practice.fixtures"
+        },
+        "hints": [
+          "Đọc tên cột và hợp đồng đầu ra.",
+          "Chạy thử với fixture đang mở.",
+          "Kiểm trường hợp biên trước khi nộp."
+        ]
+      }
+    ],
+    "coverage": [
+      {
+        "section": "objective",
+        "itemIndex": 0,
+        "competencyId": "graph-metrics.practice",
+        "challengeIds": [
+          "graph-metrics.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 0,
+        "competencyId": "graph-metrics.concept",
+        "challengeIds": [
+          "graph-metrics.concept",
+          "graph-metrics.tool"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 1,
+        "competencyId": "graph-metrics.concept",
+        "challengeIds": [
+          "graph-metrics.concept",
+          "graph-metrics.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 2,
+        "competencyId": "graph-metrics.concept",
+        "challengeIds": [
+          "graph-metrics.concept",
+          "graph-metrics.tool",
+          "graph-metrics.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 3,
+        "competencyId": "graph-metrics.concept",
+        "challengeIds": [
+          "graph-metrics.concept",
+          "graph-metrics.tool"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 4,
+        "competencyId": "graph-metrics.concept",
+        "challengeIds": [
+          "graph-metrics.concept"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 5,
+        "competencyId": "graph-metrics.concept",
+        "challengeIds": [
+          "graph-metrics.concept"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 0,
+        "competencyId": "graph-metrics.tool",
+        "challengeIds": [
+          "graph-metrics.tool"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 1,
+        "competencyId": "graph-metrics.tool",
+        "challengeIds": [
+          "graph-metrics.tool",
+          "graph-metrics.practice"
+        ]
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 0,
+        "competencyId": "graph-metrics.practice",
+        "challengeIds": [
+          "graph-metrics.practice"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 0,
+        "competencyId": "graph-metrics.bug",
+        "challengeIds": [
+          "graph-metrics.bug",
+          "graph-metrics.practice"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 1,
+        "competencyId": "graph-metrics.bug",
+        "challengeIds": [
+          "graph-metrics.bug"
+        ]
+      },
+      {
+        "section": "doneCriteria",
+        "itemIndex": 0,
+        "competencyId": "graph-metrics.practice",
+        "challengeIds": [
+          "graph-metrics.practice"
+        ]
+      }
+    ],
+    "passPolicy": {
+      "requiredPillars": [
+        "essence",
+        "tooling",
+        "pitfall",
+        "practice"
+      ]
+    }
+  },
+  "labs": [
+    {
+      "kind": "decision",
+      "id": "graphs.relationship.0",
+      "title": "Đọc mạng user–item",
+      "description": "Mỗi cạnh tương tác nối một user và một item. Lần theo bậc và thành phần liên thông.",
+      "stages": [
+        {
+          "id": "graph",
+          "label": "Mạng cho phép đi cả hai phía",
+          "options": [
+            {
+              "id": "a",
+              "label": "Graph vô hướng",
+              "note": "Hướng quan hệ thay đổi degree và path."
+            },
+            {
+              "id": "b",
+              "label": "DiGraph với hướng không được khai báo",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "community",
+          "label": "Nút chung nối hai nhóm con",
+          "options": [
+            {
+              "id": "a",
+              "label": "Chỉ aggregate user rồi bỏ node item",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "b",
+              "label": "Đọc component và thay đổi đường đi",
+              "note": "Cạnh giữ quan hệ không có trong từng dòng độc lập."
+            }
+          ]
+        },
+        {
+          "id": "cause",
+          "label": "Node có PageRank lớn",
+          "options": [
+            {
+              "id": "a",
+              "label": "Mô tả vị trí trong mạng theo walk",
+              "note": "Centrality không xác định nhân quả."
+            },
+            {
+              "id": "b",
+              "label": "Node gây ra mọi giao dịch",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "kind": "table",
+        "columns": [
+          "Từ",
+          "Đến"
+        ],
+        "rows": [
+          [
+            "u1",
+            "p1"
+          ],
+          [
+            "u2",
+            "p1"
+          ],
+          [
+            "u2",
+            "p2"
+          ],
+          [
+            "u3",
+            "p3"
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "decision",
+      "id": "graphs.relationship.1",
+      "title": "Đọc mạng user–item",
+      "description": "Mỗi cạnh tương tác nối một user và một item. Lần theo bậc và thành phần liên thông.",
+      "stages": [
+        {
+          "id": "graph",
+          "label": "Mạng cho phép đi cả hai phía",
+          "options": [
+            {
+              "id": "a",
+              "label": "Graph vô hướng",
+              "note": "Hướng quan hệ thay đổi degree và path."
+            },
+            {
+              "id": "b",
+              "label": "DiGraph với hướng không được khai báo",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "community",
+          "label": "Nút chung nối hai nhóm con",
+          "options": [
+            {
+              "id": "a",
+              "label": "Chỉ aggregate user rồi bỏ node item",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "b",
+              "label": "Đọc component và thay đổi đường đi",
+              "note": "Cạnh giữ quan hệ không có trong từng dòng độc lập."
+            }
+          ]
+        },
+        {
+          "id": "cause",
+          "label": "Node có PageRank lớn",
+          "options": [
+            {
+              "id": "a",
+              "label": "Mô tả vị trí trong mạng theo walk",
+              "note": "Centrality không xác định nhân quả."
+            },
+            {
+              "id": "b",
+              "label": "Node gây ra mọi giao dịch",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "kind": "table",
+        "columns": [
+          "Từ",
+          "Đến"
+        ],
+        "rows": [
+          [
+            "a",
+            "x"
+          ],
+          [
+            "b",
+            "x"
+          ],
+          [
+            "b",
+            "y"
+          ],
+          [
+            "c",
+            "y"
+          ],
+          [
+            "c",
+            "z"
+          ]
+        ]
+      }
+    }
+  ],
+  "guide": {
+    "intro": "Biểu diễn tương tác bằng node và edge. Đo bậc, thành phần liên thông và PageRank, rồi đọc giới hạn của centrality.",
+    "next": "Thử tình huống trong Khám phá, rồi áp dụng trên dữ liệu mới ở Thực hành.",
+    "methods": [
+      {
+        "label": "Node, edge và hướng",
+        "description": "Graph vô hướng thể hiện quan hệ đối xứng. DiGraph có hướng. Edge weight biểu diễn sức nặng theo contract. Degree đếm cạnh, path nối node qua cạnh."
+      },
+      {
+        "label": "Kết nối và centrality",
+        "description": "Connected component là nhóm đi tới nhau trong graph vô hướng. PageRank mô tả phân bố của random walk có teleport. Community detection tìm nhóm kết nối dày theo objective."
+      },
+      {
+        "label": "Biểu diễn graph cho ML",
+        "description": "Graph embeddings học vector theo cấu trúc. GNN truyền thông tin lân cận qua layer. Giữ temporal split và tránh suy nhân quả từ centrality."
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "graph-metrics.source1",
+      "publisher": "NetworkX",
+      "title": "Link analysis",
+      "url": "https://networkx.org/documentation/stable/reference/algorithms/link_analysis.html",
+      "purpose": "Đối chiếu PageRank và cách đọc trọng số.",
+      "versionScope": "Tài liệu tham chiếu",
+      "retrievedOn": "2026-11-26",
+      "topicIds": [
+        66
+      ],
+      "licenseStatus": "reference_link_only_no_copied_assets",
+      "attribution": "NetworkX",
+      "notes": "Đọc sâu tùy chọn."
+    }
+  ],
+  "variantSets": [
+    {
+      "id": "graph-metrics.concept.variants",
+      "fixtureRef": "graph-metrics.concept.fixtures",
+      "variants": [
+        {
+          "id": "graph-metrics.concept.a",
+          "context": "Một item nối hai user.",
+          "solution": "Degree là số cạnh, component tách theo đường đi.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "degree",
+              "label": "Item có hai cạnh vô hướng",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Degree 2"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Degree 0"
+                }
+              ],
+              "feedback": "Cạnh đi từ hai neighbors."
+            },
+            {
+              "kind": "choice",
+              "id": "component",
+              "label": "Hai nhóm không có đường đi giữa",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Một node đơn"
+                },
+                {
+                  "id": "correct",
+                  "label": "Hai connected components"
+                }
+              ],
+              "feedback": "Component xét khả năng đi tới nhau."
+            }
+          ]
+        },
+        {
+          "id": "graph-metrics.concept.b",
+          "context": "Hai cụm không có cạnh nối.",
+          "solution": "Degree là số cạnh, component tách theo đường đi.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "degree",
+              "label": "Item có hai cạnh vô hướng",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Degree 0"
+                },
+                {
+                  "id": "correct",
+                  "label": "Degree 2"
+                }
+              ],
+              "feedback": "Cạnh đi từ hai neighbors."
+            },
+            {
+              "kind": "choice",
+              "id": "component",
+              "label": "Hai nhóm không có đường đi giữa",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Hai connected components"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Một node đơn"
+                }
+              ],
+              "feedback": "Component xét khả năng đi tới nhau."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "graph-metrics.tool.variants",
+      "fixtureRef": "graph-metrics.tool.fixtures",
+      "variants": [
+        {
+          "id": "graph-metrics.tool.a",
+          "context": "Cần thêm cạnh có hướng.",
+          "solution": "DiGraph, add_edge, nx.pagerank và connected_components với undirected graph.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "directed",
+              "label": "Graph có hướng theo thao tác",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "nx.DiGraph()"
+                },
+                {
+                  "id": "wrong",
+                  "label": "nx.Graph() khi cần giữ hướng"
+                }
+              ],
+              "feedback": "DiGraph phân biệt hai hướng."
+            },
+            {
+              "kind": "choice",
+              "id": "pr",
+              "label": "Tính link ranking",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "nx.add_node(G) làm ranking"
+                },
+                {
+                  "id": "correct",
+                  "label": "nx.pagerank(G)"
+                }
+              ],
+              "feedback": "PageRank tính địa vị theo random walk."
+            }
+          ]
+        },
+        {
+          "id": "graph-metrics.tool.b",
+          "context": "Cần PageRank.",
+          "solution": "DiGraph, add_edge, nx.pagerank và connected_components với undirected graph.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "directed",
+              "label": "Graph có hướng theo thao tác",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "nx.Graph() khi cần giữ hướng"
+                },
+                {
+                  "id": "correct",
+                  "label": "nx.DiGraph()"
+                }
+              ],
+              "feedback": "DiGraph phân biệt hai hướng."
+            },
+            {
+              "kind": "choice",
+              "id": "pr",
+              "label": "Tính link ranking",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "nx.pagerank(G)"
+                },
+                {
+                  "id": "wrong",
+                  "label": "nx.add_node(G) làm ranking"
+                }
+              ],
+              "feedback": "PageRank tính địa vị theo random walk."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "graph-metrics.bug.variants",
+      "fixtureRef": "graph-metrics.bug.fixtures",
+      "variants": [
+        {
+          "id": "graph-metrics.bug.a",
+          "context": "Chuyển graph về bảng mỗi user rồi mất item.",
+          "solution": "Cạnh chứa dữ liệu quan hệ. Centrality dùng mô tả tổ chức graph.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "edges",
+              "label": "Cần tìm nhóm của user-item",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Giữ graph edge và node đúng kiểu"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Chỉ dùng tổng số click từng user"
+                }
+              ],
+              "feedback": "Tổng riêng làm mất ai nối với item nào."
+            },
+            {
+              "kind": "choice",
+              "id": "causal",
+              "label": "PageRank nói gì?",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Tác động causal đã đo"
+                },
+                {
+                  "id": "correct",
+                  "label": "Tầm quan trọng cấu trúc qua random walk"
+                }
+              ],
+              "feedback": "Topology không xác định intervention."
+            }
+          ]
+        },
+        {
+          "id": "graph-metrics.bug.b",
+          "context": "Node PageRank cao được gọi là nguyên nhân.",
+          "solution": "Cạnh chứa dữ liệu quan hệ. Centrality dùng mô tả tổ chức graph.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "edges",
+              "label": "Cần tìm nhóm của user-item",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Chỉ dùng tổng số click từng user"
+                },
+                {
+                  "id": "correct",
+                  "label": "Giữ graph edge và node đúng kiểu"
+                }
+              ],
+              "feedback": "Tổng riêng làm mất ai nối với item nào."
+            },
+            {
+              "kind": "choice",
+              "id": "causal",
+              "label": "PageRank nói gì?",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Tầm quan trọng cấu trúc qua random walk"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Tác động causal đã đo"
+                }
+              ],
+              "feedback": "Topology không xác định intervention."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "graph-metrics.practice.variants",
+      "fixtureRef": "graph-metrics.practice.fixtures",
+      "variants": [
+        {
+          "id": "graph-metrics.practice.a",
+          "context": "Mạng ba user ba item.",
+          "solution": "Đếm cạnh đúng hướng, giữ dangling node và kiểm tổng rank xấp xỉ 1.",
+          "fields": [],
+          "exercise": {
+            "kind": "code",
+            "lab": {
+              "kind": "code",
+              "id": "graphs.audit.0",
+              "title": "Đo degree, connected components và PageRank",
+              "description": "Viết graph_report(case) trên đồ thị vô hướng, không lặp edge. Trả degrees, components (mỗi nhóm sort ID, các nhóm theo ID nhỏ nhất), rank sau 120 vòng PageRank α=.85. Mỗi vòng damping chuyển rank theo neighbors, chia đều rank từ node không có cạnh và teleport .15/n. Dùng giá trị vòng trước. Gói local đối chiếu NetworkX.",
+              "language": "python",
+              "packages": "standard",
+              "starter": "# Viết lời giải ở đây.\n",
+              "fixtures": [
+                {
+                  "id": "case.0",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"nodes\":[\"u1\",\"u2\",\"u3\",\"p1\",\"p2\",\"p3\"],\"edges\":[[\"u1\",\"p1\"],[\"u2\",\"p1\"],[\"u2\",\"p2\"],[\"u3\",\"p3\"]]}"
+                    }
+                  ],
+                  "tables": []
+                },
+                {
+                  "id": "case.1",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"nodes\":[\"l\",\"m\",\"n\",\"p\",\"q\"],\"edges\":[[\"l\",\"p\"],[\"m\",\"p\"],[\"n\",\"p\"]]}"
+                    }
+                  ],
+                  "tables": []
+                }
+              ],
+              "contract": {
+                "output": "result",
+                "functions": [
+                  "graph_report"
+                ],
+                "vectorized": false
+              }
+            },
+            "expected": [
+              {
+                "degrees": {
+                  "u1": 1,
+                  "u2": 2,
+                  "u3": 1,
+                  "p1": 2,
+                  "p2": 1,
+                  "p3": 1
+                },
+                "components": [
+                  [
+                    "p1",
+                    "p2",
+                    "u1",
+                    "u2"
+                  ],
+                  [
+                    "p3",
+                    "u3"
+                  ]
+                ],
+                "rank": {
+                  "u1": 0.11695906432748533,
+                  "u2": 0.21637426900584786,
+                  "u3": 0.16666666666666666,
+                  "p1": 0.21637426900584786,
+                  "p2": 0.11695906432748533,
+                  "p3": 0.16666666666666666
+                }
+              },
+              {
+                "degrees": {
+                  "l": 1,
+                  "m": 1,
+                  "n": 1,
+                  "p": 3,
+                  "q": 0
+                },
+                "components": [
+                  [
+                    "l",
+                    "m",
+                    "n",
+                    "p"
+                  ],
+                  [
+                    "q"
+                  ]
+                ],
+                "rank": {
+                  "l": 0.1671551070872346,
+                  "m": 0.1671551070872346,
+                  "n": 0.1671551070872346,
+                  "p": 0.4623901004250433,
+                  "q": 0.03614457831325301
+                }
+              }
+            ],
+            "solution": "import json\nfrom pathlib import Path\n\ndef graph_report(case):\n    links={node:set() for node in case[\"nodes\"]}\n    for a,b in case[\"edges\"]:\n        links[a].add(b)\n        links[b].add(a)\n    visited=set()\n    components=[]\n    for node in sorted(links):\n        if node in visited:\n            continue\n        queue=[node]\n        group=[]\n        visited.add(node)\n        while queue:\n            current=queue.pop()\n            group.append(current)\n            for other in links[current]-visited:\n                visited.add(other)\n                queue.append(other)\n        components.append(sorted(group))\n    rank={node:1/len(links) for node in links}\n    for _ in range(120):\n        dangling=sum(rank[node] for node in links if not links[node])\n        rank={node:(.15+.85*dangling)/len(links)+.85*sum(rank[x]/len(links[x]) for x in links[node]) for node in links}\n    return {\"degrees\":{node:len(neighbors) for node,neighbors in links.items()},\n            \"components\":components,\n            \"rank\":rank}\nresult=graph_report(json.loads(Path(\"data.json\").read_text(encoding=\"utf8\")))\n",
+            "tolerance": 0.000001,
+            "feedback": "Đối chiếu đầu ra trên các bộ dữ liệu. Kiểm tên biến hoặc tệp, đơn vị và trường hợp biên."
+          }
+        },
+        {
+          "id": "graph-metrics.practice.b",
+          "context": "Mạng tách/gộp với node thưa.",
+          "solution": "Đếm cạnh đúng hướng, giữ dangling node và kiểm tổng rank xấp xỉ 1.",
+          "fields": [],
+          "exercise": {
+            "kind": "code",
+            "lab": {
+              "kind": "code",
+              "id": "graphs.audit.1",
+              "title": "Đo degree, connected components và PageRank",
+              "description": "Viết graph_report(case) trên đồ thị vô hướng, không lặp edge. Trả degrees, components (mỗi nhóm sort ID, các nhóm theo ID nhỏ nhất), rank sau 120 vòng PageRank α=.85. Mỗi vòng damping chuyển rank theo neighbors, chia đều rank từ node không có cạnh và teleport .15/n. Dùng giá trị vòng trước. Gói local đối chiếu NetworkX.",
+              "language": "python",
+              "packages": "standard",
+              "starter": "# Viết lời giải ở đây.\n",
+              "fixtures": [
+                {
+                  "id": "case.0",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"nodes\":[\"a\",\"b\",\"c\",\"x\",\"y\",\"z\"],\"edges\":[[\"a\",\"x\"],[\"b\",\"x\"],[\"b\",\"y\"],[\"c\",\"y\"],[\"c\",\"z\"]]}"
+                    }
+                  ],
+                  "tables": []
+                },
+                {
+                  "id": "case.1",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"nodes\":[\"l\",\"m\",\"n\",\"p\",\"q\"],\"edges\":[[\"l\",\"p\"],[\"m\",\"p\"],[\"n\",\"p\"]]}"
+                    }
+                  ],
+                  "tables": []
+                }
+              ],
+              "contract": {
+                "output": "result",
+                "functions": [
+                  "graph_report"
+                ],
+                "vectorized": false
+              }
+            },
+            "expected": [
+              {
+                "degrees": {
+                  "a": 1,
+                  "b": 2,
+                  "c": 2,
+                  "x": 2,
+                  "y": 2,
+                  "z": 1
+                },
+                "components": [
+                  [
+                    "a",
+                    "b",
+                    "c",
+                    "x",
+                    "y",
+                    "z"
+                  ]
+                ],
+                "rank": {
+                  "a": 0.10974384731290807,
+                  "b": 0.190858864892014,
+                  "c": 0.1993972877950777,
+                  "x": 0.1993972877950777,
+                  "y": 0.190858864892014,
+                  "z": 0.10974384731290807
+                }
+              },
+              {
+                "degrees": {
+                  "l": 1,
+                  "m": 1,
+                  "n": 1,
+                  "p": 3,
+                  "q": 0
+                },
+                "components": [
+                  [
+                    "l",
+                    "m",
+                    "n",
+                    "p"
+                  ],
+                  [
+                    "q"
+                  ]
+                ],
+                "rank": {
+                  "l": 0.1671551070872346,
+                  "m": 0.1671551070872346,
+                  "n": 0.1671551070872346,
+                  "p": 0.4623901004250433,
+                  "q": 0.03614457831325301
+                }
+              }
+            ],
+            "solution": "import json\nfrom pathlib import Path\n\ndef graph_report(case):\n    links={node:set() for node in case[\"nodes\"]}\n    for a,b in case[\"edges\"]:\n        links[a].add(b)\n        links[b].add(a)\n    visited=set()\n    components=[]\n    for node in sorted(links):\n        if node in visited:\n            continue\n        queue=[node]\n        group=[]\n        visited.add(node)\n        while queue:\n            current=queue.pop()\n            group.append(current)\n            for other in links[current]-visited:\n                visited.add(other)\n                queue.append(other)\n        components.append(sorted(group))\n    rank={node:1/len(links) for node in links}\n    for _ in range(120):\n        dangling=sum(rank[node] for node in links if not links[node])\n        rank={node:(.15+.85*dangling)/len(links)+.85*sum(rank[x]/len(links[x]) for x in links[node]) for node in links}\n    return {\"degrees\":{node:len(neighbors) for node,neighbors in links.items()},\n            \"components\":components,\n            \"rank\":rank}\nresult=graph_report(json.loads(Path(\"data.json\").read_text(encoding=\"utf8\")))\n",
+            "tolerance": 0.000001,
+            "feedback": "Đối chiếu đầu ra trên các bộ dữ liệu. Kiểm tên biến hoặc tệp, đơn vị và trường hợp biên."
+          }
+        }
+      ]
+    }
+  ],
+  "integrity": {
+    "sha256": "d20e155b9a09b5096834a9736f2a60133ca4256c8a76be6446c26e3cfa49a1da",
+    "sizeBytes": 13385
+  }
+}

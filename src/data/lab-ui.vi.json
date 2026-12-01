@@ -52,7 +52,7 @@
   "weekly": {
     "title": "Nhịp học của bạn",
     "number": "Chưa có hoạt động",
-    "note": "Tiến độ sẽ xuất hiện khi tính năng lưu quá trình học sẵn sàng.",
+    "note": "Tiến độ học được lưu trên thiết bị này.",
     "hint": "Không cần học thật nhiều một lúc. Hiểu chắc một ý, rồi thử áp dụng nó."
   },
   "catalogNote": "100 chủ đề trong lộ trình. Sân thử được mở riêng, chưa tính là bài đã phát hành.",
@@ -63,7 +63,7 @@
     "sources": "Nguồn và học sâu",
     "sourceNote": "Một mạch kiến thức đã tổng hợp. Nguồn chỉ hỗ trợ kiểm chứng và tìm hiểu thêm.",
     "about": "Về phòng học",
-    "aboutBody": "Học Data Science qua mô phỏng và thực hành. Hiện có lộ trình 100 chủ đề và một sân thử thống kê; chưa có tài khoản hoặc lưu tiến độ học."
+    "aboutBody": "Học Data Science qua mô phỏng và thực hành. Lộ trình gồm 100 chủ đề và sân thử thống kê. Tiến độ học lưu trên thiết bị, với bản sao JSON trong mục Tiến độ."
   },
   "arena": {
     "preview": "Sân thử · không ghi tiến độ",

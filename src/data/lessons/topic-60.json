@@ -1,0 +1,1885 @@
+{
+  "lesson": {
+    "schemaVersion": 1,
+    "id": "topic.60",
+    "topicId": 60,
+    "scope": "topic",
+    "status": "review",
+    "revision": 1,
+    "title": "KPI và Metrics Design",
+    "objectives": [
+      {
+        "id": "kpi.tree",
+        "text": "Phân biệt metric, KPI, count/rate, leading/lagging và guardrail."
+      },
+      {
+        "id": "kpi.api",
+        "text": "Dùng SQL/Pandas aggregate đúng grain và xử lý mẫu số 0."
+      },
+      {
+        "id": "kpi.pitfalls",
+        "text": "Bắt sai average-of-averages, denominator shift và definition drift."
+      },
+      {
+        "id": "kpi.dictionary",
+        "text": "Định nghĩa công thức, grain, filter, window, owner và nguồn."
+      },
+      {
+        "id": "kpi.compute",
+        "text": "Tính sáu phép đo trên bảng SQLite có đơn trùng và mẫu số rỗng."
+      }
+    ],
+    "sourceRefs": [
+      {
+        "section": "objective",
+        "itemIndex": 0
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 0
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 1
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 2
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 3
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 4
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 5
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 6
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 0
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 1
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 0
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 0
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 1
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 2
+      },
+      {
+        "section": "doneCriteria",
+        "itemIndex": 0
+      }
+    ],
+    "sources": [
+      "kpi.source1"
+    ],
+    "game": {
+      "type": "CODE_REFACTOR_LAB",
+      "language": "sql",
+      "mode": "runtime",
+      "starterRef": "kpi.dict.0",
+      "allowedCommandIds": [
+        "run",
+        "submit"
+      ]
+    },
+    "challenges": [
+      {
+        "id": "kpi.tree",
+        "pillar": "essence",
+        "required": true,
+        "prompt": "Đọc cây KPI và vai trò chỉ số",
+        "variantSetId": "kpi.tree.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "kpi.tree.fixtures"
+        },
+        "hints": [
+          "KPI gắn mục tiêu và owner.",
+          "Kiểm cửa sổ giữa hai chỉ số.",
+          "Guardrail theo dõi kết quả phụ."
+        ]
+      },
+      {
+        "id": "kpi.api",
+        "pillar": "tooling",
+        "required": true,
+        "prompt": "Tính tỷ lệ đúng từ tổng tử và mẫu",
+        "variantSetId": "kpi.api.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "kpi.api.fixtures"
+        },
+        "hints": [
+          "DISTINCT theo khóa trước tổng.",
+          "Tỷ lệ dùng tổng tương ứng.",
+          "NULL biểu diễn tỷ lệ không xác định."
+        ]
+      },
+      {
+        "id": "kpi.pitfalls",
+        "pillar": "pitfall",
+        "required": true,
+        "prompt": "Sửa chỉ số cùng tên nhưng khác hợp đồng",
+        "variantSetId": "kpi.pitfalls.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "kpi.pitfalls.fixtures"
+        },
+        "hints": [
+          "Đọc yếu tố eligibility.",
+          "So trùng grain.",
+          "Version hóa khi đổi contract."
+        ]
+      },
+      {
+        "id": "kpi.dictionary",
+        "pillar": "practice",
+        "required": true,
+        "prompt": "Xuất từ điển cho sáu KPI",
+        "variantSetId": "kpi.dictionary.variants",
+        "validator": {
+          "id": "engine.artifact",
+          "version": 1,
+          "fixtureRef": "kpi.dictionary.fixtures"
+        },
+        "hints": [
+          "Khớp tử và mẫu theo cùng entity.",
+          "Phân biệt retention và repeat trong kỳ.",
+          "Ghi owner cùng guardrail."
+        ]
+      },
+      {
+        "id": "kpi.compute",
+        "pillar": "practice",
+        "required": true,
+        "prompt": "Đối chiếu từ điển bằng truy vấn",
+        "variantSetId": "kpi.compute.variants",
+        "validator": {
+          "id": "runtime.code",
+          "version": 1,
+          "fixtureRef": "kpi.compute.fixtures"
+        },
+        "hints": [
+          "Dùng DISTINCT cho bản sao order giống nhau.",
+          "Tạo cohort buyer theo kỳ.",
+          "Đặt NULLIF ở các tỷ lệ."
+        ]
+      }
+    ],
+    "coverage": [
+      {
+        "section": "objective",
+        "itemIndex": 0,
+        "competencyId": "kpi.dictionary",
+        "challengeIds": [
+          "kpi.dictionary",
+          "kpi.compute"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 0,
+        "competencyId": "kpi.tree",
+        "challengeIds": [
+          "kpi.tree"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 1,
+        "competencyId": "kpi.tree",
+        "challengeIds": [
+          "kpi.tree"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 2,
+        "competencyId": "kpi.tree",
+        "challengeIds": [
+          "kpi.tree",
+          "kpi.compute"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 3,
+        "competencyId": "kpi.api",
+        "challengeIds": [
+          "kpi.api",
+          "kpi.pitfalls",
+          "kpi.compute"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 4,
+        "competencyId": "kpi.pitfalls",
+        "challengeIds": [
+          "kpi.pitfalls",
+          "kpi.dictionary",
+          "kpi.compute"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 5,
+        "competencyId": "kpi.tree",
+        "challengeIds": [
+          "kpi.tree",
+          "kpi.dictionary"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 6,
+        "competencyId": "kpi.tree",
+        "challengeIds": [
+          "kpi.tree"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 0,
+        "competencyId": "kpi.api",
+        "challengeIds": [
+          "kpi.api",
+          "kpi.compute"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 1,
+        "competencyId": "kpi.api",
+        "challengeIds": [
+          "kpi.api",
+          "kpi.pitfalls",
+          "kpi.compute"
+        ]
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 0,
+        "competencyId": "kpi.dictionary",
+        "challengeIds": [
+          "kpi.dictionary",
+          "kpi.compute"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 0,
+        "competencyId": "kpi.api",
+        "challengeIds": [
+          "kpi.api",
+          "kpi.pitfalls"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 1,
+        "competencyId": "kpi.pitfalls",
+        "challengeIds": [
+          "kpi.pitfalls",
+          "kpi.dictionary"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 2,
+        "competencyId": "kpi.pitfalls",
+        "challengeIds": [
+          "kpi.pitfalls",
+          "kpi.dictionary"
+        ]
+      },
+      {
+        "section": "doneCriteria",
+        "itemIndex": 0,
+        "competencyId": "kpi.dictionary",
+        "challengeIds": [
+          "kpi.dictionary",
+          "kpi.compute"
+        ]
+      }
+    ],
+    "passPolicy": {
+      "requiredPillars": [
+        "essence",
+        "tooling",
+        "pitfall",
+        "practice"
+      ]
+    }
+  },
+  "labs": [
+    {
+      "kind": "decision",
+      "id": "kpi.dict.0",
+      "title": "Từ điển KPI ecommerce",
+      "description": "Đội sản phẩm cần chốt metric cho tháng 2. Dữ liệu cùng kỳ và tiền tệ, đơn hoàn tiền nằm ngoài hợp đồng revenue của bài.",
+      "stages": [
+        {
+          "id": "revenue",
+          "label": "Revenue và order grain",
+          "options": [
+            {
+              "id": "a",
+              "label": "Tổng amount của đơn paid theo order_id đã deduplicate, cửa sổ [start,end)",
+              "note": "Doanh thu được định nghĩa theo đơn trả tiền trong kỳ."
+            },
+            {
+              "id": "b",
+              "label": "Tổng mọi dòng sự kiện kể cả bản sao và hoàn tiền",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "orders",
+          "label": "Orders",
+          "options": [
+            {
+              "id": "a",
+              "label": "Số dòng bảng orders thô",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "b",
+              "label": "Số order_id riêng biệt có status paid trong kỳ",
+              "note": "Bản sao ETL làm count theo dòng tăng sai."
+            }
+          ]
+        },
+        {
+          "id": "aov",
+          "label": "Average order value",
+          "options": [
+            {
+              "id": "a",
+              "label": "Revenue / số đơn paid trong cùng phạm vi",
+              "note": "Kênh có nhiều đơn cần đóng góp tương xứng."
+            },
+            {
+              "id": "b",
+              "label": "Trung bình đơn giản AOV của từng kênh",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "conversion",
+          "label": "Conversion",
+          "options": [
+            {
+              "id": "a",
+              "label": "Tất cả đơn / tất cả visit events",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "b",
+              "label": "Khách vừa visit vừa mua trong kỳ / khách visit đủ điều kiện trong kỳ",
+              "note": "Tử và mẫu dùng grain khách và cùng cửa sổ."
+            }
+          ]
+        },
+        {
+          "id": "retention",
+          "label": "Retention",
+          "options": [
+            {
+              "id": "a",
+              "label": "Buyer ở kỳ gốc có mua lại kỳ sau / buyer kỳ gốc",
+              "note": "Đo lại chính cohort đã có ở kỳ gốc."
+            },
+            {
+              "id": "b",
+              "label": "Buyer mua lại / toàn bộ người truy cập kỳ sau",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "repeat",
+          "label": "Repeat rate",
+          "options": [
+            {
+              "id": "a",
+              "label": "Tổng số đơn thứ hai trong mọi kỳ / số visit",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "b",
+              "label": "Buyer có ít nhất 2 đơn trong kỳ / buyer trong cùng kỳ",
+              "note": "Đo tỷ trọng người mua lặp lại trong cửa sổ báo cáo."
+            }
+          ]
+        },
+        {
+          "id": "owner",
+          "label": "Owner, nguồn và guardrail",
+          "options": [
+            {
+              "id": "a",
+              "label": "Product owner duyệt định nghĩa. Data team kiểm bảng orders và visits. Theo dõi refund và khiếu nại",
+              "note": "Người chịu trách nhiệm, nguồn và guardrail giúp phát hiện gaming."
+            },
+            {
+              "id": "b",
+              "label": "Đặt conversion làm mục tiêu duy nhất và bí mật đổi denominator",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "kind": "table",
+        "columns": [
+          "Kênh",
+          "Đơn paid",
+          "Revenue",
+          "AOV"
+        ],
+        "rows": [
+          [
+            "App",
+            90,
+            1080,
+            12
+          ],
+          [
+            "Web",
+            10,
+            300,
+            30
+          ]
+        ]
+      },
+      "exportTitle": "Từ điển KPI ecommerce"
+    },
+    {
+      "kind": "decision",
+      "id": "kpi.dict.1",
+      "title": "Từ điển KPI ecommerce",
+      "description": "Đội sản phẩm cần chốt metric cho tháng 4. Dữ liệu cùng kỳ và tiền tệ, đơn hoàn tiền nằm ngoài hợp đồng revenue của bài.",
+      "stages": [
+        {
+          "id": "revenue",
+          "label": "Revenue và order grain",
+          "options": [
+            {
+              "id": "b",
+              "label": "Tổng amount của đơn paid theo order_id đã deduplicate, cửa sổ [start,end)",
+              "note": "Doanh thu được định nghĩa theo đơn trả tiền trong kỳ."
+            },
+            {
+              "id": "a",
+              "label": "Tổng mọi dòng sự kiện kể cả bản sao và hoàn tiền",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "orders",
+          "label": "Orders",
+          "options": [
+            {
+              "id": "b",
+              "label": "Số dòng bảng orders thô",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "a",
+              "label": "Số order_id riêng biệt có status paid trong kỳ",
+              "note": "Bản sao ETL làm count theo dòng tăng sai."
+            }
+          ]
+        },
+        {
+          "id": "aov",
+          "label": "Average order value",
+          "options": [
+            {
+              "id": "b",
+              "label": "Revenue / số đơn paid trong cùng phạm vi",
+              "note": "Kênh có nhiều đơn cần đóng góp tương xứng."
+            },
+            {
+              "id": "a",
+              "label": "Trung bình đơn giản AOV của từng kênh",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "conversion",
+          "label": "Conversion",
+          "options": [
+            {
+              "id": "b",
+              "label": "Tất cả đơn / tất cả visit events",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "a",
+              "label": "Khách vừa visit vừa mua trong kỳ / khách visit đủ điều kiện trong kỳ",
+              "note": "Tử và mẫu dùng grain khách và cùng cửa sổ."
+            }
+          ]
+        },
+        {
+          "id": "retention",
+          "label": "Retention",
+          "options": [
+            {
+              "id": "b",
+              "label": "Buyer ở kỳ gốc có mua lại kỳ sau / buyer kỳ gốc",
+              "note": "Đo lại chính cohort đã có ở kỳ gốc."
+            },
+            {
+              "id": "a",
+              "label": "Buyer mua lại / toàn bộ người truy cập kỳ sau",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "repeat",
+          "label": "Repeat rate",
+          "options": [
+            {
+              "id": "b",
+              "label": "Tổng số đơn thứ hai trong mọi kỳ / số visit",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "a",
+              "label": "Buyer có ít nhất 2 đơn trong kỳ / buyer trong cùng kỳ",
+              "note": "Đo tỷ trọng người mua lặp lại trong cửa sổ báo cáo."
+            }
+          ]
+        },
+        {
+          "id": "owner",
+          "label": "Owner, nguồn và guardrail",
+          "options": [
+            {
+              "id": "b",
+              "label": "Product owner duyệt định nghĩa. Data team kiểm bảng orders và visits. Theo dõi refund và khiếu nại",
+              "note": "Người chịu trách nhiệm, nguồn và guardrail giúp phát hiện gaming."
+            },
+            {
+              "id": "a",
+              "label": "Đặt conversion làm mục tiêu duy nhất và bí mật đổi denominator",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "kind": "table",
+        "columns": [
+          "Kênh",
+          "Đơn paid",
+          "Revenue",
+          "AOV"
+        ],
+        "rows": [
+          [
+            "App",
+            80,
+            1200,
+            15
+          ],
+          [
+            "Web",
+            20,
+            600,
+            30
+          ]
+        ]
+      },
+      "exportTitle": "Từ điển KPI ecommerce"
+    }
+  ],
+  "guide": {
+    "intro": "Một KPI dùng được có grain, mẫu số, điều kiện và thời gian rõ. Arena cho thấy AOV bị lệch nếu trung bình các kênh, rồi tính lại sáu chỉ số trên SQLite.",
+    "next": "Lập từ điển metric trong Arena trước khi viết SQL xác minh.",
+    "methods": [
+      {
+        "label": "Metric, KPI và cây metric",
+        "description": "Metric mô tả một phép đo. KPI gắn với mục tiêu và owner. North-star bám giá trị chính, leading là tín hiệu sớm, lagging đọc kết quả đã xảy ra. Cây metric có thể phân rã doanh thu thành orders × AOV trên cùng phạm vi."
+      },
+      {
+        "label": "Tử số, mẫu số và cửa sổ",
+        "description": "Rate cần population đủ điều kiện. Conversion theo khách dùng số khách ở cả tử và mẫu. Chốt khoảng thời gian có biên rõ và giữ grain trước join. Tính tỷ lệ tổng từ tổng tử chia tổng mẫu."
+      },
+      {
+        "label": "KPI có thể bị tối ưu lệch",
+        "description": "Một đội có thể tăng lượt mua bằng ưu đãi khiến refund hoặc chi phí tăng. Guardrail theo dõi tác hại. Ghi công thức, grain, filter, window, owner và nguồn để so được giữa các kỳ."
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "kpi.source1",
+      "publisher": "SQLite",
+      "title": "Built-in Aggregate Functions",
+      "url": "https://sqlite.org/lang_aggfunc.html",
+      "purpose": "Đối chiếu COUNT, SUM, AVG và các giá trị NULL.",
+      "versionScope": "Tài liệu tham chiếu",
+      "retrievedOn": "2026-11-26",
+      "topicIds": [
+        60
+      ],
+      "licenseStatus": "reference_link_only_no_copied_assets",
+      "attribution": "SQLite",
+      "notes": "Đọc sâu tùy chọn."
+    }
+  ],
+  "variantSets": [
+    {
+      "id": "kpi.tree.variants",
+      "fixtureRef": "kpi.tree.fixtures",
+      "variants": [
+        {
+          "id": "kpi.tree.a",
+          "context": "Ứng dụng theo dõi xu hướng mua lại.",
+          "solution": "Orders là count. Conversion là rate. Revenue = orders × AOV khi chung grain và filter. Refund rate có thể làm guardrail.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "factor",
+              "label": "Phân rã revenue trên cùng phạm vi",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Orders × AOV"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Conversion × refund rate"
+                }
+              ],
+              "feedback": "AOV là giá trị đơn trung bình."
+            },
+            {
+              "kind": "choice",
+              "id": "signal",
+              "label": "Tín hiệu kích hoạt sớm trước doanh thu",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Doanh thu đã ghi nhận của quý là leading cho chính quý đó"
+                },
+                {
+                  "id": "correct",
+                  "label": "Tỷ lệ hoàn thành onboarding có thể là leading"
+                }
+              ],
+              "feedback": "Leading đo tiến triển trước kết quả."
+            },
+            {
+              "kind": "choice",
+              "id": "guards",
+              "label": "Đo tác hại khi ưu đãi tăng đơn",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Theo dõi refund rate và chi phí"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Chỉ tăng số đơn bằng mọi cách"
+                }
+              ],
+              "feedback": "Guardrail kiểm mục tiêu phụ có thể bị hại."
+            }
+          ]
+        },
+        {
+          "id": "kpi.tree.b",
+          "context": "Đội vận hành chạy chương trình tăng doanh thu.",
+          "solution": "Orders là count. Conversion là rate. Revenue = orders × AOV khi chung grain và filter. Refund rate có thể làm guardrail.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "factor",
+              "label": "Phân rã revenue trên cùng phạm vi",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Conversion × refund rate"
+                },
+                {
+                  "id": "correct",
+                  "label": "Orders × AOV"
+                }
+              ],
+              "feedback": "AOV là giá trị đơn trung bình."
+            },
+            {
+              "kind": "choice",
+              "id": "signal",
+              "label": "Tín hiệu kích hoạt sớm trước doanh thu",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Tỷ lệ hoàn thành onboarding có thể là leading"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Doanh thu đã ghi nhận của quý là leading cho chính quý đó"
+                }
+              ],
+              "feedback": "Leading đo tiến triển trước kết quả."
+            },
+            {
+              "kind": "choice",
+              "id": "guards",
+              "label": "Đo tác hại khi ưu đãi tăng đơn",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Chỉ tăng số đơn bằng mọi cách"
+                },
+                {
+                  "id": "correct",
+                  "label": "Theo dõi refund rate và chi phí"
+                }
+              ],
+              "feedback": "Guardrail kiểm mục tiêu phụ có thể bị hại."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kpi.api.variants",
+      "fixtureRef": "kpi.api.fixtures",
+      "variants": [
+        {
+          "id": "kpi.api.a",
+          "context": "Kênh App có 90 đơn AOV 12, Web 10 đơn AOV 30.",
+          "solution": "Tổng doanh thu chia tổng orders cho kết quả 13.8 ở ca A và 18 ở ca B. Mẫu số 0 dùng NULLIF.",
+          "fields": [
+            {
+              "kind": "number",
+              "id": "aov",
+              "label": "AOV gộp",
+              "expected": 13.8,
+              "tolerance": 0.00001,
+              "feedback": "Tính tổng orders × AOV từng kênh, chia tổng orders."
+            },
+            {
+              "kind": "choice",
+              "id": "sql",
+              "label": "Cách biểu diễn mẫu số bằng 0",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "SUM(numerator) * 1.0 / NULLIF(SUM(denominator), 0)"
+                },
+                {
+                  "id": "wrong",
+                  "label": "COALESCE(SUM(numerator),0) / 1 cho mọi mẫu"
+                }
+              ],
+              "feedback": "NULL biểu diễn thiếu mẫu số có ý nghĩa."
+            }
+          ]
+        },
+        {
+          "id": "kpi.api.b",
+          "context": "Kênh App có 80 đơn AOV 15, Web 20 đơn AOV 30.",
+          "solution": "Tổng doanh thu chia tổng orders cho kết quả 13.8 ở ca A và 18 ở ca B. Mẫu số 0 dùng NULLIF.",
+          "fields": [
+            {
+              "kind": "number",
+              "id": "aov",
+              "label": "AOV gộp",
+              "expected": 18,
+              "tolerance": 0.00001,
+              "feedback": "Tính tổng orders × AOV từng kênh, chia tổng orders."
+            },
+            {
+              "kind": "choice",
+              "id": "sql",
+              "label": "Cách biểu diễn mẫu số bằng 0",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "COALESCE(SUM(numerator),0) / 1 cho mọi mẫu"
+                },
+                {
+                  "id": "correct",
+                  "label": "SUM(numerator) * 1.0 / NULLIF(SUM(denominator), 0)"
+                }
+              ],
+              "feedback": "NULL biểu diễn thiếu mẫu số có ý nghĩa."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kpi.pitfalls.variants",
+      "fixtureRef": "kpi.pitfalls.fixtures",
+      "variants": [
+        {
+          "id": "kpi.pitfalls.a",
+          "context": "Hai báo cáo đều tên conversion nhưng một nguồn dùng user, nguồn kia session.",
+          "solution": "Chuẩn hóa denominator và grain. Kiểm khác biệt hợp đồng trước so. Dùng AOV gộp theo trọng số đơn.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "definition",
+              "label": "So conversion giữa hai báo cáo",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "So định nghĩa, grain, eligibility và window trước"
+                },
+                {
+                  "id": "wrong",
+                  "label": "So trực tiếp vì tên giống nhau"
+                }
+              ],
+              "feedback": "Tên giống nhau không bảo đảm numerator hoặc denominator trùng."
+            },
+            {
+              "kind": "choice",
+              "id": "mean",
+              "label": "Gộp AOV có chênh số đơn",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "AVG AOV của hai kênh"
+                },
+                {
+                  "id": "correct",
+                  "label": "Tổng revenue / tổng orders"
+                }
+              ],
+              "feedback": "Số đơn xác định trọng số theo kênh."
+            }
+          ]
+        },
+        {
+          "id": "kpi.pitfalls.b",
+          "context": "Một kênh AOV cao chỉ có mười đơn.",
+          "solution": "Chuẩn hóa denominator và grain. Kiểm khác biệt hợp đồng trước so. Dùng AOV gộp theo trọng số đơn.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "definition",
+              "label": "So conversion giữa hai báo cáo",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "So trực tiếp vì tên giống nhau"
+                },
+                {
+                  "id": "correct",
+                  "label": "So định nghĩa, grain, eligibility và window trước"
+                }
+              ],
+              "feedback": "Tên giống nhau không bảo đảm numerator hoặc denominator trùng."
+            },
+            {
+              "kind": "choice",
+              "id": "mean",
+              "label": "Gộp AOV có chênh số đơn",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Tổng revenue / tổng orders"
+                },
+                {
+                  "id": "wrong",
+                  "label": "AVG AOV của hai kênh"
+                }
+              ],
+              "feedback": "Số đơn xác định trọng số theo kênh."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kpi.dictionary.variants",
+      "fixtureRef": "kpi.dictionary.fixtures",
+      "variants": [
+        {
+          "id": "kpi.dictionary.a",
+          "context": "Chốt từ điển KPI cho tháng 2.",
+          "solution": "Điền đủ sáu công thức và các điều kiện. Kiểm cohort của retention và grain của conversion.",
+          "fields": [],
+          "exercise": {
+            "kind": "decision",
+            "lab": {
+              "kind": "decision",
+              "id": "kpi.dict.0",
+              "title": "Từ điển KPI ecommerce",
+              "description": "Đội sản phẩm cần chốt metric cho tháng 2. Dữ liệu cùng kỳ và tiền tệ, đơn hoàn tiền nằm ngoài hợp đồng revenue của bài.",
+              "stages": [
+                {
+                  "id": "revenue",
+                  "label": "Revenue và order grain",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "Tổng amount của đơn paid theo order_id đã deduplicate, cửa sổ [start,end)",
+                      "note": "Doanh thu được định nghĩa theo đơn trả tiền trong kỳ."
+                    },
+                    {
+                      "id": "b",
+                      "label": "Tổng mọi dòng sự kiện kể cả bản sao và hoàn tiền",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    }
+                  ]
+                },
+                {
+                  "id": "orders",
+                  "label": "Orders",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "Số dòng bảng orders thô",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    },
+                    {
+                      "id": "b",
+                      "label": "Số order_id riêng biệt có status paid trong kỳ",
+                      "note": "Bản sao ETL làm count theo dòng tăng sai."
+                    }
+                  ]
+                },
+                {
+                  "id": "aov",
+                  "label": "Average order value",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "Revenue / số đơn paid trong cùng phạm vi",
+                      "note": "Kênh có nhiều đơn cần đóng góp tương xứng."
+                    },
+                    {
+                      "id": "b",
+                      "label": "Trung bình đơn giản AOV của từng kênh",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    }
+                  ]
+                },
+                {
+                  "id": "conversion",
+                  "label": "Conversion",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "Tất cả đơn / tất cả visit events",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    },
+                    {
+                      "id": "b",
+                      "label": "Khách vừa visit vừa mua trong kỳ / khách visit đủ điều kiện trong kỳ",
+                      "note": "Tử và mẫu dùng grain khách và cùng cửa sổ."
+                    }
+                  ]
+                },
+                {
+                  "id": "retention",
+                  "label": "Retention",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "Buyer ở kỳ gốc có mua lại kỳ sau / buyer kỳ gốc",
+                      "note": "Đo lại chính cohort đã có ở kỳ gốc."
+                    },
+                    {
+                      "id": "b",
+                      "label": "Buyer mua lại / toàn bộ người truy cập kỳ sau",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    }
+                  ]
+                },
+                {
+                  "id": "repeat",
+                  "label": "Repeat rate",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "Tổng số đơn thứ hai trong mọi kỳ / số visit",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    },
+                    {
+                      "id": "b",
+                      "label": "Buyer có ít nhất 2 đơn trong kỳ / buyer trong cùng kỳ",
+                      "note": "Đo tỷ trọng người mua lặp lại trong cửa sổ báo cáo."
+                    }
+                  ]
+                },
+                {
+                  "id": "owner",
+                  "label": "Owner, nguồn và guardrail",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "Product owner duyệt định nghĩa. Data team kiểm bảng orders và visits. Theo dõi refund và khiếu nại",
+                      "note": "Người chịu trách nhiệm, nguồn và guardrail giúp phát hiện gaming."
+                    },
+                    {
+                      "id": "b",
+                      "label": "Đặt conversion làm mục tiêu duy nhất và bí mật đổi denominator",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    }
+                  ]
+                }
+              ],
+              "analysis": {
+                "kind": "table",
+                "columns": [
+                  "Kênh",
+                  "Đơn paid",
+                  "Revenue",
+                  "AOV"
+                ],
+                "rows": [
+                  [
+                    "App",
+                    90,
+                    1080,
+                    12
+                  ],
+                  [
+                    "Web",
+                    10,
+                    300,
+                    30
+                  ]
+                ]
+              },
+              "exportTitle": "Từ điển KPI ecommerce"
+            },
+            "accepted": {
+              "revenue": [
+                "a"
+              ],
+              "orders": [
+                "b"
+              ],
+              "aov": [
+                "a"
+              ],
+              "conversion": [
+                "b"
+              ],
+              "retention": [
+                "a"
+              ],
+              "repeat": [
+                "b"
+              ],
+              "owner": [
+                "a"
+              ]
+            },
+            "solution": {
+              "kind": "decision",
+              "choices": {
+                "revenue": "a",
+                "orders": "b",
+                "aov": "a",
+                "conversion": "b",
+                "retention": "a",
+                "repeat": "b",
+                "owner": "a"
+              }
+            },
+            "feedback": "So sánh từng lựa chọn với câu hỏi, bảng số liệu và điều kiện của tình huống."
+          }
+        },
+        {
+          "id": "kpi.dictionary.b",
+          "context": "Chốt từ điển KPI cho tháng 4.",
+          "solution": "Điền đủ sáu công thức và các điều kiện. Kiểm cohort của retention và grain của conversion.",
+          "fields": [],
+          "exercise": {
+            "kind": "decision",
+            "lab": {
+              "kind": "decision",
+              "id": "kpi.dict.1",
+              "title": "Từ điển KPI ecommerce",
+              "description": "Đội sản phẩm cần chốt metric cho tháng 4. Dữ liệu cùng kỳ và tiền tệ, đơn hoàn tiền nằm ngoài hợp đồng revenue của bài.",
+              "stages": [
+                {
+                  "id": "revenue",
+                  "label": "Revenue và order grain",
+                  "options": [
+                    {
+                      "id": "b",
+                      "label": "Tổng amount của đơn paid theo order_id đã deduplicate, cửa sổ [start,end)",
+                      "note": "Doanh thu được định nghĩa theo đơn trả tiền trong kỳ."
+                    },
+                    {
+                      "id": "a",
+                      "label": "Tổng mọi dòng sự kiện kể cả bản sao và hoàn tiền",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    }
+                  ]
+                },
+                {
+                  "id": "orders",
+                  "label": "Orders",
+                  "options": [
+                    {
+                      "id": "b",
+                      "label": "Số dòng bảng orders thô",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    },
+                    {
+                      "id": "a",
+                      "label": "Số order_id riêng biệt có status paid trong kỳ",
+                      "note": "Bản sao ETL làm count theo dòng tăng sai."
+                    }
+                  ]
+                },
+                {
+                  "id": "aov",
+                  "label": "Average order value",
+                  "options": [
+                    {
+                      "id": "b",
+                      "label": "Revenue / số đơn paid trong cùng phạm vi",
+                      "note": "Kênh có nhiều đơn cần đóng góp tương xứng."
+                    },
+                    {
+                      "id": "a",
+                      "label": "Trung bình đơn giản AOV của từng kênh",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    }
+                  ]
+                },
+                {
+                  "id": "conversion",
+                  "label": "Conversion",
+                  "options": [
+                    {
+                      "id": "b",
+                      "label": "Tất cả đơn / tất cả visit events",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    },
+                    {
+                      "id": "a",
+                      "label": "Khách vừa visit vừa mua trong kỳ / khách visit đủ điều kiện trong kỳ",
+                      "note": "Tử và mẫu dùng grain khách và cùng cửa sổ."
+                    }
+                  ]
+                },
+                {
+                  "id": "retention",
+                  "label": "Retention",
+                  "options": [
+                    {
+                      "id": "b",
+                      "label": "Buyer ở kỳ gốc có mua lại kỳ sau / buyer kỳ gốc",
+                      "note": "Đo lại chính cohort đã có ở kỳ gốc."
+                    },
+                    {
+                      "id": "a",
+                      "label": "Buyer mua lại / toàn bộ người truy cập kỳ sau",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    }
+                  ]
+                },
+                {
+                  "id": "repeat",
+                  "label": "Repeat rate",
+                  "options": [
+                    {
+                      "id": "b",
+                      "label": "Tổng số đơn thứ hai trong mọi kỳ / số visit",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    },
+                    {
+                      "id": "a",
+                      "label": "Buyer có ít nhất 2 đơn trong kỳ / buyer trong cùng kỳ",
+                      "note": "Đo tỷ trọng người mua lặp lại trong cửa sổ báo cáo."
+                    }
+                  ]
+                },
+                {
+                  "id": "owner",
+                  "label": "Owner, nguồn và guardrail",
+                  "options": [
+                    {
+                      "id": "b",
+                      "label": "Product owner duyệt định nghĩa. Data team kiểm bảng orders và visits. Theo dõi refund và khiếu nại",
+                      "note": "Người chịu trách nhiệm, nguồn và guardrail giúp phát hiện gaming."
+                    },
+                    {
+                      "id": "a",
+                      "label": "Đặt conversion làm mục tiêu duy nhất và bí mật đổi denominator",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    }
+                  ]
+                }
+              ],
+              "analysis": {
+                "kind": "table",
+                "columns": [
+                  "Kênh",
+                  "Đơn paid",
+                  "Revenue",
+                  "AOV"
+                ],
+                "rows": [
+                  [
+                    "App",
+                    80,
+                    1200,
+                    15
+                  ],
+                  [
+                    "Web",
+                    20,
+                    600,
+                    30
+                  ]
+                ]
+              },
+              "exportTitle": "Từ điển KPI ecommerce"
+            },
+            "accepted": {
+              "revenue": [
+                "b"
+              ],
+              "orders": [
+                "a"
+              ],
+              "aov": [
+                "b"
+              ],
+              "conversion": [
+                "a"
+              ],
+              "retention": [
+                "b"
+              ],
+              "repeat": [
+                "a"
+              ],
+              "owner": [
+                "b"
+              ]
+            },
+            "solution": {
+              "kind": "decision",
+              "choices": {
+                "revenue": "b",
+                "orders": "a",
+                "aov": "b",
+                "conversion": "a",
+                "retention": "b",
+                "repeat": "a",
+                "owner": "b"
+              }
+            },
+            "feedback": "So sánh từng lựa chọn với câu hỏi, bảng số liệu và điều kiện của tình huống."
+          }
+        }
+      ]
+    },
+    {
+      "id": "kpi.compute.variants",
+      "fixtureRef": "kpi.compute.fixtures",
+      "variants": [
+        {
+          "id": "kpi.compute.a",
+          "context": "Truy vấn kỳ tháng 2 và ca không có visit.",
+          "solution": "Dùng CTE theo grain, lọc paid và kỳ trước/kỳ nay riêng. Trả một dòng đúng thứ tự các chỉ số.",
+          "fields": [],
+          "exercise": {
+            "kind": "code",
+            "lab": {
+              "kind": "code",
+              "id": "kpi.sql.0",
+              "title": "Tính sáu KPI bằng SQLite",
+              "description": "windows có previous_start, period_start, period_until. Dùng khoảng [start, end). Grain orders: order_id sau khử bản sao giống nhau. Paid mới tính: revenue tổng amount, orders số đơn, aov revenue/orders. conversion là người vừa visit vừa mua trong kỳ chia người visit trong kỳ. retention là buyers kỳ trước mua lại trong kỳ chia buyers kỳ trước. repeat_rate là buyers trong kỳ có ít nhất 2 đơn chia buyers trong kỳ. Mẫu số 0 trả NULL, revenue rỗng trả 0. Trả một dòng theo thứ tự sáu cột trên.",
+              "language": "sql",
+              "starter": "-- Viết một truy vấn SELECT hoặc WITH.\n",
+              "fixtures": [
+                {
+                  "id": "case.0",
+                  "files": [],
+                  "tables": [
+                    {
+                      "name": "windows",
+                      "columns": [
+                        {
+                          "name": "previous_start",
+                          "type": "TEXT"
+                        },
+                        {
+                          "name": "period_start",
+                          "type": "TEXT"
+                        },
+                        {
+                          "name": "period_until",
+                          "type": "TEXT"
+                        }
+                      ],
+                      "rows": [
+                        [
+                          "2026-01-01",
+                          "2026-02-01",
+                          "2026-03-01"
+                        ]
+                      ]
+                    },
+                    {
+                      "name": "visits",
+                      "columns": [
+                        {
+                          "name": "customer",
+                          "type": "TEXT"
+                        },
+                        {
+                          "name": "visit_day",
+                          "type": "TEXT"
+                        }
+                      ],
+                      "rows": [
+                        [
+                          "u1",
+                          "2026-02-01"
+                        ],
+                        [
+                          "u1",
+                          "2026-02-02"
+                        ],
+                        [
+                          "u2",
+                          "2026-02-03"
+                        ],
+                        [
+                          "u3",
+                          "2026-02-04"
+                        ]
+                      ]
+                    },
+                    {
+                      "name": "orders",
+                      "columns": [
+                        {
+                          "name": "order_id",
+                          "type": "TEXT"
+                        },
+                        {
+                          "name": "customer",
+                          "type": "TEXT"
+                        },
+                        {
+                          "name": "order_day",
+                          "type": "TEXT"
+                        },
+                        {
+                          "name": "state",
+                          "type": "TEXT"
+                        },
+                        {
+                          "name": "amount",
+                          "type": "REAL"
+                        }
+                      ],
+                      "rows": [
+                        [
+                          "p1",
+                          "u1",
+                          "2026-01-10",
+                          "paid",
+                          10
+                        ],
+                        [
+                          "p2",
+                          "u4",
+                          "2026-01-15",
+                          "paid",
+                          80
+                        ],
+                        [
+                          "a",
+                          "u1",
+                          "2026-02-04",
+                          "paid",
+                          20
+                        ],
+                        [
+                          "a",
+                          "u1",
+                          "2026-02-04",
+                          "paid",
+                          20
+                        ],
+                        [
+                          "b",
+                          "u1",
+                          "2026-02-09",
+                          "paid",
+                          30
+                        ],
+                        [
+                          "c",
+                          "u5",
+                          "2026-02-19",
+                          "paid",
+                          40
+                        ],
+                        [
+                          "d",
+                          "u2",
+                          "2026-02-20",
+                          "refunded",
+                          70
+                        ],
+                        [
+                          "next",
+                          "u2",
+                          "2026-03-01",
+                          "paid",
+                          40
+                        ]
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "case.1",
+                  "files": [],
+                  "tables": [
+                    {
+                      "name": "windows",
+                      "columns": [
+                        {
+                          "name": "previous_start",
+                          "type": "TEXT"
+                        },
+                        {
+                          "name": "period_start",
+                          "type": "TEXT"
+                        },
+                        {
+                          "name": "period_until",
+                          "type": "TEXT"
+                        }
+                      ],
+                      "rows": [
+                        [
+                          "2026-05-01",
+                          "2026-06-01",
+                          "2026-07-01"
+                        ]
+                      ]
+                    },
+                    {
+                      "name": "visits",
+                      "columns": [
+                        {
+                          "name": "customer",
+                          "type": "TEXT"
+                        },
+                        {
+                          "name": "visit_day",
+                          "type": "TEXT"
+                        }
+                      ],
+                      "rows": []
+                    },
+                    {
+                      "name": "orders",
+                      "columns": [
+                        {
+                          "name": "order_id",
+                          "type": "TEXT"
+                        },
+                        {
+                          "name": "customer",
+                          "type": "TEXT"
+                        },
+                        {
+                          "name": "order_day",
+                          "type": "TEXT"
+                        },
+                        {
+                          "name": "state",
+                          "type": "TEXT"
+                        },
+                        {
+                          "name": "amount",
+                          "type": "REAL"
+                        }
+                      ],
+                      "rows": [
+                        [
+                          "one",
+                          "r",
+                          "2026-06-23",
+                          "paid",
+                          70
+                        ]
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "contract": {
+                "withWindow": false,
+                "ordered": true
+              }
+            },
+            "expected": [
+              [
+                [
+                  90,
+                  3,
+                  30,
+                  0.3333333333333333,
+                  0.5,
+                  0.5
+                ]
+              ],
+              [
+                [
+                  70,
+                  1,
+                  70,
+                  null,
+                  null,
+                  0
+                ]
+              ]
+            ],
+            "solution": "WITH current_paid AS (\n  SELECT DISTINCT o.order_id, o.customer, o.amount\n  FROM orders o CROSS JOIN windows w\n  WHERE o.state = 'paid' AND o.order_day >= w.period_start AND o.order_day < w.period_until\n), previous_buyers AS (\n  SELECT DISTINCT o.customer\n  FROM orders o CROSS JOIN windows w\n  WHERE o.state = 'paid' AND o.order_day >= w.previous_start AND o.order_day < w.period_start\n), eligible AS (\n  SELECT DISTINCT v.customer\n  FROM visits v CROSS JOIN windows w\n  WHERE v.visit_day >= w.period_start AND v.visit_day < w.period_until\n), current_buyers AS (\n  SELECT customer, COUNT(*) AS orders FROM current_paid GROUP BY customer\n)\nSELECT COALESCE(SUM(amount), 0.0) AS revenue,\n       COUNT(*) AS orders,\n       1.0 * SUM(amount) / NULLIF(COUNT(*), 0) AS aov,\n       1.0 * (SELECT COUNT(*) FROM eligible INNER JOIN current_buyers USING (customer))\n           / NULLIF((SELECT COUNT(*) FROM eligible), 0) AS conversion,\n       1.0 * (SELECT COUNT(*) FROM previous_buyers INNER JOIN current_buyers USING (customer))\n           / NULLIF((SELECT COUNT(*) FROM previous_buyers), 0) AS retention,\n       1.0 * (SELECT COUNT(*) FROM current_buyers WHERE orders >= 2)\n           / NULLIF((SELECT COUNT(*) FROM current_buyers), 0) AS repeat_rate\nFROM current_paid;\n",
+            "tolerance": 1e-8,
+            "feedback": "Kiểm grain, cột và thứ tự yêu cầu. Thử trên dữ liệu có tháng trống, khóa trùng hoặc NULL."
+          }
+        },
+        {
+          "id": "kpi.compute.b",
+          "context": "Truy vấn kỳ tháng 4 và ca không có visit.",
+          "solution": "Dùng CTE theo grain, lọc paid và kỳ trước/kỳ nay riêng. Trả một dòng đúng thứ tự các chỉ số.",
+          "fields": [],
+          "exercise": {
+            "kind": "code",
+            "lab": {
+              "kind": "code",
+              "id": "kpi.sql.1",
+              "title": "Tính sáu KPI bằng SQLite",
+              "description": "windows có previous_start, period_start, period_until. Dùng khoảng [start, end). Grain orders: order_id sau khử bản sao giống nhau. Paid mới tính: revenue tổng amount, orders số đơn, aov revenue/orders. conversion là người vừa visit vừa mua trong kỳ chia người visit trong kỳ. retention là buyers kỳ trước mua lại trong kỳ chia buyers kỳ trước. repeat_rate là buyers trong kỳ có ít nhất 2 đơn chia buyers trong kỳ. Mẫu số 0 trả NULL, revenue rỗng trả 0. Trả một dòng theo thứ tự sáu cột trên.",
+              "language": "sql",
+              "starter": "-- Viết một truy vấn SELECT hoặc WITH.\n",
+              "fixtures": [
+                {
+                  "id": "case.0",
+                  "files": [],
+                  "tables": [
+                    {
+                      "name": "windows",
+                      "columns": [
+                        {
+                          "name": "previous_start",
+                          "type": "TEXT"
+                        },
+                        {
+                          "name": "period_start",
+                          "type": "TEXT"
+                        },
+                        {
+                          "name": "period_until",
+                          "type": "TEXT"
+                        }
+                      ],
+                      "rows": [
+                        [
+                          "2026-03-01",
+                          "2026-04-01",
+                          "2026-05-01"
+                        ]
+                      ]
+                    },
+                    {
+                      "name": "visits",
+                      "columns": [
+                        {
+                          "name": "customer",
+                          "type": "TEXT"
+                        },
+                        {
+                          "name": "visit_day",
+                          "type": "TEXT"
+                        }
+                      ],
+                      "rows": [
+                        [
+                          "a",
+                          "2026-04-01"
+                        ],
+                        [
+                          "b",
+                          "2026-04-01"
+                        ],
+                        [
+                          "b",
+                          "2026-04-02"
+                        ],
+                        [
+                          "c",
+                          "2026-04-11"
+                        ],
+                        [
+                          "d",
+                          "2026-04-30"
+                        ]
+                      ]
+                    },
+                    {
+                      "name": "orders",
+                      "columns": [
+                        {
+                          "name": "order_id",
+                          "type": "TEXT"
+                        },
+                        {
+                          "name": "customer",
+                          "type": "TEXT"
+                        },
+                        {
+                          "name": "order_day",
+                          "type": "TEXT"
+                        },
+                        {
+                          "name": "state",
+                          "type": "TEXT"
+                        },
+                        {
+                          "name": "amount",
+                          "type": "REAL"
+                        }
+                      ],
+                      "rows": [
+                        [
+                          "p1",
+                          "a",
+                          "2026-03-09",
+                          "paid",
+                          18
+                        ],
+                        [
+                          "p2",
+                          "b",
+                          "2026-03-12",
+                          "paid",
+                          19
+                        ],
+                        [
+                          "x",
+                          "a",
+                          "2026-04-08",
+                          "paid",
+                          16
+                        ],
+                        [
+                          "x",
+                          "a",
+                          "2026-04-08",
+                          "paid",
+                          16
+                        ],
+                        [
+                          "y",
+                          "c",
+                          "2026-04-18",
+                          "paid",
+                          20
+                        ],
+                        [
+                          "z",
+                          "c",
+                          "2026-04-29",
+                          "paid",
+                          24
+                        ],
+                        [
+                          "w",
+                          "d",
+                          "2026-04-30",
+                          "paid",
+                          40
+                        ],
+                        [
+                          "void",
+                          "b",
+                          "2026-04-20",
+                          "cancelled",
+                          60
+                        ]
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "case.1",
+                  "files": [],
+                  "tables": [
+                    {
+                      "name": "windows",
+                      "columns": [
+                        {
+                          "name": "previous_start",
+                          "type": "TEXT"
+                        },
+                        {
+                          "name": "period_start",
+                          "type": "TEXT"
+                        },
+                        {
+                          "name": "period_until",
+                          "type": "TEXT"
+                        }
+                      ],
+                      "rows": [
+                        [
+                          "2026-05-01",
+                          "2026-06-01",
+                          "2026-07-01"
+                        ]
+                      ]
+                    },
+                    {
+                      "name": "visits",
+                      "columns": [
+                        {
+                          "name": "customer",
+                          "type": "TEXT"
+                        },
+                        {
+                          "name": "visit_day",
+                          "type": "TEXT"
+                        }
+                      ],
+                      "rows": []
+                    },
+                    {
+                      "name": "orders",
+                      "columns": [
+                        {
+                          "name": "order_id",
+                          "type": "TEXT"
+                        },
+                        {
+                          "name": "customer",
+                          "type": "TEXT"
+                        },
+                        {
+                          "name": "order_day",
+                          "type": "TEXT"
+                        },
+                        {
+                          "name": "state",
+                          "type": "TEXT"
+                        },
+                        {
+                          "name": "amount",
+                          "type": "REAL"
+                        }
+                      ],
+                      "rows": [
+                        [
+                          "one",
+                          "r",
+                          "2026-06-23",
+                          "paid",
+                          70
+                        ]
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "contract": {
+                "withWindow": false,
+                "ordered": true
+              }
+            },
+            "expected": [
+              [
+                [
+                  100,
+                  4,
+                  25,
+                  0.75,
+                  0.5,
+                  0.3333333333333333
+                ]
+              ],
+              [
+                [
+                  70,
+                  1,
+                  70,
+                  null,
+                  null,
+                  0
+                ]
+              ]
+            ],
+            "solution": "WITH current_paid AS (\n  SELECT DISTINCT o.order_id, o.customer, o.amount\n  FROM orders o CROSS JOIN windows w\n  WHERE o.state = 'paid' AND o.order_day >= w.period_start AND o.order_day < w.period_until\n), previous_buyers AS (\n  SELECT DISTINCT o.customer\n  FROM orders o CROSS JOIN windows w\n  WHERE o.state = 'paid' AND o.order_day >= w.previous_start AND o.order_day < w.period_start\n), eligible AS (\n  SELECT DISTINCT v.customer\n  FROM visits v CROSS JOIN windows w\n  WHERE v.visit_day >= w.period_start AND v.visit_day < w.period_until\n), current_buyers AS (\n  SELECT customer, COUNT(*) AS orders FROM current_paid GROUP BY customer\n)\nSELECT COALESCE(SUM(amount), 0.0) AS revenue,\n       COUNT(*) AS orders,\n       1.0 * SUM(amount) / NULLIF(COUNT(*), 0) AS aov,\n       1.0 * (SELECT COUNT(*) FROM eligible INNER JOIN current_buyers USING (customer))\n           / NULLIF((SELECT COUNT(*) FROM eligible), 0) AS conversion,\n       1.0 * (SELECT COUNT(*) FROM previous_buyers INNER JOIN current_buyers USING (customer))\n           / NULLIF((SELECT COUNT(*) FROM previous_buyers), 0) AS retention,\n       1.0 * (SELECT COUNT(*) FROM current_buyers WHERE orders >= 2)\n           / NULLIF((SELECT COUNT(*) FROM current_buyers), 0) AS repeat_rate\nFROM current_paid;\n",
+            "tolerance": 1e-8,
+            "feedback": "Kiểm grain, cột và thứ tự yêu cầu. Thử trên dữ liệu có tháng trống, khóa trùng hoặc NULL."
+          }
+        }
+      ]
+    }
+  ],
+  "integrity": {
+    "sha256": "18a1409951cd00998bcafedd35c64bcefca2ad221db1e6da563c346a4ea9237b",
+    "sizeBytes": 27703
+  }
+}

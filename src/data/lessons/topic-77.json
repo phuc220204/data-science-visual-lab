@@ -1,0 +1,959 @@
+{
+  "lesson": {
+    "schemaVersion": 1,
+    "id": "topic.77",
+    "topicId": 77,
+    "scope": "topic",
+    "status": "review",
+    "revision": 1,
+    "title": "Code Quality",
+    "objectives": [
+      {
+        "id": "clean-code.concept",
+        "text": "Phân biệt tách hợp lý với abstraction thừa."
+      },
+      {
+        "id": "clean-code.tool",
+        "text": "Chọn đúng lệnh kiểm cho Python."
+      },
+      {
+        "id": "clean-code.bug",
+        "text": "Giữ input, đặt tên bước trung gian và tránh abstraction quá sớm."
+      },
+      {
+        "id": "clean-code.practice",
+        "text": "Bảo toàn định dạng đầu ra và hành vi trên dữ liệu biên."
+      }
+    ],
+    "sourceRefs": [
+      {
+        "section": "objective",
+        "itemIndex": 0
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 0
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 1
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 2
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 3
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 4
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 5
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 0
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 1
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 2
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 0
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 0
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 1
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 2
+      },
+      {
+        "section": "doneCriteria",
+        "itemIndex": 0
+      }
+    ],
+    "sources": [
+      "clean-code.source1"
+    ],
+    "game": {
+      "type": "CODE_REFACTOR_LAB",
+      "language": "python",
+      "mode": "runtime",
+      "starterRef": "quality.review.0",
+      "allowedCommandIds": [
+        "run",
+        "submit"
+      ]
+    },
+    "challenges": [
+      {
+        "id": "clean-code.concept",
+        "pillar": "essence",
+        "required": true,
+        "prompt": "Chọn hàm theo một trách nhiệm",
+        "variantSetId": "clean-code.concept.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "clean-code.concept.fixtures"
+        },
+        "hints": [
+          "Đọc tình huống.",
+          "Xác định điều cần kiểm.",
+          "Đối chiếu với ví dụ trong Khám phá."
+        ]
+      },
+      {
+        "id": "clean-code.tool",
+        "pillar": "tooling",
+        "required": true,
+        "prompt": "Ghép type hint, formatter và linter",
+        "variantSetId": "clean-code.tool.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "clean-code.tool.fixtures"
+        },
+        "hints": [
+          "Đọc tình huống.",
+          "Xác định điều cần kiểm.",
+          "Đối chiếu với ví dụ trong Khám phá."
+        ]
+      },
+      {
+        "id": "clean-code.bug",
+        "pillar": "pitfall",
+        "required": true,
+        "prompt": "Sửa one-liner khó đọc và tác dụng phụ",
+        "variantSetId": "clean-code.bug.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "clean-code.bug.fixtures"
+        },
+        "hints": [
+          "Đọc tình huống.",
+          "Xác định điều cần kiểm.",
+          "Đối chiếu với ví dụ trong Khám phá."
+        ]
+      },
+      {
+        "id": "clean-code.practice",
+        "pillar": "practice",
+        "required": true,
+        "prompt": "Tách validate, score và summarize",
+        "variantSetId": "clean-code.practice.variants",
+        "validator": {
+          "id": "runtime.code",
+          "version": 1,
+          "fixtureRef": "clean-code.practice.fixtures"
+        },
+        "hints": [
+          "Đọc tên cột và hợp đồng đầu ra.",
+          "Chạy thử với fixture đang mở.",
+          "Kiểm trường hợp biên trước khi nộp."
+        ]
+      }
+    ],
+    "coverage": [
+      {
+        "section": "objective",
+        "itemIndex": 0,
+        "competencyId": "clean-code.tool",
+        "challengeIds": [
+          "clean-code.tool",
+          "clean-code.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 0,
+        "competencyId": "clean-code.concept",
+        "challengeIds": [
+          "clean-code.concept"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 1,
+        "competencyId": "clean-code.concept",
+        "challengeIds": [
+          "clean-code.concept",
+          "clean-code.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 2,
+        "competencyId": "clean-code.tool",
+        "challengeIds": [
+          "clean-code.tool",
+          "clean-code.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 3,
+        "competencyId": "clean-code.tool",
+        "challengeIds": [
+          "clean-code.tool"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 4,
+        "competencyId": "clean-code.concept",
+        "challengeIds": [
+          "clean-code.concept",
+          "clean-code.bug",
+          "clean-code.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 5,
+        "competencyId": "clean-code.bug",
+        "challengeIds": [
+          "clean-code.bug",
+          "clean-code.practice"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 0,
+        "competencyId": "clean-code.tool",
+        "challengeIds": [
+          "clean-code.tool"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 1,
+        "competencyId": "clean-code.tool",
+        "challengeIds": [
+          "clean-code.tool"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 2,
+        "competencyId": "clean-code.tool",
+        "challengeIds": [
+          "clean-code.tool",
+          "clean-code.practice"
+        ]
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 0,
+        "competencyId": "clean-code.practice",
+        "challengeIds": [
+          "clean-code.practice"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 0,
+        "competencyId": "clean-code.concept",
+        "challengeIds": [
+          "clean-code.concept",
+          "clean-code.bug"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 1,
+        "competencyId": "clean-code.bug",
+        "challengeIds": [
+          "clean-code.bug"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 2,
+        "competencyId": "clean-code.bug",
+        "challengeIds": [
+          "clean-code.bug",
+          "clean-code.practice"
+        ]
+      },
+      {
+        "section": "doneCriteria",
+        "itemIndex": 0,
+        "competencyId": "clean-code.tool",
+        "challengeIds": [
+          "clean-code.tool",
+          "clean-code.practice"
+        ]
+      }
+    ],
+    "passPolicy": {
+      "requiredPillars": [
+        "essence",
+        "tooling",
+        "pitfall",
+        "practice"
+      ]
+    }
+  },
+  "labs": [
+    {
+      "kind": "decision",
+      "id": "quality.review.0",
+      "title": "Review bản refactor",
+      "description": "Đọc danh sách cảnh báo code review. Dự án Python đi kèm nằm trong labs/local/queue-capstone.",
+      "stages": [
+        {
+          "id": "name",
+          "label": "Tên và phạm vi",
+          "options": [
+            {
+              "id": "a",
+              "label": "valid_ticket() nói rõ điều kiện và chỉ xác thực",
+              "note": "Tên hàm phản ánh một trách nhiệm."
+            },
+            {
+              "id": "b",
+              "label": "do_everything() vừa lọc vừa ghi file",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "effects",
+          "label": "Xử lý thứ tự đầu vào",
+          "options": [
+            {
+              "id": "a",
+              "label": "Sắp xếp input ngầm rồi trả cùng đối tượng",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "b",
+              "label": "Trả kết quả mới và giữ input",
+              "note": "Side effect không rõ khiến caller dễ hỏng."
+            }
+          ]
+        },
+        {
+          "id": "check",
+          "label": "Giữ chất lượng sau refactor",
+          "options": [
+            {
+              "id": "a",
+              "label": "ruff check, ruff format --check và unit test",
+              "note": "Format, lint và test kiểm các điều khác nhau."
+            },
+            {
+              "id": "b",
+              "label": "Chạy formatter và bỏ test",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "kind": "table",
+        "columns": [
+          "Quan sát",
+          "Ví dụ"
+        ],
+        "rows": [
+          [
+            "Nêu ý định",
+            "threshold"
+          ],
+          [
+            "Kiểu giá trị",
+            "dict[str, int]"
+          ],
+          [
+            "Ranh giới",
+            "validate → score → summarize"
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "decision",
+      "id": "quality.review.1",
+      "title": "Review bản refactor",
+      "description": "Đọc danh sách cảnh báo code review. Dự án Python đi kèm nằm trong labs/local/queue-capstone.",
+      "stages": [
+        {
+          "id": "name",
+          "label": "Tên và phạm vi",
+          "options": [
+            {
+              "id": "a",
+              "label": "valid_ticket() nói rõ điều kiện và chỉ xác thực",
+              "note": "Tên hàm phản ánh một trách nhiệm."
+            },
+            {
+              "id": "b",
+              "label": "do_everything() vừa lọc vừa ghi file",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "effects",
+          "label": "Xử lý thứ tự đầu vào",
+          "options": [
+            {
+              "id": "a",
+              "label": "Sắp xếp input ngầm rồi trả cùng đối tượng",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "b",
+              "label": "Trả kết quả mới và giữ input",
+              "note": "Side effect không rõ khiến caller dễ hỏng."
+            }
+          ]
+        },
+        {
+          "id": "check",
+          "label": "Giữ chất lượng sau refactor",
+          "options": [
+            {
+              "id": "a",
+              "label": "ruff check, ruff format --check và unit test",
+              "note": "Format, lint và test kiểm các điều khác nhau."
+            },
+            {
+              "id": "b",
+              "label": "Chạy formatter và bỏ test",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "kind": "table",
+        "columns": [
+          "Quan sát",
+          "Ví dụ"
+        ],
+        "rows": [
+          [
+            "Nêu ý định",
+            "flagged_ticket_ids"
+          ],
+          [
+            "Kiểu giá trị",
+            "dict[str, int]"
+          ],
+          [
+            "Ranh giới",
+            "validate → score → summarize"
+          ]
+        ]
+      }
+    }
+  ],
+  "guide": {
+    "intro": "Một hàm dễ review có mục đích rõ, input rõ và kiểm được. Tách kiểm dữ liệu, tính score và lập báo cáo từ một luồng dài.",
+    "next": "Review cách tách hàm, sau đó giữ nguyên hành vi trên fixture mới.",
+    "methods": [
+      {
+        "label": "Giảm trách nhiệm của hàm",
+        "description": "KISS giữ luồng đơn giản. DRY gom quy tắc lặp thật sự. Single responsibility giúp một thay đổi có chỗ sửa rõ. Dùng tên diễn tả điều kiện và đơn vị."
+      },
+      {
+        "label": "Kiểu và side effect",
+        "description": "list[str] mô tả danh sách ID. dict[str, int] mô tả ánh xạ theo hợp đồng. int | None cho giá trị có thể thiếu. Type hint hỗ trợ đọc và kiểm tĩnh. I/O và thay đổi input nên rõ ở biên."
+      },
+      {
+        "label": "Giữ hành vi qua refactor",
+        "description": "Chạy test biên trước và sau thay đổi. Ruff check tìm vấn đề lint. Ruff format hoặc Black chuẩn hóa trình bày. Tách hàm khi làm rõ mục đích, tránh đẩy vài dòng qua nhiều tầng."
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "clean-code.source1",
+      "publisher": "Astral",
+      "title": "The Ruff Formatter",
+      "url": "https://docs.astral.sh/ruff/formatter/",
+      "purpose": "Đối chiếu kiểm định dạng trong terminal và CI.",
+      "versionScope": "Tài liệu tham chiếu",
+      "retrievedOn": "2026-11-26",
+      "topicIds": [
+        77
+      ],
+      "licenseStatus": "reference_link_only_no_copied_assets",
+      "attribution": "Astral",
+      "notes": "Đọc sâu tùy chọn."
+    }
+  ],
+  "variantSets": [
+    {
+      "id": "clean-code.concept.variants",
+      "fixtureRef": "clean-code.concept.fixtures",
+      "variants": [
+        {
+          "id": "clean-code.concept.a",
+          "context": "Score lặp ở train và API.",
+          "solution": "Tách phép biến đổi thuần theo mục đích. Đưa side effect ra entry point.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "reuse",
+              "label": "Quy tắc score xuất hiện hai nơi",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Một hàm risk_score có tên rõ"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Một class factory với ba tầng wrapper"
+                }
+              ],
+              "feedback": "Tái sử dụng logic mà không tăng tầng."
+            },
+            {
+              "kind": "choice",
+              "id": "effect",
+              "label": "Giữ trách nhiệm rõ",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Hàm score tự ghi file cấu hình"
+                },
+                {
+                  "id": "correct",
+                  "label": "Hàm score tính số và trả kết quả"
+                }
+              ],
+              "feedback": "Người gọi không chờ tác dụng phụ từ hàm tính điểm."
+            }
+          ]
+        },
+        {
+          "id": "clean-code.concept.b",
+          "context": "Một hàm vừa parse, ghi log và sửa dữ liệu đầu vào.",
+          "solution": "Tách phép biến đổi thuần theo mục đích. Đưa side effect ra entry point.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "reuse",
+              "label": "Quy tắc score xuất hiện hai nơi",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Một class factory với ba tầng wrapper"
+                },
+                {
+                  "id": "correct",
+                  "label": "Một hàm risk_score có tên rõ"
+                }
+              ],
+              "feedback": "Tái sử dụng logic mà không tăng tầng."
+            },
+            {
+              "kind": "choice",
+              "id": "effect",
+              "label": "Giữ trách nhiệm rõ",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Hàm score tính số và trả kết quả"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Hàm score tự ghi file cấu hình"
+                }
+              ],
+              "feedback": "Người gọi không chờ tác dụng phụ từ hàm tính điểm."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "clean-code.tool.variants",
+      "fixtureRef": "clean-code.tool.fixtures",
+      "variants": [
+        {
+          "id": "clean-code.tool.a",
+          "context": "Chuẩn bị merge thay đổi định dạng.",
+          "solution": "Chọn format để kiểm trình bày, lint cho quy tắc code và type hint diễn tả hợp đồng.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "types",
+              "label": "Giá trị list ID hoặc rỗng theo hợp đồng",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "list[str] | None"
+                },
+                {
+                  "id": "wrong",
+                  "label": "dict[int, str]"
+                }
+              ],
+              "feedback": "Kiểu union diễn tả trường hợp thiếu."
+            },
+            {
+              "kind": "choice",
+              "id": "lint",
+              "label": "Kiểm Ruff lint",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "ruff format --check"
+                },
+                {
+                  "id": "correct",
+                  "label": "ruff check"
+                }
+              ],
+              "feedback": "Formatter có nhiệm vụ trình bày."
+            },
+            {
+              "kind": "choice",
+              "id": "format",
+              "label": "Kiểm định dạng trong CI",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "ruff format --check"
+                },
+                {
+                  "id": "wrong",
+                  "label": "ruff format tự sửa trên CI"
+                }
+              ],
+              "feedback": "Chế độ check trả lỗi cho diff cần xử lý."
+            }
+          ]
+        },
+        {
+          "id": "clean-code.tool.b",
+          "context": "Một biến có thể là list ID hoặc None.",
+          "solution": "Chọn format để kiểm trình bày, lint cho quy tắc code và type hint diễn tả hợp đồng.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "types",
+              "label": "Giá trị list ID hoặc rỗng theo hợp đồng",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "dict[int, str]"
+                },
+                {
+                  "id": "correct",
+                  "label": "list[str] | None"
+                }
+              ],
+              "feedback": "Kiểu union diễn tả trường hợp thiếu."
+            },
+            {
+              "kind": "choice",
+              "id": "lint",
+              "label": "Kiểm Ruff lint",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "ruff check"
+                },
+                {
+                  "id": "wrong",
+                  "label": "ruff format --check"
+                }
+              ],
+              "feedback": "Formatter có nhiệm vụ trình bày."
+            },
+            {
+              "kind": "choice",
+              "id": "format",
+              "label": "Kiểm định dạng trong CI",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "ruff format tự sửa trên CI"
+                },
+                {
+                  "id": "correct",
+                  "label": "ruff format --check"
+                }
+              ],
+              "feedback": "Chế độ check trả lỗi cho diff cần xử lý."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "clean-code.bug.variants",
+      "fixtureRef": "clean-code.bug.fixtures",
+      "variants": [
+        {
+          "id": "clean-code.bug.a",
+          "context": "Predicate viết lồng bốn điều kiện.",
+          "solution": "Đặt tên cho điều kiện, giữ hành vi qua test và dùng đầu ra mới.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "condition",
+              "label": "Đọc điều kiện review",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Đặt conditional có tên và test biên"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Nhồi điều kiện vào biểu thức ngắn nhất"
+                }
+              ],
+              "feedback": "Giữ logic dễ đọc giúp review."
+            },
+            {
+              "kind": "choice",
+              "id": "mutation",
+              "label": "Bảo toàn input của caller",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "sort() input trong hàm thuần theo hợp đồng"
+                },
+                {
+                  "id": "correct",
+                  "label": "Dùng sorted hoặc dữ liệu đầu ra mới"
+                }
+              ],
+              "feedback": "Tách dữ liệu trả về khỏi input."
+            }
+          ]
+        },
+        {
+          "id": "clean-code.bug.b",
+          "context": "Caller dùng tiếp danh sách bị sắp xếp ngầm.",
+          "solution": "Đặt tên cho điều kiện, giữ hành vi qua test và dùng đầu ra mới.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "condition",
+              "label": "Đọc điều kiện review",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Nhồi điều kiện vào biểu thức ngắn nhất"
+                },
+                {
+                  "id": "correct",
+                  "label": "Đặt conditional có tên và test biên"
+                }
+              ],
+              "feedback": "Giữ logic dễ đọc giúp review."
+            },
+            {
+              "kind": "choice",
+              "id": "mutation",
+              "label": "Bảo toàn input của caller",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Dùng sorted hoặc dữ liệu đầu ra mới"
+                },
+                {
+                  "id": "wrong",
+                  "label": "sort() input trong hàm thuần theo hợp đồng"
+                }
+              ],
+              "feedback": "Tách dữ liệu trả về khỏi input."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "clean-code.practice.variants",
+      "fixtureRef": "clean-code.practice.fixtures",
+      "variants": [
+        {
+          "id": "clean-code.practice.a",
+          "context": "Refactor ticket chat.",
+          "solution": "Giữ input và thứ tự, tạo flagged/invalid cùng phép kiểm biên.",
+          "fields": [],
+          "exercise": {
+            "kind": "code",
+            "lab": {
+              "kind": "code",
+              "id": "quality.refactor.0",
+              "title": "Refactor bộ lọc ticket",
+              "description": "Viết valid_ticket(row), risk_score(row), summarize(rows, threshold) có type hints. Hợp lệ khi backlog là int >=0 và priority là int trong 0..2. Score backlog+2×priority. Trả flagged và invalid là list ID theo thứ tự input. Không đổi input. So với deepcopy để trả thêm unchanged. Dùng assert kiểm cả trường hợp score bằng ngưỡng. Trên bản local chạy formatter, linter và unit tests.",
+              "language": "python",
+              "packages": "standard",
+              "starter": "# Viết lời giải ở đây.\n",
+              "fixtures": [
+                {
+                  "id": "case.0",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"threshold\":6,\"rows\":[{\"id\":\"chat-1\",\"backlog\":4,\"priority\":1},{\"id\":\"chat-2\",\"backlog\":1,\"priority\":1},{\"id\":\"chat-3\",\"backlog\":-1,\"priority\":0}]}"
+                    }
+                  ],
+                  "tables": []
+                },
+                {
+                  "id": "case.1",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"threshold\":2,\"rows\":[{\"id\":\"same\",\"backlog\":0,\"priority\":1},{\"id\":\"str\",\"backlog\":\"3\",\"priority\":1}]}"
+                    }
+                  ],
+                  "tables": []
+                }
+              ],
+              "contract": {
+                "output": "result",
+                "functions": [
+                  "valid_ticket",
+                  "risk_score",
+                  "summarize"
+                ],
+                "vectorized": false
+              }
+            },
+            "expected": [
+              {
+                "flagged": [
+                  "chat-1"
+                ],
+                "invalid": [
+                  "chat-3"
+                ],
+                "unchanged": true
+              },
+              {
+                "flagged": [
+                  "same"
+                ],
+                "invalid": [
+                  "str"
+                ],
+                "unchanged": true
+              }
+            ],
+            "solution": "import json\nfrom copy import deepcopy\nfrom pathlib import Path\n\ndef valid_ticket(row: dict[str, object]) -> bool:\n    b, p = row[\"backlog\"], row[\"priority\"]\n    return type(b) is int and b >= 0 and type(p) is int and 0 <= p <= 2\n\ndef risk_score(row: dict[str, int]) -> int:\n    return row[\"backlog\"] + 2 * row[\"priority\"]\n\ndef summarize(rows: list[dict[str, object]], threshold: int) -> dict[str, object]:\n    flagged = [row[\"id\"] for row in rows if valid_ticket(row) and risk_score(row) >= threshold]\n    invalid = [row[\"id\"] for row in rows if not valid_ticket(row)]\n    return {\"flagged\": flagged, \"invalid\": invalid}\n\nassert summarize([{\"id\": \"edge\", \"backlog\": 2, \"priority\": 2}], 6)[\"flagged\"] == [\"edge\"]\ncase = json.loads(Path(\"data.json\").read_text(encoding=\"utf8\"))\noriginal = deepcopy(case[\"rows\"])\nresult = summarize(case[\"rows\"], case[\"threshold\"])\nassert case[\"rows\"] == original\nresult[\"unchanged\"] = case[\"rows\"] == original\n",
+            "tolerance": 1e-8,
+            "feedback": "Đối chiếu đầu ra trên các bộ dữ liệu. Kiểm tên biến hoặc tệp, đơn vị và trường hợp biên."
+          }
+        },
+        {
+          "id": "clean-code.practice.b",
+          "context": "Refactor ticket email.",
+          "solution": "Giữ input và thứ tự, tạo flagged/invalid cùng phép kiểm biên.",
+          "fields": [],
+          "exercise": {
+            "kind": "code",
+            "lab": {
+              "kind": "code",
+              "id": "quality.refactor.1",
+              "title": "Refactor bộ lọc ticket",
+              "description": "Viết valid_ticket(row), risk_score(row), summarize(rows, threshold) có type hints. Hợp lệ khi backlog là int >=0 và priority là int trong 0..2. Score backlog+2×priority. Trả flagged và invalid là list ID theo thứ tự input. Không đổi input. So với deepcopy để trả thêm unchanged. Dùng assert kiểm cả trường hợp score bằng ngưỡng. Trên bản local chạy formatter, linter và unit tests.",
+              "language": "python",
+              "packages": "standard",
+              "starter": "# Viết lời giải ở đây.\n",
+              "fixtures": [
+                {
+                  "id": "case.0",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"threshold\":8,\"rows\":[{\"id\":\"mail-1\",\"backlog\":8,\"priority\":0},{\"id\":\"mail-2\",\"backlog\":7,\"priority\":0},{\"id\":\"mail-3\",\"backlog\":12,\"priority\":3}]}"
+                    }
+                  ],
+                  "tables": []
+                },
+                {
+                  "id": "case.1",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"threshold\":2,\"rows\":[{\"id\":\"same\",\"backlog\":0,\"priority\":1},{\"id\":\"str\",\"backlog\":\"3\",\"priority\":1}]}"
+                    }
+                  ],
+                  "tables": []
+                }
+              ],
+              "contract": {
+                "output": "result",
+                "functions": [
+                  "valid_ticket",
+                  "risk_score",
+                  "summarize"
+                ],
+                "vectorized": false
+              }
+            },
+            "expected": [
+              {
+                "flagged": [
+                  "mail-1"
+                ],
+                "invalid": [
+                  "mail-3"
+                ],
+                "unchanged": true
+              },
+              {
+                "flagged": [
+                  "same"
+                ],
+                "invalid": [
+                  "str"
+                ],
+                "unchanged": true
+              }
+            ],
+            "solution": "import json\nfrom copy import deepcopy\nfrom pathlib import Path\n\ndef valid_ticket(row: dict[str, object]) -> bool:\n    b, p = row[\"backlog\"], row[\"priority\"]\n    return type(b) is int and b >= 0 and type(p) is int and 0 <= p <= 2\n\ndef risk_score(row: dict[str, int]) -> int:\n    return row[\"backlog\"] + 2 * row[\"priority\"]\n\ndef summarize(rows: list[dict[str, object]], threshold: int) -> dict[str, object]:\n    flagged = [row[\"id\"] for row in rows if valid_ticket(row) and risk_score(row) >= threshold]\n    invalid = [row[\"id\"] for row in rows if not valid_ticket(row)]\n    return {\"flagged\": flagged, \"invalid\": invalid}\n\nassert summarize([{\"id\": \"edge\", \"backlog\": 2, \"priority\": 2}], 6)[\"flagged\"] == [\"edge\"]\ncase = json.loads(Path(\"data.json\").read_text(encoding=\"utf8\"))\noriginal = deepcopy(case[\"rows\"])\nresult = summarize(case[\"rows\"], case[\"threshold\"])\nassert case[\"rows\"] == original\nresult[\"unchanged\"] = case[\"rows\"] == original\n",
+            "tolerance": 1e-8,
+            "feedback": "Đối chiếu đầu ra trên các bộ dữ liệu. Kiểm tên biến hoặc tệp, đơn vị và trường hợp biên."
+          }
+        }
+      ]
+    }
+  ],
+  "integrity": {
+    "sha256": "8cb4efa4f4117ab284835c732c9aeffd0bf3a98d3f7849011571cc65632979ec",
+    "sizeBytes": 13888
+  }
+}

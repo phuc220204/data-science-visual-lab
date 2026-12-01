@@ -1,0 +1,907 @@
+{
+  "lesson": {
+    "schemaVersion": 1,
+    "id": "topic.85",
+    "topicId": 85,
+    "scope": "topic",
+    "status": "review",
+    "revision": 1,
+    "title": "Embeddings",
+    "objectives": [
+      {
+        "id": "embeddings.concept",
+        "text": "Giải thích vai trò normalization."
+      },
+      {
+        "id": "embeddings.tool",
+        "text": "Chọn công cụ sinh và xếp vector."
+      },
+      {
+        "id": "embeddings.bug",
+        "text": "Kiểm intent, model và dimension."
+      },
+      {
+        "id": "embeddings.practice",
+        "text": "Tính cosine, tie-break và recall."
+      }
+    ],
+    "sourceRefs": [
+      {
+        "section": "objective",
+        "itemIndex": 0
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 0
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 1
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 2
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 3
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 4
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 5
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 6
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 0
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 1
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 0
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 0
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 1
+      },
+      {
+        "section": "doneCriteria",
+        "itemIndex": 0
+      }
+    ],
+    "sources": [
+      "embeddings.source1"
+    ],
+    "game": {
+      "type": "CODE_REFACTOR_LAB",
+      "language": "python",
+      "mode": "runtime",
+      "starterRef": "embedding.review.0",
+      "allowedCommandIds": [
+        "run",
+        "submit"
+      ]
+    },
+    "challenges": [
+      {
+        "id": "embeddings.concept",
+        "pillar": "essence",
+        "required": true,
+        "prompt": "Đọc cosine, dot và L2",
+        "variantSetId": "embeddings.concept.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "embeddings.concept.fixtures"
+        },
+        "hints": [
+          "Đọc tình huống.",
+          "Xác định điều cần kiểm.",
+          "Đối chiếu với ví dụ trong Khám phá."
+        ]
+      },
+      {
+        "id": "embeddings.tool",
+        "pillar": "tooling",
+        "required": true,
+        "prompt": "Ghép encode và cosine_similarity",
+        "variantSetId": "embeddings.tool.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "embeddings.tool.fixtures"
+        },
+        "hints": [
+          "Đọc tình huống.",
+          "Xác định điều cần kiểm.",
+          "Đối chiếu với ví dụ trong Khám phá."
+        ]
+      },
+      {
+        "id": "embeddings.bug",
+        "pillar": "pitfall",
+        "required": true,
+        "prompt": "Rà false positive và drift phiên bản",
+        "variantSetId": "embeddings.bug.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "embeddings.bug.fixtures"
+        },
+        "hints": [
+          "Đọc tình huống.",
+          "Xác định điều cần kiểm.",
+          "Đối chiếu với ví dụ trong Khám phá."
+        ]
+      },
+      {
+        "id": "embeddings.practice",
+        "pillar": "practice",
+        "required": true,
+        "prompt": "Search top-k và xem false positives",
+        "variantSetId": "embeddings.practice.variants",
+        "validator": {
+          "id": "runtime.code",
+          "version": 1,
+          "fixtureRef": "embeddings.practice.fixtures"
+        },
+        "hints": [
+          "Đọc tên cột và hợp đồng đầu ra.",
+          "Chạy thử với fixture đang mở.",
+          "Kiểm trường hợp biên trước khi nộp."
+        ]
+      }
+    ],
+    "coverage": [
+      {
+        "section": "objective",
+        "itemIndex": 0,
+        "competencyId": "embeddings.practice",
+        "challengeIds": [
+          "embeddings.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 0,
+        "competencyId": "embeddings.concept",
+        "challengeIds": [
+          "embeddings.concept"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 1,
+        "competencyId": "embeddings.concept",
+        "challengeIds": [
+          "embeddings.concept",
+          "embeddings.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 2,
+        "competencyId": "embeddings.concept",
+        "challengeIds": [
+          "embeddings.concept",
+          "embeddings.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 3,
+        "competencyId": "embeddings.concept",
+        "challengeIds": [
+          "embeddings.concept",
+          "embeddings.tool",
+          "embeddings.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 4,
+        "competencyId": "embeddings.tool",
+        "challengeIds": [
+          "embeddings.tool"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 5,
+        "competencyId": "embeddings.bug",
+        "challengeIds": [
+          "embeddings.bug"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 6,
+        "competencyId": "embeddings.bug",
+        "challengeIds": [
+          "embeddings.bug",
+          "embeddings.practice"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 0,
+        "competencyId": "embeddings.tool",
+        "challengeIds": [
+          "embeddings.tool",
+          "embeddings.practice"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 1,
+        "competencyId": "embeddings.tool",
+        "challengeIds": [
+          "embeddings.tool"
+        ]
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 0,
+        "competencyId": "embeddings.practice",
+        "challengeIds": [
+          "embeddings.practice"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 0,
+        "competencyId": "embeddings.bug",
+        "challengeIds": [
+          "embeddings.bug",
+          "embeddings.practice"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 1,
+        "competencyId": "embeddings.concept",
+        "challengeIds": [
+          "embeddings.concept",
+          "embeddings.bug"
+        ]
+      },
+      {
+        "section": "doneCriteria",
+        "itemIndex": 0,
+        "competencyId": "embeddings.practice",
+        "challengeIds": [
+          "embeddings.practice"
+        ]
+      }
+    ],
+    "passPolicy": {
+      "requiredPillars": [
+        "essence",
+        "tooling",
+        "pitfall",
+        "practice"
+      ]
+    }
+  },
+  "labs": [
+    {
+      "kind": "decision",
+      "id": "embedding.review.0",
+      "title": "Kiểm khoảng cách và phiên bản embedding",
+      "description": "So candidate có score cao nhưng sai ý định. Ghi rõ model, dimension và normalize.",
+      "stages": [
+        {
+          "id": "norm",
+          "label": "Dùng dot thay cosine",
+          "options": [
+            {
+              "id": "a",
+              "label": "Chuẩn hóa cả hai vector nếu cần ranking tương đương",
+              "note": "Dot phụ thuộc norm."
+            },
+            {
+              "id": "b",
+              "label": "Dùng dot trên vector bất kỳ rồi gọi cosine",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "id",
+          "label": "Model mới cho dimension khác",
+          "options": [
+            {
+              "id": "a",
+              "label": "Pad thêm số 0 cho đủ kích thước chung",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "b",
+              "label": "Tạo collection/version mới, không so vector chéo",
+              "note": "Không gian và dimension không còn cùng ý nghĩa."
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "kind": "table",
+        "columns": [
+          "ID",
+          "Vai trò"
+        ],
+        "rows": [
+          [
+            "b",
+            "Labeled relevant"
+          ],
+          [
+            "c",
+            "Candidate"
+          ],
+          [
+            "version",
+            "Kiểm cố định encoder"
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "decision",
+      "id": "embedding.review.1",
+      "title": "Kiểm khoảng cách và phiên bản embedding",
+      "description": "So candidate có score cao nhưng sai ý định. Ghi rõ model, dimension và normalize.",
+      "stages": [
+        {
+          "id": "norm",
+          "label": "Dùng dot thay cosine",
+          "options": [
+            {
+              "id": "a",
+              "label": "Chuẩn hóa cả hai vector nếu cần ranking tương đương",
+              "note": "Dot phụ thuộc norm."
+            },
+            {
+              "id": "b",
+              "label": "Dùng dot trên vector bất kỳ rồi gọi cosine",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "id",
+          "label": "Model mới cho dimension khác",
+          "options": [
+            {
+              "id": "a",
+              "label": "Pad thêm số 0 cho đủ kích thước chung",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "b",
+              "label": "Tạo collection/version mới, không so vector chéo",
+              "note": "Không gian và dimension không còn cùng ý nghĩa."
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "kind": "table",
+        "columns": [
+          "ID",
+          "Vai trò"
+        ],
+        "rows": [
+          [
+            "p",
+            "Labeled relevant"
+          ],
+          [
+            "r",
+            "Candidate"
+          ],
+          [
+            "version",
+            "Kiểm cố định encoder"
+          ]
+        ]
+      }
+    }
+  ],
+  "guide": {
+    "intro": "Embedding biến text thành vector. Dùng cosine cho top-K, giữ model/version và kiểm lỗi theo intent nghiệp vụ.",
+    "next": "Thử tình huống trong Khám phá, rồi áp dụng trên dữ liệu mới ở Thực hành.",
+    "methods": [
+      {
+        "label": "Dimension và độ tương đồng",
+        "description": "Embedding định nghĩa chiều và không gian đặc trưng theo model. Cosine dùng hướng, dot thêm độ lớn, L2 đo khoảng cách. Chuẩn hóa unit norm làm cosine và dot tương ứng."
+      },
+      {
+        "label": "Sentence/document và domain",
+        "description": "Sentence encoding phù hợp đoạn ngắn. Tài liệu dài có thể chia chunk. Domain adaptation có thể cải thiện intent chuyên ngành; test labeled queries trước khi đổi."
+      },
+      {
+        "label": "Lưu và đánh giá",
+        "description": "Ghi encoder revision, dimension, normalization và corpus. Embedding drift khi đổi encoder/input. Cosine cao có thể vẫn sai intent, nên review false positives."
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "embeddings.source1",
+      "publisher": "Sentence Transformers",
+      "title": "MiniLM model card",
+      "url": "https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2",
+      "purpose": "Đối chiếu mean pooling, normalization và giới hạn.",
+      "versionScope": "Tài liệu tham chiếu",
+      "retrievedOn": "2026-11-26",
+      "topicIds": [
+        85
+      ],
+      "licenseStatus": "reference_link_only_no_copied_assets",
+      "attribution": "Sentence Transformers",
+      "notes": "Đọc sâu tùy chọn."
+    }
+  ],
+  "variantSets": [
+    {
+      "id": "embeddings.concept.variants",
+      "fixtureRef": "embeddings.concept.fixtures",
+      "variants": [
+        {
+          "id": "embeddings.concept.a",
+          "context": "Hai vector có hướng bằng nhau nhưng norm khác.",
+          "solution": "Cosine nhìn hướng. Hai encoder không dùng chung index mặc định.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "cosine",
+              "label": "Cosine của hai vector cùng hướng khác norm",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "1 nếu cả hai khác zero"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Tăng theo norm của điểm lớn"
+                }
+              ],
+              "feedback": "Cosine chuẩn hóa độ dài."
+            },
+            {
+              "kind": "choice",
+              "id": "dimension",
+              "label": "So hai phiên bản embedding",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Ép vector khác dimension chung"
+                },
+                {
+                  "id": "correct",
+                  "label": "Đánh giá riêng với cùng labeled queries"
+                }
+              ],
+              "feedback": "Phiên bản có không gian khác."
+            }
+          ]
+        },
+        {
+          "id": "embeddings.concept.b",
+          "context": "Hai encoder xuất chiều khác.",
+          "solution": "Cosine nhìn hướng. Hai encoder không dùng chung index mặc định.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "cosine",
+              "label": "Cosine của hai vector cùng hướng khác norm",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Tăng theo norm của điểm lớn"
+                },
+                {
+                  "id": "correct",
+                  "label": "1 nếu cả hai khác zero"
+                }
+              ],
+              "feedback": "Cosine chuẩn hóa độ dài."
+            },
+            {
+              "kind": "choice",
+              "id": "dimension",
+              "label": "So hai phiên bản embedding",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Đánh giá riêng với cùng labeled queries"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Ép vector khác dimension chung"
+                }
+              ],
+              "feedback": "Phiên bản có không gian khác."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "embeddings.tool.variants",
+      "fixtureRef": "embeddings.tool.fixtures",
+      "variants": [
+        {
+          "id": "embeddings.tool.a",
+          "context": "Cần biến câu text thành vector.",
+          "solution": "Dùng encode hoặc mean pooling phù hợp model. cosine_similarity dùng đầu vào cùng không gian.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "encoder",
+              "label": "Sinh vector",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Model encode/tokenizer+pooling đã chuẩn hóa"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Count row SQL duy nhất"
+                }
+              ],
+              "feedback": "Vector giữ biểu diễn ngữ nghĩa."
+            },
+            {
+              "kind": "choice",
+              "id": "sort",
+              "label": "Xếp cosine với score lớn tốt",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Sort giảm dần L2 trong mọi trường hợp"
+                },
+                {
+                  "id": "correct",
+                  "label": "Sort giảm dần"
+                }
+              ],
+              "feedback": "L2 thường nhỏ hơn là gần."
+            }
+          ]
+        },
+        {
+          "id": "embeddings.tool.b",
+          "context": "Cần tìm top-K candidate.",
+          "solution": "Dùng encode hoặc mean pooling phù hợp model. cosine_similarity dùng đầu vào cùng không gian.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "encoder",
+              "label": "Sinh vector",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Count row SQL duy nhất"
+                },
+                {
+                  "id": "correct",
+                  "label": "Model encode/tokenizer+pooling đã chuẩn hóa"
+                }
+              ],
+              "feedback": "Vector giữ biểu diễn ngữ nghĩa."
+            },
+            {
+              "kind": "choice",
+              "id": "sort",
+              "label": "Xếp cosine với score lớn tốt",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Sort giảm dần"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Sort giảm dần L2 trong mọi trường hợp"
+                }
+              ],
+              "feedback": "L2 thường nhỏ hơn là gần."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "embeddings.bug.variants",
+      "fixtureRef": "embeddings.bug.fixtures",
+      "variants": [
+        {
+          "id": "embeddings.bug.a",
+          "context": "Cosine cao nhưng tài liệu nói nhầm branch.",
+          "solution": "Labeled queries và metadata giúp kiểm. Reindex và version.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "intent",
+              "label": "Cosine cao có đảm bảo intent đúng?",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Cần đối chiếu nhãn và metadata"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Có cho mọi câu"
+                }
+              ],
+              "feedback": "Semantics gần chưa bảo đảm đúng điều kiện."
+            },
+            {
+              "kind": "choice",
+              "id": "version",
+              "label": "Đổi embedding model",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Ghép vector cũ và mới mặc định"
+                },
+                {
+                  "id": "correct",
+                  "label": "Version collection và kiểm top-K lại"
+                }
+              ],
+              "feedback": "Không gian cần nhất quán."
+            }
+          ]
+        },
+        {
+          "id": "embeddings.bug.b",
+          "context": "Index model cũ trộn embedding mới.",
+          "solution": "Labeled queries và metadata giúp kiểm. Reindex và version.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "intent",
+              "label": "Cosine cao có đảm bảo intent đúng?",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Có cho mọi câu"
+                },
+                {
+                  "id": "correct",
+                  "label": "Cần đối chiếu nhãn và metadata"
+                }
+              ],
+              "feedback": "Semantics gần chưa bảo đảm đúng điều kiện."
+            },
+            {
+              "kind": "choice",
+              "id": "version",
+              "label": "Đổi embedding model",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Version collection và kiểm top-K lại"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Ghép vector cũ và mới mặc định"
+                }
+              ],
+              "feedback": "Không gian cần nhất quán."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "embeddings.practice.variants",
+      "fixtureRef": "embeddings.practice.fixtures",
+      "variants": [
+        {
+          "id": "embeddings.practice.a",
+          "context": "So vector hai chiều.",
+          "solution": "Xem cosine, loại zero vector và kiểm labeled intent.",
+          "fields": [],
+          "exercise": {
+            "kind": "code",
+            "lab": {
+              "kind": "code",
+              "id": "embedding.search.0",
+              "title": "Xếp cosine và tìm false positives",
+              "description": "Viết search(case). Query khác zero. vectors gồm id và vector đúng chiều. Bỏ vector zero. Tính cosine bằng dot/(||q||||v||), round 9 chữ số, lấy top k score giảm, hòa theo ID tăng. Trả top [id,score], false_positives không thuộc truth theo thứ tự top, recall theo truth. Gói local encode 1.000 đoạn và lưu neighbors.",
+              "language": "python",
+              "packages": "standard",
+              "starter": "# Viết lời giải ở đây.\n",
+              "fixtures": [
+                {
+                  "id": "case.0",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"vectors\":[[\"a\",[1,0]],[\"b\",[3,1]],[\"c\",[1,2]],[\"d\",[0,0]]],\"query\":[1,1],\"k\":3,\"truth\":[\"b\",\"c\"]}"
+                    }
+                  ],
+                  "tables": []
+                },
+                {
+                  "id": "case.1",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"vectors\":[[\"x\",[3,0]],[\"y\",[1,0]],[\"z\",[-1,0]]],\"query\":[1,0],\"k\":2,\"truth\":[\"x\"]}"
+                    }
+                  ],
+                  "tables": []
+                }
+              ],
+              "contract": {
+                "output": "result",
+                "functions": [
+                  "search"
+                ],
+                "vectorized": false
+              }
+            },
+            "expected": [
+              {
+                "top": [
+                  [
+                    "c",
+                    0.948683298
+                  ],
+                  [
+                    "b",
+                    0.894427191
+                  ],
+                  [
+                    "a",
+                    0.707106781
+                  ]
+                ],
+                "false_positives": [
+                  "a"
+                ],
+                "recall": 1
+              },
+              {
+                "top": [
+                  [
+                    "x",
+                    1
+                  ],
+                  [
+                    "y",
+                    1
+                  ]
+                ],
+                "false_positives": [
+                  "y"
+                ],
+                "recall": 1
+              }
+            ],
+            "solution": "import json\nfrom pathlib import Path\nfrom math import sqrt\n\ndef search(case):\n    q=case[\"query\"]\n    qnorm=sqrt(sum(x*x for x in q))\n    scored=[]\n    for key,item in case[\"vectors\"]:\n        norm=sqrt(sum(x*x for x in item))\n        if not norm:\n            continue\n        cosine=sum(x*y for x,y in zip(q,item))/(qnorm*norm)\n        scored.append([key,round(cosine,9)])\n    top=sorted(scored,key=lambda pair:(-pair[1],pair[0]))[:case[\"k\"]]\n    return {\"top\":top,\"false_positives\":[key for key,value in top if key not in case[\"truth\"]],\n            \"recall\":sum(key in case[\"truth\"] for key,value in top)/len(case[\"truth\"])}\nresult=search(json.loads(Path(\"data.json\").read_text(encoding=\"utf8\")))\n",
+            "tolerance": 0.000001,
+            "feedback": "Đối chiếu đầu ra trên các bộ dữ liệu. Kiểm tên biến hoặc tệp, đơn vị và trường hợp biên."
+          }
+        },
+        {
+          "id": "embeddings.practice.b",
+          "context": "So vector ba chiều.",
+          "solution": "Xem cosine, loại zero vector và kiểm labeled intent.",
+          "fields": [],
+          "exercise": {
+            "kind": "code",
+            "lab": {
+              "kind": "code",
+              "id": "embedding.search.1",
+              "title": "Xếp cosine và tìm false positives",
+              "description": "Viết search(case). Query khác zero. vectors gồm id và vector đúng chiều. Bỏ vector zero. Tính cosine bằng dot/(||q||||v||), round 9 chữ số, lấy top k score giảm, hòa theo ID tăng. Trả top [id,score], false_positives không thuộc truth theo thứ tự top, recall theo truth. Gói local encode 1.000 đoạn và lưu neighbors.",
+              "language": "python",
+              "packages": "standard",
+              "starter": "# Viết lời giải ở đây.\n",
+              "fixtures": [
+                {
+                  "id": "case.0",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"vectors\":[[\"p\",[1,2,3]],[\"q\",[1,1,3]],[\"r\",[-1,1,0]],[\"s\",[0,0,1]]],\"query\":[1,2,2],\"k\":2,\"truth\":[\"p\",\"s\"]}"
+                    }
+                  ],
+                  "tables": []
+                },
+                {
+                  "id": "case.1",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"vectors\":[[\"x\",[3,0]],[\"y\",[1,0]],[\"z\",[-1,0]]],\"query\":[1,0],\"k\":2,\"truth\":[\"x\"]}"
+                    }
+                  ],
+                  "tables": []
+                }
+              ],
+              "contract": {
+                "output": "result",
+                "functions": [
+                  "search"
+                ],
+                "vectorized": false
+              }
+            },
+            "expected": [
+              {
+                "top": [
+                  [
+                    "p",
+                    0.979957887
+                  ],
+                  [
+                    "q",
+                    0.904534034
+                  ]
+                ],
+                "false_positives": [
+                  "q"
+                ],
+                "recall": 0.5
+              },
+              {
+                "top": [
+                  [
+                    "x",
+                    1
+                  ],
+                  [
+                    "y",
+                    1
+                  ]
+                ],
+                "false_positives": [
+                  "y"
+                ],
+                "recall": 1
+              }
+            ],
+            "solution": "import json\nfrom pathlib import Path\nfrom math import sqrt\n\ndef search(case):\n    q=case[\"query\"]\n    qnorm=sqrt(sum(x*x for x in q))\n    scored=[]\n    for key,item in case[\"vectors\"]:\n        norm=sqrt(sum(x*x for x in item))\n        if not norm:\n            continue\n        cosine=sum(x*y for x,y in zip(q,item))/(qnorm*norm)\n        scored.append([key,round(cosine,9)])\n    top=sorted(scored,key=lambda pair:(-pair[1],pair[0]))[:case[\"k\"]]\n    return {\"top\":top,\"false_positives\":[key for key,value in top if key not in case[\"truth\"]],\n            \"recall\":sum(key in case[\"truth\"] for key,value in top)/len(case[\"truth\"])}\nresult=search(json.loads(Path(\"data.json\").read_text(encoding=\"utf8\")))\n",
+            "tolerance": 0.000001,
+            "feedback": "Đối chiếu đầu ra trên các bộ dữ liệu. Kiểm tên biến hoặc tệp, đơn vị và trường hợp biên."
+          }
+        }
+      ]
+    }
+  ],
+  "integrity": {
+    "sha256": "2e3ded626a8eca914ff5ceecbb51a88f3e23a1d4e04f0c3a645932856b29e60b",
+    "sizeBytes": 11546
+  }
+}

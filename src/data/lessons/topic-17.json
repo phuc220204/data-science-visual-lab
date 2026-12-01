@@ -1,0 +1,1109 @@
+{
+  "lesson": {
+    "schemaVersion": 1,
+    "id": "topic.17",
+    "topicId": 17,
+    "scope": "topic",
+    "status": "review",
+    "revision": 1,
+    "title": "Classification",
+    "objectives": [
+      {
+        "id": "cls.odds",
+        "text": "Phân biệt binary/multiclass và score/label."
+      },
+      {
+        "id": "cls.tools",
+        "text": "Chọn API cho khoảng cách, phân bố, SVM và ensemble."
+      },
+      {
+        "id": "cls.pitfall",
+        "text": "Nhận lỗi trong dữ liệu lệch và mã hóa nominal."
+      },
+      {
+        "id": "cls.fit",
+        "text": "So bốn họ bằng xác suất lớp dương và ngưỡng quy định."
+      }
+    ],
+    "sourceRefs": [
+      {
+        "section": "objective",
+        "itemIndex": 0
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 0
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 1
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 2
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 3
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 4
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 5
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 6
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 7
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 0
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 1
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 2
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 0
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 0
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 1
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 2
+      },
+      {
+        "section": "doneCriteria",
+        "itemIndex": 0
+      }
+    ],
+    "sources": [
+      "cls.source1"
+    ],
+    "game": {
+      "type": "PARAMETER_SIMULATOR",
+      "datasetRef": "cls.cut.0",
+      "simulationId": "threshold_cost",
+      "controls": [
+        {
+          "id": "display",
+          "label": "Tình huống",
+          "min": 0,
+          "max": 1,
+          "step": 1,
+          "initial": 0
+        }
+      ]
+    },
+    "challenges": [
+      {
+        "id": "cls.odds",
+        "pillar": "essence",
+        "required": true,
+        "prompt": "Đọc log-odds, xác suất và lớp",
+        "variantSetId": "cls.odds.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "cls.odds.fixtures"
+        },
+        "hints": [
+          "Sigmoid(0)=0,5.",
+          "Odds là tỷ số với 1−p.",
+          "Quy tắc dương dùng >=."
+        ]
+      },
+      {
+        "id": "cls.tools",
+        "pillar": "tooling",
+        "required": true,
+        "prompt": "Chọn classifier đủ phù hợp với dữ liệu",
+        "variantSetId": "cls.tools.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "cls.tools.fixtures"
+        },
+        "hints": [
+          "Chọn khoảng cách hợp dữ liệu.",
+          "Dữ liệu đếm không âm hợp MultinomialNB.",
+          "SVC probability thêm bước hiệu chỉnh."
+        ]
+      },
+      {
+        "id": "cls.pitfall",
+        "pillar": "pitfall",
+        "required": true,
+        "prompt": "Tránh bẫy accuracy, mã nhãn và ngưỡng mặc định",
+        "variantSetId": "cls.pitfall.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "cls.pitfall.fixtures"
+        },
+        "hints": [
+          "So với dự đoán toàn âm.",
+          "Mã số có thể tạo thứ tự giả.",
+          "Ngưỡng tùy quota và cost."
+        ]
+      },
+      {
+        "id": "cls.fit",
+        "pillar": "practice",
+        "required": true,
+        "prompt": "Huấn luyện bốn model và báo PR-AUC, ROC-AUC, F1",
+        "variantSetId": "cls.fit.variants",
+        "validator": {
+          "id": "runtime.code",
+          "version": 1,
+          "fixtureRef": "cls.fit.fixtures"
+        },
+        "hints": [
+          "Tách cột label cuối.",
+          "Tính đường cong từ score.",
+          "F1 dùng nhãn sau so ngưỡng."
+        ]
+      }
+    ],
+    "coverage": [
+      {
+        "section": "objective",
+        "itemIndex": 0,
+        "competencyId": "cls.fit",
+        "challengeIds": [
+          "cls.fit",
+          "cls.odds",
+          "cls.pitfall"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 0,
+        "competencyId": "cls.odds",
+        "challengeIds": [
+          "cls.odds"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 1,
+        "competencyId": "cls.odds",
+        "challengeIds": [
+          "cls.odds"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 2,
+        "competencyId": "cls.tools",
+        "challengeIds": [
+          "cls.tools"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 3,
+        "competencyId": "cls.tools",
+        "challengeIds": [
+          "cls.tools"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 4,
+        "competencyId": "cls.tools",
+        "challengeIds": [
+          "cls.tools"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 5,
+        "competencyId": "cls.tools",
+        "challengeIds": [
+          "cls.tools"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 6,
+        "competencyId": "cls.odds",
+        "challengeIds": [
+          "cls.odds",
+          "cls.fit"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 7,
+        "competencyId": "cls.pitfall",
+        "challengeIds": [
+          "cls.pitfall",
+          "cls.fit"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 0,
+        "competencyId": "cls.tools",
+        "challengeIds": [
+          "cls.tools",
+          "cls.fit"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 1,
+        "competencyId": "cls.tools",
+        "challengeIds": [
+          "cls.tools"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 2,
+        "competencyId": "cls.tools",
+        "challengeIds": [
+          "cls.tools",
+          "cls.fit"
+        ]
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 0,
+        "competencyId": "cls.fit",
+        "challengeIds": [
+          "cls.fit"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 0,
+        "competencyId": "cls.pitfall",
+        "challengeIds": [
+          "cls.pitfall"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 1,
+        "competencyId": "cls.pitfall",
+        "challengeIds": [
+          "cls.pitfall"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 2,
+        "competencyId": "cls.pitfall",
+        "challengeIds": [
+          "cls.pitfall",
+          "cls.fit"
+        ]
+      },
+      {
+        "section": "doneCriteria",
+        "itemIndex": 0,
+        "competencyId": "cls.fit",
+        "challengeIds": [
+          "cls.fit",
+          "cls.odds",
+          "cls.pitfall"
+        ]
+      }
+    ],
+    "passPolicy": {
+      "requiredPillars": [
+        "essence",
+        "tooling",
+        "pitfall",
+        "practice"
+      ]
+    }
+  },
+  "labs": [
+    {
+      "kind": "decision",
+      "id": "cls.cut.0",
+      "title": "Đổi ngưỡng trên điểm số minh họa",
+      "description": "Điểm giữ nguyên. Chỉ đổi ngưỡng và xem các lỗi FP/FN thay đổi.",
+      "stages": [
+        {
+          "id": "cut",
+          "label": "Ngưỡng score",
+          "options": [
+            {
+              "id": "higher",
+              "label": "0,6",
+              "note": "Ngưỡng cao giữ ít dương dự đoán hơn.",
+              "effect": {
+                "kind": "score-cut",
+                "value": 0.6
+              }
+            },
+            {
+              "id": "lower",
+              "label": "0,4",
+              "note": "Ngưỡng thấp thêm dương dự đoán.",
+              "effect": {
+                "kind": "score-cut",
+                "value": 0.4
+              }
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "kind": "classification-audit",
+        "costs": {
+          "fp": 1,
+          "fn": 4
+        },
+        "rows": [
+          {
+            "id": "a0",
+            "score": 0.9,
+            "actual": 1,
+            "segment": "Quay lại",
+            "period": "Đợt 1"
+          },
+          {
+            "id": "a1",
+            "score": 0.8,
+            "actual": 0,
+            "segment": "Mới",
+            "period": "Đợt 1"
+          },
+          {
+            "id": "a2",
+            "score": 0.55,
+            "actual": 1,
+            "segment": "Quay lại",
+            "period": "Đợt 1"
+          },
+          {
+            "id": "a3",
+            "score": 0.45,
+            "actual": 1,
+            "segment": "Mới",
+            "period": "Đợt 1"
+          },
+          {
+            "id": "a4",
+            "score": 0.23,
+            "actual": 0,
+            "segment": "Quay lại",
+            "period": "Đợt 1"
+          },
+          {
+            "id": "a5",
+            "score": 0.11,
+            "actual": 0,
+            "segment": "Mới",
+            "period": "Đợt 1"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "decision",
+      "id": "cls.cut.1",
+      "title": "Đổi ngưỡng trên điểm số minh họa",
+      "description": "Điểm giữ nguyên. Chỉ đổi ngưỡng và xem các lỗi FP/FN thay đổi.",
+      "stages": [
+        {
+          "id": "cut",
+          "label": "Ngưỡng score",
+          "options": [
+            {
+              "id": "higher",
+              "label": "0,6",
+              "note": "Ngưỡng cao giữ ít dương dự đoán hơn.",
+              "effect": {
+                "kind": "score-cut",
+                "value": 0.6
+              }
+            },
+            {
+              "id": "lower",
+              "label": "0,4",
+              "note": "Ngưỡng thấp thêm dương dự đoán.",
+              "effect": {
+                "kind": "score-cut",
+                "value": 0.4
+              }
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "kind": "classification-audit",
+        "costs": {
+          "fp": 2,
+          "fn": 5
+        },
+        "rows": [
+          {
+            "id": "b0",
+            "score": 0.95,
+            "actual": 0,
+            "segment": "Quay lại",
+            "period": "Đợt 1"
+          },
+          {
+            "id": "b1",
+            "score": 0.81,
+            "actual": 1,
+            "segment": "Mới",
+            "period": "Đợt 1"
+          },
+          {
+            "id": "b2",
+            "score": 0.67,
+            "actual": 1,
+            "segment": "Quay lại",
+            "period": "Đợt 1"
+          },
+          {
+            "id": "b3",
+            "score": 0.49,
+            "actual": 0,
+            "segment": "Mới",
+            "period": "Đợt 1"
+          },
+          {
+            "id": "b4",
+            "score": 0.31,
+            "actual": 1,
+            "segment": "Quay lại",
+            "period": "Đợt 1"
+          },
+          {
+            "id": "b5",
+            "score": 0.17,
+            "actual": 0,
+            "segment": "Mới",
+            "period": "Đợt 1"
+          }
+        ]
+      }
+    }
+  ],
+  "guide": {
+    "intro": "Phân biệt score, xác suất và lớp. Thử bốn họ mô hình trên đúng một split và đọc chi phí khi đổi ngưỡng.",
+    "next": "Đổi ngưỡng ở Khám phá rồi xem ranking và confusion matrix thay đổi thế nào.",
+    "methods": [
+      {
+        "label": "Từ log-odds tới xác suất",
+        "description": "Sigmoid đưa log-odds về [0,1]. Odds = p/(1−p). Ngưỡng biến score thành lớp."
+      },
+      {
+        "label": "Bốn nguyên lý phân lớp",
+        "description": "KNN dùng khoảng cách, Naive Bayes giả định độc lập có điều kiện, SVM tối ưu margin và có thể dùng kernel, cây chia theo luật. Forest và boosting gộp nhiều cây theo cách khác nhau."
+      },
+      {
+        "label": "Phân lớp lệch và thước đo",
+        "description": "Accuracy có thể cao vì lớp âm chiếm đa số. Đọc PR/ROC từ score và F1 từ điểm hoạt động. Giải thích FP/FN."
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "cls.source1",
+      "publisher": "scikit-learn",
+      "title": "Scikit-learn user guide",
+      "url": "https://scikit-learn.org/stable/user_guide.html",
+      "purpose": "Đối chiếu ngữ nghĩa estimator, split, pipeline và phép đo.",
+      "versionScope": "Tài liệu tham chiếu",
+      "retrievedOn": "2026-11-26",
+      "topicIds": [
+        17
+      ],
+      "licenseStatus": "reference_link_only_no_copied_assets",
+      "attribution": "scikit-learn",
+      "notes": "Đọc sâu tùy chọn."
+    }
+  ],
+  "variantSets": [
+    {
+      "id": "cls.odds.variants",
+      "fixtureRef": "cls.odds.fixtures",
+      "variants": [
+        {
+          "id": "cls.odds.a",
+          "context": "p=0,75 và ngưỡng 0,8.",
+          "solution": "Odds là tỷ số p/(1−p). So p với ngưỡng để cho nhãn.",
+          "fields": [
+            {
+              "kind": "number",
+              "id": "odds",
+              "label": "Odds",
+              "expected": 3,
+              "tolerance": 0.001,
+              "feedback": "Lấy p chia cho 1−p."
+            },
+            {
+              "kind": "number",
+              "id": "decision",
+              "label": "Lớp dự đoán",
+              "expected": 0,
+              "tolerance": 0,
+              "feedback": "So score với ngưỡng."
+            },
+            {
+              "kind": "choice",
+              "id": "multi",
+              "label": "Bốn nhãn loại trừ",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Multiclass"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Binary luôn phù hợp"
+                }
+              ],
+              "feedback": "Mỗi mẫu có một trong bốn nhãn."
+            }
+          ]
+        },
+        {
+          "id": "cls.odds.b",
+          "context": "p=0,2 và ngưỡng 0,15.",
+          "solution": "Odds là tỷ số p/(1−p). So p với ngưỡng để cho nhãn.",
+          "fields": [
+            {
+              "kind": "number",
+              "id": "odds",
+              "label": "Odds",
+              "expected": 0.25,
+              "tolerance": 0.001,
+              "feedback": "Lấy p chia cho 1−p."
+            },
+            {
+              "kind": "number",
+              "id": "decision",
+              "label": "Lớp dự đoán",
+              "expected": 1,
+              "tolerance": 0,
+              "feedback": "So score với ngưỡng."
+            },
+            {
+              "kind": "choice",
+              "id": "multi",
+              "label": "Bốn nhãn loại trừ",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Binary luôn phù hợp"
+                },
+                {
+                  "id": "correct",
+                  "label": "Multiclass"
+                }
+              ],
+              "feedback": "Mỗi mẫu có một trong bốn nhãn."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cls.tools.variants",
+      "fixtureRef": "cls.tools.fixtures",
+      "variants": [
+        {
+          "id": "cls.tools.a",
+          "context": "Dữ liệu gồm embedding số, từ đếm và nhóm khách.",
+          "solution": "KNN cần thang đo có ý nghĩa, NB có giả định phân bố, SVC có chi phí dự đoán xác suất.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "neighbor",
+              "label": "Dự đoán từ láng giềng gần",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "KNeighborsClassifier()"
+                },
+                {
+                  "id": "wrong",
+                  "label": "GaussianNB()"
+                }
+              ],
+              "feedback": "KNN dùng khoảng cách."
+            },
+            {
+              "kind": "choice",
+              "id": "counts",
+              "label": "Vector tần suất từ không âm",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "LinearRegression()"
+                },
+                {
+                  "id": "correct",
+                  "label": "MultinomialNB()"
+                }
+              ],
+              "feedback": "NB đa thức hợp các đếm."
+            },
+            {
+              "kind": "choice",
+              "id": "svm",
+              "label": "Cần probability từ SVC",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "SVC(probability=True), cân nhắc hiệu chỉnh"
+                },
+                {
+                  "id": "wrong",
+                  "label": "predict() tự trả probability"
+                }
+              ],
+              "feedback": "predict trả nhãn."
+            },
+            {
+              "kind": "choice",
+              "id": "trees",
+              "label": "Ensemble nhiều cây",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "DecisionTreeClassifier()"
+                },
+                {
+                  "id": "correct",
+                  "label": "RandomForestClassifier()"
+                }
+              ],
+              "feedback": "Cây đơn có một cấu trúc."
+            }
+          ]
+        },
+        {
+          "id": "cls.tools.b",
+          "context": "Dữ liệu có thuộc tính số và đếm token.",
+          "solution": "KNN cần thang đo có ý nghĩa, NB có giả định phân bố, SVC có chi phí dự đoán xác suất.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "neighbor",
+              "label": "Dự đoán từ láng giềng gần",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "GaussianNB()"
+                },
+                {
+                  "id": "correct",
+                  "label": "KNeighborsClassifier()"
+                }
+              ],
+              "feedback": "KNN dùng khoảng cách."
+            },
+            {
+              "kind": "choice",
+              "id": "counts",
+              "label": "Vector tần suất từ không âm",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "MultinomialNB()"
+                },
+                {
+                  "id": "wrong",
+                  "label": "LinearRegression()"
+                }
+              ],
+              "feedback": "NB đa thức hợp các đếm."
+            },
+            {
+              "kind": "choice",
+              "id": "svm",
+              "label": "Cần probability từ SVC",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "predict() tự trả probability"
+                },
+                {
+                  "id": "correct",
+                  "label": "SVC(probability=True), cân nhắc hiệu chỉnh"
+                }
+              ],
+              "feedback": "predict trả nhãn."
+            },
+            {
+              "kind": "choice",
+              "id": "trees",
+              "label": "Ensemble nhiều cây",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "RandomForestClassifier()"
+                },
+                {
+                  "id": "wrong",
+                  "label": "DecisionTreeClassifier()"
+                }
+              ],
+              "feedback": "Cây đơn có một cấu trúc."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cls.pitfall.variants",
+      "fixtureRef": "cls.pitfall.fixtures",
+      "variants": [
+        {
+          "id": "cls.pitfall.a",
+          "context": "95% nhãn âm. Model dự đoán toàn âm.",
+          "solution": "Dùng PR và cost phù hợp. Nominal cần encoding phù hợp. Chọn ngưỡng trên validation.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "accuracy",
+              "label": "Phát hiện lớp hiếm",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Đọc precision/recall và AP"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Chỉ báo accuracy"
+                }
+              ],
+              "feedback": "Toàn âm vẫn có accuracy cao."
+            },
+            {
+              "kind": "choice",
+              "id": "nominal",
+              "label": "Danh mục không có thứ tự",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Dùng số thứ tự rồi coi chênh số có ý nghĩa"
+                },
+                {
+                  "id": "correct",
+                  "label": "One-hot hoặc encoding có ngữ nghĩa phù hợp"
+                }
+              ],
+              "feedback": "Khoảng cách giả đổi quyết định."
+            },
+            {
+              "kind": "choice",
+              "id": "cut",
+              "label": "Chọn threshold",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Thử ngưỡng trên validation theo FP/FN"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Luôn 0,5"
+                }
+              ],
+              "feedback": "Cost và tần suất lớp làm ngưỡng hợp lệ đổi."
+            }
+          ]
+        },
+        {
+          "id": "cls.pitfall.b",
+          "context": "99% nhãn âm. Ngưỡng đang cố định 0,5.",
+          "solution": "Dùng PR và cost phù hợp. Nominal cần encoding phù hợp. Chọn ngưỡng trên validation.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "accuracy",
+              "label": "Phát hiện lớp hiếm",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Chỉ báo accuracy"
+                },
+                {
+                  "id": "correct",
+                  "label": "Đọc precision/recall và AP"
+                }
+              ],
+              "feedback": "Toàn âm vẫn có accuracy cao."
+            },
+            {
+              "kind": "choice",
+              "id": "nominal",
+              "label": "Danh mục không có thứ tự",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "One-hot hoặc encoding có ngữ nghĩa phù hợp"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Dùng số thứ tự rồi coi chênh số có ý nghĩa"
+                }
+              ],
+              "feedback": "Khoảng cách giả đổi quyết định."
+            },
+            {
+              "kind": "choice",
+              "id": "cut",
+              "label": "Chọn threshold",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Luôn 0,5"
+                },
+                {
+                  "id": "correct",
+                  "label": "Thử ngưỡng trên validation theo FP/FN"
+                }
+              ],
+              "feedback": "Cost và tần suất lớp làm ngưỡng hợp lệ đổi."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cls.fit.variants",
+      "fixtureRef": "cls.fit.fixtures",
+      "variants": [
+        {
+          "id": "cls.fit.a",
+          "context": "So các model trong tình huống khách hàng A.",
+          "solution": "Đo ranking trên scores. F1 dùng quyết định nhị phân tại ngưỡng đã nêu.",
+          "fields": [],
+          "exercise": {
+            "kind": "code",
+            "lab": {
+              "kind": "code",
+              "id": "cls.fit.0",
+              "title": "So bốn mô hình phân lớp thật",
+              "description": "data.json có train/held. Mỗi dòng [ba đặc trưng, label 0/1]. Fit LogisticRegression(max_iter=500), KNeighborsClassifier(n_neighbors=3), GaussianNB(), RandomForestClassifier(n_estimators=12, max_depth=4, random_state=7). Dùng predict_proba lớp 1, tính diện tích hình thang PR, ROC-AUC và F1 theo >= threshold. result là dict logistic, knn, naive, forest → ba giá trị làm tròn 4 chữ số.",
+              "language": "python",
+              "packages": "sklearn",
+              "starter": "import json\nfrom sklearn.metrics import precision_recall_curve, roc_auc_score, f1_score, auc\n",
+              "fixtures": [
+                {
+                  "id": "case.0",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"train\":[[0,0,0,0],[13,7,3,0],[3,14,6,0],[16,4,1,0],[6,11,4,0],[19,1,7,0],[9,8,2,0],[22,15,5,1],[12,5,0,0],[2,12,3,0],[15,2,6,0],[5,9,1,0],[18,16,4,1],[8,6,7,0],[21,13,2,1],[11,3,5,0],[1,10,0,0],[14,0,3,0],[4,7,6,0],[17,14,1,1],[7,4,4,0],[20,11,7,1],[10,1,2,0],[0,8,5,0],[13,15,0,1],[3,5,3,0],[16,12,6,1],[6,2,1,0]],\"held\":[[19,9,4,1],[9,16,7,1],[22,6,2,1],[12,13,5,1],[2,3,0,0],[15,10,3,1],[5,0,6,0],[18,7,1,1],[8,14,4,1],[21,4,7,0],[11,11,2,1],[1,1,5,0],[14,8,0,1],[4,15,3,1]],\"threshold\":0.5}"
+                    }
+                  ],
+                  "tables": []
+                },
+                {
+                  "id": "case.1",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"train\":[[1,1,1,0],[14,8,4,1],[4,15,7,1],[17,5,2,0],[7,12,5,1],[20,2,0,0],[10,9,3,0],[0,16,6,1],[13,6,1,0],[3,13,4,0],[16,3,7,0],[6,10,2,0],[19,0,5,0],[9,7,0,0],[22,14,3,1],[12,4,6,0],[2,11,1,0],[15,1,4,0],[5,8,7,0],[18,15,2,1],[8,5,5,0],[21,12,0,1],[11,2,3,0],[1,9,6,0],[14,16,1,1],[4,6,4,0],[17,13,7,1],[7,3,2,0]],\"held\":[[20,10,5,1],[10,0,0,0],[0,7,3,0],[13,14,6,1],[3,4,1,0],[16,11,4,1],[6,1,7,0],[19,8,2,1],[9,15,5,1],[22,5,0,1],[12,12,3,1],[2,2,6,0],[15,9,1,1],[5,16,4,1]],\"threshold\":0.6}"
+                    }
+                  ],
+                  "tables": []
+                }
+              ],
+              "contract": {
+                "output": "result",
+                "functions": [],
+                "vectorized": false
+              }
+            },
+            "expected": [
+              {
+                "logistic": [
+                  0.9547,
+                  0.9,
+                  0.6667
+                ],
+                "knn": [
+                  0.9,
+                  0.725,
+                  0.5714
+                ],
+                "naive": [
+                  1,
+                  1,
+                  0.1818
+                ],
+                "forest": [
+                  0.7712,
+                  0.65,
+                  0.1667
+                ]
+              },
+              {
+                "logistic": [
+                  1,
+                  1,
+                  0.9412
+                ],
+                "knn": [
+                  1,
+                  1,
+                  0.875
+                ],
+                "naive": [
+                  0.9883,
+                  0.9778,
+                  0.8
+                ],
+                "forest": [
+                  1,
+                  1,
+                  0.5
+                ]
+              }
+            ],
+            "solution": "import json\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.neighbors import KNeighborsClassifier\nfrom sklearn.naive_bayes import GaussianNB\nfrom sklearn.ensemble import RandomForestClassifier\nfrom sklearn.metrics import auc, precision_recall_curve, roc_auc_score, f1_score\nbundle = json.load(open(\"data.json\", encoding=\"utf8\"))\ndef split(rows):\n    return [r[:3] for r in rows], [r[3] for r in rows]\nx_train, y_train = split(bundle[\"train\"])\nx_held, y_held = split(bundle[\"held\"])\nmodels = {\"logistic\": LogisticRegression(max_iter=500), \"knn\": KNeighborsClassifier(n_neighbors=3),\n          \"naive\": GaussianNB(), \"forest\": RandomForestClassifier(n_estimators=12, max_depth=4, random_state=7)}\nresult = {}\nfor name, model in models.items():\n    model.fit(x_train, y_train)\n    probabilities = model.predict_proba(x_held)[:, 1]\n    precision, recall, _ = precision_recall_curve(y_held, probabilities)\n    result[name] = [round(float(auc(recall, precision)), 4),\n                    round(float(roc_auc_score(y_held, probabilities)), 4),\n                    round(float(f1_score(y_held, probabilities >= bundle[\"threshold\"], zero_division=0)), 4)]\n",
+            "tolerance": 0.00011,
+            "feedback": "Đối chiếu đầu ra trên các bộ dữ liệu. Kiểm tên biến hoặc tệp, đơn vị và trường hợp biên."
+          }
+        },
+        {
+          "id": "cls.fit.b",
+          "context": "So các model trong tình huống khách hàng B.",
+          "solution": "Đo ranking trên scores. F1 dùng quyết định nhị phân tại ngưỡng đã nêu.",
+          "fields": [],
+          "exercise": {
+            "kind": "code",
+            "lab": {
+              "kind": "code",
+              "id": "cls.fit.1",
+              "title": "So bốn mô hình phân lớp thật",
+              "description": "data.json có train/held. Mỗi dòng [ba đặc trưng, label 0/1]. Fit LogisticRegression(max_iter=500), KNeighborsClassifier(n_neighbors=3), GaussianNB(), RandomForestClassifier(n_estimators=12, max_depth=4, random_state=7). Dùng predict_proba lớp 1, tính diện tích hình thang PR, ROC-AUC và F1 theo >= threshold. result là dict logistic, knn, naive, forest → ba giá trị làm tròn 4 chữ số.",
+              "language": "python",
+              "packages": "sklearn",
+              "starter": "import json\nfrom sklearn.metrics import precision_recall_curve, roc_auc_score, f1_score, auc\n",
+              "fixtures": [
+                {
+                  "id": "case.0",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"train\":[[2,2,2,0],[15,9,5,1],[5,16,0,1],[18,6,3,1],[8,13,6,1],[21,3,1,1],[11,10,4,1],[1,0,7,0],[14,7,2,1],[4,14,5,1],[17,4,0,0],[7,11,3,1],[20,1,6,0],[10,8,1,0],[0,15,4,1],[13,5,7,0],[3,12,2,0],[16,2,5,0],[6,9,0,0],[19,16,3,1],[9,6,6,0],[22,13,1,1],[12,3,4,0],[2,10,7,0],[15,0,2,0],[5,7,5,0],[18,14,0,1],[8,4,3,0]],\"held\":[[21,11,6,1],[11,1,1,0],[1,8,4,0],[14,15,7,1],[4,5,2,0],[17,12,5,1],[7,2,0,0],[20,9,3,1],[10,16,6,1],[0,6,1,0],[13,13,4,1],[3,3,7,0],[16,10,2,1],[6,0,5,0]],\"threshold\":0.45}"
+                    }
+                  ],
+                  "tables": []
+                },
+                {
+                  "id": "case.1",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"train\":[[3,3,3,0],[16,10,6,1],[6,0,1,0],[19,7,4,1],[9,14,7,1],[22,4,2,1],[12,11,5,1],[2,1,0,0],[15,8,3,1],[5,15,6,1],[18,5,1,1],[8,12,4,1],[21,2,7,0],[11,9,2,1],[1,16,5,1],[14,6,0,1],[4,13,3,1],[17,3,6,0],[7,10,1,1],[20,0,4,0],[10,7,7,0],[0,14,2,1],[13,4,5,0],[3,11,0,0],[16,1,3,0],[6,8,6,0],[19,15,1,1],[9,5,4,0]],\"held\":[[22,12,7,1],[12,2,2,0],[2,9,5,0],[15,16,0,1],[5,6,3,0],[18,13,6,1],[8,3,1,0],[21,10,4,1],[11,0,7,0],[1,7,2,0],[14,14,5,1],[4,4,0,0],[17,11,3,1],[7,1,6,0]],\"threshold\":0.5}"
+                    }
+                  ],
+                  "tables": []
+                }
+              ],
+              "contract": {
+                "output": "result",
+                "functions": [],
+                "vectorized": false
+              }
+            },
+            "expected": [
+              {
+                "logistic": [
+                  1,
+                  1,
+                  1
+                ],
+                "knn": [
+                  1,
+                  1,
+                  1
+                ],
+                "naive": [
+                  1,
+                  1,
+                  1
+                ],
+                "forest": [
+                  0.9809,
+                  0.9796,
+                  0.9333
+                ]
+              },
+              {
+                "logistic": [
+                  1,
+                  1,
+                  1
+                ],
+                "knn": [
+                  1,
+                  1,
+                  1
+                ],
+                "naive": [
+                  1,
+                  1,
+                  0.8571
+                ],
+                "forest": [
+                  0.9554,
+                  0.9583,
+                  0.8571
+                ]
+              }
+            ],
+            "solution": "import json\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.neighbors import KNeighborsClassifier\nfrom sklearn.naive_bayes import GaussianNB\nfrom sklearn.ensemble import RandomForestClassifier\nfrom sklearn.metrics import auc, precision_recall_curve, roc_auc_score, f1_score\nbundle = json.load(open(\"data.json\", encoding=\"utf8\"))\ndef split(rows):\n    return [r[:3] for r in rows], [r[3] for r in rows]\nx_train, y_train = split(bundle[\"train\"])\nx_held, y_held = split(bundle[\"held\"])\nmodels = {\"logistic\": LogisticRegression(max_iter=500), \"knn\": KNeighborsClassifier(n_neighbors=3),\n          \"naive\": GaussianNB(), \"forest\": RandomForestClassifier(n_estimators=12, max_depth=4, random_state=7)}\nresult = {}\nfor name, model in models.items():\n    model.fit(x_train, y_train)\n    probabilities = model.predict_proba(x_held)[:, 1]\n    precision, recall, _ = precision_recall_curve(y_held, probabilities)\n    result[name] = [round(float(auc(recall, precision)), 4),\n                    round(float(roc_auc_score(y_held, probabilities)), 4),\n                    round(float(f1_score(y_held, probabilities >= bundle[\"threshold\"], zero_division=0)), 4)]\n",
+            "tolerance": 0.00011,
+            "feedback": "Đối chiếu đầu ra trên các bộ dữ liệu. Kiểm tên biến hoặc tệp, đơn vị và trường hợp biên."
+          }
+        }
+      ]
+    }
+  ],
+  "integrity": {
+    "sha256": "b720b3d88b6924d335fdd614f73a369acaf1849626df8e14a22540770e7e5e13",
+    "sizeBytes": 15604
+  }
+}

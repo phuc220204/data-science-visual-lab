@@ -1,0 +1,1327 @@
+{
+  "lesson": {
+    "schemaVersion": 1,
+    "id": "topic.10",
+    "topicId": 10,
+    "scope": "topic",
+    "status": "review",
+    "revision": 1,
+    "title": "Correlation",
+    "objectives": [
+      {
+        "id": "corr.shape",
+        "text": "Phân biệt tuyến tính, đơn điệu và quan hệ đối xứng có r gần 0."
+      },
+      {
+        "id": "corr.tools",
+        "text": "Dùng scipy.stats, DataFrame.corr và heatmap theo nhu cầu."
+      },
+      {
+        "id": "corr.pitfall",
+        "text": "Nhận diện confounding, reverse causality, quan hệ giả và ngưỡng r tùy bối cảnh."
+      },
+      {
+        "id": "corr.make",
+        "text": "Tạo bốn dạng, đọc Pearson/Spearman và lưu báo cáo đối chiếu."
+      }
+    ],
+    "sourceRefs": [
+      {
+        "section": "objective",
+        "itemIndex": 0
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 0
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 1
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 2
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 3
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 4
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 5
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 0
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 1
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 2
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 0
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 0
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 1
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 2
+      },
+      {
+        "section": "doneCriteria",
+        "itemIndex": 0
+      }
+    ],
+    "sources": [
+      "corr.source1",
+      "corr.source2"
+    ],
+    "game": {
+      "type": "DECISION_SCENARIO",
+      "scenarioRef": "corr.demo.0",
+      "objectiveMetricIds": [
+        "evidence"
+      ],
+      "allowMultipleSolutions": true
+    },
+    "challenges": [
+      {
+        "id": "corr.shape",
+        "pillar": "essence",
+        "required": true,
+        "prompt": "Đọc hệ số cùng hình dạng",
+        "variantSetId": "corr.shape.variants",
+        "validator": {
+          "id": "engine.artifact",
+          "version": 1,
+          "fixtureRef": "corr.shape.fixtures"
+        },
+        "hints": [
+          "Pearson nhạy với độ lớn.",
+          "Spearman dùng thứ hạng.",
+          "Đọc hình chữ U trước khi kết luận."
+        ]
+      },
+      {
+        "id": "corr.tools",
+        "pillar": "tooling",
+        "required": true,
+        "prompt": "Chọn hệ số và biểu diễn ma trận",
+        "variantSetId": "corr.tools.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "corr.tools.fixtures"
+        },
+        "hints": [
+          "Pearson cho quan hệ tuyến tính dạng số.",
+          "Spearman/Kendall dùng thứ hạng.",
+          "Heatmap cần thang màu chung."
+        ]
+      },
+      {
+        "id": "corr.pitfall",
+        "pillar": "pitfall",
+        "required": true,
+        "prompt": "Sửa diễn giải nhân quả",
+        "variantSetId": "corr.pitfall.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "corr.pitfall.fixtures"
+        },
+        "hints": [
+          "Một biến thứ ba có thể ảnh hưởng cả hai.",
+          "Xem thời điểm và thiết kế nghiên cứu.",
+          "Đọc đồ thị trước khi chọn cutoff."
+        ]
+      },
+      {
+        "id": "corr.make",
+        "pillar": "practice",
+        "required": true,
+        "prompt": "Tạo và so bốn dạng quan hệ",
+        "variantSetId": "corr.make.variants",
+        "validator": {
+          "id": "engine.artifact",
+          "version": 1,
+          "fixtureRef": "corr.make.fixtures"
+        },
+        "hints": [
+          "Tạo bốn hình theo tên.",
+          "Parabolic đối xứng có Pearson gần 0.",
+          "Đơn điệu có Spearman cao hơn Pearson nếu quan hệ cong."
+        ]
+      }
+    ],
+    "coverage": [
+      {
+        "section": "objective",
+        "itemIndex": 0,
+        "competencyId": "corr.shape",
+        "challengeIds": [
+          "corr.shape",
+          "corr.tools",
+          "corr.pitfall",
+          "corr.make"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 0,
+        "competencyId": "corr.shape",
+        "challengeIds": [
+          "corr.shape",
+          "corr.make"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 1,
+        "competencyId": "corr.tools",
+        "challengeIds": [
+          "corr.tools",
+          "corr.make"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 2,
+        "competencyId": "corr.tools",
+        "challengeIds": [
+          "corr.tools"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 3,
+        "competencyId": "corr.pitfall",
+        "challengeIds": [
+          "corr.pitfall"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 4,
+        "competencyId": "corr.shape",
+        "challengeIds": [
+          "corr.shape",
+          "corr.make"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 5,
+        "competencyId": "corr.tools",
+        "challengeIds": [
+          "corr.tools"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 0,
+        "competencyId": "corr.tools",
+        "challengeIds": [
+          "corr.tools"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 1,
+        "competencyId": "corr.tools",
+        "challengeIds": [
+          "corr.tools"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 2,
+        "competencyId": "corr.tools",
+        "challengeIds": [
+          "corr.tools"
+        ]
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 0,
+        "competencyId": "corr.make",
+        "challengeIds": [
+          "corr.make"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 0,
+        "competencyId": "corr.pitfall",
+        "challengeIds": [
+          "corr.pitfall"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 1,
+        "competencyId": "corr.pitfall",
+        "challengeIds": [
+          "corr.pitfall"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 2,
+        "competencyId": "corr.shape",
+        "challengeIds": [
+          "corr.shape",
+          "corr.pitfall"
+        ]
+      },
+      {
+        "section": "doneCriteria",
+        "itemIndex": 0,
+        "competencyId": "corr.shape",
+        "challengeIds": [
+          "corr.shape",
+          "corr.tools",
+          "corr.pitfall",
+          "corr.make"
+        ]
+      }
+    ],
+    "passPolicy": {
+      "requiredPillars": [
+        "essence",
+        "tooling",
+        "pitfall",
+        "practice"
+      ]
+    }
+  },
+  "labs": [
+    {
+      "kind": "decision",
+      "id": "corr.demo.0",
+      "title": "Thay hình dạng và thêm ngoại lệ",
+      "description": "Đổi một lựa chọn để kiểm Pearson/Spearman/Kendall.",
+      "stages": [
+        {
+          "id": "form",
+          "label": "Hình dạng của hai biến",
+          "options": [
+            {
+              "id": "linear",
+              "label": "Tuyến tính",
+              "note": "Pearson và Spearman cùng gần 1 khi không nhiễu.",
+              "effect": {
+                "kind": "shape",
+                "value": "linear"
+              }
+            },
+            {
+              "id": "monotonic",
+              "label": "Đơn điệu phi tuyến",
+              "note": "Thứ tự được giữ. Spearman bằng 1 dù Pearson nhỏ hơn 1.",
+              "effect": {
+                "kind": "shape",
+                "value": "monotonic"
+              }
+            },
+            {
+              "id": "parabola",
+              "label": "Parabolic đối xứng",
+              "note": "Một hệ số gần 0 có thể đi cùng quan hệ rõ trên đồ thị.",
+              "effect": {
+                "kind": "shape",
+                "value": "parabola"
+              }
+            },
+            {
+              "id": "independent",
+              "label": "Không có xu thế tuyến tính",
+              "note": "Dữ liệu ví dụ không có xu thế tuyến tính và chỉ minh họa mối liên hệ yếu.",
+              "effect": {
+                "kind": "shape",
+                "value": "independent"
+              }
+            }
+          ]
+        },
+        {
+          "id": "outlier",
+          "label": "Điểm ngoại lệ",
+          "options": [
+            {
+              "id": "base",
+              "label": "Giữ mẫu gốc",
+              "note": "Dùng làm đối chứng.",
+              "effect": {
+                "kind": "outlier",
+                "value": false
+              }
+            },
+            {
+              "id": "keep",
+              "label": "Thêm điểm xa",
+              "note": "Xem độ nhạy theo độ lớn và thứ tự.",
+              "effect": {
+                "kind": "outlier",
+                "value": true
+              }
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "kind": "association",
+        "shape": "parabola",
+        "outlier": false,
+        "scale": 1
+      }
+    }
+  ],
+  "guide": {
+    "intro": "Tạo bốn scatterplot, thêm điểm ngoại lệ rồi đối chiếu Pearson, Spearman và Kendall. Đọc hệ số cùng hình dạng.",
+    "next": "Tạo parabolic rồi thêm điểm xa và so hệ số.",
+    "methods": [
+      {
+        "label": "Nhìn đồ thị trước",
+        "description": "Pearson đo độ tuyến tính. Spearman đo độ đơn điệu theo hạng. Kendall so cặp thuận/nghịch và xử lý hòa hạng."
+      },
+      {
+        "label": "Xem cả ma trận khi có nhiều biến",
+        "description": "Ma trận tóm tắt từng cặp. Multicollinearity là vấn đề chung của bộ biến và có thể cần VIF hoặc kiểm tuyến tính giữa nhiều cột."
+      },
+      {
+        "label": "Tách giả thuyết khỏi nhân quả",
+        "description": "Nêu confounding, chiều tác động ngược và tương quan ngẫu nhiên trước khi diễn giải."
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "corr.source1",
+      "publisher": "SciPy",
+      "title": "Statistical functions",
+      "url": "https://docs.scipy.org/doc/scipy/reference/stats.html",
+      "purpose": "Phân phối, phép kiểm định và hệ số tương quan.",
+      "versionScope": "Tài liệu tham chiếu",
+      "retrievedOn": "2026-11-26",
+      "topicIds": [
+        10
+      ],
+      "licenseStatus": "reference_link_only_no_copied_assets",
+      "attribution": "SciPy",
+      "notes": "Đọc sâu tùy chọn."
+    },
+    {
+      "id": "corr.source2",
+      "publisher": "pandas",
+      "title": "DataFrame.corr",
+      "url": "https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.corr.html",
+      "purpose": "Phương pháp Pearson, Kendall và Spearman.",
+      "versionScope": "Tài liệu tham chiếu",
+      "retrievedOn": "2026-11-26",
+      "topicIds": [
+        10
+      ],
+      "licenseStatus": "reference_link_only_no_copied_assets",
+      "attribution": "pandas",
+      "notes": "Đọc sâu tùy chọn."
+    }
+  ],
+  "variantSets": [
+    {
+      "id": "corr.shape.variants",
+      "fixtureRef": "corr.shape.fixtures",
+      "variants": [
+        {
+          "id": "corr.shape.a",
+          "context": "Tạo ví dụ có quan hệ phi tuyến nhìn thấy dù Pearson gần 0.",
+          "solution": "Chọn parabolic đối xứng và đọc hình. r gần 0 không loại trừ quan hệ phi tuyến.",
+          "fields": [],
+          "exercise": {
+            "kind": "decision",
+            "lab": {
+              "kind": "decision",
+              "id": "corr.shape.0",
+              "title": "Đổi hình quan hệ",
+              "description": "Dùng tùy chọn để thay dữ liệu và đọc lại các hệ số.",
+              "stages": [
+                {
+                  "id": "type",
+                  "label": "Chọn hình đối xứng có r gần 0",
+                  "options": [
+                    {
+                      "id": "linear",
+                      "label": "Tuyến tính",
+                      "note": "Pearson và Spearman cùng gần 1 khi không nhiễu.",
+                      "effect": {
+                        "kind": "shape",
+                        "value": "linear"
+                      }
+                    },
+                    {
+                      "id": "monotonic",
+                      "label": "Đơn điệu phi tuyến",
+                      "note": "Thứ tự được giữ. Spearman bằng 1 dù Pearson nhỏ hơn 1.",
+                      "effect": {
+                        "kind": "shape",
+                        "value": "monotonic"
+                      }
+                    },
+                    {
+                      "id": "parabola",
+                      "label": "Parabolic đối xứng",
+                      "note": "Một hệ số gần 0 có thể đi cùng quan hệ rõ trên đồ thị.",
+                      "effect": {
+                        "kind": "shape",
+                        "value": "parabola"
+                      }
+                    },
+                    {
+                      "id": "independent",
+                      "label": "Không có xu thế tuyến tính",
+                      "note": "Dữ liệu ví dụ không có xu thế tuyến tính và chỉ minh họa mối liên hệ yếu.",
+                      "effect": {
+                        "kind": "shape",
+                        "value": "independent"
+                      }
+                    }
+                  ]
+                }
+              ],
+              "analysis": {
+                "kind": "association",
+                "shape": "parabola",
+                "outlier": false,
+                "scale": 1
+              }
+            },
+            "accepted": {
+              "type": [
+                "parabola"
+              ]
+            },
+            "solution": {
+              "kind": "decision",
+              "choices": {
+                "type": "parabola"
+              }
+            },
+            "feedback": "So sánh từng lựa chọn với câu hỏi, bảng số liệu và điều kiện của tình huống."
+          }
+        },
+        {
+          "id": "corr.shape.b",
+          "context": "Tạo ví dụ có quan hệ phi tuyến nhìn thấy dù Pearson gần 0.",
+          "solution": "Chọn parabolic đối xứng và đọc hình. r gần 0 không loại trừ quan hệ phi tuyến.",
+          "fields": [],
+          "exercise": {
+            "kind": "decision",
+            "lab": {
+              "kind": "decision",
+              "id": "corr.shape.1",
+              "title": "Đổi hình quan hệ",
+              "description": "Dùng tùy chọn để thay dữ liệu và đọc lại các hệ số.",
+              "stages": [
+                {
+                  "id": "type",
+                  "label": "Chọn hình đối xứng có r gần 0",
+                  "options": [
+                    {
+                      "id": "linear",
+                      "label": "Tuyến tính",
+                      "note": "Pearson và Spearman cùng gần 1 khi không nhiễu.",
+                      "effect": {
+                        "kind": "shape",
+                        "value": "linear"
+                      }
+                    },
+                    {
+                      "id": "monotonic",
+                      "label": "Đơn điệu phi tuyến",
+                      "note": "Thứ tự được giữ. Spearman bằng 1 dù Pearson nhỏ hơn 1.",
+                      "effect": {
+                        "kind": "shape",
+                        "value": "monotonic"
+                      }
+                    },
+                    {
+                      "id": "parabola",
+                      "label": "Parabolic đối xứng",
+                      "note": "Một hệ số gần 0 có thể đi cùng quan hệ rõ trên đồ thị.",
+                      "effect": {
+                        "kind": "shape",
+                        "value": "parabola"
+                      }
+                    },
+                    {
+                      "id": "independent",
+                      "label": "Không có xu thế tuyến tính",
+                      "note": "Dữ liệu ví dụ không có xu thế tuyến tính và chỉ minh họa mối liên hệ yếu.",
+                      "effect": {
+                        "kind": "shape",
+                        "value": "independent"
+                      }
+                    }
+                  ]
+                }
+              ],
+              "analysis": {
+                "kind": "association",
+                "shape": "parabola",
+                "outlier": false,
+                "scale": 2
+              }
+            },
+            "accepted": {
+              "type": [
+                "parabola"
+              ]
+            },
+            "solution": {
+              "kind": "decision",
+              "choices": {
+                "type": "parabola"
+              }
+            },
+            "feedback": "So sánh từng lựa chọn với câu hỏi, bảng số liệu và điều kiện của tình huống."
+          }
+        }
+      ]
+    },
+    {
+      "id": "corr.tools.variants",
+      "fixtureRef": "corr.tools.fixtures",
+      "variants": [
+        {
+          "id": "corr.tools.a",
+          "context": "Đọc bảng nhiều biến và chọn công cụ theo yêu cầu.",
+          "solution": "Đo cặp số với pearsonr. Khi cần hạng dùng spearmanr/kendalltau. Dùng ma trận với thang màu nhất quán.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "rank",
+              "label": "Quan hệ đơn điệu có ngoại lệ",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "spearmanr() hoặc kendalltau()"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Dùng duy nhất pearsonr()"
+                }
+              ],
+              "feedback": "Hạng giảm độ nhạy theo biên độ."
+            },
+            {
+              "kind": "choice",
+              "id": "matrix",
+              "label": "Ma trận tương quan theo thứ hạng",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "sns.heatmap(df) trực tiếp trên bảng gốc"
+                },
+                {
+                  "id": "correct",
+                  "label": "df.corr(method=\"spearman\") rồi sns.heatmap()"
+                }
+              ],
+              "feedback": "Heatmap cần nhận ma trận đã tính."
+            },
+            {
+              "kind": "choice",
+              "id": "vif",
+              "label": "Nghi ngờ multicollinearity",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Kiểm thêm phối hợp nhiều biến hoặc VIF"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Một cặp có r nhỏ chứng minh không đa cộng tuyến"
+                }
+              ],
+              "feedback": "Đa cộng tuyến có thể xuất hiện giữa tổ hợp nhiều cột."
+            }
+          ]
+        },
+        {
+          "id": "corr.tools.b",
+          "context": "Đọc bảng nhiều biến và chọn công cụ theo yêu cầu.",
+          "solution": "Đo cặp số với pearsonr. Khi cần hạng dùng spearmanr/kendalltau. Dùng ma trận với thang màu nhất quán.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "rank",
+              "label": "Quan hệ đơn điệu có ngoại lệ",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Dùng duy nhất pearsonr()"
+                },
+                {
+                  "id": "correct",
+                  "label": "spearmanr() hoặc kendalltau()"
+                }
+              ],
+              "feedback": "Hạng giảm độ nhạy theo biên độ."
+            },
+            {
+              "kind": "choice",
+              "id": "matrix",
+              "label": "Ma trận tương quan theo thứ hạng",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "df.corr(method=\"spearman\") rồi sns.heatmap()"
+                },
+                {
+                  "id": "wrong",
+                  "label": "sns.heatmap(df) trực tiếp trên bảng gốc"
+                }
+              ],
+              "feedback": "Heatmap cần nhận ma trận đã tính."
+            },
+            {
+              "kind": "choice",
+              "id": "vif",
+              "label": "Nghi ngờ multicollinearity",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Một cặp có r nhỏ chứng minh không đa cộng tuyến"
+                },
+                {
+                  "id": "correct",
+                  "label": "Kiểm thêm phối hợp nhiều biến hoặc VIF"
+                }
+              ],
+              "feedback": "Đa cộng tuyến có thể xuất hiện giữa tổ hợp nhiều cột."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "corr.pitfall.variants",
+      "fixtureRef": "corr.pitfall.fixtures",
+      "variants": [
+        {
+          "id": "corr.pitfall.a",
+          "context": "Kem và số người xuống nước cùng tăng khi trời nóng.",
+          "solution": "Nêu liên hệ và các giả thuyết cạnh tranh. Kiểm thời gian, biến nhiễu và thiết kế trước khi suy nhân quả.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "claim",
+              "label": "Cách báo cáo hệ số cao",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Báo association và nêu biến nhiễu khả dĩ"
+                },
+                {
+                  "id": "wrong",
+                  "label": "X gây ra Y vì r cao"
+                }
+              ],
+              "feedback": "Tương quan quan sát thiếu thiết kế nhân quả."
+            },
+            {
+              "kind": "choice",
+              "id": "rule",
+              "label": "Ngưỡng tuyệt đối r > 0,7",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Dùng 0,7 như luật mọi ngành"
+                },
+                {
+                  "id": "correct",
+                  "label": "Báo ngữ cảnh, hình dạng và độ bất định"
+                }
+              ],
+              "feedback": "Thang mạnh/yếu phụ thuộc câu hỏi."
+            },
+            {
+              "kind": "choice",
+              "id": "direction",
+              "label": "Khả năng đảo chiều tác động",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Xem thứ tự thời gian và giả thuyết Y → X"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Dùng dấu dương để khẳng định X xảy ra trước"
+                }
+              ],
+              "feedback": "Hệ số đối xứng."
+            }
+          ]
+        },
+        {
+          "id": "corr.pitfall.b",
+          "context": "Chi tiêu quảng cáo và doanh số cao cùng mùa.",
+          "solution": "Nêu liên hệ và các giả thuyết cạnh tranh. Kiểm thời gian, biến nhiễu và thiết kế trước khi suy nhân quả.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "claim",
+              "label": "Cách báo cáo hệ số cao",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "X gây ra Y vì r cao"
+                },
+                {
+                  "id": "correct",
+                  "label": "Báo association và nêu biến nhiễu khả dĩ"
+                }
+              ],
+              "feedback": "Tương quan quan sát thiếu thiết kế nhân quả."
+            },
+            {
+              "kind": "choice",
+              "id": "rule",
+              "label": "Ngưỡng tuyệt đối r > 0,7",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Báo ngữ cảnh, hình dạng và độ bất định"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Dùng 0,7 như luật mọi ngành"
+                }
+              ],
+              "feedback": "Thang mạnh/yếu phụ thuộc câu hỏi."
+            },
+            {
+              "kind": "choice",
+              "id": "direction",
+              "label": "Khả năng đảo chiều tác động",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Dùng dấu dương để khẳng định X xảy ra trước"
+                },
+                {
+                  "id": "correct",
+                  "label": "Xem thứ tự thời gian và giả thuyết Y → X"
+                }
+              ],
+              "feedback": "Hệ số đối xứng."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "corr.make.variants",
+      "fixtureRef": "corr.make.fixtures",
+      "variants": [
+        {
+          "id": "corr.make.a",
+          "context": "Lắp đủ bốn dạng quan hệ và ghi nhận kết quả cho mẫu gốc.",
+          "solution": "Tuyến tính gần 1; đơn điệu phi tuyến có Spearman 1; parabolic có Pearson 0 dù thấy quan hệ; kiểm plot của dạng không xu thế.",
+          "fields": [
+            {
+              "kind": "number",
+              "id": "parabola",
+              "label": "Pearson của parabolic đối xứng",
+              "expected": 0,
+              "tolerance": 0.0001,
+              "feedback": "Độ lệch hai phía triệt tiêu trong covariance."
+            },
+            {
+              "kind": "number",
+              "id": "spearman",
+              "label": "Spearman của đơn điệu phi tuyến",
+              "expected": 1,
+              "tolerance": 0.0001,
+              "feedback": "Thứ tự các cặp không đổi."
+            }
+          ],
+          "exercise": {
+            "kind": "decision",
+            "lab": {
+              "kind": "decision",
+              "id": "corr.make.0",
+              "title": "Dựng bốn scatterplot",
+              "description": "Chọn dữ liệu cho mỗi kiểu, giữ mẫu gốc để so.",
+              "stages": [
+                {
+                  "id": "view.0",
+                  "label": "Dữ liệu cho tuyến tính",
+                  "options": [
+                    {
+                      "id": "monotonic",
+                      "label": "Đơn điệu phi tuyến",
+                      "note": "Thứ tự được giữ. Spearman bằng 1 dù Pearson nhỏ hơn 1.",
+                      "effect": {
+                        "kind": "shape",
+                        "value": "monotonic"
+                      }
+                    },
+                    {
+                      "id": "parabola",
+                      "label": "Parabolic đối xứng",
+                      "note": "Một hệ số gần 0 có thể đi cùng quan hệ rõ trên đồ thị.",
+                      "effect": {
+                        "kind": "shape",
+                        "value": "parabola"
+                      }
+                    },
+                    {
+                      "id": "independent",
+                      "label": "Không có xu thế tuyến tính",
+                      "note": "Dữ liệu ví dụ không có xu thế tuyến tính và chỉ minh họa mối liên hệ yếu.",
+                      "effect": {
+                        "kind": "shape",
+                        "value": "independent"
+                      }
+                    },
+                    {
+                      "id": "linear",
+                      "label": "Tuyến tính",
+                      "note": "Pearson và Spearman cùng gần 1 khi không nhiễu.",
+                      "effect": {
+                        "kind": "shape",
+                        "value": "linear"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "view.1",
+                  "label": "Dữ liệu cho đơn điệu phi tuyến",
+                  "options": [
+                    {
+                      "id": "monotonic",
+                      "label": "Đơn điệu phi tuyến",
+                      "note": "Thứ tự được giữ. Spearman bằng 1 dù Pearson nhỏ hơn 1.",
+                      "effect": {
+                        "kind": "shape",
+                        "value": "monotonic"
+                      }
+                    },
+                    {
+                      "id": "linear",
+                      "label": "Tuyến tính",
+                      "note": "Pearson và Spearman cùng gần 1 khi không nhiễu.",
+                      "effect": {
+                        "kind": "shape",
+                        "value": "linear"
+                      }
+                    },
+                    {
+                      "id": "independent",
+                      "label": "Không có xu thế tuyến tính",
+                      "note": "Dữ liệu ví dụ không có xu thế tuyến tính và chỉ minh họa mối liên hệ yếu.",
+                      "effect": {
+                        "kind": "shape",
+                        "value": "independent"
+                      }
+                    },
+                    {
+                      "id": "parabola",
+                      "label": "Parabolic đối xứng",
+                      "note": "Một hệ số gần 0 có thể đi cùng quan hệ rõ trên đồ thị.",
+                      "effect": {
+                        "kind": "shape",
+                        "value": "parabola"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "view.2",
+                  "label": "Dữ liệu cho parabolic đối xứng",
+                  "options": [
+                    {
+                      "id": "independent",
+                      "label": "Không có xu thế tuyến tính",
+                      "note": "Dữ liệu ví dụ không có xu thế tuyến tính và chỉ minh họa mối liên hệ yếu.",
+                      "effect": {
+                        "kind": "shape",
+                        "value": "independent"
+                      }
+                    },
+                    {
+                      "id": "linear",
+                      "label": "Tuyến tính",
+                      "note": "Pearson và Spearman cùng gần 1 khi không nhiễu.",
+                      "effect": {
+                        "kind": "shape",
+                        "value": "linear"
+                      }
+                    },
+                    {
+                      "id": "monotonic",
+                      "label": "Đơn điệu phi tuyến",
+                      "note": "Thứ tự được giữ. Spearman bằng 1 dù Pearson nhỏ hơn 1.",
+                      "effect": {
+                        "kind": "shape",
+                        "value": "monotonic"
+                      }
+                    },
+                    {
+                      "id": "parabola",
+                      "label": "Parabolic đối xứng",
+                      "note": "Một hệ số gần 0 có thể đi cùng quan hệ rõ trên đồ thị.",
+                      "effect": {
+                        "kind": "shape",
+                        "value": "parabola"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "view.3",
+                  "label": "Dữ liệu cho không có xu thế tuyến tính",
+                  "options": [
+                    {
+                      "id": "independent",
+                      "label": "Không có xu thế tuyến tính",
+                      "note": "Dữ liệu ví dụ không có xu thế tuyến tính và chỉ minh họa mối liên hệ yếu.",
+                      "effect": {
+                        "kind": "shape",
+                        "value": "independent"
+                      }
+                    },
+                    {
+                      "id": "parabola",
+                      "label": "Parabolic đối xứng",
+                      "note": "Một hệ số gần 0 có thể đi cùng quan hệ rõ trên đồ thị.",
+                      "effect": {
+                        "kind": "shape",
+                        "value": "parabola"
+                      }
+                    },
+                    {
+                      "id": "monotonic",
+                      "label": "Đơn điệu phi tuyến",
+                      "note": "Thứ tự được giữ. Spearman bằng 1 dù Pearson nhỏ hơn 1.",
+                      "effect": {
+                        "kind": "shape",
+                        "value": "monotonic"
+                      }
+                    },
+                    {
+                      "id": "linear",
+                      "label": "Tuyến tính",
+                      "note": "Pearson và Spearman cùng gần 1 khi không nhiễu.",
+                      "effect": {
+                        "kind": "shape",
+                        "value": "linear"
+                      }
+                    }
+                  ]
+                }
+              ],
+              "analysis": {
+                "kind": "association",
+                "shape": "parabola",
+                "outlier": false,
+                "scale": 1
+              },
+              "exportTitle": "Báo cáo hình dạng và tương quan"
+            },
+            "accepted": {
+              "view.0": [
+                "linear"
+              ],
+              "view.1": [
+                "monotonic"
+              ],
+              "view.2": [
+                "parabola"
+              ],
+              "view.3": [
+                "independent"
+              ]
+            },
+            "solution": {
+              "kind": "decision",
+              "choices": {
+                "view.0": "linear",
+                "view.1": "monotonic",
+                "view.2": "parabola",
+                "view.3": "independent"
+              }
+            },
+            "feedback": "So sánh từng lựa chọn với câu hỏi, bảng số liệu và điều kiện của tình huống."
+          }
+        },
+        {
+          "id": "corr.make.b",
+          "context": "Lắp đủ bốn dạng quan hệ và ghi nhận kết quả cho mẫu gốc.",
+          "solution": "Tuyến tính gần 1; đơn điệu phi tuyến có Spearman 1; parabolic có Pearson 0 dù thấy quan hệ; kiểm plot của dạng không xu thế.",
+          "fields": [
+            {
+              "kind": "number",
+              "id": "parabola",
+              "label": "Pearson của parabolic đối xứng",
+              "expected": 0,
+              "tolerance": 0.0001,
+              "feedback": "Độ lệch hai phía triệt tiêu trong covariance."
+            },
+            {
+              "kind": "number",
+              "id": "spearman",
+              "label": "Spearman của đơn điệu phi tuyến",
+              "expected": 1,
+              "tolerance": 0.0001,
+              "feedback": "Thứ tự các cặp không đổi."
+            }
+          ],
+          "exercise": {
+            "kind": "decision",
+            "lab": {
+              "kind": "decision",
+              "id": "corr.make.1",
+              "title": "Dựng bốn scatterplot",
+              "description": "Chọn dữ liệu cho mỗi kiểu, giữ mẫu gốc để so.",
+              "stages": [
+                {
+                  "id": "view.0",
+                  "label": "Dữ liệu cho tuyến tính",
+                  "options": [
+                    {
+                      "id": "monotonic",
+                      "label": "Đơn điệu phi tuyến",
+                      "note": "Thứ tự được giữ. Spearman bằng 1 dù Pearson nhỏ hơn 1.",
+                      "effect": {
+                        "kind": "shape",
+                        "value": "monotonic"
+                      }
+                    },
+                    {
+                      "id": "parabola",
+                      "label": "Parabolic đối xứng",
+                      "note": "Một hệ số gần 0 có thể đi cùng quan hệ rõ trên đồ thị.",
+                      "effect": {
+                        "kind": "shape",
+                        "value": "parabola"
+                      }
+                    },
+                    {
+                      "id": "independent",
+                      "label": "Không có xu thế tuyến tính",
+                      "note": "Dữ liệu ví dụ không có xu thế tuyến tính và chỉ minh họa mối liên hệ yếu.",
+                      "effect": {
+                        "kind": "shape",
+                        "value": "independent"
+                      }
+                    },
+                    {
+                      "id": "linear",
+                      "label": "Tuyến tính",
+                      "note": "Pearson và Spearman cùng gần 1 khi không nhiễu.",
+                      "effect": {
+                        "kind": "shape",
+                        "value": "linear"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "view.1",
+                  "label": "Dữ liệu cho đơn điệu phi tuyến",
+                  "options": [
+                    {
+                      "id": "monotonic",
+                      "label": "Đơn điệu phi tuyến",
+                      "note": "Thứ tự được giữ. Spearman bằng 1 dù Pearson nhỏ hơn 1.",
+                      "effect": {
+                        "kind": "shape",
+                        "value": "monotonic"
+                      }
+                    },
+                    {
+                      "id": "linear",
+                      "label": "Tuyến tính",
+                      "note": "Pearson và Spearman cùng gần 1 khi không nhiễu.",
+                      "effect": {
+                        "kind": "shape",
+                        "value": "linear"
+                      }
+                    },
+                    {
+                      "id": "independent",
+                      "label": "Không có xu thế tuyến tính",
+                      "note": "Dữ liệu ví dụ không có xu thế tuyến tính và chỉ minh họa mối liên hệ yếu.",
+                      "effect": {
+                        "kind": "shape",
+                        "value": "independent"
+                      }
+                    },
+                    {
+                      "id": "parabola",
+                      "label": "Parabolic đối xứng",
+                      "note": "Một hệ số gần 0 có thể đi cùng quan hệ rõ trên đồ thị.",
+                      "effect": {
+                        "kind": "shape",
+                        "value": "parabola"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "view.2",
+                  "label": "Dữ liệu cho parabolic đối xứng",
+                  "options": [
+                    {
+                      "id": "independent",
+                      "label": "Không có xu thế tuyến tính",
+                      "note": "Dữ liệu ví dụ không có xu thế tuyến tính và chỉ minh họa mối liên hệ yếu.",
+                      "effect": {
+                        "kind": "shape",
+                        "value": "independent"
+                      }
+                    },
+                    {
+                      "id": "linear",
+                      "label": "Tuyến tính",
+                      "note": "Pearson và Spearman cùng gần 1 khi không nhiễu.",
+                      "effect": {
+                        "kind": "shape",
+                        "value": "linear"
+                      }
+                    },
+                    {
+                      "id": "monotonic",
+                      "label": "Đơn điệu phi tuyến",
+                      "note": "Thứ tự được giữ. Spearman bằng 1 dù Pearson nhỏ hơn 1.",
+                      "effect": {
+                        "kind": "shape",
+                        "value": "monotonic"
+                      }
+                    },
+                    {
+                      "id": "parabola",
+                      "label": "Parabolic đối xứng",
+                      "note": "Một hệ số gần 0 có thể đi cùng quan hệ rõ trên đồ thị.",
+                      "effect": {
+                        "kind": "shape",
+                        "value": "parabola"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "view.3",
+                  "label": "Dữ liệu cho không có xu thế tuyến tính",
+                  "options": [
+                    {
+                      "id": "independent",
+                      "label": "Không có xu thế tuyến tính",
+                      "note": "Dữ liệu ví dụ không có xu thế tuyến tính và chỉ minh họa mối liên hệ yếu.",
+                      "effect": {
+                        "kind": "shape",
+                        "value": "independent"
+                      }
+                    },
+                    {
+                      "id": "parabola",
+                      "label": "Parabolic đối xứng",
+                      "note": "Một hệ số gần 0 có thể đi cùng quan hệ rõ trên đồ thị.",
+                      "effect": {
+                        "kind": "shape",
+                        "value": "parabola"
+                      }
+                    },
+                    {
+                      "id": "monotonic",
+                      "label": "Đơn điệu phi tuyến",
+                      "note": "Thứ tự được giữ. Spearman bằng 1 dù Pearson nhỏ hơn 1.",
+                      "effect": {
+                        "kind": "shape",
+                        "value": "monotonic"
+                      }
+                    },
+                    {
+                      "id": "linear",
+                      "label": "Tuyến tính",
+                      "note": "Pearson và Spearman cùng gần 1 khi không nhiễu.",
+                      "effect": {
+                        "kind": "shape",
+                        "value": "linear"
+                      }
+                    }
+                  ]
+                }
+              ],
+              "analysis": {
+                "kind": "association",
+                "shape": "parabola",
+                "outlier": false,
+                "scale": 2
+              },
+              "exportTitle": "Báo cáo hình dạng và tương quan"
+            },
+            "accepted": {
+              "view.0": [
+                "linear"
+              ],
+              "view.1": [
+                "monotonic"
+              ],
+              "view.2": [
+                "parabola"
+              ],
+              "view.3": [
+                "independent"
+              ]
+            },
+            "solution": {
+              "kind": "decision",
+              "choices": {
+                "view.0": "linear",
+                "view.1": "monotonic",
+                "view.2": "parabola",
+                "view.3": "independent"
+              }
+            },
+            "feedback": "So sánh từng lựa chọn với câu hỏi, bảng số liệu và điều kiện của tình huống."
+          }
+        }
+      ]
+    }
+  ],
+  "integrity": {
+    "sha256": "ff356332281323fc5630f5f5da79911398240ca16a3e895d93ba280c7bc0227b",
+    "sizeBytes": 18748
+  }
+}

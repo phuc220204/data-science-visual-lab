@@ -1,0 +1,1019 @@
+{
+  "lesson": {
+    "schemaVersion": 1,
+    "id": "topic.45",
+    "topicId": 45,
+    "scope": "topic",
+    "status": "review",
+    "revision": 1,
+    "title": "Optimization",
+    "objectives": [
+      {
+        "id": "optimization.concept",
+        "text": "Phân biệt hội tụ và phân kỳ."
+      },
+      {
+        "id": "optimization.tool",
+        "text": "Chọn thứ tự và scheduler."
+      },
+      {
+        "id": "optimization.bug",
+        "text": "Khoanh failure do bước hoặc generalization."
+      },
+      {
+        "id": "optimization.practice",
+        "text": "Đo đường loss ngay từ bước 0."
+      }
+    ],
+    "sourceRefs": [
+      {
+        "section": "objective",
+        "itemIndex": 0
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 0
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 1
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 2
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 3
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 4
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 5
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 6
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 0
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 1
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 2
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 0
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 0
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 1
+      },
+      {
+        "section": "doneCriteria",
+        "itemIndex": 0
+      }
+    ],
+    "sources": [
+      "optimization.source1"
+    ],
+    "game": {
+      "type": "CODE_REFACTOR_LAB",
+      "language": "python",
+      "mode": "runtime",
+      "starterRef": "optimize.read.0",
+      "allowedCommandIds": [
+        "run",
+        "submit"
+      ]
+    },
+    "challenges": [
+      {
+        "id": "optimization.concept",
+        "pillar": "essence",
+        "required": true,
+        "prompt": "Đọc bề mặt và đường loss",
+        "variantSetId": "optimization.concept.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "optimization.concept.fixtures"
+        },
+        "hints": [
+          "Đọc tình huống.",
+          "Xác định điều cần kiểm.",
+          "Đối chiếu với ví dụ trong Khám phá."
+        ]
+      },
+      {
+        "id": "optimization.tool",
+        "pillar": "tooling",
+        "required": true,
+        "prompt": "Ghép các bước optimizer",
+        "variantSetId": "optimization.tool.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "optimization.tool.fixtures"
+        },
+        "hints": [
+          "Đọc tình huống.",
+          "Xác định điều cần kiểm.",
+          "Đối chiếu với ví dụ trong Khám phá."
+        ]
+      },
+      {
+        "id": "optimization.bug",
+        "pillar": "pitfall",
+        "required": true,
+        "prompt": "Giữ phép so công bằng",
+        "variantSetId": "optimization.bug.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "optimization.bug.fixtures"
+        },
+        "hints": [
+          "Đọc tình huống.",
+          "Xác định điều cần kiểm.",
+          "Đối chiếu với ví dụ trong Khám phá."
+        ]
+      },
+      {
+        "id": "optimization.practice",
+        "pillar": "practice",
+        "required": true,
+        "prompt": "Chạy cùng objective với ba LR",
+        "variantSetId": "optimization.practice.variants",
+        "validator": {
+          "id": "runtime.code",
+          "version": 1,
+          "fixtureRef": "optimization.practice.fixtures"
+        },
+        "hints": [
+          "Đọc tên cột và hợp đồng đầu ra.",
+          "Chạy thử với fixture đang mở.",
+          "Kiểm trường hợp biên trước khi nộp."
+        ]
+      }
+    ],
+    "coverage": [
+      {
+        "section": "objective",
+        "itemIndex": 0,
+        "competencyId": "optimization.practice",
+        "challengeIds": [
+          "optimization.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 0,
+        "competencyId": "optimization.concept",
+        "challengeIds": [
+          "optimization.concept",
+          "optimization.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 1,
+        "competencyId": "optimization.concept",
+        "challengeIds": [
+          "optimization.concept"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 2,
+        "competencyId": "optimization.concept",
+        "challengeIds": [
+          "optimization.concept"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 3,
+        "competencyId": "optimization.tool",
+        "challengeIds": [
+          "optimization.tool"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 4,
+        "competencyId": "optimization.tool",
+        "challengeIds": [
+          "optimization.tool"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 5,
+        "competencyId": "optimization.tool",
+        "challengeIds": [
+          "optimization.tool",
+          "optimization.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 6,
+        "competencyId": "optimization.bug",
+        "challengeIds": [
+          "optimization.bug"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 0,
+        "competencyId": "optimization.tool",
+        "challengeIds": [
+          "optimization.tool"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 1,
+        "competencyId": "optimization.tool",
+        "challengeIds": [
+          "optimization.tool"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 2,
+        "competencyId": "optimization.tool",
+        "challengeIds": [
+          "optimization.tool"
+        ]
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 0,
+        "competencyId": "optimization.practice",
+        "challengeIds": [
+          "optimization.practice"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 0,
+        "competencyId": "optimization.concept",
+        "challengeIds": [
+          "optimization.concept",
+          "optimization.bug",
+          "optimization.practice"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 1,
+        "competencyId": "optimization.bug",
+        "challengeIds": [
+          "optimization.bug"
+        ]
+      },
+      {
+        "section": "doneCriteria",
+        "itemIndex": 0,
+        "competencyId": "optimization.practice",
+        "challengeIds": [
+          "optimization.practice"
+        ]
+      }
+    ],
+    "passPolicy": {
+      "requiredPillars": [
+        "essence",
+        "tooling",
+        "pitfall",
+        "practice"
+      ]
+    }
+  },
+  "labs": [
+    {
+      "kind": "decision",
+      "id": "optimize.read.0",
+      "title": "Đọc loss khi thay learning rate",
+      "description": "Giữ objective và điểm khởi tạo giống nhau.",
+      "stages": [
+        {
+          "id": "diverge",
+          "label": "Loss tăng sau nhiều update",
+          "options": [
+            {
+              "id": "a",
+              "label": "Giảm lr và kiểm gradient",
+              "note": "Bước quá lớn có thể lặp qua hai phía và tăng sai số."
+            },
+            {
+              "id": "b",
+              "label": "Tăng lr để đi qua cực tiểu",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "slow",
+          "label": "Loss giảm rất chậm",
+          "options": [
+            {
+              "id": "a",
+              "label": "Chốt mô hình overfit ngay",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "b",
+              "label": "Kiểm scale feature và bước lr hợp lý",
+              "note": "Hội tụ chậm khác tổng quát kém."
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "kind": "table",
+        "columns": [
+          "Rate",
+          "Loss đầu",
+          "Loss cuối"
+        ],
+        "rows": [
+          [
+            0.03,
+            9,
+            3.7847087115288653
+          ],
+          [
+            0.35,
+            9,
+            4.304672100000009e-7
+          ],
+          [
+            1.2,
+            9,
+            1000.0806143002205
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "decision",
+      "id": "optimize.read.1",
+      "title": "Đọc loss khi thay learning rate",
+      "description": "Giữ objective và điểm khởi tạo giống nhau.",
+      "stages": [
+        {
+          "id": "diverge",
+          "label": "Loss tăng sau nhiều update",
+          "options": [
+            {
+              "id": "a",
+              "label": "Giảm lr và kiểm gradient",
+              "note": "Bước quá lớn có thể lặp qua hai phía và tăng sai số."
+            },
+            {
+              "id": "b",
+              "label": "Tăng lr để đi qua cực tiểu",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "slow",
+          "label": "Loss giảm rất chậm",
+          "options": [
+            {
+              "id": "a",
+              "label": "Chốt mô hình overfit ngay",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "b",
+              "label": "Kiểm scale feature và bước lr hợp lý",
+              "note": "Hội tụ chậm khác tổng quát kém."
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "kind": "table",
+        "columns": [
+          "Rate",
+          "Loss đầu",
+          "Loss cuối"
+        ],
+        "rows": [
+          [
+            0.01,
+            64,
+            48.23308425439371
+          ],
+          [
+            0.45,
+            64,
+            6.39999999999998e-13
+          ],
+          [
+            1.12,
+            64,
+            1300.4197786715483
+          ]
+        ]
+      }
+    }
+  ],
+  "guide": {
+    "intro": "Thử ba tốc độ cập nhật trên cùng objective. Nhận ra hội tụ chậm, phân kỳ và vấn đề validation.",
+    "next": "Thử tình huống trong Khám phá, rồi áp dụng trên dữ liệu mới ở Thực hành.",
+    "methods": [
+      {
+        "label": "Objective và bề mặt",
+        "description": "Convex có mọi cực tiểu cục bộ là cực tiểu toàn cục. Non-convex có thể có nhiều vùng và điểm yên ngựa. Gradient gần 0 không tự chứng minh điểm tốt nhất."
+      },
+      {
+        "label": "Batch và optimizer",
+        "description": "Batch GD lấy toàn dữ liệu, SGD từng mẫu và mini-batch dùng nhóm mẫu. Momentum tích hướng cũ, RMSProp điều chỉnh theo bình phương gradient. Adam dùng moment, AdamW tách weight decay."
+      },
+      {
+        "label": "Điều khiển tốc độ và dừng",
+        "description": "Scheduler đổi lr theo bước/epoch. Regularization kiểm độ phức tạp, early stopping đọc validation. Giữ init, split và batch khi đi so optimizer."
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "optimization.source1",
+      "publisher": "PyTorch",
+      "title": "Optimization tutorial",
+      "url": "https://docs.pytorch.org/tutorials/beginner/basics/optimization_tutorial.html",
+      "purpose": "Đối chiếu gradient và optimizer.",
+      "versionScope": "Tài liệu tham chiếu",
+      "retrievedOn": "2026-11-26",
+      "topicIds": [
+        45
+      ],
+      "licenseStatus": "reference_link_only_no_copied_assets",
+      "attribution": "PyTorch",
+      "notes": "Đọc sâu tùy chọn."
+    }
+  ],
+  "variantSets": [
+    {
+      "id": "optimization.concept.variants",
+      "fixtureRef": "optimization.concept.fixtures",
+      "variants": [
+        {
+          "id": "optimization.concept.a",
+          "context": "Loss dao động với biên tăng.",
+          "solution": "Phân kỳ khác dao động nhỏ. Điểm dừng có thể là yên ngựa.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "diverge",
+              "label": "Loss tăng có hệ thống",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Có thể phân kỳ"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Chắc chắn tốt hơn"
+                }
+              ],
+              "feedback": "Update có thể đẩy đi xa cực tiểu."
+            },
+            {
+              "kind": "choice",
+              "id": "surface",
+              "label": "Gradient 0 trong non-convex",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Luôn cực tiểu toàn cục"
+                },
+                {
+                  "id": "correct",
+                  "label": "Có thể là điểm yên ngựa"
+                }
+              ],
+              "feedback": "Stationary point chưa đủ xác định cực tiểu."
+            }
+          ]
+        },
+        {
+          "id": "optimization.concept.b",
+          "context": "Điểm gradient 0 của bề mặt non-convex.",
+          "solution": "Phân kỳ khác dao động nhỏ. Điểm dừng có thể là yên ngựa.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "diverge",
+              "label": "Loss tăng có hệ thống",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Chắc chắn tốt hơn"
+                },
+                {
+                  "id": "correct",
+                  "label": "Có thể phân kỳ"
+                }
+              ],
+              "feedback": "Update có thể đẩy đi xa cực tiểu."
+            },
+            {
+              "kind": "choice",
+              "id": "surface",
+              "label": "Gradient 0 trong non-convex",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Có thể là điểm yên ngựa"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Luôn cực tiểu toàn cục"
+                }
+              ],
+              "feedback": "Stationary point chưa đủ xác định cực tiểu."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "optimization.tool.variants",
+      "fixtureRef": "optimization.tool.fixtures",
+      "variants": [
+        {
+          "id": "optimization.tool.a",
+          "context": "Huấn luyện mini-batch.",
+          "solution": "zero_grad, backward, step. Scheduler điều chỉnh lr.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "update",
+              "label": "Bước cập nhật thực sự",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "optimizer.step() sau backward"
+                },
+                {
+                  "id": "wrong",
+                  "label": "optimizer.zero_grad()"
+                }
+              ],
+              "feedback": "step áp gradient lên parameter."
+            },
+            {
+              "kind": "choice",
+              "id": "schedule",
+              "label": "Thay lr theo timeline",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Chỉ tăng số chiều đầu vào"
+                },
+                {
+                  "id": "correct",
+                  "label": "Learning-rate scheduler"
+                }
+              ],
+              "feedback": "Scheduler cập nhật lr theo quy tắc."
+            }
+          ]
+        },
+        {
+          "id": "optimization.tool.b",
+          "context": "Cần giảm lr cuối epoch.",
+          "solution": "zero_grad, backward, step. Scheduler điều chỉnh lr.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "update",
+              "label": "Bước cập nhật thực sự",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "optimizer.zero_grad()"
+                },
+                {
+                  "id": "correct",
+                  "label": "optimizer.step() sau backward"
+                }
+              ],
+              "feedback": "step áp gradient lên parameter."
+            },
+            {
+              "kind": "choice",
+              "id": "schedule",
+              "label": "Thay lr theo timeline",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Learning-rate scheduler"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Chỉ tăng số chiều đầu vào"
+                }
+              ],
+              "feedback": "Scheduler cập nhật lr theo quy tắc."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "optimization.bug.variants",
+      "fixtureRef": "optimization.bug.fixtures",
+      "variants": [
+        {
+          "id": "optimization.bug.a",
+          "context": "Đổi Adam và đổi mọi tham số khác.",
+          "solution": "Giữ điều kiện khi so, đọc validation riêng.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "compare",
+              "label": "Để so vai trò optimizer",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Giữ model, split và seed theo thiết kế"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Đổi cùng lúc dữ liệu và mục tiêu"
+                }
+              ],
+              "feedback": "Giảm yếu tố gây nhiễu."
+            },
+            {
+              "kind": "choice",
+              "id": "stopping",
+              "label": "Validation loss tăng dài",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Báo train loss thấp là đủ"
+                },
+                {
+                  "id": "correct",
+                  "label": "Xem regularization và early stopping"
+                }
+              ],
+              "feedback": "Đọc tổng quát ngoài train."
+            }
+          ]
+        },
+        {
+          "id": "optimization.bug.b",
+          "context": "Train loss giảm nhưng validation tăng.",
+          "solution": "Giữ điều kiện khi so, đọc validation riêng.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "compare",
+              "label": "Để so vai trò optimizer",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Đổi cùng lúc dữ liệu và mục tiêu"
+                },
+                {
+                  "id": "correct",
+                  "label": "Giữ model, split và seed theo thiết kế"
+                }
+              ],
+              "feedback": "Giảm yếu tố gây nhiễu."
+            },
+            {
+              "kind": "choice",
+              "id": "stopping",
+              "label": "Validation loss tăng dài",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Xem regularization và early stopping"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Báo train loss thấp là đủ"
+                }
+              ],
+              "feedback": "Đọc tổng quát ngoài train."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "optimization.practice.variants",
+      "fixtureRef": "optimization.practice.fixtures",
+      "variants": [
+        {
+          "id": "optimization.practice.a",
+          "context": "Chọn ba rate bên trái cực tiểu.",
+          "solution": "Nhận ra rate phân kỳ, rate chậm và rate hội tụ nhanh.",
+          "fields": [],
+          "exercise": {
+            "kind": "code",
+            "lab": {
+              "kind": "code",
+              "id": "optimize.rates.0",
+              "title": "Đo loss ba learning rates",
+              "description": "Viết optimize(case), cùng quadratic (w−target)², cùng x0 và steps. Trả một hàng {lr,loss,converges} cho mỗi rate với loss gồm bước 0..steps. Cập nhật w−lr×2(w−target). converges ở fixture là loss cuối thấp hơn đầu; đọc toàn đường để phân biệt tốc độ.",
+              "language": "python",
+              "packages": "standard",
+              "starter": "# Viết lời giải ở đây.\n",
+              "fixtures": [
+                {
+                  "id": "case.0",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"x0\":0,\"target\":3,\"rates\":[0.03,0.35,1.2],\"steps\":7}"
+                    }
+                  ],
+                  "tables": []
+                },
+                {
+                  "id": "case.1",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"x0\":1,\"target\":5,\"rates\":[0.05,0.5,1.08],\"steps\":5}"
+                    }
+                  ],
+                  "tables": []
+                }
+              ],
+              "contract": {
+                "output": "result",
+                "functions": [
+                  "optimize"
+                ],
+                "vectorized": false
+              }
+            },
+            "expected": [
+              [
+                {
+                  "lr": 0.03,
+                  "loss": [
+                    9,
+                    7.952399999999999,
+                    7.026740640000002,
+                    6.208828029504,
+                    5.4861204468697355,
+                    4.847536026854097,
+                    4.283282833328281,
+                    3.784708711528869
+                  ],
+                  "converges": true
+                },
+                {
+                  "lr": 0.35,
+                  "loss": [
+                    9,
+                    0.8100000000000006,
+                    0.0729,
+                    0.006560999999999994,
+                    0.0005904900000000102,
+                    0.00005314410000000351,
+                    0.000004782969000000705,
+                    4.304672100000634e-7
+                  ],
+                  "converges": true
+                },
+                {
+                  "lr": 1.2,
+                  "loss": [
+                    9,
+                    17.639999999999993,
+                    34.57439999999999,
+                    67.76582399999997,
+                    132.82101503999993,
+                    260.3291894783998,
+                    510.24521137766374,
+                    1000.0806143002208
+                  ],
+                  "converges": false
+                }
+              ],
+              [
+                {
+                  "lr": 0.05,
+                  "loss": [
+                    16,
+                    12.96,
+                    10.497600000000002,
+                    8.503055999999999,
+                    6.887475360000001,
+                    5.578855041599999
+                  ],
+                  "converges": true
+                },
+                {
+                  "lr": 0.5,
+                  "loss": [
+                    16,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "converges": true
+                },
+                {
+                  "lr": 1.08,
+                  "loss": [
+                    16,
+                    21.529600000000006,
+                    28.970229760000006,
+                    38.98234116505603,
+                    52.45463827169939,
+                    70.58296125839871
+                  ],
+                  "converges": false
+                }
+              ]
+            ],
+            "solution": "import json\nfrom pathlib import Path\n\ndef optimize(case):\n    curves=[]\n    for rate in case[\"rates\"]:\n        w=case[\"x0\"]\n        loss=[]\n        for _ in range(case[\"steps\"]+1):\n            loss.append((w-case[\"target\"])**2)\n            w -= rate*2*(w-case[\"target\"])\n        curves.append({\"lr\":rate,\"loss\":loss,\"converges\":loss[-1]<loss[0]})\n    return curves\nresult=optimize(json.loads(Path(\"data.json\").read_text(encoding=\"utf8\")))\n",
+            "tolerance": 0.000001,
+            "feedback": "Đối chiếu đầu ra trên các bộ dữ liệu. Kiểm tên biến hoặc tệp, đơn vị và trường hợp biên."
+          }
+        },
+        {
+          "id": "optimization.practice.b",
+          "context": "Chọn rate bên phải cực tiểu.",
+          "solution": "Nhận ra rate phân kỳ, rate chậm và rate hội tụ nhanh.",
+          "fields": [],
+          "exercise": {
+            "kind": "code",
+            "lab": {
+              "kind": "code",
+              "id": "optimize.rates.1",
+              "title": "Đo loss ba learning rates",
+              "description": "Viết optimize(case), cùng quadratic (w−target)², cùng x0 và steps. Trả một hàng {lr,loss,converges} cho mỗi rate với loss gồm bước 0..steps. Cập nhật w−lr×2(w−target). converges ở fixture là loss cuối thấp hơn đầu; đọc toàn đường để phân biệt tốc độ.",
+              "language": "python",
+              "packages": "standard",
+              "starter": "# Viết lời giải ở đây.\n",
+              "fixtures": [
+                {
+                  "id": "case.0",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"x0\":7,\"target\":-1,\"rates\":[0.01,0.45,1.12],\"steps\":7}"
+                    }
+                  ],
+                  "tables": []
+                },
+                {
+                  "id": "case.1",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"x0\":1,\"target\":5,\"rates\":[0.05,0.5,1.08],\"steps\":5}"
+                    }
+                  ],
+                  "tables": []
+                }
+              ],
+              "contract": {
+                "output": "result",
+                "functions": [
+                  "optimize"
+                ],
+                "vectorized": false
+              }
+            },
+            "expected": [
+              [
+                {
+                  "lr": 0.01,
+                  "loss": [
+                    64,
+                    61.465599999999995,
+                    59.03156224000001,
+                    56.693912375296,
+                    54.44883344523428,
+                    52.292659640803,
+                    50.221870319027204,
+                    48.23308425439373
+                  ],
+                  "converges": true
+                },
+                {
+                  "lr": 0.45,
+                  "loss": [
+                    64,
+                    0.6399999999999997,
+                    0.006399999999999993,
+                    0.00006400000000000012,
+                    6.400000000000366e-7,
+                    6.399999999995038e-9,
+                    6.400000000012802e-11,
+                    6.400000000368072e-13
+                  ],
+                  "converges": true
+                },
+                {
+                  "lr": 1.12,
+                  "loss": [
+                    64,
+                    98.40640000000003,
+                    151.30968064000015,
+                    232.6537649520643,
+                    357.72842899029405,
+                    550.0432324154764,
+                    845.7464741620366,
+                    1300.419778671548
+                  ],
+                  "converges": false
+                }
+              ],
+              [
+                {
+                  "lr": 0.05,
+                  "loss": [
+                    16,
+                    12.96,
+                    10.497600000000002,
+                    8.503055999999999,
+                    6.887475360000001,
+                    5.578855041599999
+                  ],
+                  "converges": true
+                },
+                {
+                  "lr": 0.5,
+                  "loss": [
+                    16,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "converges": true
+                },
+                {
+                  "lr": 1.08,
+                  "loss": [
+                    16,
+                    21.529600000000006,
+                    28.970229760000006,
+                    38.98234116505603,
+                    52.45463827169939,
+                    70.58296125839871
+                  ],
+                  "converges": false
+                }
+              ]
+            ],
+            "solution": "import json\nfrom pathlib import Path\n\ndef optimize(case):\n    curves=[]\n    for rate in case[\"rates\"]:\n        w=case[\"x0\"]\n        loss=[]\n        for _ in range(case[\"steps\"]+1):\n            loss.append((w-case[\"target\"])**2)\n            w -= rate*2*(w-case[\"target\"])\n        curves.append({\"lr\":rate,\"loss\":loss,\"converges\":loss[-1]<loss[0]})\n    return curves\nresult=optimize(json.loads(Path(\"data.json\").read_text(encoding=\"utf8\")))\n",
+            "tolerance": 0.000001,
+            "feedback": "Đối chiếu đầu ra trên các bộ dữ liệu. Kiểm tên biến hoặc tệp, đơn vị và trường hợp biên."
+          }
+        }
+      ]
+    }
+  ],
+  "integrity": {
+    "sha256": "139cecd2cfa3afcf282aa3eb02cb56ee3cd19f675304060405c964b5f1f9480d",
+    "sizeBytes": 11746
+  }
+}

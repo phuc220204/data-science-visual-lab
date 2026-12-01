@@ -1,0 +1,1056 @@
+{
+  "lesson": {
+    "schemaVersion": 1,
+    "id": "topic.70",
+    "topicId": 70,
+    "scope": "topic",
+    "status": "review",
+    "revision": 1,
+    "title": "Workflow Orchestration",
+    "objectives": [
+      {
+        "id": "orchestration.concept",
+        "text": "Phân biệt dependency và lịch chạy."
+      },
+      {
+        "id": "orchestration.tool",
+        "text": "Ghép orchestration với business logic."
+      },
+      {
+        "id": "orchestration.bug",
+        "text": "Giữ downstream phụ thuộc vào trạng thái."
+      },
+      {
+        "id": "orchestration.practice",
+        "text": "Xem trạng thái success/failed/skipped và notification."
+      }
+    ],
+    "sourceRefs": [
+      {
+        "section": "objective",
+        "itemIndex": 0
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 0
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 1
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 2
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 3
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 4
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 5
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 6
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 0
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 1
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 0
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 0
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 1
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 2
+      },
+      {
+        "section": "doneCriteria",
+        "itemIndex": 0
+      }
+    ],
+    "sources": [
+      "orchestration.source1"
+    ],
+    "game": {
+      "type": "CODE_REFACTOR_LAB",
+      "language": "python",
+      "mode": "runtime",
+      "starterRef": "orchestration.plan.0",
+      "allowedCommandIds": [
+        "run",
+        "submit"
+      ]
+    },
+    "challenges": [
+      {
+        "id": "orchestration.concept",
+        "pillar": "essence",
+        "required": true,
+        "prompt": "Đọc DAG, schedule và backfill",
+        "variantSetId": "orchestration.concept.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "orchestration.concept.fixtures"
+        },
+        "hints": [
+          "Đọc tình huống.",
+          "Xác định điều cần kiểm.",
+          "Đối chiếu với ví dụ trong Khám phá."
+        ]
+      },
+      {
+        "id": "orchestration.tool",
+        "pillar": "tooling",
+        "required": true,
+        "prompt": "Chọn operator/decorator theo stack",
+        "variantSetId": "orchestration.tool.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "orchestration.tool.fixtures"
+        },
+        "hints": [
+          "Đọc tình huống.",
+          "Xác định điều cần kiểm.",
+          "Đối chiếu với ví dụ trong Khám phá."
+        ]
+      },
+      {
+        "id": "orchestration.bug",
+        "pillar": "pitfall",
+        "required": true,
+        "prompt": "Bắt duplicate và lỗi bị bỏ qua",
+        "variantSetId": "orchestration.bug.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "orchestration.bug.fixtures"
+        },
+        "hints": [
+          "Đọc tình huống.",
+          "Xác định điều cần kiểm.",
+          "Đối chiếu với ví dụ trong Khám phá."
+        ]
+      },
+      {
+        "id": "orchestration.practice",
+        "pillar": "practice",
+        "required": true,
+        "prompt": "Thực thi DAG và xuất trace retry",
+        "variantSetId": "orchestration.practice.variants",
+        "validator": {
+          "id": "runtime.code",
+          "version": 1,
+          "fixtureRef": "orchestration.practice.fixtures"
+        },
+        "hints": [
+          "Đọc tên cột và hợp đồng đầu ra.",
+          "Chạy thử với fixture đang mở.",
+          "Kiểm trường hợp biên trước khi nộp."
+        ]
+      }
+    ],
+    "coverage": [
+      {
+        "section": "objective",
+        "itemIndex": 0,
+        "competencyId": "orchestration.practice",
+        "challengeIds": [
+          "orchestration.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 0,
+        "competencyId": "orchestration.concept",
+        "challengeIds": [
+          "orchestration.concept",
+          "orchestration.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 1,
+        "competencyId": "orchestration.concept",
+        "challengeIds": [
+          "orchestration.concept",
+          "orchestration.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 2,
+        "competencyId": "orchestration.concept",
+        "challengeIds": [
+          "orchestration.concept"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 3,
+        "competencyId": "orchestration.tool",
+        "challengeIds": [
+          "orchestration.tool",
+          "orchestration.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 4,
+        "competencyId": "orchestration.bug",
+        "challengeIds": [
+          "orchestration.bug",
+          "orchestration.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 5,
+        "competencyId": "orchestration.concept",
+        "challengeIds": [
+          "orchestration.concept"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 6,
+        "competencyId": "orchestration.bug",
+        "challengeIds": [
+          "orchestration.bug",
+          "orchestration.practice"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 0,
+        "competencyId": "orchestration.tool",
+        "challengeIds": [
+          "orchestration.tool",
+          "orchestration.practice"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 1,
+        "competencyId": "orchestration.tool",
+        "challengeIds": [
+          "orchestration.tool"
+        ]
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 0,
+        "competencyId": "orchestration.practice",
+        "challengeIds": [
+          "orchestration.practice"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 0,
+        "competencyId": "orchestration.bug",
+        "challengeIds": [
+          "orchestration.bug",
+          "orchestration.practice"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 1,
+        "competencyId": "orchestration.bug",
+        "challengeIds": [
+          "orchestration.bug",
+          "orchestration.practice"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 2,
+        "competencyId": "orchestration.tool",
+        "challengeIds": [
+          "orchestration.tool",
+          "orchestration.bug"
+        ]
+      },
+      {
+        "section": "doneCriteria",
+        "itemIndex": 0,
+        "competencyId": "orchestration.practice",
+        "challengeIds": [
+          "orchestration.practice"
+        ]
+      }
+    ],
+    "passPolicy": {
+      "requiredPillars": [
+        "essence",
+        "tooling",
+        "pitfall",
+        "practice"
+      ]
+    }
+  },
+  "labs": [
+    {
+      "kind": "decision",
+      "id": "orchestration.plan.0",
+      "title": "DAG từ extract đến evaluate",
+      "description": "Lắp quan hệ và khép failure trước khi lên lịch.",
+      "stages": [
+        {
+          "id": "deps",
+          "label": "Thứ tự các task",
+          "options": [
+            {
+              "id": "a",
+              "label": "extract → validate → transform → train → evaluate",
+              "note": "DAG tách data dependency."
+            },
+            {
+              "id": "b",
+              "label": "Bỏ validate và train trước extract",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "retry",
+          "label": "Nguồn tạm lỗi",
+          "options": [
+            {
+              "id": "a",
+              "label": "Retry vô hạn và append mãi",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "b",
+              "label": "Retry có backoff, đảm bảo idempotency",
+              "note": "Retry an toàn khi output có khóa hay snapshot."
+            }
+          ]
+        },
+        {
+          "id": "sla",
+          "label": "Validate thất bại",
+          "options": [
+            {
+              "id": "a",
+              "label": "Chặn task sau và gửi cảnh báo theo run ID",
+              "note": "Dependency failure có ngữ nghĩa rõ."
+            },
+            {
+              "id": "b",
+              "label": "Train tiếp và báo thành công",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "kind": "table",
+        "columns": [
+          "Task",
+          "Dependency"
+        ],
+        "rows": [
+          [
+            "extract",
+            "nguồn"
+          ],
+          [
+            "validate",
+            "extract"
+          ],
+          [
+            "transform",
+            "validate"
+          ],
+          [
+            "train",
+            "transform"
+          ],
+          [
+            "evaluate",
+            "train"
+          ]
+        ]
+      },
+      "exportTitle": "DAG và bảo đảm retry"
+    },
+    {
+      "kind": "decision",
+      "id": "orchestration.plan.1",
+      "title": "DAG từ extract đến evaluate",
+      "description": "Lắp quan hệ và khép failure trước khi lên lịch.",
+      "stages": [
+        {
+          "id": "deps",
+          "label": "Thứ tự các task",
+          "options": [
+            {
+              "id": "a",
+              "label": "extract → validate → transform → train → evaluate",
+              "note": "DAG tách data dependency."
+            },
+            {
+              "id": "b",
+              "label": "Bỏ validate và train trước extract",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "retry",
+          "label": "Nguồn tạm lỗi",
+          "options": [
+            {
+              "id": "a",
+              "label": "Retry vô hạn và append mãi",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "b",
+              "label": "Retry có backoff, đảm bảo idempotency",
+              "note": "Retry an toàn khi output có khóa hay snapshot."
+            }
+          ]
+        },
+        {
+          "id": "sla",
+          "label": "Validate thất bại",
+          "options": [
+            {
+              "id": "a",
+              "label": "Chặn task sau và gửi cảnh báo theo run ID",
+              "note": "Dependency failure có ngữ nghĩa rõ."
+            },
+            {
+              "id": "b",
+              "label": "Train tiếp và báo thành công",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "kind": "table",
+        "columns": [
+          "Task",
+          "Dependency"
+        ],
+        "rows": [
+          [
+            "extract",
+            "nguồn"
+          ],
+          [
+            "validate",
+            "extract"
+          ],
+          [
+            "transform",
+            "validate"
+          ],
+          [
+            "train",
+            "transform"
+          ],
+          [
+            "evaluate",
+            "train"
+          ]
+        ]
+      },
+      "exportTitle": "DAG và bảo đảm retry"
+    }
+  ],
+  "guide": {
+    "intro": "Điều phối công việc theo DAG, theo dõi retry và giữ rerun có kết quả nhất quán. Phân biệt lỗi tạm thời và lỗi dữ liệu.",
+    "next": "Thử tình huống trong Khám phá, rồi áp dụng trên dữ liệu mới ở Thực hành.",
+    "methods": [
+      {
+        "label": "Task, dependency và schedule",
+        "description": "DAG có hướng và không chu trình. Task gọi module business logic. Schedule xác định kỳ; backfill chỉ định kỳ cũ."
+      },
+      {
+        "label": "Retry và idempotency",
+        "description": "Giới hạn retry/backoff cho lỗi tạm. Key theo run/batch và write thay thế nguyên tử giúp retry không nhân dữ liệu. Lỗi schema thường cần xử lý nguồn."
+      },
+      {
+        "label": "SLA và điều phối",
+        "description": "Ghi trạng thái, run id, nguồn lỗi, thời hạn và người phản hồi. Airflow, Prefect và Dagster tổ chức task và phụ thuộc. Gói local dùng Prefect."
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "orchestration.source1",
+      "publisher": "Prefect",
+      "title": "How to use retries",
+      "url": "https://docs.prefect.io/v3/how-to-guides/workflows/retries",
+      "purpose": "Đối chiếu retry theo flow và task.",
+      "versionScope": "Tài liệu tham chiếu",
+      "retrievedOn": "2026-11-26",
+      "topicIds": [
+        70
+      ],
+      "licenseStatus": "reference_link_only_no_copied_assets",
+      "attribution": "Prefect",
+      "notes": "Đọc sâu tùy chọn."
+    }
+  ],
+  "variantSets": [
+    {
+      "id": "orchestration.concept.variants",
+      "fixtureRef": "orchestration.concept.fixtures",
+      "variants": [
+        {
+          "id": "orchestration.concept.a",
+          "context": "Task B cần output A.",
+          "solution": "Dependency đảm bảo đầu vào. Backfill tái chạy kỳ cũ có tham số rõ.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "dependency",
+              "label": "Training cần output transform",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Thêm edge transform → train"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Chỉ chờ 5 phút theo clock"
+                }
+              ],
+              "feedback": "Dependency không đoán theo thời gian."
+            },
+            {
+              "kind": "choice",
+              "id": "backfill",
+              "label": "Tính lại dữ liệu ngày trước",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Chạy lại các kỳ tùy ý"
+                },
+                {
+                  "id": "correct",
+                  "label": "Backfill với ngày và version đã ghi"
+                }
+              ],
+              "feedback": "Backfill có phạm vi và kiểm rerun."
+            }
+          ]
+        },
+        {
+          "id": "orchestration.concept.b",
+          "context": "Cần chạy lại ba kỳ đã qua.",
+          "solution": "Dependency đảm bảo đầu vào. Backfill tái chạy kỳ cũ có tham số rõ.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "dependency",
+              "label": "Training cần output transform",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Chỉ chờ 5 phút theo clock"
+                },
+                {
+                  "id": "correct",
+                  "label": "Thêm edge transform → train"
+                }
+              ],
+              "feedback": "Dependency không đoán theo thời gian."
+            },
+            {
+              "kind": "choice",
+              "id": "backfill",
+              "label": "Tính lại dữ liệu ngày trước",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Backfill với ngày và version đã ghi"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Chạy lại các kỳ tùy ý"
+                }
+              ],
+              "feedback": "Backfill có phạm vi và kiểm rerun."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "orchestration.tool.variants",
+      "fixtureRef": "orchestration.tool.fixtures",
+      "variants": [
+        {
+          "id": "orchestration.tool.a",
+          "context": "Cần task gọi module transform.",
+          "solution": "Dùng DAG/task decorator hoặc operator theo stack, retry có điều kiện/timing rõ.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "task",
+              "label": "Logic biến đổi nằm ở đâu?",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Module được task gọi"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Dồn toàn bộ vào DAG declaration"
+                }
+              ],
+              "feedback": "Tách orchestration và transformation."
+            },
+            {
+              "kind": "choice",
+              "id": "retry",
+              "label": "Mạng tạm lỗi",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Retry không giới hạn"
+                },
+                {
+                  "id": "correct",
+                  "label": "Retry với backoff và giới hạn"
+                }
+              ],
+              "feedback": "Giảm quá tải và lưu trạng thái."
+            }
+          ]
+        },
+        {
+          "id": "orchestration.tool.b",
+          "context": "Nguồn lỗi tạm thời.",
+          "solution": "Dùng DAG/task decorator hoặc operator theo stack, retry có điều kiện/timing rõ.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "task",
+              "label": "Logic biến đổi nằm ở đâu?",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Dồn toàn bộ vào DAG declaration"
+                },
+                {
+                  "id": "correct",
+                  "label": "Module được task gọi"
+                }
+              ],
+              "feedback": "Tách orchestration và transformation."
+            },
+            {
+              "kind": "choice",
+              "id": "retry",
+              "label": "Mạng tạm lỗi",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Retry với backoff và giới hạn"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Retry không giới hạn"
+                }
+              ],
+              "feedback": "Giảm quá tải và lưu trạng thái."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "orchestration.bug.variants",
+      "fixtureRef": "orchestration.bug.fixtures",
+      "variants": [
+        {
+          "id": "orchestration.bug.a",
+          "context": "Retry bị append dữ liệu nhiều lần.",
+          "solution": "Giữ write idempotent và chỉ chạy khi upstream đạt.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "duplicate",
+              "label": "Đầu ra khi chạy lại",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Cùng khóa và kết quả cuối"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Thêm một bản sao mỗi retry"
+                }
+              ],
+              "feedback": "Idempotency giữ consistency."
+            },
+            {
+              "kind": "choice",
+              "id": "failure",
+              "label": "Validate failed",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Train trên input bị lỗi"
+                },
+                {
+                  "id": "correct",
+                  "label": "Skip task phụ thuộc và notify"
+                }
+              ],
+              "feedback": "DAG truyền trạng thái failure."
+            }
+          ]
+        },
+        {
+          "id": "orchestration.bug.b",
+          "context": "Validate fail nhưng train vẫn chạy.",
+          "solution": "Giữ write idempotent và chỉ chạy khi upstream đạt.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "duplicate",
+              "label": "Đầu ra khi chạy lại",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Thêm một bản sao mỗi retry"
+                },
+                {
+                  "id": "correct",
+                  "label": "Cùng khóa và kết quả cuối"
+                }
+              ],
+              "feedback": "Idempotency giữ consistency."
+            },
+            {
+              "kind": "choice",
+              "id": "failure",
+              "label": "Validate failed",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Skip task phụ thuộc và notify"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Train trên input bị lỗi"
+                }
+              ],
+              "feedback": "DAG truyền trạng thái failure."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "orchestration.practice.variants",
+      "fixtureRef": "orchestration.practice.fixtures",
+      "variants": [
+        {
+          "id": "orchestration.practice.a",
+          "context": "Lỗi nguồn có retry.",
+          "solution": "Giữ thứ tự phụ thuộc, ghi retry và chỉ notify lỗi cuối.",
+          "fields": [],
+          "exercise": {
+            "kind": "code",
+            "lab": {
+              "kind": "code",
+              "id": "orchestration.trace.0",
+              "title": "Chạy DAG có retry và skip",
+              "description": "Viết run_dag(case). Mỗi vòng lấy node đã biết trạng thái tất cả parents, sắp id tăng. Parent có status khác success -> skipped. Node trong failures xảy ra failed một lần. Nếu có trong retry, ghi failed rồi retry rồi success. Nếu hết retry, chỉ failed và ghi notify. Node khác success. Trả states, trace list [id,status] và notify. Cycle phải báo lỗi. Gói local chạy Prefect với một retry thật.",
+              "language": "python",
+              "packages": "standard",
+              "starter": "# Viết lời giải ở đây.\n",
+              "fixtures": [
+                {
+                  "id": "case.0",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"nodes\":[\"extract\",\"validate\",\"transform\",\"train\",\"evaluate\"],\"edges\":[[\"extract\",\"validate\"],[\"validate\",\"transform\"],[\"transform\",\"train\"],[\"train\",\"evaluate\"]],\"failures\":[\"extract\"],\"retry\":[\"extract\"]}"
+                    }
+                  ],
+                  "tables": []
+                },
+                {
+                  "id": "case.1",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"nodes\":[\"extract\",\"train\",\"validate\",\"transform\",\"evaluate\"],\"edges\":[[\"extract\",\"validate\"],[\"validate\",\"transform\"],[\"transform\",\"train\"],[\"train\",\"evaluate\"]],\"failures\":[\"transform\"],\"retry\":[\"transform\"]}"
+                    }
+                  ],
+                  "tables": []
+                }
+              ],
+              "contract": {
+                "output": "result",
+                "functions": [
+                  "run_dag"
+                ],
+                "vectorized": false
+              }
+            },
+            "expected": [
+              {
+                "states": {
+                  "extract": "success",
+                  "validate": "success",
+                  "transform": "success",
+                  "train": "success",
+                  "evaluate": "success"
+                },
+                "trace": [
+                  [
+                    "extract",
+                    "failed"
+                  ],
+                  [
+                    "extract",
+                    "retry"
+                  ],
+                  [
+                    "extract",
+                    "success"
+                  ],
+                  [
+                    "validate",
+                    "success"
+                  ],
+                  [
+                    "transform",
+                    "success"
+                  ],
+                  [
+                    "train",
+                    "success"
+                  ],
+                  [
+                    "evaluate",
+                    "success"
+                  ]
+                ],
+                "notify": []
+              },
+              {
+                "states": {
+                  "extract": "success",
+                  "validate": "success",
+                  "transform": "success",
+                  "train": "success",
+                  "evaluate": "success"
+                },
+                "trace": [
+                  [
+                    "extract",
+                    "success"
+                  ],
+                  [
+                    "validate",
+                    "success"
+                  ],
+                  [
+                    "transform",
+                    "failed"
+                  ],
+                  [
+                    "transform",
+                    "retry"
+                  ],
+                  [
+                    "transform",
+                    "success"
+                  ],
+                  [
+                    "train",
+                    "success"
+                  ],
+                  [
+                    "evaluate",
+                    "success"
+                  ]
+                ],
+                "notify": []
+              }
+            ],
+            "solution": "import json\nfrom pathlib import Path\n\ndef run_dag(case):\n    pending=set(case[\"nodes\"])\n    status={}\n    trace=[]\n    while pending:\n        ready=sorted(node for node in pending if all(parent in status for parent,child in case[\"edges\"] if child==node))\n        if not ready:\n            raise ValueError(\"cycle\")\n        for node in ready:\n            parents=[parent for parent,child in case[\"edges\"] if child==node]\n            if any(status[parent]!=\"success\" for parent in parents):\n                outcome=\"skipped\"\n            elif node in case[\"failures\"]:\n                trace.append([node,\"failed\"])\n                outcome=\"success\" if node in case[\"retry\"] else \"failed\"\n                if outcome==\"success\":\n                    trace.append([node,\"retry\"])\n            else:\n                outcome=\"success\"\n            status[node]=outcome\n            if outcome!=\"failed\":\n                trace.append([node,outcome])\n            pending.remove(node)\n    return {\"states\":status,\"trace\":trace,\"notify\":[key for key,value in status.items() if value==\"failed\"]}\nresult=run_dag(json.loads(Path(\"data.json\").read_text(encoding=\"utf8\")))\n",
+            "tolerance": 0.000001,
+            "feedback": "Đối chiếu đầu ra trên các bộ dữ liệu. Kiểm tên biến hoặc tệp, đơn vị và trường hợp biên."
+          }
+        },
+        {
+          "id": "orchestration.practice.b",
+          "context": "Lỗi dữ liệu làm dừng nhánh.",
+          "solution": "Giữ thứ tự phụ thuộc, ghi retry và chỉ notify lỗi cuối.",
+          "fields": [],
+          "exercise": {
+            "kind": "code",
+            "lab": {
+              "kind": "code",
+              "id": "orchestration.trace.1",
+              "title": "Chạy DAG có retry và skip",
+              "description": "Viết run_dag(case). Mỗi vòng lấy node đã biết trạng thái tất cả parents, sắp id tăng. Parent có status khác success -> skipped. Node trong failures xảy ra failed một lần. Nếu có trong retry, ghi failed rồi retry rồi success. Nếu hết retry, chỉ failed và ghi notify. Node khác success. Trả states, trace list [id,status] và notify. Cycle phải báo lỗi. Gói local chạy Prefect với một retry thật.",
+              "language": "python",
+              "packages": "standard",
+              "starter": "# Viết lời giải ở đây.\n",
+              "fixtures": [
+                {
+                  "id": "case.0",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"nodes\":[\"extract\",\"validate\",\"transform\",\"train\",\"evaluate\"],\"edges\":[[\"extract\",\"validate\"],[\"validate\",\"transform\"],[\"transform\",\"train\"],[\"train\",\"evaluate\"]],\"failures\":[\"validate\"],\"retry\":[]}"
+                    }
+                  ],
+                  "tables": []
+                },
+                {
+                  "id": "case.1",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"nodes\":[\"extract\",\"train\",\"validate\",\"transform\",\"evaluate\"],\"edges\":[[\"extract\",\"validate\"],[\"validate\",\"transform\"],[\"transform\",\"train\"],[\"train\",\"evaluate\"]],\"failures\":[\"transform\"],\"retry\":[\"transform\"]}"
+                    }
+                  ],
+                  "tables": []
+                }
+              ],
+              "contract": {
+                "output": "result",
+                "functions": [
+                  "run_dag"
+                ],
+                "vectorized": false
+              }
+            },
+            "expected": [
+              {
+                "states": {
+                  "extract": "success",
+                  "validate": "failed",
+                  "transform": "skipped",
+                  "train": "skipped",
+                  "evaluate": "skipped"
+                },
+                "trace": [
+                  [
+                    "extract",
+                    "success"
+                  ],
+                  [
+                    "validate",
+                    "failed"
+                  ],
+                  [
+                    "transform",
+                    "skipped"
+                  ],
+                  [
+                    "train",
+                    "skipped"
+                  ],
+                  [
+                    "evaluate",
+                    "skipped"
+                  ]
+                ],
+                "notify": [
+                  "validate"
+                ]
+              },
+              {
+                "states": {
+                  "extract": "success",
+                  "validate": "success",
+                  "transform": "success",
+                  "train": "success",
+                  "evaluate": "success"
+                },
+                "trace": [
+                  [
+                    "extract",
+                    "success"
+                  ],
+                  [
+                    "validate",
+                    "success"
+                  ],
+                  [
+                    "transform",
+                    "failed"
+                  ],
+                  [
+                    "transform",
+                    "retry"
+                  ],
+                  [
+                    "transform",
+                    "success"
+                  ],
+                  [
+                    "train",
+                    "success"
+                  ],
+                  [
+                    "evaluate",
+                    "success"
+                  ]
+                ],
+                "notify": []
+              }
+            ],
+            "solution": "import json\nfrom pathlib import Path\n\ndef run_dag(case):\n    pending=set(case[\"nodes\"])\n    status={}\n    trace=[]\n    while pending:\n        ready=sorted(node for node in pending if all(parent in status for parent,child in case[\"edges\"] if child==node))\n        if not ready:\n            raise ValueError(\"cycle\")\n        for node in ready:\n            parents=[parent for parent,child in case[\"edges\"] if child==node]\n            if any(status[parent]!=\"success\" for parent in parents):\n                outcome=\"skipped\"\n            elif node in case[\"failures\"]:\n                trace.append([node,\"failed\"])\n                outcome=\"success\" if node in case[\"retry\"] else \"failed\"\n                if outcome==\"success\":\n                    trace.append([node,\"retry\"])\n            else:\n                outcome=\"success\"\n            status[node]=outcome\n            if outcome!=\"failed\":\n                trace.append([node,outcome])\n            pending.remove(node)\n    return {\"states\":status,\"trace\":trace,\"notify\":[key for key,value in status.items() if value==\"failed\"]}\nresult=run_dag(json.loads(Path(\"data.json\").read_text(encoding=\"utf8\")))\n",
+            "tolerance": 0.000001,
+            "feedback": "Đối chiếu đầu ra trên các bộ dữ liệu. Kiểm tên biến hoặc tệp, đơn vị và trường hợp biên."
+          }
+        }
+      ]
+    }
+  ],
+  "integrity": {
+    "sha256": "e4fbf5025131a525a225c0f814a261747f29082c9b9a215f457d2c5d90437c05",
+    "sizeBytes": 14576
+  }
+}

@@ -1,5 +1,7 @@
 import 'server-only';
 import rawCurriculum from '../data/curriculum.json';
+import { lessonRegistry } from '../data/lessons/registry';
+import { catalogLessonMatches, type LessonBundle } from '../domain/lesson-content';
 import { CurriculumSchema } from '../domain/curriculum/schema';
 import {
   validateCurriculum,
@@ -55,7 +57,7 @@ export class CurriculumRepository {
     }
 
     // 2. Full semantic validation (duplicate IDs, cyclic DAG, block ranges, sections)
-    const validation = validateCurriculum(parseResult.data);
+    const validation = validateCurriculum(parseResult.data, lessonRegistry);
     if (!validation.valid) {
       throw new Error(
         `Curriculum semantic validation failed in repository:\n${validation.errors.join('\n')}`
@@ -69,6 +71,9 @@ export class CurriculumRepository {
     const summaries: TopicSummary[] = [];
 
     for (const topic of this.curriculum.topics) {
+      if (!catalogLessonMatches(topic, lessonRegistry.byTopic.get(topic.id))) {
+        throw new Error(`Topic ${topic.id} lesson metadata is out of sync`);
+      }
       this.topicMap.set(topic.id, topic);
 
       const shortObjective =
@@ -125,10 +130,17 @@ export class CurriculumRepository {
   }
 
   public async getLesson(topicIdOrLessonId: number | string): Promise<Readonly<Lesson> | null> {
-    void topicIdOrLessonId;
-    // Current runtime has all 100 topics planned with no authored lessons yet.
-    // Explicit rule: never create fake lessons if one does not exist.
-    return null;
+    const bundle = await this.getLessonBundle(topicIdOrLessonId);
+    return bundle?.lesson ?? null;
+  }
+
+  public async getLessonBundle(topicIdOrLessonId: number | string): Promise<LessonBundle | null> {
+    const topicId = parseStrictRouteId(topicIdOrLessonId);
+    const bundle = topicId === null
+      ? lessonRegistry.byId.get(String(topicIdOrLessonId))
+      : lessonRegistry.byTopic.get(topicId);
+    if (!bundle || this.topicMap.get(bundle.lesson.topicId)?.content.lessonRef !== bundle.lesson.id) return null;
+    return safeClone(bundle);
   }
 
   /**

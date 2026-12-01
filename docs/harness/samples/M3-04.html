@@ -1,0 +1,19 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+      <title>Báo cáo EDA · Online Retail</title><style>body{font:16px system-ui;margin:2rem;max-width:72ch;color:#142d29}
+      td,th{padding:.35rem .7rem;text-align:left;border-bottom:1px solid #cde0d9}figure{margin:2rem 0}
+      svg{max-width:100%;background:#f3faf7}li{margin-block:.5rem}</style>
+      <h1>Báo cáo EDA · Online Retail</h1><p>Đây là mẫu phân tầng theo tháng và tình trạng. Mỗi dòng đại diện một mặt hàng trong hóa đơn. Số liệu mô tả mẫu này.</p>
+      <ol><li><strong>Số dòng giao dịch</strong> 96
+        <p>Đếm từng dòng theo grain một dòng mặt hàng trong hóa đơn.</p></li><li><strong>Số hóa đơn phân biệt</strong> 27
+        <p>Đếm khóa hóa đơn phân biệt. Một hóa đơn có thể có nhiều dòng.</p></li><li><strong>Số hóa đơn hủy</strong> 10
+        <p>Dùng cờ hủy suy từ mã hóa đơn nguồn.</p></li><li><strong>Dòng thiếu mã khách</strong> 10
+        <p>Đếm trường customer thiếu, giữ trạng thái thiếu để phân tích.</p></li><li><strong>Dòng số lượng không dương</strong> 31
+        <p>Tách dòng hủy và điều chỉnh trước khi diễn giải.</p></li><li><strong>Dòng đơn giá không dương</strong> 10
+        <p>Kiểm nghiệp vụ của các dòng miễn phí, điều chỉnh hoặc lỗi giá.</p></li><li><strong>Dòng trùng tất cả cột</strong> 0
+        <p>Chỉ đếm bản sao theo toàn bộ cột trước khi điều tra.</p></li><li><strong>Số mặt hàng phân biệt</strong> 93
+        <p>Đếm mã mặt hàng; tránh dùng tên mô tả làm khóa.</p></li><li><strong>Số quốc gia phân biệt</strong> 3
+        <p>Đọc cơ cấu trong mẫu, ghi giới hạn khi suy rộng.</p></li><li><strong>Trung vị giá trị dòng (GBP)</strong> 13.73
+        <p>Tính quantity × price trên từng dòng rồi lấy giá trị giữa.</p></li></ol><table><thead><tr><th>Chỉ số</th><th>Giá trị</th></tr></thead>
+      <tbody><tr><td>Dòng giao dịch</td><td>96</td></tr><tr><td>Hóa đơn phân biệt</td><td>27</td></tr><tr><td>Hóa đơn bị hủy</td><td>10</td></tr><tr><td>Dòng thiếu khách hàng</td><td>10</td></tr><tr><td>Số lượng không dương</td><td>31</td></tr><tr><td>Đơn giá không dương</td><td>10</td></tr><tr><td>Dòng trùng mọi cột</td><td>0</td></tr><tr><td>Mặt hàng phân biệt</td><td>93</td></tr><tr><td>Trung vị giá trị dòng (GBP)</td><td>13,725</td></tr><tr><td>Tổng giá trị dòng (GBP)</td><td>958,67</td></tr><tr><td>Độ lệch phân phối</td><td>0,2186</td></tr><tr><td>Độ nhọn dư</td><td>1,9928</td></tr><tr><td>Ngoại lệ IQR</td><td>8</td></tr><tr><td>Quốc gia phân biệt</td><td>3</td></tr></tbody></table><footer><p><a href="https://archive.ics.uci.edu/dataset/352/online+retail">Online Retail</a> · Daqing Chen (2015), UCI Machine Learning Repository ·
+        <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+        Bản trích đã lấy mẫu theo tháng, tình trạng giao dịch và mã hóa lại định danh.</p></footer></html>

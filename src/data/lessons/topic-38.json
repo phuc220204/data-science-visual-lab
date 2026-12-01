@@ -1,0 +1,1114 @@
+{
+  "lesson": {
+    "schemaVersion": 1,
+    "id": "topic.38",
+    "topicId": 38,
+    "scope": "topic",
+    "status": "review",
+    "revision": 1,
+    "title": "MLflow",
+    "objectives": [
+      {
+        "id": "run-tracking.concept",
+        "text": "Hiểu quan hệ giữa tuning và sản phẩm."
+      },
+      {
+        "id": "run-tracking.tool",
+        "text": "Chọn lệnh ghi đúng loại dữ liệu."
+      },
+      {
+        "id": "run-tracking.bug",
+        "text": "Giữ metric, data version và tiêu chí chọn."
+      },
+      {
+        "id": "run-tracking.practice",
+        "text": "Chốt URI, metadata, số đo, artifact và tiêu chí."
+      }
+    ],
+    "sourceRefs": [
+      {
+        "section": "objective",
+        "itemIndex": 0
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 0
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 1
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 2
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 3
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 4
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 0
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 1
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 2
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 3
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 0
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 0
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 1
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 2
+      },
+      {
+        "section": "doneCriteria",
+        "itemIndex": 0
+      }
+    ],
+    "sources": [
+      "run-tracking.source1"
+    ],
+    "game": {
+      "type": "DECISION_SCENARIO",
+      "scenarioRef": "tracking.choose.0",
+      "objectiveMetricIds": [
+        "evidence"
+      ],
+      "allowMultipleSolutions": true
+    },
+    "challenges": [
+      {
+        "id": "run-tracking.concept",
+        "pillar": "essence",
+        "required": true,
+        "prompt": "Ghép experiment, run, metric và artifact",
+        "variantSetId": "run-tracking.concept.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "run-tracking.concept.fixtures"
+        },
+        "hints": [
+          "Đọc tình huống.",
+          "Xác định điều cần kiểm.",
+          "Đối chiếu với ví dụ trong Khám phá."
+        ]
+      },
+      {
+        "id": "run-tracking.tool",
+        "pillar": "tooling",
+        "required": true,
+        "prompt": "Ghép API tracking",
+        "variantSetId": "run-tracking.tool.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "run-tracking.tool.fixtures"
+        },
+        "hints": [
+          "Đọc tình huống.",
+          "Xác định điều cần kiểm.",
+          "Đối chiếu với ví dụ trong Khám phá."
+        ]
+      },
+      {
+        "id": "run-tracking.bug",
+        "pillar": "pitfall",
+        "required": true,
+        "prompt": "Phát hiện phép so metric không nhất quán",
+        "variantSetId": "run-tracking.bug.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "run-tracking.bug.fixtures"
+        },
+        "hints": [
+          "Đọc tình huống.",
+          "Xác định điều cần kiểm.",
+          "Đối chiếu với ví dụ trong Khám phá."
+        ]
+      },
+      {
+        "id": "run-tracking.practice",
+        "pillar": "practice",
+        "required": true,
+        "prompt": "Theo dõi 10 run và rà ứng viên",
+        "variantSetId": "run-tracking.practice.variants",
+        "validator": {
+          "id": "engine.artifact",
+          "version": 1,
+          "fixtureRef": "run-tracking.practice.fixtures"
+        },
+        "hints": [
+          "Tìm metric chiều thấp tốt.",
+          "Kiểm artifact.",
+          "Chạy cả mười run ở gói local."
+        ]
+      }
+    ],
+    "coverage": [
+      {
+        "section": "objective",
+        "itemIndex": 0,
+        "competencyId": "run-tracking.practice",
+        "challengeIds": [
+          "run-tracking.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 0,
+        "competencyId": "run-tracking.concept",
+        "challengeIds": [
+          "run-tracking.concept",
+          "run-tracking.tool"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 1,
+        "competencyId": "run-tracking.concept",
+        "challengeIds": [
+          "run-tracking.concept",
+          "run-tracking.bug",
+          "run-tracking.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 2,
+        "competencyId": "run-tracking.practice",
+        "challengeIds": [
+          "run-tracking.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 3,
+        "competencyId": "run-tracking.tool",
+        "challengeIds": [
+          "run-tracking.tool"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 4,
+        "competencyId": "run-tracking.bug",
+        "challengeIds": [
+          "run-tracking.bug",
+          "run-tracking.practice"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 0,
+        "competencyId": "run-tracking.tool",
+        "challengeIds": [
+          "run-tracking.tool"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 1,
+        "competencyId": "run-tracking.tool",
+        "challengeIds": [
+          "run-tracking.tool"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 2,
+        "competencyId": "run-tracking.tool",
+        "challengeIds": [
+          "run-tracking.tool",
+          "run-tracking.practice"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 3,
+        "competencyId": "run-tracking.tool",
+        "challengeIds": [
+          "run-tracking.tool"
+        ]
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 0,
+        "competencyId": "run-tracking.practice",
+        "challengeIds": [
+          "run-tracking.practice"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 0,
+        "competencyId": "run-tracking.bug",
+        "challengeIds": [
+          "run-tracking.bug"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 1,
+        "competencyId": "run-tracking.bug",
+        "challengeIds": [
+          "run-tracking.bug",
+          "run-tracking.practice"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 2,
+        "competencyId": "run-tracking.bug",
+        "challengeIds": [
+          "run-tracking.bug",
+          "run-tracking.practice"
+        ]
+      },
+      {
+        "section": "doneCriteria",
+        "itemIndex": 0,
+        "competencyId": "run-tracking.practice",
+        "challengeIds": [
+          "run-tracking.practice"
+        ]
+      }
+    ],
+    "passPolicy": {
+      "requiredPillars": [
+        "essence",
+        "tooling",
+        "pitfall",
+        "practice"
+      ]
+    }
+  },
+  "labs": [
+    {
+      "kind": "decision",
+      "id": "tracking.choose.0",
+      "title": "Chọn run có bằng chứng hợp lệ",
+      "description": "Bạn chọn theo validation_log_loss thấp nhất rồi kiểm trạng thái artifact và dữ liệu. Gói chạy thật trên máy nằm trong labs/local/ops-basics.",
+      "stages": [
+        {
+          "id": "uri",
+          "label": "Chọn nơi tracking",
+          "options": [
+            {
+              "id": "a",
+              "label": "Local URI trong gói hoặc remote URI đã được cấp",
+              "note": "URI quyết định nơi ghi metadata."
+            },
+            {
+              "id": "b",
+              "label": "Để URI trỏ nguồn lạ theo record",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "metadata",
+          "label": "Run metadata cần giữ",
+          "options": [
+            {
+              "id": "a",
+              "label": "Chỉ điểm cuối cùng",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "b",
+              "label": "params, dataset checksum, code version và seed",
+              "note": "Run tái lập cần đủ phiên bản và cấu hình."
+            }
+          ]
+        },
+        {
+          "id": "metric",
+          "label": "Chọn ứng viên",
+          "options": [
+            {
+              "id": "a",
+              "label": "Chọn r2, thấp nhất trong số run đủ artifact",
+              "note": "Phép đo phải thống nhất và thuộc tập validation."
+            },
+            {
+              "id": "b",
+              "label": "Chọn r1 dù loss lớn",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "registry",
+          "label": "Gắn candidate",
+          "options": [
+            {
+              "id": "a",
+              "label": "Gắn registry chỉ vì có run đầu tiên",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "b",
+              "label": "Ghi tiêu chí chấp nhận rồi đối chiếu model/artifact",
+              "note": "Tracking, chọn ứng viên và phê duyệt registry có vai trò riêng."
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "kind": "table",
+        "columns": [
+          "Run",
+          "Validation loss",
+          "Artifact"
+        ],
+        "rows": [
+          [
+            "r1",
+            0.44,
+            "đủ"
+          ],
+          [
+            "r2",
+            0.33,
+            "đủ"
+          ],
+          [
+            "r3",
+            0.35,
+            "đủ"
+          ]
+        ]
+      },
+      "exportTitle": "Phiếu chọn run"
+    },
+    {
+      "kind": "decision",
+      "id": "tracking.choose.1",
+      "title": "Chọn run có bằng chứng hợp lệ",
+      "description": "Bạn chọn theo validation_log_loss thấp nhất rồi kiểm trạng thái artifact và dữ liệu. Gói chạy thật trên máy nằm trong labs/local/ops-basics.",
+      "stages": [
+        {
+          "id": "uri",
+          "label": "Chọn nơi tracking",
+          "options": [
+            {
+              "id": "a",
+              "label": "Local URI trong gói hoặc remote URI đã được cấp",
+              "note": "URI quyết định nơi ghi metadata."
+            },
+            {
+              "id": "b",
+              "label": "Để URI trỏ nguồn lạ theo record",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "metadata",
+          "label": "Run metadata cần giữ",
+          "options": [
+            {
+              "id": "a",
+              "label": "Chỉ điểm cuối cùng",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "b",
+              "label": "params, dataset checksum, code version và seed",
+              "note": "Run tái lập cần đủ phiên bản và cấu hình."
+            }
+          ]
+        },
+        {
+          "id": "metric",
+          "label": "Chọn ứng viên",
+          "options": [
+            {
+              "id": "a",
+              "label": "Chọn r7, vì r8 còn thiếu artifact",
+              "note": "Phép đo phải thống nhất và thuộc tập validation."
+            },
+            {
+              "id": "b",
+              "label": "Chọn r8 chỉ vì điểm thấp nhất",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "registry",
+          "label": "Gắn candidate",
+          "options": [
+            {
+              "id": "a",
+              "label": "Gắn registry chỉ vì có run đầu tiên",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "b",
+              "label": "Ghi tiêu chí chấp nhận rồi đối chiếu model/artifact",
+              "note": "Tracking, chọn ứng viên và phê duyệt registry có vai trò riêng."
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "kind": "table",
+        "columns": [
+          "Run",
+          "Validation loss",
+          "Artifact"
+        ],
+        "rows": [
+          [
+            "r7",
+            0.32,
+            "đủ"
+          ],
+          [
+            "r8",
+            0.31,
+            "thiếu"
+          ],
+          [
+            "r9",
+            0.41,
+            "đủ"
+          ]
+        ]
+      },
+      "exportTitle": "Phiếu chọn run"
+    }
+  ],
+  "guide": {
+    "intro": "MLflow nối một lần chạy với parameters, metrics, code, dữ liệu và artifact. Tập hợp 10 run, chọn ứng viên theo tiêu chí đã chốt.",
+    "next": "Chọn run trong bảng rồi chạy track.py và kiểm artifact của run đứng đầu.",
+    "methods": [
+      {
+        "label": "Experiment và run",
+        "description": "Experiment nhóm các run liên quan. set_experiment chọn nhóm. start_run mở phạm vi ghi. Tracking URI xác định nơi lưu local hoặc remote."
+      },
+      {
+        "label": "Ghi có thể kiểm lại",
+        "description": "log_params cho cấu hình, log_metric cho phép đo có tên nhất quán, log_artifact cho file đầu ra. Tự ghi code version, checksum/snapshot và seed. Autolog có ích khi hỗ trợ framework, cần rà trường đã ghi."
+      },
+      {
+        "label": "Chọn và quản lý artifact",
+        "description": "Đọc validation metric theo hướng đúng, rồi kiểm artifact và schema. Model Registry có vai trò lifecycle/version và cổng chấp nhận."
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "run-tracking.source1",
+      "publisher": "MLflow",
+      "title": "ML Experiment Tracking",
+      "url": "https://mlflow.org/docs/latest/ml/tracking/",
+      "purpose": "Đối chiếu runs, metadata và artifacts.",
+      "versionScope": "Tài liệu tham chiếu",
+      "retrievedOn": "2026-11-26",
+      "topicIds": [
+        38
+      ],
+      "licenseStatus": "reference_link_only_no_copied_assets",
+      "attribution": "MLflow",
+      "notes": "Đọc sâu tùy chọn."
+    }
+  ],
+  "variantSets": [
+    {
+      "id": "run-tracking.concept.variants",
+      "fixtureRef": "run-tracking.concept.fixtures",
+      "variants": [
+        {
+          "id": "run-tracking.concept.a",
+          "context": "Có 10 lần tuning cùng bài toán.",
+          "solution": "Mười run thuộc experiment. Artifact gắn file với từng run.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "unit",
+              "label": "Đơn vị một lần train",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Run"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Experiment bao trùm nhiều thuật toán"
+                }
+              ],
+              "feedback": "Run là một lượt thực thi."
+            },
+            {
+              "kind": "choice",
+              "id": "artifact",
+              "label": "Tệp báo cáo được tạo ở run",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Hyperparameter"
+                },
+                {
+                  "id": "correct",
+                  "label": "Artifact"
+                }
+              ],
+              "feedback": "Artifact là dữ liệu đầu ra."
+            }
+          ]
+        },
+        {
+          "id": "run-tracking.concept.b",
+          "context": "Cần rà nội dung một file sinh ra.",
+          "solution": "Mười run thuộc experiment. Artifact gắn file với từng run.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "unit",
+              "label": "Đơn vị một lần train",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Experiment bao trùm nhiều thuật toán"
+                },
+                {
+                  "id": "correct",
+                  "label": "Run"
+                }
+              ],
+              "feedback": "Run là một lượt thực thi."
+            },
+            {
+              "kind": "choice",
+              "id": "artifact",
+              "label": "Tệp báo cáo được tạo ở run",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Artifact"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Hyperparameter"
+                }
+              ],
+              "feedback": "Artifact là dữ liệu đầu ra."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "run-tracking.tool.variants",
+      "fixtureRef": "run-tracking.tool.fixtures",
+      "variants": [
+        {
+          "id": "run-tracking.tool.a",
+          "context": "Cần ghi hệ số C và validation loss.",
+          "solution": "log_param ghi cấu hình, log_metric ghi số đo, log_artifact ghi file.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "run",
+              "label": "Tạo phạm vi tracking",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "mlflow.start_run()"
+                },
+                {
+                  "id": "wrong",
+                  "label": "mlflow.log_metric() thay ngữ cảnh"
+                }
+              ],
+              "feedback": "start_run tạo context."
+            },
+            {
+              "kind": "choice",
+              "id": "file",
+              "label": "Ghi file JSON đã tạo",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "mlflow.log_param() cho path duy nhất"
+                },
+                {
+                  "id": "correct",
+                  "label": "mlflow.log_artifact()"
+                }
+              ],
+              "feedback": "Artifact lưu file có thể truy cập."
+            },
+            {
+              "kind": "choice",
+              "id": "auto",
+              "label": "Ghi tự động từ framework hỗ trợ",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "mlflow.autolog() và kiểm metadata"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Giả định seed/dataset đã được ghi đầy đủ"
+                }
+              ],
+              "feedback": "Cần bổ sung những trường ngoài auto."
+            }
+          ]
+        },
+        {
+          "id": "run-tracking.tool.b",
+          "context": "Cần ghi file metrics.json.",
+          "solution": "log_param ghi cấu hình, log_metric ghi số đo, log_artifact ghi file.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "run",
+              "label": "Tạo phạm vi tracking",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "mlflow.log_metric() thay ngữ cảnh"
+                },
+                {
+                  "id": "correct",
+                  "label": "mlflow.start_run()"
+                }
+              ],
+              "feedback": "start_run tạo context."
+            },
+            {
+              "kind": "choice",
+              "id": "file",
+              "label": "Ghi file JSON đã tạo",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "mlflow.log_artifact()"
+                },
+                {
+                  "id": "wrong",
+                  "label": "mlflow.log_param() cho path duy nhất"
+                }
+              ],
+              "feedback": "Artifact lưu file có thể truy cập."
+            },
+            {
+              "kind": "choice",
+              "id": "auto",
+              "label": "Ghi tự động từ framework hỗ trợ",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Giả định seed/dataset đã được ghi đầy đủ"
+                },
+                {
+                  "id": "correct",
+                  "label": "mlflow.autolog() và kiểm metadata"
+                }
+              ],
+              "feedback": "Cần bổ sung những trường ngoài auto."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "run-tracking.bug.variants",
+      "fixtureRef": "run-tracking.bug.fixtures",
+      "variants": [
+        {
+          "id": "run-tracking.bug.a",
+          "context": "Một run ghi acc, một run ghi validation_log_loss.",
+          "solution": "Giữ metric đồng nhất và xác minh metadata trước chọn. Ghi cổng registry rõ.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "metric",
+              "label": "So run công bằng",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Cùng split và metric nhất quán"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Trộn loss và accuracy xếp hạng trực tiếp"
+                }
+              ],
+              "feedback": "Các phép đo có đơn vị và hướng khác nhau."
+            },
+            {
+              "kind": "choice",
+              "id": "missing",
+              "label": "Best run thiếu bằng chứng",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Duyệt theo số duy nhất"
+                },
+                {
+                  "id": "correct",
+                  "label": "Truy lại snapshot, version và artifact trước chấp nhận"
+                }
+              ],
+              "feedback": "Run tốt cần xác minh lại được."
+            }
+          ]
+        },
+        {
+          "id": "run-tracking.bug.b",
+          "context": "Run tốt nhất thiếu checksum và artifact.",
+          "solution": "Giữ metric đồng nhất và xác minh metadata trước chọn. Ghi cổng registry rõ.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "metric",
+              "label": "So run công bằng",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Trộn loss và accuracy xếp hạng trực tiếp"
+                },
+                {
+                  "id": "correct",
+                  "label": "Cùng split và metric nhất quán"
+                }
+              ],
+              "feedback": "Các phép đo có đơn vị và hướng khác nhau."
+            },
+            {
+              "kind": "choice",
+              "id": "missing",
+              "label": "Best run thiếu bằng chứng",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Truy lại snapshot, version và artifact trước chấp nhận"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Duyệt theo số duy nhất"
+                }
+              ],
+              "feedback": "Run tốt cần xác minh lại được."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "run-tracking.practice.variants",
+      "fixtureRef": "run-tracking.practice.fixtures",
+      "variants": [
+        {
+          "id": "run-tracking.practice.a",
+          "context": "Xếp hạng run có artifact đầy đủ.",
+          "solution": "Chọn theo validation loss với tiêu chí artifact và truy xuất metadata.",
+          "fields": [],
+          "exercise": {
+            "kind": "decision",
+            "lab": {
+              "kind": "decision",
+              "id": "tracking.choose.0",
+              "title": "Chọn run có bằng chứng hợp lệ",
+              "description": "Bạn chọn theo validation_log_loss thấp nhất rồi kiểm trạng thái artifact và dữ liệu. Gói chạy thật trên máy nằm trong labs/local/ops-basics.",
+              "stages": [
+                {
+                  "id": "uri",
+                  "label": "Chọn nơi tracking",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "Local URI trong gói hoặc remote URI đã được cấp",
+                      "note": "URI quyết định nơi ghi metadata."
+                    },
+                    {
+                      "id": "b",
+                      "label": "Để URI trỏ nguồn lạ theo record",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    }
+                  ]
+                },
+                {
+                  "id": "metadata",
+                  "label": "Run metadata cần giữ",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "Chỉ điểm cuối cùng",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    },
+                    {
+                      "id": "b",
+                      "label": "params, dataset checksum, code version và seed",
+                      "note": "Run tái lập cần đủ phiên bản và cấu hình."
+                    }
+                  ]
+                },
+                {
+                  "id": "metric",
+                  "label": "Chọn ứng viên",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "Chọn r2, thấp nhất trong số run đủ artifact",
+                      "note": "Phép đo phải thống nhất và thuộc tập validation."
+                    },
+                    {
+                      "id": "b",
+                      "label": "Chọn r1 dù loss lớn",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    }
+                  ]
+                },
+                {
+                  "id": "registry",
+                  "label": "Gắn candidate",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "Gắn registry chỉ vì có run đầu tiên",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    },
+                    {
+                      "id": "b",
+                      "label": "Ghi tiêu chí chấp nhận rồi đối chiếu model/artifact",
+                      "note": "Tracking, chọn ứng viên và phê duyệt registry có vai trò riêng."
+                    }
+                  ]
+                }
+              ],
+              "analysis": {
+                "kind": "table",
+                "columns": [
+                  "Run",
+                  "Validation loss",
+                  "Artifact"
+                ],
+                "rows": [
+                  [
+                    "r1",
+                    0.44,
+                    "đủ"
+                  ],
+                  [
+                    "r2",
+                    0.33,
+                    "đủ"
+                  ],
+                  [
+                    "r3",
+                    0.35,
+                    "đủ"
+                  ]
+                ]
+              },
+              "exportTitle": "Phiếu chọn run"
+            },
+            "accepted": {
+              "uri": [
+                "a"
+              ],
+              "metadata": [
+                "b"
+              ],
+              "metric": [
+                "a"
+              ],
+              "registry": [
+                "b"
+              ]
+            },
+            "solution": {
+              "kind": "decision",
+              "choices": {
+                "uri": "a",
+                "metadata": "b",
+                "metric": "a",
+                "registry": "b"
+              }
+            },
+            "feedback": "So sánh từng lựa chọn với câu hỏi, bảng số liệu và điều kiện của tình huống."
+          }
+        },
+        {
+          "id": "run-tracking.practice.b",
+          "context": "Rà run điểm cao nhất nhưng thiếu file.",
+          "solution": "Chọn theo validation loss với tiêu chí artifact và truy xuất metadata.",
+          "fields": [],
+          "exercise": {
+            "kind": "decision",
+            "lab": {
+              "kind": "decision",
+              "id": "tracking.choose.1",
+              "title": "Chọn run có bằng chứng hợp lệ",
+              "description": "Bạn chọn theo validation_log_loss thấp nhất rồi kiểm trạng thái artifact và dữ liệu. Gói chạy thật trên máy nằm trong labs/local/ops-basics.",
+              "stages": [
+                {
+                  "id": "uri",
+                  "label": "Chọn nơi tracking",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "Local URI trong gói hoặc remote URI đã được cấp",
+                      "note": "URI quyết định nơi ghi metadata."
+                    },
+                    {
+                      "id": "b",
+                      "label": "Để URI trỏ nguồn lạ theo record",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    }
+                  ]
+                },
+                {
+                  "id": "metadata",
+                  "label": "Run metadata cần giữ",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "Chỉ điểm cuối cùng",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    },
+                    {
+                      "id": "b",
+                      "label": "params, dataset checksum, code version và seed",
+                      "note": "Run tái lập cần đủ phiên bản và cấu hình."
+                    }
+                  ]
+                },
+                {
+                  "id": "metric",
+                  "label": "Chọn ứng viên",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "Chọn r7, vì r8 còn thiếu artifact",
+                      "note": "Phép đo phải thống nhất và thuộc tập validation."
+                    },
+                    {
+                      "id": "b",
+                      "label": "Chọn r8 chỉ vì điểm thấp nhất",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    }
+                  ]
+                },
+                {
+                  "id": "registry",
+                  "label": "Gắn candidate",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "Gắn registry chỉ vì có run đầu tiên",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    },
+                    {
+                      "id": "b",
+                      "label": "Ghi tiêu chí chấp nhận rồi đối chiếu model/artifact",
+                      "note": "Tracking, chọn ứng viên và phê duyệt registry có vai trò riêng."
+                    }
+                  ]
+                }
+              ],
+              "analysis": {
+                "kind": "table",
+                "columns": [
+                  "Run",
+                  "Validation loss",
+                  "Artifact"
+                ],
+                "rows": [
+                  [
+                    "r7",
+                    0.32,
+                    "đủ"
+                  ],
+                  [
+                    "r8",
+                    0.31,
+                    "thiếu"
+                  ],
+                  [
+                    "r9",
+                    0.41,
+                    "đủ"
+                  ]
+                ]
+              },
+              "exportTitle": "Phiếu chọn run"
+            },
+            "accepted": {
+              "uri": [
+                "a"
+              ],
+              "metadata": [
+                "b"
+              ],
+              "metric": [
+                "a"
+              ],
+              "registry": [
+                "b"
+              ]
+            },
+            "solution": {
+              "kind": "decision",
+              "choices": {
+                "uri": "a",
+                "metadata": "b",
+                "metric": "a",
+                "registry": "b"
+              }
+            },
+            "feedback": "So sánh từng lựa chọn với câu hỏi, bảng số liệu và điều kiện của tình huống."
+          }
+        }
+      ]
+    }
+  ],
+  "integrity": {
+    "sha256": "f4f75c17771fd9b5777b8a4dfc8cb4c9ecf5aa17686c5cdf2f68805d9e604808",
+    "sizeBytes": 13808
+  }
+}

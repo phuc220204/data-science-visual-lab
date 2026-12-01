@@ -1,0 +1,1008 @@
+{
+  "lesson": {
+    "schemaVersion": 1,
+    "id": "topic.73",
+    "topicId": 73,
+    "scope": "topic",
+    "status": "review",
+    "revision": 1,
+    "title": "Experiment Reproducibility",
+    "objectives": [
+      {
+        "id": "repro.lineage",
+        "text": "Xác định code, dữ liệu, config, môi trường và artifact."
+      },
+      {
+        "id": "repro.tools",
+        "text": "Chọn Git, lockfile, seed và MLflow theo trách nhiệm."
+      },
+      {
+        "id": "repro.pitfalls",
+        "text": "Phát hiện dữ liệu mutable, dependency lệch và sai khác phần cứng."
+      },
+      {
+        "id": "repro.manifest",
+        "text": "Chạy phép tính tái lập và liên kết artifact với đầu vào."
+      }
+    ],
+    "sourceRefs": [
+      {
+        "section": "objective",
+        "itemIndex": 0
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 0
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 1
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 2
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 3
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 4
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 5
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 6
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 0
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 1
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 2
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 3
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 0
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 0
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 1
+      },
+      {
+        "section": "doneCriteria",
+        "itemIndex": 0
+      }
+    ],
+    "sources": [
+      "repro.source1",
+      "repro.source2"
+    ],
+    "game": {
+      "type": "CODE_REFACTOR_LAB",
+      "language": "python",
+      "mode": "runtime",
+      "starterRef": "repro.trace.0",
+      "allowedCommandIds": [
+        "run",
+        "submit"
+      ]
+    },
+    "challenges": [
+      {
+        "id": "repro.lineage",
+        "pillar": "essence",
+        "required": true,
+        "prompt": "Đọc thông tin cần để tái lập một run",
+        "variantSetId": "repro.lineage.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "repro.lineage.fixtures"
+        },
+        "hints": [
+          "Xem đầu vào nào đã thay đổi.",
+          "Đọc commit và lock riêng.",
+          "Tìm artifact bằng run ID."
+        ]
+      },
+      {
+        "id": "repro.tools",
+        "pillar": "tooling",
+        "required": true,
+        "prompt": "Ghép công cụ với thông tin lưu",
+        "variantSetId": "repro.tools.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "repro.tools.fixtures"
+        },
+        "hints": [
+          "Git lưu code.",
+          "Lockfile lưu dependency.",
+          "Run giữ params, metrics và artifacts."
+        ]
+      },
+      {
+        "id": "repro.pitfalls",
+        "pillar": "pitfall",
+        "required": true,
+        "prompt": "Tìm lý do cùng seed nhưng ra kết quả khác",
+        "variantSetId": "repro.pitfalls.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "repro.pitfalls.fixtures"
+        },
+        "hints": [
+          "Xác minh snapshot trước.",
+          "Khôi phục đúng thư viện.",
+          "Xác định dung sai dựa trên phép đo."
+        ]
+      },
+      {
+        "id": "repro.manifest",
+        "pillar": "practice",
+        "required": true,
+        "prompt": "Tạo run manifest từ dữ liệu cố định",
+        "variantSetId": "repro.manifest.variants",
+        "validator": {
+          "id": "runtime.code",
+          "version": 1,
+          "fixtureRef": "repro.manifest.fixtures"
+        },
+        "hints": [
+          "Dùng Random(config[\"seed\"]) riêng.",
+          "Hash đúng JSON chuẩn và UTF-8.",
+          "Ghi metric và thông tin nguồn trong cùng tệp."
+        ]
+      }
+    ],
+    "coverage": [
+      {
+        "section": "objective",
+        "itemIndex": 0,
+        "competencyId": "repro.lineage",
+        "challengeIds": [
+          "repro.lineage",
+          "repro.manifest"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 0,
+        "competencyId": "repro.lineage",
+        "challengeIds": [
+          "repro.lineage",
+          "repro.tools",
+          "repro.manifest"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 1,
+        "competencyId": "repro.lineage",
+        "challengeIds": [
+          "repro.lineage",
+          "repro.pitfalls",
+          "repro.manifest"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 2,
+        "competencyId": "repro.tools",
+        "challengeIds": [
+          "repro.tools",
+          "repro.pitfalls",
+          "repro.manifest"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 3,
+        "competencyId": "repro.lineage",
+        "challengeIds": [
+          "repro.lineage",
+          "repro.pitfalls",
+          "repro.manifest"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 4,
+        "competencyId": "repro.lineage",
+        "challengeIds": [
+          "repro.lineage",
+          "repro.manifest"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 5,
+        "competencyId": "repro.lineage",
+        "challengeIds": [
+          "repro.lineage",
+          "repro.tools",
+          "repro.manifest"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 6,
+        "competencyId": "repro.pitfalls",
+        "challengeIds": [
+          "repro.pitfalls"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 0,
+        "competencyId": "repro.tools",
+        "challengeIds": [
+          "repro.tools"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 1,
+        "competencyId": "repro.lineage",
+        "challengeIds": [
+          "repro.lineage",
+          "repro.pitfalls",
+          "repro.manifest"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 2,
+        "competencyId": "repro.tools",
+        "challengeIds": [
+          "repro.tools",
+          "repro.manifest"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 3,
+        "competencyId": "repro.tools",
+        "challengeIds": [
+          "repro.tools"
+        ]
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 0,
+        "competencyId": "repro.manifest",
+        "challengeIds": [
+          "repro.manifest"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 0,
+        "competencyId": "repro.pitfalls",
+        "challengeIds": [
+          "repro.pitfalls"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 1,
+        "competencyId": "repro.pitfalls",
+        "challengeIds": [
+          "repro.pitfalls",
+          "repro.manifest"
+        ]
+      },
+      {
+        "section": "doneCriteria",
+        "itemIndex": 0,
+        "competencyId": "repro.lineage",
+        "challengeIds": [
+          "repro.lineage",
+          "repro.manifest"
+        ]
+      }
+    ],
+    "passPolicy": {
+      "requiredPillars": [
+        "essence",
+        "tooling",
+        "pitfall",
+        "practice"
+      ]
+    }
+  },
+  "labs": [
+    {
+      "kind": "decision",
+      "id": "repro.trace.0",
+      "title": "Truy dấu thực nghiệm từ run ID",
+      "description": "Đồng đội cần tái chạy delivery-042. Repo và bảng nguồn đã thay đổi từ lần chạy đầu.",
+      "stages": [
+        {
+          "id": "code",
+          "label": "Code",
+          "options": [
+            {
+              "id": "a",
+              "label": "Checkout đúng commit và đọc config của run",
+              "note": "Commit ánh xạ code chính xác tại lần chạy."
+            },
+            {
+              "id": "b",
+              "label": "Dùng nhánh chính mới nhất",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "data",
+          "label": "Dữ liệu",
+          "options": [
+            {
+              "id": "a",
+              "label": "Truy vấn bảng hiện tại cho cùng ngày",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "b",
+              "label": "Lấy snapshot và so checksum đã ghi",
+              "note": "Backfill có thể đổi dữ liệu cũ."
+            }
+          ]
+        },
+        {
+          "id": "rng",
+          "label": "Môi trường",
+          "options": [
+            {
+              "id": "a",
+              "label": "Khôi phục lockfile, seed, runtime và lớp phần cứng",
+              "note": "Các phiên bản và phần cứng có thể đổi kết quả."
+            },
+            {
+              "id": "b",
+              "label": "Giữ seed rồi thay thư viện tùy máy",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "output",
+          "label": "Bằng chứng",
+          "options": [
+            {
+              "id": "a",
+              "label": "Chỉ nhìn screenshot mất nguồn gốc",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "b",
+              "label": "So metric trong tolerance đã định và kiểm artifact gắn cùng run ID",
+              "note": "Bản tái chạy cần liên hệ được số liệu với artifact."
+            }
+          ]
+        }
+      ],
+      "exportTitle": "Phiếu tái lập thực nghiệm"
+    },
+    {
+      "kind": "decision",
+      "id": "repro.trace.1",
+      "title": "Truy dấu thực nghiệm từ run ID",
+      "description": "Đồng đội cần tái chạy queue-108. Repo và bảng nguồn đã thay đổi từ lần chạy đầu.",
+      "stages": [
+        {
+          "id": "code",
+          "label": "Code",
+          "options": [
+            {
+              "id": "b",
+              "label": "Checkout đúng commit và đọc config của run",
+              "note": "Commit ánh xạ code chính xác tại lần chạy."
+            },
+            {
+              "id": "a",
+              "label": "Dùng nhánh chính mới nhất",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "data",
+          "label": "Dữ liệu",
+          "options": [
+            {
+              "id": "b",
+              "label": "Truy vấn bảng hiện tại cho cùng ngày",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "a",
+              "label": "Lấy snapshot và so checksum đã ghi",
+              "note": "Backfill có thể đổi dữ liệu cũ."
+            }
+          ]
+        },
+        {
+          "id": "rng",
+          "label": "Môi trường",
+          "options": [
+            {
+              "id": "b",
+              "label": "Khôi phục lockfile, seed, runtime và lớp phần cứng",
+              "note": "Các phiên bản và phần cứng có thể đổi kết quả."
+            },
+            {
+              "id": "a",
+              "label": "Giữ seed rồi thay thư viện tùy máy",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "output",
+          "label": "Bằng chứng",
+          "options": [
+            {
+              "id": "b",
+              "label": "Chỉ nhìn screenshot mất nguồn gốc",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "a",
+              "label": "So metric trong tolerance đã định và kiểm artifact gắn cùng run ID",
+              "note": "Bản tái chạy cần liên hệ được số liệu với artifact."
+            }
+          ]
+        }
+      ],
+      "exportTitle": "Phiếu tái lập thực nghiệm"
+    }
+  ],
+  "guide": {
+    "intro": "Dùng mã lần chạy để gọi lại đúng code, dữ liệu, cấu hình và môi trường, rồi kiểm số liệu. Bài thực hành chạy một bootstrap nhỏ và xuất manifest có checksum.",
+    "next": "Mở phiếu truy dấu để tìm đâu là thông tin còn thiếu. Sang bài thực hành để tạo manifest bằng Python.",
+    "methods": [
+      {
+        "label": "Chốt đầu vào có thể gọi lại",
+        "description": "Commit hoặc tag ghi phiên bản code. Snapshot kèm checksum giúp xác nhận dữ liệu. Lockfile và thông tin runtime ghi môi trường. Config chứa ngưỡng, split, seed và tham số."
+      },
+      {
+        "label": "Kiểm ngẫu nhiên và phần cứng",
+        "description": "random.seed ảnh hưởng bộ sinh mặc định. Random(seed), NumPy default_rng(seed) và random_state truyền bộ sinh theo phạm vi. Phép tính song song hoặc phần cứng có thể vẫn làm kết quả lệch nhỏ."
+      },
+      {
+        "label": "Nối metric và sản phẩm với run",
+        "description": "Manifest hoặc công cụ như MLflow gắn run với code, dữ liệu, tham số, metric và đường dẫn artifact. Đặt tiêu chí so sánh trước khi chạy lại. Kiểm cả checksum lẫn số liệu."
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "repro.source1",
+      "publisher": "Python",
+      "title": "Notes on reproducibility",
+      "url": "https://docs.python.org/3/library/random.html#notes-on-reproducibility",
+      "purpose": "Đối chiếu cách dùng seed và giới hạn khi đổi môi trường.",
+      "versionScope": "Tài liệu tham chiếu",
+      "retrievedOn": "2026-11-26",
+      "topicIds": [
+        73
+      ],
+      "licenseStatus": "reference_link_only_no_copied_assets",
+      "attribution": "Python",
+      "notes": "Đọc sâu tùy chọn."
+    },
+    {
+      "id": "repro.source2",
+      "publisher": "MLflow",
+      "title": "ML Experiment Tracking",
+      "url": "https://mlflow.org/docs/latest/ml/tracking/",
+      "purpose": "Đối chiếu metadata, metrics và artifacts trong một run.",
+      "versionScope": "Tài liệu tham chiếu",
+      "retrievedOn": "2026-11-26",
+      "topicIds": [
+        73
+      ],
+      "licenseStatus": "reference_link_only_no_copied_assets",
+      "attribution": "MLflow",
+      "notes": "Đọc sâu tùy chọn."
+    }
+  ],
+  "variantSets": [
+    {
+      "id": "repro.lineage.variants",
+      "fixtureRef": "repro.lineage.fixtures",
+      "variants": [
+        {
+          "id": "repro.lineage.a",
+          "context": "Bảng dữ liệu đã có backfill sau tuần trước.",
+          "solution": "Khôi phục commit, snapshot, lockfile, config và seed. So artifact và metric trong dung sai có căn cứ.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "snapshot",
+              "label": "Xác nhận dữ liệu đã dùng",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Snapshot kèm SHA-256"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Tên bảng và thời gian truy vấn duy nhất"
+                }
+              ],
+              "feedback": "Tên bảng không bảo đảm dữ liệu giữ nguyên."
+            },
+            {
+              "kind": "choice",
+              "id": "output",
+              "label": "Truy metric về mô hình",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Chỉ lưu điểm làm tròn"
+                },
+                {
+                  "id": "correct",
+                  "label": "Gắn artifact và metric dưới cùng run ID"
+                }
+              ],
+              "feedback": "Run là mối liên hệ giữa cấu hình và đầu ra."
+            }
+          ]
+        },
+        {
+          "id": "repro.lineage.b",
+          "context": "Model được huấn luyện lại ở môi trường khác.",
+          "solution": "Khôi phục commit, snapshot, lockfile, config và seed. So artifact và metric trong dung sai có căn cứ.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "snapshot",
+              "label": "Xác nhận dữ liệu đã dùng",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Tên bảng và thời gian truy vấn duy nhất"
+                },
+                {
+                  "id": "correct",
+                  "label": "Snapshot kèm SHA-256"
+                }
+              ],
+              "feedback": "Tên bảng không bảo đảm dữ liệu giữ nguyên."
+            },
+            {
+              "kind": "choice",
+              "id": "output",
+              "label": "Truy metric về mô hình",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Gắn artifact và metric dưới cùng run ID"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Chỉ lưu điểm làm tròn"
+                }
+              ],
+              "feedback": "Run là mối liên hệ giữa cấu hình và đầu ra."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "repro.tools.variants",
+      "fixtureRef": "repro.tools.fixtures",
+      "variants": [
+        {
+          "id": "repro.tools.a",
+          "context": "Đồng đội cần chạy lại từ mã commit.",
+          "solution": "Git xác nhận phiên bản code. Lockfile khóa dependency. RNG seed làm tính ngẫu nhiên lặp lại trong phạm vi hỗ trợ. MLflow theo dõi run.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "code",
+              "label": "Giữ phiên bản code cho lượt chạy",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Git commit SHA hoặc tag trỏ commit"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Tên thư mục cùng ngày"
+                }
+              ],
+              "feedback": "Commit trỏ đến snapshot của code."
+            },
+            {
+              "kind": "choice",
+              "id": "rng",
+              "label": "Tạo bộ sinh NumPy theo phạm vi của run",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Chỉ đặt random.seed cho thư viện chuẩn"
+                },
+                {
+                  "id": "correct",
+                  "label": "numpy.random.default_rng(seed)"
+                }
+              ],
+              "feedback": "Hai thư viện có bộ sinh riêng."
+            },
+            {
+              "kind": "choice",
+              "id": "tracking",
+              "label": "Nhóm metric và artifact theo lần chạy",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "MLflow Tracking hoặc manifest tương đương"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Cùng tên file model.joblib ở mọi lần"
+                }
+              ],
+              "feedback": "Run ID phân biệt các lần tạo."
+            }
+          ]
+        },
+        {
+          "id": "repro.tools.b",
+          "context": "Hai notebook đang dùng RNG khác nhau.",
+          "solution": "Git xác nhận phiên bản code. Lockfile khóa dependency. RNG seed làm tính ngẫu nhiên lặp lại trong phạm vi hỗ trợ. MLflow theo dõi run.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "code",
+              "label": "Giữ phiên bản code cho lượt chạy",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Tên thư mục cùng ngày"
+                },
+                {
+                  "id": "correct",
+                  "label": "Git commit SHA hoặc tag trỏ commit"
+                }
+              ],
+              "feedback": "Commit trỏ đến snapshot của code."
+            },
+            {
+              "kind": "choice",
+              "id": "rng",
+              "label": "Tạo bộ sinh NumPy theo phạm vi của run",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "numpy.random.default_rng(seed)"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Chỉ đặt random.seed cho thư viện chuẩn"
+                }
+              ],
+              "feedback": "Hai thư viện có bộ sinh riêng."
+            },
+            {
+              "kind": "choice",
+              "id": "tracking",
+              "label": "Nhóm metric và artifact theo lần chạy",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Cùng tên file model.joblib ở mọi lần"
+                },
+                {
+                  "id": "correct",
+                  "label": "MLflow Tracking hoặc manifest tương đương"
+                }
+              ],
+              "feedback": "Run ID phân biệt các lần tạo."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "repro.pitfalls.variants",
+      "fixtureRef": "repro.pitfalls.fixtures",
+      "variants": [
+        {
+          "id": "repro.pitfalls.a",
+          "context": "Run tái lập dùng SQL trên bảng hiện hành và đổi driver.",
+          "solution": "So snapshot, lockfile, backend và thiết bị. Đo sai lệch theo dung sai hợp lý thay vì chỉ nhìn seed.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "data",
+              "label": "Bảng đã bị backfill",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Lấy snapshot với checksum đã lưu"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Giữ query hiện tại và đổi seed"
+                }
+              ],
+              "feedback": "Seed không khôi phục các dòng đã đổi."
+            },
+            {
+              "kind": "choice",
+              "id": "hardware",
+              "label": "So hai lượt chạy khác backend",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Bitwise match được bảo đảm chỉ nhờ seed"
+                },
+                {
+                  "id": "correct",
+                  "label": "Ghi backend và kiểm số liệu trong tolerance có căn cứ"
+                }
+              ],
+              "feedback": "Phép toán song song có thể khác thứ tự tính."
+            }
+          ]
+        },
+        {
+          "id": "repro.pitfalls.b",
+          "context": "Hai máy cùng seed nhưng dùng CPU/GPU khác nhau.",
+          "solution": "So snapshot, lockfile, backend và thiết bị. Đo sai lệch theo dung sai hợp lý thay vì chỉ nhìn seed.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "data",
+              "label": "Bảng đã bị backfill",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Giữ query hiện tại và đổi seed"
+                },
+                {
+                  "id": "correct",
+                  "label": "Lấy snapshot với checksum đã lưu"
+                }
+              ],
+              "feedback": "Seed không khôi phục các dòng đã đổi."
+            },
+            {
+              "kind": "choice",
+              "id": "hardware",
+              "label": "So hai lượt chạy khác backend",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Ghi backend và kiểm số liệu trong tolerance có căn cứ"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Bitwise match được bảo đảm chỉ nhờ seed"
+                }
+              ],
+              "feedback": "Phép toán song song có thể khác thứ tự tính."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "repro.manifest.variants",
+      "fixtureRef": "repro.manifest.fixtures",
+      "variants": [
+        {
+          "id": "repro.manifest.a",
+          "context": "Tái dựng lượt đo thời gian giao.",
+          "solution": "Manifest đủ lineage, checksum và bootstrap_mean. Hai lần cùng bộ đầu vào phải cho cùng kết quả.",
+          "fields": [],
+          "exercise": {
+            "kind": "code",
+            "lab": {
+              "kind": "code",
+              "id": "repro.manifest.0",
+              "title": "Tái chạy theo run ID và xuất manifest",
+              "description": "Dùng reproduce(run) đọc data.json. Tạo manifest.json gồm run_id, commit, lock, environment, artifact, config, data_sha256 và metrics. data_sha256 là SHA-256 của JSON values với separators=(\",\", \":\") và UTF-8. Dùng bộ sinh Random(config[\"seed\"]) riêng. Mỗi bootstrap replicate chọn len(values) mẫu có hoàn lại bằng chỉ số int(rng.random() * len(values)). metrics.bootstrap_mean là trung bình các mean, làm tròn 6 chữ số. Đây là artifact của bài mô phỏng, chạy Python chuẩn.",
+              "language": "python",
+              "packages": "standard",
+              "starter": "# Viết lời giải ở đây.\n",
+              "fixtures": [
+                {
+                  "id": "case.0",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"run_id\":\"delivery-042\",\"commit\":\"b8ad002\",\"lock\":\"python314-linux-v3\",\"environment\":\"CPython 3.14 CPU\",\"artifact\":\"baseline-042.json\",\"config\":{\"seed\":42,\"replicates\":20},\"values\":[2,4,4,8,15]}"
+                    }
+                  ],
+                  "tables": []
+                },
+                {
+                  "id": "case.1",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"run_id\":\"edge-1\",\"commit\":\"8ab4551\",\"lock\":\"python314-cpu-v2\",\"environment\":\"CPython 3.14 CPU\",\"artifact\":\"baseline-edge.json\",\"config\":{\"seed\":6,\"replicates\":5},\"values\":[7,7]}"
+                    }
+                  ],
+                  "tables": []
+                }
+              ],
+              "contract": {
+                "output": "file",
+                "filename": "manifest.json",
+                "functions": [
+                  "reproduce"
+                ],
+                "vectorized": false
+              }
+            },
+            "expected": [
+              {
+                "run_id": "delivery-042",
+                "commit": "b8ad002",
+                "lock": "python314-linux-v3",
+                "environment": "CPython 3.14 CPU",
+                "artifact": "baseline-042.json",
+                "config": {
+                  "seed": 42,
+                  "replicates": 20
+                },
+                "data_sha256": "e2ed35156bdc026bd9dbf0cbd1e9fc59ee6d8a18353f2719ce0dc3b9c58a312c",
+                "metrics": {
+                  "bootstrap_mean": 6.58
+                }
+              },
+              {
+                "run_id": "edge-1",
+                "commit": "8ab4551",
+                "lock": "python314-cpu-v2",
+                "environment": "CPython 3.14 CPU",
+                "artifact": "baseline-edge.json",
+                "config": {
+                  "seed": 6,
+                  "replicates": 5
+                },
+                "data_sha256": "bdb94c722349d3200644baef90a49ec12fa44af2d6bf5f2acffdd09b68e62011",
+                "metrics": {
+                  "bootstrap_mean": 7
+                }
+              }
+            ],
+            "solution": "import hashlib\nimport json\nfrom pathlib import Path\nfrom random import Random\nfrom statistics import mean\n\ndef reproduce(run):\n    values = run[\"values\"]\n    snapshot = json.dumps(values, separators=(\",\", \":\")).encode(\"utf8\")\n    config = run[\"config\"]\n    rng = Random(config[\"seed\"])\n    estimates = []\n    for _ in range(config[\"replicates\"]):\n        sample = [values[int(rng.random() * len(values))] for _ in values]\n        estimates.append(mean(sample))\n    manifest = {key: run[key] for key in (\"run_id\", \"commit\", \"lock\", \"environment\", \"artifact\", \"config\")}\n    manifest[\"data_sha256\"] = hashlib.sha256(snapshot).hexdigest()\n    manifest[\"metrics\"] = {\"bootstrap_mean\": round(mean(estimates), 6)}\n    return manifest\n\nrun = json.loads(Path(\"data.json\").read_text(encoding=\"utf8\"))\nPath(\"manifest.json\").write_text(json.dumps(reproduce(run)), encoding=\"utf8\")\n",
+            "tolerance": 0.000001,
+            "feedback": "Đối chiếu đầu ra trên các bộ dữ liệu. Kiểm tên biến hoặc tệp, đơn vị và trường hợp biên."
+          }
+        },
+        {
+          "id": "repro.manifest.b",
+          "context": "Tái dựng lượt đo thời gian xử lý.",
+          "solution": "Manifest đủ lineage, checksum và bootstrap_mean. Hai lần cùng bộ đầu vào phải cho cùng kết quả.",
+          "fields": [],
+          "exercise": {
+            "kind": "code",
+            "lab": {
+              "kind": "code",
+              "id": "repro.manifest.1",
+              "title": "Tái chạy theo run ID và xuất manifest",
+              "description": "Dùng reproduce(run) đọc data.json. Tạo manifest.json gồm run_id, commit, lock, environment, artifact, config, data_sha256 và metrics. data_sha256 là SHA-256 của JSON values với separators=(\",\", \":\") và UTF-8. Dùng bộ sinh Random(config[\"seed\"]) riêng. Mỗi bootstrap replicate chọn len(values) mẫu có hoàn lại bằng chỉ số int(rng.random() * len(values)). metrics.bootstrap_mean là trung bình các mean, làm tròn 6 chữ số. Đây là artifact của bài mô phỏng, chạy Python chuẩn.",
+              "language": "python",
+              "packages": "standard",
+              "starter": "# Viết lời giải ở đây.\n",
+              "fixtures": [
+                {
+                  "id": "case.0",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"run_id\":\"queue-108\",\"commit\":\"c7ab105\",\"lock\":\"python314-cpu-v2\",\"environment\":\"CPython 3.14 CPU\",\"artifact\":\"baseline-108.json\",\"config\":{\"seed\":17,\"replicates\":37},\"values\":[0,1,9,9,11,12]}"
+                    }
+                  ],
+                  "tables": []
+                },
+                {
+                  "id": "case.1",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"run_id\":\"edge-1\",\"commit\":\"8ab4551\",\"lock\":\"python314-cpu-v2\",\"environment\":\"CPython 3.14 CPU\",\"artifact\":\"baseline-edge.json\",\"config\":{\"seed\":6,\"replicates\":5},\"values\":[7,7]}"
+                    }
+                  ],
+                  "tables": []
+                }
+              ],
+              "contract": {
+                "output": "file",
+                "filename": "manifest.json",
+                "functions": [
+                  "reproduce"
+                ],
+                "vectorized": false
+              }
+            },
+            "expected": [
+              {
+                "run_id": "queue-108",
+                "commit": "c7ab105",
+                "lock": "python314-cpu-v2",
+                "environment": "CPython 3.14 CPU",
+                "artifact": "baseline-108.json",
+                "config": {
+                  "seed": 17,
+                  "replicates": 37
+                },
+                "data_sha256": "a56414a1f787993a73877cfd977652d9b20743a6fe0be53f6e61748365b06e50",
+                "metrics": {
+                  "bootstrap_mean": 7.067568
+                }
+              },
+              {
+                "run_id": "edge-1",
+                "commit": "8ab4551",
+                "lock": "python314-cpu-v2",
+                "environment": "CPython 3.14 CPU",
+                "artifact": "baseline-edge.json",
+                "config": {
+                  "seed": 6,
+                  "replicates": 5
+                },
+                "data_sha256": "bdb94c722349d3200644baef90a49ec12fa44af2d6bf5f2acffdd09b68e62011",
+                "metrics": {
+                  "bootstrap_mean": 7
+                }
+              }
+            ],
+            "solution": "import hashlib\nimport json\nfrom pathlib import Path\nfrom random import Random\nfrom statistics import mean\n\ndef reproduce(run):\n    values = run[\"values\"]\n    snapshot = json.dumps(values, separators=(\",\", \":\")).encode(\"utf8\")\n    config = run[\"config\"]\n    rng = Random(config[\"seed\"])\n    estimates = []\n    for _ in range(config[\"replicates\"]):\n        sample = [values[int(rng.random() * len(values))] for _ in values]\n        estimates.append(mean(sample))\n    manifest = {key: run[key] for key in (\"run_id\", \"commit\", \"lock\", \"environment\", \"artifact\", \"config\")}\n    manifest[\"data_sha256\"] = hashlib.sha256(snapshot).hexdigest()\n    manifest[\"metrics\"] = {\"bootstrap_mean\": round(mean(estimates), 6)}\n    return manifest\n\nrun = json.loads(Path(\"data.json\").read_text(encoding=\"utf8\"))\nPath(\"manifest.json\").write_text(json.dumps(reproduce(run)), encoding=\"utf8\")\n",
+            "tolerance": 0.000001,
+            "feedback": "Đối chiếu đầu ra trên các bộ dữ liệu. Kiểm tên biến hoặc tệp, đơn vị và trường hợp biên."
+          }
+        }
+      ]
+    }
+  ],
+  "integrity": {
+    "sha256": "dcedebb2ed4750dead7c2e9cb263ae990adad8a1f8364321329e3dbba67f29c2",
+    "sizeBytes": 16146
+  }
+}

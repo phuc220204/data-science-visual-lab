@@ -1,0 +1,1243 @@
+{
+  "lesson": {
+    "schemaVersion": 1,
+    "id": "topic.94",
+    "topicId": 94,
+    "scope": "topic",
+    "status": "review",
+    "revision": 1,
+    "title": "Experiment Design",
+    "objectives": [
+      {
+        "id": "experiment-design.concept",
+        "text": "Chọn đơn vị và hiểu tác dụng của power."
+      },
+      {
+        "id": "experiment-design.tool",
+        "text": "Kết hợp baseline, alpha, power, MDE và hash."
+      },
+      {
+        "id": "experiment-design.bug",
+        "text": "Sửa kế hoạch dừng và split."
+      },
+      {
+        "id": "experiment-design.plan",
+        "text": "Lắp kế hoạch giả thuyết, unit, cỡ mẫu và tiêu chí."
+      },
+      {
+        "id": "experiment-design.practice",
+        "text": "Tính power xấp xỉ và assignment có thể lặp lại."
+      }
+    ],
+    "sourceRefs": [
+      {
+        "section": "objective",
+        "itemIndex": 0
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 0
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 1
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 2
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 3
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 4
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 5
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 6
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 7
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 0
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 1
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 0
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 0
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 1
+      },
+      {
+        "section": "doneCriteria",
+        "itemIndex": 0
+      }
+    ],
+    "sources": [
+      "experiment-design.source1"
+    ],
+    "game": {
+      "type": "CODE_REFACTOR_LAB",
+      "language": "python",
+      "mode": "runtime",
+      "starterRef": "abdesign.plan.0",
+      "allowedCommandIds": [
+        "run",
+        "submit"
+      ]
+    },
+    "challenges": [
+      {
+        "id": "experiment-design.concept",
+        "pillar": "essence",
+        "required": true,
+        "prompt": "Ghép randomization, unit và MDE",
+        "variantSetId": "experiment-design.concept.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "experiment-design.concept.fixtures"
+        },
+        "hints": [
+          "Đọc tình huống.",
+          "Xác định điều cần kiểm.",
+          "Đối chiếu với ví dụ trong Khám phá."
+        ]
+      },
+      {
+        "id": "experiment-design.tool",
+        "pillar": "tooling",
+        "required": true,
+        "prompt": "Chọn input power và kỹ thuật gán ổn định",
+        "variantSetId": "experiment-design.tool.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "experiment-design.tool.fixtures"
+        },
+        "hints": [
+          "Đọc tình huống.",
+          "Xác định điều cần kiểm.",
+          "Đối chiếu với ví dụ trong Khám phá."
+        ]
+      },
+      {
+        "id": "experiment-design.bug",
+        "pillar": "pitfall",
+        "required": true,
+        "prompt": "Chặn peeking và sai đơn vị phân tích",
+        "variantSetId": "experiment-design.bug.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "experiment-design.bug.fixtures"
+        },
+        "hints": [
+          "Đọc tình huống.",
+          "Xác định điều cần kiểm.",
+          "Đối chiếu với ví dụ trong Khám phá."
+        ]
+      },
+      {
+        "id": "experiment-design.plan",
+        "pillar": "practice",
+        "required": true,
+        "prompt": "Xuất experiment design có stopping và guardrail",
+        "variantSetId": "experiment-design.plan.variants",
+        "validator": {
+          "id": "engine.artifact",
+          "version": 1,
+          "fixtureRef": "experiment-design.plan.fixtures"
+        },
+        "hints": [
+          "Chốt người đủ điều kiện.",
+          "Giữ unit nhất quán.",
+          "Ghi stopping và an toàn vận hành."
+        ]
+      },
+      {
+        "id": "experiment-design.practice",
+        "pillar": "practice",
+        "required": true,
+        "prompt": "Tính cỡ mẫu và gán nhóm thử",
+        "variantSetId": "experiment-design.practice.variants",
+        "validator": {
+          "id": "runtime.code",
+          "version": 1,
+          "fixtureRef": "experiment-design.practice.fixtures"
+        },
+        "hints": [
+          "Đọc tên cột và hợp đồng đầu ra.",
+          "Chạy thử với fixture đang mở.",
+          "Kiểm trường hợp biên trước khi nộp."
+        ]
+      }
+    ],
+    "coverage": [
+      {
+        "section": "objective",
+        "itemIndex": 0,
+        "competencyId": "experiment-design.plan",
+        "challengeIds": [
+          "experiment-design.plan",
+          "experiment-design.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 0,
+        "competencyId": "experiment-design.concept",
+        "challengeIds": [
+          "experiment-design.concept",
+          "experiment-design.tool",
+          "experiment-design.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 1,
+        "competencyId": "experiment-design.concept",
+        "challengeIds": [
+          "experiment-design.concept",
+          "experiment-design.plan"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 2,
+        "competencyId": "experiment-design.concept",
+        "challengeIds": [
+          "experiment-design.concept",
+          "experiment-design.bug",
+          "experiment-design.plan"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 3,
+        "competencyId": "experiment-design.concept",
+        "challengeIds": [
+          "experiment-design.concept",
+          "experiment-design.tool",
+          "experiment-design.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 4,
+        "competencyId": "experiment-design.plan",
+        "challengeIds": [
+          "experiment-design.plan"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 5,
+        "competencyId": "experiment-design.bug",
+        "challengeIds": [
+          "experiment-design.bug",
+          "experiment-design.plan"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 6,
+        "competencyId": "experiment-design.plan",
+        "challengeIds": [
+          "experiment-design.plan"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 7,
+        "competencyId": "experiment-design.concept",
+        "challengeIds": [
+          "experiment-design.concept",
+          "experiment-design.plan"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 0,
+        "competencyId": "experiment-design.tool",
+        "challengeIds": [
+          "experiment-design.tool",
+          "experiment-design.practice"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 1,
+        "competencyId": "experiment-design.tool",
+        "challengeIds": [
+          "experiment-design.tool",
+          "experiment-design.practice"
+        ]
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 0,
+        "competencyId": "experiment-design.plan",
+        "challengeIds": [
+          "experiment-design.plan",
+          "experiment-design.practice"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 0,
+        "competencyId": "experiment-design.bug",
+        "challengeIds": [
+          "experiment-design.bug",
+          "experiment-design.plan"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 1,
+        "competencyId": "experiment-design.bug",
+        "challengeIds": [
+          "experiment-design.bug",
+          "experiment-design.plan"
+        ]
+      },
+      {
+        "section": "doneCriteria",
+        "itemIndex": 0,
+        "competencyId": "experiment-design.plan",
+        "challengeIds": [
+          "experiment-design.plan",
+          "experiment-design.practice"
+        ]
+      }
+    ],
+    "passPolicy": {
+      "requiredPillars": [
+        "essence",
+        "tooling",
+        "pitfall",
+        "practice"
+      ]
+    }
+  },
+  "labs": [
+    {
+      "kind": "decision",
+      "id": "abdesign.plan.0",
+      "title": "Lắp kế hoạch thử nghiệm trước khi chạy",
+      "description": "So thay đổi checkout. Định nghĩa phạm vi, unit, MDE, guardrail và stopping trước khi thấy số liệu.",
+      "stages": [
+        {
+          "id": "hypothesis",
+          "label": "Giả thuyết và population",
+          "options": [
+            {
+              "id": "a",
+              "label": "User đủ điều kiện, treatment đổi bước checkout, control giữ hiện hành",
+              "note": "Population gắn quyết định sản phẩm."
+            },
+            {
+              "id": "b",
+              "label": "Thử với mọi event bất kỳ",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "unit",
+          "label": "Gán và phân tích",
+          "options": [
+            {
+              "id": "a",
+              "label": "Gán theo user nhưng coi event độc lập",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "b",
+              "label": "Randomization theo user, đo conversion theo user",
+              "note": "Đơn vị suy luận cần khớp randomization hoặc điều chỉnh phụ thuộc."
+            }
+          ]
+        },
+        {
+          "id": "power",
+          "label": "Cỡ mẫu và thời gian",
+          "options": [
+            {
+              "id": "a",
+              "label": "Chốt MDE, alpha, power và cửa sổ trước",
+              "note": "Phép kiểm fixed horizon đòi kế hoạch dừng cố định."
+            },
+            {
+              "id": "b",
+              "label": "Đọc p hàng giờ rồi dừng khi đẹp",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "guard",
+          "label": "Guardrail và hệ quả",
+          "options": [
+            {
+              "id": "a",
+              "label": "Chỉ đo conversion và bỏ tổn hại phụ",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "b",
+              "label": "Theo dõi refund, lỗi checkout và novelty",
+              "note": "Guardrail định nghĩa trước giúp quyết định dừng vì tác hại."
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "kind": "table",
+        "columns": [
+          "Tham số",
+          "Giá trị ca này"
+        ],
+        "rows": [
+          [
+            "Baseline",
+            0.12
+          ],
+          [
+            "MDE điểm %",
+            2
+          ],
+          [
+            "Power",
+            0.8
+          ]
+        ]
+      },
+      "exportTitle": "Kế hoạch phân tích A/B"
+    },
+    {
+      "kind": "decision",
+      "id": "abdesign.plan.1",
+      "title": "Lắp kế hoạch thử nghiệm trước khi chạy",
+      "description": "So thay đổi checkout. Định nghĩa phạm vi, unit, MDE, guardrail và stopping trước khi thấy số liệu.",
+      "stages": [
+        {
+          "id": "hypothesis",
+          "label": "Giả thuyết và population",
+          "options": [
+            {
+              "id": "a",
+              "label": "User đủ điều kiện, treatment đổi bước checkout, control giữ hiện hành",
+              "note": "Population gắn quyết định sản phẩm."
+            },
+            {
+              "id": "b",
+              "label": "Thử với mọi event bất kỳ",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "unit",
+          "label": "Gán và phân tích",
+          "options": [
+            {
+              "id": "a",
+              "label": "Gán theo user nhưng coi event độc lập",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "b",
+              "label": "Randomization theo user, đo conversion theo user",
+              "note": "Đơn vị suy luận cần khớp randomization hoặc điều chỉnh phụ thuộc."
+            }
+          ]
+        },
+        {
+          "id": "power",
+          "label": "Cỡ mẫu và thời gian",
+          "options": [
+            {
+              "id": "a",
+              "label": "Chốt MDE, alpha, power và cửa sổ trước",
+              "note": "Phép kiểm fixed horizon đòi kế hoạch dừng cố định."
+            },
+            {
+              "id": "b",
+              "label": "Đọc p hàng giờ rồi dừng khi đẹp",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "guard",
+          "label": "Guardrail và hệ quả",
+          "options": [
+            {
+              "id": "a",
+              "label": "Chỉ đo conversion và bỏ tổn hại phụ",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "b",
+              "label": "Theo dõi refund, lỗi checkout và novelty",
+              "note": "Guardrail định nghĩa trước giúp quyết định dừng vì tác hại."
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "kind": "table",
+        "columns": [
+          "Tham số",
+          "Giá trị ca này"
+        ],
+        "rows": [
+          [
+            "Baseline",
+            0.25
+          ],
+          [
+            "MDE điểm %",
+            3.5000000000000004
+          ],
+          [
+            "Power",
+            0.9
+          ]
+        ]
+      },
+      "exportTitle": "Kế hoạch phân tích A/B"
+    }
+  ],
+  "guide": {
+    "intro": "Thiết kế A/B trước khi nhìn kết quả. Chốt giả thuyết, nhóm, cỡ mẫu, metrics, guardrail và điều kiện dừng để giảm p-hacking.",
+    "next": "Xuất kế hoạch phân tích, rồi tính cỡ mẫu xấp xỉ và kiểm gán nhóm.",
+    "methods": [
+      {
+        "label": "Gán nhóm và độ độc lập",
+        "description": "Chốt population, unit randomization, control và treatment. Giữ nhóm ổn định. Nếu user tương tác thành mạng, xem spillover và cân randomization theo cụm."
+      },
+      {
+        "label": "Cỡ mẫu theo thay đổi cần phát hiện",
+        "description": "Dùng baseline, alpha, power và MDE. Tính n trước thu dữ liệu theo giả định. Khi theo cụm cần tính phụ thuộc. Dùng primary metric, secondary và guardrail."
+      },
+      {
+        "label": "Pre-analysis plan",
+        "description": "Ghi stopping rule và cửa sổ. Kiểm sample ratio, nhãn trễ và novelty effect. Dừng vì tác hại theo guardrail đã định. Ghi cách xử lý sai lệch phân nhóm và tiêu chí ra quyết định."
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "experiment-design.source1",
+      "publisher": "NIST",
+      "title": "Two proportions",
+      "url": "https://www.itl.nist.gov/div898/handbook/prc/section3/prc33.htm",
+      "purpose": "Đối chiếu xấp xỉ chuẩn khi đo chênh tỷ lệ.",
+      "versionScope": "Tài liệu tham chiếu",
+      "retrievedOn": "2026-11-26",
+      "topicIds": [
+        94
+      ],
+      "licenseStatus": "reference_link_only_no_copied_assets",
+      "attribution": "NIST",
+      "notes": "Đọc sâu tùy chọn."
+    }
+  ],
+  "variantSets": [
+    {
+      "id": "experiment-design.concept.variants",
+      "fixtureRef": "experiment-design.concept.fixtures",
+      "variants": [
+        {
+          "id": "experiment-design.concept.a",
+          "context": "Một user tạo nhiều checkout.",
+          "solution": "Gán và phân tích theo unit phù hợp. MDE định cỡ hiệu ứng cần phát hiện.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "unit",
+              "label": "Một user có nhiều event liên quan",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Gán nhóm theo user và phân tích theo user/unit phù hợp"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Coi event độc lập dù cùng user"
+                }
+              ],
+              "feedback": "User là đơn vị được gán."
+            },
+            {
+              "kind": "choice",
+              "id": "mde",
+              "label": "MDE là gì?",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "p-value của lần look gần nhất"
+                },
+                {
+                  "id": "correct",
+                  "label": "Mức hiệu ứng nhỏ nhất cần có khả năng phát hiện"
+                }
+              ],
+              "feedback": "Cỡ mẫu phụ thuộc mức hiệu ứng."
+            }
+          ]
+        },
+        {
+          "id": "experiment-design.concept.b",
+          "context": "Chỉ thay đổi đủ lớn mới đáng triển khai.",
+          "solution": "Gán và phân tích theo unit phù hợp. MDE định cỡ hiệu ứng cần phát hiện.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "unit",
+              "label": "Một user có nhiều event liên quan",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Coi event độc lập dù cùng user"
+                },
+                {
+                  "id": "correct",
+                  "label": "Gán nhóm theo user và phân tích theo user/unit phù hợp"
+                }
+              ],
+              "feedback": "User là đơn vị được gán."
+            },
+            {
+              "kind": "choice",
+              "id": "mde",
+              "label": "MDE là gì?",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Mức hiệu ứng nhỏ nhất cần có khả năng phát hiện"
+                },
+                {
+                  "id": "wrong",
+                  "label": "p-value của lần look gần nhất"
+                }
+              ],
+              "feedback": "Cỡ mẫu phụ thuộc mức hiệu ứng."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "experiment-design.tool.variants",
+      "fixtureRef": "experiment-design.tool.fixtures",
+      "variants": [
+        {
+          "id": "experiment-design.tool.a",
+          "context": "Tính n trước chạy.",
+          "solution": "Cỡ mẫu dùng baseline/alpha/power/MDE. Cùng user và salt giữ assignment.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "sample",
+              "label": "Input của phép tính power cho hai tỷ lệ",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Baseline, MDE, alpha và power"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Chỉ số user hiện có"
+                }
+              ],
+              "feedback": "Cần thống kê và mục tiêu thực tế."
+            },
+            {
+              "kind": "choice",
+              "id": "stable",
+              "label": "Cứ cùng user tìm cùng arm",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Gán ngẫu nhiên lại mỗi request"
+                },
+                {
+                  "id": "correct",
+                  "label": "Hash cố định với salt versioned"
+                }
+              ],
+              "feedback": "Gán cố định tránh crossover ngoài ý muốn."
+            }
+          ]
+        },
+        {
+          "id": "experiment-design.tool.b",
+          "context": "Một người quay lại ngày sau.",
+          "solution": "Cỡ mẫu dùng baseline/alpha/power/MDE. Cùng user và salt giữ assignment.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "sample",
+              "label": "Input của phép tính power cho hai tỷ lệ",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Chỉ số user hiện có"
+                },
+                {
+                  "id": "correct",
+                  "label": "Baseline, MDE, alpha và power"
+                }
+              ],
+              "feedback": "Cần thống kê và mục tiêu thực tế."
+            },
+            {
+              "kind": "choice",
+              "id": "stable",
+              "label": "Cứ cùng user tìm cùng arm",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Hash cố định với salt versioned"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Gán ngẫu nhiên lại mỗi request"
+                }
+              ],
+              "feedback": "Gán cố định tránh crossover ngoài ý muốn."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "experiment-design.bug.variants",
+      "fixtureRef": "experiment-design.bug.fixtures",
+      "variants": [
+        {
+          "id": "experiment-design.bug.a",
+          "context": "Thấy p nhỏ sau hai tiếng và muốn dừng ngay.",
+          "solution": "Áp stopping rule hoặc sequential design đã định. Điều chỉnh phụ thuộc theo cụm.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "peek",
+              "label": "Fixed horizon, p nhỏ khi chưa đủ mẫu",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Theo stopping đã chốt trừ guardrail thiết kế"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Dừng ngay cho mỗi p<.05"
+                }
+              ],
+              "feedback": "Peeking phá kiểm fixed horizon."
+            },
+            {
+              "kind": "choice",
+              "id": "cluster",
+              "label": "Đơn vị randomization là team",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Coi mọi employee độc lập"
+                },
+                {
+                  "id": "correct",
+                  "label": "Phân tích theo team hoặc điều chỉnh cluster"
+                }
+              ],
+              "feedback": "Observations trong team có thể tương quan."
+            }
+          ]
+        },
+        {
+          "id": "experiment-design.bug.b",
+          "context": "Gán theo team nhưng phân tích hàng nhân viên độc lập.",
+          "solution": "Áp stopping rule hoặc sequential design đã định. Điều chỉnh phụ thuộc theo cụm.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "peek",
+              "label": "Fixed horizon, p nhỏ khi chưa đủ mẫu",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Dừng ngay cho mỗi p<.05"
+                },
+                {
+                  "id": "correct",
+                  "label": "Theo stopping đã chốt trừ guardrail thiết kế"
+                }
+              ],
+              "feedback": "Peeking phá kiểm fixed horizon."
+            },
+            {
+              "kind": "choice",
+              "id": "cluster",
+              "label": "Đơn vị randomization là team",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Phân tích theo team hoặc điều chỉnh cluster"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Coi mọi employee độc lập"
+                }
+              ],
+              "feedback": "Observations trong team có thể tương quan."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "experiment-design.plan.variants",
+      "fixtureRef": "experiment-design.plan.fixtures",
+      "variants": [
+        {
+          "id": "experiment-design.plan.a",
+          "context": "Thiết kế checkout web.",
+          "solution": "Kế hoạch ghi hypothesis, main metric, guardrail, unit và stopping.",
+          "fields": [],
+          "exercise": {
+            "kind": "decision",
+            "lab": {
+              "kind": "decision",
+              "id": "abdesign.plan.0",
+              "title": "Lắp kế hoạch thử nghiệm trước khi chạy",
+              "description": "So thay đổi checkout. Định nghĩa phạm vi, unit, MDE, guardrail và stopping trước khi thấy số liệu.",
+              "stages": [
+                {
+                  "id": "hypothesis",
+                  "label": "Giả thuyết và population",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "User đủ điều kiện, treatment đổi bước checkout, control giữ hiện hành",
+                      "note": "Population gắn quyết định sản phẩm."
+                    },
+                    {
+                      "id": "b",
+                      "label": "Thử với mọi event bất kỳ",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    }
+                  ]
+                },
+                {
+                  "id": "unit",
+                  "label": "Gán và phân tích",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "Gán theo user nhưng coi event độc lập",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    },
+                    {
+                      "id": "b",
+                      "label": "Randomization theo user, đo conversion theo user",
+                      "note": "Đơn vị suy luận cần khớp randomization hoặc điều chỉnh phụ thuộc."
+                    }
+                  ]
+                },
+                {
+                  "id": "power",
+                  "label": "Cỡ mẫu và thời gian",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "Chốt MDE, alpha, power và cửa sổ trước",
+                      "note": "Phép kiểm fixed horizon đòi kế hoạch dừng cố định."
+                    },
+                    {
+                      "id": "b",
+                      "label": "Đọc p hàng giờ rồi dừng khi đẹp",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    }
+                  ]
+                },
+                {
+                  "id": "guard",
+                  "label": "Guardrail và hệ quả",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "Chỉ đo conversion và bỏ tổn hại phụ",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    },
+                    {
+                      "id": "b",
+                      "label": "Theo dõi refund, lỗi checkout và novelty",
+                      "note": "Guardrail định nghĩa trước giúp quyết định dừng vì tác hại."
+                    }
+                  ]
+                }
+              ],
+              "analysis": {
+                "kind": "table",
+                "columns": [
+                  "Tham số",
+                  "Giá trị ca này"
+                ],
+                "rows": [
+                  [
+                    "Baseline",
+                    0.12
+                  ],
+                  [
+                    "MDE điểm %",
+                    2
+                  ],
+                  [
+                    "Power",
+                    0.8
+                  ]
+                ]
+              },
+              "exportTitle": "Kế hoạch phân tích A/B"
+            },
+            "accepted": {
+              "hypothesis": [
+                "a"
+              ],
+              "unit": [
+                "b"
+              ],
+              "power": [
+                "a"
+              ],
+              "guard": [
+                "b"
+              ]
+            },
+            "solution": {
+              "kind": "decision",
+              "choices": {
+                "hypothesis": "a",
+                "unit": "b",
+                "power": "a",
+                "guard": "b"
+              }
+            },
+            "feedback": "So sánh từng lựa chọn với câu hỏi, bảng số liệu và điều kiện của tình huống."
+          }
+        },
+        {
+          "id": "experiment-design.plan.b",
+          "context": "Thiết kế CTA cho luồng khác.",
+          "solution": "Kế hoạch ghi hypothesis, main metric, guardrail, unit và stopping.",
+          "fields": [],
+          "exercise": {
+            "kind": "decision",
+            "lab": {
+              "kind": "decision",
+              "id": "abdesign.plan.1",
+              "title": "Lắp kế hoạch thử nghiệm trước khi chạy",
+              "description": "So thay đổi checkout. Định nghĩa phạm vi, unit, MDE, guardrail và stopping trước khi thấy số liệu.",
+              "stages": [
+                {
+                  "id": "hypothesis",
+                  "label": "Giả thuyết và population",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "User đủ điều kiện, treatment đổi bước checkout, control giữ hiện hành",
+                      "note": "Population gắn quyết định sản phẩm."
+                    },
+                    {
+                      "id": "b",
+                      "label": "Thử với mọi event bất kỳ",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    }
+                  ]
+                },
+                {
+                  "id": "unit",
+                  "label": "Gán và phân tích",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "Gán theo user nhưng coi event độc lập",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    },
+                    {
+                      "id": "b",
+                      "label": "Randomization theo user, đo conversion theo user",
+                      "note": "Đơn vị suy luận cần khớp randomization hoặc điều chỉnh phụ thuộc."
+                    }
+                  ]
+                },
+                {
+                  "id": "power",
+                  "label": "Cỡ mẫu và thời gian",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "Chốt MDE, alpha, power và cửa sổ trước",
+                      "note": "Phép kiểm fixed horizon đòi kế hoạch dừng cố định."
+                    },
+                    {
+                      "id": "b",
+                      "label": "Đọc p hàng giờ rồi dừng khi đẹp",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    }
+                  ]
+                },
+                {
+                  "id": "guard",
+                  "label": "Guardrail và hệ quả",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "Chỉ đo conversion và bỏ tổn hại phụ",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    },
+                    {
+                      "id": "b",
+                      "label": "Theo dõi refund, lỗi checkout và novelty",
+                      "note": "Guardrail định nghĩa trước giúp quyết định dừng vì tác hại."
+                    }
+                  ]
+                }
+              ],
+              "analysis": {
+                "kind": "table",
+                "columns": [
+                  "Tham số",
+                  "Giá trị ca này"
+                ],
+                "rows": [
+                  [
+                    "Baseline",
+                    0.25
+                  ],
+                  [
+                    "MDE điểm %",
+                    3.5000000000000004
+                  ],
+                  [
+                    "Power",
+                    0.9
+                  ]
+                ]
+              },
+              "exportTitle": "Kế hoạch phân tích A/B"
+            },
+            "accepted": {
+              "hypothesis": [
+                "a"
+              ],
+              "unit": [
+                "b"
+              ],
+              "power": [
+                "a"
+              ],
+              "guard": [
+                "b"
+              ]
+            },
+            "solution": {
+              "kind": "decision",
+              "choices": {
+                "hypothesis": "a",
+                "unit": "b",
+                "power": "a",
+                "guard": "b"
+              }
+            },
+            "feedback": "So sánh từng lựa chọn với câu hỏi, bảng số liệu và điều kiện của tình huống."
+          }
+        }
+      ]
+    },
+    {
+      "id": "experiment-design.practice.variants",
+      "fixtureRef": "experiment-design.practice.fixtures",
+      "variants": [
+        {
+          "id": "experiment-design.practice.a",
+          "context": "Tính ở baseline thấp.",
+          "solution": "Tính n mỗi arm và gán cùng user cùng salt.",
+          "fields": [],
+          "exercise": {
+            "kind": "code",
+            "lab": {
+              "kind": "code",
+              "id": "abdesign.power.0",
+              "title": "Ước lượng số mẫu và gán nhóm ổn định",
+              "description": "Viết design(data). So hai tỷ lệ độc lập, chia đều, alpha hai phía. p=baseline; q=p+delta; pbar=(p+q)/2. n mỗi arm = ceil((z_(1-alpha/2)*sqrt(2*pbar*(1-pbar)) + z_power*sqrt(p*(1-p)+q*(1-q)))² / (q-p)²). Gán nhóm ổn định bằng SHA-256 UTF-8 của salt|user. Lấy tám hex đầu, số lẻ treatment, số chẵn control. Trả n_per_arm và assignment.",
+              "language": "python",
+              "packages": "standard",
+              "starter": "# Viết lời giải ở đây.\n",
+              "fixtures": [
+                {
+                  "id": "case.0",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"baseline\":0.12,\"delta\":0.02,\"alpha\":0.05,\"power\":0.8,\"eligible\":[\"u1\",\"u2\",\"u3\",\"u4\",\"u5\"],\"salt\":\"route-check-v1\"}"
+                    }
+                  ],
+                  "tables": []
+                },
+                {
+                  "id": "case.1",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"baseline\":0.05,\"delta\":0.01,\"alpha\":0.05,\"power\":0.8,\"eligible\":[\"q1\",\"q3\",\"q8\",\"q10\"],\"salt\":\"layout-rev3\"}"
+                    }
+                  ],
+                  "tables": []
+                }
+              ],
+              "contract": {
+                "output": "result",
+                "functions": [
+                  "design"
+                ],
+                "vectorized": false
+              }
+            },
+            "expected": [
+              {
+                "n_per_arm": 4438,
+                "assignment": {
+                  "u1": "treatment",
+                  "u2": "control",
+                  "u3": "control",
+                  "u4": "control",
+                  "u5": "control"
+                }
+              },
+              {
+                "n_per_arm": 8158,
+                "assignment": {
+                  "q1": "treatment",
+                  "q3": "control",
+                  "q8": "treatment",
+                  "q10": "control"
+                }
+              }
+            ],
+            "solution": "import hashlib\nimport json\nfrom pathlib import Path\nfrom math import ceil,sqrt\nfrom statistics import NormalDist\n\ndef design(data):\n    p = data[\"baseline\"]\n    q = p + data[\"delta\"]\n    pooled = (p+q)/2\n    normal = NormalDist()\n    z_a = normal.inv_cdf(1-data[\"alpha\"]/2)\n    z_b = normal.inv_cdf(data[\"power\"])\n    n = ceil(((z_a*sqrt(2*pooled*(1-pooled)) + z_b*sqrt(p*(1-p)+q*(1-q))) / (q-p))**2)\n    choices = {}\n    for user in data[\"eligible\"]:\n        key=(data[\"salt\"]+\"|\"+user).encode(\"utf-8\")\n        bin_number = int(hashlib.sha256(key).hexdigest()[:8],16)\n        choices[user] = \"treatment\" if bin_number % 2 else \"control\"\n    return {\"n_per_arm\":n, \"assignment\":choices}\n\nresult = design(json.loads(Path(\"data.json\").read_text(encoding=\"utf8\")))\n",
+            "tolerance": 1e-8,
+            "feedback": "Đối chiếu đầu ra trên các bộ dữ liệu. Kiểm tên biến hoặc tệp, đơn vị và trường hợp biên."
+          }
+        },
+        {
+          "id": "experiment-design.practice.b",
+          "context": "Tính ở baseline cao hơn.",
+          "solution": "Tính n mỗi arm và gán cùng user cùng salt.",
+          "fields": [],
+          "exercise": {
+            "kind": "code",
+            "lab": {
+              "kind": "code",
+              "id": "abdesign.power.1",
+              "title": "Ước lượng số mẫu và gán nhóm ổn định",
+              "description": "Viết design(data). So hai tỷ lệ độc lập, chia đều, alpha hai phía. p=baseline; q=p+delta; pbar=(p+q)/2. n mỗi arm = ceil((z_(1-alpha/2)*sqrt(2*pbar*(1-pbar)) + z_power*sqrt(p*(1-p)+q*(1-q)))² / (q-p)²). Gán nhóm ổn định bằng SHA-256 UTF-8 của salt|user. Lấy tám hex đầu, số lẻ treatment, số chẵn control. Trả n_per_arm và assignment.",
+              "language": "python",
+              "packages": "standard",
+              "starter": "# Viết lời giải ở đây.\n",
+              "fixtures": [
+                {
+                  "id": "case.0",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"baseline\":0.25,\"delta\":0.035,\"alpha\":0.05,\"power\":0.9,\"eligible\":[\"u7\",\"u8\",\"u9\",\"u10\"],\"salt\":\"queue-plan-v2\"}"
+                    }
+                  ],
+                  "tables": []
+                },
+                {
+                  "id": "case.1",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"baseline\":0.05,\"delta\":0.01,\"alpha\":0.05,\"power\":0.8,\"eligible\":[\"q1\",\"q3\",\"q8\",\"q10\"],\"salt\":\"layout-rev3\"}"
+                    }
+                  ],
+                  "tables": []
+                }
+              ],
+              "contract": {
+                "output": "result",
+                "functions": [
+                  "design"
+                ],
+                "vectorized": false
+              }
+            },
+            "expected": [
+              {
+                "n_per_arm": 3360,
+                "assignment": {
+                  "u7": "treatment",
+                  "u8": "treatment",
+                  "u9": "control",
+                  "u10": "control"
+                }
+              },
+              {
+                "n_per_arm": 8158,
+                "assignment": {
+                  "q1": "treatment",
+                  "q3": "control",
+                  "q8": "treatment",
+                  "q10": "control"
+                }
+              }
+            ],
+            "solution": "import hashlib\nimport json\nfrom pathlib import Path\nfrom math import ceil,sqrt\nfrom statistics import NormalDist\n\ndef design(data):\n    p = data[\"baseline\"]\n    q = p + data[\"delta\"]\n    pooled = (p+q)/2\n    normal = NormalDist()\n    z_a = normal.inv_cdf(1-data[\"alpha\"]/2)\n    z_b = normal.inv_cdf(data[\"power\"])\n    n = ceil(((z_a*sqrt(2*pooled*(1-pooled)) + z_b*sqrt(p*(1-p)+q*(1-q))) / (q-p))**2)\n    choices = {}\n    for user in data[\"eligible\"]:\n        key=(data[\"salt\"]+\"|\"+user).encode(\"utf-8\")\n        bin_number = int(hashlib.sha256(key).hexdigest()[:8],16)\n        choices[user] = \"treatment\" if bin_number % 2 else \"control\"\n    return {\"n_per_arm\":n, \"assignment\":choices}\n\nresult = design(json.loads(Path(\"data.json\").read_text(encoding=\"utf8\")))\n",
+            "tolerance": 1e-8,
+            "feedback": "Đối chiếu đầu ra trên các bộ dữ liệu. Kiểm tên biến hoặc tệp, đơn vị và trường hợp biên."
+          }
+        }
+      ]
+    }
+  ],
+  "integrity": {
+    "sha256": "1d200a1a01ddab6f4e63a07600e0839708b2fee93487fafbaea7ad464afa7f11",
+    "sizeBytes": 19022
+  }
+}

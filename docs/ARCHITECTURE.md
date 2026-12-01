@@ -36,7 +36,7 @@ flowchart LR
 | Unit/integration | Vitest + React Testing Library | Tập trung toán, reducer, evaluator, migration, import |
 | E2E | Playwright + axe-core khi cần | Chạy flow thật, keyboard, reload, viewport; không thay simulator bằng mock trong acceptance |
 | Practice MVP | Structured builder + validator | Hiện mã tương đương, ghi rõ chưa chạy Python thật |
-| Practice sau pilot | Monaco + Pyodide trong module worker | Lazy-load, cancel/time limit, package whitelist; đánh giá lại isolation trước thực thi code không tin cậy |
+| Practice M3 | Monaco tùy chọn, Pyodide với SQLite trong worker do iframe sandbox tạo | Tài sản ghim phiên bản, giới hạn thời gian và gói NumPy/pandas, bộ chấm nhận phản hồi có kiểu |
 | Cloud tùy chọn | Supabase Auth + Postgres + RLS | Không là dependency MVP; không mở service key cho client |
 
 Không gắn version thư viện chưa kiểm chứng vào PRD. Scaffold phải kiểm tra official install guide, chọn bộ tương thích, commit `package-lock.json`, dùng `npm ci` cho lần sau và ghi version Node trong `.node-version`/`engines`. Dùng ESLint CLI trực tiếp cho script lint; không mặc định một framework CLI có mọi lệnh lịch sử.
@@ -125,19 +125,19 @@ interface AssessmentService {
 
 Các type chi tiết thuộc DATA_SCHEMA. UI không phụ thuộc `localStorage` trực tiếp. MVP evaluator synchronous thuần cho toy datasets; chuyển sang worker khi phép tính cần thiết, vẫn giữ protocol và `attemptId`.
 
-## 6. Runtime Python — sau pilot
+## 6. Runtime Python và SQLite
 
-Trạng thái runtime: `idle → loading → ready → running → success/error/timeout/canceled`. Main thread tạo `requestId`; worker nhận code/fixture đã kiểm tra, trả result đúng ID. Bỏ reply đến trễ hoặc khác revision. Hủy bằng terminate worker và tạo runtime mới khi cần. Timeout đánh giá mặc định 5 giây sau khi runtime ready; tải package có timeout riêng 30 giây, cho retry và giữ draft.
+Trạng thái runtime: `idle → loading → ready → running → success/error/timeout/canceled`. Main thread tạo `requestId`; worker nhận code/fixture đã kiểm tra, trả result đúng ID. Bỏ reply đến trễ hoặc khác revision. Hủy bằng terminate worker và tạo runtime mới khi cần. Timeout đánh giá mặc định 5 giây sau khi runtime ready; khởi động runtime và tải package có timeout riêng 30 giây, cho retry và giữ draft.
 
 Chỉ tải package trong whitelist đã pin trước. Không tự `micropip.install` thư viện bất kỳ vì code yêu cầu. Giới hạn stdout 64KB/run, input 256KB, row count theo lesson; giới hạn memory là best-effort ở browser, không hứa quota cứng. Cleanup PyProxy và biến context giữa attempts.
 
-[Pyodide khuyến nghị worker để tránh khóa UI](https://pyodide.org/en/stable/usage/webworker.html). Worker vẫn có khả năng mạng/JS tương ứng, nên **worker không là sandbox an toàn cho code thù địch**. P2 dùng origin riêng không có credentials, CSP/connect-src phù hợp và đánh giá isolation trước khi mở arbitrary code. MVP structured builder tránh phụ thuộc bài toán này. Không chạy learner code trong Next route handler.
+[Pyodide khuyến nghị worker để tránh khóa UI](https://pyodide.org/en/stable/usage/webworker.html). Worker vẫn có khả năng mạng/JS tương ứng, nên **worker không là sandbox an toàn cho code thù địch**. P2 dùng origin riêng không có credentials, CSP/connect-src phù hợp và đánh giá isolation trước khi mở arbitrary code. M3 dùng iframe opaque origin, CSP giới hạn tải assets và kênh MessageChannel cho một lần chạy. Next route phục vụ tài liệu iframe và tài sản tĩnh. Python dùng tệp MEMFS. SQLite dùng cơ sở dữ liệu trong bộ nhớ với authorizer chỉ đọc. Worker phục vụ tự học và cần đánh giá riêng trước khi mở cho mã từ nguồn không tin cậy.
 
 ## 7. Storage và đồng bộ
 
 MVP `localStorage` chỉ giữ settings và progress gọn, versioned; không giữ toàn dataset hay runtime. Giới hạn export/import 1MB; cap lịch sử 20 attempts/challenge, giữ milestone pass/evidence đang cần. Ghi debounce 300ms sau thao tác không critical; submit evidence ghi ngay và báo lỗi lưu nếu có.
 
-Adapter dùng `try/catch`, parse/schema/migrate; storage lỗi chuyển memory-only, banner “Tiến độ chưa được lưu trên máy” + export. Không xóa bản raw corrupt trước khi cho người học backup. Multi-tab MVP dùng storage event để phát hiện revision mới và cảnh báo reload, không cho last-write âm thầm xóa evidence.
+Adapter dùng `try/catch`, parse/schema/migrate; storage lỗi chuyển memory-only, banner “Tiến độ chưa được lưu trên máy” + export. Không xóa bản raw corrupt trước khi cho người học backup. Multi-tab dùng storage event và so với snapshot ngay trước khi ghi để phát hiện xung đột. Web Locks tuần tự hóa thao tác ghi ở trình duyệt hỗ trợ. Khi không có Web Locks, adapter dùng kiểm tra snapshot lạc quan.
 
 P2 Supabase: progress snapshot có `user_id`, schema version, content revision, revision CAS/updated_at; RLS theo `auth.uid()`, merge evidence theo ID. Local import vẫn được revalidate. Chưa có public API hay DB migration trong MVP.
 

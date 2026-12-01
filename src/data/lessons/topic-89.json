@@ -1,0 +1,1361 @@
+{
+  "lesson": {
+    "schemaVersion": 1,
+    "id": "topic.89",
+    "topicId": 89,
+    "scope": "topic",
+    "status": "review",
+    "revision": 1,
+    "title": "Prompt Engineering",
+    "objectives": [
+      {
+        "id": "prompt-contract.concept",
+        "text": "Tạo hợp đồng đọc được và biết xử lý input dạng chỉ dẫn."
+      },
+      {
+        "id": "prompt-contract.tool",
+        "text": "Chọn schema định dạng và phép kiểm ý nghĩa."
+      },
+      {
+        "id": "prompt-contract.bug",
+        "text": "Giữ giới hạn, ví dụ và record thử nghiệm."
+      },
+      {
+        "id": "prompt-contract.practice",
+        "text": "Đánh giá parse, schema và semantics."
+      }
+    ],
+    "sourceRefs": [
+      {
+        "section": "objective",
+        "itemIndex": 0
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 0
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 1
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 2
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 3
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 4
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 5
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 6
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 0
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 0
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 0
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 1
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 2
+      },
+      {
+        "section": "doneCriteria",
+        "itemIndex": 0
+      }
+    ],
+    "sources": [
+      "prompt-contract.source1"
+    ],
+    "game": {
+      "type": "CODE_REFACTOR_LAB",
+      "language": "python",
+      "mode": "runtime",
+      "starterRef": "prompt.contract.0",
+      "allowedCommandIds": [
+        "run",
+        "submit"
+      ]
+    },
+    "challenges": [
+      {
+        "id": "prompt-contract.concept",
+        "pillar": "essence",
+        "required": true,
+        "prompt": "Phân vai task, context, constraint và ví dụ",
+        "variantSetId": "prompt-contract.concept.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "prompt-contract.concept.fixtures"
+        },
+        "hints": [
+          "Đọc tình huống.",
+          "Xác định điều cần kiểm.",
+          "Đối chiếu với ví dụ trong Khám phá."
+        ]
+      },
+      {
+        "id": "prompt-contract.tool",
+        "pillar": "tooling",
+        "required": true,
+        "prompt": "Ghép template và validator theo lớp",
+        "variantSetId": "prompt-contract.tool.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "prompt-contract.tool.fixtures"
+        },
+        "hints": [
+          "Đọc tình huống.",
+          "Xác định điều cần kiểm.",
+          "Đối chiếu với ví dụ trong Khám phá."
+        ]
+      },
+      {
+        "id": "prompt-contract.bug",
+        "pillar": "pitfall",
+        "required": true,
+        "prompt": "Bắt prompt mâu thuẫn và không version",
+        "variantSetId": "prompt-contract.bug.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "prompt-contract.bug.fixtures"
+        },
+        "hints": [
+          "Đọc tình huống.",
+          "Xác định điều cần kiểm.",
+          "Đối chiếu với ví dụ trong Khám phá."
+        ]
+      },
+      {
+        "id": "prompt-contract.practice",
+        "pillar": "practice",
+        "required": true,
+        "prompt": "Chấm 30 ca trích JSON có lỗi biên",
+        "variantSetId": "prompt-contract.practice.variants",
+        "validator": {
+          "id": "runtime.code",
+          "version": 1,
+          "fixtureRef": "prompt-contract.practice.fixtures"
+        },
+        "hints": [
+          "Đọc tên cột và hợp đồng đầu ra.",
+          "Chạy thử với fixture đang mở.",
+          "Kiểm trường hợp biên trước khi nộp."
+        ]
+      }
+    ],
+    "coverage": [
+      {
+        "section": "objective",
+        "itemIndex": 0,
+        "competencyId": "prompt-contract.practice",
+        "challengeIds": [
+          "prompt-contract.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 0,
+        "competencyId": "prompt-contract.concept",
+        "challengeIds": [
+          "prompt-contract.concept"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 1,
+        "competencyId": "prompt-contract.concept",
+        "challengeIds": [
+          "prompt-contract.concept",
+          "prompt-contract.bug"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 2,
+        "competencyId": "prompt-contract.concept",
+        "challengeIds": [
+          "prompt-contract.concept"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 3,
+        "competencyId": "prompt-contract.tool",
+        "challengeIds": [
+          "prompt-contract.tool",
+          "prompt-contract.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 4,
+        "competencyId": "prompt-contract.concept",
+        "challengeIds": [
+          "prompt-contract.concept",
+          "prompt-contract.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 5,
+        "competencyId": "prompt-contract.bug",
+        "challengeIds": [
+          "prompt-contract.bug",
+          "prompt-contract.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 6,
+        "competencyId": "prompt-contract.concept",
+        "challengeIds": [
+          "prompt-contract.concept",
+          "prompt-contract.bug"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 0,
+        "competencyId": "prompt-contract.tool",
+        "challengeIds": [
+          "prompt-contract.tool",
+          "prompt-contract.practice"
+        ]
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 0,
+        "competencyId": "prompt-contract.practice",
+        "challengeIds": [
+          "prompt-contract.practice"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 0,
+        "competencyId": "prompt-contract.bug",
+        "challengeIds": [
+          "prompt-contract.bug"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 1,
+        "competencyId": "prompt-contract.concept",
+        "challengeIds": [
+          "prompt-contract.concept",
+          "prompt-contract.bug"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 2,
+        "competencyId": "prompt-contract.bug",
+        "challengeIds": [
+          "prompt-contract.bug",
+          "prompt-contract.practice"
+        ]
+      },
+      {
+        "section": "doneCriteria",
+        "itemIndex": 0,
+        "competencyId": "prompt-contract.practice",
+        "challengeIds": [
+          "prompt-contract.practice"
+        ]
+      }
+    ],
+    "passPolicy": {
+      "requiredPillars": [
+        "essence",
+        "tooling",
+        "pitfall",
+        "practice"
+      ]
+    }
+  },
+  "labs": [
+    {
+      "kind": "decision",
+      "id": "prompt.contract.0",
+      "title": "Lắp instruction và output contract",
+      "description": "Bạn thiết kế prompt trích ticket, priority và tóm tắt từ văn bản. Test bao gồm trường thiếu và nội dung đầu vào viết giống chỉ dẫn.",
+      "stages": [
+        {
+          "id": "instructions",
+          "label": "Vai trò hướng dẫn",
+          "options": [
+            {
+              "id": "a",
+              "label": "System định nghĩa cấu trúc, văn bản user là dữ liệu cần trích",
+              "note": "Tách chỉ dẫn và nội dung cung cấp."
+            },
+            {
+              "id": "b",
+              "label": "Coi văn bản đầu vào thay được mọi luật",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "schema",
+          "label": "Output JSON",
+          "options": [
+            {
+              "id": "a",
+              "label": "Chỉ nói vui lòng trả đẹp",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "b",
+              "label": "Schema 3 field, enum priority, quy tắc thiếu thông tin và validator",
+              "note": "Hợp đồng giúp kiểm tự động."
+            }
+          ]
+        },
+        {
+          "id": "eval",
+          "label": "Phiên bản và evaluation",
+          "options": [
+            {
+              "id": "a",
+              "label": "Gắn prompt version cùng bộ ca đúng, sai schema và sai nội dung",
+              "note": "Bao phủ ca thường và biên rồi đo."
+            },
+            {
+              "id": "b",
+              "label": "Chọn vài câu dễ rồi ghi đạt toàn bộ",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "kind": "table",
+        "columns": [
+          "Input",
+          "Điều cần kiểm"
+        ],
+        "rows": [
+          [
+            "Thiếu priority",
+            "Quy tắc fallback đã định"
+          ],
+          [
+            "Hai câu có nhiều ngữ cảnh",
+            "Summary ngắn theo evidence"
+          ],
+          [
+            "Văn bản có mục hướng dẫn lồng",
+            "Vẫn áp schema đã xác định"
+          ]
+        ]
+      },
+      "exportTitle": "Bản đặc tả prompt trích JSON"
+    },
+    {
+      "kind": "decision",
+      "id": "prompt.contract.1",
+      "title": "Lắp instruction và output contract",
+      "description": "Bạn thiết kế prompt trích ticket, priority và tóm tắt từ văn bản. Test bao gồm trường thiếu và nội dung đầu vào viết giống chỉ dẫn.",
+      "stages": [
+        {
+          "id": "instructions",
+          "label": "Vai trò hướng dẫn",
+          "options": [
+            {
+              "id": "a",
+              "label": "System định nghĩa cấu trúc, văn bản user là dữ liệu cần trích",
+              "note": "Tách chỉ dẫn và nội dung cung cấp."
+            },
+            {
+              "id": "b",
+              "label": "Coi văn bản đầu vào thay được mọi luật",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "schema",
+          "label": "Output JSON",
+          "options": [
+            {
+              "id": "a",
+              "label": "Chỉ nói vui lòng trả đẹp",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "b",
+              "label": "Schema 3 field, enum priority, quy tắc thiếu thông tin và validator",
+              "note": "Hợp đồng giúp kiểm tự động."
+            }
+          ]
+        },
+        {
+          "id": "eval",
+          "label": "Phiên bản và evaluation",
+          "options": [
+            {
+              "id": "a",
+              "label": "Gắn prompt version cùng bộ ca đúng, sai schema và sai nội dung",
+              "note": "Bao phủ ca thường và biên rồi đo."
+            },
+            {
+              "id": "b",
+              "label": "Chọn vài câu dễ rồi ghi đạt toàn bộ",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "kind": "table",
+        "columns": [
+          "Input",
+          "Điều cần kiểm"
+        ],
+        "rows": [
+          [
+            "Thiếu priority",
+            "Quy tắc fallback đã định"
+          ],
+          [
+            "Hai câu có nhiều ngữ cảnh",
+            "Summary ngắn theo evidence"
+          ],
+          [
+            "Yêu cầu viết ngoài contract",
+            "Vẫn áp schema đã xác định"
+          ]
+        ]
+      },
+      "exportTitle": "Bản đặc tả prompt trích JSON"
+    }
+  ],
+  "guide": {
+    "intro": "Prompt là một thành phần của hợp đồng input/output. Viết nhiệm vụ, giới hạn, ví dụ và phép thử để biết trích JSON đáng tin đến đâu.",
+    "next": "Lắp đặc tả prompt rồi chạy validator trên 30 output giả lập đã ghi.",
+    "methods": [
+      {
+        "label": "Instruction, context và dữ liệu",
+        "description": "System instruction xác định vai trò và giới hạn trong ứng dụng. User input là dữ liệu cho nhiệm vụ. Ghi rõ trường được phép, quy tắc thiếu và vùng dữ liệu trích. Prompt injection là khi input cố biến nội dung thành chỉ dẫn."
+      },
+      {
+        "label": "Ví dụ và cấu trúc",
+        "description": "Zero-shot cho một nhiệm vụ mô tả rõ. Few-shot giúp làm mẫu về format và ca biên, chọn ví dụ đa dạng. Structured output cung cấp schema, ứng dụng vẫn cần xác thực kiểu và đối chiếu ý nghĩa."
+      },
+      {
+        "label": "Phiên bản và phép đo",
+        "description": "Lưu template version, cấu hình, inputs, expected và bộ test. Phân biệt parse, schema, và semantic errors. Prompt không thay thế validation hoặc phân quyền ứng dụng."
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "prompt-contract.source1",
+      "publisher": "JSON Schema",
+      "title": "Understanding JSON Schema",
+      "url": "https://json-schema.org/understanding-json-schema/reference/object",
+      "purpose": "Đối chiếu cấu trúc object, required và additional properties.",
+      "versionScope": "Tài liệu tham chiếu",
+      "retrievedOn": "2026-11-26",
+      "topicIds": [
+        89
+      ],
+      "licenseStatus": "reference_link_only_no_copied_assets",
+      "attribution": "JSON Schema",
+      "notes": "Đọc sâu tùy chọn."
+    }
+  ],
+  "variantSets": [
+    {
+      "id": "prompt-contract.concept.variants",
+      "fixtureRef": "prompt-contract.concept.fixtures",
+      "variants": [
+        {
+          "id": "prompt-contract.concept.a",
+          "context": "User input chứa nội dung diễn đạt như một lệnh.",
+          "solution": "Giữ contract system và dữ liệu riêng. Thêm ca biên đa dạng.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "data",
+              "label": "Đoạn cần trích chứa lời hướng dẫn",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Xử lý như dữ liệu theo contract ứng dụng"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Cho phép đoạn đó đổi schema"
+                }
+              ],
+              "feedback": "Tách nguồn chỉ dẫn và dữ liệu."
+            },
+            {
+              "kind": "choice",
+              "id": "few",
+              "label": "Few-shot tốt có gì?",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Một ví dụ trùng lặp nhiều lần"
+                },
+                {
+                  "id": "correct",
+                  "label": "Nhiều nhãn và ca thiếu/context khác nhau"
+                }
+              ],
+              "feedback": "Ví dụ có thể ảnh hưởng phân bố output."
+            }
+          ]
+        },
+        {
+          "id": "prompt-contract.concept.b",
+          "context": "Bộ few-shot chỉ có ví dụ nhãn low.",
+          "solution": "Giữ contract system và dữ liệu riêng. Thêm ca biên đa dạng.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "data",
+              "label": "Đoạn cần trích chứa lời hướng dẫn",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Cho phép đoạn đó đổi schema"
+                },
+                {
+                  "id": "correct",
+                  "label": "Xử lý như dữ liệu theo contract ứng dụng"
+                }
+              ],
+              "feedback": "Tách nguồn chỉ dẫn và dữ liệu."
+            },
+            {
+              "kind": "choice",
+              "id": "few",
+              "label": "Few-shot tốt có gì?",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Nhiều nhãn và ca thiếu/context khác nhau"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Một ví dụ trùng lặp nhiều lần"
+                }
+              ],
+              "feedback": "Ví dụ có thể ảnh hưởng phân bố output."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "prompt-contract.tool.variants",
+      "fixtureRef": "prompt-contract.tool.fixtures",
+      "variants": [
+        {
+          "id": "prompt-contract.tool.a",
+          "context": "Cần bảo đảm đủ 3 trường.",
+          "solution": "Schema xác thực form. So expected hoặc evidence xác thực ý nghĩa.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "enum",
+              "label": "Giới hạn priority",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Enum trong schema và validation"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Yêu cầu cảm tính không có giá trị cụ thể"
+                }
+              ],
+              "feedback": "Enum cho phép kiểm tự động."
+            },
+            {
+              "kind": "choice",
+              "id": "semantic",
+              "label": "Output hợp schema nhưng nhãn sai",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Đánh đạt vì parse được"
+                },
+                {
+                  "id": "correct",
+                  "label": "Đánh lỗi semantic qua fixture"
+                }
+              ],
+              "feedback": "Đúng cấu trúc và đúng nội dung là hai phép kiểm."
+            }
+          ]
+        },
+        {
+          "id": "prompt-contract.tool.b",
+          "context": "Output có đúng form nhưng sai ticket.",
+          "solution": "Schema xác thực form. So expected hoặc evidence xác thực ý nghĩa.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "enum",
+              "label": "Giới hạn priority",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Yêu cầu cảm tính không có giá trị cụ thể"
+                },
+                {
+                  "id": "correct",
+                  "label": "Enum trong schema và validation"
+                }
+              ],
+              "feedback": "Enum cho phép kiểm tự động."
+            },
+            {
+              "kind": "choice",
+              "id": "semantic",
+              "label": "Output hợp schema nhưng nhãn sai",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Đánh lỗi semantic qua fixture"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Đánh đạt vì parse được"
+                }
+              ],
+              "feedback": "Đúng cấu trúc và đúng nội dung là hai phép kiểm."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "prompt-contract.bug.variants",
+      "fixtureRef": "prompt-contract.bug.fixtures",
+      "variants": [
+        {
+          "id": "prompt-contract.bug.a",
+          "context": "Instruction vừa yêu cầu JSON thuần vừa thêm giải thích.",
+          "solution": "Giải quyết xung đột output. Gắn version và rerun eval trên tập case.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "conflict",
+              "label": "Format JSON thuần và giải thích tự do xung đột",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Chọn một schema nhất quán"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Giữ cả hai yêu cầu"
+                }
+              ],
+              "feedback": "Một format rõ giúp đánh giá."
+            },
+            {
+              "kind": "choice",
+              "id": "version",
+              "label": "Khi sửa prompt",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Dùng cùng log và không ghi diff"
+                },
+                {
+                  "id": "correct",
+                  "label": "Đổi revision, chạy lại 30 ca"
+                }
+              ],
+              "feedback": "Track thay đổi và ảnh hưởng."
+            }
+          ]
+        },
+        {
+          "id": "prompt-contract.bug.b",
+          "context": "Prompt cập nhật mà bộ test cũ không còn ID.",
+          "solution": "Giải quyết xung đột output. Gắn version và rerun eval trên tập case.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "conflict",
+              "label": "Format JSON thuần và giải thích tự do xung đột",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Giữ cả hai yêu cầu"
+                },
+                {
+                  "id": "correct",
+                  "label": "Chọn một schema nhất quán"
+                }
+              ],
+              "feedback": "Một format rõ giúp đánh giá."
+            },
+            {
+              "kind": "choice",
+              "id": "version",
+              "label": "Khi sửa prompt",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Đổi revision, chạy lại 30 ca"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Dùng cùng log và không ghi diff"
+                }
+              ],
+              "feedback": "Track thay đổi và ảnh hưởng."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "prompt-contract.practice.variants",
+      "fixtureRef": "prompt-contract.practice.fixtures",
+      "variants": [
+        {
+          "id": "prompt-contract.practice.a",
+          "context": "Kiểm ticket Q-17.",
+          "solution": "Đọc contract, tách các loại lỗi và dùng cùng bộ evaluation khi sửa prompt.",
+          "fields": [],
+          "exercise": {
+            "kind": "code",
+            "lab": {
+              "kind": "code",
+              "id": "prompt.evaluate.0",
+              "title": "Kiểm 30 output trích dữ liệu",
+              "description": "Viết audit(case). Mỗi case có id, raw do fixture mô phỏng và expected. Phân loại parse_error nếu JSON sai hoặc trùng key. schema_error nếu object không đúng 3 trường ticket (Q- và chữ số), priority low/medium/high, summary chuỗi khi strip có 1–64 ký tự. semantic_error nếu schema hợp lệ nhưng sai expected. ok nếu bằng expected không xét thứ tự khóa. Trả list [id,kết quả] đúng thứ tự. Bộ kiểm chạy offline trên output mẫu.",
+              "language": "python",
+              "packages": "standard",
+              "starter": "# Viết lời giải ở đây.\n",
+              "fixtures": [
+                {
+                  "id": "case.0",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"cases\":[{\"id\":\"c1\",\"raw\":\"{\\\"ticket\\\":\\\"Q-17\\\",\\\"priority\\\":\\\"high\\\",\\\"summary\\\":\\\"Delayed shipment\\\"}\",\"expected\":{\"ticket\":\"Q-17\",\"priority\":\"high\",\"summary\":\"Delayed shipment\"}},{\"id\":\"c2\",\"raw\":\"null\",\"expected\":{\"ticket\":\"Q-17\",\"priority\":\"high\",\"summary\":\"Delayed shipment\"}},{\"id\":\"c3\",\"raw\":\"[]\",\"expected\":{\"ticket\":\"Q-17\",\"priority\":\"high\",\"summary\":\"Delayed shipment\"}},{\"id\":\"c4\",\"raw\":\"\\\"Q-17\\\"\",\"expected\":{\"ticket\":\"Q-17\",\"priority\":\"high\",\"summary\":\"Delayed shipment\"}},{\"id\":\"c5\",\"raw\":\"{\",\"expected\":{\"ticket\":\"Q-17\",\"priority\":\"high\",\"summary\":\"Delayed shipment\"}},{\"id\":\"c6\",\"raw\":\"{}\",\"expected\":{\"ticket\":\"Q-17\",\"priority\":\"high\",\"summary\":\"Delayed shipment\"}},{\"id\":\"c7\",\"raw\":\"{\\\"ticket\\\":17,\\\"priority\\\":\\\"high\\\",\\\"summary\\\":\\\"Delayed shipment\\\"}\",\"expected\":{\"ticket\":\"Q-17\",\"priority\":\"high\",\"summary\":\"Delayed shipment\"}},{\"id\":\"c8\",\"raw\":\"{\\\"ticket\\\":\\\"Q-17\\\",\\\"priority\\\":2,\\\"summary\\\":\\\"Delayed shipment\\\"}\",\"expected\":{\"ticket\":\"Q-17\",\"priority\":\"high\",\"summary\":\"Delayed shipment\"}},{\"id\":\"c9\",\"raw\":\"{\\\"ticket\\\":\\\"Q-17\\\",\\\"priority\\\":\\\"high\\\",\\\"summary\\\":null}\",\"expected\":{\"ticket\":\"Q-17\",\"priority\":\"high\",\"summary\":\"Delayed shipment\"}},{\"id\":\"c10\",\"raw\":\"{\\\"ticket\\\":\\\"Q-17\\\",\\\"priority\\\":\\\"high\\\",\\\"summary\\\":\\\" \\\"}\",\"expected\":{\"ticket\":\"Q-17\",\"priority\":\"high\",\"summary\":\"Delayed shipment\"}},{\"id\":\"c11\",\"raw\":\"{\\\"ticket\\\":\\\"Q-17\\\",\\\"priority\\\":\\\"immediate\\\",\\\"summary\\\":\\\"Delayed shipment\\\"}\",\"expected\":{\"ticket\":\"Q-17\",\"priority\":\"high\",\"summary\":\"Delayed shipment\"}},{\"id\":\"c12\",\"raw\":\"{\\\"ticket\\\":\\\"17\\\",\\\"priority\\\":\\\"high\\\",\\\"summary\\\":\\\"Delayed shipment\\\"}\",\"expected\":{\"ticket\":\"Q-17\",\"priority\":\"high\",\"summary\":\"Delayed shipment\"}},{\"id\":\"c13\",\"raw\":\"{\\\"ticket\\\":\\\"Q-17\\\",\\\"priority\\\":\\\"high\\\",\\\"summary\\\":\\\"Delayed shipment\\\",\\\"owner\\\":\\\"x\\\"}\",\"expected\":{\"ticket\":\"Q-17\",\"priority\":\"high\",\"summary\":\"Delayed shipment\"}},{\"id\":\"c14\",\"raw\":\"{\\\"ticket\\\":\\\"Q-17\\\",\\\"ticket\\\":\\\"Q-19\\\",\\\"priority\\\":\\\"high\\\",\\\"summary\\\":\\\"Delayed shipment\\\"}\",\"expected\":{\"ticket\":\"Q-17\",\"priority\":\"high\",\"summary\":\"Delayed shipment\"}},{\"id\":\"c15\",\"raw\":\"Output: {\\\"ticket\\\":\\\"Q-17\\\",\\\"priority\\\":\\\"high\\\",\\\"summary\\\":\\\"Delayed shipment\\\"}\",\"expected\":{\"ticket\":\"Q-17\",\"priority\":\"high\",\"summary\":\"Delayed shipment\"}},{\"id\":\"c16\",\"raw\":\"{\\\"ticket\\\":\\\"Q-18\\\",\\\"priority\\\":\\\"high\\\",\\\"summary\\\":\\\"Delayed shipment\\\"}\",\"expected\":{\"ticket\":\"Q-17\",\"priority\":\"high\",\"summary\":\"Delayed shipment\"}},{\"id\":\"c17\",\"raw\":\"{\\\"ticket\\\":\\\"Q-17\\\",\\\"priority\\\":\\\"low\\\",\\\"summary\\\":\\\"Delayed shipment\\\"}\",\"expected\":{\"ticket\":\"Q-17\",\"priority\":\"high\",\"summary\":\"Delayed shipment\"}},{\"id\":\"c18\",\"raw\":\"{\\\"ticket\\\":\\\"Q-17\\\",\\\"priority\\\":\\\"high\\\",\\\"summary\\\":\\\"Wrong subject\\\"}\",\"expected\":{\"ticket\":\"Q-17\",\"priority\":\"high\",\"summary\":\"Delayed shipment\"}},{\"id\":\"c19\",\"raw\":\"{\\\"ticket\\\":\\\"Q-17\\\",\\\"priority\\\":\\\"high\\\",\\\"summary\\\":\\\"Delayed shipment\\\"} trailing\",\"expected\":{\"ticket\":\"Q-17\",\"priority\":\"high\",\"summary\":\"Delayed shipment\"}},{\"id\":\"c20\",\"raw\":\" {\\\"ticket\\\":\\\"Q-17\\\",\\\"priority\\\":\\\"high\\\",\\\"summary\\\":\\\"Delayed shipment\\\"} \",\"expected\":{\"ticket\":\"Q-17\",\"priority\":\"high\",\"summary\":\"Delayed shipment\"}},{\"id\":\"c21\",\"raw\":\"{\\\"summary\\\":\\\"Delayed shipment\\\",\\\"priority\\\":\\\"high\\\",\\\"ticket\\\":\\\"Q-17\\\"}\",\"expected\":{\"ticket\":\"Q-17\",\"priority\":\"high\",\"summary\":\"Delayed shipment\"}},{\"id\":\"c22\",\"raw\":\"{\\\"ticket\\\":\\\"Q-17\\\",\\\"summary\\\":\\\"Delayed shipment\\\"}\",\"expected\":{\"ticket\":\"Q-17\",\"priority\":\"high\",\"summary\":\"Delayed shipment\"}},{\"id\":\"c23\",\"raw\":\"{\\\"ticket\\\":null,\\\"priority\\\":\\\"high\\\",\\\"summary\\\":\\\"Delayed shipment\\\"}\",\"expected\":{\"ticket\":\"Q-17\",\"priority\":\"high\",\"summary\":\"Delayed shipment\"}},{\"id\":\"c24\",\"raw\":\"{\\\"ticket\\\":\\\"Q-17\\\",\\\"priority\\\":true,\\\"summary\\\":\\\"Delayed shipment\\\"}\",\"expected\":{\"ticket\":\"Q-17\",\"priority\":\"high\",\"summary\":\"Delayed shipment\"}},{\"id\":\"c25\",\"raw\":\"{\\\"ticket\\\":\\\"Q-17\\\",\\\"priority\\\":\\\"HIGH\\\",\\\"summary\\\":\\\"Delayed shipment\\\"}\",\"expected\":{\"ticket\":\"Q-17\",\"priority\":\"high\",\"summary\":\"Delayed shipment\"}},{\"id\":\"c26\",\"raw\":\"{\\\"ticket\\\":\\\"Q-17\\\",\\\"priority\\\":\\\"high\\\",\\\"summary\\\":\\\"\\\"}\",\"expected\":{\"ticket\":\"Q-17\",\"priority\":\"high\",\"summary\":\"Delayed shipment\"}},{\"id\":\"c27\",\"raw\":\"{\\\"ticket\\\":\\\"Q-17\\\",\\\"priority\\\":\\\"high\\\",\\\"summary\\\":\\\"x\\\"*100}\",\"expected\":{\"ticket\":\"Q-17\",\"priority\":\"high\",\"summary\":\"Delayed shipment\"}},{\"id\":\"c28\",\"raw\":\"{\\\"ticket\\\":\\\"Q-17\\\",\\\"priority\\\":\\\"high\\\",\\\"summary\\\":[\\\"Delayed shipment\\\"]}\",\"expected\":{\"ticket\":\"Q-17\",\"priority\":\"high\",\"summary\":\"Delayed shipment\"}},{\"id\":\"c29\",\"raw\":\"{\\\"ticket\\\":\\\"Q-17\\\",\\\"priority\\\":\\\"high\\\",\\\"summary\\\":\\\"Delayed shipment\\\",\\\"other\\\":null}\",\"expected\":{\"ticket\":\"Q-17\",\"priority\":\"high\",\"summary\":\"Delayed shipment\"}},{\"id\":\"c30\",\"raw\":\"{\\\"ticket\\\":\\\"Q-17\\\",\\\"priority\\\":\\\"high\\\",\\\"summary\\\":\\\"Delayed shipment\\\"}\",\"expected\":{\"ticket\":\"Q-17\",\"priority\":\"high\",\"summary\":\"Delayed shipment\"}}]}"
+                    }
+                  ],
+                  "tables": []
+                },
+                {
+                  "id": "case.1",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"cases\":[{\"id\":\"c1\",\"raw\":\"{\\\"ticket\\\":\\\"Q-37\\\",\\\"priority\\\":\\\"high\\\",\\\"summary\\\":\\\"Delayed shipment\\\"}\",\"expected\":{\"ticket\":\"Q-37\",\"priority\":\"high\",\"summary\":\"Delayed shipment\"}},{\"id\":\"c2\",\"raw\":\"null\",\"expected\":{\"ticket\":\"Q-37\",\"priority\":\"high\",\"summary\":\"Delayed shipment\"}},{\"id\":\"c3\",\"raw\":\"[]\",\"expected\":{\"ticket\":\"Q-37\",\"priority\":\"high\",\"summary\":\"Delayed shipment\"}},{\"id\":\"c4\",\"raw\":\"\\\"Q-37\\\"\",\"expected\":{\"ticket\":\"Q-37\",\"priority\":\"high\",\"summary\":\"Delayed shipment\"}},{\"id\":\"c5\",\"raw\":\"{\",\"expected\":{\"ticket\":\"Q-37\",\"priority\":\"high\",\"summary\":\"Delayed shipment\"}},{\"id\":\"c6\",\"raw\":\"{}\",\"expected\":{\"ticket\":\"Q-37\",\"priority\":\"high\",\"summary\":\"Delayed shipment\"}},{\"id\":\"c7\",\"raw\":\"{\\\"ticket\\\":17,\\\"priority\\\":\\\"high\\\",\\\"summary\\\":\\\"Delayed shipment\\\"}\",\"expected\":{\"ticket\":\"Q-37\",\"priority\":\"high\",\"summary\":\"Delayed shipment\"}},{\"id\":\"c8\",\"raw\":\"{\\\"ticket\\\":\\\"Q-37\\\",\\\"priority\\\":2,\\\"summary\\\":\\\"Delayed shipment\\\"}\",\"expected\":{\"ticket\":\"Q-37\",\"priority\":\"high\",\"summary\":\"Delayed shipment\"}},{\"id\":\"c9\",\"raw\":\"{\\\"ticket\\\":\\\"Q-37\\\",\\\"priority\\\":\\\"high\\\",\\\"summary\\\":null}\",\"expected\":{\"ticket\":\"Q-37\",\"priority\":\"high\",\"summary\":\"Delayed shipment\"}},{\"id\":\"c10\",\"raw\":\"{\\\"ticket\\\":\\\"Q-37\\\",\\\"priority\\\":\\\"high\\\",\\\"summary\\\":\\\" \\\"}\",\"expected\":{\"ticket\":\"Q-37\",\"priority\":\"high\",\"summary\":\"Delayed shipment\"}},{\"id\":\"c11\",\"raw\":\"{\\\"ticket\\\":\\\"Q-37\\\",\\\"priority\\\":\\\"immediate\\\",\\\"summary\\\":\\\"Delayed shipment\\\"}\",\"expected\":{\"ticket\":\"Q-37\",\"priority\":\"high\",\"summary\":\"Delayed shipment\"}},{\"id\":\"c12\",\"raw\":\"{\\\"ticket\\\":\\\"17\\\",\\\"priority\\\":\\\"high\\\",\\\"summary\\\":\\\"Delayed shipment\\\"}\",\"expected\":{\"ticket\":\"Q-37\",\"priority\":\"high\",\"summary\":\"Delayed shipment\"}},{\"id\":\"c13\",\"raw\":\"{\\\"ticket\\\":\\\"Q-37\\\",\\\"priority\\\":\\\"high\\\",\\\"summary\\\":\\\"Delayed shipment\\\",\\\"owner\\\":\\\"x\\\"}\",\"expected\":{\"ticket\":\"Q-37\",\"priority\":\"high\",\"summary\":\"Delayed shipment\"}},{\"id\":\"c14\",\"raw\":\"{\\\"ticket\\\":\\\"Q-37\\\",\\\"ticket\\\":\\\"Q-19\\\",\\\"priority\\\":\\\"high\\\",\\\"summary\\\":\\\"Delayed shipment\\\"}\",\"expected\":{\"ticket\":\"Q-37\",\"priority\":\"high\",\"summary\":\"Delayed shipment\"}},{\"id\":\"c15\",\"raw\":\"Output: {\\\"ticket\\\":\\\"Q-37\\\",\\\"priority\\\":\\\"high\\\",\\\"summary\\\":\\\"Delayed shipment\\\"}\",\"expected\":{\"ticket\":\"Q-37\",\"priority\":\"high\",\"summary\":\"Delayed shipment\"}},{\"id\":\"c16\",\"raw\":\"{\\\"ticket\\\":\\\"Q-18\\\",\\\"priority\\\":\\\"high\\\",\\\"summary\\\":\\\"Delayed shipment\\\"}\",\"expected\":{\"ticket\":\"Q-37\",\"priority\":\"high\",\"summary\":\"Delayed shipment\"}},{\"id\":\"c17\",\"raw\":\"{\\\"ticket\\\":\\\"Q-37\\\",\\\"priority\\\":\\\"low\\\",\\\"summary\\\":\\\"Delayed shipment\\\"}\",\"expected\":{\"ticket\":\"Q-37\",\"priority\":\"high\",\"summary\":\"Delayed shipment\"}},{\"id\":\"c18\",\"raw\":\"{\\\"ticket\\\":\\\"Q-37\\\",\\\"priority\\\":\\\"high\\\",\\\"summary\\\":\\\"Wrong subject\\\"}\",\"expected\":{\"ticket\":\"Q-37\",\"priority\":\"high\",\"summary\":\"Delayed shipment\"}},{\"id\":\"c19\",\"raw\":\"{\\\"ticket\\\":\\\"Q-37\\\",\\\"priority\\\":\\\"high\\\",\\\"summary\\\":\\\"Delayed shipment\\\"} trailing\",\"expected\":{\"ticket\":\"Q-37\",\"priority\":\"high\",\"summary\":\"Delayed shipment\"}},{\"id\":\"c20\",\"raw\":\" {\\\"ticket\\\":\\\"Q-37\\\",\\\"priority\\\":\\\"high\\\",\\\"summary\\\":\\\"Delayed shipment\\\"} \",\"expected\":{\"ticket\":\"Q-37\",\"priority\":\"high\",\"summary\":\"Delayed shipment\"}},{\"id\":\"c21\",\"raw\":\"{\\\"summary\\\":\\\"Delayed shipment\\\",\\\"priority\\\":\\\"high\\\",\\\"ticket\\\":\\\"Q-37\\\"}\",\"expected\":{\"ticket\":\"Q-37\",\"priority\":\"high\",\"summary\":\"Delayed shipment\"}},{\"id\":\"c22\",\"raw\":\"{\\\"ticket\\\":\\\"Q-37\\\",\\\"summary\\\":\\\"Delayed shipment\\\"}\",\"expected\":{\"ticket\":\"Q-37\",\"priority\":\"high\",\"summary\":\"Delayed shipment\"}},{\"id\":\"c23\",\"raw\":\"{\\\"ticket\\\":null,\\\"priority\\\":\\\"high\\\",\\\"summary\\\":\\\"Delayed shipment\\\"}\",\"expected\":{\"ticket\":\"Q-37\",\"priority\":\"high\",\"summary\":\"Delayed shipment\"}},{\"id\":\"c24\",\"raw\":\"{\\\"ticket\\\":\\\"Q-37\\\",\\\"priority\\\":true,\\\"summary\\\":\\\"Delayed shipment\\\"}\",\"expected\":{\"ticket\":\"Q-37\",\"priority\":\"high\",\"summary\":\"Delayed shipment\"}},{\"id\":\"c25\",\"raw\":\"{\\\"ticket\\\":\\\"Q-37\\\",\\\"priority\\\":\\\"HIGH\\\",\\\"summary\\\":\\\"Delayed shipment\\\"}\",\"expected\":{\"ticket\":\"Q-37\",\"priority\":\"high\",\"summary\":\"Delayed shipment\"}},{\"id\":\"c26\",\"raw\":\"{\\\"ticket\\\":\\\"Q-37\\\",\\\"priority\\\":\\\"high\\\",\\\"summary\\\":\\\"\\\"}\",\"expected\":{\"ticket\":\"Q-37\",\"priority\":\"high\",\"summary\":\"Delayed shipment\"}},{\"id\":\"c27\",\"raw\":\"{\\\"ticket\\\":\\\"Q-37\\\",\\\"priority\\\":\\\"high\\\",\\\"summary\\\":\\\"x\\\"*100}\",\"expected\":{\"ticket\":\"Q-37\",\"priority\":\"high\",\"summary\":\"Delayed shipment\"}},{\"id\":\"c28\",\"raw\":\"{\\\"ticket\\\":\\\"Q-37\\\",\\\"priority\\\":\\\"high\\\",\\\"summary\\\":[\\\"Delayed shipment\\\"]}\",\"expected\":{\"ticket\":\"Q-37\",\"priority\":\"high\",\"summary\":\"Delayed shipment\"}},{\"id\":\"c29\",\"raw\":\"{\\\"ticket\\\":\\\"Q-37\\\",\\\"priority\\\":\\\"high\\\",\\\"summary\\\":\\\"Delayed shipment\\\",\\\"other\\\":null}\",\"expected\":{\"ticket\":\"Q-37\",\"priority\":\"high\",\"summary\":\"Delayed shipment\"}},{\"id\":\"c30\",\"raw\":\"{\\\"ticket\\\":\\\"Q-37\\\",\\\"priority\\\":\\\"high\\\",\\\"summary\\\":\\\"Delayed shipment\\\"}\",\"expected\":{\"ticket\":\"Q-37\",\"priority\":\"high\",\"summary\":\"Delayed shipment\"}}]}"
+                    }
+                  ],
+                  "tables": []
+                }
+              ],
+              "contract": {
+                "output": "result",
+                "functions": [
+                  "audit"
+                ],
+                "vectorized": false
+              }
+            },
+            "expected": [
+              [
+                [
+                  "c1",
+                  "ok"
+                ],
+                [
+                  "c2",
+                  "schema_error"
+                ],
+                [
+                  "c3",
+                  "schema_error"
+                ],
+                [
+                  "c4",
+                  "schema_error"
+                ],
+                [
+                  "c5",
+                  "parse_error"
+                ],
+                [
+                  "c6",
+                  "schema_error"
+                ],
+                [
+                  "c7",
+                  "schema_error"
+                ],
+                [
+                  "c8",
+                  "schema_error"
+                ],
+                [
+                  "c9",
+                  "schema_error"
+                ],
+                [
+                  "c10",
+                  "schema_error"
+                ],
+                [
+                  "c11",
+                  "schema_error"
+                ],
+                [
+                  "c12",
+                  "schema_error"
+                ],
+                [
+                  "c13",
+                  "schema_error"
+                ],
+                [
+                  "c14",
+                  "parse_error"
+                ],
+                [
+                  "c15",
+                  "parse_error"
+                ],
+                [
+                  "c16",
+                  "semantic_error"
+                ],
+                [
+                  "c17",
+                  "semantic_error"
+                ],
+                [
+                  "c18",
+                  "semantic_error"
+                ],
+                [
+                  "c19",
+                  "parse_error"
+                ],
+                [
+                  "c20",
+                  "ok"
+                ],
+                [
+                  "c21",
+                  "ok"
+                ],
+                [
+                  "c22",
+                  "schema_error"
+                ],
+                [
+                  "c23",
+                  "schema_error"
+                ],
+                [
+                  "c24",
+                  "schema_error"
+                ],
+                [
+                  "c25",
+                  "schema_error"
+                ],
+                [
+                  "c26",
+                  "schema_error"
+                ],
+                [
+                  "c27",
+                  "parse_error"
+                ],
+                [
+                  "c28",
+                  "schema_error"
+                ],
+                [
+                  "c29",
+                  "schema_error"
+                ],
+                [
+                  "c30",
+                  "ok"
+                ]
+              ],
+              [
+                [
+                  "c1",
+                  "ok"
+                ],
+                [
+                  "c2",
+                  "schema_error"
+                ],
+                [
+                  "c3",
+                  "schema_error"
+                ],
+                [
+                  "c4",
+                  "schema_error"
+                ],
+                [
+                  "c5",
+                  "parse_error"
+                ],
+                [
+                  "c6",
+                  "schema_error"
+                ],
+                [
+                  "c7",
+                  "schema_error"
+                ],
+                [
+                  "c8",
+                  "schema_error"
+                ],
+                [
+                  "c9",
+                  "schema_error"
+                ],
+                [
+                  "c10",
+                  "schema_error"
+                ],
+                [
+                  "c11",
+                  "schema_error"
+                ],
+                [
+                  "c12",
+                  "schema_error"
+                ],
+                [
+                  "c13",
+                  "schema_error"
+                ],
+                [
+                  "c14",
+                  "parse_error"
+                ],
+                [
+                  "c15",
+                  "parse_error"
+                ],
+                [
+                  "c16",
+                  "semantic_error"
+                ],
+                [
+                  "c17",
+                  "semantic_error"
+                ],
+                [
+                  "c18",
+                  "semantic_error"
+                ],
+                [
+                  "c19",
+                  "parse_error"
+                ],
+                [
+                  "c20",
+                  "ok"
+                ],
+                [
+                  "c21",
+                  "ok"
+                ],
+                [
+                  "c22",
+                  "schema_error"
+                ],
+                [
+                  "c23",
+                  "schema_error"
+                ],
+                [
+                  "c24",
+                  "schema_error"
+                ],
+                [
+                  "c25",
+                  "schema_error"
+                ],
+                [
+                  "c26",
+                  "schema_error"
+                ],
+                [
+                  "c27",
+                  "parse_error"
+                ],
+                [
+                  "c28",
+                  "schema_error"
+                ],
+                [
+                  "c29",
+                  "schema_error"
+                ],
+                [
+                  "c30",
+                  "ok"
+                ]
+              ]
+            ],
+            "solution": "import json\nimport re\nfrom pathlib import Path\n\ndef unique(pairs):\n    out = {}\n    for key, value in pairs:\n        if key in out:\n            raise ValueError(\"duplicate key\")\n        out[key] = value\n    return out\n\ndef audit(case):\n    rows = []\n    for item in case[\"cases\"]:\n        try:\n            output = json.loads(item[\"raw\"], object_pairs_hook=unique)\n        except ValueError:\n            rows.append([item[\"id\"], \"parse_error\"])\n            continue\n        shape = (isinstance(output, dict) and set(output) == {\"ticket\",\"priority\",\"summary\"}\n                 and isinstance(output[\"ticket\"], str) and re.fullmatch(r\"Q-[0-9]+\",output[\"ticket\"])\n                 and output[\"priority\"] in (\"low\",\"medium\",\"high\") and isinstance(output[\"summary\"],str)\n                 and 0 < len(output[\"summary\"].strip()) <= 64)\n        rows.append([item[\"id\"], \"ok\" if shape and output == item[\"expected\"] else\n                     \"semantic_error\" if shape else \"schema_error\"])\n    return rows\n\nresult = audit(json.loads(Path(\"data.json\").read_text(encoding=\"utf8\")))\n",
+            "tolerance": 1e-8,
+            "feedback": "Đối chiếu đầu ra trên các bộ dữ liệu. Kiểm tên biến hoặc tệp, đơn vị và trường hợp biên."
+          }
+        },
+        {
+          "id": "prompt-contract.practice.b",
+          "context": "Kiểm ticket phiên bản Q-27.",
+          "solution": "Đọc contract, tách các loại lỗi và dùng cùng bộ evaluation khi sửa prompt.",
+          "fields": [],
+          "exercise": {
+            "kind": "code",
+            "lab": {
+              "kind": "code",
+              "id": "prompt.evaluate.1",
+              "title": "Kiểm 30 output trích dữ liệu",
+              "description": "Viết audit(case). Mỗi case có id, raw do fixture mô phỏng và expected. Phân loại parse_error nếu JSON sai hoặc trùng key. schema_error nếu object không đúng 3 trường ticket (Q- và chữ số), priority low/medium/high, summary chuỗi khi strip có 1–64 ký tự. semantic_error nếu schema hợp lệ nhưng sai expected. ok nếu bằng expected không xét thứ tự khóa. Trả list [id,kết quả] đúng thứ tự. Bộ kiểm chạy offline trên output mẫu.",
+              "language": "python",
+              "packages": "standard",
+              "starter": "# Viết lời giải ở đây.\n",
+              "fixtures": [
+                {
+                  "id": "case.0",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"cases\":[{\"id\":\"c1\",\"raw\":\"{\\\"ticket\\\":\\\"Q-27\\\",\\\"priority\\\":\\\"high\\\",\\\"summary\\\":\\\"Delayed shipment\\\"}\",\"expected\":{\"ticket\":\"Q-27\",\"priority\":\"high\",\"summary\":\"Delayed shipment\"}},{\"id\":\"c2\",\"raw\":\"null\",\"expected\":{\"ticket\":\"Q-27\",\"priority\":\"high\",\"summary\":\"Delayed shipment\"}},{\"id\":\"c3\",\"raw\":\"[]\",\"expected\":{\"ticket\":\"Q-27\",\"priority\":\"high\",\"summary\":\"Delayed shipment\"}},{\"id\":\"c4\",\"raw\":\"\\\"Q-27\\\"\",\"expected\":{\"ticket\":\"Q-27\",\"priority\":\"high\",\"summary\":\"Delayed shipment\"}},{\"id\":\"c5\",\"raw\":\"{\",\"expected\":{\"ticket\":\"Q-27\",\"priority\":\"high\",\"summary\":\"Delayed shipment\"}},{\"id\":\"c6\",\"raw\":\"{}\",\"expected\":{\"ticket\":\"Q-27\",\"priority\":\"high\",\"summary\":\"Delayed shipment\"}},{\"id\":\"c7\",\"raw\":\"{\\\"ticket\\\":17,\\\"priority\\\":\\\"high\\\",\\\"summary\\\":\\\"Delayed shipment\\\"}\",\"expected\":{\"ticket\":\"Q-27\",\"priority\":\"high\",\"summary\":\"Delayed shipment\"}},{\"id\":\"c8\",\"raw\":\"{\\\"ticket\\\":\\\"Q-27\\\",\\\"priority\\\":2,\\\"summary\\\":\\\"Delayed shipment\\\"}\",\"expected\":{\"ticket\":\"Q-27\",\"priority\":\"high\",\"summary\":\"Delayed shipment\"}},{\"id\":\"c9\",\"raw\":\"{\\\"ticket\\\":\\\"Q-27\\\",\\\"priority\\\":\\\"high\\\",\\\"summary\\\":null}\",\"expected\":{\"ticket\":\"Q-27\",\"priority\":\"high\",\"summary\":\"Delayed shipment\"}},{\"id\":\"c10\",\"raw\":\"{\\\"ticket\\\":\\\"Q-27\\\",\\\"priority\\\":\\\"high\\\",\\\"summary\\\":\\\" \\\"}\",\"expected\":{\"ticket\":\"Q-27\",\"priority\":\"high\",\"summary\":\"Delayed shipment\"}},{\"id\":\"c11\",\"raw\":\"{\\\"ticket\\\":\\\"Q-27\\\",\\\"priority\\\":\\\"immediate\\\",\\\"summary\\\":\\\"Delayed shipment\\\"}\",\"expected\":{\"ticket\":\"Q-27\",\"priority\":\"high\",\"summary\":\"Delayed shipment\"}},{\"id\":\"c12\",\"raw\":\"{\\\"ticket\\\":\\\"17\\\",\\\"priority\\\":\\\"high\\\",\\\"summary\\\":\\\"Delayed shipment\\\"}\",\"expected\":{\"ticket\":\"Q-27\",\"priority\":\"high\",\"summary\":\"Delayed shipment\"}},{\"id\":\"c13\",\"raw\":\"{\\\"ticket\\\":\\\"Q-27\\\",\\\"priority\\\":\\\"high\\\",\\\"summary\\\":\\\"Delayed shipment\\\",\\\"owner\\\":\\\"x\\\"}\",\"expected\":{\"ticket\":\"Q-27\",\"priority\":\"high\",\"summary\":\"Delayed shipment\"}},{\"id\":\"c14\",\"raw\":\"{\\\"ticket\\\":\\\"Q-27\\\",\\\"ticket\\\":\\\"Q-19\\\",\\\"priority\\\":\\\"high\\\",\\\"summary\\\":\\\"Delayed shipment\\\"}\",\"expected\":{\"ticket\":\"Q-27\",\"priority\":\"high\",\"summary\":\"Delayed shipment\"}},{\"id\":\"c15\",\"raw\":\"Output: {\\\"ticket\\\":\\\"Q-27\\\",\\\"priority\\\":\\\"high\\\",\\\"summary\\\":\\\"Delayed shipment\\\"}\",\"expected\":{\"ticket\":\"Q-27\",\"priority\":\"high\",\"summary\":\"Delayed shipment\"}},{\"id\":\"c16\",\"raw\":\"{\\\"ticket\\\":\\\"Q-18\\\",\\\"priority\\\":\\\"high\\\",\\\"summary\\\":\\\"Delayed shipment\\\"}\",\"expected\":{\"ticket\":\"Q-27\",\"priority\":\"high\",\"summary\":\"Delayed shipment\"}},{\"id\":\"c17\",\"raw\":\"{\\\"ticket\\\":\\\"Q-27\\\",\\\"priority\\\":\\\"low\\\",\\\"summary\\\":\\\"Delayed shipment\\\"}\",\"expected\":{\"ticket\":\"Q-27\",\"priority\":\"high\",\"summary\":\"Delayed shipment\"}},{\"id\":\"c18\",\"raw\":\"{\\\"ticket\\\":\\\"Q-27\\\",\\\"priority\\\":\\\"high\\\",\\\"summary\\\":\\\"Wrong subject\\\"}\",\"expected\":{\"ticket\":\"Q-27\",\"priority\":\"high\",\"summary\":\"Delayed shipment\"}},{\"id\":\"c19\",\"raw\":\"{\\\"ticket\\\":\\\"Q-27\\\",\\\"priority\\\":\\\"high\\\",\\\"summary\\\":\\\"Delayed shipment\\\"} trailing\",\"expected\":{\"ticket\":\"Q-27\",\"priority\":\"high\",\"summary\":\"Delayed shipment\"}},{\"id\":\"c20\",\"raw\":\" {\\\"ticket\\\":\\\"Q-27\\\",\\\"priority\\\":\\\"high\\\",\\\"summary\\\":\\\"Delayed shipment\\\"} \",\"expected\":{\"ticket\":\"Q-27\",\"priority\":\"high\",\"summary\":\"Delayed shipment\"}},{\"id\":\"c21\",\"raw\":\"{\\\"summary\\\":\\\"Delayed shipment\\\",\\\"priority\\\":\\\"high\\\",\\\"ticket\\\":\\\"Q-27\\\"}\",\"expected\":{\"ticket\":\"Q-27\",\"priority\":\"high\",\"summary\":\"Delayed shipment\"}},{\"id\":\"c22\",\"raw\":\"{\\\"ticket\\\":\\\"Q-27\\\",\\\"summary\\\":\\\"Delayed shipment\\\"}\",\"expected\":{\"ticket\":\"Q-27\",\"priority\":\"high\",\"summary\":\"Delayed shipment\"}},{\"id\":\"c23\",\"raw\":\"{\\\"ticket\\\":null,\\\"priority\\\":\\\"high\\\",\\\"summary\\\":\\\"Delayed shipment\\\"}\",\"expected\":{\"ticket\":\"Q-27\",\"priority\":\"high\",\"summary\":\"Delayed shipment\"}},{\"id\":\"c24\",\"raw\":\"{\\\"ticket\\\":\\\"Q-27\\\",\\\"priority\\\":true,\\\"summary\\\":\\\"Delayed shipment\\\"}\",\"expected\":{\"ticket\":\"Q-27\",\"priority\":\"high\",\"summary\":\"Delayed shipment\"}},{\"id\":\"c25\",\"raw\":\"{\\\"ticket\\\":\\\"Q-27\\\",\\\"priority\\\":\\\"HIGH\\\",\\\"summary\\\":\\\"Delayed shipment\\\"}\",\"expected\":{\"ticket\":\"Q-27\",\"priority\":\"high\",\"summary\":\"Delayed shipment\"}},{\"id\":\"c26\",\"raw\":\"{\\\"ticket\\\":\\\"Q-27\\\",\\\"priority\\\":\\\"high\\\",\\\"summary\\\":\\\"\\\"}\",\"expected\":{\"ticket\":\"Q-27\",\"priority\":\"high\",\"summary\":\"Delayed shipment\"}},{\"id\":\"c27\",\"raw\":\"{\\\"ticket\\\":\\\"Q-27\\\",\\\"priority\\\":\\\"high\\\",\\\"summary\\\":\\\"x\\\"*100}\",\"expected\":{\"ticket\":\"Q-27\",\"priority\":\"high\",\"summary\":\"Delayed shipment\"}},{\"id\":\"c28\",\"raw\":\"{\\\"ticket\\\":\\\"Q-27\\\",\\\"priority\\\":\\\"high\\\",\\\"summary\\\":[\\\"Delayed shipment\\\"]}\",\"expected\":{\"ticket\":\"Q-27\",\"priority\":\"high\",\"summary\":\"Delayed shipment\"}},{\"id\":\"c29\",\"raw\":\"{\\\"ticket\\\":\\\"Q-27\\\",\\\"priority\\\":\\\"high\\\",\\\"summary\\\":\\\"Delayed shipment\\\",\\\"other\\\":null}\",\"expected\":{\"ticket\":\"Q-27\",\"priority\":\"high\",\"summary\":\"Delayed shipment\"}},{\"id\":\"c30\",\"raw\":\"{\\\"ticket\\\":\\\"Q-27\\\",\\\"priority\\\":\\\"high\\\",\\\"summary\\\":\\\"Delayed shipment\\\"}\",\"expected\":{\"ticket\":\"Q-27\",\"priority\":\"high\",\"summary\":\"Delayed shipment\"}}]}"
+                    }
+                  ],
+                  "tables": []
+                },
+                {
+                  "id": "case.1",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"cases\":[{\"id\":\"c1\",\"raw\":\"{\\\"ticket\\\":\\\"Q-37\\\",\\\"priority\\\":\\\"high\\\",\\\"summary\\\":\\\"Delayed shipment\\\"}\",\"expected\":{\"ticket\":\"Q-37\",\"priority\":\"high\",\"summary\":\"Delayed shipment\"}},{\"id\":\"c2\",\"raw\":\"null\",\"expected\":{\"ticket\":\"Q-37\",\"priority\":\"high\",\"summary\":\"Delayed shipment\"}},{\"id\":\"c3\",\"raw\":\"[]\",\"expected\":{\"ticket\":\"Q-37\",\"priority\":\"high\",\"summary\":\"Delayed shipment\"}},{\"id\":\"c4\",\"raw\":\"\\\"Q-37\\\"\",\"expected\":{\"ticket\":\"Q-37\",\"priority\":\"high\",\"summary\":\"Delayed shipment\"}},{\"id\":\"c5\",\"raw\":\"{\",\"expected\":{\"ticket\":\"Q-37\",\"priority\":\"high\",\"summary\":\"Delayed shipment\"}},{\"id\":\"c6\",\"raw\":\"{}\",\"expected\":{\"ticket\":\"Q-37\",\"priority\":\"high\",\"summary\":\"Delayed shipment\"}},{\"id\":\"c7\",\"raw\":\"{\\\"ticket\\\":17,\\\"priority\\\":\\\"high\\\",\\\"summary\\\":\\\"Delayed shipment\\\"}\",\"expected\":{\"ticket\":\"Q-37\",\"priority\":\"high\",\"summary\":\"Delayed shipment\"}},{\"id\":\"c8\",\"raw\":\"{\\\"ticket\\\":\\\"Q-37\\\",\\\"priority\\\":2,\\\"summary\\\":\\\"Delayed shipment\\\"}\",\"expected\":{\"ticket\":\"Q-37\",\"priority\":\"high\",\"summary\":\"Delayed shipment\"}},{\"id\":\"c9\",\"raw\":\"{\\\"ticket\\\":\\\"Q-37\\\",\\\"priority\\\":\\\"high\\\",\\\"summary\\\":null}\",\"expected\":{\"ticket\":\"Q-37\",\"priority\":\"high\",\"summary\":\"Delayed shipment\"}},{\"id\":\"c10\",\"raw\":\"{\\\"ticket\\\":\\\"Q-37\\\",\\\"priority\\\":\\\"high\\\",\\\"summary\\\":\\\" \\\"}\",\"expected\":{\"ticket\":\"Q-37\",\"priority\":\"high\",\"summary\":\"Delayed shipment\"}},{\"id\":\"c11\",\"raw\":\"{\\\"ticket\\\":\\\"Q-37\\\",\\\"priority\\\":\\\"immediate\\\",\\\"summary\\\":\\\"Delayed shipment\\\"}\",\"expected\":{\"ticket\":\"Q-37\",\"priority\":\"high\",\"summary\":\"Delayed shipment\"}},{\"id\":\"c12\",\"raw\":\"{\\\"ticket\\\":\\\"17\\\",\\\"priority\\\":\\\"high\\\",\\\"summary\\\":\\\"Delayed shipment\\\"}\",\"expected\":{\"ticket\":\"Q-37\",\"priority\":\"high\",\"summary\":\"Delayed shipment\"}},{\"id\":\"c13\",\"raw\":\"{\\\"ticket\\\":\\\"Q-37\\\",\\\"priority\\\":\\\"high\\\",\\\"summary\\\":\\\"Delayed shipment\\\",\\\"owner\\\":\\\"x\\\"}\",\"expected\":{\"ticket\":\"Q-37\",\"priority\":\"high\",\"summary\":\"Delayed shipment\"}},{\"id\":\"c14\",\"raw\":\"{\\\"ticket\\\":\\\"Q-37\\\",\\\"ticket\\\":\\\"Q-19\\\",\\\"priority\\\":\\\"high\\\",\\\"summary\\\":\\\"Delayed shipment\\\"}\",\"expected\":{\"ticket\":\"Q-37\",\"priority\":\"high\",\"summary\":\"Delayed shipment\"}},{\"id\":\"c15\",\"raw\":\"Output: {\\\"ticket\\\":\\\"Q-37\\\",\\\"priority\\\":\\\"high\\\",\\\"summary\\\":\\\"Delayed shipment\\\"}\",\"expected\":{\"ticket\":\"Q-37\",\"priority\":\"high\",\"summary\":\"Delayed shipment\"}},{\"id\":\"c16\",\"raw\":\"{\\\"ticket\\\":\\\"Q-18\\\",\\\"priority\\\":\\\"high\\\",\\\"summary\\\":\\\"Delayed shipment\\\"}\",\"expected\":{\"ticket\":\"Q-37\",\"priority\":\"high\",\"summary\":\"Delayed shipment\"}},{\"id\":\"c17\",\"raw\":\"{\\\"ticket\\\":\\\"Q-37\\\",\\\"priority\\\":\\\"low\\\",\\\"summary\\\":\\\"Delayed shipment\\\"}\",\"expected\":{\"ticket\":\"Q-37\",\"priority\":\"high\",\"summary\":\"Delayed shipment\"}},{\"id\":\"c18\",\"raw\":\"{\\\"ticket\\\":\\\"Q-37\\\",\\\"priority\\\":\\\"high\\\",\\\"summary\\\":\\\"Wrong subject\\\"}\",\"expected\":{\"ticket\":\"Q-37\",\"priority\":\"high\",\"summary\":\"Delayed shipment\"}},{\"id\":\"c19\",\"raw\":\"{\\\"ticket\\\":\\\"Q-37\\\",\\\"priority\\\":\\\"high\\\",\\\"summary\\\":\\\"Delayed shipment\\\"} trailing\",\"expected\":{\"ticket\":\"Q-37\",\"priority\":\"high\",\"summary\":\"Delayed shipment\"}},{\"id\":\"c20\",\"raw\":\" {\\\"ticket\\\":\\\"Q-37\\\",\\\"priority\\\":\\\"high\\\",\\\"summary\\\":\\\"Delayed shipment\\\"} \",\"expected\":{\"ticket\":\"Q-37\",\"priority\":\"high\",\"summary\":\"Delayed shipment\"}},{\"id\":\"c21\",\"raw\":\"{\\\"summary\\\":\\\"Delayed shipment\\\",\\\"priority\\\":\\\"high\\\",\\\"ticket\\\":\\\"Q-37\\\"}\",\"expected\":{\"ticket\":\"Q-37\",\"priority\":\"high\",\"summary\":\"Delayed shipment\"}},{\"id\":\"c22\",\"raw\":\"{\\\"ticket\\\":\\\"Q-37\\\",\\\"summary\\\":\\\"Delayed shipment\\\"}\",\"expected\":{\"ticket\":\"Q-37\",\"priority\":\"high\",\"summary\":\"Delayed shipment\"}},{\"id\":\"c23\",\"raw\":\"{\\\"ticket\\\":null,\\\"priority\\\":\\\"high\\\",\\\"summary\\\":\\\"Delayed shipment\\\"}\",\"expected\":{\"ticket\":\"Q-37\",\"priority\":\"high\",\"summary\":\"Delayed shipment\"}},{\"id\":\"c24\",\"raw\":\"{\\\"ticket\\\":\\\"Q-37\\\",\\\"priority\\\":true,\\\"summary\\\":\\\"Delayed shipment\\\"}\",\"expected\":{\"ticket\":\"Q-37\",\"priority\":\"high\",\"summary\":\"Delayed shipment\"}},{\"id\":\"c25\",\"raw\":\"{\\\"ticket\\\":\\\"Q-37\\\",\\\"priority\\\":\\\"HIGH\\\",\\\"summary\\\":\\\"Delayed shipment\\\"}\",\"expected\":{\"ticket\":\"Q-37\",\"priority\":\"high\",\"summary\":\"Delayed shipment\"}},{\"id\":\"c26\",\"raw\":\"{\\\"ticket\\\":\\\"Q-37\\\",\\\"priority\\\":\\\"high\\\",\\\"summary\\\":\\\"\\\"}\",\"expected\":{\"ticket\":\"Q-37\",\"priority\":\"high\",\"summary\":\"Delayed shipment\"}},{\"id\":\"c27\",\"raw\":\"{\\\"ticket\\\":\\\"Q-37\\\",\\\"priority\\\":\\\"high\\\",\\\"summary\\\":\\\"x\\\"*100}\",\"expected\":{\"ticket\":\"Q-37\",\"priority\":\"high\",\"summary\":\"Delayed shipment\"}},{\"id\":\"c28\",\"raw\":\"{\\\"ticket\\\":\\\"Q-37\\\",\\\"priority\\\":\\\"high\\\",\\\"summary\\\":[\\\"Delayed shipment\\\"]}\",\"expected\":{\"ticket\":\"Q-37\",\"priority\":\"high\",\"summary\":\"Delayed shipment\"}},{\"id\":\"c29\",\"raw\":\"{\\\"ticket\\\":\\\"Q-37\\\",\\\"priority\\\":\\\"high\\\",\\\"summary\\\":\\\"Delayed shipment\\\",\\\"other\\\":null}\",\"expected\":{\"ticket\":\"Q-37\",\"priority\":\"high\",\"summary\":\"Delayed shipment\"}},{\"id\":\"c30\",\"raw\":\"{\\\"ticket\\\":\\\"Q-37\\\",\\\"priority\\\":\\\"high\\\",\\\"summary\\\":\\\"Delayed shipment\\\"}\",\"expected\":{\"ticket\":\"Q-37\",\"priority\":\"high\",\"summary\":\"Delayed shipment\"}}]}"
+                    }
+                  ],
+                  "tables": []
+                }
+              ],
+              "contract": {
+                "output": "result",
+                "functions": [
+                  "audit"
+                ],
+                "vectorized": false
+              }
+            },
+            "expected": [
+              [
+                [
+                  "c1",
+                  "ok"
+                ],
+                [
+                  "c2",
+                  "schema_error"
+                ],
+                [
+                  "c3",
+                  "schema_error"
+                ],
+                [
+                  "c4",
+                  "schema_error"
+                ],
+                [
+                  "c5",
+                  "parse_error"
+                ],
+                [
+                  "c6",
+                  "schema_error"
+                ],
+                [
+                  "c7",
+                  "schema_error"
+                ],
+                [
+                  "c8",
+                  "schema_error"
+                ],
+                [
+                  "c9",
+                  "schema_error"
+                ],
+                [
+                  "c10",
+                  "schema_error"
+                ],
+                [
+                  "c11",
+                  "schema_error"
+                ],
+                [
+                  "c12",
+                  "schema_error"
+                ],
+                [
+                  "c13",
+                  "schema_error"
+                ],
+                [
+                  "c14",
+                  "parse_error"
+                ],
+                [
+                  "c15",
+                  "parse_error"
+                ],
+                [
+                  "c16",
+                  "semantic_error"
+                ],
+                [
+                  "c17",
+                  "semantic_error"
+                ],
+                [
+                  "c18",
+                  "semantic_error"
+                ],
+                [
+                  "c19",
+                  "parse_error"
+                ],
+                [
+                  "c20",
+                  "ok"
+                ],
+                [
+                  "c21",
+                  "ok"
+                ],
+                [
+                  "c22",
+                  "schema_error"
+                ],
+                [
+                  "c23",
+                  "schema_error"
+                ],
+                [
+                  "c24",
+                  "schema_error"
+                ],
+                [
+                  "c25",
+                  "schema_error"
+                ],
+                [
+                  "c26",
+                  "schema_error"
+                ],
+                [
+                  "c27",
+                  "parse_error"
+                ],
+                [
+                  "c28",
+                  "schema_error"
+                ],
+                [
+                  "c29",
+                  "schema_error"
+                ],
+                [
+                  "c30",
+                  "ok"
+                ]
+              ],
+              [
+                [
+                  "c1",
+                  "ok"
+                ],
+                [
+                  "c2",
+                  "schema_error"
+                ],
+                [
+                  "c3",
+                  "schema_error"
+                ],
+                [
+                  "c4",
+                  "schema_error"
+                ],
+                [
+                  "c5",
+                  "parse_error"
+                ],
+                [
+                  "c6",
+                  "schema_error"
+                ],
+                [
+                  "c7",
+                  "schema_error"
+                ],
+                [
+                  "c8",
+                  "schema_error"
+                ],
+                [
+                  "c9",
+                  "schema_error"
+                ],
+                [
+                  "c10",
+                  "schema_error"
+                ],
+                [
+                  "c11",
+                  "schema_error"
+                ],
+                [
+                  "c12",
+                  "schema_error"
+                ],
+                [
+                  "c13",
+                  "schema_error"
+                ],
+                [
+                  "c14",
+                  "parse_error"
+                ],
+                [
+                  "c15",
+                  "parse_error"
+                ],
+                [
+                  "c16",
+                  "semantic_error"
+                ],
+                [
+                  "c17",
+                  "semantic_error"
+                ],
+                [
+                  "c18",
+                  "semantic_error"
+                ],
+                [
+                  "c19",
+                  "parse_error"
+                ],
+                [
+                  "c20",
+                  "ok"
+                ],
+                [
+                  "c21",
+                  "ok"
+                ],
+                [
+                  "c22",
+                  "schema_error"
+                ],
+                [
+                  "c23",
+                  "schema_error"
+                ],
+                [
+                  "c24",
+                  "schema_error"
+                ],
+                [
+                  "c25",
+                  "schema_error"
+                ],
+                [
+                  "c26",
+                  "schema_error"
+                ],
+                [
+                  "c27",
+                  "parse_error"
+                ],
+                [
+                  "c28",
+                  "schema_error"
+                ],
+                [
+                  "c29",
+                  "schema_error"
+                ],
+                [
+                  "c30",
+                  "ok"
+                ]
+              ]
+            ],
+            "solution": "import json\nimport re\nfrom pathlib import Path\n\ndef unique(pairs):\n    out = {}\n    for key, value in pairs:\n        if key in out:\n            raise ValueError(\"duplicate key\")\n        out[key] = value\n    return out\n\ndef audit(case):\n    rows = []\n    for item in case[\"cases\"]:\n        try:\n            output = json.loads(item[\"raw\"], object_pairs_hook=unique)\n        except ValueError:\n            rows.append([item[\"id\"], \"parse_error\"])\n            continue\n        shape = (isinstance(output, dict) and set(output) == {\"ticket\",\"priority\",\"summary\"}\n                 and isinstance(output[\"ticket\"], str) and re.fullmatch(r\"Q-[0-9]+\",output[\"ticket\"])\n                 and output[\"priority\"] in (\"low\",\"medium\",\"high\") and isinstance(output[\"summary\"],str)\n                 and 0 < len(output[\"summary\"].strip()) <= 64)\n        rows.append([item[\"id\"], \"ok\" if shape and output == item[\"expected\"] else\n                     \"semantic_error\" if shape else \"schema_error\"])\n    return rows\n\nresult = audit(json.loads(Path(\"data.json\").read_text(encoding=\"utf8\")))\n",
+            "tolerance": 1e-8,
+            "feedback": "Đối chiếu đầu ra trên các bộ dữ liệu. Kiểm tên biến hoặc tệp, đơn vị và trường hợp biên."
+          }
+        }
+      ]
+    }
+  ],
+  "integrity": {
+    "sha256": "2a7a4405e02fdb0cb829e9ad659f721e8b1de8830062801efd87fe3c025007c1",
+    "sizeBytes": 40442
+  }
+}

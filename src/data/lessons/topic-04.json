@@ -1,0 +1,2125 @@
+{
+  "lesson": {
+    "schemaVersion": 1,
+    "id": "topic.04",
+    "topicId": 4,
+    "scope": "topic",
+    "status": "review",
+    "revision": 1,
+    "title": "Data Cleaning và EDA",
+    "objectives": [
+      {
+        "id": "eda.quality",
+        "text": "Lập checklist cho schema, khóa, missing, duplicate, miền và đơn vị."
+      },
+      {
+        "id": "eda.distribution",
+        "text": "Dùng IQR, skewness, kurtosis và phân tích theo nhóm/time để đặt giả thuyết."
+      },
+      {
+        "id": "eda.tooling",
+        "text": "Ghép thao tác kiểm schema, thiếu, trùng, ngoại lệ và biểu đồ với câu hỏi."
+      },
+      {
+        "id": "eda.pitfall",
+        "text": "Giữ test riêng và đánh giá thiếu, ngoại lệ, phân khúc theo bối cảnh."
+      },
+      {
+        "id": "eda.report",
+        "text": "Lập báo cáo có 10 phát hiện định lượng đúng grain và nêu giới hạn mẫu."
+      },
+      {
+        "id": "eda.rules",
+        "text": "Đếm từng quy tắc độc lập và nêu ngoại lệ hợp lệ theo nghiệp vụ."
+      }
+    ],
+    "sourceRefs": [
+      {
+        "section": "objective",
+        "itemIndex": 0
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 0
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 1
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 2
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 3
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 4
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 5
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 6
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 0
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 1
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 2
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 3
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 0
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 1
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 0
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 1
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 2
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 3
+      },
+      {
+        "section": "doneCriteria",
+        "itemIndex": 0
+      }
+    ],
+    "sources": [
+      "eda.source1",
+      "eda.source2"
+    ],
+    "game": {
+      "type": "DECISION_SCENARIO",
+      "scenarioRef": "eda.explore.0",
+      "objectiveMetricIds": [
+        "evidence"
+      ],
+      "allowMultipleSolutions": true
+    },
+    "challenges": [
+      {
+        "id": "eda.quality",
+        "pillar": "essence",
+        "required": true,
+        "prompt": "Phân biệt grain, thiếu dữ liệu và trùng lặp",
+        "variantSetId": "eda.quality.variants",
+        "validator": {
+          "id": "engine.artifact",
+          "version": 1,
+          "fixtureRef": "eda.quality.fixtures"
+        },
+        "hints": [
+          "Một hóa đơn có nhiều mặt hàng.",
+          "So khóa và toàn bộ cột.",
+          "Missing cần biết lý do nghiệp vụ."
+        ]
+      },
+      {
+        "id": "eda.distribution",
+        "pillar": "essence",
+        "required": true,
+        "prompt": "Kiểm ngoại lệ và các phân khúc",
+        "variantSetId": "eda.distribution.variants",
+        "validator": {
+          "id": "engine.artifact",
+          "version": 1,
+          "fixtureRef": "eda.distribution.fixtures"
+        },
+        "hints": [
+          "IQR bền vững trước điểm cực trị.",
+          "Biểu đồ bao phủ phân phối.",
+          "Dữ liệu thời điểm dự báo có giới hạn."
+        ]
+      },
+      {
+        "id": "eda.tooling",
+        "pillar": "tooling",
+        "required": true,
+        "prompt": "Chọn thao tác kiểm chất lượng",
+        "variantSetId": "eda.tooling.variants",
+        "validator": {
+          "id": "engine.artifact",
+          "version": 1,
+          "fixtureRef": "eda.tooling.fixtures"
+        },
+        "hints": [
+          "isna().sum() đếm thiếu theo cột.",
+          "value_counts có thể hiện NaN.",
+          "Z-score nhạy với hình dạng và ngoại lệ."
+        ]
+      },
+      {
+        "id": "eda.pitfall",
+        "pillar": "pitfall",
+        "required": true,
+        "prompt": "Chặn kết luận EDA sai",
+        "variantSetId": "eda.pitfall.variants",
+        "validator": {
+          "id": "engine.artifact",
+          "version": 1,
+          "fixtureRef": "eda.pitfall.fixtures"
+        },
+        "hints": [
+          "Test chỉ để kiểm cuối.",
+          "Thiếu mã khách có thể là cách thu dữ liệu.",
+          "Một đồ thị chung che phân khúc."
+        ]
+      },
+      {
+        "id": "eda.report",
+        "pillar": "practice",
+        "required": true,
+        "prompt": "Viết báo cáo 10 phát hiện có bằng chứng",
+        "variantSetId": "eda.report.variants",
+        "validator": {
+          "id": "engine.artifact",
+          "version": 1,
+          "fixtureRef": "eda.report.fixtures"
+        },
+        "hints": [
+          "Mở bảng số liệu.",
+          "Phân biệt số hóa đơn với số dòng.",
+          "Tải báo cáo sau khi chọn đủ phát hiện."
+        ]
+      },
+      {
+        "id": "eda.rules",
+        "pillar": "practice",
+        "required": true,
+        "prompt": "Lập bảng đếm vi phạm nghiệp vụ",
+        "variantSetId": "eda.rules.variants",
+        "validator": {
+          "id": "engine.artifact",
+          "version": 1,
+          "fixtureRef": "eda.rules.fixtures"
+        },
+        "hints": [
+          "Mỗi rule có mẫu số là dòng hoặc hóa đơn.",
+          "Một dòng có thể phạm hai rule.",
+          "Đọc quantity, price và customer riêng."
+        ]
+      }
+    ],
+    "coverage": [
+      {
+        "section": "objective",
+        "itemIndex": 0,
+        "competencyId": "eda.report",
+        "challengeIds": [
+          "eda.report",
+          "eda.rules",
+          "eda.pitfall"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 0,
+        "competencyId": "eda.quality",
+        "challengeIds": [
+          "eda.quality",
+          "eda.rules"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 1,
+        "competencyId": "eda.quality",
+        "challengeIds": [
+          "eda.quality",
+          "eda.rules"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 2,
+        "competencyId": "eda.quality",
+        "challengeIds": [
+          "eda.quality",
+          "eda.pitfall"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 3,
+        "competencyId": "eda.distribution",
+        "challengeIds": [
+          "eda.distribution"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 4,
+        "competencyId": "eda.distribution",
+        "challengeIds": [
+          "eda.distribution",
+          "eda.report"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 5,
+        "competencyId": "eda.distribution",
+        "challengeIds": [
+          "eda.distribution",
+          "eda.report"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 6,
+        "competencyId": "eda.distribution",
+        "challengeIds": [
+          "eda.distribution",
+          "eda.pitfall"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 0,
+        "competencyId": "eda.tooling",
+        "challengeIds": [
+          "eda.tooling",
+          "eda.rules"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 1,
+        "competencyId": "eda.tooling",
+        "challengeIds": [
+          "eda.tooling"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 2,
+        "competencyId": "eda.tooling",
+        "challengeIds": [
+          "eda.tooling",
+          "eda.distribution"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 3,
+        "competencyId": "eda.tooling",
+        "challengeIds": [
+          "eda.tooling",
+          "eda.distribution"
+        ]
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 0,
+        "competencyId": "eda.report",
+        "challengeIds": [
+          "eda.report"
+        ]
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 1,
+        "competencyId": "eda.rules",
+        "challengeIds": [
+          "eda.rules"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 0,
+        "competencyId": "eda.distribution",
+        "challengeIds": [
+          "eda.distribution",
+          "eda.pitfall"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 1,
+        "competencyId": "eda.pitfall",
+        "challengeIds": [
+          "eda.pitfall"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 2,
+        "competencyId": "eda.pitfall",
+        "challengeIds": [
+          "eda.pitfall"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 3,
+        "competencyId": "eda.quality",
+        "challengeIds": [
+          "eda.quality",
+          "eda.pitfall"
+        ]
+      },
+      {
+        "section": "doneCriteria",
+        "itemIndex": 0,
+        "competencyId": "eda.report",
+        "challengeIds": [
+          "eda.report",
+          "eda.rules",
+          "eda.pitfall"
+        ]
+      }
+    ],
+    "passPolicy": {
+      "requiredPillars": [
+        "essence",
+        "tooling",
+        "pitfall",
+        "practice"
+      ]
+    }
+  },
+  "labs": [
+    {
+      "kind": "decision",
+      "id": "eda.explore.0",
+      "title": "Khảo sát chất lượng dữ liệu",
+      "description": "Đây là mẫu phân tầng theo tháng và tình trạng. Mỗi dòng đại diện một mặt hàng trong hóa đơn. Số liệu mô tả mẫu này.",
+      "stages": [
+        {
+          "id": "plot",
+          "label": "Xem một góc dữ liệu",
+          "options": [
+            {
+              "id": "hist",
+              "label": "Phân phối giá trị bán",
+              "note": "Mỗi thanh đếm một khoảng GBP.",
+              "effect": {
+                "kind": "chart",
+                "chart": "histogram"
+              }
+            },
+            {
+              "id": "scatter",
+              "label": "Số lượng và đơn giá",
+              "note": "Mỗi điểm là một dòng bán.",
+              "effect": {
+                "kind": "chart",
+                "chart": "scatter"
+              }
+            }
+          ]
+        },
+        {
+          "id": "grain",
+          "label": "Hai dòng chung hóa đơn",
+          "options": [
+            {
+              "id": "b",
+              "label": "Đếm là trùng ngay",
+              "note": "Cùng số hóa đơn chưa đủ để xác định trùng."
+            },
+            {
+              "id": "a",
+              "label": "Kiểm mặt hàng trên từng dòng",
+              "note": "Một hóa đơn có nhiều mặt hàng."
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "kind": "retail",
+        "months": [
+          "2010-12",
+          "2011-01",
+          "2011-02"
+        ],
+        "cleaned": false
+      }
+    },
+    {
+      "kind": "decision",
+      "id": "eda.explore.1",
+      "title": "Khảo sát chất lượng dữ liệu",
+      "description": "Đây là mẫu phân tầng theo tháng và tình trạng. Mỗi dòng đại diện một mặt hàng trong hóa đơn. Số liệu mô tả mẫu này.",
+      "stages": [
+        {
+          "id": "customer",
+          "label": "Dòng thiếu mã khách",
+          "options": [
+            {
+              "id": "b",
+              "label": "9",
+              "note": "Đếm trường customer thiếu, giữ trạng thái thiếu để phân tích."
+            },
+            {
+              "id": "a",
+              "label": "10",
+              "note": "Đọc lại bảng số liệu cùng mẫu và đúng đơn vị."
+            }
+          ]
+        },
+        {
+          "id": "quantity",
+          "label": "Dòng số lượng không dương",
+          "options": [
+            {
+              "id": "b",
+              "label": "22",
+              "note": "Đọc lại bảng số liệu cùng mẫu và đúng đơn vị."
+            },
+            {
+              "id": "a",
+              "label": "20",
+              "note": "Tách dòng hủy và điều chỉnh trước khi diễn giải."
+            }
+          ]
+        },
+        {
+          "id": "price",
+          "label": "Dòng đơn giá không dương",
+          "options": [
+            {
+              "id": "b",
+              "label": "9",
+              "note": "Kiểm nghiệp vụ của các dòng miễn phí, điều chỉnh hoặc lỗi giá."
+            },
+            {
+              "id": "a",
+              "label": "12",
+              "note": "Đọc lại bảng số liệu cùng mẫu và đúng đơn vị."
+            }
+          ]
+        },
+        {
+          "id": "duplicate",
+          "label": "Dòng trùng tất cả cột",
+          "options": [
+            {
+              "id": "b",
+              "label": "1",
+              "note": "Đọc lại bảng số liệu cùng mẫu và đúng đơn vị."
+            },
+            {
+              "id": "a",
+              "label": "0",
+              "note": "Chỉ đếm bản sao theo toàn bộ cột trước khi điều tra."
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "kind": "retail",
+        "months": [
+          "2011-01",
+          "2011-02"
+        ],
+        "cleaned": false
+      }
+    }
+  ],
+  "guide": {
+    "intro": "Điều tra một mẫu giao dịch bán lẻ thật. Theo dõi grain từ hóa đơn đến dòng và xuất báo cáo chất lượng.",
+    "next": "Mở bảng số liệu, đọc đơn vị và chuyển sang Bản chất.",
+    "methods": [
+      {
+        "label": "Giữ grain và quy ước",
+        "description": "Dòng là một mặt hàng trong hóa đơn. Số âm và mã hủy giúp điều tra hoàn trả."
+      },
+      {
+        "label": "Tách tín hiệu khỏi lỗi",
+        "description": "So phân vị và phân khúc trước khi xử lý. Vắng mã khách cần xem quy trình ghi nhận."
+      },
+      {
+        "label": "Giải thích giới hạn mẫu",
+        "description": "Mẫu lấy 20 dòng thường và 12 dòng cần kiểm mỗi tháng. Tỷ lệ trong bài không đại diện cho toàn bộ giao dịch."
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "eda.source1",
+      "publisher": "UCI Machine Learning Repository",
+      "title": "Online Retail — Daqing Chen",
+      "url": "https://archive.ics.uci.edu/dataset/352/online+retail",
+      "purpose": "Dữ liệu bán lẻ CC BY 4.0 và định nghĩa hóa đơn hủy.",
+      "versionScope": "Tài liệu tham chiếu",
+      "retrievedOn": "2026-11-26",
+      "topicIds": [
+        4
+      ],
+      "licenseStatus": "reference_link_only_no_copied_assets",
+      "attribution": "UCI Machine Learning Repository",
+      "notes": "Đọc sâu tùy chọn."
+    },
+    {
+      "id": "eda.source2",
+      "publisher": "SciPy",
+      "title": "Statistical functions",
+      "url": "https://docs.scipy.org/doc/scipy/reference/stats.html",
+      "purpose": "Phân phối, phép kiểm định và hệ số tương quan.",
+      "versionScope": "Tài liệu tham chiếu",
+      "retrievedOn": "2026-11-26",
+      "topicIds": [
+        4
+      ],
+      "licenseStatus": "reference_link_only_no_copied_assets",
+      "attribution": "SciPy",
+      "notes": "Đọc sâu tùy chọn."
+    }
+  ],
+  "variantSets": [
+    {
+      "id": "eda.quality.variants",
+      "fixtureRef": "eda.quality.fixtures",
+      "variants": [
+        {
+          "id": "eda.quality.a",
+          "context": "Kiểm hóa đơn và cột khách hàng theo mẫu đã chọn.",
+          "solution": "Không khử trùng chỉ theo hóa đơn. Kiểm null theo nhóm/time, xác nhận schema và giữ mã khách dạng định danh.",
+          "fields": [],
+          "exercise": {
+            "kind": "decision",
+            "lab": {
+              "kind": "decision",
+              "id": "eda.quality.0",
+              "title": "Khảo sát chất lượng dữ liệu",
+              "description": "Đây là mẫu phân tầng theo tháng và tình trạng. Mỗi dòng đại diện một mặt hàng trong hóa đơn. Số liệu mô tả mẫu này.",
+              "stages": [
+                {
+                  "id": "grain",
+                  "label": "Hai dòng cùng hóa đơn",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "Có thể là hai mặt hàng hợp lệ",
+                      "note": "Grain là dòng mặt hàng."
+                    },
+                    {
+                      "id": "b",
+                      "label": "Luôn là dòng trùng",
+                      "note": "Hóa đơn chứa nhiều sản phẩm."
+                    }
+                  ]
+                },
+                {
+                  "id": "missing",
+                  "label": "Mã khách thiếu",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "Thay tất cả bằng 0",
+                      "note": "0 sẽ biến nhiều khách thiếu thành cùng một người."
+                    },
+                    {
+                      "id": "b",
+                      "label": "Tách theo tháng/nhóm và ghi missing",
+                      "note": "Thiếu định danh không đồng nghĩa cùng khách."
+                    }
+                  ]
+                },
+                {
+                  "id": "rules",
+                  "label": "Đơn giá và số lượng âm",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "Xác minh cờ hủy và quy tắc nghiệp vụ",
+                      "note": "Âm có thể là hoàn trả."
+                    },
+                    {
+                      "id": "b",
+                      "label": "Xóa mọi số âm trước khi đọc nguồn",
+                      "note": "Xóa sẽ mất dấu biến động."
+                    }
+                  ]
+                }
+              ],
+              "analysis": {
+                "kind": "retail",
+                "months": [
+                  "2010-12",
+                  "2011-01",
+                  "2011-02"
+                ],
+                "cleaned": false
+              }
+            },
+            "accepted": {
+              "grain": [
+                "a"
+              ],
+              "missing": [
+                "b"
+              ],
+              "rules": [
+                "a"
+              ]
+            },
+            "solution": {
+              "kind": "decision",
+              "choices": {
+                "grain": "a",
+                "missing": "b",
+                "rules": "a"
+              }
+            },
+            "feedback": "So sánh từng lựa chọn với câu hỏi, bảng số liệu và điều kiện của tình huống."
+          }
+        },
+        {
+          "id": "eda.quality.b",
+          "context": "Kiểm hóa đơn và cột khách hàng theo mẫu đã chọn.",
+          "solution": "Không khử trùng chỉ theo hóa đơn. Kiểm null theo nhóm/time, xác nhận schema và giữ mã khách dạng định danh.",
+          "fields": [],
+          "exercise": {
+            "kind": "decision",
+            "lab": {
+              "kind": "decision",
+              "id": "eda.quality.1",
+              "title": "Khảo sát chất lượng dữ liệu",
+              "description": "Đây là mẫu phân tầng theo tháng và tình trạng. Mỗi dòng đại diện một mặt hàng trong hóa đơn. Số liệu mô tả mẫu này.",
+              "stages": [
+                {
+                  "id": "grain",
+                  "label": "Hai dòng cùng hóa đơn",
+                  "options": [
+                    {
+                      "id": "b",
+                      "label": "Có thể là hai mặt hàng hợp lệ",
+                      "note": "Grain là dòng mặt hàng."
+                    },
+                    {
+                      "id": "a",
+                      "label": "Luôn là dòng trùng",
+                      "note": "Hóa đơn chứa nhiều sản phẩm."
+                    }
+                  ]
+                },
+                {
+                  "id": "missing",
+                  "label": "Mã khách thiếu",
+                  "options": [
+                    {
+                      "id": "b",
+                      "label": "Thay tất cả bằng 0",
+                      "note": "0 sẽ biến nhiều khách thiếu thành cùng một người."
+                    },
+                    {
+                      "id": "a",
+                      "label": "Tách theo tháng/nhóm và ghi missing",
+                      "note": "Thiếu định danh không đồng nghĩa cùng khách."
+                    }
+                  ]
+                },
+                {
+                  "id": "rules",
+                  "label": "Đơn giá và số lượng âm",
+                  "options": [
+                    {
+                      "id": "b",
+                      "label": "Xác minh cờ hủy và quy tắc nghiệp vụ",
+                      "note": "Âm có thể là hoàn trả."
+                    },
+                    {
+                      "id": "a",
+                      "label": "Xóa mọi số âm trước khi đọc nguồn",
+                      "note": "Xóa sẽ mất dấu biến động."
+                    }
+                  ]
+                }
+              ],
+              "analysis": {
+                "kind": "retail",
+                "months": [
+                  "2011-01",
+                  "2011-02"
+                ],
+                "cleaned": false
+              }
+            },
+            "accepted": {
+              "grain": [
+                "b"
+              ],
+              "missing": [
+                "a"
+              ],
+              "rules": [
+                "b"
+              ]
+            },
+            "solution": {
+              "kind": "decision",
+              "choices": {
+                "grain": "b",
+                "missing": "a",
+                "rules": "b"
+              }
+            },
+            "feedback": "So sánh từng lựa chọn với câu hỏi, bảng số liệu và điều kiện của tình huống."
+          }
+        }
+      ]
+    },
+    {
+      "id": "eda.distribution.variants",
+      "fixtureRef": "eda.distribution.fixtures",
+      "variants": [
+        {
+          "id": "eda.distribution.a",
+          "context": "Một dòng lớn chi phối mean. Kiểm mặt hàng và tháng trước khi kết luận.",
+          "solution": "Dùng IQR để gắn cờ, so nhóm và xác minh dòng lớn. Chỉ dùng thông tin sẵn có tại thời điểm dự đoán.",
+          "fields": [],
+          "exercise": {
+            "kind": "decision",
+            "lab": {
+              "kind": "decision",
+              "id": "eda.distribution.0",
+              "title": "Khảo sát chất lượng dữ liệu",
+              "description": "Đây là mẫu phân tầng theo tháng và tình trạng. Mỗi dòng đại diện một mặt hàng trong hóa đơn. Số liệu mô tả mẫu này.",
+              "stages": [
+                {
+                  "id": "outlier",
+                  "label": "Dòng cực trị",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "So IQR và quy tắc nghiệp vụ",
+                      "note": "Cờ thống kê cần kiểm ngữ cảnh."
+                    },
+                    {
+                      "id": "b",
+                      "label": "Xóa tất cả điểm xa trung bình",
+                      "note": "Điểm lớn có thể là đơn số lượng thật."
+                    }
+                  ]
+                },
+                {
+                  "id": "skew",
+                  "label": "Đuôi dài về phải",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "Dùng duy nhất mean",
+                      "note": "Mean riêng lẻ bỏ qua hình dạng."
+                    },
+                    {
+                      "id": "b",
+                      "label": "Xem histogram và median theo nhóm",
+                      "note": "Median ít bị kéo, xem thêm skew và kurtosis để mô tả đuôi."
+                    }
+                  ]
+                },
+                {
+                  "id": "time",
+                  "label": "Thông tin sau ngày dự báo",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "Để ngoài bộ feature khi phân tích trước dự báo",
+                      "note": "Tách thời gian để kiểm leakage."
+                    },
+                    {
+                      "id": "b",
+                      "label": "Tạo feature bằng dòng tương lai",
+                      "note": "Thông tin tương lai không có lúc dùng thật."
+                    }
+                  ]
+                }
+              ],
+              "analysis": {
+                "kind": "retail",
+                "months": [
+                  "2010-12",
+                  "2011-01",
+                  "2011-02"
+                ],
+                "cleaned": false
+              }
+            },
+            "accepted": {
+              "outlier": [
+                "a"
+              ],
+              "skew": [
+                "b"
+              ],
+              "time": [
+                "a"
+              ]
+            },
+            "solution": {
+              "kind": "decision",
+              "choices": {
+                "outlier": "a",
+                "skew": "b",
+                "time": "a"
+              }
+            },
+            "feedback": "So sánh từng lựa chọn với câu hỏi, bảng số liệu và điều kiện của tình huống."
+          }
+        },
+        {
+          "id": "eda.distribution.b",
+          "context": "Một dòng lớn chi phối mean. Kiểm mặt hàng và tháng trước khi kết luận.",
+          "solution": "Dùng IQR để gắn cờ, so nhóm và xác minh dòng lớn. Chỉ dùng thông tin sẵn có tại thời điểm dự đoán.",
+          "fields": [],
+          "exercise": {
+            "kind": "decision",
+            "lab": {
+              "kind": "decision",
+              "id": "eda.distribution.1",
+              "title": "Khảo sát chất lượng dữ liệu",
+              "description": "Đây là mẫu phân tầng theo tháng và tình trạng. Mỗi dòng đại diện một mặt hàng trong hóa đơn. Số liệu mô tả mẫu này.",
+              "stages": [
+                {
+                  "id": "outlier",
+                  "label": "Dòng cực trị",
+                  "options": [
+                    {
+                      "id": "b",
+                      "label": "So IQR và quy tắc nghiệp vụ",
+                      "note": "Cờ thống kê cần kiểm ngữ cảnh."
+                    },
+                    {
+                      "id": "a",
+                      "label": "Xóa tất cả điểm xa trung bình",
+                      "note": "Điểm lớn có thể là đơn số lượng thật."
+                    }
+                  ]
+                },
+                {
+                  "id": "skew",
+                  "label": "Đuôi dài về phải",
+                  "options": [
+                    {
+                      "id": "b",
+                      "label": "Dùng duy nhất mean",
+                      "note": "Mean riêng lẻ bỏ qua hình dạng."
+                    },
+                    {
+                      "id": "a",
+                      "label": "Xem histogram và median theo nhóm",
+                      "note": "Median ít bị kéo, xem thêm skew và kurtosis để mô tả đuôi."
+                    }
+                  ]
+                },
+                {
+                  "id": "time",
+                  "label": "Thông tin sau ngày dự báo",
+                  "options": [
+                    {
+                      "id": "b",
+                      "label": "Để ngoài bộ feature khi phân tích trước dự báo",
+                      "note": "Tách thời gian để kiểm leakage."
+                    },
+                    {
+                      "id": "a",
+                      "label": "Tạo feature bằng dòng tương lai",
+                      "note": "Thông tin tương lai không có lúc dùng thật."
+                    }
+                  ]
+                }
+              ],
+              "analysis": {
+                "kind": "retail",
+                "months": [
+                  "2011-01",
+                  "2011-02"
+                ],
+                "cleaned": false
+              }
+            },
+            "accepted": {
+              "outlier": [
+                "b"
+              ],
+              "skew": [
+                "a"
+              ],
+              "time": [
+                "b"
+              ]
+            },
+            "solution": {
+              "kind": "decision",
+              "choices": {
+                "outlier": "b",
+                "skew": "a",
+                "time": "b"
+              }
+            },
+            "feedback": "So sánh từng lựa chọn với câu hỏi, bảng số liệu và điều kiện của tình huống."
+          }
+        }
+      ]
+    },
+    {
+      "id": "eda.tooling.variants",
+      "fixtureRef": "eda.tooling.fixtures",
+      "variants": [
+        {
+          "id": "eda.tooling.a",
+          "context": "Chọn một thao tác trước khi sửa dữ liệu.",
+          "solution": "Kiểm schema, khóa, missing và phân vị. Mỗi biểu đồ phục vụ một loại biến và câu hỏi.",
+          "fields": [],
+          "exercise": {
+            "kind": "decision",
+            "lab": {
+              "kind": "decision",
+              "id": "eda.tooling.0",
+              "title": "Khảo sát chất lượng dữ liệu",
+              "description": "Đây là mẫu phân tầng theo tháng và tình trạng. Mỗi dòng đại diện một mặt hàng trong hóa đơn. Số liệu mô tả mẫu này.",
+              "stages": [
+                {
+                  "id": "schema",
+                  "label": "Kiểu và giá trị thiếu",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "df.info(), df.isna().sum()",
+                      "note": "Kiểm dtype và số lượng thiếu."
+                    },
+                    {
+                      "id": "b",
+                      "label": "df.head() là đủ",
+                      "note": "head chỉ xem vài dòng."
+                    }
+                  ]
+                },
+                {
+                  "id": "counts",
+                  "label": "Tần suất có nhóm thiếu",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "dropna().value_counts()",
+                      "note": "dropna bỏ giá trị cần đếm."
+                    },
+                    {
+                      "id": "b",
+                      "label": "value_counts(dropna=False)",
+                      "note": "Giữ missing để xem tỷ trọng."
+                    }
+                  ]
+                },
+                {
+                  "id": "quantile",
+                  "label": "Ngưỡng dựa trên phân vị",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "quantile() lấy Q1 và Q3",
+                      "note": "Z-score dùng mean và SD."
+                    },
+                    {
+                      "id": "b",
+                      "label": "scipy.stats.zscore() trả Q1/Q3",
+                      "note": "zscore trả độ lệch chuẩn hóa."
+                    }
+                  ]
+                },
+                {
+                  "id": "plot",
+                  "label": "Hai biến số lượng và đơn giá",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "sns.countplot()",
+                      "note": "Countplot đếm theo category."
+                    },
+                    {
+                      "id": "b",
+                      "label": "sns.scatterplot()",
+                      "note": "Scatterplot cho cặp quan sát trên hai trục."
+                    }
+                  ]
+                }
+              ],
+              "analysis": {
+                "kind": "retail",
+                "months": [
+                  "2010-12",
+                  "2011-01",
+                  "2011-02"
+                ],
+                "cleaned": false
+              }
+            },
+            "accepted": {
+              "schema": [
+                "a"
+              ],
+              "counts": [
+                "b"
+              ],
+              "quantile": [
+                "a"
+              ],
+              "plot": [
+                "b"
+              ]
+            },
+            "solution": {
+              "kind": "decision",
+              "choices": {
+                "schema": "a",
+                "counts": "b",
+                "quantile": "a",
+                "plot": "b"
+              }
+            },
+            "feedback": "So sánh từng lựa chọn với câu hỏi, bảng số liệu và điều kiện của tình huống."
+          }
+        },
+        {
+          "id": "eda.tooling.b",
+          "context": "Chọn một thao tác trước khi sửa dữ liệu.",
+          "solution": "Kiểm schema, khóa, missing và phân vị. Mỗi biểu đồ phục vụ một loại biến và câu hỏi.",
+          "fields": [],
+          "exercise": {
+            "kind": "decision",
+            "lab": {
+              "kind": "decision",
+              "id": "eda.tooling.1",
+              "title": "Khảo sát chất lượng dữ liệu",
+              "description": "Đây là mẫu phân tầng theo tháng và tình trạng. Mỗi dòng đại diện một mặt hàng trong hóa đơn. Số liệu mô tả mẫu này.",
+              "stages": [
+                {
+                  "id": "schema",
+                  "label": "Kiểu và giá trị thiếu",
+                  "options": [
+                    {
+                      "id": "b",
+                      "label": "df.info(), df.isna().sum()",
+                      "note": "Kiểm dtype và số lượng thiếu."
+                    },
+                    {
+                      "id": "a",
+                      "label": "df.head() là đủ",
+                      "note": "head chỉ xem vài dòng."
+                    }
+                  ]
+                },
+                {
+                  "id": "counts",
+                  "label": "Tần suất có nhóm thiếu",
+                  "options": [
+                    {
+                      "id": "b",
+                      "label": "dropna().value_counts()",
+                      "note": "dropna bỏ giá trị cần đếm."
+                    },
+                    {
+                      "id": "a",
+                      "label": "value_counts(dropna=False)",
+                      "note": "Giữ missing để xem tỷ trọng."
+                    }
+                  ]
+                },
+                {
+                  "id": "quantile",
+                  "label": "Ngưỡng dựa trên phân vị",
+                  "options": [
+                    {
+                      "id": "b",
+                      "label": "quantile() lấy Q1 và Q3",
+                      "note": "Z-score dùng mean và SD."
+                    },
+                    {
+                      "id": "a",
+                      "label": "scipy.stats.zscore() trả Q1/Q3",
+                      "note": "zscore trả độ lệch chuẩn hóa."
+                    }
+                  ]
+                },
+                {
+                  "id": "plot",
+                  "label": "Hai biến số lượng và đơn giá",
+                  "options": [
+                    {
+                      "id": "b",
+                      "label": "sns.countplot()",
+                      "note": "Countplot đếm theo category."
+                    },
+                    {
+                      "id": "a",
+                      "label": "sns.scatterplot()",
+                      "note": "Scatterplot cho cặp quan sát trên hai trục."
+                    }
+                  ]
+                }
+              ],
+              "analysis": {
+                "kind": "retail",
+                "months": [
+                  "2011-01",
+                  "2011-02"
+                ],
+                "cleaned": false
+              }
+            },
+            "accepted": {
+              "schema": [
+                "b"
+              ],
+              "counts": [
+                "a"
+              ],
+              "quantile": [
+                "b"
+              ],
+              "plot": [
+                "a"
+              ]
+            },
+            "solution": {
+              "kind": "decision",
+              "choices": {
+                "schema": "b",
+                "counts": "a",
+                "quantile": "b",
+                "plot": "a"
+              }
+            },
+            "feedback": "So sánh từng lựa chọn với câu hỏi, bảng số liệu và điều kiện của tình huống."
+          }
+        }
+      ]
+    },
+    {
+      "id": "eda.pitfall.variants",
+      "fixtureRef": "eda.pitfall.fixtures",
+      "variants": [
+        {
+          "id": "eda.pitfall.a",
+          "context": "Một báo cáo đề nghị xóa ngoại lệ, điền mã khách và dùng test chọn feature.",
+          "solution": "Khoanh vùng theo nghiệp vụ, kiểm từng nhóm/tháng và giải quyết trên train.",
+          "fields": [],
+          "exercise": {
+            "kind": "decision",
+            "lab": {
+              "kind": "decision",
+              "id": "eda.pitfall.0",
+              "title": "Khảo sát chất lượng dữ liệu",
+              "description": "Đây là mẫu phân tầng theo tháng và tình trạng. Mỗi dòng đại diện một mặt hàng trong hóa đơn. Số liệu mô tả mẫu này.",
+              "stages": [
+                {
+                  "id": "test",
+                  "label": "Chọn feature",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "Chỉ dùng train hoặc validation theo thiết kế",
+                      "note": "Test đánh giá sau cùng."
+                    },
+                    {
+                      "id": "b",
+                      "label": "Tối ưu trên test giữ riêng",
+                      "note": "Điều chỉnh theo test làm mất tính độc lập."
+                    }
+                  ]
+                },
+                {
+                  "id": "segment",
+                  "label": "So phân phối",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "Chỉ đọc histogram toàn mẫu",
+                      "note": "Các nhóm khác nhau có baseline khác nhau."
+                    },
+                    {
+                      "id": "b",
+                      "label": "Đối chiếu trong từng nhóm và thời gian",
+                      "note": "Hiệu ứng gộp có thể che biến động."
+                    }
+                  ]
+                },
+                {
+                  "id": "missing",
+                  "label": "Xử lý khách hàng vắng",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "Xác minh quy trình ghi và cân nhắc cờ missing",
+                      "note": "Giữ dữ liệu có giá trị nếu câu hỏi cho phép."
+                    },
+                    {
+                      "id": "b",
+                      "label": "Xóa mọi dòng không có mã khách",
+                      "note": "Xóa có thể đổi mẫu."
+                    }
+                  ]
+                }
+              ],
+              "analysis": {
+                "kind": "retail",
+                "months": [
+                  "2010-12",
+                  "2011-01",
+                  "2011-02"
+                ],
+                "cleaned": false
+              }
+            },
+            "accepted": {
+              "test": [
+                "a"
+              ],
+              "segment": [
+                "b"
+              ],
+              "missing": [
+                "a"
+              ]
+            },
+            "solution": {
+              "kind": "decision",
+              "choices": {
+                "test": "a",
+                "segment": "b",
+                "missing": "a"
+              }
+            },
+            "feedback": "So sánh từng lựa chọn với câu hỏi, bảng số liệu và điều kiện của tình huống."
+          }
+        },
+        {
+          "id": "eda.pitfall.b",
+          "context": "Một báo cáo đề nghị xóa ngoại lệ, điền mã khách và dùng test chọn feature.",
+          "solution": "Khoanh vùng theo nghiệp vụ, kiểm từng nhóm/tháng và giải quyết trên train.",
+          "fields": [],
+          "exercise": {
+            "kind": "decision",
+            "lab": {
+              "kind": "decision",
+              "id": "eda.pitfall.1",
+              "title": "Khảo sát chất lượng dữ liệu",
+              "description": "Đây là mẫu phân tầng theo tháng và tình trạng. Mỗi dòng đại diện một mặt hàng trong hóa đơn. Số liệu mô tả mẫu này.",
+              "stages": [
+                {
+                  "id": "test",
+                  "label": "Chọn feature",
+                  "options": [
+                    {
+                      "id": "b",
+                      "label": "Chỉ dùng train hoặc validation theo thiết kế",
+                      "note": "Test đánh giá sau cùng."
+                    },
+                    {
+                      "id": "a",
+                      "label": "Tối ưu trên test giữ riêng",
+                      "note": "Điều chỉnh theo test làm mất tính độc lập."
+                    }
+                  ]
+                },
+                {
+                  "id": "segment",
+                  "label": "So phân phối",
+                  "options": [
+                    {
+                      "id": "b",
+                      "label": "Chỉ đọc histogram toàn mẫu",
+                      "note": "Các nhóm khác nhau có baseline khác nhau."
+                    },
+                    {
+                      "id": "a",
+                      "label": "Đối chiếu trong từng nhóm và thời gian",
+                      "note": "Hiệu ứng gộp có thể che biến động."
+                    }
+                  ]
+                },
+                {
+                  "id": "missing",
+                  "label": "Xử lý khách hàng vắng",
+                  "options": [
+                    {
+                      "id": "b",
+                      "label": "Xác minh quy trình ghi và cân nhắc cờ missing",
+                      "note": "Giữ dữ liệu có giá trị nếu câu hỏi cho phép."
+                    },
+                    {
+                      "id": "a",
+                      "label": "Xóa mọi dòng không có mã khách",
+                      "note": "Xóa có thể đổi mẫu."
+                    }
+                  ]
+                }
+              ],
+              "analysis": {
+                "kind": "retail",
+                "months": [
+                  "2011-01",
+                  "2011-02"
+                ],
+                "cleaned": false
+              }
+            },
+            "accepted": {
+              "test": [
+                "b"
+              ],
+              "segment": [
+                "a"
+              ],
+              "missing": [
+                "b"
+              ]
+            },
+            "solution": {
+              "kind": "decision",
+              "choices": {
+                "test": "b",
+                "segment": "a",
+                "missing": "b"
+              }
+            },
+            "feedback": "So sánh từng lựa chọn với câu hỏi, bảng số liệu và điều kiện của tình huống."
+          }
+        }
+      ]
+    },
+    {
+      "id": "eda.report.variants",
+      "fixtureRef": "eda.report.fixtures",
+      "variants": [
+        {
+          "id": "eda.report.a",
+          "context": "Chọn 10 số có bằng chứng rồi tải báo cáo. Mỗi lựa chọn đính kèm cách diễn giải.",
+          "solution": "Dùng đúng bảng của biến thể, giữ riêng grain hóa đơn, dòng và mặt hàng. Báo cáo chỉ mô tả mẫu đã chọn.",
+          "fields": [],
+          "exercise": {
+            "kind": "decision",
+            "lab": {
+              "kind": "decision",
+              "id": "eda.report.0",
+              "title": "Báo cáo EDA · Online Retail",
+              "description": "Đây là mẫu phân tầng theo tháng và tình trạng. Mỗi dòng đại diện một mặt hàng trong hóa đơn. Số liệu mô tả mẫu này.",
+              "stages": [
+                {
+                  "id": "lines",
+                  "label": "Số dòng giao dịch",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "96",
+                      "note": "Đếm từng dòng theo grain một dòng mặt hàng trong hóa đơn."
+                    },
+                    {
+                      "id": "b",
+                      "label": "97",
+                      "note": "Đọc lại bảng số liệu cùng mẫu và đúng đơn vị."
+                    }
+                  ]
+                },
+                {
+                  "id": "invoices",
+                  "label": "Số hóa đơn phân biệt",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "29",
+                      "note": "Đọc lại bảng số liệu cùng mẫu và đúng đơn vị."
+                    },
+                    {
+                      "id": "b",
+                      "label": "27",
+                      "note": "Đếm khóa hóa đơn phân biệt. Một hóa đơn có thể có nhiều dòng."
+                    }
+                  ]
+                },
+                {
+                  "id": "canceled",
+                  "label": "Số hóa đơn hủy",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "10",
+                      "note": "Dùng cờ hủy suy từ mã hóa đơn nguồn."
+                    },
+                    {
+                      "id": "b",
+                      "label": "13",
+                      "note": "Đọc lại bảng số liệu cùng mẫu và đúng đơn vị."
+                    }
+                  ]
+                },
+                {
+                  "id": "customer",
+                  "label": "Dòng thiếu mã khách",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "11",
+                      "note": "Đọc lại bảng số liệu cùng mẫu và đúng đơn vị."
+                    },
+                    {
+                      "id": "b",
+                      "label": "10",
+                      "note": "Đếm trường customer thiếu, giữ trạng thái thiếu để phân tích."
+                    }
+                  ]
+                },
+                {
+                  "id": "quantity",
+                  "label": "Dòng số lượng không dương",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "31",
+                      "note": "Tách dòng hủy và điều chỉnh trước khi diễn giải."
+                    },
+                    {
+                      "id": "b",
+                      "label": "33",
+                      "note": "Đọc lại bảng số liệu cùng mẫu và đúng đơn vị."
+                    }
+                  ]
+                },
+                {
+                  "id": "price",
+                  "label": "Dòng đơn giá không dương",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "13",
+                      "note": "Đọc lại bảng số liệu cùng mẫu và đúng đơn vị."
+                    },
+                    {
+                      "id": "b",
+                      "label": "10",
+                      "note": "Kiểm nghiệp vụ của các dòng miễn phí, điều chỉnh hoặc lỗi giá."
+                    }
+                  ]
+                },
+                {
+                  "id": "duplicate",
+                  "label": "Dòng trùng tất cả cột",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "0",
+                      "note": "Chỉ đếm bản sao theo toàn bộ cột trước khi điều tra."
+                    },
+                    {
+                      "id": "b",
+                      "label": "1",
+                      "note": "Đọc lại bảng số liệu cùng mẫu và đúng đơn vị."
+                    }
+                  ]
+                },
+                {
+                  "id": "stock",
+                  "label": "Số mặt hàng phân biệt",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "95",
+                      "note": "Đọc lại bảng số liệu cùng mẫu và đúng đơn vị."
+                    },
+                    {
+                      "id": "b",
+                      "label": "93",
+                      "note": "Đếm mã mặt hàng; tránh dùng tên mô tả làm khóa."
+                    }
+                  ]
+                },
+                {
+                  "id": "country",
+                  "label": "Số quốc gia phân biệt",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "3",
+                      "note": "Đọc cơ cấu trong mẫu, ghi giới hạn khi suy rộng."
+                    },
+                    {
+                      "id": "b",
+                      "label": "6",
+                      "note": "Đọc lại bảng số liệu cùng mẫu và đúng đơn vị."
+                    }
+                  ]
+                },
+                {
+                  "id": "median",
+                  "label": "Trung vị giá trị dòng (GBP)",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "14.73",
+                      "note": "Đọc lại bảng số liệu cùng mẫu và đúng đơn vị."
+                    },
+                    {
+                      "id": "b",
+                      "label": "13.73",
+                      "note": "Tính quantity × price trên từng dòng rồi lấy giá trị giữa."
+                    }
+                  ]
+                }
+              ],
+              "analysis": {
+                "kind": "retail",
+                "months": [
+                  "2010-12",
+                  "2011-01",
+                  "2011-02"
+                ],
+                "cleaned": false
+              },
+              "exportTitle": "Báo cáo EDA · Online Retail"
+            },
+            "accepted": {
+              "lines": [
+                "a"
+              ],
+              "invoices": [
+                "b"
+              ],
+              "canceled": [
+                "a"
+              ],
+              "customer": [
+                "b"
+              ],
+              "quantity": [
+                "a"
+              ],
+              "price": [
+                "b"
+              ],
+              "duplicate": [
+                "a"
+              ],
+              "stock": [
+                "b"
+              ],
+              "country": [
+                "a"
+              ],
+              "median": [
+                "b"
+              ]
+            },
+            "solution": {
+              "kind": "decision",
+              "choices": {
+                "lines": "a",
+                "invoices": "b",
+                "canceled": "a",
+                "customer": "b",
+                "quantity": "a",
+                "price": "b",
+                "duplicate": "a",
+                "stock": "b",
+                "country": "a",
+                "median": "b"
+              }
+            },
+            "feedback": "So sánh từng lựa chọn với câu hỏi, bảng số liệu và điều kiện của tình huống."
+          }
+        },
+        {
+          "id": "eda.report.b",
+          "context": "Chọn 10 số có bằng chứng rồi tải báo cáo. Mỗi lựa chọn đính kèm cách diễn giải.",
+          "solution": "Dùng đúng bảng của biến thể, giữ riêng grain hóa đơn, dòng và mặt hàng. Báo cáo chỉ mô tả mẫu đã chọn.",
+          "fields": [],
+          "exercise": {
+            "kind": "decision",
+            "lab": {
+              "kind": "decision",
+              "id": "eda.report.1",
+              "title": "Báo cáo EDA · Online Retail",
+              "description": "Đây là mẫu phân tầng theo tháng và tình trạng. Mỗi dòng đại diện một mặt hàng trong hóa đơn. Số liệu mô tả mẫu này.",
+              "stages": [
+                {
+                  "id": "lines",
+                  "label": "Số dòng giao dịch",
+                  "options": [
+                    {
+                      "id": "b",
+                      "label": "64",
+                      "note": "Đếm từng dòng theo grain một dòng mặt hàng trong hóa đơn."
+                    },
+                    {
+                      "id": "a",
+                      "label": "65",
+                      "note": "Đọc lại bảng số liệu cùng mẫu và đúng đơn vị."
+                    }
+                  ]
+                },
+                {
+                  "id": "invoices",
+                  "label": "Số hóa đơn phân biệt",
+                  "options": [
+                    {
+                      "id": "b",
+                      "label": "20",
+                      "note": "Đọc lại bảng số liệu cùng mẫu và đúng đơn vị."
+                    },
+                    {
+                      "id": "a",
+                      "label": "18",
+                      "note": "Đếm khóa hóa đơn phân biệt. Một hóa đơn có thể có nhiều dòng."
+                    }
+                  ]
+                },
+                {
+                  "id": "canceled",
+                  "label": "Số hóa đơn hủy",
+                  "options": [
+                    {
+                      "id": "b",
+                      "label": "5",
+                      "note": "Dùng cờ hủy suy từ mã hóa đơn nguồn."
+                    },
+                    {
+                      "id": "a",
+                      "label": "8",
+                      "note": "Đọc lại bảng số liệu cùng mẫu và đúng đơn vị."
+                    }
+                  ]
+                },
+                {
+                  "id": "customer",
+                  "label": "Dòng thiếu mã khách",
+                  "options": [
+                    {
+                      "id": "b",
+                      "label": "10",
+                      "note": "Đọc lại bảng số liệu cùng mẫu và đúng đơn vị."
+                    },
+                    {
+                      "id": "a",
+                      "label": "9",
+                      "note": "Đếm trường customer thiếu, giữ trạng thái thiếu để phân tích."
+                    }
+                  ]
+                },
+                {
+                  "id": "quantity",
+                  "label": "Dòng số lượng không dương",
+                  "options": [
+                    {
+                      "id": "b",
+                      "label": "20",
+                      "note": "Tách dòng hủy và điều chỉnh trước khi diễn giải."
+                    },
+                    {
+                      "id": "a",
+                      "label": "22",
+                      "note": "Đọc lại bảng số liệu cùng mẫu và đúng đơn vị."
+                    }
+                  ]
+                },
+                {
+                  "id": "price",
+                  "label": "Dòng đơn giá không dương",
+                  "options": [
+                    {
+                      "id": "b",
+                      "label": "12",
+                      "note": "Đọc lại bảng số liệu cùng mẫu và đúng đơn vị."
+                    },
+                    {
+                      "id": "a",
+                      "label": "9",
+                      "note": "Kiểm nghiệp vụ của các dòng miễn phí, điều chỉnh hoặc lỗi giá."
+                    }
+                  ]
+                },
+                {
+                  "id": "duplicate",
+                  "label": "Dòng trùng tất cả cột",
+                  "options": [
+                    {
+                      "id": "b",
+                      "label": "0",
+                      "note": "Chỉ đếm bản sao theo toàn bộ cột trước khi điều tra."
+                    },
+                    {
+                      "id": "a",
+                      "label": "1",
+                      "note": "Đọc lại bảng số liệu cùng mẫu và đúng đơn vị."
+                    }
+                  ]
+                },
+                {
+                  "id": "stock",
+                  "label": "Số mặt hàng phân biệt",
+                  "options": [
+                    {
+                      "id": "b",
+                      "label": "65",
+                      "note": "Đọc lại bảng số liệu cùng mẫu và đúng đơn vị."
+                    },
+                    {
+                      "id": "a",
+                      "label": "63",
+                      "note": "Đếm mã mặt hàng; tránh dùng tên mô tả làm khóa."
+                    }
+                  ]
+                },
+                {
+                  "id": "country",
+                  "label": "Số quốc gia phân biệt",
+                  "options": [
+                    {
+                      "id": "b",
+                      "label": "3",
+                      "note": "Đọc cơ cấu trong mẫu, ghi giới hạn khi suy rộng."
+                    },
+                    {
+                      "id": "a",
+                      "label": "6",
+                      "note": "Đọc lại bảng số liệu cùng mẫu và đúng đơn vị."
+                    }
+                  ]
+                },
+                {
+                  "id": "median",
+                  "label": "Trung vị giá trị dòng (GBP)",
+                  "options": [
+                    {
+                      "id": "b",
+                      "label": "15.93",
+                      "note": "Đọc lại bảng số liệu cùng mẫu và đúng đơn vị."
+                    },
+                    {
+                      "id": "a",
+                      "label": "14.93",
+                      "note": "Tính quantity × price trên từng dòng rồi lấy giá trị giữa."
+                    }
+                  ]
+                }
+              ],
+              "analysis": {
+                "kind": "retail",
+                "months": [
+                  "2011-01",
+                  "2011-02"
+                ],
+                "cleaned": false
+              },
+              "exportTitle": "Báo cáo EDA · Online Retail"
+            },
+            "accepted": {
+              "lines": [
+                "b"
+              ],
+              "invoices": [
+                "a"
+              ],
+              "canceled": [
+                "b"
+              ],
+              "customer": [
+                "a"
+              ],
+              "quantity": [
+                "b"
+              ],
+              "price": [
+                "a"
+              ],
+              "duplicate": [
+                "b"
+              ],
+              "stock": [
+                "a"
+              ],
+              "country": [
+                "b"
+              ],
+              "median": [
+                "a"
+              ]
+            },
+            "solution": {
+              "kind": "decision",
+              "choices": {
+                "lines": "b",
+                "invoices": "a",
+                "canceled": "b",
+                "customer": "a",
+                "quantity": "b",
+                "price": "a",
+                "duplicate": "b",
+                "stock": "a",
+                "country": "b",
+                "median": "a"
+              }
+            },
+            "feedback": "So sánh từng lựa chọn với câu hỏi, bảng số liệu và điều kiện của tình huống."
+          }
+        }
+      ]
+    },
+    {
+      "id": "eda.rules.variants",
+      "fixtureRef": "eda.rules.fixtures",
+      "variants": [
+        {
+          "id": "eda.rules.a",
+          "context": "Ghi số lượng dòng vi phạm từng rule. Việc điều tra nguyên nhân là phần tiếp theo.",
+          "solution": "Đếm điều kiện độc lập và ghi khác biệt giữa nghiệp vụ hủy, dữ liệu thiếu và lỗi schema.",
+          "fields": [],
+          "exercise": {
+            "kind": "decision",
+            "lab": {
+              "kind": "decision",
+              "id": "eda.rules.0",
+              "title": "Bảng kiểm chất lượng · Online Retail",
+              "description": "Đây là mẫu phân tầng theo tháng và tình trạng. Mỗi dòng đại diện một mặt hàng trong hóa đơn. Số liệu mô tả mẫu này.",
+              "stages": [
+                {
+                  "id": "customer",
+                  "label": "Dòng thiếu mã khách",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "10",
+                      "note": "Đếm trường customer thiếu, giữ trạng thái thiếu để phân tích."
+                    },
+                    {
+                      "id": "b",
+                      "label": "11",
+                      "note": "Đọc lại bảng số liệu cùng mẫu và đúng đơn vị."
+                    }
+                  ]
+                },
+                {
+                  "id": "quantity",
+                  "label": "Dòng số lượng không dương",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "33",
+                      "note": "Đọc lại bảng số liệu cùng mẫu và đúng đơn vị."
+                    },
+                    {
+                      "id": "b",
+                      "label": "31",
+                      "note": "Tách dòng hủy và điều chỉnh trước khi diễn giải."
+                    }
+                  ]
+                },
+                {
+                  "id": "price",
+                  "label": "Dòng đơn giá không dương",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "10",
+                      "note": "Kiểm nghiệp vụ của các dòng miễn phí, điều chỉnh hoặc lỗi giá."
+                    },
+                    {
+                      "id": "b",
+                      "label": "13",
+                      "note": "Đọc lại bảng số liệu cùng mẫu và đúng đơn vị."
+                    }
+                  ]
+                },
+                {
+                  "id": "duplicate",
+                  "label": "Dòng trùng tất cả cột",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "1",
+                      "note": "Đọc lại bảng số liệu cùng mẫu và đúng đơn vị."
+                    },
+                    {
+                      "id": "b",
+                      "label": "0",
+                      "note": "Chỉ đếm bản sao theo toàn bộ cột trước khi điều tra."
+                    }
+                  ]
+                }
+              ],
+              "analysis": {
+                "kind": "retail",
+                "months": [
+                  "2010-12",
+                  "2011-01",
+                  "2011-02"
+                ],
+                "cleaned": false
+              },
+              "exportTitle": "Bảng kiểm chất lượng · Online Retail"
+            },
+            "accepted": {
+              "customer": [
+                "a"
+              ],
+              "quantity": [
+                "b"
+              ],
+              "price": [
+                "a"
+              ],
+              "duplicate": [
+                "b"
+              ]
+            },
+            "solution": {
+              "kind": "decision",
+              "choices": {
+                "customer": "a",
+                "quantity": "b",
+                "price": "a",
+                "duplicate": "b"
+              }
+            },
+            "feedback": "So sánh từng lựa chọn với câu hỏi, bảng số liệu và điều kiện của tình huống."
+          }
+        },
+        {
+          "id": "eda.rules.b",
+          "context": "Ghi số lượng dòng vi phạm từng rule. Việc điều tra nguyên nhân là phần tiếp theo.",
+          "solution": "Đếm điều kiện độc lập và ghi khác biệt giữa nghiệp vụ hủy, dữ liệu thiếu và lỗi schema.",
+          "fields": [],
+          "exercise": {
+            "kind": "decision",
+            "lab": {
+              "kind": "decision",
+              "id": "eda.rules.1",
+              "title": "Bảng kiểm chất lượng · Online Retail",
+              "description": "Đây là mẫu phân tầng theo tháng và tình trạng. Mỗi dòng đại diện một mặt hàng trong hóa đơn. Số liệu mô tả mẫu này.",
+              "stages": [
+                {
+                  "id": "customer",
+                  "label": "Dòng thiếu mã khách",
+                  "options": [
+                    {
+                      "id": "b",
+                      "label": "9",
+                      "note": "Đếm trường customer thiếu, giữ trạng thái thiếu để phân tích."
+                    },
+                    {
+                      "id": "a",
+                      "label": "10",
+                      "note": "Đọc lại bảng số liệu cùng mẫu và đúng đơn vị."
+                    }
+                  ]
+                },
+                {
+                  "id": "quantity",
+                  "label": "Dòng số lượng không dương",
+                  "options": [
+                    {
+                      "id": "b",
+                      "label": "22",
+                      "note": "Đọc lại bảng số liệu cùng mẫu và đúng đơn vị."
+                    },
+                    {
+                      "id": "a",
+                      "label": "20",
+                      "note": "Tách dòng hủy và điều chỉnh trước khi diễn giải."
+                    }
+                  ]
+                },
+                {
+                  "id": "price",
+                  "label": "Dòng đơn giá không dương",
+                  "options": [
+                    {
+                      "id": "b",
+                      "label": "9",
+                      "note": "Kiểm nghiệp vụ của các dòng miễn phí, điều chỉnh hoặc lỗi giá."
+                    },
+                    {
+                      "id": "a",
+                      "label": "12",
+                      "note": "Đọc lại bảng số liệu cùng mẫu và đúng đơn vị."
+                    }
+                  ]
+                },
+                {
+                  "id": "duplicate",
+                  "label": "Dòng trùng tất cả cột",
+                  "options": [
+                    {
+                      "id": "b",
+                      "label": "1",
+                      "note": "Đọc lại bảng số liệu cùng mẫu và đúng đơn vị."
+                    },
+                    {
+                      "id": "a",
+                      "label": "0",
+                      "note": "Chỉ đếm bản sao theo toàn bộ cột trước khi điều tra."
+                    }
+                  ]
+                }
+              ],
+              "analysis": {
+                "kind": "retail",
+                "months": [
+                  "2011-01",
+                  "2011-02"
+                ],
+                "cleaned": false
+              },
+              "exportTitle": "Bảng kiểm chất lượng · Online Retail"
+            },
+            "accepted": {
+              "customer": [
+                "b"
+              ],
+              "quantity": [
+                "a"
+              ],
+              "price": [
+                "b"
+              ],
+              "duplicate": [
+                "a"
+              ]
+            },
+            "solution": {
+              "kind": "decision",
+              "choices": {
+                "customer": "b",
+                "quantity": "a",
+                "price": "b",
+                "duplicate": "a"
+              }
+            },
+            "feedback": "So sánh từng lựa chọn với câu hỏi, bảng số liệu và điều kiện của tình huống."
+          }
+        }
+      ]
+    }
+  ],
+  "integrity": {
+    "sha256": "c2456b16b8fb267a9fd17be2d87e43f0302cc6ee0ef4755f614f0af935363efb",
+    "sizeBytes": 29751
+  }
+}

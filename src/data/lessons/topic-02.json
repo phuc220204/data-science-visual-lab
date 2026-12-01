@@ -1,0 +1,4036 @@
+{
+  "lesson": {
+    "schemaVersion": 1,
+    "id": "topic.02",
+    "topicId": 2,
+    "scope": "topic",
+    "status": "review",
+    "revision": 2,
+    "title": "NumPy",
+    "objectives": [
+      {
+        "id": "np.center",
+        "text": "Shape, ndim, size và dtype mô tả các khía cạnh khác nhau của ndarray."
+      },
+      {
+        "id": "np.geometry",
+        "text": "Reshape giữ số phần tử. Hoán vị trục thay cách phần tử xuất hiện trong kết quả."
+      },
+      {
+        "id": "np.mask",
+        "text": "Boolean mask giữ những phần tử thỏa cùng một điều kiện vector hóa."
+      },
+      {
+        "id": "np.broadcast",
+        "text": "Broadcasting căn các chiều từ phải và mở rộng chiều bằng 1."
+      },
+      {
+        "id": "np.missing",
+        "text": "Chọn phép tổng hợp bỏ NaN khi yêu cầu tóm tắt những điểm thực sự có."
+      },
+      {
+        "id": "np.conditions",
+        "text": "Chọn hàm theo số nhánh và loại đầu ra cần dùng."
+      },
+      {
+        "id": "np.algebra",
+        "text": "Tích vô hướng, phép nhân ma trận, norm, trị riêng và SVD trả các đầu ra khác nhau."
+      },
+      {
+        "id": "np.pitfall",
+        "text": "Kiểm trục, ý nghĩa broadcasting, vectorization và cách giải hệ trước khi tin kết quả."
+      },
+      {
+        "id": "np.grades",
+        "text": "Lập mảng điểm và gộp theo trục sinh viên để tạo một vector theo môn."
+      },
+      {
+        "id": "np.normal",
+        "text": "Seed giúp tái lập mẫu. Mean và SD thực nghiệm dao động quanh giá trị lý thuyết."
+      },
+      {
+        "id": "np.binomial",
+        "text": "Seed giúp tái lập mẫu. Mean và SD thực nghiệm dao động quanh giá trị lý thuyết."
+      }
+    ],
+    "sourceRefs": [
+      {
+        "section": "objective",
+        "itemIndex": 0
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 0
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 1
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 2
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 3
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 4
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 5
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 6
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 0
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 1
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 2
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 3
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 4
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 5
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 6
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 7
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 0
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 1
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 0
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 1
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 2
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 3
+      },
+      {
+        "section": "doneCriteria",
+        "itemIndex": 0
+      }
+    ],
+    "sources": [
+      "numpy.broadcasting",
+      "numpy.quantile",
+      "numpy.generator",
+      "numpy.linalg"
+    ],
+    "game": {
+      "type": "MATRIX_SHAPER",
+      "datasetRef": "np-create",
+      "mode": "reduce_axis",
+      "allowedOperations": [
+        "fill",
+        "range",
+        "linspace",
+        "reshape",
+        "transpose",
+        "index",
+        "slice",
+        "combine",
+        "mask",
+        "add",
+        "reduce",
+        "isnan",
+        "where",
+        "select",
+        "order",
+        "algebra",
+        "sample",
+        "array"
+      ],
+      "showShapes": true
+    },
+    "challenges": [
+      {
+        "id": "np.center",
+        "pillar": "essence",
+        "required": true,
+        "prompt": "Tạo mảng từ yêu cầu",
+        "variantSetId": "np.center.variants",
+        "validator": {
+          "id": "engine.artifact",
+          "version": 1,
+          "fixtureRef": "np.center.fixtures"
+        },
+        "hints": [
+          "Shape mô tả số phần tử trên từng trục.",
+          "Ndarray ở đây có cùng một dtype.",
+          "Size là tích các chiều."
+        ]
+      },
+      {
+        "id": "np.geometry",
+        "pillar": "essence",
+        "required": true,
+        "prompt": "Đổi hình và kiểm thứ tự",
+        "variantSetId": "np.geometry.variants",
+        "validator": {
+          "id": "engine.artifact",
+          "version": 1,
+          "fixtureRef": "np.geometry.fixtures"
+        },
+        "hints": [
+          "Đọc shape sau từng bước.",
+          "Đổi trục có thể đổi thứ tự duyệt.",
+          "Reshape không tự hoán vị trục."
+        ]
+      },
+      {
+        "id": "np.mask",
+        "pillar": "essence",
+        "required": true,
+        "prompt": "Viết điều kiện lọc điểm",
+        "variantSetId": "np.mask.variants",
+        "validator": {
+          "id": "engine.artifact",
+          "version": 1,
+          "fixtureRef": "np.mask.fixtures"
+        },
+        "hints": [
+          "So từng điểm với ngưỡng.",
+          "Điều kiện < khác với <=.",
+          "Giữ nguyên thứ tự các điểm được chọn."
+        ]
+      },
+      {
+        "id": "np.broadcast",
+        "pillar": "essence",
+        "required": true,
+        "prompt": "Cộng theo chiều đúng",
+        "variantSetId": "np.broadcast.variants",
+        "validator": {
+          "id": "engine.artifact",
+          "version": 1,
+          "fixtureRef": "np.broadcast.fixtures"
+        },
+        "hints": [
+          "Căn từ trục cuối.",
+          "Một chiều 1 có thể mở rộng.",
+          "Shape của vector quyết định đối tượng được cộng."
+        ]
+      },
+      {
+        "id": "np.missing",
+        "pillar": "tooling",
+        "required": true,
+        "prompt": "Tính thống kê khi thiếu điểm",
+        "variantSetId": "np.missing.variants",
+        "validator": {
+          "id": "engine.artifact",
+          "version": 1,
+          "fixtureRef": "np.missing.fixtures"
+        },
+        "hints": [
+          "Phân biệt số 0 với thiếu.",
+          "Mẫu số chỉ đếm các điểm hợp lệ.",
+          "Kiểm output của phép không bỏ NaN."
+        ]
+      },
+      {
+        "id": "np.conditions",
+        "pillar": "tooling",
+        "required": true,
+        "prompt": "Chọn hàm biến đổi và sắp xếp",
+        "variantSetId": "np.conditions.variants",
+        "validator": {
+          "id": "engine.artifact",
+          "version": 1,
+          "fixtureRef": "np.conditions.fixtures"
+        },
+        "hints": [
+          "Chọn giá trị hay chọn chỉ số.",
+          "Where có hai nhánh.",
+          "Stack thêm một chiều."
+        ]
+      },
+      {
+        "id": "np.algebra",
+        "pillar": "essence",
+        "required": true,
+        "prompt": "Đọc kết quả đại số tuyến tính",
+        "variantSetId": "np.algebra.variants",
+        "validator": {
+          "id": "engine.artifact",
+          "version": 1,
+          "fixtureRef": "np.algebra.fixtures"
+        },
+        "hints": [
+          "Tích vô hướng là một scalar.",
+          "A @ B ghép hàng của A với cột của B.",
+          "Trị riêng và singular values mô tả các đặc tính khác nhau."
+        ]
+      },
+      {
+        "id": "np.pitfall",
+        "pillar": "pitfall",
+        "required": true,
+        "prompt": "Sửa bốn lỗi khi thao tác mảng",
+        "variantSetId": "np.pitfall.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "np.pitfall.fixtures"
+        },
+        "hints": [
+          "Gắn trục với ý nghĩa thực tế.",
+          "Kết quả đúng shape vẫn có thể sai ngữ nghĩa.",
+          "Giải hệ trực tiếp trước khi nghĩ đến nghịch đảo."
+        ]
+      },
+      {
+        "id": "np.grades",
+        "pillar": "practice",
+        "required": true,
+        "prompt": "Tính trung bình từng môn",
+        "variantSetId": "np.grades.variants",
+        "validator": {
+          "id": "runtime.code",
+          "version": 1,
+          "fixtureRef": "np.grades.fixtures"
+        },
+        "hints": [
+          "Hàng là người.",
+          "Cột là môn.",
+          "Cần giữ đúng ba vị trí output."
+        ]
+      },
+      {
+        "id": "np.normal",
+        "pillar": "practice",
+        "required": true,
+        "prompt": "Mô phỏng Normal 10.000 lượt",
+        "variantSetId": "np.normal.variants",
+        "validator": {
+          "id": "runtime.code",
+          "version": 1,
+          "fixtureRef": "np.normal.fixtures"
+        },
+        "hints": [
+          "Chọn seed trong yêu cầu.",
+          "Kiểm đúng 10.000 lượt.",
+          "Đối chiếu SD với tham số của phân phối."
+        ]
+      },
+      {
+        "id": "np.binomial",
+        "pillar": "practice",
+        "required": true,
+        "prompt": "Mô phỏng Binomial 10.000 lượt",
+        "variantSetId": "np.binomial.variants",
+        "validator": {
+          "id": "runtime.code",
+          "version": 1,
+          "fixtureRef": "np.binomial.fixtures"
+        },
+        "hints": [
+          "Chọn seed trong yêu cầu.",
+          "Kiểm đúng 10.000 lượt.",
+          "Đối chiếu SD với tham số của phân phối."
+        ]
+      }
+    ],
+    "coverage": [
+      {
+        "section": "objective",
+        "itemIndex": 0,
+        "competencyId": "np.center",
+        "challengeIds": [
+          "np.center",
+          "np.grades"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 0,
+        "competencyId": "np.center",
+        "challengeIds": [
+          "np.center"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 1,
+        "competencyId": "np.geometry",
+        "challengeIds": [
+          "np.geometry",
+          "np.mask"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 2,
+        "competencyId": "np.broadcast",
+        "challengeIds": [
+          "np.broadcast",
+          "np.grades"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 3,
+        "competencyId": "np.geometry",
+        "challengeIds": [
+          "np.geometry",
+          "np.conditions"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 4,
+        "competencyId": "np.missing",
+        "challengeIds": [
+          "np.missing"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 5,
+        "competencyId": "np.normal",
+        "challengeIds": [
+          "np.normal",
+          "np.binomial"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 6,
+        "competencyId": "np.algebra",
+        "challengeIds": [
+          "np.algebra"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 0,
+        "competencyId": "np.center",
+        "challengeIds": [
+          "np.center"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 1,
+        "competencyId": "np.geometry",
+        "challengeIds": [
+          "np.geometry",
+          "np.center"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 2,
+        "competencyId": "np.conditions",
+        "challengeIds": [
+          "np.conditions"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 3,
+        "competencyId": "np.missing",
+        "challengeIds": [
+          "np.missing"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 4,
+        "competencyId": "np.missing",
+        "challengeIds": [
+          "np.missing"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 5,
+        "competencyId": "np.normal",
+        "challengeIds": [
+          "np.normal",
+          "np.binomial"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 6,
+        "competencyId": "np.geometry",
+        "challengeIds": [
+          "np.geometry",
+          "np.conditions"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 7,
+        "competencyId": "np.algebra",
+        "challengeIds": [
+          "np.algebra",
+          "np.pitfall"
+        ]
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 0,
+        "competencyId": "np.grades",
+        "challengeIds": [
+          "np.grades"
+        ]
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 1,
+        "competencyId": "np.normal",
+        "challengeIds": [
+          "np.normal",
+          "np.binomial"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 0,
+        "competencyId": "np.pitfall",
+        "challengeIds": [
+          "np.pitfall"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 1,
+        "competencyId": "np.pitfall",
+        "challengeIds": [
+          "np.pitfall",
+          "np.grades"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 2,
+        "competencyId": "np.pitfall",
+        "challengeIds": [
+          "np.pitfall",
+          "np.broadcast"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 3,
+        "competencyId": "np.pitfall",
+        "challengeIds": [
+          "np.pitfall",
+          "np.algebra"
+        ]
+      },
+      {
+        "section": "doneCriteria",
+        "itemIndex": 0,
+        "competencyId": "np.center",
+        "challengeIds": [
+          "np.center",
+          "np.mask",
+          "np.grades",
+          "np.broadcast",
+          "np.algebra"
+        ]
+      }
+    ],
+    "passPolicy": {
+      "requiredPillars": [
+        "essence",
+        "tooling",
+        "pitfall",
+        "practice"
+      ]
+    }
+  },
+  "labs": [
+    {
+      "kind": "matrix",
+      "id": "np-create",
+      "title": "Tạo ndarray và đọc metadata",
+      "description": "Bảng bên trái tương ứng np.array([[1, 2, 3], [4, 5, 6]]). Mỗi thao tác tạo một mảng mới.",
+      "input": {
+        "shape": [
+          2,
+          3
+        ],
+        "cells": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "dtype": "int64"
+      },
+      "steps": [
+        {
+          "id": "zero",
+          "label": "Tạo mảng 0, shape 2×3",
+          "code": "np.zeros((2, 3), dtype=int)",
+          "action": {
+            "op": "fill",
+            "shape": [
+              2,
+              3
+            ],
+            "value": 0
+          },
+          "detail": "Mọi ô là 0."
+        },
+        {
+          "id": "ones",
+          "label": "Tạo mảng 1, shape 3×2",
+          "code": "np.ones((3, 2), dtype=int)",
+          "action": {
+            "op": "fill",
+            "shape": [
+              3,
+              2
+            ],
+            "value": 1
+          },
+          "detail": "Mọi ô là 1."
+        },
+        {
+          "id": "full",
+          "label": "Tạo mảng 7, shape 3×2",
+          "code": "np.full((3, 2), 7)",
+          "action": {
+            "op": "fill",
+            "shape": [
+              3,
+              2
+            ],
+            "value": 7
+          },
+          "detail": "Mọi ô nhận cùng một giá trị."
+        },
+        {
+          "id": "arange",
+          "label": "Tạo dãy bước 2",
+          "code": "np.arange(0, 8, 2)",
+          "action": {
+            "op": "range",
+            "start": 0,
+            "stop": 8,
+            "step": 2
+          },
+          "detail": "Cận dừng không thuộc dãy."
+        },
+        {
+          "id": "linspace",
+          "label": "Chia đều 4 khoảng",
+          "code": "np.linspace(0, 8, 5)",
+          "action": {
+            "op": "linspace",
+            "start": 0,
+            "stop": 8,
+            "count": 5
+          },
+          "detail": "Năm điểm bao gồm cả hai đầu."
+        }
+      ]
+    },
+    {
+      "kind": "matrix",
+      "id": "np-geometry",
+      "title": "Đổi hình và chọn phần dữ liệu",
+      "description": "Theo dõi shape sau từng bước. Undo giữ lại các bước trước đó.",
+      "input": {
+        "shape": [
+          2,
+          3
+        ],
+        "cells": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "dtype": "int64"
+      },
+      "steps": [
+        {
+          "id": "reshape",
+          "label": "Đổi shape thành 3×2",
+          "code": "a.reshape(3, 2)",
+          "action": {
+            "op": "reshape",
+            "shape": [
+              3,
+              2
+            ]
+          },
+          "detail": "Duy trì 6 phần tử theo thứ tự C."
+        },
+        {
+          "id": "invalid",
+          "label": "Yêu cầu shape 4×2",
+          "code": "a.reshape(4, 2)",
+          "action": {
+            "op": "reshape",
+            "shape": [
+              4,
+              2
+            ]
+          },
+          "detail": "Shape yêu cầu 8 phần tử."
+        },
+        {
+          "id": "transpose",
+          "label": "Hoán vị trục",
+          "code": "a.T",
+          "action": {
+            "op": "transpose"
+          },
+          "detail": "Với ma trận 2D, đổi hàng thành cột."
+        },
+        {
+          "id": "ravel",
+          "label": "Trải thành vector",
+          "code": "a.ravel()",
+          "action": {
+            "op": "reshape",
+            "shape": [
+              -1
+            ]
+          },
+          "detail": "Duyệt theo hàng ở cấu hình này."
+        },
+        {
+          "id": "index",
+          "label": "Lấy cột thứ hai",
+          "code": "a[:, 1]",
+          "action": {
+            "op": "index",
+            "axis": 1,
+            "index": 1
+          },
+          "detail": "Dùng chỉ số đếm từ 0; chọn một phần tử theo trục sẽ giảm hạng."
+        },
+        {
+          "id": "slice",
+          "label": "Lấy hai cột đầu",
+          "code": "a[:, 0:2]",
+          "action": {
+            "op": "slice",
+            "axis": 1,
+            "start": 0,
+            "stop": 2
+          },
+          "detail": "Slice giữ trục và không lấy cận phải."
+        }
+      ]
+    },
+    {
+      "kind": "matrix",
+      "id": "np-combine",
+      "title": "Ghép mảng theo trục",
+      "description": "Ghép dọc hoặc ngang làm dài một trục. Stack tạo trục mới.",
+      "input": {
+        "shape": [
+          2,
+          3
+        ],
+        "cells": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "dtype": "int64"
+      },
+      "steps": [
+        {
+          "id": "vertical",
+          "label": "Ghép theo hàng",
+          "code": "np.vstack((a, b))",
+          "action": {
+            "op": "combine",
+            "mode": "concat",
+            "axis": 0,
+            "right": {
+              "shape": [
+                1,
+                3
+              ],
+              "cells": [
+                7,
+                8,
+                9
+              ],
+              "dtype": "int64"
+            }
+          },
+          "detail": "Hai mảng có cùng số cột."
+        },
+        {
+          "id": "horizontal",
+          "label": "Ghép theo cột",
+          "code": "np.hstack((a, b))",
+          "action": {
+            "op": "combine",
+            "mode": "concat",
+            "axis": 1,
+            "right": {
+              "shape": [
+                2,
+                1
+              ],
+              "cells": [
+                7,
+                8
+              ],
+              "dtype": "int64"
+            }
+          },
+          "detail": "Hai mảng có cùng số hàng."
+        },
+        {
+          "id": "stack",
+          "label": "Xếp theo trục mới",
+          "code": "np.stack((a, b))",
+          "action": {
+            "op": "combine",
+            "mode": "stack",
+            "axis": 0,
+            "right": {
+              "shape": [
+                2,
+                3
+              ],
+              "cells": [
+                7,
+                8,
+                9,
+                10,
+                11,
+                12
+              ],
+              "dtype": "int64"
+            }
+          },
+          "detail": "Hai input cùng shape; kết quả có thêm trục."
+        }
+      ]
+    },
+    {
+      "kind": "matrix",
+      "id": "np-mask-0",
+      "title": "Lọc điểm bằng boolean mask",
+      "description": "Biểu thức so sánh tạo mask. Chỉ giữ các giá trị khớp điều kiện.",
+      "input": {
+        "shape": [
+          5
+        ],
+        "cells": [
+          10,
+          4,
+          8,
+          2,
+          9
+        ],
+        "dtype": "int64"
+      },
+      "steps": [
+        {
+          "id": "above",
+          "label": "Giữ điểm ≥ 8",
+          "code": "a[a >= 8]",
+          "action": {
+            "op": "mask",
+            "comparison": "ge",
+            "value": 8
+          },
+          "detail": "Giữ những ô có mask True."
+        },
+        {
+          "id": "below",
+          "label": "Giữ điểm < 5",
+          "code": "a[a < 5]",
+          "action": {
+            "op": "mask",
+            "comparison": "lt",
+            "value": 5
+          },
+          "detail": "Điểm đúng bằng 5 nằm ngoài điều kiện này."
+        }
+      ]
+    },
+    {
+      "kind": "matrix",
+      "id": "np-broadcast-0",
+      "title": "Cộng điểm theo đúng chiều",
+      "description": "Thay đổi shape của số cộng để xem phần tử được ghép theo cột hay theo hàng.",
+      "input": {
+        "shape": [
+          2,
+          3
+        ],
+        "cells": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "dtype": "int64"
+      },
+      "steps": [
+        {
+          "id": "row",
+          "label": "Cộng theo từng cột",
+          "code": "a + np.array([10, 20, 30])",
+          "action": {
+            "op": "add",
+            "right": {
+              "shape": [
+                3
+              ],
+              "cells": [
+                10,
+                20,
+                30
+              ],
+              "dtype": "int64"
+            }
+          },
+          "detail": "Vector dài 3 khớp trục cuối."
+        },
+        {
+          "id": "column",
+          "label": "Cộng theo từng hàng",
+          "code": "a + np.array([[10], [20]])",
+          "action": {
+            "op": "add",
+            "right": {
+              "shape": [
+                2,
+                1
+              ],
+              "cells": [
+                10,
+                20
+              ],
+              "dtype": "int64"
+            }
+          },
+          "detail": "Chiều cuối bằng 1 có thể mở rộng."
+        },
+        {
+          "id": "invalid",
+          "label": "Thử vector có hai điểm",
+          "code": "a + np.array([10, 20])",
+          "action": {
+            "op": "add",
+            "right": {
+              "shape": [
+                2
+              ],
+              "cells": [
+                10,
+                20
+              ],
+              "dtype": "int64"
+            }
+          },
+          "detail": "Căn từ phải cho 3 và 2. Hai chiều này không tương thích."
+        }
+      ]
+    },
+    {
+      "kind": "matrix",
+      "id": "np-missing-0",
+      "title": "Đo trên dãy có NaN",
+      "description": "Ô thiếu biểu diễn một NaN trong mô phỏng. So phép tính mặc định và phép bỏ qua NaN.",
+      "input": {
+        "shape": [
+          3
+        ],
+        "cells": [
+          8,
+          null,
+          12
+        ],
+        "dtype": "float64"
+      },
+      "steps": [
+        {
+          "id": "ordinary",
+          "label": "Mean giữ quy ước NaN",
+          "code": "np.mean(a)",
+          "action": {
+            "op": "reduce",
+            "metric": "mean"
+          },
+          "detail": "NaN lan truyền vào kết quả."
+        },
+        {
+          "id": "nanmean",
+          "label": "Mean bỏ qua NaN",
+          "code": "np.nanmean(a)",
+          "action": {
+            "op": "reduce",
+            "metric": "mean",
+            "skipMissing": true
+          },
+          "detail": "Chia tổng các điểm hợp lệ cho số điểm hợp lệ."
+        },
+        {
+          "id": "nanmedian",
+          "label": "Median bỏ qua NaN",
+          "code": "np.nanmedian(a)",
+          "action": {
+            "op": "reduce",
+            "metric": "median",
+            "skipMissing": true
+          },
+          "detail": "Tìm vị trí giữa của các điểm hợp lệ."
+        },
+        {
+          "id": "isnan",
+          "label": "Tìm ô thiếu",
+          "code": "np.isnan(a)",
+          "action": {
+            "op": "isnan"
+          },
+          "detail": "Kết quả là mask boolean."
+        },
+        {
+          "id": "sum",
+          "label": "Tổng",
+          "code": "np.sum(a)",
+          "action": {
+            "op": "reduce",
+            "metric": "sum"
+          },
+          "detail": "Kiểm xem NaN có lan truyền."
+        },
+        {
+          "id": "std",
+          "label": "Độ lệch chuẩn tổng thể",
+          "code": "np.std(a)",
+          "action": {
+            "op": "reduce",
+            "metric": "std"
+          },
+          "detail": "Mặc định NumPy dùng ddof=0."
+        },
+        {
+          "id": "var",
+          "label": "Phương sai tổng thể",
+          "code": "np.var(a)",
+          "action": {
+            "op": "reduce",
+            "metric": "var"
+          },
+          "detail": "Phương sai dùng đơn vị bình phương."
+        },
+        {
+          "id": "q",
+          "label": "Phân vị 75%",
+          "code": "np.quantile(a, 0.75)",
+          "action": {
+            "op": "reduce",
+            "metric": "quantile",
+            "q": 0.75
+          },
+          "detail": "Xác suất dùng thang 0 đến 1."
+        }
+      ]
+    },
+    {
+      "kind": "matrix",
+      "id": "np-condition",
+      "title": "Tạo nhãn và sắp xếp",
+      "description": "So sánh mask chọn phần tử với where/select giữ nguyên số ô.",
+      "input": {
+        "shape": [
+          5
+        ],
+        "cells": [
+          8,
+          3,
+          8,
+          4,
+          10
+        ],
+        "dtype": "int64"
+      },
+      "steps": [
+        {
+          "id": "where",
+          "label": "Đạt hoặc chưa đạt",
+          "code": "np.where(a >= 8, 1, 0)",
+          "action": {
+            "op": "where",
+            "atLeast": 8,
+            "yes": 1,
+            "no": 0
+          },
+          "detail": "Mỗi phần tử nhận một nhãn."
+        },
+        {
+          "id": "select",
+          "label": "Xếp ba mức",
+          "code": "np.select([a >= 8, a >= 5], [2, 1], default=0)",
+          "action": {
+            "op": "select",
+            "cutoffs": [
+              8,
+              5
+            ],
+            "outputs": [
+              2,
+              1,
+              0
+            ]
+          },
+          "detail": "Điều kiện đầu tiên đúng thắng."
+        },
+        {
+          "id": "sort",
+          "label": "Sắp xếp giá trị",
+          "code": "np.sort(a)",
+          "action": {
+            "op": "order",
+            "mode": "sort"
+          },
+          "detail": "Giữ các phần tử lặp."
+        },
+        {
+          "id": "argsort",
+          "label": "Lấy chỉ số khi sắp xếp",
+          "code": "np.argsort(a, kind=\"stable\")",
+          "action": {
+            "op": "order",
+            "mode": "argsort"
+          },
+          "detail": "Kết quả là chỉ số gốc, dùng thứ tự ổn định khi bằng nhau."
+        },
+        {
+          "id": "unique",
+          "label": "Lấy giá trị khác nhau",
+          "code": "np.unique(a)",
+          "action": {
+            "op": "order",
+            "mode": "unique"
+          },
+          "detail": "Mỗi giá trị còn đúng một lần."
+        }
+      ]
+    },
+    {
+      "kind": "matrix",
+      "id": "np-linear-0",
+      "title": "Đọc phép đại số tuyến tính",
+      "description": "Thử các phép trên ma trận đối xứng 2×2. Trị riêng và singular values được trình bày theo thứ tự giảm dần trong bài này.",
+      "input": {
+        "shape": [
+          2,
+          2
+        ],
+        "cells": [
+          2,
+          1,
+          1,
+          2
+        ],
+        "dtype": "int64"
+      },
+      "steps": [
+        {
+          "id": "matmul",
+          "label": "Nhân với ma trận đơn vị",
+          "code": "a @ np.eye(2)",
+          "action": {
+            "op": "algebra",
+            "mode": "matmul",
+            "right": {
+              "shape": [
+                2,
+                2
+              ],
+              "cells": [
+                1,
+                0,
+                0,
+                1
+              ],
+              "dtype": "int64"
+            }
+          },
+          "detail": "Tích theo hàng nhân cột."
+        },
+        {
+          "id": "norm",
+          "label": "Tính norm Frobenius",
+          "code": "np.linalg.norm(a)",
+          "action": {
+            "op": "algebra",
+            "mode": "norm"
+          },
+          "detail": "Lấy căn tổng bình phương mọi phần tử."
+        },
+        {
+          "id": "eig",
+          "label": "Đọc trị riêng",
+          "code": "np.linalg.eig(a)",
+          "action": {
+            "op": "algebra",
+            "mode": "eig"
+          },
+          "detail": "Hai hướng riêng là các hướng bảo toàn phương sau phép biến đổi."
+        },
+        {
+          "id": "svd",
+          "label": "Đọc singular values",
+          "code": "np.linalg.svd(a, compute_uv=False)",
+          "action": {
+            "op": "algebra",
+            "mode": "svd"
+          },
+          "detail": "Singular values không âm."
+        },
+        {
+          "id": "inv",
+          "label": "Tìm nghịch đảo",
+          "code": "np.linalg.inv(a)",
+          "action": {
+            "op": "algebra",
+            "mode": "inv"
+          },
+          "detail": "Chỉ tồn tại khi ma trận không suy biến."
+        },
+        {
+          "id": "solve",
+          "label": "Giải trực tiếp A·x=b",
+          "code": "np.linalg.solve(a, b)",
+          "action": {
+            "op": "algebra",
+            "mode": "solve",
+            "right": {
+              "shape": [
+                2
+              ],
+              "cells": [
+                3,
+                3
+              ],
+              "dtype": "int64"
+            }
+          },
+          "detail": "Tìm x thỏa Ax=b. Bài dùng khử có chọn pivot."
+        }
+      ]
+    },
+    {
+      "kind": "matrix",
+      "id": "np-dot",
+      "title": "Tích vô hướng",
+      "description": "Chọn độ dài đúng và đối chiếu kết quả scalar với norm của vector.",
+      "input": {
+        "shape": [
+          3
+        ],
+        "cells": [
+          1,
+          2,
+          3
+        ],
+        "dtype": "int64"
+      },
+      "steps": [
+        {
+          "id": "dot",
+          "label": "Dot với vector dài 3",
+          "code": "np.dot(a, [4, 5, 6])",
+          "action": {
+            "op": "algebra",
+            "mode": "dot",
+            "right": {
+              "shape": [
+                3
+              ],
+              "cells": [
+                4,
+                5,
+                6
+              ],
+              "dtype": "int64"
+            }
+          },
+          "detail": "Nhân từng cặp rồi cộng các tích."
+        },
+        {
+          "id": "norm",
+          "label": "Norm vector",
+          "code": "np.linalg.norm(a)",
+          "action": {
+            "op": "algebra",
+            "mode": "norm"
+          },
+          "detail": "Chuẩn Euclid đo độ dài vector."
+        }
+      ]
+    },
+    {
+      "kind": "matrix",
+      "id": "np-sample-7",
+      "title": "Lấy mẫu chuẩn và đối chiếu các phân phối",
+      "description": "Dòng kết quả lần lượt là mean và độ lệch chuẩn tổng thể. Bộ sinh của phòng lab là Mulberry32; mã NumPy minh họa ý định thống kê.",
+      "input": {
+        "shape": [
+          1
+        ],
+        "cells": [
+          0
+        ],
+        "dtype": "int64"
+      },
+      "steps": [
+        {
+          "id": "simulate",
+          "label": "Lấy 10.000 quan sát với seed đã cho",
+          "code": "rng = np.random.default_rng(7); rng.normal(0, 1, 10000)",
+          "action": {
+            "op": "sample",
+            "distribution": "normal",
+            "seed": 7,
+            "n": 10000
+          },
+          "detail": "Tính mean và SD trên 10.000 quan sát."
+        },
+        {
+          "id": "small",
+          "label": "Chỉ lấy 100 quan sát",
+          "code": "rng = np.random.default_rng(7); rng.normal(0, 1, 100)",
+          "action": {
+            "op": "sample",
+            "distribution": "normal",
+            "seed": 7,
+            "n": 100
+          },
+          "detail": "Cùng seed, ít điểm nên dao động mẫu lớn hơn."
+        },
+        {
+          "id": "uniform",
+          "label": "Thử Uniform",
+          "code": "rng.uniform(0, 1, 10000)",
+          "action": {
+            "op": "sample",
+            "distribution": "uniform",
+            "seed": 7,
+            "n": 10000
+          },
+          "detail": "Uniform có kỳ vọng và độ lệch chuẩn riêng."
+        },
+        {
+          "id": "integers",
+          "label": "Thử số nguyên 0 đến 9",
+          "code": "rng.integers(0, 10, 10000)",
+          "action": {
+            "op": "sample",
+            "distribution": "integers",
+            "seed": 7,
+            "n": 10000
+          },
+          "detail": "Cận trên bị loại."
+        },
+        {
+          "id": "choice",
+          "label": "Thử chọn từ 2, 4, 8",
+          "code": "rng.choice([2, 4, 8], 10000)",
+          "action": {
+            "op": "sample",
+            "distribution": "choice",
+            "seed": 7,
+            "n": 10000
+          },
+          "detail": "Có thể lấy lặp khi chọn ngẫu nhiên."
+        }
+      ]
+    },
+    {
+      "kind": "matrix",
+      "id": "np-sample-11",
+      "title": "Lấy mẫu nhị thức có seed",
+      "description": "Dòng kết quả lần lượt là mean và độ lệch chuẩn tổng thể. Bộ sinh của phòng lab là Mulberry32; mã NumPy minh họa ý định thống kê.",
+      "input": {
+        "shape": [
+          1
+        ],
+        "cells": [
+          0
+        ],
+        "dtype": "int64"
+      },
+      "steps": [
+        {
+          "id": "simulate",
+          "label": "Lấy 10.000 quan sát với seed đã cho",
+          "code": "rng = np.random.default_rng(11); rng.binomial(12, 0.25, 10000)",
+          "action": {
+            "op": "sample",
+            "distribution": "binomial",
+            "seed": 11,
+            "n": 10000
+          },
+          "detail": "Tính mean và SD trên 10.000 quan sát."
+        },
+        {
+          "id": "small",
+          "label": "Chỉ lấy 100 quan sát",
+          "code": "rng = np.random.default_rng(11); rng.binomial(12, 0.25, 100)",
+          "action": {
+            "op": "sample",
+            "distribution": "binomial",
+            "seed": 11,
+            "n": 100
+          },
+          "detail": "Cùng seed, ít điểm nên dao động mẫu lớn hơn."
+        },
+        {
+          "id": "uniform",
+          "label": "Thử Uniform",
+          "code": "rng.uniform(0, 1, 10000)",
+          "action": {
+            "op": "sample",
+            "distribution": "uniform",
+            "seed": 11,
+            "n": 10000
+          },
+          "detail": "Uniform có kỳ vọng và độ lệch chuẩn riêng."
+        },
+        {
+          "id": "integers",
+          "label": "Thử số nguyên 0 đến 9",
+          "code": "rng.integers(0, 10, 10000)",
+          "action": {
+            "op": "sample",
+            "distribution": "integers",
+            "seed": 11,
+            "n": 10000
+          },
+          "detail": "Cận trên bị loại."
+        },
+        {
+          "id": "choice",
+          "label": "Thử chọn từ 2, 4, 8",
+          "code": "rng.choice([2, 4, 8], 10000)",
+          "action": {
+            "op": "sample",
+            "distribution": "choice",
+            "seed": 11,
+            "n": 10000
+          },
+          "detail": "Có thể lấy lặp khi chọn ngẫu nhiên."
+        }
+      ]
+    }
+  ],
+  "guide": {
+    "intro": "Bạn đang phân tích điểm của sinh viên. Mỗi hàng là một sinh viên, mỗi cột là một môn. Hãy chọn thao tác, xem shape và tự kiểm tra đầu ra.",
+    "next": "Chọn một thao tác, dự đoán shape, chạy thử rồi chuyển sang Bản chất để làm trên biến thể mới.",
+    "methods": [
+      {
+        "label": "Hàng là người, cột là môn",
+        "description": "Đọc shape, dtype, ndim và size. Dùng reshape để đổi hình, dùng transpose khi cần đổi trục."
+      },
+      {
+        "label": "Biến đổi cả mảng",
+        "description": "Dùng mask để chọn phần tử. Với where/select, mỗi vị trí nhận một giá trị. Concatenate nối theo trục sẵn có, stack tạo trục mới."
+      },
+      {
+        "label": "Mẫu tái lập và đại số tuyến tính",
+        "description": "Cùng seed cho cùng chuỗi trong lab. Đối chiếu mean và std với lý thuyết. Tách tích vô hướng, nhân ma trận, norm, eig và SVD."
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "numpy.broadcasting",
+      "title": "NumPy · Broadcasting",
+      "publisher": "NumPy",
+      "url": "https://numpy.org/doc/stable/user/basics.broadcasting.html",
+      "purpose": "Căn chiều từ phải và quy tắc chiều bằng 1.",
+      "versionScope": "2.5",
+      "retrievedOn": "2026-11-25",
+      "topicIds": [
+        2
+      ],
+      "licenseStatus": "reference_link_only_no_copied_assets",
+      "attribution": "NumPy",
+      "notes": "Đối chiếu quy ước. Dữ liệu học tập do dự án tạo."
+    },
+    {
+      "id": "numpy.quantile",
+      "title": "NumPy · quantile",
+      "publisher": "NumPy",
+      "url": "https://numpy.org/doc/stable/reference/generated/numpy.quantile.html",
+      "purpose": "Quy ước miền xác suất và nội suy.",
+      "versionScope": "2.5",
+      "retrievedOn": "2026-11-25",
+      "topicIds": [
+        2
+      ],
+      "licenseStatus": "reference_link_only_no_copied_assets",
+      "attribution": "NumPy",
+      "notes": "Đối chiếu quy ước. Dữ liệu học tập do dự án tạo."
+    },
+    {
+      "id": "numpy.generator",
+      "title": "NumPy · Random Generator",
+      "url": "https://numpy.org/doc/stable/reference/random/generator.html",
+      "purpose": "Hàm sinh ngẫu nhiên có seed.",
+      "publisher": "NumPy",
+      "versionScope": "2.5",
+      "retrievedOn": "2026-11-25",
+      "topicIds": [
+        2
+      ],
+      "licenseStatus": "reference_link_only_no_copied_assets",
+      "attribution": "NumPy",
+      "notes": "Tài liệu đối chiếu API."
+    },
+    {
+      "id": "numpy.linalg",
+      "title": "NumPy · Linear algebra",
+      "url": "https://numpy.org/doc/stable/reference/routines.linalg.html",
+      "purpose": "Họ API giải hệ, eig và SVD.",
+      "publisher": "NumPy",
+      "versionScope": "2.5",
+      "retrievedOn": "2026-11-25",
+      "topicIds": [
+        2
+      ],
+      "licenseStatus": "reference_link_only_no_copied_assets",
+      "attribution": "NumPy",
+      "notes": "Tài liệu đối chiếu API."
+    }
+  ],
+  "variantSets": [
+    {
+      "id": "np.center.variants",
+      "fixtureRef": "np.center.fixtures",
+      "variants": [
+        {
+          "id": "np.center.a",
+          "context": "Tạo ma trận 2×3 điền toàn bộ bằng 0.",
+          "solution": "Có hai trục, sáu phần tử và kiểu số nguyên.",
+          "fields": [
+            {
+              "kind": "number",
+              "id": "rank",
+              "label": "Số chiều",
+              "expected": 2,
+              "feedback": "Đếm số chiều trong shape.",
+              "tolerance": 0
+            },
+            {
+              "kind": "number",
+              "id": "size",
+              "label": "Số phần tử",
+              "expected": 6,
+              "feedback": "Nhân số hàng với số cột.",
+              "tolerance": 0
+            }
+          ],
+          "exercise": {
+            "kind": "matrix",
+            "lab": {
+              "kind": "matrix",
+              "id": "np-create",
+              "title": "Tạo ndarray và đọc metadata",
+              "description": "Bảng bên trái tương ứng np.array([[1, 2, 3], [4, 5, 6]]). Mỗi thao tác tạo một mảng mới.",
+              "input": {
+                "shape": [
+                  2,
+                  3
+                ],
+                "cells": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6
+                ],
+                "dtype": "int64"
+              },
+              "steps": [
+                {
+                  "id": "zero",
+                  "label": "Tạo mảng 0, shape 2×3",
+                  "code": "np.zeros((2, 3), dtype=int)",
+                  "action": {
+                    "op": "fill",
+                    "shape": [
+                      2,
+                      3
+                    ],
+                    "value": 0
+                  },
+                  "detail": "Mọi ô là 0."
+                },
+                {
+                  "id": "ones",
+                  "label": "Tạo mảng 1, shape 3×2",
+                  "code": "np.ones((3, 2), dtype=int)",
+                  "action": {
+                    "op": "fill",
+                    "shape": [
+                      3,
+                      2
+                    ],
+                    "value": 1
+                  },
+                  "detail": "Mọi ô là 1."
+                },
+                {
+                  "id": "full",
+                  "label": "Tạo mảng 7, shape 3×2",
+                  "code": "np.full((3, 2), 7)",
+                  "action": {
+                    "op": "fill",
+                    "shape": [
+                      3,
+                      2
+                    ],
+                    "value": 7
+                  },
+                  "detail": "Mọi ô nhận cùng một giá trị."
+                },
+                {
+                  "id": "arange",
+                  "label": "Tạo dãy bước 2",
+                  "code": "np.arange(0, 8, 2)",
+                  "action": {
+                    "op": "range",
+                    "start": 0,
+                    "stop": 8,
+                    "step": 2
+                  },
+                  "detail": "Cận dừng không thuộc dãy."
+                },
+                {
+                  "id": "linspace",
+                  "label": "Chia đều 4 khoảng",
+                  "code": "np.linspace(0, 8, 5)",
+                  "action": {
+                    "op": "linspace",
+                    "start": 0,
+                    "stop": 8,
+                    "count": 5
+                  },
+                  "detail": "Năm điểm bao gồm cả hai đầu."
+                }
+              ]
+            },
+            "expected": {
+              "shape": [
+                2,
+                3
+              ],
+              "cells": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "dtype": "int64"
+            },
+            "solution": [
+              "zero"
+            ],
+            "feedback": "Kiểm shape, kiểu dữ liệu và giá trị của từng ô.",
+            "tolerance": 1e-8
+          }
+        },
+        {
+          "id": "np.center.b",
+          "context": "Tạo ma trận 3×2 điền toàn bộ bằng 7.",
+          "solution": "Có hai trục, sáu phần tử và kiểu số nguyên.",
+          "fields": [
+            {
+              "kind": "number",
+              "id": "rank",
+              "label": "Số chiều",
+              "expected": 2,
+              "feedback": "Đếm số chiều trong shape.",
+              "tolerance": 0
+            },
+            {
+              "kind": "number",
+              "id": "size",
+              "label": "Số phần tử",
+              "expected": 6,
+              "feedback": "Nhân số hàng với số cột.",
+              "tolerance": 0
+            }
+          ],
+          "exercise": {
+            "kind": "matrix",
+            "lab": {
+              "kind": "matrix",
+              "id": "np-create",
+              "title": "Tạo ndarray và đọc metadata",
+              "description": "Bảng bên trái tương ứng np.array([[1, 2, 3], [4, 5, 6]]). Mỗi thao tác tạo một mảng mới.",
+              "input": {
+                "shape": [
+                  2,
+                  3
+                ],
+                "cells": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6
+                ],
+                "dtype": "int64"
+              },
+              "steps": [
+                {
+                  "id": "zero",
+                  "label": "Tạo mảng 0, shape 2×3",
+                  "code": "np.zeros((2, 3), dtype=int)",
+                  "action": {
+                    "op": "fill",
+                    "shape": [
+                      2,
+                      3
+                    ],
+                    "value": 0
+                  },
+                  "detail": "Mọi ô là 0."
+                },
+                {
+                  "id": "ones",
+                  "label": "Tạo mảng 1, shape 3×2",
+                  "code": "np.ones((3, 2), dtype=int)",
+                  "action": {
+                    "op": "fill",
+                    "shape": [
+                      3,
+                      2
+                    ],
+                    "value": 1
+                  },
+                  "detail": "Mọi ô là 1."
+                },
+                {
+                  "id": "full",
+                  "label": "Tạo mảng 7, shape 3×2",
+                  "code": "np.full((3, 2), 7)",
+                  "action": {
+                    "op": "fill",
+                    "shape": [
+                      3,
+                      2
+                    ],
+                    "value": 7
+                  },
+                  "detail": "Mọi ô nhận cùng một giá trị."
+                },
+                {
+                  "id": "arange",
+                  "label": "Tạo dãy bước 2",
+                  "code": "np.arange(0, 8, 2)",
+                  "action": {
+                    "op": "range",
+                    "start": 0,
+                    "stop": 8,
+                    "step": 2
+                  },
+                  "detail": "Cận dừng không thuộc dãy."
+                },
+                {
+                  "id": "linspace",
+                  "label": "Chia đều 4 khoảng",
+                  "code": "np.linspace(0, 8, 5)",
+                  "action": {
+                    "op": "linspace",
+                    "start": 0,
+                    "stop": 8,
+                    "count": 5
+                  },
+                  "detail": "Năm điểm bao gồm cả hai đầu."
+                }
+              ]
+            },
+            "expected": {
+              "shape": [
+                3,
+                2
+              ],
+              "cells": [
+                7,
+                7,
+                7,
+                7,
+                7,
+                7
+              ],
+              "dtype": "int64"
+            },
+            "solution": [
+              "full"
+            ],
+            "feedback": "Kiểm shape, kiểu dữ liệu và giá trị của từng ô.",
+            "tolerance": 1e-8
+          }
+        }
+      ]
+    },
+    {
+      "id": "np.geometry.variants",
+      "fixtureRef": "np.geometry.fixtures",
+      "variants": [
+        {
+          "id": "np.geometry.a",
+          "context": "Đổi sang 3×2 rồi chuyển vị.",
+          "solution": "Ma trận sau hai bước có hàng (1, 3, 5) và (2, 4, 6).",
+          "fields": [
+            {
+              "kind": "number",
+              "id": "size",
+              "label": "Số phần tử sau biến đổi",
+              "expected": 6,
+              "feedback": "Reshape và transpose bảo toàn số phần tử.",
+              "tolerance": 0
+            }
+          ],
+          "exercise": {
+            "kind": "matrix",
+            "lab": {
+              "kind": "matrix",
+              "id": "np-geometry",
+              "title": "Đổi hình và chọn phần dữ liệu",
+              "description": "Theo dõi shape sau từng bước. Undo giữ lại các bước trước đó.",
+              "input": {
+                "shape": [
+                  2,
+                  3
+                ],
+                "cells": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6
+                ],
+                "dtype": "int64"
+              },
+              "steps": [
+                {
+                  "id": "reshape",
+                  "label": "Đổi shape thành 3×2",
+                  "code": "a.reshape(3, 2)",
+                  "action": {
+                    "op": "reshape",
+                    "shape": [
+                      3,
+                      2
+                    ]
+                  },
+                  "detail": "Duy trì 6 phần tử theo thứ tự C."
+                },
+                {
+                  "id": "invalid",
+                  "label": "Yêu cầu shape 4×2",
+                  "code": "a.reshape(4, 2)",
+                  "action": {
+                    "op": "reshape",
+                    "shape": [
+                      4,
+                      2
+                    ]
+                  },
+                  "detail": "Shape yêu cầu 8 phần tử."
+                },
+                {
+                  "id": "transpose",
+                  "label": "Hoán vị trục",
+                  "code": "a.T",
+                  "action": {
+                    "op": "transpose"
+                  },
+                  "detail": "Với ma trận 2D, đổi hàng thành cột."
+                },
+                {
+                  "id": "ravel",
+                  "label": "Trải thành vector",
+                  "code": "a.ravel()",
+                  "action": {
+                    "op": "reshape",
+                    "shape": [
+                      -1
+                    ]
+                  },
+                  "detail": "Duyệt theo hàng ở cấu hình này."
+                },
+                {
+                  "id": "index",
+                  "label": "Lấy cột thứ hai",
+                  "code": "a[:, 1]",
+                  "action": {
+                    "op": "index",
+                    "axis": 1,
+                    "index": 1
+                  },
+                  "detail": "Dùng chỉ số đếm từ 0; chọn một phần tử theo trục sẽ giảm hạng."
+                },
+                {
+                  "id": "slice",
+                  "label": "Lấy hai cột đầu",
+                  "code": "a[:, 0:2]",
+                  "action": {
+                    "op": "slice",
+                    "axis": 1,
+                    "start": 0,
+                    "stop": 2
+                  },
+                  "detail": "Slice giữ trục và không lấy cận phải."
+                }
+              ]
+            },
+            "expected": {
+              "shape": [
+                2,
+                3
+              ],
+              "cells": [
+                1,
+                3,
+                5,
+                2,
+                4,
+                6
+              ],
+              "dtype": "int64"
+            },
+            "solution": [
+              "reshape",
+              "transpose"
+            ],
+            "feedback": "So thứ tự phần tử, shape và trình tự thao tác.",
+            "tolerance": 1e-8
+          }
+        },
+        {
+          "id": "np.geometry.b",
+          "context": "Chuyển vị rồi trải thành vector theo thứ tự hàng.",
+          "solution": "Vector sau hai bước là 1, 4, 2, 5, 3, 6.",
+          "fields": [
+            {
+              "kind": "number",
+              "id": "size",
+              "label": "Số phần tử sau biến đổi",
+              "expected": 6,
+              "feedback": "Reshape và transpose bảo toàn số phần tử.",
+              "tolerance": 0
+            }
+          ],
+          "exercise": {
+            "kind": "matrix",
+            "lab": {
+              "kind": "matrix",
+              "id": "np-geometry",
+              "title": "Đổi hình và chọn phần dữ liệu",
+              "description": "Theo dõi shape sau từng bước. Undo giữ lại các bước trước đó.",
+              "input": {
+                "shape": [
+                  2,
+                  3
+                ],
+                "cells": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6
+                ],
+                "dtype": "int64"
+              },
+              "steps": [
+                {
+                  "id": "reshape",
+                  "label": "Đổi shape thành 3×2",
+                  "code": "a.reshape(3, 2)",
+                  "action": {
+                    "op": "reshape",
+                    "shape": [
+                      3,
+                      2
+                    ]
+                  },
+                  "detail": "Duy trì 6 phần tử theo thứ tự C."
+                },
+                {
+                  "id": "invalid",
+                  "label": "Yêu cầu shape 4×2",
+                  "code": "a.reshape(4, 2)",
+                  "action": {
+                    "op": "reshape",
+                    "shape": [
+                      4,
+                      2
+                    ]
+                  },
+                  "detail": "Shape yêu cầu 8 phần tử."
+                },
+                {
+                  "id": "transpose",
+                  "label": "Hoán vị trục",
+                  "code": "a.T",
+                  "action": {
+                    "op": "transpose"
+                  },
+                  "detail": "Với ma trận 2D, đổi hàng thành cột."
+                },
+                {
+                  "id": "ravel",
+                  "label": "Trải thành vector",
+                  "code": "a.ravel()",
+                  "action": {
+                    "op": "reshape",
+                    "shape": [
+                      -1
+                    ]
+                  },
+                  "detail": "Duyệt theo hàng ở cấu hình này."
+                },
+                {
+                  "id": "index",
+                  "label": "Lấy cột thứ hai",
+                  "code": "a[:, 1]",
+                  "action": {
+                    "op": "index",
+                    "axis": 1,
+                    "index": 1
+                  },
+                  "detail": "Dùng chỉ số đếm từ 0; chọn một phần tử theo trục sẽ giảm hạng."
+                },
+                {
+                  "id": "slice",
+                  "label": "Lấy hai cột đầu",
+                  "code": "a[:, 0:2]",
+                  "action": {
+                    "op": "slice",
+                    "axis": 1,
+                    "start": 0,
+                    "stop": 2
+                  },
+                  "detail": "Slice giữ trục và không lấy cận phải."
+                }
+              ]
+            },
+            "expected": {
+              "shape": [
+                6
+              ],
+              "cells": [
+                1,
+                4,
+                2,
+                5,
+                3,
+                6
+              ],
+              "dtype": "int64"
+            },
+            "solution": [
+              "transpose",
+              "ravel"
+            ],
+            "feedback": "So thứ tự phần tử, shape và trình tự thao tác.",
+            "tolerance": 1e-8
+          }
+        }
+      ]
+    },
+    {
+      "id": "np.mask.variants",
+      "fixtureRef": "np.mask.fixtures",
+      "variants": [
+        {
+          "id": "np.mask.a",
+          "context": "Giữ điểm từ 8 trở lên.",
+          "solution": "Kết quả là 10, 8 và 9.",
+          "fields": [
+            {
+              "kind": "number",
+              "id": "count",
+              "label": "Số phần tử còn lại",
+              "expected": 3,
+              "feedback": "Chỉ đếm các vị trí có điều kiện đúng.",
+              "tolerance": 0
+            }
+          ],
+          "exercise": {
+            "kind": "matrix",
+            "lab": {
+              "kind": "matrix",
+              "id": "np-mask-0",
+              "title": "Lọc điểm bằng boolean mask",
+              "description": "Biểu thức so sánh tạo mask. Chỉ giữ các giá trị khớp điều kiện.",
+              "input": {
+                "shape": [
+                  5
+                ],
+                "cells": [
+                  10,
+                  4,
+                  8,
+                  2,
+                  9
+                ],
+                "dtype": "int64"
+              },
+              "steps": [
+                {
+                  "id": "above",
+                  "label": "Giữ điểm ≥ 8",
+                  "code": "a[a >= 8]",
+                  "action": {
+                    "op": "mask",
+                    "comparison": "ge",
+                    "value": 8
+                  },
+                  "detail": "Giữ những ô có mask True."
+                },
+                {
+                  "id": "below",
+                  "label": "Giữ điểm < 5",
+                  "code": "a[a < 5]",
+                  "action": {
+                    "op": "mask",
+                    "comparison": "lt",
+                    "value": 5
+                  },
+                  "detail": "Điểm đúng bằng 5 nằm ngoài điều kiện này."
+                }
+              ]
+            },
+            "expected": {
+              "shape": [
+                3
+              ],
+              "cells": [
+                10,
+                8,
+                9
+              ],
+              "dtype": "int64"
+            },
+            "solution": [
+              "above"
+            ],
+            "feedback": "Kiểm toán tử và ngưỡng trong mask.",
+            "tolerance": 1e-8
+          }
+        },
+        {
+          "id": "np.mask.b",
+          "context": "Giữ điểm nhỏ hơn 5.",
+          "solution": "Kết quả là 2 và 3.",
+          "fields": [
+            {
+              "kind": "number",
+              "id": "count",
+              "label": "Số phần tử còn lại",
+              "expected": 2,
+              "feedback": "Chỉ đếm các vị trí có điều kiện đúng.",
+              "tolerance": 0
+            }
+          ],
+          "exercise": {
+            "kind": "matrix",
+            "lab": {
+              "kind": "matrix",
+              "id": "np-mask-1",
+              "title": "Lọc điểm bằng boolean mask",
+              "description": "Biểu thức so sánh tạo mask. Chỉ giữ các giá trị khớp điều kiện.",
+              "input": {
+                "shape": [
+                  5
+                ],
+                "cells": [
+                  5,
+                  2,
+                  8,
+                  3,
+                  6
+                ],
+                "dtype": "int64"
+              },
+              "steps": [
+                {
+                  "id": "above",
+                  "label": "Giữ điểm ≥ 8",
+                  "code": "a[a >= 8]",
+                  "action": {
+                    "op": "mask",
+                    "comparison": "ge",
+                    "value": 8
+                  },
+                  "detail": "Giữ những ô có mask True."
+                },
+                {
+                  "id": "below",
+                  "label": "Giữ điểm < 5",
+                  "code": "a[a < 5]",
+                  "action": {
+                    "op": "mask",
+                    "comparison": "lt",
+                    "value": 5
+                  },
+                  "detail": "Điểm đúng bằng 5 nằm ngoài điều kiện này."
+                }
+              ]
+            },
+            "expected": {
+              "shape": [
+                2
+              ],
+              "cells": [
+                2,
+                3
+              ],
+              "dtype": "int64"
+            },
+            "solution": [
+              "below"
+            ],
+            "feedback": "Kiểm toán tử và ngưỡng trong mask.",
+            "tolerance": 1e-8
+          }
+        }
+      ]
+    },
+    {
+      "id": "np.broadcast.variants",
+      "fixtureRef": "np.broadcast.fixtures",
+      "variants": [
+        {
+          "id": "np.broadcast.a",
+          "context": "Cộng lần lượt 10, 20, 30 cho ba môn.",
+          "solution": "Dùng shape (3,) để các giá trị đi theo cột.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "reason",
+              "label": "Quy tắc giải thích kết quả",
+              "expected": "right",
+              "options": [
+                {
+                  "id": "right",
+                  "label": "Căn từ phải, chiều phải bằng nhau hoặc có chiều bằng 1"
+                },
+                {
+                  "id": "left",
+                  "label": "Căn từ trái và bỏ mọi chiều lẻ"
+                },
+                {
+                  "id": "any",
+                  "label": "Chỉ cần hai mảng có số phần tử khác nhau"
+                }
+              ],
+              "feedback": "Đối chiếu yêu cầu với đầu vào, shape và kiểu kết quả."
+            }
+          ],
+          "exercise": {
+            "kind": "matrix",
+            "lab": {
+              "kind": "matrix",
+              "id": "np-broadcast-0",
+              "title": "Cộng điểm theo đúng chiều",
+              "description": "Thay đổi shape của số cộng để xem phần tử được ghép theo cột hay theo hàng.",
+              "input": {
+                "shape": [
+                  2,
+                  3
+                ],
+                "cells": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6
+                ],
+                "dtype": "int64"
+              },
+              "steps": [
+                {
+                  "id": "row",
+                  "label": "Cộng theo từng cột",
+                  "code": "a + np.array([10, 20, 30])",
+                  "action": {
+                    "op": "add",
+                    "right": {
+                      "shape": [
+                        3
+                      ],
+                      "cells": [
+                        10,
+                        20,
+                        30
+                      ],
+                      "dtype": "int64"
+                    }
+                  },
+                  "detail": "Vector dài 3 khớp trục cuối."
+                },
+                {
+                  "id": "column",
+                  "label": "Cộng theo từng hàng",
+                  "code": "a + np.array([[10], [20]])",
+                  "action": {
+                    "op": "add",
+                    "right": {
+                      "shape": [
+                        2,
+                        1
+                      ],
+                      "cells": [
+                        10,
+                        20
+                      ],
+                      "dtype": "int64"
+                    }
+                  },
+                  "detail": "Chiều cuối bằng 1 có thể mở rộng."
+                },
+                {
+                  "id": "invalid",
+                  "label": "Thử vector có hai điểm",
+                  "code": "a + np.array([10, 20])",
+                  "action": {
+                    "op": "add",
+                    "right": {
+                      "shape": [
+                        2
+                      ],
+                      "cells": [
+                        10,
+                        20
+                      ],
+                      "dtype": "int64"
+                    }
+                  },
+                  "detail": "Căn từ phải cho 3 và 2. Hai chiều này không tương thích."
+                }
+              ]
+            },
+            "expected": {
+              "shape": [
+                2,
+                3
+              ],
+              "cells": [
+                11,
+                22,
+                33,
+                14,
+                25,
+                36
+              ],
+              "dtype": "int64"
+            },
+            "solution": [
+              "row"
+            ],
+            "feedback": "Kiểm lại chiều nào biểu thị môn và chiều nào biểu thị sinh viên.",
+            "tolerance": 1e-8
+          }
+        },
+        {
+          "id": "np.broadcast.b",
+          "context": "Cộng 10 cho sinh viên thứ nhất, 20 cho sinh viên thứ hai.",
+          "solution": "Dùng shape (2,1) để mỗi giá trị được áp theo hàng.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "reason",
+              "label": "Quy tắc giải thích kết quả",
+              "expected": "right",
+              "options": [
+                {
+                  "id": "right",
+                  "label": "Căn từ phải, chiều phải bằng nhau hoặc có chiều bằng 1"
+                },
+                {
+                  "id": "left",
+                  "label": "Căn từ trái và bỏ mọi chiều lẻ"
+                },
+                {
+                  "id": "any",
+                  "label": "Chỉ cần hai mảng có số phần tử khác nhau"
+                }
+              ],
+              "feedback": "Đối chiếu yêu cầu với đầu vào, shape và kiểu kết quả."
+            }
+          ],
+          "exercise": {
+            "kind": "matrix",
+            "lab": {
+              "kind": "matrix",
+              "id": "np-broadcast-1",
+              "title": "Cộng điểm theo đúng chiều",
+              "description": "Thay đổi shape của số cộng để xem phần tử được ghép theo cột hay theo hàng.",
+              "input": {
+                "shape": [
+                  2,
+                  3
+                ],
+                "cells": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6
+                ],
+                "dtype": "int64"
+              },
+              "steps": [
+                {
+                  "id": "row",
+                  "label": "Cộng theo từng cột",
+                  "code": "a + np.array([10, 20, 30])",
+                  "action": {
+                    "op": "add",
+                    "right": {
+                      "shape": [
+                        3
+                      ],
+                      "cells": [
+                        10,
+                        20,
+                        30
+                      ],
+                      "dtype": "int64"
+                    }
+                  },
+                  "detail": "Vector dài 3 khớp trục cuối."
+                },
+                {
+                  "id": "column",
+                  "label": "Cộng theo từng hàng",
+                  "code": "a + np.array([[10], [20]])",
+                  "action": {
+                    "op": "add",
+                    "right": {
+                      "shape": [
+                        2,
+                        1
+                      ],
+                      "cells": [
+                        10,
+                        20
+                      ],
+                      "dtype": "int64"
+                    }
+                  },
+                  "detail": "Chiều cuối bằng 1 có thể mở rộng."
+                },
+                {
+                  "id": "invalid",
+                  "label": "Thử vector có hai điểm",
+                  "code": "a + np.array([10, 20])",
+                  "action": {
+                    "op": "add",
+                    "right": {
+                      "shape": [
+                        2
+                      ],
+                      "cells": [
+                        10,
+                        20
+                      ],
+                      "dtype": "int64"
+                    }
+                  },
+                  "detail": "Căn từ phải cho 3 và 2. Hai chiều này không tương thích."
+                }
+              ]
+            },
+            "expected": {
+              "shape": [
+                2,
+                3
+              ],
+              "cells": [
+                11,
+                12,
+                13,
+                24,
+                25,
+                26
+              ],
+              "dtype": "int64"
+            },
+            "solution": [
+              "column"
+            ],
+            "feedback": "Kiểm lại chiều nào biểu thị môn và chiều nào biểu thị sinh viên.",
+            "tolerance": 1e-8
+          }
+        }
+      ]
+    },
+    {
+      "id": "np.missing.variants",
+      "fixtureRef": "np.missing.fixtures",
+      "variants": [
+        {
+          "id": "np.missing.a",
+          "context": "Tìm mean chỉ từ điểm hợp lệ.",
+          "solution": "Mean của 8 và 12 là 10.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "missing",
+              "label": "Cách nhận diện NaN",
+              "expected": "isnan",
+              "options": [
+                {
+                  "id": "isnan",
+                  "label": "np.isnan(a)"
+                },
+                {
+                  "id": "eq",
+                  "label": "a == np.nan"
+                },
+                {
+                  "id": "fill",
+                  "label": "np.zeros(a.shape)"
+                }
+              ],
+              "feedback": "Đối chiếu yêu cầu với đầu vào, shape và kiểu kết quả."
+            }
+          ],
+          "exercise": {
+            "kind": "matrix",
+            "lab": {
+              "kind": "matrix",
+              "id": "np-missing-0",
+              "title": "Đo trên dãy có NaN",
+              "description": "Ô thiếu biểu diễn một NaN trong mô phỏng. So phép tính mặc định và phép bỏ qua NaN.",
+              "input": {
+                "shape": [
+                  3
+                ],
+                "cells": [
+                  8,
+                  null,
+                  12
+                ],
+                "dtype": "float64"
+              },
+              "steps": [
+                {
+                  "id": "ordinary",
+                  "label": "Mean giữ quy ước NaN",
+                  "code": "np.mean(a)",
+                  "action": {
+                    "op": "reduce",
+                    "metric": "mean"
+                  },
+                  "detail": "NaN lan truyền vào kết quả."
+                },
+                {
+                  "id": "nanmean",
+                  "label": "Mean bỏ qua NaN",
+                  "code": "np.nanmean(a)",
+                  "action": {
+                    "op": "reduce",
+                    "metric": "mean",
+                    "skipMissing": true
+                  },
+                  "detail": "Chia tổng các điểm hợp lệ cho số điểm hợp lệ."
+                },
+                {
+                  "id": "nanmedian",
+                  "label": "Median bỏ qua NaN",
+                  "code": "np.nanmedian(a)",
+                  "action": {
+                    "op": "reduce",
+                    "metric": "median",
+                    "skipMissing": true
+                  },
+                  "detail": "Tìm vị trí giữa của các điểm hợp lệ."
+                },
+                {
+                  "id": "isnan",
+                  "label": "Tìm ô thiếu",
+                  "code": "np.isnan(a)",
+                  "action": {
+                    "op": "isnan"
+                  },
+                  "detail": "Kết quả là mask boolean."
+                },
+                {
+                  "id": "sum",
+                  "label": "Tổng",
+                  "code": "np.sum(a)",
+                  "action": {
+                    "op": "reduce",
+                    "metric": "sum"
+                  },
+                  "detail": "Kiểm xem NaN có lan truyền."
+                },
+                {
+                  "id": "std",
+                  "label": "Độ lệch chuẩn tổng thể",
+                  "code": "np.std(a)",
+                  "action": {
+                    "op": "reduce",
+                    "metric": "std"
+                  },
+                  "detail": "Mặc định NumPy dùng ddof=0."
+                },
+                {
+                  "id": "var",
+                  "label": "Phương sai tổng thể",
+                  "code": "np.var(a)",
+                  "action": {
+                    "op": "reduce",
+                    "metric": "var"
+                  },
+                  "detail": "Phương sai dùng đơn vị bình phương."
+                },
+                {
+                  "id": "q",
+                  "label": "Phân vị 75%",
+                  "code": "np.quantile(a, 0.75)",
+                  "action": {
+                    "op": "reduce",
+                    "metric": "quantile",
+                    "q": 0.75
+                  },
+                  "detail": "Xác suất dùng thang 0 đến 1."
+                }
+              ]
+            },
+            "expected": {
+              "shape": [],
+              "cells": [
+                10
+              ],
+              "dtype": "float64"
+            },
+            "solution": [
+              "nanmean"
+            ],
+            "feedback": "Phép thống kê thông thường lan truyền NaN trong dãy này.",
+            "tolerance": 1e-8
+          }
+        },
+        {
+          "id": "np.missing.b",
+          "context": "Tìm median chỉ từ điểm hợp lệ.",
+          "solution": "Median của 4, 8, 18 là 8.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "missing",
+              "label": "Cách nhận diện NaN",
+              "expected": "isnan",
+              "options": [
+                {
+                  "id": "isnan",
+                  "label": "np.isnan(a)"
+                },
+                {
+                  "id": "eq",
+                  "label": "a == np.nan"
+                },
+                {
+                  "id": "fill",
+                  "label": "np.zeros(a.shape)"
+                }
+              ],
+              "feedback": "Đối chiếu yêu cầu với đầu vào, shape và kiểu kết quả."
+            }
+          ],
+          "exercise": {
+            "kind": "matrix",
+            "lab": {
+              "kind": "matrix",
+              "id": "np-missing-1",
+              "title": "Đo trên dãy có NaN",
+              "description": "Ô thiếu biểu diễn một NaN trong mô phỏng. So phép tính mặc định và phép bỏ qua NaN.",
+              "input": {
+                "shape": [
+                  4
+                ],
+                "cells": [
+                  4,
+                  null,
+                  8,
+                  18
+                ],
+                "dtype": "float64"
+              },
+              "steps": [
+                {
+                  "id": "ordinary",
+                  "label": "Mean giữ quy ước NaN",
+                  "code": "np.mean(a)",
+                  "action": {
+                    "op": "reduce",
+                    "metric": "mean"
+                  },
+                  "detail": "NaN lan truyền vào kết quả."
+                },
+                {
+                  "id": "nanmean",
+                  "label": "Mean bỏ qua NaN",
+                  "code": "np.nanmean(a)",
+                  "action": {
+                    "op": "reduce",
+                    "metric": "mean",
+                    "skipMissing": true
+                  },
+                  "detail": "Chia tổng các điểm hợp lệ cho số điểm hợp lệ."
+                },
+                {
+                  "id": "nanmedian",
+                  "label": "Median bỏ qua NaN",
+                  "code": "np.nanmedian(a)",
+                  "action": {
+                    "op": "reduce",
+                    "metric": "median",
+                    "skipMissing": true
+                  },
+                  "detail": "Tìm vị trí giữa của các điểm hợp lệ."
+                },
+                {
+                  "id": "isnan",
+                  "label": "Tìm ô thiếu",
+                  "code": "np.isnan(a)",
+                  "action": {
+                    "op": "isnan"
+                  },
+                  "detail": "Kết quả là mask boolean."
+                },
+                {
+                  "id": "sum",
+                  "label": "Tổng",
+                  "code": "np.sum(a)",
+                  "action": {
+                    "op": "reduce",
+                    "metric": "sum"
+                  },
+                  "detail": "Kiểm xem NaN có lan truyền."
+                },
+                {
+                  "id": "std",
+                  "label": "Độ lệch chuẩn tổng thể",
+                  "code": "np.std(a)",
+                  "action": {
+                    "op": "reduce",
+                    "metric": "std"
+                  },
+                  "detail": "Mặc định NumPy dùng ddof=0."
+                },
+                {
+                  "id": "var",
+                  "label": "Phương sai tổng thể",
+                  "code": "np.var(a)",
+                  "action": {
+                    "op": "reduce",
+                    "metric": "var"
+                  },
+                  "detail": "Phương sai dùng đơn vị bình phương."
+                },
+                {
+                  "id": "q",
+                  "label": "Phân vị 75%",
+                  "code": "np.quantile(a, 0.75)",
+                  "action": {
+                    "op": "reduce",
+                    "metric": "quantile",
+                    "q": 0.75
+                  },
+                  "detail": "Xác suất dùng thang 0 đến 1."
+                }
+              ]
+            },
+            "expected": {
+              "shape": [],
+              "cells": [
+                8
+              ],
+              "dtype": "float64"
+            },
+            "solution": [
+              "nanmedian"
+            ],
+            "feedback": "Phép thống kê thông thường lan truyền NaN trong dãy này.",
+            "tolerance": 1e-8
+          }
+        }
+      ]
+    },
+    {
+      "id": "np.conditions.variants",
+      "fixtureRef": "np.conditions.fixtures",
+      "variants": [
+        {
+          "id": "np.conditions.a",
+          "context": "Dựng nhãn đạt/chưa đạt, rồi trả lời cách lấy giá trị không lặp.",
+          "solution": "Các nhãn là 1, 0, 1, 0, 1; unique lấy các giá trị khác nhau.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "operation",
+              "label": "Hàm phục vụ yêu cầu thứ hai",
+              "expected": "unique",
+              "options": [
+                {
+                  "id": "indices",
+                  "label": "np.argsort(a)"
+                },
+                {
+                  "id": "unique",
+                  "label": "np.unique(a)"
+                },
+                {
+                  "id": "sort",
+                  "label": "np.sort(a)"
+                }
+              ],
+              "feedback": "Đối chiếu yêu cầu với đầu vào, shape và kiểu kết quả."
+            },
+            {
+              "kind": "choice",
+              "id": "combine",
+              "label": "Hàm tạo thêm một trục mới",
+              "expected": "stack",
+              "options": [
+                {
+                  "id": "stack",
+                  "label": "np.stack((a, b))"
+                },
+                {
+                  "id": "concat",
+                  "label": "np.concatenate((a, b))"
+                },
+                {
+                  "id": "transpose",
+                  "label": "a.T"
+                }
+              ],
+              "feedback": "Đối chiếu yêu cầu với đầu vào, shape và kiểu kết quả."
+            }
+          ],
+          "exercise": {
+            "kind": "matrix",
+            "lab": {
+              "kind": "matrix",
+              "id": "np-condition",
+              "title": "Tạo nhãn và sắp xếp",
+              "description": "So sánh mask chọn phần tử với where/select giữ nguyên số ô.",
+              "input": {
+                "shape": [
+                  5
+                ],
+                "cells": [
+                  8,
+                  3,
+                  8,
+                  4,
+                  10
+                ],
+                "dtype": "int64"
+              },
+              "steps": [
+                {
+                  "id": "where",
+                  "label": "Đạt hoặc chưa đạt",
+                  "code": "np.where(a >= 8, 1, 0)",
+                  "action": {
+                    "op": "where",
+                    "atLeast": 8,
+                    "yes": 1,
+                    "no": 0
+                  },
+                  "detail": "Mỗi phần tử nhận một nhãn."
+                },
+                {
+                  "id": "select",
+                  "label": "Xếp ba mức",
+                  "code": "np.select([a >= 8, a >= 5], [2, 1], default=0)",
+                  "action": {
+                    "op": "select",
+                    "cutoffs": [
+                      8,
+                      5
+                    ],
+                    "outputs": [
+                      2,
+                      1,
+                      0
+                    ]
+                  },
+                  "detail": "Điều kiện đầu tiên đúng thắng."
+                },
+                {
+                  "id": "sort",
+                  "label": "Sắp xếp giá trị",
+                  "code": "np.sort(a)",
+                  "action": {
+                    "op": "order",
+                    "mode": "sort"
+                  },
+                  "detail": "Giữ các phần tử lặp."
+                },
+                {
+                  "id": "argsort",
+                  "label": "Lấy chỉ số khi sắp xếp",
+                  "code": "np.argsort(a, kind=\"stable\")",
+                  "action": {
+                    "op": "order",
+                    "mode": "argsort"
+                  },
+                  "detail": "Kết quả là chỉ số gốc, dùng thứ tự ổn định khi bằng nhau."
+                },
+                {
+                  "id": "unique",
+                  "label": "Lấy giá trị khác nhau",
+                  "code": "np.unique(a)",
+                  "action": {
+                    "op": "order",
+                    "mode": "unique"
+                  },
+                  "detail": "Mỗi giá trị còn đúng một lần."
+                }
+              ]
+            },
+            "expected": {
+              "shape": [
+                5
+              ],
+              "cells": [
+                1,
+                0,
+                1,
+                0,
+                1
+              ],
+              "dtype": "int64"
+            },
+            "solution": [
+              "where"
+            ],
+            "feedback": "Chọn số nhánh phù hợp và giữ nguyên độ dài vector.",
+            "tolerance": 1e-8
+          }
+        },
+        {
+          "id": "np.conditions.b",
+          "context": "Dựng nhãn ba mức, rồi trả lời cách lấy chỉ số sắp xếp.",
+          "solution": "Các nhãn là 2, 0, 2, 0, 2; argsort trả chỉ số gốc.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "operation",
+              "label": "Hàm phục vụ yêu cầu thứ hai",
+              "expected": "indices",
+              "options": [
+                {
+                  "id": "indices",
+                  "label": "np.argsort(a)"
+                },
+                {
+                  "id": "unique",
+                  "label": "np.unique(a)"
+                },
+                {
+                  "id": "sort",
+                  "label": "np.sort(a)"
+                }
+              ],
+              "feedback": "Đối chiếu yêu cầu với đầu vào, shape và kiểu kết quả."
+            },
+            {
+              "kind": "choice",
+              "id": "combine",
+              "label": "Hàm tạo thêm một trục mới",
+              "expected": "stack",
+              "options": [
+                {
+                  "id": "stack",
+                  "label": "np.stack((a, b))"
+                },
+                {
+                  "id": "concat",
+                  "label": "np.concatenate((a, b))"
+                },
+                {
+                  "id": "transpose",
+                  "label": "a.T"
+                }
+              ],
+              "feedback": "Đối chiếu yêu cầu với đầu vào, shape và kiểu kết quả."
+            }
+          ],
+          "exercise": {
+            "kind": "matrix",
+            "lab": {
+              "kind": "matrix",
+              "id": "np-condition",
+              "title": "Tạo nhãn và sắp xếp",
+              "description": "So sánh mask chọn phần tử với where/select giữ nguyên số ô.",
+              "input": {
+                "shape": [
+                  5
+                ],
+                "cells": [
+                  8,
+                  3,
+                  8,
+                  4,
+                  10
+                ],
+                "dtype": "int64"
+              },
+              "steps": [
+                {
+                  "id": "where",
+                  "label": "Đạt hoặc chưa đạt",
+                  "code": "np.where(a >= 8, 1, 0)",
+                  "action": {
+                    "op": "where",
+                    "atLeast": 8,
+                    "yes": 1,
+                    "no": 0
+                  },
+                  "detail": "Mỗi phần tử nhận một nhãn."
+                },
+                {
+                  "id": "select",
+                  "label": "Xếp ba mức",
+                  "code": "np.select([a >= 8, a >= 5], [2, 1], default=0)",
+                  "action": {
+                    "op": "select",
+                    "cutoffs": [
+                      8,
+                      5
+                    ],
+                    "outputs": [
+                      2,
+                      1,
+                      0
+                    ]
+                  },
+                  "detail": "Điều kiện đầu tiên đúng thắng."
+                },
+                {
+                  "id": "sort",
+                  "label": "Sắp xếp giá trị",
+                  "code": "np.sort(a)",
+                  "action": {
+                    "op": "order",
+                    "mode": "sort"
+                  },
+                  "detail": "Giữ các phần tử lặp."
+                },
+                {
+                  "id": "argsort",
+                  "label": "Lấy chỉ số khi sắp xếp",
+                  "code": "np.argsort(a, kind=\"stable\")",
+                  "action": {
+                    "op": "order",
+                    "mode": "argsort"
+                  },
+                  "detail": "Kết quả là chỉ số gốc, dùng thứ tự ổn định khi bằng nhau."
+                },
+                {
+                  "id": "unique",
+                  "label": "Lấy giá trị khác nhau",
+                  "code": "np.unique(a)",
+                  "action": {
+                    "op": "order",
+                    "mode": "unique"
+                  },
+                  "detail": "Mỗi giá trị còn đúng một lần."
+                }
+              ]
+            },
+            "expected": {
+              "shape": [
+                5
+              ],
+              "cells": [
+                2,
+                0,
+                2,
+                0,
+                2
+              ],
+              "dtype": "int64"
+            },
+            "solution": [
+              "select"
+            ],
+            "feedback": "Chọn số nhánh phù hợp và giữ nguyên độ dài vector.",
+            "tolerance": 1e-8
+          }
+        }
+      ]
+    },
+    {
+      "id": "np.algebra.variants",
+      "fixtureRef": "np.algebra.fixtures",
+      "variants": [
+        {
+          "id": "np.algebra.a",
+          "context": "Tìm các singular values của ma trận.",
+          "solution": "Singular values là 3 và 1.",
+          "fields": [
+            {
+              "kind": "number",
+              "id": "dot",
+              "label": "Tích vô hướng của [1,2] và [3,4]",
+              "expected": 11,
+              "feedback": "Tính 1×3 + 2×4.",
+              "tolerance": 0
+            },
+            {
+              "kind": "number",
+              "id": "norm",
+              "label": "Chuẩn Euclid của [3,4]",
+              "expected": 5,
+              "feedback": "Lấy căn của 3²+4².",
+              "tolerance": 0
+            },
+            {
+              "kind": "choice",
+              "id": "multiply",
+              "label": "Biểu thức nhân hai ma trận",
+              "expected": "matmul",
+              "options": [
+                {
+                  "id": "matmul",
+                  "label": "A @ B"
+                },
+                {
+                  "id": "multiply",
+                  "label": "A * B"
+                },
+                {
+                  "id": "division",
+                  "label": "A / B"
+                }
+              ],
+              "feedback": "Đối chiếu yêu cầu với đầu vào, shape và kiểu kết quả."
+            }
+          ],
+          "exercise": {
+            "kind": "matrix",
+            "lab": {
+              "kind": "matrix",
+              "id": "np-linear-0",
+              "title": "Đọc phép đại số tuyến tính",
+              "description": "Thử các phép trên ma trận đối xứng 2×2. Trị riêng và singular values được trình bày theo thứ tự giảm dần trong bài này.",
+              "input": {
+                "shape": [
+                  2,
+                  2
+                ],
+                "cells": [
+                  2,
+                  1,
+                  1,
+                  2
+                ],
+                "dtype": "int64"
+              },
+              "steps": [
+                {
+                  "id": "matmul",
+                  "label": "Nhân với ma trận đơn vị",
+                  "code": "a @ np.eye(2)",
+                  "action": {
+                    "op": "algebra",
+                    "mode": "matmul",
+                    "right": {
+                      "shape": [
+                        2,
+                        2
+                      ],
+                      "cells": [
+                        1,
+                        0,
+                        0,
+                        1
+                      ],
+                      "dtype": "int64"
+                    }
+                  },
+                  "detail": "Tích theo hàng nhân cột."
+                },
+                {
+                  "id": "norm",
+                  "label": "Tính norm Frobenius",
+                  "code": "np.linalg.norm(a)",
+                  "action": {
+                    "op": "algebra",
+                    "mode": "norm"
+                  },
+                  "detail": "Lấy căn tổng bình phương mọi phần tử."
+                },
+                {
+                  "id": "eig",
+                  "label": "Đọc trị riêng",
+                  "code": "np.linalg.eig(a)",
+                  "action": {
+                    "op": "algebra",
+                    "mode": "eig"
+                  },
+                  "detail": "Hai hướng riêng là các hướng bảo toàn phương sau phép biến đổi."
+                },
+                {
+                  "id": "svd",
+                  "label": "Đọc singular values",
+                  "code": "np.linalg.svd(a, compute_uv=False)",
+                  "action": {
+                    "op": "algebra",
+                    "mode": "svd"
+                  },
+                  "detail": "Singular values không âm."
+                },
+                {
+                  "id": "inv",
+                  "label": "Tìm nghịch đảo",
+                  "code": "np.linalg.inv(a)",
+                  "action": {
+                    "op": "algebra",
+                    "mode": "inv"
+                  },
+                  "detail": "Chỉ tồn tại khi ma trận không suy biến."
+                },
+                {
+                  "id": "solve",
+                  "label": "Giải trực tiếp A·x=b",
+                  "code": "np.linalg.solve(a, b)",
+                  "action": {
+                    "op": "algebra",
+                    "mode": "solve",
+                    "right": {
+                      "shape": [
+                        2
+                      ],
+                      "cells": [
+                        3,
+                        3
+                      ],
+                      "dtype": "int64"
+                    }
+                  },
+                  "detail": "Tìm x thỏa Ax=b. Bài dùng khử có chọn pivot."
+                }
+              ]
+            },
+            "expected": {
+              "shape": [
+                2
+              ],
+              "cells": [
+                3,
+                1
+              ],
+              "dtype": "float64"
+            },
+            "solution": [
+              "svd"
+            ],
+            "feedback": "Đối chiếu họ thao tác và hai giá trị trong kết quả.",
+            "tolerance": 1e-8
+          }
+        },
+        {
+          "id": "np.algebra.b",
+          "context": "Tìm hai trị riêng của ma trận đối xứng.",
+          "solution": "Trị riêng là 4 và 2.",
+          "fields": [
+            {
+              "kind": "number",
+              "id": "dot",
+              "label": "Tích vô hướng của [1,2] và [3,4]",
+              "expected": 11,
+              "feedback": "Tính 1×3 + 2×4.",
+              "tolerance": 0
+            },
+            {
+              "kind": "number",
+              "id": "norm",
+              "label": "Chuẩn Euclid của [3,4]",
+              "expected": 5,
+              "feedback": "Lấy căn của 3²+4².",
+              "tolerance": 0
+            },
+            {
+              "kind": "choice",
+              "id": "multiply",
+              "label": "Biểu thức nhân hai ma trận",
+              "expected": "matmul",
+              "options": [
+                {
+                  "id": "matmul",
+                  "label": "A @ B"
+                },
+                {
+                  "id": "multiply",
+                  "label": "A * B"
+                },
+                {
+                  "id": "division",
+                  "label": "A / B"
+                }
+              ],
+              "feedback": "Đối chiếu yêu cầu với đầu vào, shape và kiểu kết quả."
+            }
+          ],
+          "exercise": {
+            "kind": "matrix",
+            "lab": {
+              "kind": "matrix",
+              "id": "np-linear-1",
+              "title": "Đọc phép đại số tuyến tính",
+              "description": "Thử các phép trên ma trận đối xứng 2×2. Trị riêng và singular values được trình bày theo thứ tự giảm dần trong bài này.",
+              "input": {
+                "shape": [
+                  2,
+                  2
+                ],
+                "cells": [
+                  3,
+                  1,
+                  1,
+                  3
+                ],
+                "dtype": "int64"
+              },
+              "steps": [
+                {
+                  "id": "matmul",
+                  "label": "Nhân với ma trận đơn vị",
+                  "code": "a @ np.eye(2)",
+                  "action": {
+                    "op": "algebra",
+                    "mode": "matmul",
+                    "right": {
+                      "shape": [
+                        2,
+                        2
+                      ],
+                      "cells": [
+                        1,
+                        0,
+                        0,
+                        1
+                      ],
+                      "dtype": "int64"
+                    }
+                  },
+                  "detail": "Tích theo hàng nhân cột."
+                },
+                {
+                  "id": "norm",
+                  "label": "Tính norm Frobenius",
+                  "code": "np.linalg.norm(a)",
+                  "action": {
+                    "op": "algebra",
+                    "mode": "norm"
+                  },
+                  "detail": "Lấy căn tổng bình phương mọi phần tử."
+                },
+                {
+                  "id": "eig",
+                  "label": "Đọc trị riêng",
+                  "code": "np.linalg.eig(a)",
+                  "action": {
+                    "op": "algebra",
+                    "mode": "eig"
+                  },
+                  "detail": "Hai hướng riêng là các hướng bảo toàn phương sau phép biến đổi."
+                },
+                {
+                  "id": "svd",
+                  "label": "Đọc singular values",
+                  "code": "np.linalg.svd(a, compute_uv=False)",
+                  "action": {
+                    "op": "algebra",
+                    "mode": "svd"
+                  },
+                  "detail": "Singular values không âm."
+                },
+                {
+                  "id": "inv",
+                  "label": "Tìm nghịch đảo",
+                  "code": "np.linalg.inv(a)",
+                  "action": {
+                    "op": "algebra",
+                    "mode": "inv"
+                  },
+                  "detail": "Chỉ tồn tại khi ma trận không suy biến."
+                },
+                {
+                  "id": "solve",
+                  "label": "Giải trực tiếp A·x=b",
+                  "code": "np.linalg.solve(a, b)",
+                  "action": {
+                    "op": "algebra",
+                    "mode": "solve",
+                    "right": {
+                      "shape": [
+                        2
+                      ],
+                      "cells": [
+                        4,
+                        4
+                      ],
+                      "dtype": "int64"
+                    }
+                  },
+                  "detail": "Tìm x thỏa Ax=b. Bài dùng khử có chọn pivot."
+                }
+              ]
+            },
+            "expected": {
+              "shape": [
+                2
+              ],
+              "cells": [
+                4,
+                2
+              ],
+              "dtype": "float64"
+            },
+            "solution": [
+              "eig"
+            ],
+            "feedback": "Đối chiếu họ thao tác và hai giá trị trong kết quả.",
+            "tolerance": 1e-8
+          }
+        }
+      ]
+    },
+    {
+      "id": "np.pitfall.variants",
+      "fixtureRef": "np.pitfall.fixtures",
+      "variants": [
+        {
+          "id": "np.pitfall.a",
+          "context": "Báo cáo điểm đang lặp từng ô, lấy mean theo sinh viên để báo cáo môn, cộng sai chiều và nhân inv(A) với b.",
+          "solution": "Chọn phép vector hóa, gộp qua hàng, kiểm ý nghĩa của shape và giải hệ trực tiếp.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "loop",
+              "label": "Cách xử lý từng phần tử",
+              "expected": "vector",
+              "options": [
+                {
+                  "id": "vector",
+                  "label": "Dùng phép toán mảng theo mask"
+                },
+                {
+                  "id": "loop",
+                  "label": "Viết một vòng lặp Python cho mỗi ô"
+                },
+                {
+                  "id": "drop",
+                  "label": "Bỏ những ô khác giá trị trung bình"
+                }
+              ],
+              "feedback": "Đối chiếu yêu cầu với đầu vào, shape và kiểu kết quả."
+            },
+            {
+              "kind": "choice",
+              "id": "axis",
+              "label": "Trục cho mean theo môn",
+              "expected": "zero",
+              "options": [
+                {
+                  "id": "zero",
+                  "label": "axis=0 vì cần gộp các hàng sinh viên"
+                },
+                {
+                  "id": "one",
+                  "label": "axis=1 vì mỗi hàng là một sinh viên"
+                },
+                {
+                  "id": "none",
+                  "label": "axis=None vì cần một số duy nhất"
+                }
+              ],
+              "feedback": "Đối chiếu yêu cầu với đầu vào, shape và kiểu kết quả."
+            },
+            {
+              "kind": "choice",
+              "id": "broadcast",
+              "label": "Kiểm tra vector số cộng",
+              "expected": "schema",
+              "options": [
+                {
+                  "id": "schema",
+                  "label": "So độ dài và xác nhận mỗi phần tử ứng với môn hay sinh viên"
+                },
+                {
+                  "id": "shape",
+                  "label": "Chỉ cần chương trình chạy qua"
+                },
+                {
+                  "id": "skip",
+                  "label": "Luôn thêm 1 chiều đầu tiên"
+                }
+              ],
+              "feedback": "Đối chiếu yêu cầu với đầu vào, shape và kiểu kết quả."
+            },
+            {
+              "kind": "choice",
+              "id": "inverse",
+              "label": "Cách giải Ax=b",
+              "expected": "solve",
+              "options": [
+                {
+                  "id": "solve",
+                  "label": "np.linalg.solve(A, b) khi hệ vuông có nghiệm duy nhất"
+                },
+                {
+                  "id": "inv",
+                  "label": "Luôn tính inv(A) trước"
+                },
+                {
+                  "id": "transpose",
+                  "label": "Dùng A.T thay cho nghịch đảo"
+                }
+              ],
+              "feedback": "Đối chiếu yêu cầu với đầu vào, shape và kiểu kết quả."
+            }
+          ]
+        },
+        {
+          "id": "np.pitfall.b",
+          "context": "Đoạn xử lý chuẩn hóa từng môn đang lặp qua sinh viên, đọc nhầm trục, cộng nhầm vector và lấy nghịch đảo để giải hệ.",
+          "solution": "Chọn phép vector hóa, gộp qua hàng, kiểm ý nghĩa của shape và giải hệ trực tiếp.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "loop",
+              "label": "Cách xử lý từng phần tử",
+              "expected": "vector",
+              "options": [
+                {
+                  "id": "vector",
+                  "label": "Dùng phép toán mảng theo mask"
+                },
+                {
+                  "id": "loop",
+                  "label": "Viết một vòng lặp Python cho mỗi ô"
+                },
+                {
+                  "id": "drop",
+                  "label": "Bỏ những ô khác giá trị trung bình"
+                }
+              ],
+              "feedback": "Đối chiếu yêu cầu với đầu vào, shape và kiểu kết quả."
+            },
+            {
+              "kind": "choice",
+              "id": "axis",
+              "label": "Trục cho mean theo môn",
+              "expected": "zero",
+              "options": [
+                {
+                  "id": "zero",
+                  "label": "axis=0 vì cần gộp các hàng sinh viên"
+                },
+                {
+                  "id": "one",
+                  "label": "axis=1 vì mỗi hàng là một sinh viên"
+                },
+                {
+                  "id": "none",
+                  "label": "axis=None vì cần một số duy nhất"
+                }
+              ],
+              "feedback": "Đối chiếu yêu cầu với đầu vào, shape và kiểu kết quả."
+            },
+            {
+              "kind": "choice",
+              "id": "broadcast",
+              "label": "Kiểm tra vector số cộng",
+              "expected": "schema",
+              "options": [
+                {
+                  "id": "schema",
+                  "label": "So độ dài và xác nhận mỗi phần tử ứng với môn hay sinh viên"
+                },
+                {
+                  "id": "shape",
+                  "label": "Chỉ cần chương trình chạy qua"
+                },
+                {
+                  "id": "skip",
+                  "label": "Luôn thêm 1 chiều đầu tiên"
+                }
+              ],
+              "feedback": "Đối chiếu yêu cầu với đầu vào, shape và kiểu kết quả."
+            },
+            {
+              "kind": "choice",
+              "id": "inverse",
+              "label": "Cách giải Ax=b",
+              "expected": "solve",
+              "options": [
+                {
+                  "id": "solve",
+                  "label": "np.linalg.solve(A, b) khi hệ vuông có nghiệm duy nhất"
+                },
+                {
+                  "id": "inv",
+                  "label": "Luôn tính inv(A) trước"
+                },
+                {
+                  "id": "transpose",
+                  "label": "Dùng A.T thay cho nghịch đảo"
+                }
+              ],
+              "feedback": "Đối chiếu yêu cầu với đầu vào, shape và kiểu kết quả."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "np.grades.variants",
+      "fixtureRef": "np.grades.fixtures",
+      "variants": [
+        {
+          "id": "np.grades.a",
+          "context": "Hàng là học sinh, cột là môn.",
+          "solution": "Dùng np.array và mean(axis=0). Vector đầu ra có một phần tử cho mỗi môn.",
+          "fields": [],
+          "exercise": {
+            "kind": "code",
+            "lab": {
+              "kind": "code",
+              "id": "np.py.grades.0",
+              "title": "Tính mean theo cột bằng NumPy",
+              "description": "Đọc grades.json rồi tạo ndarray. Gán vector trung bình từng môn vào result dạng list. Dùng phép vector hóa.",
+              "language": "python",
+              "packages": "numpy",
+              "starter": "import numpy as np\nimport json\n",
+              "fixtures": [
+                {
+                  "id": "class.0",
+                  "files": [
+                    {
+                      "name": "grades.json",
+                      "text": "[[5,7,8],[6,8,9],[7,9,10]]"
+                    }
+                  ],
+                  "tables": []
+                },
+                {
+                  "id": "class.1",
+                  "files": [
+                    {
+                      "name": "grades.json",
+                      "text": "[[0,9],[6,3]]"
+                    }
+                  ],
+                  "tables": []
+                }
+              ],
+              "contract": {
+                "output": "result",
+                "functions": [],
+                "vectorized": true
+              }
+            },
+            "expected": [
+              [
+                6,
+                8,
+                9
+              ],
+              [
+                3,
+                6
+              ]
+            ],
+            "solution": "import json\nimport numpy as np\nwith open(\"grades.json\", encoding=\"utf8\") as f:\n    grades = np.array(json.load(f))\nresult = grades.mean(axis=0).tolist()\n",
+            "tolerance": 1e-8,
+            "feedback": "Đối chiếu đầu ra trên các bộ dữ liệu. Kiểm tên biến hoặc tệp, đơn vị và trường hợp biên."
+          }
+        },
+        {
+          "id": "np.grades.b",
+          "context": "Tệp điểm có số môn thay đổi.",
+          "solution": "Dùng np.array và mean(axis=0). Vector đầu ra có một phần tử cho mỗi môn.",
+          "fields": [],
+          "exercise": {
+            "kind": "code",
+            "lab": {
+              "kind": "code",
+              "id": "np.py.grades.1",
+              "title": "Tính mean theo cột bằng NumPy",
+              "description": "Đọc grades.json rồi tạo ndarray. Gán vector trung bình từng môn vào result dạng list. Dùng phép vector hóa.",
+              "language": "python",
+              "packages": "numpy",
+              "starter": "import numpy as np\nimport json\n",
+              "fixtures": [
+                {
+                  "id": "class.0",
+                  "files": [
+                    {
+                      "name": "grades.json",
+                      "text": "[[3,9,6,8],[7,4,8,7]]"
+                    }
+                  ],
+                  "tables": []
+                },
+                {
+                  "id": "class.1",
+                  "files": [
+                    {
+                      "name": "grades.json",
+                      "text": "[[8,2],[5,9],[6,4]]"
+                    }
+                  ],
+                  "tables": []
+                }
+              ],
+              "contract": {
+                "output": "result",
+                "functions": [],
+                "vectorized": true
+              }
+            },
+            "expected": [
+              [
+                5,
+                6.5,
+                7,
+                7.5
+              ],
+              [
+                6.333333333333333,
+                5
+              ]
+            ],
+            "solution": "import json\nimport numpy as np\nwith open(\"grades.json\", encoding=\"utf8\") as f:\n    grades = np.array(json.load(f))\nresult = grades.mean(axis=0).tolist()\n",
+            "tolerance": 1e-8,
+            "feedback": "Đối chiếu đầu ra trên các bộ dữ liệu. Kiểm tên biến hoặc tệp, đơn vị và trường hợp biên."
+          }
+        }
+      ]
+    },
+    {
+      "id": "np.normal.variants",
+      "fixtureRef": "np.normal.fixtures",
+      "variants": [
+        {
+          "id": "np.normal.a",
+          "context": "Kiểm tái lập khi truyền seed từ tệp.",
+          "solution": "Tạo RNG bằng default_rng(seed), lấy 10.000 quan sát và tính mean, SD tổng thể. Kết quả dao động quanh tham số lý thuyết.",
+          "fields": [],
+          "exercise": {
+            "kind": "code",
+            "lab": {
+              "kind": "code",
+              "id": "np.py.normal.0",
+              "title": "Chạy NumPy với seed từ tệp",
+              "description": "Đọc seed.json. Dùng np.random.default_rng(seed). Lấy mẫu normal(0, 1, 10000) và gán [mean, SD tổng thể] vào result.",
+              "language": "python",
+              "packages": "numpy",
+              "starter": "import numpy as np\nimport json\n",
+              "fixtures": [
+                {
+                  "id": "seed.0",
+                  "files": [
+                    {
+                      "name": "seed.json",
+                      "text": "7"
+                    }
+                  ],
+                  "tables": []
+                },
+                {
+                  "id": "seed.1",
+                  "files": [
+                    {
+                      "name": "seed.json",
+                      "text": "19"
+                    }
+                  ],
+                  "tables": []
+                }
+              ],
+              "contract": {
+                "output": "result",
+                "functions": [],
+                "vectorized": false
+              }
+            },
+            "expected": [
+              [
+                -0.012317886491504948,
+                0.9942754003760429
+              ],
+              [
+                -0.0018841796247894527,
+                1.0010663120864813
+              ]
+            ],
+            "solution": "import json\nimport numpy as np\nwith open(\"seed.json\", encoding=\"utf8\") as f:\n    seed = json.load(f)\nsample = np.random.default_rng(seed).normal(0, 1, 10000)\nresult = [float(sample.mean()), float(sample.std(ddof=0))]\n",
+            "tolerance": 1e-7,
+            "feedback": "Đối chiếu đầu ra trên các bộ dữ liệu. Kiểm tên biến hoặc tệp, đơn vị và trường hợp biên."
+          }
+        },
+        {
+          "id": "np.normal.b",
+          "context": "Lặp lại với seed mới.",
+          "solution": "Tạo RNG bằng default_rng(seed), lấy 10.000 quan sát và tính mean, SD tổng thể. Kết quả dao động quanh tham số lý thuyết.",
+          "fields": [],
+          "exercise": {
+            "kind": "code",
+            "lab": {
+              "kind": "code",
+              "id": "np.py.normal.1",
+              "title": "Chạy NumPy với seed từ tệp",
+              "description": "Đọc seed.json. Dùng np.random.default_rng(seed). Lấy mẫu normal(0, 1, 10000) và gán [mean, SD tổng thể] vào result.",
+              "language": "python",
+              "packages": "numpy",
+              "starter": "import numpy as np\nimport json\n",
+              "fixtures": [
+                {
+                  "id": "seed.0",
+                  "files": [
+                    {
+                      "name": "seed.json",
+                      "text": "41"
+                    }
+                  ],
+                  "tables": []
+                },
+                {
+                  "id": "seed.1",
+                  "files": [
+                    {
+                      "name": "seed.json",
+                      "text": "59"
+                    }
+                  ],
+                  "tables": []
+                }
+              ],
+              "contract": {
+                "output": "result",
+                "functions": [],
+                "vectorized": false
+              }
+            },
+            "expected": [
+              [
+                -0.00599864685311618,
+                0.9984946923750893
+              ],
+              [
+                -0.001606964438608037,
+                0.9976978375500738
+              ]
+            ],
+            "solution": "import json\nimport numpy as np\nwith open(\"seed.json\", encoding=\"utf8\") as f:\n    seed = json.load(f)\nsample = np.random.default_rng(seed).normal(0, 1, 10000)\nresult = [float(sample.mean()), float(sample.std(ddof=0))]\n",
+            "tolerance": 1e-7,
+            "feedback": "Đối chiếu đầu ra trên các bộ dữ liệu. Kiểm tên biến hoặc tệp, đơn vị và trường hợp biên."
+          }
+        }
+      ]
+    },
+    {
+      "id": "np.binomial.variants",
+      "fixtureRef": "np.binomial.fixtures",
+      "variants": [
+        {
+          "id": "np.binomial.a",
+          "context": "Kiểm tái lập khi truyền seed từ tệp.",
+          "solution": "Tạo RNG bằng default_rng(seed), lấy 10.000 quan sát và tính mean, SD tổng thể. Kết quả dao động quanh tham số lý thuyết.",
+          "fields": [],
+          "exercise": {
+            "kind": "code",
+            "lab": {
+              "kind": "code",
+              "id": "np.py.binomial.0",
+              "title": "Chạy NumPy với seed từ tệp",
+              "description": "Đọc seed.json. Dùng np.random.default_rng(seed). Lấy mẫu binomial(10, 0.3, 10000) và gán [mean, SD tổng thể] vào result.",
+              "language": "python",
+              "packages": "numpy",
+              "starter": "import numpy as np\nimport json\n",
+              "fixtures": [
+                {
+                  "id": "seed.0",
+                  "files": [
+                    {
+                      "name": "seed.json",
+                      "text": "11"
+                    }
+                  ],
+                  "tables": []
+                },
+                {
+                  "id": "seed.1",
+                  "files": [
+                    {
+                      "name": "seed.json",
+                      "text": "23"
+                    }
+                  ],
+                  "tables": []
+                }
+              ],
+              "contract": {
+                "output": "result",
+                "functions": [],
+                "vectorized": false
+              }
+            },
+            "expected": [
+              [
+                2.9773,
+                1.4413135363271934
+              ],
+              [
+                3.0004,
+                1.433666572115009
+              ]
+            ],
+            "solution": "import json\nimport numpy as np\nwith open(\"seed.json\", encoding=\"utf8\") as f:\n    seed = json.load(f)\nsample = np.random.default_rng(seed).binomial(10, 0.3, 10000)\nresult = [float(sample.mean()), float(sample.std(ddof=0))]\n",
+            "tolerance": 1e-7,
+            "feedback": "Đối chiếu đầu ra trên các bộ dữ liệu. Kiểm tên biến hoặc tệp, đơn vị và trường hợp biên."
+          }
+        },
+        {
+          "id": "np.binomial.b",
+          "context": "Lặp lại với seed mới.",
+          "solution": "Tạo RNG bằng default_rng(seed), lấy 10.000 quan sát và tính mean, SD tổng thể. Kết quả dao động quanh tham số lý thuyết.",
+          "fields": [],
+          "exercise": {
+            "kind": "code",
+            "lab": {
+              "kind": "code",
+              "id": "np.py.binomial.1",
+              "title": "Chạy NumPy với seed từ tệp",
+              "description": "Đọc seed.json. Dùng np.random.default_rng(seed). Lấy mẫu binomial(10, 0.3, 10000) và gán [mean, SD tổng thể] vào result.",
+              "language": "python",
+              "packages": "numpy",
+              "starter": "import numpy as np\nimport json\n",
+              "fixtures": [
+                {
+                  "id": "seed.0",
+                  "files": [
+                    {
+                      "name": "seed.json",
+                      "text": "29"
+                    }
+                  ],
+                  "tables": []
+                },
+                {
+                  "id": "seed.1",
+                  "files": [
+                    {
+                      "name": "seed.json",
+                      "text": "61"
+                    }
+                  ],
+                  "tables": []
+                }
+              ],
+              "contract": {
+                "output": "result",
+                "functions": [],
+                "vectorized": false
+              }
+            },
+            "expected": [
+              [
+                2.9926,
+                1.4533221391006195
+              ],
+              [
+                3.0096,
+                1.444890251887665
+              ]
+            ],
+            "solution": "import json\nimport numpy as np\nwith open(\"seed.json\", encoding=\"utf8\") as f:\n    seed = json.load(f)\nsample = np.random.default_rng(seed).binomial(10, 0.3, 10000)\nresult = [float(sample.mean()), float(sample.std(ddof=0))]\n",
+            "tolerance": 1e-7,
+            "feedback": "Đối chiếu đầu ra trên các bộ dữ liệu. Kiểm tên biến hoặc tệp, đơn vị và trường hợp biên."
+          }
+        }
+      ]
+    }
+  ],
+  "integrity": {
+    "sha256": "7dbfd577d16e62f31cfcb888f2395567ccbb04cd722f8ed82f5a6e1f5222f21f",
+    "sizeBytes": 51590
+  }
+}

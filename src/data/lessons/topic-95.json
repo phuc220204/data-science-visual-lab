@@ -1,0 +1,876 @@
+{
+  "lesson": {
+    "schemaVersion": 1,
+    "id": "topic.95",
+    "topicId": 95,
+    "scope": "topic",
+    "status": "review",
+    "revision": 1,
+    "title": "Multiple Hypothesis Testing",
+    "objectives": [
+      {
+        "id": "multiple-testing.concept",
+        "text": "Chọn câu hỏi cần kiểm soát."
+      },
+      {
+        "id": "multiple-testing.tool",
+        "text": "Dùng đúng Holm, BH và alpha."
+      },
+      {
+        "id": "multiple-testing.bug",
+        "text": "Nêu số test và mục đích."
+      },
+      {
+        "id": "multiple-testing.practice",
+        "text": "Đo false positives trung bình và tỷ lệ có ít nhất một."
+      }
+    ],
+    "sourceRefs": [
+      {
+        "section": "objective",
+        "itemIndex": 0
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 0
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 1
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 2
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 3
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 4
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 0
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 0
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 0
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 1
+      },
+      {
+        "section": "doneCriteria",
+        "itemIndex": 0
+      }
+    ],
+    "sources": [
+      "multiple-testing.source1"
+    ],
+    "game": {
+      "type": "CODE_REFACTOR_LAB",
+      "language": "python",
+      "mode": "runtime",
+      "starterRef": "multiple.design.0",
+      "allowedCommandIds": [
+        "run",
+        "submit"
+      ]
+    },
+    "challenges": [
+      {
+        "id": "multiple-testing.concept",
+        "pillar": "essence",
+        "required": true,
+        "prompt": "Phân biệt FWER và FDR",
+        "variantSetId": "multiple-testing.concept.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "multiple-testing.concept.fixtures"
+        },
+        "hints": [
+          "Đọc tình huống.",
+          "Xác định điều cần kiểm.",
+          "Đối chiếu với ví dụ trong Khám phá."
+        ]
+      },
+      {
+        "id": "multiple-testing.tool",
+        "pillar": "tooling",
+        "required": true,
+        "prompt": "Ghép multipletests và tên method",
+        "variantSetId": "multiple-testing.tool.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "multiple-testing.tool.fixtures"
+        },
+        "hints": [
+          "Đọc tình huống.",
+          "Xác định điều cần kiểm.",
+          "Đối chiếu với ví dụ trong Khám phá."
+        ]
+      },
+      {
+        "id": "multiple-testing.bug",
+        "pillar": "pitfall",
+        "required": true,
+        "prompt": "Bắt cherry-pick và correction máy móc",
+        "variantSetId": "multiple-testing.bug.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "multiple-testing.bug.fixtures"
+        },
+        "hints": [
+          "Đọc tình huống.",
+          "Xác định điều cần kiểm.",
+          "Đối chiếu với ví dụ trong Khám phá."
+        ]
+      },
+      {
+        "id": "multiple-testing.practice",
+        "pillar": "practice",
+        "required": true,
+        "prompt": "Mô phỏng null tests và so correction",
+        "variantSetId": "multiple-testing.practice.variants",
+        "validator": {
+          "id": "runtime.code",
+          "version": 1,
+          "fixtureRef": "multiple-testing.practice.fixtures"
+        },
+        "hints": [
+          "Đọc tên cột và hợp đồng đầu ra.",
+          "Chạy thử với fixture đang mở.",
+          "Kiểm trường hợp biên trước khi nộp."
+        ]
+      }
+    ],
+    "coverage": [
+      {
+        "section": "objective",
+        "itemIndex": 0,
+        "competencyId": "multiple-testing.practice",
+        "challengeIds": [
+          "multiple-testing.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 0,
+        "competencyId": "multiple-testing.concept",
+        "challengeIds": [
+          "multiple-testing.concept",
+          "multiple-testing.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 1,
+        "competencyId": "multiple-testing.concept",
+        "challengeIds": [
+          "multiple-testing.concept",
+          "multiple-testing.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 2,
+        "competencyId": "multiple-testing.tool",
+        "challengeIds": [
+          "multiple-testing.tool",
+          "multiple-testing.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 3,
+        "competencyId": "multiple-testing.tool",
+        "challengeIds": [
+          "multiple-testing.tool",
+          "multiple-testing.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 4,
+        "competencyId": "multiple-testing.bug",
+        "challengeIds": [
+          "multiple-testing.bug"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 0,
+        "competencyId": "multiple-testing.tool",
+        "challengeIds": [
+          "multiple-testing.tool",
+          "multiple-testing.practice"
+        ]
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 0,
+        "competencyId": "multiple-testing.practice",
+        "challengeIds": [
+          "multiple-testing.practice"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 0,
+        "competencyId": "multiple-testing.bug",
+        "challengeIds": [
+          "multiple-testing.bug"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 1,
+        "competencyId": "multiple-testing.bug",
+        "challengeIds": [
+          "multiple-testing.bug"
+        ]
+      },
+      {
+        "section": "doneCriteria",
+        "itemIndex": 0,
+        "competencyId": "multiple-testing.practice",
+        "challengeIds": [
+          "multiple-testing.practice"
+        ]
+      }
+    ],
+    "passPolicy": {
+      "requiredPillars": [
+        "essence",
+        "tooling",
+        "pitfall",
+        "practice"
+      ]
+    }
+  },
+  "labs": [
+    {
+      "kind": "decision",
+      "id": "multiple.design.0",
+      "title": "Chọn mục tiêu FWER hoặc FDR",
+      "description": "Báo tập hypothesis đã định và số lần thử. Một đánh giá exploratory có thể chọn quy tắc phản ánh mục tiêu.",
+      "stages": [
+        {
+          "id": "fwer",
+          "label": "Cần hạn chế một kết luận sai trong family",
+          "options": [
+            {
+              "id": "a",
+              "label": "Dùng FWER như Holm hoặc Bonferroni",
+              "note": "Sai ít nhất một lần tăng theo số lần."
+            },
+            {
+              "id": "b",
+              "label": "Đọc p<.05 như mỗi test đứng một mình",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "fdr",
+          "label": "Cần danh sách khám phá với tỷ lệ sai có kiểm soát",
+          "options": [
+            {
+              "id": "a",
+              "label": "Gọi FDR là xác suất của mỗi phát hiện sai",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "b",
+              "label": "Dùng BH khi giả định phù hợp, ghi tests và báo FDR",
+              "note": "FDR là kỳ vọng của tỷ lệ sai trong các reject."
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "kind": "table",
+        "columns": [
+          "Thiết kế",
+          "Số test",
+          "Alpha"
+        ],
+        "rows": [
+          [
+            "Mô phỏng A",
+            100,
+            0.05
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "decision",
+      "id": "multiple.design.1",
+      "title": "Chọn mục tiêu FWER hoặc FDR",
+      "description": "Báo tập hypothesis đã định và số lần thử. Một đánh giá exploratory có thể chọn quy tắc phản ánh mục tiêu.",
+      "stages": [
+        {
+          "id": "fwer",
+          "label": "Cần hạn chế một kết luận sai trong family",
+          "options": [
+            {
+              "id": "a",
+              "label": "Dùng FWER như Holm hoặc Bonferroni",
+              "note": "Sai ít nhất một lần tăng theo số lần."
+            },
+            {
+              "id": "b",
+              "label": "Đọc p<.05 như mỗi test đứng một mình",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "fdr",
+          "label": "Cần danh sách khám phá với tỷ lệ sai có kiểm soát",
+          "options": [
+            {
+              "id": "a",
+              "label": "Gọi FDR là xác suất của mỗi phát hiện sai",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "b",
+              "label": "Dùng BH khi giả định phù hợp, ghi tests và báo FDR",
+              "note": "FDR là kỳ vọng của tỷ lệ sai trong các reject."
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "kind": "table",
+        "columns": [
+          "Thiết kế",
+          "Số test",
+          "Alpha"
+        ],
+        "rows": [
+          [
+            "Mô phỏng B",
+            100,
+            0.05
+          ]
+        ]
+      }
+    }
+  ],
+  "guide": {
+    "intro": "Khi chạy nhiều test, một p nhỏ có thể xuất hiện ngẫu nhiên. So mục tiêu FWER và FDR rồi mô phỏng 100 null mỗi lượt.",
+    "next": "Thử tình huống trong Khám phá, rồi áp dụng trên dữ liệu mới ở Thực hành.",
+    "methods": [
+      {
+        "label": "Hai loại kiểm soát",
+        "description": "FWER là xác suất ít nhất một false positive trong family. FDR là kỳ vọng tỷ lệ false discoveries trong nhóm reject, quy ước 0 nếu không reject."
+      },
+      {
+        "label": "Bonferroni, Holm và BH",
+        "description": "Bonferroni chia alpha cho số test. Holm step-down kiểm FWER. BH step-up kiểm FDR dưới giả định phù hợp như independence hoặc một số dạng phụ thuộc dương."
+      },
+      {
+        "label": "Báo cáo có mẫu số",
+        "description": "Ghi family, số lần thử, primary hypothesis đã định và exploratory. Phân biệt điều chỉnh bắt buộc cho xác nhận với tìm tín hiệu cần kiểm lại."
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "multiple-testing.source1",
+      "publisher": "statsmodels",
+      "title": "multipletests",
+      "url": "https://www.statsmodels.org/stable/generated/statsmodels.stats.multitest.multipletests.html",
+      "purpose": "Đối chiếu tên phương pháp và đầu ra reject.",
+      "versionScope": "Tài liệu tham chiếu",
+      "retrievedOn": "2026-11-26",
+      "topicIds": [
+        95
+      ],
+      "licenseStatus": "reference_link_only_no_copied_assets",
+      "attribution": "statsmodels",
+      "notes": "Đọc sâu tùy chọn."
+    }
+  ],
+  "variantSets": [
+    {
+      "id": "multiple-testing.concept.variants",
+      "fixtureRef": "multiple-testing.concept.fixtures",
+      "variants": [
+        {
+          "id": "multiple-testing.concept.a",
+          "context": "Muốn tránh ít nhất một false claim.",
+          "solution": "FWER và FDR có mẫu số khác nhau.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "family",
+              "label": "Xác suất ít nhất một false reject",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "FWER"
+                },
+                {
+                  "id": "wrong",
+                  "label": "FDR"
+                }
+              ],
+              "feedback": "FWER đếm sự kiện any."
+            },
+            {
+              "kind": "choice",
+              "id": "share",
+              "label": "Kỳ vọng tỷ lệ false trong reject",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Một p-value"
+                },
+                {
+                  "id": "correct",
+                  "label": "FDR"
+                }
+              ],
+              "feedback": "FDR nói về tỷ lệ."
+            }
+          ]
+        },
+        {
+          "id": "multiple-testing.concept.b",
+          "context": "Muốn kiểm tỷ lệ khám phá sai.",
+          "solution": "FWER và FDR có mẫu số khác nhau.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "family",
+              "label": "Xác suất ít nhất một false reject",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "FDR"
+                },
+                {
+                  "id": "correct",
+                  "label": "FWER"
+                }
+              ],
+              "feedback": "FWER đếm sự kiện any."
+            },
+            {
+              "kind": "choice",
+              "id": "share",
+              "label": "Kỳ vọng tỷ lệ false trong reject",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "FDR"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Một p-value"
+                }
+              ],
+              "feedback": "FDR nói về tỷ lệ."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "multiple-testing.tool.variants",
+      "fixtureRef": "multiple-testing.tool.fixtures",
+      "variants": [
+        {
+          "id": "multiple-testing.tool.a",
+          "context": "Cần step-down cho FWER.",
+          "solution": "bonferroni và holm là FWER. fdr_bh chỉ định BH.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "holm",
+              "label": "Method step-down",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "holm"
+                },
+                {
+                  "id": "wrong",
+                  "label": "fdr_bh"
+                }
+              ],
+              "feedback": "Holm điều chỉnh sequential FWER."
+            },
+            {
+              "kind": "choice",
+              "id": "bh",
+              "label": "Method BH",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "bonferroni"
+                },
+                {
+                  "id": "correct",
+                  "label": "fdr_bh"
+                }
+              ],
+              "feedback": "BH dùng ranked p-value."
+            }
+          ]
+        },
+        {
+          "id": "multiple-testing.tool.b",
+          "context": "Cần step-up cho FDR.",
+          "solution": "bonferroni và holm là FWER. fdr_bh chỉ định BH.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "holm",
+              "label": "Method step-down",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "fdr_bh"
+                },
+                {
+                  "id": "correct",
+                  "label": "holm"
+                }
+              ],
+              "feedback": "Holm điều chỉnh sequential FWER."
+            },
+            {
+              "kind": "choice",
+              "id": "bh",
+              "label": "Method BH",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "fdr_bh"
+                },
+                {
+                  "id": "wrong",
+                  "label": "bonferroni"
+                }
+              ],
+              "feedback": "BH dùng ranked p-value."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "multiple-testing.bug.variants",
+      "fixtureRef": "multiple-testing.bug.fixtures",
+      "variants": [
+        {
+          "id": "multiple-testing.bug.a",
+          "context": "Đã thử 30 segmentation và chỉ báo đoạn p nhỏ.",
+          "solution": "Báo cả family và giới hạn. Giữ khám phá tách xác nhận.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "report",
+              "label": "Thông tin cần giữ khi chọn p nhỏ",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Số test, điều chỉnh và kế hoạch trước"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Chỉ p của case đẹp"
+                }
+              ],
+              "feedback": "Người đọc cần scope tìm kiếm."
+            },
+            {
+              "kind": "choice",
+              "id": "purpose",
+              "label": "Với exploratory",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Gọi mọi phát hiện là đã xác nhận"
+                },
+                {
+                  "id": "correct",
+                  "label": "Ghi mục đích và kiểm lại trên dữ liệu mới"
+                }
+              ],
+              "feedback": "Khám phá tạo giả thuyết cần xác thực."
+            }
+          ]
+        },
+        {
+          "id": "multiple-testing.bug.b",
+          "context": "Khám phá dùng nhiều phép đo để tạo giả thuyết.",
+          "solution": "Báo cả family và giới hạn. Giữ khám phá tách xác nhận.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "report",
+              "label": "Thông tin cần giữ khi chọn p nhỏ",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Chỉ p của case đẹp"
+                },
+                {
+                  "id": "correct",
+                  "label": "Số test, điều chỉnh và kế hoạch trước"
+                }
+              ],
+              "feedback": "Người đọc cần scope tìm kiếm."
+            },
+            {
+              "kind": "choice",
+              "id": "purpose",
+              "label": "Với exploratory",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Ghi mục đích và kiểm lại trên dữ liệu mới"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Gọi mọi phát hiện là đã xác nhận"
+                }
+              ],
+              "feedback": "Khám phá tạo giả thuyết cần xác thực."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "multiple-testing.practice.variants",
+      "fixtureRef": "multiple-testing.practice.fixtures",
+      "variants": [
+        {
+          "id": "multiple-testing.practice.a",
+          "context": "Alpha 5% seed A.",
+          "solution": "So raw và FWER/FDR trên cùng p-values.",
+          "fields": [],
+          "exercise": {
+            "kind": "code",
+            "lab": {
+              "kind": "code",
+              "id": "multiple.null.0",
+              "title": "Mô phỏng 100 null tests mỗi lần",
+              "description": "Viết testing(case). Sinh matrix p-value U(0,1) với np.random.default_rng(seed), shape repeat×100. Cho raw, bonferroni, holm, fdr_bh, tính số reject mỗi hàng bằng alpha hoặc statsmodels multipletests. Trả mỗi method → mean false positives, any tỷ lệ hàng có ít nhất một, first_run số reject hàng đầu. Tất cả null đúng, test độc lập trong mô phỏng.",
+              "language": "python",
+              "packages": "statsmodels",
+              "starter": "# Viết lời giải ở đây.\n",
+              "fixtures": [
+                {
+                  "id": "case.0",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"seed\":78,\"alpha\":0.05,\"repeat\":120}"
+                    }
+                  ],
+                  "tables": []
+                },
+                {
+                  "id": "case.1",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"seed\":180,\"alpha\":0.1,\"repeat\":80}"
+                    }
+                  ],
+                  "tables": []
+                }
+              ],
+              "contract": {
+                "output": "result",
+                "functions": [
+                  "testing"
+                ],
+                "vectorized": false
+              }
+            },
+            "expected": [
+              {
+                "raw": {
+                  "mean": 4.916666666666667,
+                  "any": 1,
+                  "first_run": 4
+                },
+                "bonferroni": {
+                  "mean": 0.125,
+                  "any": 0.125,
+                  "first_run": 0
+                },
+                "holm": {
+                  "mean": 0.125,
+                  "any": 0.125,
+                  "first_run": 0
+                },
+                "fdr_bh": {
+                  "mean": 0.125,
+                  "any": 0.125,
+                  "first_run": 0
+                }
+              },
+              {
+                "raw": {
+                  "mean": 9.35,
+                  "any": 1,
+                  "first_run": 9
+                },
+                "bonferroni": {
+                  "mean": 0.0625,
+                  "any": 0.0625,
+                  "first_run": 0
+                },
+                "holm": {
+                  "mean": 0.0625,
+                  "any": 0.0625,
+                  "first_run": 0
+                },
+                "fdr_bh": {
+                  "mean": 0.0625,
+                  "any": 0.0625,
+                  "first_run": 0
+                }
+              }
+            ],
+            "solution": "import json\nfrom pathlib import Path\nimport numpy as np\nfrom statsmodels.stats.multitest import multipletests\n\ndef testing(case):\n    matrix=np.random.default_rng(case[\"seed\"]).uniform(size=(case[\"repeat\"],100))\n    result={}\n    for method in (\"raw\",\"bonferroni\",\"holm\",\"fdr_bh\"):\n        counts=[]\n        for row in matrix:\n            flags=(row<=case[\"alpha\"]) if method==\"raw\" else multipletests(row,alpha=case[\"alpha\"],method=method)[0]\n            counts.append(int(flags.sum()))\n        result[method]={\"mean\":float(np.mean(counts)),\"any\":float(np.mean(np.asarray(counts)>0)),\n                        \"first_run\":counts[0]}\n    return result\nresult=testing(json.loads(Path(\"data.json\").read_text(encoding=\"utf8\")))\n",
+            "tolerance": 0.000001,
+            "feedback": "Đối chiếu đầu ra trên các bộ dữ liệu. Kiểm tên biến hoặc tệp, đơn vị và trường hợp biên."
+          }
+        },
+        {
+          "id": "multiple-testing.practice.b",
+          "context": "Alpha 5% seed B.",
+          "solution": "So raw và FWER/FDR trên cùng p-values.",
+          "fields": [],
+          "exercise": {
+            "kind": "code",
+            "lab": {
+              "kind": "code",
+              "id": "multiple.null.1",
+              "title": "Mô phỏng 100 null tests mỗi lần",
+              "description": "Viết testing(case). Sinh matrix p-value U(0,1) với np.random.default_rng(seed), shape repeat×100. Cho raw, bonferroni, holm, fdr_bh, tính số reject mỗi hàng bằng alpha hoặc statsmodels multipletests. Trả mỗi method → mean false positives, any tỷ lệ hàng có ít nhất một, first_run số reject hàng đầu. Tất cả null đúng, test độc lập trong mô phỏng.",
+              "language": "python",
+              "packages": "statsmodels",
+              "starter": "# Viết lời giải ở đây.\n",
+              "fixtures": [
+                {
+                  "id": "case.0",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"seed\":92,\"alpha\":0.05,\"repeat\":120}"
+                    }
+                  ],
+                  "tables": []
+                },
+                {
+                  "id": "case.1",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"seed\":180,\"alpha\":0.1,\"repeat\":80}"
+                    }
+                  ],
+                  "tables": []
+                }
+              ],
+              "contract": {
+                "output": "result",
+                "functions": [
+                  "testing"
+                ],
+                "vectorized": false
+              }
+            },
+            "expected": [
+              {
+                "raw": {
+                  "mean": 5.2,
+                  "any": 1,
+                  "first_run": 7
+                },
+                "bonferroni": {
+                  "mean": 0.03333333333333333,
+                  "any": 0.03333333333333333,
+                  "first_run": 0
+                },
+                "holm": {
+                  "mean": 0.03333333333333333,
+                  "any": 0.03333333333333333,
+                  "first_run": 0
+                },
+                "fdr_bh": {
+                  "mean": 0.03333333333333333,
+                  "any": 0.03333333333333333,
+                  "first_run": 0
+                }
+              },
+              {
+                "raw": {
+                  "mean": 9.35,
+                  "any": 1,
+                  "first_run": 9
+                },
+                "bonferroni": {
+                  "mean": 0.0625,
+                  "any": 0.0625,
+                  "first_run": 0
+                },
+                "holm": {
+                  "mean": 0.0625,
+                  "any": 0.0625,
+                  "first_run": 0
+                },
+                "fdr_bh": {
+                  "mean": 0.0625,
+                  "any": 0.0625,
+                  "first_run": 0
+                }
+              }
+            ],
+            "solution": "import json\nfrom pathlib import Path\nimport numpy as np\nfrom statsmodels.stats.multitest import multipletests\n\ndef testing(case):\n    matrix=np.random.default_rng(case[\"seed\"]).uniform(size=(case[\"repeat\"],100))\n    result={}\n    for method in (\"raw\",\"bonferroni\",\"holm\",\"fdr_bh\"):\n        counts=[]\n        for row in matrix:\n            flags=(row<=case[\"alpha\"]) if method==\"raw\" else multipletests(row,alpha=case[\"alpha\"],method=method)[0]\n            counts.append(int(flags.sum()))\n        result[method]={\"mean\":float(np.mean(counts)),\"any\":float(np.mean(np.asarray(counts)>0)),\n                        \"first_run\":counts[0]}\n    return result\nresult=testing(json.loads(Path(\"data.json\").read_text(encoding=\"utf8\")))\n",
+            "tolerance": 0.000001,
+            "feedback": "Đối chiếu đầu ra trên các bộ dữ liệu. Kiểm tên biến hoặc tệp, đơn vị và trường hợp biên."
+          }
+        }
+      ]
+    }
+  ],
+  "integrity": {
+    "sha256": "3809e62faea6a572cc969881c9449314686ff2b16b170970011f95bcad5b73dd",
+    "sizeBytes": 11564
+  }
+}

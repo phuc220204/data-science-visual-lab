@@ -1,0 +1,991 @@
+{
+  "lesson": {
+    "schemaVersion": 1,
+    "id": "topic.61",
+    "topicId": 61,
+    "scope": "topic",
+    "status": "review",
+    "revision": 1,
+    "title": "Cohort Analysis",
+    "objectives": [
+      {
+        "id": "cohorts.concept",
+        "text": "Tính tuổi, mẫu số và kiểu retention."
+      },
+      {
+        "id": "cohorts.tool",
+        "text": "Vận dụng cách chuyển và nhóm theo tháng."
+      },
+      {
+        "id": "cohorts.bug",
+        "text": "Giữ canonical event và bỏ so chỗ censored."
+      },
+      {
+        "id": "cohorts.practice",
+        "text": "Dựng cohort theo tháng và xử lý tuổi chưa quan sát."
+      }
+    ],
+    "sourceRefs": [
+      {
+        "section": "objective",
+        "itemIndex": 0
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 0
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 1
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 2
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 3
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 4
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 0
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 0
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 0
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 1
+      },
+      {
+        "section": "doneCriteria",
+        "itemIndex": 0
+      }
+    ],
+    "sources": [
+      "cohorts.source1"
+    ],
+    "game": {
+      "type": "CODE_REFACTOR_LAB",
+      "language": "python",
+      "mode": "runtime",
+      "starterRef": "cohort.heat.0",
+      "allowedCommandIds": [
+        "run",
+        "submit"
+      ]
+    },
+    "challenges": [
+      {
+        "id": "cohorts.concept",
+        "pillar": "essence",
+        "required": true,
+        "prompt": "Đọc gốc cohort và tuổi hoạt động",
+        "variantSetId": "cohorts.concept.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "cohorts.concept.fixtures"
+        },
+        "hints": [
+          "Đọc tình huống.",
+          "Xác định điều cần kiểm.",
+          "Đối chiếu với ví dụ trong Khám phá."
+        ]
+      },
+      {
+        "id": "cohorts.tool",
+        "pillar": "tooling",
+        "required": true,
+        "prompt": "Ghép Period, groupby và pivot",
+        "variantSetId": "cohorts.tool.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "cohorts.tool.fixtures"
+        },
+        "hints": [
+          "Đọc tình huống.",
+          "Xác định điều cần kiểm.",
+          "Đối chiếu với ví dụ trong Khám phá."
+        ]
+      },
+      {
+        "id": "cohorts.bug",
+        "pillar": "pitfall",
+        "required": true,
+        "prompt": "Chặn trộn tuổi và đổi active event",
+        "variantSetId": "cohorts.bug.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "cohorts.bug.fixtures"
+        },
+        "hints": [
+          "Đọc tình huống.",
+          "Xác định điều cần kiểm.",
+          "Đối chiếu với ví dụ trong Khám phá."
+        ]
+      },
+      {
+        "id": "cohorts.practice",
+        "pillar": "practice",
+        "required": true,
+        "prompt": "Tạo ma trận retention theo user và doanh thu",
+        "variantSetId": "cohorts.practice.variants",
+        "validator": {
+          "id": "runtime.code",
+          "version": 1,
+          "fixtureRef": "cohorts.practice.fixtures"
+        },
+        "hints": [
+          "Đọc tên cột và hợp đồng đầu ra.",
+          "Chạy thử với fixture đang mở.",
+          "Kiểm trường hợp biên trước khi nộp."
+        ]
+      }
+    ],
+    "coverage": [
+      {
+        "section": "objective",
+        "itemIndex": 0,
+        "competencyId": "cohorts.practice",
+        "challengeIds": [
+          "cohorts.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 0,
+        "competencyId": "cohorts.concept",
+        "challengeIds": [
+          "cohorts.concept",
+          "cohorts.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 1,
+        "competencyId": "cohorts.concept",
+        "challengeIds": [
+          "cohorts.concept",
+          "cohorts.tool",
+          "cohorts.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 2,
+        "competencyId": "cohorts.tool",
+        "challengeIds": [
+          "cohorts.tool",
+          "cohorts.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 3,
+        "competencyId": "cohorts.concept",
+        "challengeIds": [
+          "cohorts.concept",
+          "cohorts.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 4,
+        "competencyId": "cohorts.bug",
+        "challengeIds": [
+          "cohorts.bug",
+          "cohorts.practice"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 0,
+        "competencyId": "cohorts.tool",
+        "challengeIds": [
+          "cohorts.tool",
+          "cohorts.practice"
+        ]
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 0,
+        "competencyId": "cohorts.practice",
+        "challengeIds": [
+          "cohorts.practice"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 0,
+        "competencyId": "cohorts.bug",
+        "challengeIds": [
+          "cohorts.bug",
+          "cohorts.practice"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 1,
+        "competencyId": "cohorts.bug",
+        "challengeIds": [
+          "cohorts.bug"
+        ]
+      },
+      {
+        "section": "doneCriteria",
+        "itemIndex": 0,
+        "competencyId": "cohorts.practice",
+        "challengeIds": [
+          "cohorts.practice"
+        ]
+      }
+    ],
+    "passPolicy": {
+      "requiredPillars": [
+        "essence",
+        "tooling",
+        "pitfall",
+        "practice"
+      ]
+    }
+  },
+  "labs": [
+    {
+      "kind": "decision",
+      "id": "cohort.heat.0",
+      "title": "Đọc heatmap tuổi cohort",
+      "description": "M0 là tháng mua đầu. Ô chưa đến tuổi hiển thị thiếu dữ liệu. Màu thể hiện tỷ lệ user quay lại.",
+      "stages": [
+        {
+          "id": "grain",
+          "label": "Đơn vị và cohort",
+          "options": [
+            {
+              "id": "a",
+              "label": "Một khách thuộc tháng mua đầu",
+              "note": "Cohort giữ gốc cố định."
+            },
+            {
+              "id": "b",
+              "label": "Đưa một khách vào cohort mới khi mua lại",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "edges",
+          "label": "Tháng chưa quan sát",
+          "options": [
+            {
+              "id": "a",
+              "label": "Gán bằng 0",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "b",
+              "label": "Hiển thị trống/null",
+              "note": "Chưa thấy không đồng nghĩa không quay lại."
+            }
+          ]
+        },
+        {
+          "id": "compare",
+          "label": "So cohort công bằng",
+          "options": [
+            {
+              "id": "a",
+              "label": "So theo cùng tuổi M1/M2",
+              "note": "Tuổi tính từ lúc bắt đầu."
+            },
+            {
+              "id": "b",
+              "label": "So tuần này ở các tuổi khác nhau",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "kind": "table",
+        "columns": [
+          "Cohort",
+          "Cỡ cohort",
+          "M0",
+          "M1",
+          "M2"
+        ],
+        "rows": [
+          [
+            "01",
+            2,
+            1,
+            0.5,
+            0
+          ],
+          [
+            "02",
+            1,
+            1,
+            1,
+            null
+          ],
+          [
+            "03",
+            1,
+            1,
+            null,
+            null
+          ]
+        ],
+        "heatColumns": [
+          2,
+          3,
+          4
+        ]
+      },
+      "exportTitle": "Heatmap retention theo cohort"
+    },
+    {
+      "kind": "decision",
+      "id": "cohort.heat.1",
+      "title": "Đọc heatmap tuổi cohort",
+      "description": "M0 là tháng mua đầu. Ô chưa đến tuổi hiển thị thiếu dữ liệu. Màu thể hiện tỷ lệ user quay lại.",
+      "stages": [
+        {
+          "id": "grain",
+          "label": "Đơn vị và cohort",
+          "options": [
+            {
+              "id": "a",
+              "label": "Một khách thuộc tháng mua đầu",
+              "note": "Cohort giữ gốc cố định."
+            },
+            {
+              "id": "b",
+              "label": "Đưa một khách vào cohort mới khi mua lại",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "edges",
+          "label": "Tháng chưa quan sát",
+          "options": [
+            {
+              "id": "a",
+              "label": "Gán bằng 0",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "b",
+              "label": "Hiển thị trống/null",
+              "note": "Chưa thấy không đồng nghĩa không quay lại."
+            }
+          ]
+        },
+        {
+          "id": "compare",
+          "label": "So cohort công bằng",
+          "options": [
+            {
+              "id": "a",
+              "label": "So theo cùng tuổi M1/M2",
+              "note": "Tuổi tính từ lúc bắt đầu."
+            },
+            {
+              "id": "b",
+              "label": "So tuần này ở các tuổi khác nhau",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "kind": "table",
+        "columns": [
+          "Cohort",
+          "Cỡ cohort",
+          "M0",
+          "M1",
+          "M2"
+        ],
+        "rows": [
+          [
+            "03",
+            2,
+            1,
+            0.5,
+            0.5
+          ],
+          [
+            "04",
+            1,
+            1,
+            0,
+            null
+          ],
+          [
+            "05",
+            1,
+            1,
+            null,
+            null
+          ]
+        ],
+        "heatColumns": [
+          2,
+          3,
+          4
+        ]
+      },
+      "exportTitle": "Heatmap retention theo cohort"
+    }
+  ],
+  "guide": {
+    "intro": "So khách theo tháng mua đầu và tuổi cohort. Ma trận trực quan giúp phân biệt không quay lại với kỳ chưa tới.",
+    "next": "Đọc heatmap rồi chạy lại ma trận user và doanh thu trên một tập mới.",
+    "methods": [
+      {
+        "label": "Gốc và tuổi nhóm",
+        "description": "Cohort acquisition theo mốc bắt đầu, ví dụ first_purchase_month. Activity period là kỳ phát sinh event. Tuổi cohort = activity period − cohort period."
+      },
+      {
+        "label": "Giữ mẫu số và event nhất quán",
+        "description": "User retention = khách có event hợp lệ ở tuổi k chia số khách cohort. Revenue retention so doanh thu ở tuổi k với M0. Một user có nhiều event vẫn đếm một."
+      },
+      {
+        "label": "Censoring theo tuổi",
+        "description": "Tuổi kỳ chưa đến là null. 0 chỉ kỳ đã quan sát mà không có hoạt động. Dùng groupby, Period và pivot_table để dựng ma trận."
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "cohorts.source1",
+      "publisher": "pandas",
+      "title": "Group by: split-apply-combine",
+      "url": "https://pandas.pydata.org/docs/user_guide/groupby.html",
+      "purpose": "Đối chiếu groupby, agg và reshape.",
+      "versionScope": "Tài liệu tham chiếu",
+      "retrievedOn": "2026-11-26",
+      "topicIds": [
+        61
+      ],
+      "licenseStatus": "reference_link_only_no_copied_assets",
+      "attribution": "pandas",
+      "notes": "Đọc sâu tùy chọn."
+    }
+  ],
+  "variantSets": [
+    {
+      "id": "cohorts.concept.variants",
+      "fixtureRef": "cohorts.concept.fixtures",
+      "variants": [
+        {
+          "id": "cohorts.concept.a",
+          "context": "Mua đầu tháng 1 và mua lại tháng 3.",
+          "solution": "Từ tháng 1 tới tháng 3 là M2. Giữ mẫu số cohort gốc.",
+          "fields": [
+            {
+              "kind": "number",
+              "id": "age",
+              "label": "Tuổi M khi mua đầu tháng 1, hoạt động tháng 3",
+              "expected": 2,
+              "tolerance": 0,
+              "feedback": "Tính chênh hai tháng."
+            },
+            {
+              "kind": "choice",
+              "id": "denom",
+              "label": "Mẫu số user retention",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Tổng user cửa sổ hoạt động"
+                },
+                {
+                  "id": "correct",
+                  "label": "Số user thuộc cohort ban đầu"
+                }
+              ],
+              "feedback": "Mẫu số giữ cố định."
+            }
+          ]
+        },
+        {
+          "id": "cohorts.concept.b",
+          "context": "Cohort tháng 3 vừa mở báo cáo.",
+          "solution": "Từ tháng 1 tới tháng 3 là M2. Giữ mẫu số cohort gốc.",
+          "fields": [
+            {
+              "kind": "number",
+              "id": "age",
+              "label": "Tuổi M khi mua đầu tháng 1, hoạt động tháng 3",
+              "expected": 2,
+              "tolerance": 0,
+              "feedback": "Tính chênh hai tháng."
+            },
+            {
+              "kind": "choice",
+              "id": "denom",
+              "label": "Mẫu số user retention",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Số user thuộc cohort ban đầu"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Tổng user cửa sổ hoạt động"
+                }
+              ],
+              "feedback": "Mẫu số giữ cố định."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cohorts.tool.variants",
+      "fixtureRef": "cohorts.tool.fixtures",
+      "variants": [
+        {
+          "id": "cohorts.tool.a",
+          "context": "Một bảng có timestamp giao dịch.",
+          "solution": "Đưa timestamp về Period, groupby khách/tháng rồi pivot.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "period",
+              "label": "Đưa timestamp về kỳ tháng",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "to_period(\"M\")"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Tách hai chữ số tháng và bỏ năm"
+                }
+              ],
+              "feedback": "Period giữ tháng lẫn năm."
+            },
+            {
+              "kind": "choice",
+              "id": "matrix",
+              "label": "Dựng ma trận cohort × tuổi",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "sort_values riêng lẻ"
+                },
+                {
+                  "id": "correct",
+                  "label": "pivot_table() hoặc unstack() sau khi gộp"
+                }
+              ],
+              "feedback": "Pivot chuyển tuổi thành cột."
+            }
+          ]
+        },
+        {
+          "id": "cohorts.tool.b",
+          "context": "Cần ma trận cohort × tuổi.",
+          "solution": "Đưa timestamp về Period, groupby khách/tháng rồi pivot.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "period",
+              "label": "Đưa timestamp về kỳ tháng",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Tách hai chữ số tháng và bỏ năm"
+                },
+                {
+                  "id": "correct",
+                  "label": "to_period(\"M\")"
+                }
+              ],
+              "feedback": "Period giữ tháng lẫn năm."
+            },
+            {
+              "kind": "choice",
+              "id": "matrix",
+              "label": "Dựng ma trận cohort × tuổi",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "pivot_table() hoặc unstack() sau khi gộp"
+                },
+                {
+                  "id": "wrong",
+                  "label": "sort_values riêng lẻ"
+                }
+              ],
+              "feedback": "Pivot chuyển tuổi thành cột."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cohorts.bug.variants",
+      "fixtureRef": "cohorts.bug.fixtures",
+      "variants": [
+        {
+          "id": "cohorts.bug.a",
+          "context": "Cohort mới chưa đủ M2.",
+          "solution": "Hiện null khi chưa tới kỳ và định nghĩa active event rõ ràng.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "age",
+              "label": "Tuổi M2 chưa đến",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Null"
+                },
+                {
+                  "id": "wrong",
+                  "label": "0"
+                }
+              ],
+              "feedback": "Hai trạng thái có ý nghĩa khác nhau."
+            },
+            {
+              "kind": "choice",
+              "id": "metric",
+              "label": "Khi so retention giữa hai báo cáo",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "So trực tiếp vì tên giống nhau"
+                },
+                {
+                  "id": "correct",
+                  "label": "Dùng cùng active event và grain"
+                }
+              ],
+              "feedback": "Event khác dẫn tới người được đếm khác."
+            }
+          ]
+        },
+        {
+          "id": "cohorts.bug.b",
+          "context": "Một báo cáo coi login và báo cáo kia coi mua là active.",
+          "solution": "Hiện null khi chưa tới kỳ và định nghĩa active event rõ ràng.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "age",
+              "label": "Tuổi M2 chưa đến",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "0"
+                },
+                {
+                  "id": "correct",
+                  "label": "Null"
+                }
+              ],
+              "feedback": "Hai trạng thái có ý nghĩa khác nhau."
+            },
+            {
+              "kind": "choice",
+              "id": "metric",
+              "label": "Khi so retention giữa hai báo cáo",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Dùng cùng active event và grain"
+                },
+                {
+                  "id": "wrong",
+                  "label": "So trực tiếp vì tên giống nhau"
+                }
+              ],
+              "feedback": "Event khác dẫn tới người được đếm khác."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cohorts.practice.variants",
+      "fixtureRef": "cohorts.practice.fixtures",
+      "variants": [
+        {
+          "id": "cohorts.practice.a",
+          "context": "Bộ giao dịch có khách mua nhiều lần một tháng.",
+          "solution": "Dùng unique customers cho user retention, tổng tiền cho revenue retention và null cho tuổi chưa tới.",
+          "fields": [],
+          "exercise": {
+            "kind": "code",
+            "lab": {
+              "kind": "code",
+              "id": "cohort.months.0",
+              "title": "Xây ma trận tuổi cohort bằng pandas",
+              "description": "Viết retention_matrix(case). rows là customer, month, revenue. Cohort là tháng mua đầu. Dùng PeriodIndex theo tháng. Trả map cohort → size, user (khách có giao dịch chia cohort size), revenue (doanh thu chia doanh thu M0 của cohort). Một khách mua hai lần trong tháng đếm một user. Mỗi list dài bằng cohort già nhất tới last. Tuổi đã quan sát nhưng không có hoạt động là 0. Tuổi chưa quan sát là null.",
+              "language": "python",
+              "packages": "pandas",
+              "starter": "# Viết lời giải ở đây.\n",
+              "fixtures": [
+                {
+                  "id": "case.0",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"last\":\"2026-03\",\"rows\":[[\"a\",\"2026-01\",20],[\"b\",\"2026-01\",30],[\"a\",\"2026-02\",40],[\"a\",\"2026-02\",20],[\"c\",\"2026-02\",40],[\"c\",\"2026-03\",60],[\"d\",\"2026-03\",30]]}"
+                    }
+                  ],
+                  "tables": []
+                },
+                {
+                  "id": "case.1",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"last\":\"2026-08\",\"rows\":[[\"m\",\"2026-06\",20],[\"m\",\"2026-08\",20],[\"n\",\"2026-07\",50],[\"n\",\"2026-08\",30]]}"
+                    }
+                  ],
+                  "tables": []
+                }
+              ],
+              "contract": {
+                "output": "result",
+                "functions": [
+                  "retention_matrix"
+                ],
+                "vectorized": false
+              }
+            },
+            "expected": [
+              {
+                "2026-01": {
+                  "size": 2,
+                  "user": [
+                    1,
+                    0.5,
+                    0
+                  ],
+                  "revenue": [
+                    1,
+                    1.2,
+                    0
+                  ]
+                },
+                "2026-02": {
+                  "size": 1,
+                  "user": [
+                    1,
+                    1,
+                    null
+                  ],
+                  "revenue": [
+                    1,
+                    1.5,
+                    null
+                  ]
+                },
+                "2026-03": {
+                  "size": 1,
+                  "user": [
+                    1,
+                    null,
+                    null
+                  ],
+                  "revenue": [
+                    1,
+                    null,
+                    null
+                  ]
+                }
+              },
+              {
+                "2026-06": {
+                  "size": 1,
+                  "user": [
+                    1,
+                    0,
+                    1
+                  ],
+                  "revenue": [
+                    1,
+                    0,
+                    1
+                  ]
+                },
+                "2026-07": {
+                  "size": 1,
+                  "user": [
+                    1,
+                    1,
+                    null
+                  ],
+                  "revenue": [
+                    1,
+                    0.6,
+                    null
+                  ]
+                }
+              }
+            ],
+            "solution": "import json\nfrom pathlib import Path\nimport pandas as pd\n\ndef retention_matrix(case):\n    table = pd.DataFrame(case[\"rows\"], columns=[\"customer\",\"month\",\"revenue\"])\n    table[\"month\"] = pd.PeriodIndex(table[\"month\"], freq=\"M\")\n    table[\"cohort\"] = table.groupby(\"customer\")[\"month\"].transform(\"min\")\n    last = pd.Period(case[\"last\"], freq=\"M\")\n    out = {}\n    for cohort, cohort_rows in table.groupby(\"cohort\"):\n        initial = cohort_rows.loc[cohort_rows[\"month\"] == cohort]\n        count, start = initial[\"customer\"].nunique(), initial[\"revenue\"].sum()\n        months = pd.period_range(cohort, last, freq=\"M\")\n        users = cohort_rows.groupby(\"month\")[\"customer\"].nunique().reindex(months, fill_value=0)\n        revenue = cohort_rows.groupby(\"month\")[\"revenue\"].sum().reindex(months, fill_value=0)\n        max_age = last.ordinal - table[\"cohort\"].min().ordinal\n        extra = [None] * (max_age + 1 - len(months))\n        out[str(cohort)] = {\"size\": count, \"user\": (users/count).tolist()+extra,\n                            \"revenue\": (revenue/start).tolist()+extra}\n    return out\n\nresult = retention_matrix(json.loads(Path(\"data.json\").read_text(encoding=\"utf8\")))\n",
+            "tolerance": 1e-8,
+            "feedback": "Đối chiếu đầu ra trên các bộ dữ liệu. Kiểm tên biến hoặc tệp, đơn vị và trường hợp biên."
+          }
+        },
+        {
+          "id": "cohorts.practice.b",
+          "context": "Bộ giao dịch có cohort không hoạt động giữa kỳ.",
+          "solution": "Dùng unique customers cho user retention, tổng tiền cho revenue retention và null cho tuổi chưa tới.",
+          "fields": [],
+          "exercise": {
+            "kind": "code",
+            "lab": {
+              "kind": "code",
+              "id": "cohort.months.1",
+              "title": "Xây ma trận tuổi cohort bằng pandas",
+              "description": "Viết retention_matrix(case). rows là customer, month, revenue. Cohort là tháng mua đầu. Dùng PeriodIndex theo tháng. Trả map cohort → size, user (khách có giao dịch chia cohort size), revenue (doanh thu chia doanh thu M0 của cohort). Một khách mua hai lần trong tháng đếm một user. Mỗi list dài bằng cohort già nhất tới last. Tuổi đã quan sát nhưng không có hoạt động là 0. Tuổi chưa quan sát là null.",
+              "language": "python",
+              "packages": "pandas",
+              "starter": "# Viết lời giải ở đây.\n",
+              "fixtures": [
+                {
+                  "id": "case.0",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"last\":\"2026-05\",\"rows\":[[\"x\",\"2026-03\",20],[\"y\",\"2026-03\",10],[\"y\",\"2026-04\",25],[\"y\",\"2026-05\",20],[\"z\",\"2026-04\",25],[\"q\",\"2026-05\",25]]}"
+                    }
+                  ],
+                  "tables": []
+                },
+                {
+                  "id": "case.1",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"last\":\"2026-08\",\"rows\":[[\"m\",\"2026-06\",20],[\"m\",\"2026-08\",20],[\"n\",\"2026-07\",50],[\"n\",\"2026-08\",30]]}"
+                    }
+                  ],
+                  "tables": []
+                }
+              ],
+              "contract": {
+                "output": "result",
+                "functions": [
+                  "retention_matrix"
+                ],
+                "vectorized": false
+              }
+            },
+            "expected": [
+              {
+                "2026-03": {
+                  "size": 2,
+                  "user": [
+                    1,
+                    0.5,
+                    0.5
+                  ],
+                  "revenue": [
+                    1,
+                    0.8333333333333334,
+                    0.6666666666666666
+                  ]
+                },
+                "2026-04": {
+                  "size": 1,
+                  "user": [
+                    1,
+                    0,
+                    null
+                  ],
+                  "revenue": [
+                    1,
+                    0,
+                    null
+                  ]
+                },
+                "2026-05": {
+                  "size": 1,
+                  "user": [
+                    1,
+                    null,
+                    null
+                  ],
+                  "revenue": [
+                    1,
+                    null,
+                    null
+                  ]
+                }
+              },
+              {
+                "2026-06": {
+                  "size": 1,
+                  "user": [
+                    1,
+                    0,
+                    1
+                  ],
+                  "revenue": [
+                    1,
+                    0,
+                    1
+                  ]
+                },
+                "2026-07": {
+                  "size": 1,
+                  "user": [
+                    1,
+                    1,
+                    null
+                  ],
+                  "revenue": [
+                    1,
+                    0.6,
+                    null
+                  ]
+                }
+              }
+            ],
+            "solution": "import json\nfrom pathlib import Path\nimport pandas as pd\n\ndef retention_matrix(case):\n    table = pd.DataFrame(case[\"rows\"], columns=[\"customer\",\"month\",\"revenue\"])\n    table[\"month\"] = pd.PeriodIndex(table[\"month\"], freq=\"M\")\n    table[\"cohort\"] = table.groupby(\"customer\")[\"month\"].transform(\"min\")\n    last = pd.Period(case[\"last\"], freq=\"M\")\n    out = {}\n    for cohort, cohort_rows in table.groupby(\"cohort\"):\n        initial = cohort_rows.loc[cohort_rows[\"month\"] == cohort]\n        count, start = initial[\"customer\"].nunique(), initial[\"revenue\"].sum()\n        months = pd.period_range(cohort, last, freq=\"M\")\n        users = cohort_rows.groupby(\"month\")[\"customer\"].nunique().reindex(months, fill_value=0)\n        revenue = cohort_rows.groupby(\"month\")[\"revenue\"].sum().reindex(months, fill_value=0)\n        max_age = last.ordinal - table[\"cohort\"].min().ordinal\n        extra = [None] * (max_age + 1 - len(months))\n        out[str(cohort)] = {\"size\": count, \"user\": (users/count).tolist()+extra,\n                            \"revenue\": (revenue/start).tolist()+extra}\n    return out\n\nresult = retention_matrix(json.loads(Path(\"data.json\").read_text(encoding=\"utf8\")))\n",
+            "tolerance": 1e-8,
+            "feedback": "Đối chiếu đầu ra trên các bộ dữ liệu. Kiểm tên biến hoặc tệp, đơn vị và trường hợp biên."
+          }
+        }
+      ]
+    }
+  ],
+  "integrity": {
+    "sha256": "a67200947dd1b486fa62f743237869b03ba8cc012efe490eb1b5cde9f4a8f35c",
+    "sizeBytes": 13540
+  }
+}

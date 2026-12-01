@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import runtimeCurriculum from '@/data/curriculum.json';
+import { lessonRegistry } from '@/data/lessons/registry';
 import compData from '@/data/competencies.json';
 import glossData from '@/data/glossary.vi.json';
 import draftLessonData from '../../docs/examples/topic-02.micro-lab.json';
@@ -65,11 +66,13 @@ describe('DATA-01 Curriculum Schema and Contract Verification', () => {
     expect(priorityCounts['Nâng cao']).toBe(26);
   });
 
-  it('enforces all 100 topics are initially planned with lessonRef null and revision 1', () => {
-    for (const topic of runtimeCurriculum.topics) {
-      expect(topic.content.status).toBe('planned');
-      expect(topic.content.lessonRef).toBeNull();
-      expect(topic.content.revision).toBe(1);
+  it('represents authored pilot lessons and keeps unauthored topics planned', () => {
+    const authored = runtimeCurriculum.topics.filter(topic => topic.content.lessonRef !== null);
+    expect(authored.map(topic => topic.id)).toEqual([...lessonRegistry.byTopic.keys()].sort((a, b) => a - b));
+    expect(authored.filter(topic => topic.priority === 'Bắt buộc')).toHaveLength(41);
+    expect(authored.find(topic => topic.id === 7)).toMatchObject({ id: 7, content: { status: 'review', lessonRef: 'topic.07', revision: 2 } });
+    for (const topic of runtimeCurriculum.topics.filter(topic => !authored.includes(topic))) {
+      expect(topic.content).toMatchObject({ status: 'planned', lessonRef: null, revision: 1 });
       expect(topic.prerequisites).toEqual([]);
     }
   });
@@ -85,14 +88,14 @@ describe('DATA-01 Curriculum Schema and Contract Verification', () => {
     }
   });
 
-  it('validates empty initial competency and glossary registries', () => {
+  it('validates the authored competency and glossary registries', () => {
     const compParse = CompetencyRegistrySchema.safeParse(compData);
     expect(compParse.success).toBe(true);
-    expect(compData.competencies).toEqual([]);
+    expect([...new Set(compData.competencies.map(item => item.firstTeachingTopicId))].sort((a, b) => a - b)).toEqual([...lessonRegistry.byTopic.keys()].sort((a, b) => a - b));
 
     const glossParse = GlossaryRegistrySchema.safeParse(glossData);
     expect(glossParse.success).toBe(true);
-    expect(glossData.entries).toEqual([]);
+    expect(glossData.entries).toHaveLength(5);
   });
 
   it('validates real draft lesson example docs/examples/topic-02.micro-lab.json', () => {
@@ -154,7 +157,7 @@ describe('CurriculumRepository (Server-Only, Promise-based facade)', () => {
     expect(first.title).toBe('Python thực chiến');
     expect(first.blockId).toBe('KHOI_I');
     expect(first.priority).toBe('Bắt buộc');
-    expect(first.content.status).toBe('planned');
+    expect(first.content.status).toBe('review');
     expect(first.content.primaryArchetype).toBe('CODE_REFACTOR_LAB');
     expect(first.shortObjective).toBe(
       'Viết được script xử lý dữ liệu có cấu trúc, không phụ thuộc hoàn toàn vào notebook.'
@@ -206,8 +209,19 @@ describe('CurriculumRepository (Server-Only, Promise-based facade)', () => {
     expect(parseStrictRouteId({})).toBeNull();
   });
 
+  it('resolves the reviewed lesson by topic and lesson ID without leaking mutable references', async () => {
+    const bundle = await repo.getLessonBundle('07');
+    expect(bundle?.lesson).toMatchObject({ id: 'topic.07', status: 'review' });
+    if (!bundle || !('dataset' in bundle)) throw new Error('Missing summary dataset');
+    bundle.dataset.values.push(999);
+    const fresh = await repo.getLessonBundle('topic.07');
+    expect(fresh && 'dataset' in fresh ? fresh.dataset.values : undefined).not.toContain(999);
+    expect(await repo.getLesson('topic.07')).toEqual(bundle?.lesson);
+  });
+
   it('returns null for getLesson on planned topics without fake lessons', async () => {
-    expect(await repo.getLesson(1)).toBeNull();
+    const planned = runtimeCurriculum.topics.find(topic => topic.content.status === 'planned');
+    expect(await repo.getLesson(planned?.id ?? 101)).toBeNull();
     expect(await repo.getLesson('any-id')).toBeNull();
   });
 

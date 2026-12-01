@@ -1,0 +1,1039 @@
+{
+  "lesson": {
+    "schemaVersion": 1,
+    "id": "topic.58",
+    "topicId": 58,
+    "scope": "topic",
+    "status": "review",
+    "revision": 1,
+    "title": "Fairness và Bias",
+    "objectives": [
+      {
+        "id": "group-performance.concept",
+        "text": "Ghép metric với mẫu số phù hợp."
+      },
+      {
+        "id": "group-performance.tool",
+        "text": "Giữ mẫu số tương ứng từng nhóm."
+      },
+      {
+        "id": "group-performance.bug",
+        "text": "Kiểm nhóm nhỏ, nhãn và mục tiêu."
+      },
+      {
+        "id": "group-performance.practice",
+        "text": "Tách metric toàn nhóm và nhóm giao nhau."
+      }
+    ],
+    "sourceRefs": [
+      {
+        "section": "objective",
+        "itemIndex": 0
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 0
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 1
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 2
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 3
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 4
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 5
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 0
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 0
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 0
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 1
+      },
+      {
+        "section": "doneCriteria",
+        "itemIndex": 0
+      }
+    ],
+    "sources": [
+      "group-performance.source1"
+    ],
+    "game": {
+      "type": "CODE_REFACTOR_LAB",
+      "language": "python",
+      "mode": "runtime",
+      "starterRef": "fairness.slices.0",
+      "allowedCommandIds": [
+        "run",
+        "submit"
+      ]
+    },
+    "challenges": [
+      {
+        "id": "group-performance.concept",
+        "pillar": "essence",
+        "required": true,
+        "prompt": "Đọc demographic parity, opportunity và odds",
+        "variantSetId": "group-performance.concept.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "group-performance.concept.fixtures"
+        },
+        "hints": [
+          "Đọc tình huống.",
+          "Xác định điều cần kiểm.",
+          "Đối chiếu với ví dụ trong Khám phá."
+        ]
+      },
+      {
+        "id": "group-performance.tool",
+        "pillar": "tooling",
+        "required": true,
+        "prompt": "Ghép groupby và confusion metrics",
+        "variantSetId": "group-performance.tool.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "group-performance.tool.fixtures"
+        },
+        "hints": [
+          "Đọc tình huống.",
+          "Xác định điều cần kiểm.",
+          "Đối chiếu với ví dụ trong Khám phá."
+        ]
+      },
+      {
+        "id": "group-performance.bug",
+        "pillar": "pitfall",
+        "required": true,
+        "prompt": "Rà nguy cơ do data-generating process",
+        "variantSetId": "group-performance.bug.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "group-performance.bug.fixtures"
+        },
+        "hints": [
+          "Đọc tình huống.",
+          "Xác định điều cần kiểm.",
+          "Đối chiếu với ví dụ trong Khám phá."
+        ]
+      },
+      {
+        "id": "group-performance.practice",
+        "pillar": "practice",
+        "required": true,
+        "prompt": "Xây bảng precision, recall và FPR theo nhóm",
+        "variantSetId": "group-performance.practice.variants",
+        "validator": {
+          "id": "runtime.code",
+          "version": 1,
+          "fixtureRef": "group-performance.practice.fixtures"
+        },
+        "hints": [
+          "Đọc tên cột và hợp đồng đầu ra.",
+          "Chạy thử với fixture đang mở.",
+          "Kiểm trường hợp biên trước khi nộp."
+        ]
+      }
+    ],
+    "coverage": [
+      {
+        "section": "objective",
+        "itemIndex": 0,
+        "competencyId": "group-performance.practice",
+        "challengeIds": [
+          "group-performance.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 0,
+        "competencyId": "group-performance.concept",
+        "challengeIds": [
+          "group-performance.concept",
+          "group-performance.bug"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 1,
+        "competencyId": "group-performance.concept",
+        "challengeIds": [
+          "group-performance.concept",
+          "group-performance.bug"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 2,
+        "competencyId": "group-performance.tool",
+        "challengeIds": [
+          "group-performance.tool",
+          "group-performance.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 3,
+        "competencyId": "group-performance.concept",
+        "challengeIds": [
+          "group-performance.concept",
+          "group-performance.tool"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 4,
+        "competencyId": "group-performance.concept",
+        "challengeIds": [
+          "group-performance.concept",
+          "group-performance.bug"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 5,
+        "competencyId": "group-performance.tool",
+        "challengeIds": [
+          "group-performance.tool",
+          "group-performance.practice"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 0,
+        "competencyId": "group-performance.tool",
+        "challengeIds": [
+          "group-performance.tool",
+          "group-performance.practice"
+        ]
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 0,
+        "competencyId": "group-performance.practice",
+        "challengeIds": [
+          "group-performance.practice"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 0,
+        "competencyId": "group-performance.bug",
+        "challengeIds": [
+          "group-performance.bug"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 1,
+        "competencyId": "group-performance.bug",
+        "challengeIds": [
+          "group-performance.bug",
+          "group-performance.practice"
+        ]
+      },
+      {
+        "section": "doneCriteria",
+        "itemIndex": 0,
+        "competencyId": "group-performance.practice",
+        "challengeIds": [
+          "group-performance.practice"
+        ]
+      }
+    ],
+    "passPolicy": {
+      "requiredPillars": [
+        "essence",
+        "tooling",
+        "pitfall",
+        "practice"
+      ]
+    }
+  },
+  "labs": [
+    {
+      "kind": "decision",
+      "id": "fairness.slices.0",
+      "title": "Đọc công bằng theo outcome và lát",
+      "description": "Ca sàng lọc hỗ trợ giả lập. Đọc cỡ mẫu và cách nhãn được ghi trước khi dùng nhóm đối chiếu.",
+      "stages": [
+        {
+          "id": "metric",
+          "label": "Equal opportunity",
+          "options": [
+            {
+              "id": "a",
+              "label": "So TPR giữa các nhóm",
+              "note": "Equal opportunity nhìn nhóm dương thực."
+            },
+            {
+              "id": "b",
+              "label": "Chỉ so tỷ lệ dự đoán dương",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "slices",
+          "label": "Nhóm giao nhau có rất ít bản ghi",
+          "options": [
+            {
+              "id": "a",
+              "label": "Kết luận chắc chắn từ vài dòng",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "b",
+              "label": "Ghi cỡ mẫu, interval và kiểm cách thu nhãn",
+              "note": "Metric nhỏ mẫu có thể dao động lớn."
+            }
+          ]
+        },
+        {
+          "id": "causes",
+          "label": "Một nhóm được ghi nhãn ít hơn",
+          "options": [
+            {
+              "id": "a",
+              "label": "Rà sampling và measurement, nói rõ hạn chế",
+              "note": "Metric chỉnh không tự sửa quy trình sinh dữ liệu."
+            },
+            {
+              "id": "b",
+              "label": "Chỉ điều chỉnh threshold để làm đẹp một metric",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "kind": "table",
+        "columns": [
+          "Nhóm",
+          "n",
+          "Recall",
+          "FPR"
+        ],
+        "rows": [
+          [
+            "A",
+            100,
+            0.75,
+            0.23
+          ],
+          [
+            "B",
+            120,
+            0.68,
+            0.17
+          ],
+          [
+            "B · mobile",
+            9,
+            0.45,
+            0.11
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "decision",
+      "id": "fairness.slices.1",
+      "title": "Đọc công bằng theo outcome và lát",
+      "description": "Ca sàng lọc hỗ trợ giả lập. Đọc cỡ mẫu và cách nhãn được ghi trước khi dùng nhóm đối chiếu.",
+      "stages": [
+        {
+          "id": "metric",
+          "label": "Equal opportunity",
+          "options": [
+            {
+              "id": "a",
+              "label": "So TPR giữa các nhóm",
+              "note": "Equal opportunity nhìn nhóm dương thực."
+            },
+            {
+              "id": "b",
+              "label": "Chỉ so tỷ lệ dự đoán dương",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "slices",
+          "label": "Nhóm giao nhau có rất ít bản ghi",
+          "options": [
+            {
+              "id": "a",
+              "label": "Kết luận chắc chắn từ vài dòng",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "b",
+              "label": "Ghi cỡ mẫu, interval và kiểm cách thu nhãn",
+              "note": "Metric nhỏ mẫu có thể dao động lớn."
+            }
+          ]
+        },
+        {
+          "id": "causes",
+          "label": "Một nhóm được ghi nhãn ít hơn",
+          "options": [
+            {
+              "id": "a",
+              "label": "Rà sampling và measurement, nói rõ hạn chế",
+              "note": "Metric chỉnh không tự sửa quy trình sinh dữ liệu."
+            },
+            {
+              "id": "b",
+              "label": "Chỉ điều chỉnh threshold để làm đẹp một metric",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "kind": "table",
+        "columns": [
+          "Nhóm",
+          "n",
+          "Recall",
+          "FPR"
+        ],
+        "rows": [
+          [
+            "A",
+            140,
+            0.81,
+            0.16
+          ],
+          [
+            "B",
+            80,
+            0.72,
+            0.18
+          ],
+          [
+            "B · web",
+            7,
+            0.5,
+            0.3
+          ]
+        ]
+      }
+    }
+  ],
+  "guide": {
+    "intro": "Đọc model performance theo nhóm và giao điểm. So các quan điểm fairness, cỡ mẫu và nguồn gốc sai lệch.",
+    "next": "Thử tình huống trong Khám phá, rồi áp dụng trên dữ liệu mới ở Thực hành.",
+    "methods": [
+      {
+        "label": "Nguồn bias",
+        "description": "Historical phản ánh điều kiện đã có. Sampling thiếu nhóm. Measurement ghi khác độ chính xác. Label bias phát sinh từ quy trình gán nhãn. Chọn nhóm nhạy cảm theo mục đích đã xác định và quy trình bảo vệ dữ liệu."
+      },
+      {
+        "label": "Các tiêu chí khác nhau",
+        "description": "Demographic parity so selection rate. Equal opportunity so TPR. Equalized odds so cả TPR/FPR. Chúng có thể xung đột khi base rate hoặc dữ liệu khác."
+      },
+      {
+        "label": "Rà giao nhóm và trade-off",
+        "description": "Tính precision, recall, FPR và n theo nhóm, kể cả giao điểm. Ghi censoring, nhãn và bất định. Không gán cam kết “fair” chỉ từ một phép đo."
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "group-performance.source1",
+      "publisher": "scikit-learn",
+      "title": "Metrics and scoring",
+      "url": "https://scikit-learn.org/stable/modules/model_evaluation.html",
+      "purpose": "Đối chiếu API và giả định của phương pháp.",
+      "versionScope": "Tài liệu tham chiếu",
+      "retrievedOn": "2026-11-26",
+      "topicIds": [
+        58
+      ],
+      "licenseStatus": "reference_link_only_no_copied_assets",
+      "attribution": "scikit-learn",
+      "notes": "Đọc sâu tùy chọn."
+    }
+  ],
+  "variantSets": [
+    {
+      "id": "group-performance.concept.variants",
+      "fixtureRef": "group-performance.concept.fixtures",
+      "variants": [
+        {
+          "id": "group-performance.concept.a",
+          "context": "Đội so tỷ lệ được chọn.",
+          "solution": "Parity so selection. Opportunity là recall. Odds dùng recall và FPR.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "parity",
+              "label": "Đại lượng demographic parity",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Selection rate"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Chỉ accuracy"
+                }
+              ],
+              "feedback": "Parity so tỷ lệ được dự đoán dương."
+            },
+            {
+              "kind": "choice",
+              "id": "odds",
+              "label": "Equalized odds so gì?",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Chỉ precision"
+                },
+                {
+                  "id": "correct",
+                  "label": "TPR và FPR"
+                }
+              ],
+              "feedback": "Odds điều kiện theo outcome dương và âm."
+            }
+          ]
+        },
+        {
+          "id": "group-performance.concept.b",
+          "context": "Đội muốn giảm chênh lệch bỏ sót.",
+          "solution": "Parity so selection. Opportunity là recall. Odds dùng recall và FPR.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "parity",
+              "label": "Đại lượng demographic parity",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Chỉ accuracy"
+                },
+                {
+                  "id": "correct",
+                  "label": "Selection rate"
+                }
+              ],
+              "feedback": "Parity so tỷ lệ được dự đoán dương."
+            },
+            {
+              "kind": "choice",
+              "id": "odds",
+              "label": "Equalized odds so gì?",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "TPR và FPR"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Chỉ precision"
+                }
+              ],
+              "feedback": "Odds điều kiện theo outcome dương và âm."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "group-performance.tool.variants",
+      "fixtureRef": "group-performance.tool.fixtures",
+      "variants": [
+        {
+          "id": "group-performance.tool.a",
+          "context": "Tính FPR theo kênh.",
+          "solution": "FPR=FP/(FP+TN). Thiếu mẫu số báo null.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "denom",
+              "label": "Mẫu số của FPR",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "FP+TN"
+                },
+                {
+                  "id": "wrong",
+                  "label": "TP+FN"
+                }
+              ],
+              "feedback": "FPR điều kiện trên outcome âm."
+            },
+            {
+              "kind": "choice",
+              "id": "missing",
+              "label": "Nhóm không có outcome âm",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "FPR=0 chắc chắn"
+                },
+                {
+                  "id": "correct",
+                  "label": "FPR chưa xác định"
+                }
+              ],
+              "feedback": "Không có mẫu số để đọc."
+            }
+          ]
+        },
+        {
+          "id": "group-performance.tool.b",
+          "context": "Một nhóm không có negative.",
+          "solution": "FPR=FP/(FP+TN). Thiếu mẫu số báo null.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "denom",
+              "label": "Mẫu số của FPR",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "TP+FN"
+                },
+                {
+                  "id": "correct",
+                  "label": "FP+TN"
+                }
+              ],
+              "feedback": "FPR điều kiện trên outcome âm."
+            },
+            {
+              "kind": "choice",
+              "id": "missing",
+              "label": "Nhóm không có outcome âm",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "FPR chưa xác định"
+                },
+                {
+                  "id": "wrong",
+                  "label": "FPR=0 chắc chắn"
+                }
+              ],
+              "feedback": "Không có mẫu số để đọc."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "group-performance.bug.variants",
+      "fixtureRef": "group-performance.bug.fixtures",
+      "variants": [
+        {
+          "id": "group-performance.bug.a",
+          "context": "Tiêu chí khác nhau cho chênh lệch khác nhau.",
+          "solution": "Ghi trade-off và rà nguồn nhãn trước quyết định.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "tradeoff",
+              "label": "Một fairness metric hợp mọi use case?",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Chọn theo mục đích và hậu quả"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Có, dùng một metric cho tất cả"
+                }
+              ],
+              "feedback": "Mỗi metric đo một câu hỏi."
+            },
+            {
+              "kind": "choice",
+              "id": "quality",
+              "label": "Dữ liệu nhóm có nhãn không đồng nhất",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Chỉ tune threshold theo mọi nhóm"
+                },
+                {
+                  "id": "correct",
+                  "label": "Rà quá trình tạo nhãn và xu hướng thiếu"
+                }
+              ],
+              "feedback": "Điều chỉnh đầu ra không sửa sai lệch nhãn."
+            }
+          ]
+        },
+        {
+          "id": "group-performance.bug.b",
+          "context": "Nhãn của một nhóm đo bằng quy trình khác.",
+          "solution": "Ghi trade-off và rà nguồn nhãn trước quyết định.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "tradeoff",
+              "label": "Một fairness metric hợp mọi use case?",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Có, dùng một metric cho tất cả"
+                },
+                {
+                  "id": "correct",
+                  "label": "Chọn theo mục đích và hậu quả"
+                }
+              ],
+              "feedback": "Mỗi metric đo một câu hỏi."
+            },
+            {
+              "kind": "choice",
+              "id": "quality",
+              "label": "Dữ liệu nhóm có nhãn không đồng nhất",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Rà quá trình tạo nhãn và xu hướng thiếu"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Chỉ tune threshold theo mọi nhóm"
+                }
+              ],
+              "feedback": "Điều chỉnh đầu ra không sửa sai lệch nhãn."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "group-performance.practice.variants",
+      "fixtureRef": "group-performance.practice.fixtures",
+      "variants": [
+        {
+          "id": "group-performance.practice.a",
+          "context": "Audit assignment kỳ A.",
+          "solution": "Giữ cỡ mẫu và trả null khi thiếu mẫu số.",
+          "fields": [],
+          "exercise": {
+            "kind": "code",
+            "lab": {
+              "kind": "code",
+              "id": "fairness.audit.0",
+              "title": "Đo disparity theo nhóm và giao nhóm",
+              "description": "Viết group_audit(case) trên rows [group,channel,actual,pred]. Gom group và group_channel. Trả mỗi nhóm {n,selection,precision,recall,fpr}. Dùng đúng mẫu số confusion; trả null nếu không có mẫu số. Fixture và nhóm hoàn toàn tổng hợp. Kết quả dùng để ưu tiên rà data-generating process.",
+              "language": "python",
+              "packages": "standard",
+              "starter": "# Viết lời giải ở đây.\n",
+              "fixtures": [
+                {
+                  "id": "case.0",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"rows\":[[\"A\",\"web\",0,0],[\"B\",\"mobile\",0,1],[\"A\",\"mobile\",1,1],[\"B\",\"web\",1,0],[\"A\",\"mobile\",0,1],[\"B\",\"mobile\",0,0],[\"A\",\"web\",1,1],[\"B\",\"mobile\",1,0],[\"A\",\"mobile\",0,1],[\"B\",\"web\",0,1],[\"A\",\"mobile\",1,0],[\"B\",\"mobile\",1,1],[\"A\",\"web\",0,0],[\"B\",\"mobile\",0,1],[\"A\",\"mobile\",1,0],[\"B\",\"web\",1,1],[\"A\",\"mobile\",0,1],[\"B\",\"mobile\",0,0],[\"A\",\"web\",1,1],[\"B\",\"mobile\",1,0],[\"A\",\"mobile\",0,1],[\"B\",\"web\",0,0],[\"A\",\"mobile\",1,1],[\"B\",\"mobile\",1,1]]}"
+                    }
+                  ],
+                  "tables": []
+                },
+                {
+                  "id": "case.1",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"rows\":[[\"A\",\"web\",1,0],[\"B\",\"mobile\",1,1],[\"A\",\"mobile\",0,0],[\"B\",\"web\",0,1],[\"A\",\"mobile\",1,0],[\"B\",\"mobile\",1,1],[\"A\",\"web\",0,1],[\"B\",\"mobile\",0,0],[\"A\",\"mobile\",1,1],[\"B\",\"web\",1,0],[\"A\",\"mobile\",0,1],[\"B\",\"mobile\",0,0],[\"A\",\"web\",1,1],[\"B\",\"mobile\",1,1],[\"A\",\"mobile\",0,0],[\"B\",\"web\",0,1],[\"A\",\"mobile\",1,0],[\"B\",\"mobile\",1,1],[\"A\",\"web\",0,0],[\"B\",\"mobile\",0,1],[\"A\",\"mobile\",1,1],[\"B\",\"web\",1,0],[\"A\",\"mobile\",0,1],[\"B\",\"mobile\",0,0]]}"
+                    }
+                  ],
+                  "tables": []
+                }
+              ],
+              "contract": {
+                "output": "result",
+                "functions": [
+                  "group_audit"
+                ],
+                "vectorized": false
+              }
+            },
+            "expected": [
+              {
+                "A": {
+                  "n": 12,
+                  "selection": 0.6666666666666666,
+                  "precision": 0.5,
+                  "recall": 0.6666666666666666,
+                  "fpr": 0.6666666666666666
+                },
+                "A_web": {
+                  "n": 4,
+                  "selection": 0.5,
+                  "precision": 1,
+                  "recall": 1,
+                  "fpr": 0
+                },
+                "B": {
+                  "n": 12,
+                  "selection": 0.5,
+                  "precision": 0.5,
+                  "recall": 0.5,
+                  "fpr": 0.5
+                },
+                "B_mobile": {
+                  "n": 8,
+                  "selection": 0.5,
+                  "precision": 0.5,
+                  "recall": 0.5,
+                  "fpr": 0.5
+                },
+                "A_mobile": {
+                  "n": 8,
+                  "selection": 0.75,
+                  "precision": 0.3333333333333333,
+                  "recall": 0.5,
+                  "fpr": 1
+                },
+                "B_web": {
+                  "n": 4,
+                  "selection": 0.5,
+                  "precision": 0.5,
+                  "recall": 0.5,
+                  "fpr": 0.5
+                }
+              },
+              {
+                "A": {
+                  "n": 12,
+                  "selection": 0.5,
+                  "precision": 0.5,
+                  "recall": 0.5,
+                  "fpr": 0.5
+                },
+                "A_web": {
+                  "n": 4,
+                  "selection": 0.5,
+                  "precision": 0.5,
+                  "recall": 0.5,
+                  "fpr": 0.5
+                },
+                "B": {
+                  "n": 12,
+                  "selection": 0.5833333333333334,
+                  "precision": 0.5714285714285714,
+                  "recall": 0.6666666666666666,
+                  "fpr": 0.5
+                },
+                "B_mobile": {
+                  "n": 8,
+                  "selection": 0.625,
+                  "precision": 0.8,
+                  "recall": 1,
+                  "fpr": 0.25
+                },
+                "A_mobile": {
+                  "n": 8,
+                  "selection": 0.5,
+                  "precision": 0.5,
+                  "recall": 0.5,
+                  "fpr": 0.5
+                },
+                "B_web": {
+                  "n": 4,
+                  "selection": 0.5,
+                  "precision": 0,
+                  "recall": 0,
+                  "fpr": 1
+                }
+              }
+            ],
+            "solution": "import json\nfrom pathlib import Path\nfrom collections import defaultdict\n\ndef group_audit(case):\n    groups=defaultdict(list)\n    for group, channel, actual, pred in case[\"rows\"]:\n        groups[group].append((actual,pred))\n        groups[group+\"_\"+channel].append((actual,pred))\n    def rate(n,d):\n        return n/d if d else None\n    result={}\n    for group,rows in groups.items():\n        tp=sum(a==1 and p==1 for a,p in rows)\n        fp=sum(a==0 and p==1 for a,p in rows)\n        fn=sum(a==1 and p==0 for a,p in rows)\n        tn=sum(a==0 and p==0 for a,p in rows)\n        result[group]={\"n\":len(rows),\"selection\":rate(tp+fp,len(rows)),\n                       \"precision\":rate(tp,tp+fp),\"recall\":rate(tp,tp+fn),\"fpr\":rate(fp,fp+tn)}\n    return result\nresult=group_audit(json.loads(Path(\"data.json\").read_text(encoding=\"utf8\")))\n",
+            "tolerance": 0.000001,
+            "feedback": "Đối chiếu đầu ra trên các bộ dữ liệu. Kiểm tên biến hoặc tệp, đơn vị và trường hợp biên."
+          }
+        },
+        {
+          "id": "group-performance.practice.b",
+          "context": "Audit assignment kỳ B.",
+          "solution": "Giữ cỡ mẫu và trả null khi thiếu mẫu số.",
+          "fields": [],
+          "exercise": {
+            "kind": "code",
+            "lab": {
+              "kind": "code",
+              "id": "fairness.audit.1",
+              "title": "Đo disparity theo nhóm và giao nhóm",
+              "description": "Viết group_audit(case) trên rows [group,channel,actual,pred]. Gom group và group_channel. Trả mỗi nhóm {n,selection,precision,recall,fpr}. Dùng đúng mẫu số confusion; trả null nếu không có mẫu số. Fixture và nhóm hoàn toàn tổng hợp. Kết quả dùng để ưu tiên rà data-generating process.",
+              "language": "python",
+              "packages": "standard",
+              "starter": "# Viết lời giải ở đây.\n",
+              "fixtures": [
+                {
+                  "id": "case.0",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"rows\":[[\"A\",\"web\",0,0],[\"B\",\"mobile\",1,1],[\"A\",\"mobile\",1,0],[\"B\",\"web\",0,1],[\"A\",\"mobile\",0,1],[\"B\",\"mobile\",1,0],[\"A\",\"web\",1,1],[\"B\",\"mobile\",0,0],[\"A\",\"mobile\",0,1],[\"B\",\"web\",1,0],[\"A\",\"mobile\",1,1],[\"B\",\"mobile\",0,1],[\"A\",\"web\",0,0],[\"B\",\"mobile\",1,1],[\"A\",\"mobile\",1,0],[\"B\",\"web\",0,1],[\"A\",\"mobile\",0,0],[\"B\",\"mobile\",1,1],[\"A\",\"web\",1,1],[\"B\",\"mobile\",0,0],[\"A\",\"mobile\",0,1],[\"B\",\"web\",1,0],[\"A\",\"mobile\",1,1],[\"B\",\"mobile\",0,0]]}"
+                    }
+                  ],
+                  "tables": []
+                },
+                {
+                  "id": "case.1",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"rows\":[[\"A\",\"web\",1,0],[\"B\",\"mobile\",1,1],[\"A\",\"mobile\",0,0],[\"B\",\"web\",0,1],[\"A\",\"mobile\",1,0],[\"B\",\"mobile\",1,1],[\"A\",\"web\",0,1],[\"B\",\"mobile\",0,0],[\"A\",\"mobile\",1,1],[\"B\",\"web\",1,0],[\"A\",\"mobile\",0,1],[\"B\",\"mobile\",0,0],[\"A\",\"web\",1,1],[\"B\",\"mobile\",1,1],[\"A\",\"mobile\",0,0],[\"B\",\"web\",0,1],[\"A\",\"mobile\",1,0],[\"B\",\"mobile\",1,1],[\"A\",\"web\",0,0],[\"B\",\"mobile\",0,1],[\"A\",\"mobile\",1,1],[\"B\",\"web\",1,0],[\"A\",\"mobile\",0,1],[\"B\",\"mobile\",0,0]]}"
+                    }
+                  ],
+                  "tables": []
+                }
+              ],
+              "contract": {
+                "output": "result",
+                "functions": [
+                  "group_audit"
+                ],
+                "vectorized": false
+              }
+            },
+            "expected": [
+              {
+                "A": {
+                  "n": 12,
+                  "selection": 0.5833333333333334,
+                  "precision": 0.5714285714285714,
+                  "recall": 0.6666666666666666,
+                  "fpr": 0.5
+                },
+                "A_web": {
+                  "n": 4,
+                  "selection": 0.5,
+                  "precision": 1,
+                  "recall": 1,
+                  "fpr": 0
+                },
+                "B": {
+                  "n": 12,
+                  "selection": 0.5,
+                  "precision": 0.5,
+                  "recall": 0.5,
+                  "fpr": 0.5
+                },
+                "B_mobile": {
+                  "n": 8,
+                  "selection": 0.5,
+                  "precision": 0.75,
+                  "recall": 0.75,
+                  "fpr": 0.25
+                },
+                "A_mobile": {
+                  "n": 8,
+                  "selection": 0.625,
+                  "precision": 0.4,
+                  "recall": 0.5,
+                  "fpr": 0.75
+                },
+                "B_web": {
+                  "n": 4,
+                  "selection": 0.5,
+                  "precision": 0,
+                  "recall": 0,
+                  "fpr": 1
+                }
+              },
+              {
+                "A": {
+                  "n": 12,
+                  "selection": 0.5,
+                  "precision": 0.5,
+                  "recall": 0.5,
+                  "fpr": 0.5
+                },
+                "A_web": {
+                  "n": 4,
+                  "selection": 0.5,
+                  "precision": 0.5,
+                  "recall": 0.5,
+                  "fpr": 0.5
+                },
+                "B": {
+                  "n": 12,
+                  "selection": 0.5833333333333334,
+                  "precision": 0.5714285714285714,
+                  "recall": 0.6666666666666666,
+                  "fpr": 0.5
+                },
+                "B_mobile": {
+                  "n": 8,
+                  "selection": 0.625,
+                  "precision": 0.8,
+                  "recall": 1,
+                  "fpr": 0.25
+                },
+                "A_mobile": {
+                  "n": 8,
+                  "selection": 0.5,
+                  "precision": 0.5,
+                  "recall": 0.5,
+                  "fpr": 0.5
+                },
+                "B_web": {
+                  "n": 4,
+                  "selection": 0.5,
+                  "precision": 0,
+                  "recall": 0,
+                  "fpr": 1
+                }
+              }
+            ],
+            "solution": "import json\nfrom pathlib import Path\nfrom collections import defaultdict\n\ndef group_audit(case):\n    groups=defaultdict(list)\n    for group, channel, actual, pred in case[\"rows\"]:\n        groups[group].append((actual,pred))\n        groups[group+\"_\"+channel].append((actual,pred))\n    def rate(n,d):\n        return n/d if d else None\n    result={}\n    for group,rows in groups.items():\n        tp=sum(a==1 and p==1 for a,p in rows)\n        fp=sum(a==0 and p==1 for a,p in rows)\n        fn=sum(a==1 and p==0 for a,p in rows)\n        tn=sum(a==0 and p==0 for a,p in rows)\n        result[group]={\"n\":len(rows),\"selection\":rate(tp+fp,len(rows)),\n                       \"precision\":rate(tp,tp+fp),\"recall\":rate(tp,tp+fn),\"fpr\":rate(fp,fp+tn)}\n    return result\nresult=group_audit(json.loads(Path(\"data.json\").read_text(encoding=\"utf8\")))\n",
+            "tolerance": 0.000001,
+            "feedback": "Đối chiếu đầu ra trên các bộ dữ liệu. Kiểm tên biến hoặc tệp, đơn vị và trường hợp biên."
+          }
+        }
+      ]
+    }
+  ],
+  "integrity": {
+    "sha256": "b858f5f6ef0672318a30dbd5c48eb2f193a09624075965843a163565bc6ee19c",
+    "sizeBytes": 15564
+  }
+}

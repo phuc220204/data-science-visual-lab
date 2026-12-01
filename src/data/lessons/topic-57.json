@@ -1,0 +1,1227 @@
+{
+  "lesson": {
+    "schemaVersion": 1,
+    "id": "topic.57",
+    "topicId": 57,
+    "scope": "topic",
+    "status": "review",
+    "revision": 1,
+    "title": "Privacy và Data Ethics",
+    "objectives": [
+      {
+        "id": "privacy.identity",
+        "text": "Phân loại định danh trực tiếp, mã thay thế và rủi ro kết hợp nhiều cột."
+      },
+      {
+        "id": "privacy.tools",
+        "text": "Dùng secret manager và token hóa theo nhu cầu nối bảng."
+      },
+      {
+        "id": "privacy.pitfalls",
+        "text": "Sửa notebook public, log chứa raw PII và lưu vô thời hạn."
+      },
+      {
+        "id": "privacy.audit",
+        "text": "Chọn cột cần dùng, người truy cập, log và retention theo mục đích."
+      }
+    ],
+    "sourceRefs": [
+      {
+        "section": "objective",
+        "itemIndex": 0
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 0
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 1
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 2
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 3
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 4
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 5
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 6
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 0
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 1
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 0
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 0
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 1
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 2
+      },
+      {
+        "section": "doneCriteria",
+        "itemIndex": 0
+      }
+    ],
+    "sources": [
+      "privacy.source1"
+    ],
+    "game": {
+      "type": "DECISION_SCENARIO",
+      "scenarioRef": "privacy.audit.0",
+      "objectiveMetricIds": [
+        "evidence"
+      ],
+      "allowMultipleSolutions": true
+    },
+    "challenges": [
+      {
+        "id": "privacy.identity",
+        "pillar": "essence",
+        "required": true,
+        "prompt": "Nhận ra dữ liệu có thể định danh và liên kết",
+        "variantSetId": "privacy.identity.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "privacy.identity.fixtures"
+        },
+        "hints": [
+          "Xem có bảng ánh xạ hay không.",
+          "Tổ hợp thuộc tính có thể chỉ ứng với một người.",
+          "Tính cần thiết phụ thuộc mục tiêu."
+        ]
+      },
+      {
+        "id": "privacy.tools",
+        "pillar": "tooling",
+        "required": true,
+        "prompt": "Chọn cơ chế truy cập và mã thay thế",
+        "variantSetId": "privacy.tools.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "privacy.tools.fixtures"
+        },
+        "hints": [
+          "Đọc điều kiện nối bảng.",
+          "Bí mật triển khai cần quản lý vòng đời.",
+          "Hash định danh dễ đoán có thể bị đối chiếu."
+        ]
+      },
+      {
+        "id": "privacy.pitfalls",
+        "pillar": "pitfall",
+        "required": true,
+        "prompt": "Phát hiện đường rò dữ liệu ngoài bảng chính",
+        "variantSetId": "privacy.pitfalls.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "privacy.pitfalls.fixtures"
+        },
+        "hints": [
+          "Chú ý output notebook.",
+          "Log thường có người đọc khác bảng gốc.",
+          "Thời hạn gắn mục đích."
+        ]
+      },
+      {
+        "id": "privacy.audit",
+        "pillar": "practice",
+        "required": true,
+        "prompt": "Xuất phiếu rà soát quyền riêng tư",
+        "variantSetId": "privacy.audit.variants",
+        "validator": {
+          "id": "engine.artifact",
+          "version": 1,
+          "fixtureRef": "privacy.audit.fixtures"
+        },
+        "hints": [
+          "Xác định grain báo cáo.",
+          "Gạch trường trực tiếp hoặc nhạy cảm không cần thiết.",
+          "Ghi rõ người được phép đọc bảng gốc."
+        ]
+      }
+    ],
+    "coverage": [
+      {
+        "section": "objective",
+        "itemIndex": 0,
+        "competencyId": "privacy.audit",
+        "challengeIds": [
+          "privacy.audit"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 0,
+        "competencyId": "privacy.identity",
+        "challengeIds": [
+          "privacy.identity",
+          "privacy.audit"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 1,
+        "competencyId": "privacy.identity",
+        "challengeIds": [
+          "privacy.identity",
+          "privacy.audit"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 2,
+        "competencyId": "privacy.audit",
+        "challengeIds": [
+          "privacy.audit"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 3,
+        "competencyId": "privacy.identity",
+        "challengeIds": [
+          "privacy.identity",
+          "privacy.tools"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 4,
+        "competencyId": "privacy.tools",
+        "challengeIds": [
+          "privacy.tools",
+          "privacy.audit"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 5,
+        "competencyId": "privacy.pitfalls",
+        "challengeIds": [
+          "privacy.pitfalls",
+          "privacy.audit"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 6,
+        "competencyId": "privacy.audit",
+        "challengeIds": [
+          "privacy.audit"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 0,
+        "competencyId": "privacy.tools",
+        "challengeIds": [
+          "privacy.tools"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 1,
+        "competencyId": "privacy.identity",
+        "challengeIds": [
+          "privacy.identity",
+          "privacy.tools"
+        ]
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 0,
+        "competencyId": "privacy.audit",
+        "challengeIds": [
+          "privacy.audit"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 0,
+        "competencyId": "privacy.pitfalls",
+        "challengeIds": [
+          "privacy.pitfalls"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 1,
+        "competencyId": "privacy.pitfalls",
+        "challengeIds": [
+          "privacy.pitfalls",
+          "privacy.audit"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 2,
+        "competencyId": "privacy.pitfalls",
+        "challengeIds": [
+          "privacy.pitfalls",
+          "privacy.audit"
+        ]
+      },
+      {
+        "section": "doneCriteria",
+        "itemIndex": 0,
+        "competencyId": "privacy.audit",
+        "challengeIds": [
+          "privacy.audit"
+        ]
+      }
+    ],
+    "passPolicy": {
+      "requiredPillars": [
+        "essence",
+        "tooling",
+        "pitfall",
+        "practice"
+      ]
+    }
+  },
+  "labs": [
+    {
+      "kind": "decision",
+      "id": "privacy.audit.0",
+      "title": "Phiếu rà soát dữ liệu cá nhân",
+      "description": "Mục đích duy nhất của đợt xử lý là đếm nhu cầu theo vùng để lập kế hoạch nhập kho. Các cột và trường hợp hoàn toàn giả lập.",
+      "stages": [
+        {
+          "id": "fields",
+          "label": "Dữ liệu tối thiểu",
+          "options": [
+            {
+              "id": "a",
+              "label": "Giữ ngày, vùng và số lượng. Dùng order_id ở vùng xử lý hạn chế rồi bỏ khỏi báo cáo.",
+              "note": "Chọn trường theo nhu cầu đo và grain."
+            },
+            {
+              "id": "b",
+              "label": "Sao mọi cột để có thể dùng trong tương lai",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "purpose",
+          "label": "Mục đích và quyền dùng",
+          "options": [
+            {
+              "id": "a",
+              "label": "Dùng cho mục đích mới vì dữ liệu đã ở trong kho",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "b",
+              "label": "Chỉ phân tích nhu cầu theo vùng. Yêu cầu tái sử dụng để marketing cần được đánh giá riêng.",
+              "note": "Kiểm căn cứ và kỳ vọng của người cung cấp trước khi mở rộng."
+            }
+          ]
+        },
+        {
+          "id": "access",
+          "label": "Truy cập",
+          "options": [
+            {
+              "id": "a",
+              "label": "Nhà phân tích vận hành đọc trường cần thiết. Bảng gốc chỉ người được giao quyền.",
+              "note": "Cấp quyền theo vai trò và mục đích sử dụng."
+            },
+            {
+              "id": "b",
+              "label": "Công khai notebook và bảng gốc",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "logs",
+          "label": "Logging",
+          "options": [
+            {
+              "id": "a",
+              "label": "Log toàn bộ dòng lỗi để tiện debug",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "b",
+              "label": "Ghi mã job, loại lỗi và số dòng. Bỏ PII khỏi payload log.",
+              "note": "Log cũng cần kiểm trường và thời hạn."
+            }
+          ]
+        },
+        {
+          "id": "retain",
+          "label": "Lưu và xóa",
+          "options": [
+            {
+              "id": "a",
+              "label": "Đặt thời hạn phù hợp tác vụ và kiểm xóa bản sao theo lịch",
+              "note": "Retention cần gắn mục đích và quy trình xóa."
+            },
+            {
+              "id": "b",
+              "label": "Giữ vô hạn cho mọi tác vụ sau này",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "kind": "table",
+        "columns": [
+          "Cột",
+          "Ý nghĩa",
+          "Đặc điểm cần rà soát"
+        ],
+        "rows": [
+          [
+            "order_day",
+            "Ngày đặt",
+            "Cần trong cửa sổ lập kế hoạch"
+          ],
+          [
+            "warehouse_region",
+            "Vùng giao",
+            "Cần theo grain vùng"
+          ],
+          [
+            "customer_email",
+            "Email người nhận",
+            "Định danh trực tiếp"
+          ],
+          [
+            "delivery_address",
+            "Địa chỉ chính xác",
+            "Chi tiết hơn nhu cầu phân tích"
+          ],
+          [
+            "order_id",
+            "Mã giao dịch",
+            "Chỉ cần tại bước khử trùng"
+          ]
+        ]
+      },
+      "exportTitle": "Phiếu rà soát quyền riêng tư"
+    },
+    {
+      "kind": "decision",
+      "id": "privacy.audit.1",
+      "title": "Phiếu rà soát dữ liệu cá nhân",
+      "description": "Mục đích duy nhất của đợt xử lý là đo thời gian xử lý ticket theo nhóm sản phẩm. Các cột và trường hợp hoàn toàn giả lập.",
+      "stages": [
+        {
+          "id": "fields",
+          "label": "Dữ liệu tối thiểu",
+          "options": [
+            {
+              "id": "b",
+              "label": "Giữ nhóm sản phẩm, ngày mở và giờ xử lý. Loại số điện thoại và nội dung chat khỏi bảng phân tích.",
+              "note": "Chọn trường theo nhu cầu đo và grain."
+            },
+            {
+              "id": "a",
+              "label": "Sao mọi cột để có thể dùng trong tương lai",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "purpose",
+          "label": "Mục đích và quyền dùng",
+          "options": [
+            {
+              "id": "b",
+              "label": "Dùng cho mục đích mới vì dữ liệu đã ở trong kho",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "a",
+              "label": "Chỉ đo thời gian xử lý. Đánh giá mục đích và điều kiện trước khi dùng dữ liệu để huấn luyện chatbot.",
+              "note": "Kiểm căn cứ và kỳ vọng của người cung cấp trước khi mở rộng."
+            }
+          ]
+        },
+        {
+          "id": "access",
+          "label": "Truy cập",
+          "options": [
+            {
+              "id": "b",
+              "label": "Nhà phân tích hỗ trợ đọc trường cần thiết. Bảng gốc chỉ người được giao quyền.",
+              "note": "Cấp quyền theo vai trò và mục đích sử dụng."
+            },
+            {
+              "id": "a",
+              "label": "Công khai notebook và bảng gốc",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "logs",
+          "label": "Logging",
+          "options": [
+            {
+              "id": "b",
+              "label": "Log toàn bộ dòng lỗi để tiện debug",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "a",
+              "label": "Ghi mã job, loại lỗi và số dòng. Bỏ PII khỏi payload log.",
+              "note": "Log cũng cần kiểm trường và thời hạn."
+            }
+          ]
+        },
+        {
+          "id": "retain",
+          "label": "Lưu và xóa",
+          "options": [
+            {
+              "id": "b",
+              "label": "Đặt thời hạn phù hợp tác vụ và kiểm xóa bản sao theo lịch",
+              "note": "Retention cần gắn mục đích và quy trình xóa."
+            },
+            {
+              "id": "a",
+              "label": "Giữ vô hạn cho mọi tác vụ sau này",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "kind": "table",
+        "columns": [
+          "Cột",
+          "Ý nghĩa",
+          "Đặc điểm cần rà soát"
+        ],
+        "rows": [
+          [
+            "product_area",
+            "Nhóm sản phẩm",
+            "Cần theo grain nhóm"
+          ],
+          [
+            "opened_day",
+            "Ngày mở",
+            "Cần cho window"
+          ],
+          [
+            "resolution_hours",
+            "Giờ xử lý",
+            "Cần cho phép đo"
+          ],
+          [
+            "customer_phone",
+            "Số điện thoại",
+            "Định danh trực tiếp"
+          ],
+          [
+            "message_body",
+            "Nội dung tự do",
+            "Có thể chứa nhiều dữ liệu nhạy cảm"
+          ]
+        ]
+      },
+      "exportTitle": "Phiếu rà soát quyền riêng tư"
+    }
+  ],
+  "guide": {
+    "intro": "Từ mục tiêu phân tích, chọn đúng cột cần dùng, đúng người cần truy cập và cách lưu kết quả có thể kiểm tra. Mọi bảng trong Arena là dữ liệu giả lập.",
+    "next": "Rà từng cột trong Khám phá, rồi lập phiếu cho bài toán mới.",
+    "methods": [
+      {
+        "label": "Giảm dữ liệu ngay khi thiết kế",
+        "description": "PII có thể định danh trực tiếp như email, hoặc gián tiếp qua nhiều thuộc tính. Chỉ thu và xử lý dữ liệu phục vụ mục đích đã xác định. Khi mục đích đổi, cần đánh giá điều kiện sử dụng và kỳ vọng của người liên quan."
+      },
+      {
+        "label": "Mã thay thế và khả năng liên kết",
+        "description": "Pseudonymization thay định danh bằng mã, có thể còn bảng ánh xạ hoặc thuộc tính liên kết. Đánh giá khả năng tái định danh trước khi coi dữ liệu đã ẩn danh. Hash email thường vẫn đoán được vì miền đầu vào có thể dự đoán."
+      },
+      {
+        "label": "Vòng đời và sử dụng có trách nhiệm",
+        "description": "Cấp quyền tối thiểu và quản lý secret ngoài source. Bỏ PII khỏi log. Đặt retention và xác minh xóa. Xem cả hậu quả ngoài yêu cầu tuân thủ, như báo cáo có gây bất lợi cho nhóm quy mô nhỏ."
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "privacy.source1",
+      "publisher": "NIST",
+      "title": "De-Identifying Government Datasets: Techniques and Governance",
+      "url": "https://csrc.nist.gov/pubs/sp/800/188/final",
+      "purpose": "Đối chiếu dữ liệu định danh, giảm khả năng liên kết và quản trị truy cập.",
+      "versionScope": "Tài liệu tham chiếu",
+      "retrievedOn": "2026-11-26",
+      "topicIds": [
+        57
+      ],
+      "licenseStatus": "reference_link_only_no_copied_assets",
+      "attribution": "NIST",
+      "notes": "Đọc sâu tùy chọn."
+    }
+  ],
+  "variantSets": [
+    {
+      "id": "privacy.identity.variants",
+      "fixtureRef": "privacy.identity.fixtures",
+      "variants": [
+        {
+          "id": "privacy.identity.a",
+          "context": "Một báo cáo thay email bằng token và giữ bảng ánh xạ riêng.",
+          "solution": "Token còn liên kết là mã giả danh. Kết hợp nhiều thuộc tính có thể định danh gián tiếp. Giảm trường hoặc grain trước chia sẻ.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "token",
+              "label": "Token có bảng ánh xạ được quản lý riêng",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Pseudonymization"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Ẩn danh chắc chắn"
+                }
+              ],
+              "feedback": "Bên có bảng ánh xạ vẫn nối lại được."
+            },
+            {
+              "kind": "choice",
+              "id": "combination",
+              "label": "Nhiều trường hiếm kết hợp thành một người",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Không có rủi ro vì không chứa tên"
+                },
+                {
+                  "id": "correct",
+                  "label": "Có rủi ro tái định danh"
+                }
+              ],
+              "feedback": "Khả năng nhận dạng có thể đến từ tổ hợp."
+            }
+          ]
+        },
+        {
+          "id": "privacy.identity.b",
+          "context": "Bảng bỏ tên nhưng giữ ngày sinh, vùng và nghề hiếm.",
+          "solution": "Token còn liên kết là mã giả danh. Kết hợp nhiều thuộc tính có thể định danh gián tiếp. Giảm trường hoặc grain trước chia sẻ.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "token",
+              "label": "Token có bảng ánh xạ được quản lý riêng",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Ẩn danh chắc chắn"
+                },
+                {
+                  "id": "correct",
+                  "label": "Pseudonymization"
+                }
+              ],
+              "feedback": "Bên có bảng ánh xạ vẫn nối lại được."
+            },
+            {
+              "kind": "choice",
+              "id": "combination",
+              "label": "Nhiều trường hiếm kết hợp thành một người",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Có rủi ro tái định danh"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Không có rủi ro vì không chứa tên"
+                }
+              ],
+              "feedback": "Khả năng nhận dạng có thể đến từ tổ hợp."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "privacy.tools.variants",
+      "fixtureRef": "privacy.tools.fixtures",
+      "variants": [
+        {
+          "id": "privacy.tools.a",
+          "context": "Job cần credential truy cập bảng hạn chế.",
+          "solution": "Để secret manager cấp credential qua môi trường phù hợp. Dùng mã thay thế có quyền riêng cho mapping.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "secret",
+              "label": "Cấp credential cho job",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Secret manager cấp biến môi trường tại runtime"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Commit file .env lên Git"
+                }
+              ],
+              "feedback": "Cấp và thu hồi bí mật ngoài mã nguồn."
+            },
+            {
+              "kind": "choice",
+              "id": "joining",
+              "label": "Nối qua kỳ với quyền hạn chế",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Cấp email gốc cho mọi lượt phân tích"
+                },
+                {
+                  "id": "correct",
+                  "label": "Dùng token và khóa bảng ánh xạ theo quyền"
+                }
+              ],
+              "feedback": "Token hỗ trợ nối với ít định danh trực tiếp hơn."
+            }
+          ]
+        },
+        {
+          "id": "privacy.tools.b",
+          "context": "Kết quả cần join qua kỳ nhưng analyst không cần email.",
+          "solution": "Để secret manager cấp credential qua môi trường phù hợp. Dùng mã thay thế có quyền riêng cho mapping.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "secret",
+              "label": "Cấp credential cho job",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Commit file .env lên Git"
+                },
+                {
+                  "id": "correct",
+                  "label": "Secret manager cấp biến môi trường tại runtime"
+                }
+              ],
+              "feedback": "Cấp và thu hồi bí mật ngoài mã nguồn."
+            },
+            {
+              "kind": "choice",
+              "id": "joining",
+              "label": "Nối qua kỳ với quyền hạn chế",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Dùng token và khóa bảng ánh xạ theo quyền"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Cấp email gốc cho mọi lượt phân tích"
+                }
+              ],
+              "feedback": "Token hỗ trợ nối với ít định danh trực tiếp hơn."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "privacy.pitfalls.variants",
+      "fixtureRef": "privacy.pitfalls.fixtures",
+      "variants": [
+        {
+          "id": "privacy.pitfalls.a",
+          "context": "Notebook định công khai có output chứa địa chỉ.",
+          "solution": "Xóa output và dùng fixture giả trước khi chia sẻ. Chỉ log metadata đã lọc. Đặt thời hạn giữ có căn cứ.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "share",
+              "label": "Chuẩn bị notebook minh họa công khai",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Dùng fixture giả và loại output có dữ liệu thật"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Giữ output thật rồi xóa code truy vấn"
+                }
+              ],
+              "feedback": "Output cũng có thể chứa PII."
+            },
+            {
+              "kind": "choice",
+              "id": "logging",
+              "label": "Ghi lỗi xử lý định dạng",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Ghi raw PII cả khi không cần"
+                },
+                {
+                  "id": "correct",
+                  "label": "Ghi mã lỗi, số dòng và ID job phù hợp"
+                }
+              ],
+              "feedback": "Nhật ký cần đủ chẩn đoán với dữ liệu tối thiểu."
+            },
+            {
+              "kind": "choice",
+              "id": "retention",
+              "label": "Khi mục đích kết thúc",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Áp dụng lịch retention và kiểm quy trình xóa"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Giữ toàn bộ phòng khi cần"
+                }
+              ],
+              "feedback": "Retention là một phần của quyết định xử lý."
+            }
+          ]
+        },
+        {
+          "id": "privacy.pitfalls.b",
+          "context": "Lỗi ETL in nguyên dòng có điện thoại.",
+          "solution": "Xóa output và dùng fixture giả trước khi chia sẻ. Chỉ log metadata đã lọc. Đặt thời hạn giữ có căn cứ.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "share",
+              "label": "Chuẩn bị notebook minh họa công khai",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Giữ output thật rồi xóa code truy vấn"
+                },
+                {
+                  "id": "correct",
+                  "label": "Dùng fixture giả và loại output có dữ liệu thật"
+                }
+              ],
+              "feedback": "Output cũng có thể chứa PII."
+            },
+            {
+              "kind": "choice",
+              "id": "logging",
+              "label": "Ghi lỗi xử lý định dạng",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Ghi mã lỗi, số dòng và ID job phù hợp"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Ghi raw PII cả khi không cần"
+                }
+              ],
+              "feedback": "Nhật ký cần đủ chẩn đoán với dữ liệu tối thiểu."
+            },
+            {
+              "kind": "choice",
+              "id": "retention",
+              "label": "Khi mục đích kết thúc",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Giữ toàn bộ phòng khi cần"
+                },
+                {
+                  "id": "correct",
+                  "label": "Áp dụng lịch retention và kiểm quy trình xóa"
+                }
+              ],
+              "feedback": "Retention là một phần của quyết định xử lý."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "privacy.audit.variants",
+      "fixtureRef": "privacy.audit.fixtures",
+      "variants": [
+        {
+          "id": "privacy.audit.a",
+          "context": "Rà soát bảng phục vụ kế hoạch nhập kho.",
+          "solution": "Giữ trường đủ cho thống kê. Hạn chế bảng gốc, ghi log không có PII và chốt retention.",
+          "fields": [],
+          "exercise": {
+            "kind": "decision",
+            "lab": {
+              "kind": "decision",
+              "id": "privacy.audit.0",
+              "title": "Phiếu rà soát dữ liệu cá nhân",
+              "description": "Mục đích duy nhất của đợt xử lý là đếm nhu cầu theo vùng để lập kế hoạch nhập kho. Các cột và trường hợp hoàn toàn giả lập.",
+              "stages": [
+                {
+                  "id": "fields",
+                  "label": "Dữ liệu tối thiểu",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "Giữ ngày, vùng và số lượng. Dùng order_id ở vùng xử lý hạn chế rồi bỏ khỏi báo cáo.",
+                      "note": "Chọn trường theo nhu cầu đo và grain."
+                    },
+                    {
+                      "id": "b",
+                      "label": "Sao mọi cột để có thể dùng trong tương lai",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    }
+                  ]
+                },
+                {
+                  "id": "purpose",
+                  "label": "Mục đích và quyền dùng",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "Dùng cho mục đích mới vì dữ liệu đã ở trong kho",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    },
+                    {
+                      "id": "b",
+                      "label": "Chỉ phân tích nhu cầu theo vùng. Yêu cầu tái sử dụng để marketing cần được đánh giá riêng.",
+                      "note": "Kiểm căn cứ và kỳ vọng của người cung cấp trước khi mở rộng."
+                    }
+                  ]
+                },
+                {
+                  "id": "access",
+                  "label": "Truy cập",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "Nhà phân tích vận hành đọc trường cần thiết. Bảng gốc chỉ người được giao quyền.",
+                      "note": "Cấp quyền theo vai trò và mục đích sử dụng."
+                    },
+                    {
+                      "id": "b",
+                      "label": "Công khai notebook và bảng gốc",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    }
+                  ]
+                },
+                {
+                  "id": "logs",
+                  "label": "Logging",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "Log toàn bộ dòng lỗi để tiện debug",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    },
+                    {
+                      "id": "b",
+                      "label": "Ghi mã job, loại lỗi và số dòng. Bỏ PII khỏi payload log.",
+                      "note": "Log cũng cần kiểm trường và thời hạn."
+                    }
+                  ]
+                },
+                {
+                  "id": "retain",
+                  "label": "Lưu và xóa",
+                  "options": [
+                    {
+                      "id": "a",
+                      "label": "Đặt thời hạn phù hợp tác vụ và kiểm xóa bản sao theo lịch",
+                      "note": "Retention cần gắn mục đích và quy trình xóa."
+                    },
+                    {
+                      "id": "b",
+                      "label": "Giữ vô hạn cho mọi tác vụ sau này",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    }
+                  ]
+                }
+              ],
+              "analysis": {
+                "kind": "table",
+                "columns": [
+                  "Cột",
+                  "Ý nghĩa",
+                  "Đặc điểm cần rà soát"
+                ],
+                "rows": [
+                  [
+                    "order_day",
+                    "Ngày đặt",
+                    "Cần trong cửa sổ lập kế hoạch"
+                  ],
+                  [
+                    "warehouse_region",
+                    "Vùng giao",
+                    "Cần theo grain vùng"
+                  ],
+                  [
+                    "customer_email",
+                    "Email người nhận",
+                    "Định danh trực tiếp"
+                  ],
+                  [
+                    "delivery_address",
+                    "Địa chỉ chính xác",
+                    "Chi tiết hơn nhu cầu phân tích"
+                  ],
+                  [
+                    "order_id",
+                    "Mã giao dịch",
+                    "Chỉ cần tại bước khử trùng"
+                  ]
+                ]
+              },
+              "exportTitle": "Phiếu rà soát quyền riêng tư"
+            },
+            "accepted": {
+              "fields": [
+                "a"
+              ],
+              "purpose": [
+                "b"
+              ],
+              "access": [
+                "a"
+              ],
+              "logs": [
+                "b"
+              ],
+              "retain": [
+                "a"
+              ]
+            },
+            "solution": {
+              "kind": "decision",
+              "choices": {
+                "fields": "a",
+                "purpose": "b",
+                "access": "a",
+                "logs": "b",
+                "retain": "a"
+              }
+            },
+            "feedback": "So sánh từng lựa chọn với câu hỏi, bảng số liệu và điều kiện của tình huống."
+          }
+        },
+        {
+          "id": "privacy.audit.b",
+          "context": "Rà soát bảng đo thời gian hỗ trợ.",
+          "solution": "Giữ trường đủ cho thống kê. Hạn chế bảng gốc, ghi log không có PII và chốt retention.",
+          "fields": [],
+          "exercise": {
+            "kind": "decision",
+            "lab": {
+              "kind": "decision",
+              "id": "privacy.audit.1",
+              "title": "Phiếu rà soát dữ liệu cá nhân",
+              "description": "Mục đích duy nhất của đợt xử lý là đo thời gian xử lý ticket theo nhóm sản phẩm. Các cột và trường hợp hoàn toàn giả lập.",
+              "stages": [
+                {
+                  "id": "fields",
+                  "label": "Dữ liệu tối thiểu",
+                  "options": [
+                    {
+                      "id": "b",
+                      "label": "Giữ nhóm sản phẩm, ngày mở và giờ xử lý. Loại số điện thoại và nội dung chat khỏi bảng phân tích.",
+                      "note": "Chọn trường theo nhu cầu đo và grain."
+                    },
+                    {
+                      "id": "a",
+                      "label": "Sao mọi cột để có thể dùng trong tương lai",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    }
+                  ]
+                },
+                {
+                  "id": "purpose",
+                  "label": "Mục đích và quyền dùng",
+                  "options": [
+                    {
+                      "id": "b",
+                      "label": "Dùng cho mục đích mới vì dữ liệu đã ở trong kho",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    },
+                    {
+                      "id": "a",
+                      "label": "Chỉ đo thời gian xử lý. Đánh giá mục đích và điều kiện trước khi dùng dữ liệu để huấn luyện chatbot.",
+                      "note": "Kiểm căn cứ và kỳ vọng của người cung cấp trước khi mở rộng."
+                    }
+                  ]
+                },
+                {
+                  "id": "access",
+                  "label": "Truy cập",
+                  "options": [
+                    {
+                      "id": "b",
+                      "label": "Nhà phân tích hỗ trợ đọc trường cần thiết. Bảng gốc chỉ người được giao quyền.",
+                      "note": "Cấp quyền theo vai trò và mục đích sử dụng."
+                    },
+                    {
+                      "id": "a",
+                      "label": "Công khai notebook và bảng gốc",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    }
+                  ]
+                },
+                {
+                  "id": "logs",
+                  "label": "Logging",
+                  "options": [
+                    {
+                      "id": "b",
+                      "label": "Log toàn bộ dòng lỗi để tiện debug",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    },
+                    {
+                      "id": "a",
+                      "label": "Ghi mã job, loại lỗi và số dòng. Bỏ PII khỏi payload log.",
+                      "note": "Log cũng cần kiểm trường và thời hạn."
+                    }
+                  ]
+                },
+                {
+                  "id": "retain",
+                  "label": "Lưu và xóa",
+                  "options": [
+                    {
+                      "id": "b",
+                      "label": "Đặt thời hạn phù hợp tác vụ và kiểm xóa bản sao theo lịch",
+                      "note": "Retention cần gắn mục đích và quy trình xóa."
+                    },
+                    {
+                      "id": "a",
+                      "label": "Giữ vô hạn cho mọi tác vụ sau này",
+                      "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+                    }
+                  ]
+                }
+              ],
+              "analysis": {
+                "kind": "table",
+                "columns": [
+                  "Cột",
+                  "Ý nghĩa",
+                  "Đặc điểm cần rà soát"
+                ],
+                "rows": [
+                  [
+                    "product_area",
+                    "Nhóm sản phẩm",
+                    "Cần theo grain nhóm"
+                  ],
+                  [
+                    "opened_day",
+                    "Ngày mở",
+                    "Cần cho window"
+                  ],
+                  [
+                    "resolution_hours",
+                    "Giờ xử lý",
+                    "Cần cho phép đo"
+                  ],
+                  [
+                    "customer_phone",
+                    "Số điện thoại",
+                    "Định danh trực tiếp"
+                  ],
+                  [
+                    "message_body",
+                    "Nội dung tự do",
+                    "Có thể chứa nhiều dữ liệu nhạy cảm"
+                  ]
+                ]
+              },
+              "exportTitle": "Phiếu rà soát quyền riêng tư"
+            },
+            "accepted": {
+              "fields": [
+                "b"
+              ],
+              "purpose": [
+                "a"
+              ],
+              "access": [
+                "b"
+              ],
+              "logs": [
+                "a"
+              ],
+              "retain": [
+                "b"
+              ]
+            },
+            "solution": {
+              "kind": "decision",
+              "choices": {
+                "fields": "b",
+                "purpose": "a",
+                "access": "b",
+                "logs": "a",
+                "retain": "b"
+              }
+            },
+            "feedback": "So sánh từng lựa chọn với câu hỏi, bảng số liệu và điều kiện của tình huống."
+          }
+        }
+      ]
+    }
+  ],
+  "integrity": {
+    "sha256": "0e3c3b3c0580eda1a6e56634a28847da0eef7d3db7e3dba8c0c68816765b07e9",
+    "sizeBytes": 18765
+  }
+}

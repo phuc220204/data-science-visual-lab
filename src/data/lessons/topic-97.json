@@ -1,0 +1,1025 @@
+{
+  "lesson": {
+    "schemaVersion": 1,
+    "id": "topic.97",
+    "topicId": 97,
+    "scope": "topic",
+    "status": "review",
+    "revision": 1,
+    "title": "Multicollinearity",
+    "objectives": [
+      {
+        "id": "vif.concept",
+        "text": "Phân biệt phụ thuộc nhiều chiều với từng cặp."
+      },
+      {
+        "id": "vif.tool",
+        "text": "Dùng variance_inflation_factor, Ridge hoặc Lasso."
+      },
+      {
+        "id": "vif.bug",
+        "text": "Chọn hành động theo mục tiêu inference hoặc prediction."
+      },
+      {
+        "id": "vif.practice",
+        "text": "Tính corr, VIF và hệ số ba mô hình."
+      }
+    ],
+    "sourceRefs": [
+      {
+        "section": "objective",
+        "itemIndex": 0
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 0
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 1
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 2
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 3
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 4
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 5
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 0
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 1
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 0
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 0
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 1
+      },
+      {
+        "section": "doneCriteria",
+        "itemIndex": 0
+      }
+    ],
+    "sources": [
+      "vif.source1"
+    ],
+    "game": {
+      "type": "PARAMETER_SIMULATOR",
+      "datasetRef": "vif.plan.0",
+      "simulationId": "regression",
+      "controls": [
+        {
+          "id": "display",
+          "label": "Tình huống",
+          "min": 0,
+          "max": 1,
+          "step": 1,
+          "initial": 0
+        }
+      ]
+    },
+    "challenges": [
+      {
+        "id": "vif.concept",
+        "pillar": "essence",
+        "required": true,
+        "prompt": "Đọc VIF và dummy trap",
+        "variantSetId": "vif.concept.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "vif.concept.fixtures"
+        },
+        "hints": [
+          "Đọc tình huống.",
+          "Xác định điều cần kiểm.",
+          "Đối chiếu với ví dụ trong Khám phá."
+        ]
+      },
+      {
+        "id": "vif.tool",
+        "pillar": "tooling",
+        "required": true,
+        "prompt": "Tính VIF và chọn regularization",
+        "variantSetId": "vif.tool.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "vif.tool.fixtures"
+        },
+        "hints": [
+          "Đọc tình huống.",
+          "Xác định điều cần kiểm.",
+          "Đối chiếu với ví dụ trong Khám phá."
+        ]
+      },
+      {
+        "id": "vif.bug",
+        "pillar": "pitfall",
+        "required": true,
+        "prompt": "Tránh áp ngưỡng VIF cứng và xóa tự động",
+        "variantSetId": "vif.bug.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "vif.bug.fixtures"
+        },
+        "hints": [
+          "Đọc tình huống.",
+          "Xác định điều cần kiểm.",
+          "Đối chiếu với ví dụ trong Khám phá."
+        ]
+      },
+      {
+        "id": "vif.practice",
+        "pillar": "practice",
+        "required": true,
+        "prompt": "So full, reduced và Ridge bằng dữ liệu tương quan",
+        "variantSetId": "vif.practice.variants",
+        "validator": {
+          "id": "runtime.code",
+          "version": 1,
+          "fixtureRef": "vif.practice.fixtures"
+        },
+        "hints": [
+          "Đọc tên cột và hợp đồng đầu ra.",
+          "Chạy thử với fixture đang mở.",
+          "Kiểm trường hợp biên trước khi nộp."
+        ]
+      }
+    ],
+    "coverage": [
+      {
+        "section": "objective",
+        "itemIndex": 0,
+        "competencyId": "vif.practice",
+        "challengeIds": [
+          "vif.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 0,
+        "competencyId": "vif.concept",
+        "challengeIds": [
+          "vif.concept",
+          "vif.tool"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 1,
+        "competencyId": "vif.concept",
+        "challengeIds": [
+          "vif.concept",
+          "vif.tool",
+          "vif.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 2,
+        "competencyId": "vif.concept",
+        "challengeIds": [
+          "vif.concept",
+          "vif.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 3,
+        "competencyId": "vif.concept",
+        "challengeIds": [
+          "vif.concept"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 4,
+        "competencyId": "vif.tool",
+        "challengeIds": [
+          "vif.tool",
+          "vif.practice"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 5,
+        "competencyId": "vif.bug",
+        "challengeIds": [
+          "vif.bug",
+          "vif.practice"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 0,
+        "competencyId": "vif.tool",
+        "challengeIds": [
+          "vif.tool",
+          "vif.practice"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 1,
+        "competencyId": "vif.tool",
+        "challengeIds": [
+          "vif.tool",
+          "vif.practice"
+        ]
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 0,
+        "competencyId": "vif.practice",
+        "challengeIds": [
+          "vif.practice"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 0,
+        "competencyId": "vif.bug",
+        "challengeIds": [
+          "vif.bug"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 1,
+        "competencyId": "vif.bug",
+        "challengeIds": [
+          "vif.bug",
+          "vif.practice"
+        ]
+      },
+      {
+        "section": "doneCriteria",
+        "itemIndex": 0,
+        "competencyId": "vif.practice",
+        "challengeIds": [
+          "vif.practice"
+        ]
+      }
+    ],
+    "passPolicy": {
+      "requiredPillars": [
+        "essence",
+        "tooling",
+        "pitfall",
+        "practice"
+      ]
+    }
+  },
+  "labs": [
+    {
+      "kind": "decision",
+      "id": "vif.plan.0",
+      "title": "Đọc hệ số khi biến giải thích trùng thông tin",
+      "description": "Hai proxy có tương quan cao, model dự đoán có thể ổn mà hệ số thay mạnh.",
+      "stages": [
+        {
+          "id": "diag",
+          "label": "Kiểm multicollinearity",
+          "options": [
+            {
+              "id": "a",
+              "label": "Tính VIF theo hồi quy một cột từ các cột còn lại",
+              "note": "Nhiều biến cùng giải thích một cột."
+            },
+            {
+              "id": "b",
+              "label": "Chỉ xem pairwise rồi kết luận không có vấn đề",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "inference",
+          "label": "Mục tiêu là suy luận hệ số",
+          "options": [
+            {
+              "id": "a",
+              "label": "Cứ giữ cả cột với p-value giống nhau",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "b",
+              "label": "Rà thiết kế, định nghĩa biến và uncertainty",
+              "note": "Se và hệ số có thể không ổn định."
+            }
+          ]
+        },
+        {
+          "id": "predict",
+          "label": "Mục tiêu đo dự đoán",
+          "options": [
+            {
+              "id": "a",
+              "label": "Thử Ridge/Lasso và đo holdout",
+              "note": "Tương quan không tự buộc phải bỏ đặc trưng."
+            },
+            {
+              "id": "b",
+              "label": "Xóa toàn bộ cột liên quan",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "kind": "table",
+        "columns": [
+          "Trường",
+          "Hệ số full",
+          "Hệ số reduced"
+        ],
+        "rows": [
+          [
+            "proxy A",
+            2.1,
+            1.5
+          ],
+          [
+            "proxy B",
+            -0.6,
+            null
+          ],
+          [
+            "feature C",
+            -0.4,
+            -0.41
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "decision",
+      "id": "vif.plan.1",
+      "title": "Đọc hệ số khi biến giải thích trùng thông tin",
+      "description": "Hai proxy có tương quan cao, model dự đoán có thể ổn mà hệ số thay mạnh.",
+      "stages": [
+        {
+          "id": "diag",
+          "label": "Kiểm multicollinearity",
+          "options": [
+            {
+              "id": "a",
+              "label": "Tính VIF theo hồi quy một cột từ các cột còn lại",
+              "note": "Nhiều biến cùng giải thích một cột."
+            },
+            {
+              "id": "b",
+              "label": "Chỉ xem pairwise rồi kết luận không có vấn đề",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        },
+        {
+          "id": "inference",
+          "label": "Mục tiêu là suy luận hệ số",
+          "options": [
+            {
+              "id": "a",
+              "label": "Cứ giữ cả cột với p-value giống nhau",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            },
+            {
+              "id": "b",
+              "label": "Rà thiết kế, định nghĩa biến và uncertainty",
+              "note": "Se và hệ số có thể không ổn định."
+            }
+          ]
+        },
+        {
+          "id": "predict",
+          "label": "Mục tiêu đo dự đoán",
+          "options": [
+            {
+              "id": "a",
+              "label": "Thử Ridge/Lasso và đo holdout",
+              "note": "Tương quan không tự buộc phải bỏ đặc trưng."
+            },
+            {
+              "id": "b",
+              "label": "Xóa toàn bộ cột liên quan",
+              "note": "Đối chiếu mục tiêu, dữ liệu và thời điểm thực hiện."
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "kind": "table",
+        "columns": [
+          "Trường",
+          "Hệ số full",
+          "Hệ số reduced"
+        ],
+        "rows": [
+          [
+            "proxy A",
+            -0.8,
+            1.6
+          ],
+          [
+            "proxy B",
+            2.3,
+            null
+          ],
+          [
+            "feature C",
+            -0.4,
+            -0.4
+          ]
+        ]
+      }
+    }
+  ],
+  "guide": {
+    "intro": "Tương quan nhiều chiều khiến hệ số khó ổn định. Đo VIF rồi so khi bỏ một proxy hoặc dùng Ridge.",
+    "next": "Đọc bảng thay hệ số, rồi fit ba thiết kế và đối chiếu VIF.",
+    "methods": [
+      {
+        "label": "Tương quan cặp và quan hệ nhiều chiều",
+        "description": "Pairwise correlation nhìn từng cặp. Multicollinearity có thể do tổ hợp nhiều cột. Dummy trap xảy ra khi có toàn bộ one-hot và intercept trong thiết kế không phù hợp."
+      },
+      {
+        "label": "VIF và hệ số không ổn định",
+        "description": "VIF_j = 1/(1−R_j²) với R² khi dự đoán cột j từ các cột còn lại. Giá trị lớn làm tăng độ bất định trong ước lượng. Một ngưỡng định sẵn không thay được bối cảnh."
+      },
+      {
+        "label": "Chọn xử lý theo mục tiêu",
+        "description": "Nếu suy luận, tìm cột trùng ý nghĩa, kiểm uncertainty và thiết kế. Nếu dự đoán, đánh giá holdout và thử Ridge/Lasso. Ridge có thể ổn định hệ số giữa các proxy."
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "vif.source1",
+      "publisher": "statsmodels",
+      "title": "Variance inflation factor",
+      "url": "https://www.statsmodels.org/stable/generated/statsmodels.stats.outliers_influence.variance_inflation_factor.html",
+      "purpose": "Đối chiếu công thức và input design.",
+      "versionScope": "Tài liệu tham chiếu",
+      "retrievedOn": "2026-11-26",
+      "topicIds": [
+        97
+      ],
+      "licenseStatus": "reference_link_only_no_copied_assets",
+      "attribution": "statsmodels",
+      "notes": "Đọc sâu tùy chọn."
+    }
+  ],
+  "variantSets": [
+    {
+      "id": "vif.concept.variants",
+      "fixtureRef": "vif.concept.fixtures",
+      "variants": [
+        {
+          "id": "vif.concept.a",
+          "context": "Hai cột cùng giải thích cột thứ ba.",
+          "solution": "VIF nhìn một biến theo các biến còn lại. Dummy trap có thể làm design suy biến.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "vif",
+              "label": "VIF học quan hệ nào?",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Một cột từ tất cả cột còn lại"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Chỉ cặp correlation lớn nhất"
+                }
+              ],
+              "feedback": "Dùng hồi quy nhiều chiều."
+            },
+            {
+              "kind": "choice",
+              "id": "dummy",
+              "label": "One-hot mọi mức kèm intercept",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Luôn tạo rank đầy đủ"
+                },
+                {
+                  "id": "correct",
+                  "label": "Có thể phụ thuộc tuyến tính"
+                }
+              ],
+              "feedback": "Tổng dummy bằng intercept trong cấu hình điển hình."
+            }
+          ]
+        },
+        {
+          "id": "vif.concept.b",
+          "context": "Có đủ dummy và cả hệ số chặn.",
+          "solution": "VIF nhìn một biến theo các biến còn lại. Dummy trap có thể làm design suy biến.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "vif",
+              "label": "VIF học quan hệ nào?",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Chỉ cặp correlation lớn nhất"
+                },
+                {
+                  "id": "correct",
+                  "label": "Một cột từ tất cả cột còn lại"
+                }
+              ],
+              "feedback": "Dùng hồi quy nhiều chiều."
+            },
+            {
+              "kind": "choice",
+              "id": "dummy",
+              "label": "One-hot mọi mức kèm intercept",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Có thể phụ thuộc tuyến tính"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Luôn tạo rank đầy đủ"
+                }
+              ],
+              "feedback": "Tổng dummy bằng intercept trong cấu hình điển hình."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vif.tool.variants",
+      "fixtureRef": "vif.tool.fixtures",
+      "variants": [
+        {
+          "id": "vif.tool.a",
+          "context": "Cần số chẩn đoán cho một cột.",
+          "solution": "VIF cho chỉ số chẩn đoán. Ridge/Lasso thay mục tiêu train và cần đo validation.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "api",
+              "label": "Hàm trực tiếp tính VIF",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "variance_inflation_factor(design,index)"
+                },
+                {
+                  "id": "wrong",
+                  "label": "roc_auc_score"
+                }
+              ],
+              "feedback": "VIF đọc thiết kế đặc trưng."
+            },
+            {
+              "kind": "choice",
+              "id": "ridge",
+              "label": "Giữ proxy nhưng giảm biến động",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Xóa tất cả feature liên quan"
+                },
+                {
+                  "id": "correct",
+                  "label": "Thử Ridge và đo holdout"
+                }
+              ],
+              "feedback": "Regularization cung cấp thêm lựa chọn."
+            }
+          ]
+        },
+        {
+          "id": "vif.tool.b",
+          "context": "Cần giảm độ nhạy hệ số.",
+          "solution": "VIF cho chỉ số chẩn đoán. Ridge/Lasso thay mục tiêu train và cần đo validation.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "api",
+              "label": "Hàm trực tiếp tính VIF",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "roc_auc_score"
+                },
+                {
+                  "id": "correct",
+                  "label": "variance_inflation_factor(design,index)"
+                }
+              ],
+              "feedback": "VIF đọc thiết kế đặc trưng."
+            },
+            {
+              "kind": "choice",
+              "id": "ridge",
+              "label": "Giữ proxy nhưng giảm biến động",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Thử Ridge và đo holdout"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Xóa tất cả feature liên quan"
+                }
+              ],
+              "feedback": "Regularization cung cấp thêm lựa chọn."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vif.bug.variants",
+      "fixtureRef": "vif.bug.fixtures",
+      "variants": [
+        {
+          "id": "vif.bug.a",
+          "context": "VIF=12 nhưng dự đoán ổn.",
+          "solution": "Kiểm ngữ cảnh. Nếu cần inference, đánh giá độ ổn định. Nếu cần predict, kiểm holdout.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "threshold",
+              "label": "VIF vượt 10",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Cân mục tiêu, dữ liệu và phép đo"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Bắt buộc bỏ feature"
+                }
+              ],
+              "feedback": "Không có một cutoff đúng mọi tình huống."
+            },
+            {
+              "kind": "choice",
+              "id": "purpose",
+              "label": "Cần giải thích hệ số thay đổi mạnh",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Chỉ báo accuracy cho stakeholder"
+                },
+                {
+                  "id": "correct",
+                  "label": "Rà thiết kế và uncertainty"
+                }
+              ],
+              "feedback": "Accuracy không xác nhận hệ số ổn định."
+            }
+          ]
+        },
+        {
+          "id": "vif.bug.b",
+          "context": "Hệ số đổi dấu qua mô hình gần giống.",
+          "solution": "Kiểm ngữ cảnh. Nếu cần inference, đánh giá độ ổn định. Nếu cần predict, kiểm holdout.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "threshold",
+              "label": "VIF vượt 10",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Bắt buộc bỏ feature"
+                },
+                {
+                  "id": "correct",
+                  "label": "Cân mục tiêu, dữ liệu và phép đo"
+                }
+              ],
+              "feedback": "Không có một cutoff đúng mọi tình huống."
+            },
+            {
+              "kind": "choice",
+              "id": "purpose",
+              "label": "Cần giải thích hệ số thay đổi mạnh",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Rà thiết kế và uncertainty"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Chỉ báo accuracy cho stakeholder"
+                }
+              ],
+              "feedback": "Accuracy không xác nhận hệ số ổn định."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vif.practice.variants",
+      "fixtureRef": "vif.practice.fixtures",
+      "variants": [
+        {
+          "id": "vif.practice.a",
+          "context": "Giữ proxy gần trùng.",
+          "solution": "So sự thay đổi hệ số và mục tiêu, giữ intercept đúng khi tính VIF.",
+          "fields": [],
+          "exercise": {
+            "kind": "code",
+            "lab": {
+              "kind": "code",
+              "id": "vif.audit.0",
+              "title": "Đo VIF và thay đổi coefficient",
+              "description": "Viết multicollinearity(case). Ba cột đầu là x; cột cuối là y. corr là ma trận np.corrcoef(x,rowvar=False). Thêm intercept cho design rồi tính variance_inflation_factor cho ba cột (không trả intercept). Fit LinearRegression full, reduced giữ cột 0 và 2, Ridge(alpha=case[\"alpha\"]) full. Trả corr,vif,full,reduced,ridge (list hệ số, bỏ intercept).",
+              "language": "python",
+              "packages": "statsmodels",
+              "starter": "# Viết lời giải ở đây.\n",
+              "fixtures": [
+                {
+                  "id": "case.0",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"rows\":[[1,0.99,0,1.4929999999999999],[2,2.6950000000000003,7,1.2865000000000002],[3,3.5549999999999997,14,0.48849999999999993],[4,4.415,4,4.6905],[5,5.275,11,3.8924999999999996],[6,6.135,1,9.894499999999999],[7,6.995,8,7.296500000000001],[8,8.7,15,7.089999999999998],[9,9.56,5,13.091999999999999],[10,10.42,12,10.494],[11,11.280000000000001,2,16.496000000000002],[12,12.139999999999999,9,15.697999999999999],[13,13,16,13.1],[14,13.86,6,19.102000000000004],[15,15.565,13,18.8955],[16,16.425,3,23.0975]],\"alpha\":2}"
+                    }
+                  ],
+                  "tables": []
+                },
+                {
+                  "id": "case.1",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"rows\":[[1,1.12,2,1.984],[2,1.98,9,-0.6140000000000003],[3,3.6849999999999996,16,-0.8205000000000006],[4,4.545,6,5.1815],[5,5.405,13,2.5835],[6,6.265,3,8.585500000000001],[7,7.125,10,7.7875000000000005],[8,7.985,0,11.9895],[9,9.69,7,11.783],[10,10.55,14,10.985],[11,11.41,4,15.187],[12,12.27,11,14.389],[13,13.129999999999999,1,20.391000000000002],[14,13.99,8,17.793000000000003],[15,14.85,15,16.995],[16,16.555,5,23.5885]],\"alpha\":4}"
+                    }
+                  ],
+                  "tables": []
+                }
+              ],
+              "contract": {
+                "output": "result",
+                "functions": [
+                  "multicollinearity"
+                ],
+                "vectorized": false
+              }
+            },
+            "expected": [
+              {
+                "corr": [
+                  [
+                    1,
+                    0.9984148736953066,
+                    0.1835325870964494
+                  ],
+                  [
+                    0.9984148736953067,
+                    0.9999999999999998,
+                    0.20080650204198247
+                  ],
+                  [
+                    0.1835325870964494,
+                    0.20080650204198247,
+                    1
+                  ]
+                ],
+                "vif": [
+                  348.65467316720776,
+                  351.06666510199733,
+                  1.1508535037946797
+                ],
+                "full": [
+                  0.22016564477407158,
+                  1.2891150269848461,
+                  -0.399956905839259
+                ],
+                "reduced": [
+                  1.4943357843137257,
+                  -0.3785980392156865
+                ],
+                "ridge": [
+                  0.6515860017298416,
+                  0.8482169818967389,
+                  -0.3899846416537908
+                ]
+              },
+              {
+                "corr": [
+                  [
+                    1,
+                    0.9983860977689915,
+                    0
+                  ],
+                  [
+                    0.9983860977689913,
+                    1,
+                    0.011068476246390895
+                  ],
+                  [
+                    0,
+                    0.011068476246390895,
+                    0.9999999999999998
+                  ]
+                ],
+                "vif": [
+                  322.26162945860995,
+                  322.3011149441445,
+                  1.0394854855292808
+                ],
+                "full": [
+                  0.21838906933755045,
+                  1.2901756223580128,
+                  -0.411812832235907
+                ],
+                "reduced": [
+                  1.499486029411765,
+                  -0.39856873401534554
+                ],
+                "ridge": [
+                  0.690001153634883,
+                  0.8070462094284053,
+                  -0.40273330815972996
+                ]
+              }
+            ],
+            "solution": "import json\nfrom pathlib import Path\nimport numpy as np\nfrom sklearn.linear_model import LinearRegression,Ridge\nfrom statsmodels.stats.outliers_influence import variance_inflation_factor\n\ndef multicollinearity(case):\n    data=np.array(case[\"rows\"])\n    x,y=data[:,:3],data[:,3]\n    design=np.column_stack([np.ones(len(x)),x])\n    full=LinearRegression().fit(x,y)\n    reduced=LinearRegression().fit(x[:,[0,2]],y)\n    ridge=Ridge(alpha=case[\"alpha\"]).fit(x,y)\n    return {\"corr\":np.corrcoef(x,rowvar=False).tolist(),\n            \"vif\":[float(variance_inflation_factor(design,i)) for i in range(1,4)],\n            \"full\":full.coef_.tolist(),\"reduced\":reduced.coef_.tolist(),\"ridge\":ridge.coef_.tolist()}\n\nresult=multicollinearity(json.loads(Path(\"data.json\").read_text(encoding=\"utf8\")))\n",
+            "tolerance": 0.00001,
+            "feedback": "Đối chiếu đầu ra trên các bộ dữ liệu. Kiểm tên biến hoặc tệp, đơn vị và trường hợp biên."
+          }
+        },
+        {
+          "id": "vif.practice.b",
+          "context": "Thay alpha và cách tương quan.",
+          "solution": "So sự thay đổi hệ số và mục tiêu, giữ intercept đúng khi tính VIF.",
+          "fields": [],
+          "exercise": {
+            "kind": "code",
+            "lab": {
+              "kind": "code",
+              "id": "vif.audit.1",
+              "title": "Đo VIF và thay đổi coefficient",
+              "description": "Viết multicollinearity(case). Ba cột đầu là x; cột cuối là y. corr là ma trận np.corrcoef(x,rowvar=False). Thêm intercept cho design rồi tính variance_inflation_factor cho ba cột (không trả intercept). Fit LinearRegression full, reduced giữ cột 0 và 2, Ridge(alpha=case[\"alpha\"]) full. Trả corr,vif,full,reduced,ridge (list hệ số, bỏ intercept).",
+              "language": "python",
+              "packages": "statsmodels",
+              "starter": "# Viết lời giải ở đây.\n",
+              "fixtures": [
+                {
+                  "id": "case.0",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"rows\":[[1,1.055,1,1.7385000000000002],[2,2.76,8,1.5319999999999998],[3,3.6199999999999997,15,-1.0659999999999998],[4,4.48,5,4.936],[5,5.34,12,4.137999999999999],[6,6.199999999999999,2,8.34],[7,7.06,9,7.542],[8,7.92,16,6.743999999999999],[9,9.625,6,11.5375],[10,10.485,13,10.739499999999998],[11,11.345,3,16.741500000000002],[12,12.204999999999998,10,14.1435],[13,13.065,0,20.1455],[14,13.924999999999999,7,19.347499999999997],[15,15.629999999999999,14,17.340999999999998],[16,16.49,4,23.342999999999996]],\"alpha\":3}"
+                    }
+                  ],
+                  "tables": []
+                },
+                {
+                  "id": "case.1",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"rows\":[[1,1.12,2,1.984],[2,1.98,9,-0.6140000000000003],[3,3.6849999999999996,16,-0.8205000000000006],[4,4.545,6,5.1815],[5,5.405,13,2.5835],[6,6.265,3,8.585500000000001],[7,7.125,10,7.7875000000000005],[8,7.985,0,11.9895],[9,9.69,7,11.783],[10,10.55,14,10.985],[11,11.41,4,15.187],[12,12.27,11,14.389],[13,13.129999999999999,1,20.391000000000002],[14,13.99,8,17.793000000000003],[15,14.85,15,16.995],[16,16.555,5,23.5885]],\"alpha\":4}"
+                    }
+                  ],
+                  "tables": []
+                }
+              ],
+              "contract": {
+                "output": "result",
+                "functions": [
+                  "multicollinearity"
+                ],
+                "vectorized": false
+              }
+            },
+            "expected": [
+              {
+                "corr": [
+                  [
+                    1,
+                    0.998386097768991,
+                    -0.02309401076758503
+                  ],
+                  [
+                    0.998386097768991,
+                    0.9999999999999998,
+                    -0.011457257985940175
+                  ],
+                  [
+                    -0.02309401076758503,
+                    -0.011457257985940175,
+                    0.9999999999999998
+                  ]
+                ],
+                "vif": [
+                  323.69402291836883,
+                  323.56385993300495,
+                  1.0441149516991546
+                ],
+                "full": [
+                  1.3720362526832766,
+                  0.11513821166422866,
+                  -0.3954588580300152
+                ],
+                "reduced": [
+                  1.4863949557411007,
+                  -0.3942311821206608
+                ],
+                "ridge": [
+                  0.8384644298191228,
+                  0.6449699451227145,
+                  -0.3982658616498738
+                ]
+              },
+              {
+                "corr": [
+                  [
+                    1,
+                    0.9983860977689915,
+                    0
+                  ],
+                  [
+                    0.9983860977689913,
+                    1,
+                    0.011068476246390895
+                  ],
+                  [
+                    0,
+                    0.011068476246390895,
+                    0.9999999999999998
+                  ]
+                ],
+                "vif": [
+                  322.26162945860995,
+                  322.3011149441445,
+                  1.0394854855292808
+                ],
+                "full": [
+                  0.21838906933755045,
+                  1.2901756223580128,
+                  -0.411812832235907
+                ],
+                "reduced": [
+                  1.499486029411765,
+                  -0.39856873401534554
+                ],
+                "ridge": [
+                  0.690001153634883,
+                  0.8070462094284053,
+                  -0.40273330815972996
+                ]
+              }
+            ],
+            "solution": "import json\nfrom pathlib import Path\nimport numpy as np\nfrom sklearn.linear_model import LinearRegression,Ridge\nfrom statsmodels.stats.outliers_influence import variance_inflation_factor\n\ndef multicollinearity(case):\n    data=np.array(case[\"rows\"])\n    x,y=data[:,:3],data[:,3]\n    design=np.column_stack([np.ones(len(x)),x])\n    full=LinearRegression().fit(x,y)\n    reduced=LinearRegression().fit(x[:,[0,2]],y)\n    ridge=Ridge(alpha=case[\"alpha\"]).fit(x,y)\n    return {\"corr\":np.corrcoef(x,rowvar=False).tolist(),\n            \"vif\":[float(variance_inflation_factor(design,i)) for i in range(1,4)],\n            \"full\":full.coef_.tolist(),\"reduced\":reduced.coef_.tolist(),\"ridge\":ridge.coef_.tolist()}\n\nresult=multicollinearity(json.loads(Path(\"data.json\").read_text(encoding=\"utf8\")))\n",
+            "tolerance": 0.00001,
+            "feedback": "Đối chiếu đầu ra trên các bộ dữ liệu. Kiểm tên biến hoặc tệp, đơn vị và trường hợp biên."
+          }
+        }
+      ]
+    }
+  ],
+  "integrity": {
+    "sha256": "8afc59d8287261e624ac109df0dd935b68376a050e421ec7d8f7b0387e6cc534",
+    "sizeBytes": 15430
+  }
+}

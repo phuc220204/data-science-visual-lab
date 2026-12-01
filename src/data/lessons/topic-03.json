@@ -1,0 +1,3656 @@
+{
+  "lesson": {
+    "schemaVersion": 1,
+    "id": "topic.03",
+    "topicId": 3,
+    "scope": "topic",
+    "status": "review",
+    "revision": 2,
+    "title": "Pandas và Data Wrangling",
+    "objectives": [
+      {
+        "id": "pd.schema",
+        "text": "Đọc cột và số dòng, nhận diện giá trị thiếu, tách nhãn chỉ mục khỏi vị trí."
+      },
+      {
+        "id": "pd.io",
+        "text": "Chọn đúng đầu đọc và đầu ghi cho CSV, Excel, JSON, SQL và Parquet."
+      },
+      {
+        "id": "pd.filter",
+        "text": "Dùng loc theo nhãn, iloc theo vị trí và dùng mask kết hợp để giữ đúng các hàng."
+      },
+      {
+        "id": "pd.clean",
+        "text": "Chuyển giá trị lỗi thành thiếu có chủ đích rồi mới sắp số, chuẩn hóa nhãn hoặc gom ngày."
+      },
+      {
+        "id": "pd.group",
+        "text": "GroupBy chia theo khóa, tổng hợp về một dòng mỗi nhóm hoặc đưa chỉ số trở về từng dòng."
+      },
+      {
+        "id": "pd.reshape",
+        "text": "Pivot cần cặp khóa duy nhất. Pivot table tổng hợp các cặp trùng và melt chuyển bảng rộng về dài."
+      },
+      {
+        "id": "pd.time",
+        "text": "Rolling dùng một cửa sổ gần nhất, expanding dùng từ đầu, resample nhóm theo tần suất thời gian."
+      },
+      {
+        "id": "pd.pitfall",
+        "text": "Kiểm cardinality, phép vector hóa, ý nghĩa của missing và khả năng giữ khóa khi đổi index."
+      },
+      {
+        "id": "pd.revenue",
+        "text": "Tạo các bảng doanh thu theo tháng, khách và sản phẩm với một hàng trên mỗi nhóm."
+      },
+      {
+        "id": "pd.join",
+        "text": "Kiểm cardinality từng lần ghép và giữ mức hạt một hàng trên một đơn."
+      }
+    ],
+    "sourceRefs": [
+      {
+        "section": "objective",
+        "itemIndex": 0
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 0
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 1
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 2
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 3
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 4
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 5
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 6
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 7
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 8
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 0
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 1
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 2
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 3
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 4
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 5
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 6
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 7
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 8
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 0
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 1
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 0
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 1
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 2
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 3
+      },
+      {
+        "section": "doneCriteria",
+        "itemIndex": 0
+      }
+    ],
+    "sources": [
+      "pandas.merge",
+      "pandas.describe"
+    ],
+    "game": {
+      "type": "MATRIX_SHAPER",
+      "datasetRef": "pd-inspect",
+      "mode": "join",
+      "allowedOperations": [
+        "inspect",
+        "filter",
+        "select",
+        "convert",
+        "sort",
+        "group",
+        "transform",
+        "merge",
+        "pivot",
+        "melt",
+        "concat",
+        "window",
+        "resample",
+        "revenue_part"
+      ],
+      "showShapes": true
+    },
+    "challenges": [
+      {
+        "id": "pd.schema",
+        "pillar": "essence",
+        "required": true,
+        "prompt": "Kiểm schema trước khi xử lý",
+        "variantSetId": "pd.schema.variants",
+        "validator": {
+          "id": "engine.artifact",
+          "version": 1,
+          "fixtureRef": "pd.schema.fixtures"
+        },
+        "hints": [
+          "Đọc header và shape.",
+          "Index khác cột dữ liệu.",
+          "Ô trống khác số 0."
+        ]
+      },
+      {
+        "id": "pd.io",
+        "pillar": "tooling",
+        "required": true,
+        "prompt": "Chọn hàm đọc và ghi theo định dạng",
+        "variantSetId": "pd.io.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "pd.io.fixtures"
+        },
+        "hints": [
+          "Kiểm đuôi tệp hoặc kết nối.",
+          "Hàm đọc lấy dữ liệu thành bảng.",
+          "Phương thức to_* xuất dữ liệu đã xử lý."
+        ]
+      },
+      {
+        "id": "pd.filter",
+        "pillar": "essence",
+        "required": true,
+        "prompt": "Lọc theo hai điều kiện",
+        "variantSetId": "pd.filter.variants",
+        "validator": {
+          "id": "engine.artifact",
+          "version": 1,
+          "fixtureRef": "pd.filter.fixtures"
+        },
+        "hints": [
+          "Dùng AND giữa các điều kiện.",
+          "Cận dưới được giữ.",
+          "Giữ khóa đơn hàng trong kết quả."
+        ]
+      },
+      {
+        "id": "pd.clean",
+        "pillar": "essence",
+        "required": true,
+        "prompt": "Đổi kiểu trước khi sắp xếp",
+        "variantSetId": "pd.clean.variants",
+        "validator": {
+          "id": "engine.artifact",
+          "version": 1,
+          "fixtureRef": "pd.clean.fixtures"
+        },
+        "hints": [
+          "Amount đang là kiểu chuỗi.",
+          "Dòng lỗi chuyển thành thiếu.",
+          "Kiểm lại thứ tự sau chuyển đổi."
+        ]
+      },
+      {
+        "id": "pd.group",
+        "pillar": "essence",
+        "required": true,
+        "prompt": "So size, count và transform",
+        "variantSetId": "pd.group.variants",
+        "validator": {
+          "id": "engine.artifact",
+          "version": 1,
+          "fixtureRef": "pd.group.fixtures"
+        },
+        "hints": [
+          "Dòng thiếu vẫn thuộc nhóm.",
+          "Count đếm giá trị hợp lệ.",
+          "Transform giữ mức hạt của bảng."
+        ]
+      },
+      {
+        "id": "pd.reshape",
+        "pillar": "tooling",
+        "required": true,
+        "prompt": "Dựng pivot và đọc cách đổi chiều",
+        "variantSetId": "pd.reshape.variants",
+        "validator": {
+          "id": "engine.artifact",
+          "version": 1,
+          "fixtureRef": "pd.reshape.fixtures"
+        },
+        "hints": [
+          "Đọc hai khóa vùng và tháng.",
+          "Có nhiều dòng cùng cặp khóa.",
+          "Giữ ý nghĩa ô không có quan sát."
+        ]
+      },
+      {
+        "id": "pd.time",
+        "pillar": "essence",
+        "required": true,
+        "prompt": "Chọn cửa sổ theo câu hỏi thời gian",
+        "variantSetId": "pd.time.variants",
+        "validator": {
+          "id": "engine.artifact",
+          "version": 1,
+          "fixtureRef": "pd.time.fixtures"
+        },
+        "hints": [
+          "Bảng đã sắp theo ngày.",
+          "Xem có yêu cầu đủ cửa sổ hay không.",
+          "Tháng là bucket theo ngày."
+        ]
+      },
+      {
+        "id": "pd.pitfall",
+        "pillar": "pitfall",
+        "required": true,
+        "prompt": "Ngăn bốn lỗi wrangling",
+        "variantSetId": "pd.pitfall.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "pd.pitfall.fixtures"
+        },
+        "hints": [
+          "So khóa trước/sau merge.",
+          "Phân tách đếm dòng và đếm ô.",
+          "Index có thể mang khóa thật."
+        ]
+      },
+      {
+        "id": "pd.revenue",
+        "pillar": "practice",
+        "required": true,
+        "prompt": "Lập báo cáo doanh thu từ CSV",
+        "variantSetId": "pd.revenue.variants",
+        "validator": {
+          "id": "runtime.code",
+          "version": 1,
+          "fixtureRef": "pd.revenue.fixtures"
+        },
+        "hints": [
+          "Một đơn chỉ thuộc một nhóm trong mỗi chiều.",
+          "Nhóm ngày theo tháng.",
+          "Đối chiếu tổng theo từng chiều."
+        ]
+      },
+      {
+        "id": "pd.join",
+        "pillar": "practice",
+        "required": true,
+        "prompt": "Ghép customer, order và product",
+        "variantSetId": "pd.join.variants",
+        "validator": {
+          "id": "runtime.code",
+          "version": 1,
+          "fixtureRef": "pd.join.fixtures"
+        },
+        "hints": [
+          "Đếm ở từng lần ghép.",
+          "Kiểm khóa độc nhất bên phải.",
+          "Dùng cột khóa đúng mục đích."
+        ]
+      }
+    ],
+    "coverage": [
+      {
+        "section": "objective",
+        "itemIndex": 0,
+        "competencyId": "pd.schema",
+        "challengeIds": [
+          "pd.schema",
+          "pd.join",
+          "pd.revenue"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 0,
+        "competencyId": "pd.schema",
+        "challengeIds": [
+          "pd.schema",
+          "pd.filter"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 1,
+        "competencyId": "pd.io",
+        "challengeIds": [
+          "pd.io"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 2,
+        "competencyId": "pd.schema",
+        "challengeIds": [
+          "pd.schema",
+          "pd.clean"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 3,
+        "competencyId": "pd.filter",
+        "challengeIds": [
+          "pd.filter"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 4,
+        "competencyId": "pd.clean",
+        "challengeIds": [
+          "pd.clean"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 5,
+        "competencyId": "pd.group",
+        "challengeIds": [
+          "pd.group",
+          "pd.revenue"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 6,
+        "competencyId": "pd.join",
+        "challengeIds": [
+          "pd.join",
+          "pd.pitfall"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 7,
+        "competencyId": "pd.reshape",
+        "challengeIds": [
+          "pd.reshape"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 8,
+        "competencyId": "pd.time",
+        "challengeIds": [
+          "pd.time"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 0,
+        "competencyId": "pd.io",
+        "challengeIds": [
+          "pd.io"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 1,
+        "competencyId": "pd.io",
+        "challengeIds": [
+          "pd.io"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 2,
+        "competencyId": "pd.schema",
+        "challengeIds": [
+          "pd.schema"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 3,
+        "competencyId": "pd.filter",
+        "challengeIds": [
+          "pd.filter"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 4,
+        "competencyId": "pd.clean",
+        "challengeIds": [
+          "pd.clean"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 5,
+        "competencyId": "pd.group",
+        "challengeIds": [
+          "pd.group"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 6,
+        "competencyId": "pd.join",
+        "challengeIds": [
+          "pd.join",
+          "pd.reshape"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 7,
+        "competencyId": "pd.reshape",
+        "challengeIds": [
+          "pd.reshape"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 8,
+        "competencyId": "pd.time",
+        "challengeIds": [
+          "pd.time"
+        ]
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 0,
+        "competencyId": "pd.revenue",
+        "challengeIds": [
+          "pd.revenue"
+        ]
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 1,
+        "competencyId": "pd.join",
+        "challengeIds": [
+          "pd.join"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 0,
+        "competencyId": "pd.pitfall",
+        "challengeIds": [
+          "pd.pitfall",
+          "pd.join"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 1,
+        "competencyId": "pd.pitfall",
+        "challengeIds": [
+          "pd.pitfall"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 2,
+        "competencyId": "pd.pitfall",
+        "challengeIds": [
+          "pd.pitfall",
+          "pd.group"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 3,
+        "competencyId": "pd.pitfall",
+        "challengeIds": [
+          "pd.pitfall",
+          "pd.filter"
+        ]
+      },
+      {
+        "section": "doneCriteria",
+        "itemIndex": 0,
+        "competencyId": "pd.revenue",
+        "challengeIds": [
+          "pd.revenue",
+          "pd.join",
+          "pd.reshape"
+        ]
+      }
+    ],
+    "passPolicy": {
+      "requiredPillars": [
+        "essence",
+        "tooling",
+        "pitfall",
+        "practice"
+      ]
+    }
+  },
+  "labs": [
+    {
+      "kind": "table",
+      "id": "pd-inspect",
+      "title": "Đọc schema của CSV",
+      "description": "Tệp CSV bán hàng có một dòng tiêu đề. Ô trống được đọc là giá trị thiếu.",
+      "input": "inspect",
+      "datasets": [
+        {
+          "id": "inspect",
+          "csv": "order_id,customer,revenue\no7,c9,5\no8,c9,\no9,c7,12\no10,c1,0\n"
+        }
+      ],
+      "steps": [
+        {
+          "id": "schema",
+          "label": "Kiểm cột và giá trị thiếu",
+          "code": "df.info(); df.dtypes; df.nunique()",
+          "action": {
+            "op": "inspect",
+            "mode": "schema"
+          },
+          "detail": "So số ô hợp lệ, ô thiếu và giá trị phân biệt."
+        },
+        {
+          "id": "head",
+          "label": "Xem ba dòng đầu",
+          "code": "df.head(3)",
+          "action": {
+            "op": "inspect",
+            "mode": "head"
+          },
+          "detail": "Xem thứ tự gốc trong tệp."
+        },
+        {
+          "id": "sample",
+          "label": "Xem hai dòng mẫu của ví dụ",
+          "code": "df.iloc[[1, 3]]",
+          "action": {
+            "op": "inspect",
+            "mode": "sample"
+          },
+          "detail": "Mô phỏng dùng hai dòng cố định để có thể đối chiếu."
+        },
+        {
+          "id": "describe",
+          "label": "Tóm tắt cột",
+          "code": "df.describe(include=\"all\")",
+          "action": {
+            "op": "inspect",
+            "mode": "describe"
+          },
+          "detail": "Nhìn kiểu, số ô và mean cho cột số."
+        }
+      ]
+    },
+    {
+      "kind": "table",
+      "id": "pd-filter-0",
+      "title": "Đọc chỉ mục và lọc kết hợp",
+      "description": "Giữ khóa đơn hàng cùng doanh thu khi lọc.",
+      "input": "sales",
+      "datasets": [
+        {
+          "id": "sales",
+          "csv": "order_id,customer,product,date,revenue\no1,c1,p1,2026-01-02,10\no2,c1,p2,2026-01-20,20\no3,c2,p1,2026-02-01,5\no4,c2,p2,2026-02-05,15\n"
+        }
+      ],
+      "steps": [
+        {
+          "id": "combined",
+          "label": "Lọc khách c1 và doanh thu đạt ngưỡng",
+          "code": "df.loc[(df.customer == \"c1\") & (df.revenue >= 12)]",
+          "action": {
+            "op": "filter",
+            "conditions": [
+              {
+                "column": "customer",
+                "op": "eq",
+                "value": "c1"
+              },
+              {
+                "column": "revenue",
+                "op": "gte",
+                "value": 12
+              }
+            ]
+          },
+          "detail": "Giữ hàng thỏa cả hai điều kiện."
+        },
+        {
+          "id": "loc",
+          "label": "Chọn đúng nhãn o2",
+          "code": "df.set_index(\"order_id\").loc[\"o2\"]",
+          "action": {
+            "op": "select",
+            "columns": [
+              "order_id",
+              "customer",
+              "product",
+              "date",
+              "revenue"
+            ],
+            "labels": {
+              "key": "order_id",
+              "values": [
+                "o2"
+              ]
+            }
+          },
+          "detail": "loc chọn theo nhãn của chỉ mục."
+        },
+        {
+          "id": "iloc",
+          "label": "Chọn dòng vị trí 0",
+          "code": "df.iloc[0:1]",
+          "action": {
+            "op": "select",
+            "columns": [
+              "order_id",
+              "customer",
+              "product",
+              "date",
+              "revenue"
+            ],
+            "start": 0,
+            "stop": 1
+          },
+          "detail": "iloc dùng vị trí đếm từ 0."
+        },
+        {
+          "id": "columns",
+          "label": "Chỉ giữ hai cột báo cáo",
+          "code": "df.loc[:, [\"order_id\", \"revenue\"]]",
+          "action": {
+            "op": "select",
+            "columns": [
+              "order_id",
+              "revenue"
+            ]
+          },
+          "detail": "Giữ đúng các trường đầu ra."
+        }
+      ]
+    },
+    {
+      "kind": "table",
+      "id": "pd-clean-0",
+      "title": "Chuyển kiểu rồi sắp xếp",
+      "description": "Cột amount ban đầu gồm chuỗi có số và chuỗi nhập sai.",
+      "input": "dirty",
+      "datasets": [
+        {
+          "id": "dirty",
+          "csv": "region,amount,date\nBẮC,007,2026-02-02\nNAM,lỗi,2026-01-02\nBẮC,010,2026-03-02\n"
+        }
+      ],
+      "steps": [
+        {
+          "id": "number",
+          "label": "Đổi amount sang số",
+          "code": "pd.to_numeric(df.amount, errors=\"coerce\")",
+          "action": {
+            "op": "convert",
+            "column": "amount",
+            "mode": "number"
+          },
+          "detail": "Giá trị không đổi được trở thành thiếu."
+        },
+        {
+          "id": "sort",
+          "label": "Sắp từ nhỏ đến lớn",
+          "code": "df.sort_values(\"amount\", na_position=\"last\")",
+          "action": {
+            "op": "sort",
+            "column": "amount",
+            "descending": false
+          },
+          "detail": "Giá trị thiếu nằm cuối."
+        },
+        {
+          "id": "lower",
+          "label": "Đổi chữ thường",
+          "code": "df.region.str.lower()",
+          "action": {
+            "op": "convert",
+            "column": "region",
+            "mode": "lower"
+          },
+          "detail": "Thao tác vector hóa trên cột chuỗi."
+        },
+        {
+          "id": "date",
+          "label": "Kiểm và đọc ngày",
+          "code": "pd.to_datetime(df.date)",
+          "action": {
+            "op": "convert",
+            "column": "date",
+            "mode": "date"
+          },
+          "detail": "Ngày dùng định dạng ISO."
+        },
+        {
+          "id": "month",
+          "label": "Lấy tháng từ ngày",
+          "code": "pd.to_datetime(df.date).dt.to_period(\"M\")",
+          "action": {
+            "op": "convert",
+            "column": "date",
+            "mode": "month"
+          },
+          "detail": "Nhóm thời gian theo YYYY-MM."
+        }
+      ]
+    },
+    {
+      "kind": "table",
+      "id": "pd-group-0",
+      "title": "Size, count và transform",
+      "description": "Một hàng có thể tồn tại dù giá trị doanh thu bị thiếu.",
+      "input": "group",
+      "datasets": [
+        {
+          "id": "group",
+          "csv": "region,revenue\nBắc,8\nBắc,\nNam,4\nNam,10\n"
+        }
+      ],
+      "steps": [
+        {
+          "id": "size",
+          "label": "Đếm mọi dòng theo vùng",
+          "code": "df.groupby(\"region\").size()",
+          "action": {
+            "op": "group",
+            "keys": [
+              "region"
+            ],
+            "value": "revenue",
+            "metric": "size"
+          },
+          "detail": "Size đếm mọi dòng của nhóm."
+        },
+        {
+          "id": "count",
+          "label": "Đếm ô doanh thu hợp lệ",
+          "code": "df.groupby(\"region\").revenue.count()",
+          "action": {
+            "op": "group",
+            "keys": [
+              "region"
+            ],
+            "value": "revenue",
+            "metric": "count"
+          },
+          "detail": "Count bỏ ô thiếu trong cột được đếm."
+        },
+        {
+          "id": "agg",
+          "label": "Tổng doanh thu theo vùng",
+          "code": "df.groupby(\"region\").revenue.agg(\"sum\")",
+          "action": {
+            "op": "group",
+            "keys": [
+              "region"
+            ],
+            "value": "revenue",
+            "metric": "sum"
+          },
+          "detail": "Một dòng cho mỗi vùng."
+        },
+        {
+          "id": "transform",
+          "label": "Đưa mean nhóm về từng dòng",
+          "code": "df.groupby(\"region\").revenue.transform(\"mean\")",
+          "action": {
+            "op": "transform",
+            "key": "region",
+            "value": "revenue"
+          },
+          "detail": "Transform giữ số dòng gốc."
+        }
+      ]
+    },
+    {
+      "kind": "table",
+      "id": "pd-join",
+      "title": "So cardinality khi nối bảng",
+      "description": "Mỗi hàng orders là một đơn hàng. Kiểm khóa bên phải trước khi nối.",
+      "input": "orders",
+      "datasets": [
+        {
+          "id": "orders",
+          "csv": "order_id,customer,product,date,revenue\no1,c1,p1,2026-01-02,10\no2,c1,p2,2026-01-20,20\no3,c2,p1,2026-02-01,5\n"
+        },
+        {
+          "id": "customers",
+          "csv": "customer,region\nc1,Bắc\nc2,Nam\n"
+        },
+        {
+          "id": "duplicates",
+          "csv": "customer,region\nc1,Bắc\nc1,Trung\nc2,Nam\n"
+        },
+        {
+          "id": "products",
+          "csv": "product,category\np1,Đồ uống\np2,Đồ ăn\n"
+        }
+      ],
+      "steps": [
+        {
+          "id": "customers",
+          "label": "Ghép bảng khách hợp lệ",
+          "code": "df.merge(customers, on=\"customer\", how=\"left\", validate=\"many_to_one\")",
+          "action": {
+            "op": "merge",
+            "right": "customers",
+            "key": "customer",
+            "how": "left",
+            "validate": "many_to_one"
+          },
+          "detail": "Giữ đơn hàng bên trái. Xem số dòng và nguồn của từng dòng."
+        },
+        {
+          "id": "duplicate",
+          "label": "Cho phép ghép bảng khách trùng",
+          "code": "df.merge(duplicates, on=\"customer\", how=\"left\", validate=\"many_to_many\")",
+          "action": {
+            "op": "merge",
+            "right": "duplicates",
+            "key": "customer",
+            "how": "left",
+            "validate": "many_to_many"
+          },
+          "detail": "Giữ đơn hàng bên trái. Xem số dòng và nguồn của từng dòng."
+        },
+        {
+          "id": "guard",
+          "label": "Yêu cầu many-to-one với bảng trùng",
+          "code": "df.merge(duplicates, on=\"customer\", how=\"left\", validate=\"many_to_one\")",
+          "action": {
+            "op": "merge",
+            "right": "duplicates",
+            "key": "customer",
+            "how": "left",
+            "validate": "many_to_one"
+          },
+          "detail": "Giữ đơn hàng bên trái. Xem số dòng và nguồn của từng dòng."
+        },
+        {
+          "id": "products",
+          "label": "Ghép danh mục sản phẩm",
+          "code": "df.merge(products, on=\"product\", how=\"left\", validate=\"many_to_one\")",
+          "action": {
+            "op": "merge",
+            "right": "products",
+            "key": "product",
+            "how": "left",
+            "validate": "many_to_one"
+          },
+          "detail": "Giữ đơn hàng bên trái. Xem số dòng và nguồn của từng dòng."
+        }
+      ]
+    },
+    {
+      "kind": "table",
+      "id": "pd-reshape-0",
+      "title": "Đổi bảng dài sang bảng rộng",
+      "description": "Hai dòng Bắc cùng tháng. Hãy xử lý cặp khóa trùng bằng tổng hợp.",
+      "input": "long",
+      "datasets": [
+        {
+          "id": "long",
+          "csv": "region,month,revenue\nBắc,2026-01,5\nBắc,2026-01,7\nNam,2026-02,8\n"
+        },
+        {
+          "id": "extra",
+          "csv": "region,month,revenue\nNam,2026-01,2\n"
+        }
+      ],
+      "steps": [
+        {
+          "id": "pivot",
+          "label": "Pivot trực tiếp",
+          "code": "df.pivot(index=\"region\", columns=\"month\", values=\"revenue\")",
+          "action": {
+            "op": "pivot",
+            "index": "region",
+            "column": "month",
+            "value": "revenue",
+            "aggregate": false
+          },
+          "detail": "Pivot yêu cầu mỗi cặp khóa duy nhất."
+        },
+        {
+          "id": "aggregate",
+          "label": "Dựng pivot_table bằng sum",
+          "code": "df.pivot_table(index=\"region\", columns=\"month\", values=\"revenue\", aggfunc=\"sum\")",
+          "action": {
+            "op": "pivot",
+            "index": "region",
+            "column": "month",
+            "value": "revenue",
+            "aggregate": true
+          },
+          "detail": "Tổng hợp các dòng trùng cặp khóa."
+        },
+        {
+          "id": "melt",
+          "label": "Đưa hai tháng trở về cột",
+          "code": "df.melt(id_vars=\"region\", value_vars=[\"2026-01\",\"2026-02\"])",
+          "action": {
+            "op": "melt",
+            "key": "region",
+            "values": [
+              "2026-01",
+              "2026-02"
+            ]
+          },
+          "detail": "Chạy trên bảng rộng đã tạo."
+        },
+        {
+          "id": "concat",
+          "label": "Nối thêm dòng tháng khác",
+          "code": "pd.concat([df, extra])",
+          "action": {
+            "op": "concat",
+            "right": "extra"
+          },
+          "detail": "Concat xếp bảng theo hàng, căn các cột theo tên."
+        }
+      ]
+    },
+    {
+      "kind": "table",
+      "id": "pd-time-0",
+      "title": "Tóm tắt chuỗi ngày",
+      "description": "Dữ liệu đã sắp theo ngày. So cửa sổ hai lượt, cửa sổ mở rộng và nhóm theo tháng.",
+      "input": "daily",
+      "datasets": [
+        {
+          "id": "daily",
+          "csv": "date,revenue\n2026-01-01,2\n2026-01-05,4\n2026-02-01,6\n"
+        }
+      ],
+      "steps": [
+        {
+          "id": "rolling",
+          "label": "Mean hai lượt gần nhất",
+          "code": "df.revenue.rolling(2).mean()",
+          "action": {
+            "op": "window",
+            "value": "revenue",
+            "mode": "rolling",
+            "width": 2
+          },
+          "detail": "Giá trị đầu thiếu vì chưa đủ hai lượt."
+        },
+        {
+          "id": "expanding",
+          "label": "Mean cộng dồn",
+          "code": "df.revenue.expanding().mean()",
+          "action": {
+            "op": "window",
+            "value": "revenue",
+            "mode": "expanding",
+            "width": 2
+          },
+          "detail": "Mỗi vị trí dùng tất cả lượt từ đầu."
+        },
+        {
+          "id": "resample",
+          "label": "Tổng theo tháng",
+          "code": "df.assign(date=pd.to_datetime(df.date)).set_index(\"date\").revenue.resample(\"MS\").sum()",
+          "action": {
+            "op": "resample",
+            "date": "date",
+            "value": "revenue"
+          },
+          "detail": "Nhóm theo đầu tháng, ghép các ngày ở cùng tháng."
+        }
+      ]
+    },
+    {
+      "kind": "table",
+      "id": "pd-revenue-0",
+      "title": "Lập ba báo cáo doanh thu",
+      "description": "Tệp sales có mã đơn, khách, sản phẩm, ngày đặt và doanh thu. Kết quả dùng một hàng cho mỗi nhóm trong từng chiều.",
+      "input": "sales",
+      "datasets": [
+        {
+          "id": "sales",
+          "csv": "order_id,customer,product,date,revenue\no7,c7,p7,2026-02-20,6\no8,c7,p8,2026-03-01,14\no9,c8,p7,2026-03-08,9\n"
+        }
+      ],
+      "steps": [
+        {
+          "id": "month",
+          "label": "Thêm báo cáo theo tháng",
+          "code": "df.assign(date=pd.to_datetime(df.date)).set_index(\"date\").revenue.resample(\"MS\").sum()",
+          "detail": "Mỗi hàng kết quả là một tháng. Nhóm ngày theo lịch.",
+          "action": {
+            "op": "revenue_part",
+            "dimension": "month",
+            "key": "date",
+            "value": "revenue"
+          }
+        },
+        {
+          "id": "customer",
+          "label": "Thêm báo cáo theo khách",
+          "code": "df.groupby(\"customer\").revenue.sum()",
+          "detail": "Cộng doanh thu các đơn có cùng mã khách.",
+          "action": {
+            "op": "revenue_part",
+            "dimension": "customer",
+            "key": "customer",
+            "value": "revenue"
+          }
+        },
+        {
+          "id": "product",
+          "label": "Thêm báo cáo theo sản phẩm",
+          "code": "df.groupby(\"product\").revenue.sum()",
+          "detail": "Cộng doanh thu các đơn có cùng mã sản phẩm.",
+          "action": {
+            "op": "revenue_part",
+            "dimension": "product",
+            "key": "product",
+            "value": "revenue"
+          }
+        }
+      ]
+    }
+  ],
+  "guide": {
+    "intro": "Bạn cần biến tệp bán hàng thành báo cáo đáng tin. Hãy xem schema, theo dấu dòng khi ghép và đối chiếu mức hạt trước khi tổng hợp.",
+    "next": "Thử ghép với khóa trùng để nhìn dòng bị nhân, rồi vào Bản chất và Thực hành để xử lý dữ liệu mới.",
+    "methods": [
+      {
+        "label": "Kiểm tệp và schema",
+        "description": "CSV thật được đọc trong lab. Ghép reader/writer cho Excel, JSON, SQL và Parquet là bài chọn API có cấu trúc."
+      },
+      {
+        "label": "Giữ mức hạt",
+        "description": "Một hàng là một đơn. Count bỏ ô thiếu trong cột, size giữ số dòng. Kiểm khóa trước khi merge; pandas có thể ghép hai khóa null."
+      },
+      {
+        "label": "Dựng bảng báo cáo",
+        "description": "Dùng pivot_table khi cặp khóa trùng, melt khi cần về bảng dài. Cửa sổ trượt khác cửa sổ mở rộng và nhóm theo bucket thời gian."
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "pandas.merge",
+      "title": "pandas · merge",
+      "publisher": "pandas",
+      "url": "https://pandas.pydata.org/docs/reference/api/pandas.merge.html",
+      "purpose": "Kiểm cardinality và khóa null.",
+      "versionScope": "3.1.1",
+      "retrievedOn": "2026-11-25",
+      "topicIds": [
+        3
+      ],
+      "licenseStatus": "reference_link_only_no_copied_assets",
+      "attribution": "pandas",
+      "notes": "Đối chiếu quy ước. Dữ liệu học tập do dự án tạo."
+    },
+    {
+      "id": "pandas.describe",
+      "title": "pandas · describe",
+      "publisher": "pandas",
+      "url": "https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.describe.html",
+      "purpose": "Phân biệt thống kê số với thống kê cột nhãn.",
+      "versionScope": "3.1.1",
+      "retrievedOn": "2026-11-25",
+      "topicIds": [
+        3
+      ],
+      "licenseStatus": "reference_link_only_no_copied_assets",
+      "attribution": "pandas",
+      "notes": "Đối chiếu quy ước. Dữ liệu học tập do dự án tạo."
+    }
+  ],
+  "variantSets": [
+    {
+      "id": "pd.schema.variants",
+      "fixtureRef": "pd.schema.fixtures",
+      "variants": [
+        {
+          "id": "pd.schema.a",
+          "context": "Xem schema để kiểm số khách phân biệt.",
+          "solution": "Bốn dòng nêu ba khách phân biệt. Revenue có một ô thiếu và ba giá trị hợp lệ.",
+          "fields": [
+            {
+              "kind": "number",
+              "id": "missing",
+              "label": "Số ô revenue bị thiếu",
+              "expected": 1,
+              "feedback": "So số dòng với số ô hợp lệ.",
+              "tolerance": 0
+            },
+            {
+              "kind": "number",
+              "id": "customers",
+              "label": "Số khách phân biệt",
+              "expected": 3,
+              "feedback": "Đếm từng mã khác nhau đúng một lần.",
+              "tolerance": 0
+            }
+          ],
+          "exercise": {
+            "kind": "table",
+            "lab": {
+              "kind": "table",
+              "id": "pd-inspect",
+              "title": "Đọc schema của CSV",
+              "description": "Tệp CSV bán hàng có một dòng tiêu đề. Ô trống được đọc là giá trị thiếu.",
+              "input": "inspect",
+              "datasets": [
+                {
+                  "id": "inspect",
+                  "csv": "order_id,customer,revenue\no7,c9,5\no8,c9,\no9,c7,12\no10,c1,0\n"
+                }
+              ],
+              "steps": [
+                {
+                  "id": "schema",
+                  "label": "Kiểm cột và giá trị thiếu",
+                  "code": "df.info(); df.dtypes; df.nunique()",
+                  "action": {
+                    "op": "inspect",
+                    "mode": "schema"
+                  },
+                  "detail": "So số ô hợp lệ, ô thiếu và giá trị phân biệt."
+                },
+                {
+                  "id": "head",
+                  "label": "Xem ba dòng đầu",
+                  "code": "df.head(3)",
+                  "action": {
+                    "op": "inspect",
+                    "mode": "head"
+                  },
+                  "detail": "Xem thứ tự gốc trong tệp."
+                },
+                {
+                  "id": "sample",
+                  "label": "Xem hai dòng mẫu của ví dụ",
+                  "code": "df.iloc[[1, 3]]",
+                  "action": {
+                    "op": "inspect",
+                    "mode": "sample"
+                  },
+                  "detail": "Mô phỏng dùng hai dòng cố định để có thể đối chiếu."
+                },
+                {
+                  "id": "describe",
+                  "label": "Tóm tắt cột",
+                  "code": "df.describe(include=\"all\")",
+                  "action": {
+                    "op": "inspect",
+                    "mode": "describe"
+                  },
+                  "detail": "Nhìn kiểu, số ô và mean cho cột số."
+                }
+              ]
+            },
+            "expected": {
+              "columns": [
+                "column",
+                "type",
+                "valid",
+                "missing",
+                "unique"
+              ],
+              "rows": [
+                [
+                  "order_id",
+                  "object",
+                  4,
+                  0,
+                  4
+                ],
+                [
+                  "customer",
+                  "object",
+                  4,
+                  0,
+                  3
+                ],
+                [
+                  "revenue",
+                  "number",
+                  3,
+                  1,
+                  3
+                ]
+              ],
+              "ignoreRowOrder": false
+            },
+            "solution": [
+              "schema"
+            ],
+            "feedback": "Chọn kiểm schema, thay vì chỉ xem vài dòng."
+          }
+        },
+        {
+          "id": "pd.schema.b",
+          "context": "Xem schema để kiểm giá trị thiếu của revenue.",
+          "solution": "Bốn dòng nêu ba khách phân biệt. Revenue có một ô thiếu và ba giá trị hợp lệ.",
+          "fields": [
+            {
+              "kind": "number",
+              "id": "missing",
+              "label": "Số ô revenue bị thiếu",
+              "expected": 1,
+              "feedback": "So số dòng với số ô hợp lệ.",
+              "tolerance": 0
+            },
+            {
+              "kind": "number",
+              "id": "customers",
+              "label": "Số khách phân biệt",
+              "expected": 3,
+              "feedback": "Đếm từng mã khác nhau đúng một lần.",
+              "tolerance": 0
+            }
+          ],
+          "exercise": {
+            "kind": "table",
+            "lab": {
+              "kind": "table",
+              "id": "pd-inspect",
+              "title": "Đọc schema của CSV",
+              "description": "Tệp CSV bán hàng có một dòng tiêu đề. Ô trống được đọc là giá trị thiếu.",
+              "input": "inspect",
+              "datasets": [
+                {
+                  "id": "inspect",
+                  "csv": "order_id,customer,revenue\no7,c9,5\no8,c9,\no9,c7,12\no10,c1,0\n"
+                }
+              ],
+              "steps": [
+                {
+                  "id": "schema",
+                  "label": "Kiểm cột và giá trị thiếu",
+                  "code": "df.info(); df.dtypes; df.nunique()",
+                  "action": {
+                    "op": "inspect",
+                    "mode": "schema"
+                  },
+                  "detail": "So số ô hợp lệ, ô thiếu và giá trị phân biệt."
+                },
+                {
+                  "id": "head",
+                  "label": "Xem ba dòng đầu",
+                  "code": "df.head(3)",
+                  "action": {
+                    "op": "inspect",
+                    "mode": "head"
+                  },
+                  "detail": "Xem thứ tự gốc trong tệp."
+                },
+                {
+                  "id": "sample",
+                  "label": "Xem hai dòng mẫu của ví dụ",
+                  "code": "df.iloc[[1, 3]]",
+                  "action": {
+                    "op": "inspect",
+                    "mode": "sample"
+                  },
+                  "detail": "Mô phỏng dùng hai dòng cố định để có thể đối chiếu."
+                },
+                {
+                  "id": "describe",
+                  "label": "Tóm tắt cột",
+                  "code": "df.describe(include=\"all\")",
+                  "action": {
+                    "op": "inspect",
+                    "mode": "describe"
+                  },
+                  "detail": "Nhìn kiểu, số ô và mean cho cột số."
+                }
+              ]
+            },
+            "expected": {
+              "columns": [
+                "column",
+                "type",
+                "valid",
+                "missing",
+                "unique"
+              ],
+              "rows": [
+                [
+                  "order_id",
+                  "object",
+                  4,
+                  0,
+                  4
+                ],
+                [
+                  "customer",
+                  "object",
+                  4,
+                  0,
+                  3
+                ],
+                [
+                  "revenue",
+                  "number",
+                  3,
+                  1,
+                  3
+                ]
+              ],
+              "ignoreRowOrder": false
+            },
+            "solution": [
+              "schema"
+            ],
+            "feedback": "Chọn kiểm schema, thay vì chỉ xem vài dòng."
+          }
+        }
+      ]
+    },
+    {
+      "id": "pd.io.variants",
+      "fixtureRef": "pd.io.fixtures",
+      "variants": [
+        {
+          "id": "pd.io.a",
+          "context": "Chuẩn bị dữ liệu bán hàng. Chọn API đọc từng nguồn và API ghi Excel.",
+          "solution": "Đọc bằng cặp API tương ứng từng định dạng. Ghi bảng chia sẻ bằng to_excel.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "csv",
+              "label": "Đọc tệp CSV",
+              "expected": "csv",
+              "options": [
+                {
+                  "id": "csv",
+                  "label": "pd.read_csv()"
+                },
+                {
+                  "id": "json",
+                  "label": "pd.read_json()"
+                },
+                {
+                  "id": "excel",
+                  "label": "pd.read_excel()"
+                }
+              ],
+              "feedback": "Đối chiếu yêu cầu với schema và đầu ra của thao tác đó."
+            },
+            {
+              "kind": "choice",
+              "id": "excel",
+              "label": "Đọc workbook Excel",
+              "expected": "excel",
+              "options": [
+                {
+                  "id": "json",
+                  "label": "pd.read_json()"
+                },
+                {
+                  "id": "excel",
+                  "label": "pd.read_excel()"
+                },
+                {
+                  "id": "csv",
+                  "label": "pd.read_csv()"
+                }
+              ],
+              "feedback": "Đối chiếu yêu cầu với schema và đầu ra của thao tác đó."
+            },
+            {
+              "kind": "choice",
+              "id": "json",
+              "label": "Đọc JSON",
+              "expected": "json",
+              "options": [
+                {
+                  "id": "csv",
+                  "label": "pd.read_csv()"
+                },
+                {
+                  "id": "json",
+                  "label": "pd.read_json()"
+                },
+                {
+                  "id": "parquet",
+                  "label": "pd.read_parquet()"
+                }
+              ],
+              "feedback": "Đối chiếu yêu cầu với schema và đầu ra của thao tác đó."
+            },
+            {
+              "kind": "choice",
+              "id": "sql",
+              "label": "Đọc kết quả truy vấn qua kết nối SQL",
+              "expected": "sql",
+              "options": [
+                {
+                  "id": "parquet",
+                  "label": "pd.read_parquet()"
+                },
+                {
+                  "id": "csv",
+                  "label": "pd.read_csv()"
+                },
+                {
+                  "id": "sql",
+                  "label": "pd.read_sql()"
+                }
+              ],
+              "feedback": "Đối chiếu yêu cầu với schema và đầu ra của thao tác đó."
+            },
+            {
+              "kind": "choice",
+              "id": "parquet",
+              "label": "Đọc Parquet",
+              "expected": "parquet",
+              "options": [
+                {
+                  "id": "parquet",
+                  "label": "pd.read_parquet()"
+                },
+                {
+                  "id": "sql",
+                  "label": "pd.read_sql()"
+                },
+                {
+                  "id": "excel",
+                  "label": "pd.read_excel()"
+                }
+              ],
+              "feedback": "Đối chiếu yêu cầu với schema và đầu ra của thao tác đó."
+            },
+            {
+              "kind": "choice",
+              "id": "write",
+              "label": "Ghi báo cáo sang Excel",
+              "expected": "excel",
+              "options": [
+                {
+                  "id": "csv",
+                  "label": "df.to_csv()"
+                },
+                {
+                  "id": "excel",
+                  "label": "df.to_excel()"
+                },
+                {
+                  "id": "parquet",
+                  "label": "df.to_parquet()"
+                }
+              ],
+              "feedback": "Đối chiếu yêu cầu với schema và đầu ra của thao tác đó."
+            }
+          ]
+        },
+        {
+          "id": "pd.io.b",
+          "context": "Chuẩn bị bảng cho dữ liệu sự kiện. Chọn API đọc từng nguồn và API ghi Parquet.",
+          "solution": "Đọc bằng cặp API tương ứng từng định dạng. Ghi cột phân tích qua to_parquet.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "csv",
+              "label": "Đọc tệp CSV",
+              "expected": "csv",
+              "options": [
+                {
+                  "id": "csv",
+                  "label": "pd.read_csv()"
+                },
+                {
+                  "id": "json",
+                  "label": "pd.read_json()"
+                },
+                {
+                  "id": "excel",
+                  "label": "pd.read_excel()"
+                }
+              ],
+              "feedback": "Đối chiếu yêu cầu với schema và đầu ra của thao tác đó."
+            },
+            {
+              "kind": "choice",
+              "id": "excel",
+              "label": "Đọc workbook Excel",
+              "expected": "excel",
+              "options": [
+                {
+                  "id": "json",
+                  "label": "pd.read_json()"
+                },
+                {
+                  "id": "excel",
+                  "label": "pd.read_excel()"
+                },
+                {
+                  "id": "csv",
+                  "label": "pd.read_csv()"
+                }
+              ],
+              "feedback": "Đối chiếu yêu cầu với schema và đầu ra của thao tác đó."
+            },
+            {
+              "kind": "choice",
+              "id": "json",
+              "label": "Đọc JSON",
+              "expected": "json",
+              "options": [
+                {
+                  "id": "csv",
+                  "label": "pd.read_csv()"
+                },
+                {
+                  "id": "json",
+                  "label": "pd.read_json()"
+                },
+                {
+                  "id": "parquet",
+                  "label": "pd.read_parquet()"
+                }
+              ],
+              "feedback": "Đối chiếu yêu cầu với schema và đầu ra của thao tác đó."
+            },
+            {
+              "kind": "choice",
+              "id": "sql",
+              "label": "Đọc kết quả truy vấn qua kết nối SQL",
+              "expected": "sql",
+              "options": [
+                {
+                  "id": "parquet",
+                  "label": "pd.read_parquet()"
+                },
+                {
+                  "id": "csv",
+                  "label": "pd.read_csv()"
+                },
+                {
+                  "id": "sql",
+                  "label": "pd.read_sql()"
+                }
+              ],
+              "feedback": "Đối chiếu yêu cầu với schema và đầu ra của thao tác đó."
+            },
+            {
+              "kind": "choice",
+              "id": "parquet",
+              "label": "Đọc Parquet",
+              "expected": "parquet",
+              "options": [
+                {
+                  "id": "parquet",
+                  "label": "pd.read_parquet()"
+                },
+                {
+                  "id": "sql",
+                  "label": "pd.read_sql()"
+                },
+                {
+                  "id": "excel",
+                  "label": "pd.read_excel()"
+                }
+              ],
+              "feedback": "Đối chiếu yêu cầu với schema và đầu ra của thao tác đó."
+            },
+            {
+              "kind": "choice",
+              "id": "write",
+              "label": "Ghi báo cáo sang Parquet",
+              "expected": "parquet",
+              "options": [
+                {
+                  "id": "csv",
+                  "label": "df.to_csv()"
+                },
+                {
+                  "id": "excel",
+                  "label": "df.to_excel()"
+                },
+                {
+                  "id": "parquet",
+                  "label": "df.to_parquet()"
+                }
+              ],
+              "feedback": "Đối chiếu yêu cầu với schema và đầu ra của thao tác đó."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pd.filter.variants",
+      "fixtureRef": "pd.filter.fixtures",
+      "variants": [
+        {
+          "id": "pd.filter.a",
+          "context": "Chọn các đơn của khách c1 có doanh thu ít nhất 12 và giữ cột order_id, revenue.",
+          "solution": "Đơn o2 thỏa cả hai điều kiện. loc dùng nhãn hoặc mask, còn iloc dùng vị trí.",
+          "fields": [
+            {
+              "kind": "number",
+              "id": "rows",
+              "label": "Số dòng hợp lệ",
+              "expected": 1,
+              "feedback": "Áp dụng cả khách và ngưỡng doanh thu.",
+              "tolerance": 0
+            },
+            {
+              "kind": "choice",
+              "id": "position",
+              "label": "Chọn API lấy hàng theo vị trí",
+              "expected": "iloc",
+              "options": [
+                {
+                  "id": "iloc",
+                  "label": "df.iloc[]"
+                },
+                {
+                  "id": "loc",
+                  "label": "df.loc[]"
+                },
+                {
+                  "id": "group",
+                  "label": "df.groupby()"
+                }
+              ],
+              "feedback": "Đối chiếu yêu cầu với schema và đầu ra của thao tác đó."
+            }
+          ],
+          "exercise": {
+            "kind": "table",
+            "lab": {
+              "kind": "table",
+              "id": "pd-filter-0",
+              "title": "Đọc chỉ mục và lọc kết hợp",
+              "description": "Giữ khóa đơn hàng cùng doanh thu khi lọc.",
+              "input": "sales",
+              "datasets": [
+                {
+                  "id": "sales",
+                  "csv": "order_id,customer,product,date,revenue\no1,c1,p1,2026-01-02,10\no2,c1,p2,2026-01-20,20\no3,c2,p1,2026-02-01,5\no4,c2,p2,2026-02-05,15\n"
+                }
+              ],
+              "steps": [
+                {
+                  "id": "combined",
+                  "label": "Lọc khách c1 và doanh thu đạt ngưỡng",
+                  "code": "df.loc[(df.customer == \"c1\") & (df.revenue >= 12)]",
+                  "action": {
+                    "op": "filter",
+                    "conditions": [
+                      {
+                        "column": "customer",
+                        "op": "eq",
+                        "value": "c1"
+                      },
+                      {
+                        "column": "revenue",
+                        "op": "gte",
+                        "value": 12
+                      }
+                    ]
+                  },
+                  "detail": "Giữ hàng thỏa cả hai điều kiện."
+                },
+                {
+                  "id": "loc",
+                  "label": "Chọn đúng nhãn o2",
+                  "code": "df.set_index(\"order_id\").loc[\"o2\"]",
+                  "action": {
+                    "op": "select",
+                    "columns": [
+                      "order_id",
+                      "customer",
+                      "product",
+                      "date",
+                      "revenue"
+                    ],
+                    "labels": {
+                      "key": "order_id",
+                      "values": [
+                        "o2"
+                      ]
+                    }
+                  },
+                  "detail": "loc chọn theo nhãn của chỉ mục."
+                },
+                {
+                  "id": "iloc",
+                  "label": "Chọn dòng vị trí 0",
+                  "code": "df.iloc[0:1]",
+                  "action": {
+                    "op": "select",
+                    "columns": [
+                      "order_id",
+                      "customer",
+                      "product",
+                      "date",
+                      "revenue"
+                    ],
+                    "start": 0,
+                    "stop": 1
+                  },
+                  "detail": "iloc dùng vị trí đếm từ 0."
+                },
+                {
+                  "id": "columns",
+                  "label": "Chỉ giữ hai cột báo cáo",
+                  "code": "df.loc[:, [\"order_id\", \"revenue\"]]",
+                  "action": {
+                    "op": "select",
+                    "columns": [
+                      "order_id",
+                      "revenue"
+                    ]
+                  },
+                  "detail": "Giữ đúng các trường đầu ra."
+                }
+              ]
+            },
+            "expected": {
+              "columns": [
+                "order_id",
+                "revenue"
+              ],
+              "rows": [
+                [
+                  "o2",
+                  20
+                ]
+              ],
+              "ignoreRowOrder": false
+            },
+            "solution": [
+              "combined",
+              "columns"
+            ],
+            "feedback": "Giữ cả hai điều kiện và đúng hai cột được yêu cầu.",
+            "requiredSteps": [
+              "combined"
+            ]
+          }
+        },
+        {
+          "id": "pd.filter.b",
+          "context": "Chọn các đơn của khách c1 có doanh thu ít nhất 10 và giữ cột order_id, revenue.",
+          "solution": "Đơn o2 thỏa cả hai điều kiện. loc dùng nhãn hoặc mask, còn iloc dùng vị trí.",
+          "fields": [
+            {
+              "kind": "number",
+              "id": "rows",
+              "label": "Số dòng hợp lệ",
+              "expected": 1,
+              "feedback": "Áp dụng cả khách và ngưỡng doanh thu.",
+              "tolerance": 0
+            },
+            {
+              "kind": "choice",
+              "id": "position",
+              "label": "Chọn API lấy hàng theo vị trí",
+              "expected": "iloc",
+              "options": [
+                {
+                  "id": "iloc",
+                  "label": "df.iloc[]"
+                },
+                {
+                  "id": "loc",
+                  "label": "df.loc[]"
+                },
+                {
+                  "id": "group",
+                  "label": "df.groupby()"
+                }
+              ],
+              "feedback": "Đối chiếu yêu cầu với schema và đầu ra của thao tác đó."
+            }
+          ],
+          "exercise": {
+            "kind": "table",
+            "lab": {
+              "kind": "table",
+              "id": "pd-filter-1",
+              "title": "Đọc chỉ mục và lọc kết hợp",
+              "description": "Giữ khóa đơn hàng cùng doanh thu khi lọc.",
+              "input": "sales",
+              "datasets": [
+                {
+                  "id": "sales",
+                  "csv": "order_id,customer,product,date,revenue\no1,c1,p1,2026-01-02,8\no2,c1,p2,2026-01-20,14\no3,c2,p1,2026-02-01,7\no4,c2,p2,2026-02-05,11\n"
+                }
+              ],
+              "steps": [
+                {
+                  "id": "combined",
+                  "label": "Lọc khách c1 và doanh thu đạt ngưỡng",
+                  "code": "df.loc[(df.customer == \"c1\") & (df.revenue >= 10)]",
+                  "action": {
+                    "op": "filter",
+                    "conditions": [
+                      {
+                        "column": "customer",
+                        "op": "eq",
+                        "value": "c1"
+                      },
+                      {
+                        "column": "revenue",
+                        "op": "gte",
+                        "value": 10
+                      }
+                    ]
+                  },
+                  "detail": "Giữ hàng thỏa cả hai điều kiện."
+                },
+                {
+                  "id": "loc",
+                  "label": "Chọn đúng nhãn o2",
+                  "code": "df.set_index(\"order_id\").loc[\"o2\"]",
+                  "action": {
+                    "op": "select",
+                    "columns": [
+                      "order_id",
+                      "customer",
+                      "product",
+                      "date",
+                      "revenue"
+                    ],
+                    "labels": {
+                      "key": "order_id",
+                      "values": [
+                        "o2"
+                      ]
+                    }
+                  },
+                  "detail": "loc chọn theo nhãn của chỉ mục."
+                },
+                {
+                  "id": "iloc",
+                  "label": "Chọn dòng vị trí 0",
+                  "code": "df.iloc[0:1]",
+                  "action": {
+                    "op": "select",
+                    "columns": [
+                      "order_id",
+                      "customer",
+                      "product",
+                      "date",
+                      "revenue"
+                    ],
+                    "start": 0,
+                    "stop": 1
+                  },
+                  "detail": "iloc dùng vị trí đếm từ 0."
+                },
+                {
+                  "id": "columns",
+                  "label": "Chỉ giữ hai cột báo cáo",
+                  "code": "df.loc[:, [\"order_id\", \"revenue\"]]",
+                  "action": {
+                    "op": "select",
+                    "columns": [
+                      "order_id",
+                      "revenue"
+                    ]
+                  },
+                  "detail": "Giữ đúng các trường đầu ra."
+                }
+              ]
+            },
+            "expected": {
+              "columns": [
+                "order_id",
+                "revenue"
+              ],
+              "rows": [
+                [
+                  "o2",
+                  14
+                ]
+              ],
+              "ignoreRowOrder": false
+            },
+            "solution": [
+              "combined",
+              "columns"
+            ],
+            "feedback": "Giữ cả hai điều kiện và đúng hai cột được yêu cầu.",
+            "requiredSteps": [
+              "combined"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "pd.clean.variants",
+      "fixtureRef": "pd.clean.fixtures",
+      "variants": [
+        {
+          "id": "pd.clean.a",
+          "context": "Chuyển amount sang số và sắp tăng dần, ô thiếu nằm cuối.",
+          "solution": "Chuyển bằng to_numeric. Sắp sau khi chuyển để số được so theo giá trị.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "date",
+              "label": "Hàm dùng để đọc date",
+              "expected": "datetime",
+              "options": [
+                {
+                  "id": "datetime",
+                  "label": "pd.to_datetime()"
+                },
+                {
+                  "id": "numeric",
+                  "label": "pd.to_numeric()"
+                },
+                {
+                  "id": "sort",
+                  "label": "sort_values()"
+                }
+              ],
+              "feedback": "Đối chiếu yêu cầu với schema và đầu ra của thao tác đó."
+            },
+            {
+              "kind": "choice",
+              "id": "text",
+              "label": "Thao tác chuẩn hóa vùng",
+              "expected": "lower",
+              "options": [
+                {
+                  "id": "lower",
+                  "label": "df.region.str.lower()"
+                },
+                {
+                  "id": "index",
+                  "label": "df.reset_index()"
+                },
+                {
+                  "id": "count",
+                  "label": "df.region.size"
+                }
+              ],
+              "feedback": "Đối chiếu yêu cầu với schema và đầu ra của thao tác đó."
+            }
+          ],
+          "exercise": {
+            "kind": "table",
+            "lab": {
+              "kind": "table",
+              "id": "pd-clean-0",
+              "title": "Chuyển kiểu rồi sắp xếp",
+              "description": "Cột amount ban đầu gồm chuỗi có số và chuỗi nhập sai.",
+              "input": "dirty",
+              "datasets": [
+                {
+                  "id": "dirty",
+                  "csv": "region,amount,date\nBẮC,007,2026-02-02\nNAM,lỗi,2026-01-02\nBẮC,010,2026-03-02\n"
+                }
+              ],
+              "steps": [
+                {
+                  "id": "number",
+                  "label": "Đổi amount sang số",
+                  "code": "pd.to_numeric(df.amount, errors=\"coerce\")",
+                  "action": {
+                    "op": "convert",
+                    "column": "amount",
+                    "mode": "number"
+                  },
+                  "detail": "Giá trị không đổi được trở thành thiếu."
+                },
+                {
+                  "id": "sort",
+                  "label": "Sắp từ nhỏ đến lớn",
+                  "code": "df.sort_values(\"amount\", na_position=\"last\")",
+                  "action": {
+                    "op": "sort",
+                    "column": "amount",
+                    "descending": false
+                  },
+                  "detail": "Giá trị thiếu nằm cuối."
+                },
+                {
+                  "id": "lower",
+                  "label": "Đổi chữ thường",
+                  "code": "df.region.str.lower()",
+                  "action": {
+                    "op": "convert",
+                    "column": "region",
+                    "mode": "lower"
+                  },
+                  "detail": "Thao tác vector hóa trên cột chuỗi."
+                },
+                {
+                  "id": "date",
+                  "label": "Kiểm và đọc ngày",
+                  "code": "pd.to_datetime(df.date)",
+                  "action": {
+                    "op": "convert",
+                    "column": "date",
+                    "mode": "date"
+                  },
+                  "detail": "Ngày dùng định dạng ISO."
+                },
+                {
+                  "id": "month",
+                  "label": "Lấy tháng từ ngày",
+                  "code": "pd.to_datetime(df.date).dt.to_period(\"M\")",
+                  "action": {
+                    "op": "convert",
+                    "column": "date",
+                    "mode": "month"
+                  },
+                  "detail": "Nhóm thời gian theo YYYY-MM."
+                }
+              ]
+            },
+            "expected": {
+              "columns": [
+                "region",
+                "amount",
+                "date"
+              ],
+              "rows": [
+                [
+                  "BẮC",
+                  7,
+                  "2026-02-02"
+                ],
+                [
+                  "BẮC",
+                  10,
+                  "2026-03-02"
+                ],
+                [
+                  "NAM",
+                  null,
+                  "2026-01-02"
+                ]
+              ],
+              "ignoreRowOrder": false
+            },
+            "solution": [
+              "number",
+              "sort"
+            ],
+            "feedback": "Thực hiện chuyển kiểu và sắp xếp theo amount."
+          }
+        },
+        {
+          "id": "pd.clean.b",
+          "context": "Chuyển amount sang số và sắp tăng dần, ô thiếu nằm cuối.",
+          "solution": "Chuyển bằng to_numeric. Sắp sau khi chuyển để số được so theo giá trị.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "date",
+              "label": "Hàm dùng để đọc date",
+              "expected": "datetime",
+              "options": [
+                {
+                  "id": "datetime",
+                  "label": "pd.to_datetime()"
+                },
+                {
+                  "id": "numeric",
+                  "label": "pd.to_numeric()"
+                },
+                {
+                  "id": "sort",
+                  "label": "sort_values()"
+                }
+              ],
+              "feedback": "Đối chiếu yêu cầu với schema và đầu ra của thao tác đó."
+            },
+            {
+              "kind": "choice",
+              "id": "text",
+              "label": "Thao tác chuẩn hóa vùng",
+              "expected": "lower",
+              "options": [
+                {
+                  "id": "lower",
+                  "label": "df.region.str.lower()"
+                },
+                {
+                  "id": "index",
+                  "label": "df.reset_index()"
+                },
+                {
+                  "id": "count",
+                  "label": "df.region.size"
+                }
+              ],
+              "feedback": "Đối chiếu yêu cầu với schema và đầu ra của thao tác đó."
+            }
+          ],
+          "exercise": {
+            "kind": "table",
+            "lab": {
+              "kind": "table",
+              "id": "pd-clean-1",
+              "title": "Chuyển kiểu rồi sắp xếp",
+              "description": "Cột amount ban đầu gồm chuỗi có số và chuỗi nhập sai.",
+              "input": "dirty",
+              "datasets": [
+                {
+                  "id": "dirty",
+                  "csv": "region,amount,date\nBẮC,009,2026-02-03\nNAM,khuyết,2026-01-03\nBẮC,002,2026-03-03\n"
+                }
+              ],
+              "steps": [
+                {
+                  "id": "number",
+                  "label": "Đổi amount sang số",
+                  "code": "pd.to_numeric(df.amount, errors=\"coerce\")",
+                  "action": {
+                    "op": "convert",
+                    "column": "amount",
+                    "mode": "number"
+                  },
+                  "detail": "Giá trị không đổi được trở thành thiếu."
+                },
+                {
+                  "id": "sort",
+                  "label": "Sắp từ nhỏ đến lớn",
+                  "code": "df.sort_values(\"amount\", na_position=\"last\")",
+                  "action": {
+                    "op": "sort",
+                    "column": "amount",
+                    "descending": false
+                  },
+                  "detail": "Giá trị thiếu nằm cuối."
+                },
+                {
+                  "id": "lower",
+                  "label": "Đổi chữ thường",
+                  "code": "df.region.str.lower()",
+                  "action": {
+                    "op": "convert",
+                    "column": "region",
+                    "mode": "lower"
+                  },
+                  "detail": "Thao tác vector hóa trên cột chuỗi."
+                },
+                {
+                  "id": "date",
+                  "label": "Kiểm và đọc ngày",
+                  "code": "pd.to_datetime(df.date)",
+                  "action": {
+                    "op": "convert",
+                    "column": "date",
+                    "mode": "date"
+                  },
+                  "detail": "Ngày dùng định dạng ISO."
+                },
+                {
+                  "id": "month",
+                  "label": "Lấy tháng từ ngày",
+                  "code": "pd.to_datetime(df.date).dt.to_period(\"M\")",
+                  "action": {
+                    "op": "convert",
+                    "column": "date",
+                    "mode": "month"
+                  },
+                  "detail": "Nhóm thời gian theo YYYY-MM."
+                }
+              ]
+            },
+            "expected": {
+              "columns": [
+                "region",
+                "amount",
+                "date"
+              ],
+              "rows": [
+                [
+                  "BẮC",
+                  2,
+                  "2026-03-03"
+                ],
+                [
+                  "BẮC",
+                  9,
+                  "2026-02-03"
+                ],
+                [
+                  "NAM",
+                  null,
+                  "2026-01-03"
+                ]
+              ],
+              "ignoreRowOrder": false
+            },
+            "solution": [
+              "number",
+              "sort"
+            ],
+            "feedback": "Thực hiện chuyển kiểu và sắp xếp theo amount."
+          }
+        }
+      ]
+    },
+    {
+      "id": "pd.group.variants",
+      "fixtureRef": "pd.group.fixtures",
+      "variants": [
+        {
+          "id": "pd.group.a",
+          "context": "Đếm chỉ những ô doanh thu hợp lệ theo vùng.",
+          "solution": "Count đếm Bắc 1 và Nam 2.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "transform",
+              "label": "Cách gắn mean nhóm trở lại từng dòng",
+              "expected": "transform",
+              "options": [
+                {
+                  "id": "transform",
+                  "label": "groupby(...).transform(\"mean\")"
+                },
+                {
+                  "id": "agg",
+                  "label": "groupby(...).agg(\"mean\")"
+                },
+                {
+                  "id": "size",
+                  "label": "groupby(...).size()"
+                }
+              ],
+              "feedback": "Đối chiếu yêu cầu với schema và đầu ra của thao tác đó."
+            }
+          ],
+          "exercise": {
+            "kind": "table",
+            "lab": {
+              "kind": "table",
+              "id": "pd-group-0",
+              "title": "Size, count và transform",
+              "description": "Một hàng có thể tồn tại dù giá trị doanh thu bị thiếu.",
+              "input": "group",
+              "datasets": [
+                {
+                  "id": "group",
+                  "csv": "region,revenue\nBắc,8\nBắc,\nNam,4\nNam,10\n"
+                }
+              ],
+              "steps": [
+                {
+                  "id": "size",
+                  "label": "Đếm mọi dòng theo vùng",
+                  "code": "df.groupby(\"region\").size()",
+                  "action": {
+                    "op": "group",
+                    "keys": [
+                      "region"
+                    ],
+                    "value": "revenue",
+                    "metric": "size"
+                  },
+                  "detail": "Size đếm mọi dòng của nhóm."
+                },
+                {
+                  "id": "count",
+                  "label": "Đếm ô doanh thu hợp lệ",
+                  "code": "df.groupby(\"region\").revenue.count()",
+                  "action": {
+                    "op": "group",
+                    "keys": [
+                      "region"
+                    ],
+                    "value": "revenue",
+                    "metric": "count"
+                  },
+                  "detail": "Count bỏ ô thiếu trong cột được đếm."
+                },
+                {
+                  "id": "agg",
+                  "label": "Tổng doanh thu theo vùng",
+                  "code": "df.groupby(\"region\").revenue.agg(\"sum\")",
+                  "action": {
+                    "op": "group",
+                    "keys": [
+                      "region"
+                    ],
+                    "value": "revenue",
+                    "metric": "sum"
+                  },
+                  "detail": "Một dòng cho mỗi vùng."
+                },
+                {
+                  "id": "transform",
+                  "label": "Đưa mean nhóm về từng dòng",
+                  "code": "df.groupby(\"region\").revenue.transform(\"mean\")",
+                  "action": {
+                    "op": "transform",
+                    "key": "region",
+                    "value": "revenue"
+                  },
+                  "detail": "Transform giữ số dòng gốc."
+                }
+              ]
+            },
+            "expected": {
+              "columns": [
+                "region",
+                "count"
+              ],
+              "rows": [
+                [
+                  "Bắc",
+                  1
+                ],
+                [
+                  "Nam",
+                  2
+                ]
+              ],
+              "ignoreRowOrder": false
+            },
+            "solution": [
+              "count"
+            ],
+            "feedback": "Chọn mẫu số theo ý nghĩa của câu hỏi."
+          }
+        },
+        {
+          "id": "pd.group.b",
+          "context": "Đếm tất cả dòng cho mỗi vùng.",
+          "solution": "Size đếm Bắc 2 và Nam 2.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "transform",
+              "label": "Cách gắn mean nhóm trở lại từng dòng",
+              "expected": "transform",
+              "options": [
+                {
+                  "id": "transform",
+                  "label": "groupby(...).transform(\"mean\")"
+                },
+                {
+                  "id": "agg",
+                  "label": "groupby(...).agg(\"mean\")"
+                },
+                {
+                  "id": "size",
+                  "label": "groupby(...).size()"
+                }
+              ],
+              "feedback": "Đối chiếu yêu cầu với schema và đầu ra của thao tác đó."
+            }
+          ],
+          "exercise": {
+            "kind": "table",
+            "lab": {
+              "kind": "table",
+              "id": "pd-group-1",
+              "title": "Size, count và transform",
+              "description": "Một hàng có thể tồn tại dù giá trị doanh thu bị thiếu.",
+              "input": "group",
+              "datasets": [
+                {
+                  "id": "group",
+                  "csv": "region,revenue\nBắc,7\nBắc,\nNam,3\nNam,7\n"
+                }
+              ],
+              "steps": [
+                {
+                  "id": "size",
+                  "label": "Đếm mọi dòng theo vùng",
+                  "code": "df.groupby(\"region\").size()",
+                  "action": {
+                    "op": "group",
+                    "keys": [
+                      "region"
+                    ],
+                    "value": "revenue",
+                    "metric": "size"
+                  },
+                  "detail": "Size đếm mọi dòng của nhóm."
+                },
+                {
+                  "id": "count",
+                  "label": "Đếm ô doanh thu hợp lệ",
+                  "code": "df.groupby(\"region\").revenue.count()",
+                  "action": {
+                    "op": "group",
+                    "keys": [
+                      "region"
+                    ],
+                    "value": "revenue",
+                    "metric": "count"
+                  },
+                  "detail": "Count bỏ ô thiếu trong cột được đếm."
+                },
+                {
+                  "id": "agg",
+                  "label": "Tổng doanh thu theo vùng",
+                  "code": "df.groupby(\"region\").revenue.agg(\"sum\")",
+                  "action": {
+                    "op": "group",
+                    "keys": [
+                      "region"
+                    ],
+                    "value": "revenue",
+                    "metric": "sum"
+                  },
+                  "detail": "Một dòng cho mỗi vùng."
+                },
+                {
+                  "id": "transform",
+                  "label": "Đưa mean nhóm về từng dòng",
+                  "code": "df.groupby(\"region\").revenue.transform(\"mean\")",
+                  "action": {
+                    "op": "transform",
+                    "key": "region",
+                    "value": "revenue"
+                  },
+                  "detail": "Transform giữ số dòng gốc."
+                }
+              ]
+            },
+            "expected": {
+              "columns": [
+                "region",
+                "size"
+              ],
+              "rows": [
+                [
+                  "Bắc",
+                  2
+                ],
+                [
+                  "Nam",
+                  2
+                ]
+              ],
+              "ignoreRowOrder": false
+            },
+            "solution": [
+              "size"
+            ],
+            "feedback": "Chọn mẫu số theo ý nghĩa của câu hỏi."
+          }
+        }
+      ]
+    },
+    {
+      "id": "pd.reshape.variants",
+      "fixtureRef": "pd.reshape.fixtures",
+      "variants": [
+        {
+          "id": "pd.reshape.a",
+          "context": "Tạo bảng doanh thu theo vùng và tháng. Khi một cặp vùng-tháng xuất hiện hai lần, tính tổng.",
+          "solution": "Bắc có tổng 12 vào tháng 01. Nam có tổng 8 vào tháng 02. Các ô còn lại thiếu dữ liệu.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "wide",
+              "label": "Đổi từ bảng rộng về dạng dài",
+              "expected": "melt",
+              "options": [
+                {
+                  "id": "melt",
+                  "label": "df.melt()"
+                },
+                {
+                  "id": "pivot",
+                  "label": "df.pivot()"
+                },
+                {
+                  "id": "merge",
+                  "label": "df.merge()"
+                }
+              ],
+              "feedback": "Đối chiếu yêu cầu với schema và đầu ra của thao tác đó."
+            },
+            {
+              "kind": "choice",
+              "id": "append",
+              "label": "Nối thêm các dòng bảng cùng schema",
+              "expected": "concat",
+              "options": [
+                {
+                  "id": "concat",
+                  "label": "pd.concat()"
+                },
+                {
+                  "id": "pivot",
+                  "label": "df.pivot_table()"
+                },
+                {
+                  "id": "melt",
+                  "label": "df.melt()"
+                }
+              ],
+              "feedback": "Đối chiếu yêu cầu với schema và đầu ra của thao tác đó."
+            }
+          ],
+          "exercise": {
+            "kind": "table",
+            "lab": {
+              "kind": "table",
+              "id": "pd-reshape-0",
+              "title": "Đổi bảng dài sang bảng rộng",
+              "description": "Hai dòng Bắc cùng tháng. Hãy xử lý cặp khóa trùng bằng tổng hợp.",
+              "input": "long",
+              "datasets": [
+                {
+                  "id": "long",
+                  "csv": "region,month,revenue\nBắc,2026-01,5\nBắc,2026-01,7\nNam,2026-02,8\n"
+                },
+                {
+                  "id": "extra",
+                  "csv": "region,month,revenue\nNam,2026-01,2\n"
+                }
+              ],
+              "steps": [
+                {
+                  "id": "pivot",
+                  "label": "Pivot trực tiếp",
+                  "code": "df.pivot(index=\"region\", columns=\"month\", values=\"revenue\")",
+                  "action": {
+                    "op": "pivot",
+                    "index": "region",
+                    "column": "month",
+                    "value": "revenue",
+                    "aggregate": false
+                  },
+                  "detail": "Pivot yêu cầu mỗi cặp khóa duy nhất."
+                },
+                {
+                  "id": "aggregate",
+                  "label": "Dựng pivot_table bằng sum",
+                  "code": "df.pivot_table(index=\"region\", columns=\"month\", values=\"revenue\", aggfunc=\"sum\")",
+                  "action": {
+                    "op": "pivot",
+                    "index": "region",
+                    "column": "month",
+                    "value": "revenue",
+                    "aggregate": true
+                  },
+                  "detail": "Tổng hợp các dòng trùng cặp khóa."
+                },
+                {
+                  "id": "melt",
+                  "label": "Đưa hai tháng trở về cột",
+                  "code": "df.melt(id_vars=\"region\", value_vars=[\"2026-01\",\"2026-02\"])",
+                  "action": {
+                    "op": "melt",
+                    "key": "region",
+                    "values": [
+                      "2026-01",
+                      "2026-02"
+                    ]
+                  },
+                  "detail": "Chạy trên bảng rộng đã tạo."
+                },
+                {
+                  "id": "concat",
+                  "label": "Nối thêm dòng tháng khác",
+                  "code": "pd.concat([df, extra])",
+                  "action": {
+                    "op": "concat",
+                    "right": "extra"
+                  },
+                  "detail": "Concat xếp bảng theo hàng, căn các cột theo tên."
+                }
+              ]
+            },
+            "expected": {
+              "columns": [
+                "region",
+                "2026-01",
+                "2026-02"
+              ],
+              "rows": [
+                [
+                  "Bắc",
+                  12,
+                  null
+                ],
+                [
+                  "Nam",
+                  null,
+                  8
+                ]
+              ],
+              "ignoreRowOrder": false
+            },
+            "solution": [
+              "aggregate"
+            ],
+            "feedback": "Pivot cần hàm tổng hợp để xử lý cặp khóa bị trùng."
+          }
+        },
+        {
+          "id": "pd.reshape.b",
+          "context": "Tạo bảng doanh thu theo vùng và tháng. Khi một cặp vùng-tháng xuất hiện hai lần, tính tổng.",
+          "solution": "Bắc có tổng 12 vào tháng 01. Nam có tổng 6 vào tháng 02. Các ô còn lại thiếu dữ liệu.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "wide",
+              "label": "Đổi từ bảng rộng về dạng dài",
+              "expected": "melt",
+              "options": [
+                {
+                  "id": "melt",
+                  "label": "df.melt()"
+                },
+                {
+                  "id": "pivot",
+                  "label": "df.pivot()"
+                },
+                {
+                  "id": "merge",
+                  "label": "df.merge()"
+                }
+              ],
+              "feedback": "Đối chiếu yêu cầu với schema và đầu ra của thao tác đó."
+            },
+            {
+              "kind": "choice",
+              "id": "append",
+              "label": "Nối thêm các dòng bảng cùng schema",
+              "expected": "concat",
+              "options": [
+                {
+                  "id": "concat",
+                  "label": "pd.concat()"
+                },
+                {
+                  "id": "pivot",
+                  "label": "df.pivot_table()"
+                },
+                {
+                  "id": "melt",
+                  "label": "df.melt()"
+                }
+              ],
+              "feedback": "Đối chiếu yêu cầu với schema và đầu ra của thao tác đó."
+            }
+          ],
+          "exercise": {
+            "kind": "table",
+            "lab": {
+              "kind": "table",
+              "id": "pd-reshape-1",
+              "title": "Đổi bảng dài sang bảng rộng",
+              "description": "Hai dòng Bắc cùng tháng. Hãy xử lý cặp khóa trùng bằng tổng hợp.",
+              "input": "long",
+              "datasets": [
+                {
+                  "id": "long",
+                  "csv": "region,month,revenue\nBắc,2026-01,9\nBắc,2026-01,3\nNam,2026-02,6\n"
+                },
+                {
+                  "id": "extra",
+                  "csv": "region,month,revenue\nNam,2026-01,2\n"
+                }
+              ],
+              "steps": [
+                {
+                  "id": "pivot",
+                  "label": "Pivot trực tiếp",
+                  "code": "df.pivot(index=\"region\", columns=\"month\", values=\"revenue\")",
+                  "action": {
+                    "op": "pivot",
+                    "index": "region",
+                    "column": "month",
+                    "value": "revenue",
+                    "aggregate": false
+                  },
+                  "detail": "Pivot yêu cầu mỗi cặp khóa duy nhất."
+                },
+                {
+                  "id": "aggregate",
+                  "label": "Dựng pivot_table bằng sum",
+                  "code": "df.pivot_table(index=\"region\", columns=\"month\", values=\"revenue\", aggfunc=\"sum\")",
+                  "action": {
+                    "op": "pivot",
+                    "index": "region",
+                    "column": "month",
+                    "value": "revenue",
+                    "aggregate": true
+                  },
+                  "detail": "Tổng hợp các dòng trùng cặp khóa."
+                },
+                {
+                  "id": "melt",
+                  "label": "Đưa hai tháng trở về cột",
+                  "code": "df.melt(id_vars=\"region\", value_vars=[\"2026-01\",\"2026-02\"])",
+                  "action": {
+                    "op": "melt",
+                    "key": "region",
+                    "values": [
+                      "2026-01",
+                      "2026-02"
+                    ]
+                  },
+                  "detail": "Chạy trên bảng rộng đã tạo."
+                },
+                {
+                  "id": "concat",
+                  "label": "Nối thêm dòng tháng khác",
+                  "code": "pd.concat([df, extra])",
+                  "action": {
+                    "op": "concat",
+                    "right": "extra"
+                  },
+                  "detail": "Concat xếp bảng theo hàng, căn các cột theo tên."
+                }
+              ]
+            },
+            "expected": {
+              "columns": [
+                "region",
+                "2026-01",
+                "2026-02"
+              ],
+              "rows": [
+                [
+                  "Bắc",
+                  12,
+                  null
+                ],
+                [
+                  "Nam",
+                  null,
+                  6
+                ]
+              ],
+              "ignoreRowOrder": false
+            },
+            "solution": [
+              "aggregate"
+            ],
+            "feedback": "Pivot cần hàm tổng hợp để xử lý cặp khóa bị trùng."
+          }
+        }
+      ]
+    },
+    {
+      "id": "pd.time.variants",
+      "fixtureRef": "pd.time.fixtures",
+      "variants": [
+        {
+          "id": "pd.time.a",
+          "context": "Tính mean của hai lượt gần nhất.",
+          "solution": "Chưa đủ hai lượt ở đầu. Hai mean sau là 3 và 5.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "month",
+              "label": "Cách tổng hợp thành một hàng mỗi tháng",
+              "expected": "resample",
+              "options": [
+                {
+                  "id": "resample",
+                  "label": "df.resample(\"MS\").sum()"
+                },
+                {
+                  "id": "rolling",
+                  "label": "df.rolling(2).mean()"
+                },
+                {
+                  "id": "expanding",
+                  "label": "df.expanding().mean()"
+                }
+              ],
+              "feedback": "Đối chiếu yêu cầu với schema và đầu ra của thao tác đó."
+            }
+          ],
+          "exercise": {
+            "kind": "table",
+            "lab": {
+              "kind": "table",
+              "id": "pd-time-0",
+              "title": "Tóm tắt chuỗi ngày",
+              "description": "Dữ liệu đã sắp theo ngày. So cửa sổ hai lượt, cửa sổ mở rộng và nhóm theo tháng.",
+              "input": "daily",
+              "datasets": [
+                {
+                  "id": "daily",
+                  "csv": "date,revenue\n2026-01-01,2\n2026-01-05,4\n2026-02-01,6\n"
+                }
+              ],
+              "steps": [
+                {
+                  "id": "rolling",
+                  "label": "Mean hai lượt gần nhất",
+                  "code": "df.revenue.rolling(2).mean()",
+                  "action": {
+                    "op": "window",
+                    "value": "revenue",
+                    "mode": "rolling",
+                    "width": 2
+                  },
+                  "detail": "Giá trị đầu thiếu vì chưa đủ hai lượt."
+                },
+                {
+                  "id": "expanding",
+                  "label": "Mean cộng dồn",
+                  "code": "df.revenue.expanding().mean()",
+                  "action": {
+                    "op": "window",
+                    "value": "revenue",
+                    "mode": "expanding",
+                    "width": 2
+                  },
+                  "detail": "Mỗi vị trí dùng tất cả lượt từ đầu."
+                },
+                {
+                  "id": "resample",
+                  "label": "Tổng theo tháng",
+                  "code": "df.assign(date=pd.to_datetime(df.date)).set_index(\"date\").revenue.resample(\"MS\").sum()",
+                  "action": {
+                    "op": "resample",
+                    "date": "date",
+                    "value": "revenue"
+                  },
+                  "detail": "Nhóm theo đầu tháng, ghép các ngày ở cùng tháng."
+                }
+              ]
+            },
+            "expected": {
+              "columns": [
+                "date",
+                "revenue",
+                "rolling"
+              ],
+              "rows": [
+                [
+                  "2026-01-01",
+                  2,
+                  null
+                ],
+                [
+                  "2026-01-05",
+                  4,
+                  3
+                ],
+                [
+                  "2026-02-01",
+                  6,
+                  5
+                ]
+              ],
+              "ignoreRowOrder": false
+            },
+            "solution": [
+              "rolling"
+            ],
+            "feedback": "Kiểm phạm vi cửa sổ tại từng vị trí."
+          }
+        },
+        {
+          "id": "pd.time.b",
+          "context": "Tính mean cộng dồn trên cả ba lượt.",
+          "solution": "Các mean lần lượt là 4, 5, 6.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "month",
+              "label": "Cách tổng hợp thành một hàng mỗi tháng",
+              "expected": "resample",
+              "options": [
+                {
+                  "id": "resample",
+                  "label": "df.resample(\"MS\").sum()"
+                },
+                {
+                  "id": "rolling",
+                  "label": "df.rolling(2).mean()"
+                },
+                {
+                  "id": "expanding",
+                  "label": "df.expanding().mean()"
+                }
+              ],
+              "feedback": "Đối chiếu yêu cầu với schema và đầu ra của thao tác đó."
+            }
+          ],
+          "exercise": {
+            "kind": "table",
+            "lab": {
+              "kind": "table",
+              "id": "pd-time-1",
+              "title": "Tóm tắt chuỗi ngày",
+              "description": "Dữ liệu đã sắp theo ngày. So cửa sổ hai lượt, cửa sổ mở rộng và nhóm theo tháng.",
+              "input": "daily",
+              "datasets": [
+                {
+                  "id": "daily",
+                  "csv": "date,revenue\n2026-01-01,4\n2026-01-05,6\n2026-02-01,8\n"
+                }
+              ],
+              "steps": [
+                {
+                  "id": "rolling",
+                  "label": "Mean hai lượt gần nhất",
+                  "code": "df.revenue.rolling(2).mean()",
+                  "action": {
+                    "op": "window",
+                    "value": "revenue",
+                    "mode": "rolling",
+                    "width": 2
+                  },
+                  "detail": "Giá trị đầu thiếu vì chưa đủ hai lượt."
+                },
+                {
+                  "id": "expanding",
+                  "label": "Mean cộng dồn",
+                  "code": "df.revenue.expanding().mean()",
+                  "action": {
+                    "op": "window",
+                    "value": "revenue",
+                    "mode": "expanding",
+                    "width": 2
+                  },
+                  "detail": "Mỗi vị trí dùng tất cả lượt từ đầu."
+                },
+                {
+                  "id": "resample",
+                  "label": "Tổng theo tháng",
+                  "code": "df.assign(date=pd.to_datetime(df.date)).set_index(\"date\").revenue.resample(\"MS\").sum()",
+                  "action": {
+                    "op": "resample",
+                    "date": "date",
+                    "value": "revenue"
+                  },
+                  "detail": "Nhóm theo đầu tháng, ghép các ngày ở cùng tháng."
+                }
+              ]
+            },
+            "expected": {
+              "columns": [
+                "date",
+                "revenue",
+                "expanding"
+              ],
+              "rows": [
+                [
+                  "2026-01-01",
+                  4,
+                  4
+                ],
+                [
+                  "2026-01-05",
+                  6,
+                  5
+                ],
+                [
+                  "2026-02-01",
+                  8,
+                  6
+                ]
+              ],
+              "ignoreRowOrder": false
+            },
+            "solution": [
+              "expanding"
+            ],
+            "feedback": "Kiểm phạm vi cửa sổ tại từng vị trí."
+          }
+        }
+      ]
+    },
+    {
+      "id": "pd.pitfall.variants",
+      "fixtureRef": "pd.pitfall.fixtures",
+      "variants": [
+        {
+          "id": "pd.pitfall.a",
+          "context": "Báo cáo bị nhân dòng, xử lý chuỗi bằng apply, đếm sai số đơn và làm mất chỉ mục khóa.",
+          "solution": "Dùng validate, áp dụng toán tử vector hóa theo cột, chọn size hoặc count đúng mục đích và chuyển khóa ra cột trước khi reset.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "merge",
+              "label": "Cách ngăn bảng khách nhân dòng",
+              "expected": "validate",
+              "options": [
+                {
+                  "id": "validate",
+                  "label": "Kiểm khóa trùng và dùng validate trước khi cộng tổng"
+                },
+                {
+                  "id": "drop",
+                  "label": "Xóa một nửa kết quả sau merge"
+                },
+                {
+                  "id": "trust",
+                  "label": "Chỉ kiểm tên cột cuối"
+                }
+              ],
+              "feedback": "Đối chiếu yêu cầu với schema và đầu ra của thao tác đó."
+            },
+            {
+              "kind": "choice",
+              "id": "vector",
+              "label": "Cách chuẩn hóa cột chuỗi",
+              "expected": "vector",
+              "options": [
+                {
+                  "id": "vector",
+                  "label": "Dùng thao tác .str theo cột"
+                },
+                {
+                  "id": "apply",
+                  "label": "Dùng apply từng dòng dù có phép theo cột"
+                },
+                {
+                  "id": "loop",
+                  "label": "Lặp toàn bảng cho từng ô"
+                }
+              ],
+              "feedback": "Đối chiếu yêu cầu với schema và đầu ra của thao tác đó."
+            },
+            {
+              "kind": "choice",
+              "id": "missing",
+              "label": "Đếm tất cả đơn khi doanh thu thiếu",
+              "expected": "size",
+              "options": [
+                {
+                  "id": "size",
+                  "label": "size vì cần đếm dòng"
+                },
+                {
+                  "id": "count",
+                  "label": "count(revenue) vì chỉ đếm giá trị hợp lệ"
+                },
+                {
+                  "id": "sum",
+                  "label": "sum(revenue) vì ra số tiền"
+                }
+              ],
+              "feedback": "Đối chiếu yêu cầu với schema và đầu ra của thao tác đó."
+            },
+            {
+              "kind": "choice",
+              "id": "index",
+              "label": "Giữ lại khóa đang nằm trên index",
+              "expected": "keep",
+              "options": [
+                {
+                  "id": "keep",
+                  "label": "Đưa nhãn khóa về cột trước khi đổi index"
+                },
+                {
+                  "id": "drop",
+                  "label": "reset_index(drop=True) ngay"
+                },
+                {
+                  "id": "row",
+                  "label": "Dùng vị trí hàng làm mã khách mới"
+                }
+              ],
+              "feedback": "Đối chiếu yêu cầu với schema và đầu ra của thao tác đó."
+            }
+          ]
+        },
+        {
+          "id": "pd.pitfall.b",
+          "context": "Bạn kiểm lại báo cáo theo khách hàng có nhiều bảng, một cột thiếu dữ liệu và một chỉ mục mang khóa.",
+          "solution": "Dùng validate, áp dụng toán tử vector hóa theo cột, chọn size hoặc count đúng mục đích và chuyển khóa ra cột trước khi reset.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "merge",
+              "label": "Cách ngăn bảng khách nhân dòng",
+              "expected": "validate",
+              "options": [
+                {
+                  "id": "validate",
+                  "label": "Kiểm khóa trùng và dùng validate trước khi cộng tổng"
+                },
+                {
+                  "id": "drop",
+                  "label": "Xóa một nửa kết quả sau merge"
+                },
+                {
+                  "id": "trust",
+                  "label": "Chỉ kiểm tên cột cuối"
+                }
+              ],
+              "feedback": "Đối chiếu yêu cầu với schema và đầu ra của thao tác đó."
+            },
+            {
+              "kind": "choice",
+              "id": "vector",
+              "label": "Cách chuẩn hóa cột chuỗi",
+              "expected": "vector",
+              "options": [
+                {
+                  "id": "vector",
+                  "label": "Dùng thao tác .str theo cột"
+                },
+                {
+                  "id": "apply",
+                  "label": "Dùng apply từng dòng dù có phép theo cột"
+                },
+                {
+                  "id": "loop",
+                  "label": "Lặp toàn bảng cho từng ô"
+                }
+              ],
+              "feedback": "Đối chiếu yêu cầu với schema và đầu ra của thao tác đó."
+            },
+            {
+              "kind": "choice",
+              "id": "missing",
+              "label": "Đếm tất cả đơn khi doanh thu thiếu",
+              "expected": "size",
+              "options": [
+                {
+                  "id": "size",
+                  "label": "size vì cần đếm dòng"
+                },
+                {
+                  "id": "count",
+                  "label": "count(revenue) vì chỉ đếm giá trị hợp lệ"
+                },
+                {
+                  "id": "sum",
+                  "label": "sum(revenue) vì ra số tiền"
+                }
+              ],
+              "feedback": "Đối chiếu yêu cầu với schema và đầu ra của thao tác đó."
+            },
+            {
+              "kind": "choice",
+              "id": "index",
+              "label": "Giữ lại khóa đang nằm trên index",
+              "expected": "keep",
+              "options": [
+                {
+                  "id": "keep",
+                  "label": "Đưa nhãn khóa về cột trước khi đổi index"
+                },
+                {
+                  "id": "drop",
+                  "label": "reset_index(drop=True) ngay"
+                },
+                {
+                  "id": "row",
+                  "label": "Dùng vị trí hàng làm mã khách mới"
+                }
+              ],
+              "feedback": "Đối chiếu yêu cầu với schema và đầu ra của thao tác đó."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pd.revenue.variants",
+      "fixtureRef": "pd.revenue.fixtures",
+      "variants": [
+        {
+          "id": "pd.revenue.a",
+          "context": "Một khách có thể mua nhiều lần trong nhiều tháng.",
+          "solution": "Đọc CSV, đổi date sang ngày, tạo YYYY-MM rồi groupby cho ba chiều.",
+          "fields": [],
+          "exercise": {
+            "kind": "code",
+            "lab": {
+              "kind": "code",
+              "id": "pd.py.revenue.0",
+              "title": "Tạo ba bảng doanh thu bằng pandas",
+              "description": "Đọc sales.csv. Gán result thành dict có ba khóa month, customer, product. Giá trị mỗi khóa là dict của nhóm → tổng revenue. Khóa tháng dùng YYYY-MM.",
+              "language": "python",
+              "packages": "pandas",
+              "starter": "import pandas as pd\n",
+              "fixtures": [
+                {
+                  "id": "sale.0",
+                  "files": [
+                    {
+                      "name": "sales.csv",
+                      "text": "order_id,customer,product,date,revenue\no1,c1,p1,2026-01-07,10\no2,c1,p2,2026-02-02,20\no3,c2,p1,2026-02-18,30\n"
+                    }
+                  ],
+                  "tables": []
+                },
+                {
+                  "id": "sale.1",
+                  "files": [
+                    {
+                      "name": "sales.csv",
+                      "text": "order_id,customer,product,date,revenue\nj1,c3,p1,2026-02-01,4\nj2,c3,p1,2026-03-04,3\nj3,c4,p3,2026-03-07,11\n"
+                    }
+                  ],
+                  "tables": []
+                }
+              ],
+              "contract": {
+                "output": "result",
+                "functions": [],
+                "vectorized": false
+              }
+            },
+            "expected": [
+              {
+                "month": {
+                  "2026-01": 10,
+                  "2026-02": 50
+                },
+                "customer": {
+                  "c1": 30,
+                  "c2": 30
+                },
+                "product": {
+                  "p1": 40,
+                  "p2": 20
+                }
+              },
+              {
+                "month": {
+                  "2026-02": 4,
+                  "2026-03": 14
+                },
+                "customer": {
+                  "c3": 7,
+                  "c4": 11
+                },
+                "product": {
+                  "p1": 7,
+                  "p3": 11
+                }
+              }
+            ],
+            "solution": "import pandas as pd\nsales = pd.read_csv(\"sales.csv\", parse_dates=[\"date\"])\nsales[\"month\"] = sales[\"date\"].dt.strftime(\"%Y-%m\")\nresult = {key: sales.groupby(key)[\"revenue\"].sum().to_dict()\n          for key in [\"month\", \"customer\", \"product\"]}\n",
+            "tolerance": 1e-8,
+            "feedback": "Đối chiếu đầu ra trên các bộ dữ liệu. Kiểm tên biến hoặc tệp, đơn vị và trường hợp biên."
+          }
+        },
+        {
+          "id": "pd.revenue.b",
+          "context": "Ngày và mặt hàng khác ở tệp mới.",
+          "solution": "Đọc CSV, đổi date sang ngày, tạo YYYY-MM rồi groupby cho ba chiều.",
+          "fields": [],
+          "exercise": {
+            "kind": "code",
+            "lab": {
+              "kind": "code",
+              "id": "pd.py.revenue.1",
+              "title": "Tạo ba bảng doanh thu bằng pandas",
+              "description": "Đọc sales.csv. Gán result thành dict có ba khóa month, customer, product. Giá trị mỗi khóa là dict của nhóm → tổng revenue. Khóa tháng dùng YYYY-MM.",
+              "language": "python",
+              "packages": "pandas",
+              "starter": "import pandas as pd\n",
+              "fixtures": [
+                {
+                  "id": "sale.0",
+                  "files": [
+                    {
+                      "name": "sales.csv",
+                      "text": "order_id,customer,product,date,revenue\nz1,c1,p2,2026-01-01,30\nz2,c1,p2,2026-01-02,10\nz3,c2,p1,2026-03-17,7\n"
+                    }
+                  ],
+                  "tables": []
+                },
+                {
+                  "id": "sale.1",
+                  "files": [
+                    {
+                      "name": "sales.csv",
+                      "text": "order_id,customer,product,date,revenue\nq1,c4,p4,2026-02-04,15\nq2,c4,p2,2026-03-01,2\nq3,c2,p2,2026-03-06,8\n"
+                    }
+                  ],
+                  "tables": []
+                }
+              ],
+              "contract": {
+                "output": "result",
+                "functions": [],
+                "vectorized": false
+              }
+            },
+            "expected": [
+              {
+                "month": {
+                  "2026-01": 40,
+                  "2026-03": 7
+                },
+                "customer": {
+                  "c1": 40,
+                  "c2": 7
+                },
+                "product": {
+                  "p2": 40,
+                  "p1": 7
+                }
+              },
+              {
+                "month": {
+                  "2026-02": 15,
+                  "2026-03": 10
+                },
+                "customer": {
+                  "c4": 17,
+                  "c2": 8
+                },
+                "product": {
+                  "p4": 15,
+                  "p2": 10
+                }
+              }
+            ],
+            "solution": "import pandas as pd\nsales = pd.read_csv(\"sales.csv\", parse_dates=[\"date\"])\nsales[\"month\"] = sales[\"date\"].dt.strftime(\"%Y-%m\")\nresult = {key: sales.groupby(key)[\"revenue\"].sum().to_dict()\n          for key in [\"month\", \"customer\", \"product\"]}\n",
+            "tolerance": 1e-8,
+            "feedback": "Đối chiếu đầu ra trên các bộ dữ liệu. Kiểm tên biến hoặc tệp, đơn vị và trường hợp biên."
+          }
+        }
+      ]
+    },
+    {
+      "id": "pd.join.variants",
+      "fixtureRef": "pd.join.fixtures",
+      "variants": [
+        {
+          "id": "pd.join.a",
+          "context": "Giữ grain một dòng đơn hàng cả khi dimension thiếu khóa.",
+          "solution": "LEFT JOIN theo khóa, validate many_to_one. Báo số dòng đầu vào, sau ghép customer và sau ghép product.",
+          "fields": [],
+          "exercise": {
+            "kind": "code",
+            "lab": {
+              "kind": "code",
+              "id": "pd.py.join.0",
+              "title": "Ghép hai bảng chiều bằng pandas",
+              "description": "Đọc sales.csv, customers.csv, products.csv. Ghép trái theo customer rồi product. result = {counts: [trước, sau customer, sau product], rows: [[order_id, tier, category], ...]}. Giữ thứ tự sales, dùng chuỗi rỗng cho nhãn thiếu.",
+              "language": "python",
+              "packages": "pandas",
+              "starter": "import pandas as pd\n",
+              "fixtures": [
+                {
+                  "id": "join.0",
+                  "files": [
+                    {
+                      "name": "sales.csv",
+                      "text": "order_id,customer,product,date,revenue\no1,c1,p1,2026-01-07,10\no2,c1,p2,2026-02-02,20\no3,c2,p1,2026-02-18,30\n"
+                    },
+                    {
+                      "name": "customers.csv",
+                      "text": "customer,tier\nc1,tier0\nc2,tier1\n"
+                    },
+                    {
+                      "name": "products.csv",
+                      "text": "product,category\np1,category0\n"
+                    }
+                  ],
+                  "tables": []
+                },
+                {
+                  "id": "join.1",
+                  "files": [
+                    {
+                      "name": "sales.csv",
+                      "text": "order_id,customer,product,date,revenue\nj1,c3,p1,2026-02-01,4\nj2,c3,p1,2026-03-04,3\nj3,c4,p3,2026-03-07,11\n"
+                    },
+                    {
+                      "name": "customers.csv",
+                      "text": "customer,tier\nc3,tier0\n"
+                    },
+                    {
+                      "name": "products.csv",
+                      "text": "product,category\np1,category0\n"
+                    }
+                  ],
+                  "tables": []
+                }
+              ],
+              "contract": {
+                "output": "result",
+                "functions": [],
+                "vectorized": false
+              }
+            },
+            "expected": [
+              {
+                "counts": [
+                  3,
+                  3,
+                  3
+                ],
+                "rows": [
+                  [
+                    "o1",
+                    "tier0",
+                    "category0"
+                  ],
+                  [
+                    "o2",
+                    "tier0",
+                    ""
+                  ],
+                  [
+                    "o3",
+                    "tier1",
+                    "category0"
+                  ]
+                ]
+              },
+              {
+                "counts": [
+                  3,
+                  3,
+                  3
+                ],
+                "rows": [
+                  [
+                    "j1",
+                    "tier0",
+                    "category0"
+                  ],
+                  [
+                    "j2",
+                    "tier0",
+                    "category0"
+                  ],
+                  [
+                    "j3",
+                    "",
+                    ""
+                  ]
+                ]
+              }
+            ],
+            "solution": "import pandas as pd\norders = pd.read_csv(\"sales.csv\")\ncustomers = pd.read_csv(\"customers.csv\")\nproducts = pd.read_csv(\"products.csv\")\none = orders.merge(customers, on=\"customer\", how=\"left\", validate=\"many_to_one\")\njoined = one.merge(products, on=\"product\", how=\"left\", validate=\"many_to_one\")\nresult = {\"counts\": [len(orders), len(one), len(joined)], \"rows\":\n          joined[[\"order_id\", \"tier\", \"category\"]].fillna(\"\").values.tolist()}\n",
+            "tolerance": 1e-8,
+            "feedback": "Đối chiếu đầu ra trên các bộ dữ liệu. Kiểm tên biến hoặc tệp, đơn vị và trường hợp biên."
+          }
+        },
+        {
+          "id": "pd.join.b",
+          "context": "Kiểm dimension thiếu khóa trong tệp B.",
+          "solution": "LEFT JOIN theo khóa, validate many_to_one. Báo số dòng đầu vào, sau ghép customer và sau ghép product.",
+          "fields": [],
+          "exercise": {
+            "kind": "code",
+            "lab": {
+              "kind": "code",
+              "id": "pd.py.join.1",
+              "title": "Ghép hai bảng chiều bằng pandas",
+              "description": "Đọc sales.csv, customers.csv, products.csv. Ghép trái theo customer rồi product. result = {counts: [trước, sau customer, sau product], rows: [[order_id, tier, category], ...]}. Giữ thứ tự sales, dùng chuỗi rỗng cho nhãn thiếu.",
+              "language": "python",
+              "packages": "pandas",
+              "starter": "import pandas as pd\n",
+              "fixtures": [
+                {
+                  "id": "join.0",
+                  "files": [
+                    {
+                      "name": "sales.csv",
+                      "text": "order_id,customer,product,date,revenue\nz1,c1,p2,2026-01-01,30\nz2,c1,p2,2026-01-02,10\nz3,c2,p1,2026-03-17,7\n"
+                    },
+                    {
+                      "name": "customers.csv",
+                      "text": "customer,tier\nc1,tier0\nc2,tier1\n"
+                    },
+                    {
+                      "name": "products.csv",
+                      "text": "product,category\np2,category0\n"
+                    }
+                  ],
+                  "tables": []
+                },
+                {
+                  "id": "join.1",
+                  "files": [
+                    {
+                      "name": "sales.csv",
+                      "text": "order_id,customer,product,date,revenue\nq1,c4,p4,2026-02-04,15\nq2,c4,p2,2026-03-01,2\nq3,c2,p2,2026-03-06,8\n"
+                    },
+                    {
+                      "name": "customers.csv",
+                      "text": "customer,tier\nc4,tier0\n"
+                    },
+                    {
+                      "name": "products.csv",
+                      "text": "product,category\np4,category0\n"
+                    }
+                  ],
+                  "tables": []
+                }
+              ],
+              "contract": {
+                "output": "result",
+                "functions": [],
+                "vectorized": false
+              }
+            },
+            "expected": [
+              {
+                "counts": [
+                  3,
+                  3,
+                  3
+                ],
+                "rows": [
+                  [
+                    "z1",
+                    "tier0",
+                    "category0"
+                  ],
+                  [
+                    "z2",
+                    "tier0",
+                    "category0"
+                  ],
+                  [
+                    "z3",
+                    "tier1",
+                    ""
+                  ]
+                ]
+              },
+              {
+                "counts": [
+                  3,
+                  3,
+                  3
+                ],
+                "rows": [
+                  [
+                    "q1",
+                    "tier0",
+                    "category0"
+                  ],
+                  [
+                    "q2",
+                    "tier0",
+                    ""
+                  ],
+                  [
+                    "q3",
+                    "",
+                    ""
+                  ]
+                ]
+              }
+            ],
+            "solution": "import pandas as pd\norders = pd.read_csv(\"sales.csv\")\ncustomers = pd.read_csv(\"customers.csv\")\nproducts = pd.read_csv(\"products.csv\")\none = orders.merge(customers, on=\"customer\", how=\"left\", validate=\"many_to_one\")\njoined = one.merge(products, on=\"product\", how=\"left\", validate=\"many_to_one\")\nresult = {\"counts\": [len(orders), len(one), len(joined)], \"rows\":\n          joined[[\"order_id\", \"tier\", \"category\"]].fillna(\"\").values.tolist()}\n",
+            "tolerance": 1e-8,
+            "feedback": "Đối chiếu đầu ra trên các bộ dữ liệu. Kiểm tên biến hoặc tệp, đơn vị và trường hợp biên."
+          }
+        }
+      ]
+    }
+  ],
+  "integrity": {
+    "sha256": "f19186ddda71019a7e3b318512381ad81e557e5f49e3f73b39582fab44865439",
+    "sizeBytes": 53218
+  }
+}

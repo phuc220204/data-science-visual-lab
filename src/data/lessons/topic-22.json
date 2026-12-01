@@ -1,0 +1,903 @@
+{
+  "lesson": {
+    "schemaVersion": 1,
+    "id": "topic.22",
+    "topicId": 22,
+    "scope": "topic",
+    "status": "review",
+    "revision": 1,
+    "title": "Hyperparameter Tuning",
+    "objectives": [
+      {
+        "id": "tune.space",
+        "text": "Tách parameter, hyperparameter, baseline, budget và early stopping."
+      },
+      {
+        "id": "tune.api",
+        "text": "Ghép search API với cài đặt và đầu ra thực."
+      },
+      {
+        "id": "tune.pitfall",
+        "text": "Nhận search rộng, tune test, báo best CV và so khác seed."
+      },
+      {
+        "id": "tune.fit",
+        "text": "Chạy grid, khóa độ sâu và so AP với baseline trên held."
+      }
+    ],
+    "sourceRefs": [
+      {
+        "section": "objective",
+        "itemIndex": 0
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 0
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 1
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 2
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 3
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 4
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 5
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 6
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 0
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 1
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 2
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 0
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 0
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 1
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 2
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 3
+      },
+      {
+        "section": "doneCriteria",
+        "itemIndex": 0
+      }
+    ],
+    "sources": [
+      "tune.source1",
+      "tune.source2"
+    ],
+    "game": {
+      "type": "CODE_REFACTOR_LAB",
+      "language": "python",
+      "mode": "runtime",
+      "starterRef": "tune.demo",
+      "allowedCommandIds": [
+        "run",
+        "submit"
+      ]
+    },
+    "challenges": [
+      {
+        "id": "tune.space",
+        "pillar": "essence",
+        "required": true,
+        "prompt": "Chọn ngân sách và loại search",
+        "variantSetId": "tune.space.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "tune.space.fixtures"
+        },
+        "hints": [
+          "Giới hạn cấu hình trước.",
+          "Chọn metric gắn mục tiêu.",
+          "Định trước số trial và seed."
+        ]
+      },
+      {
+        "id": "tune.api",
+        "pillar": "tooling",
+        "required": true,
+        "prompt": "Đọc GridSearch, RandomizedSearch và Optuna",
+        "variantSetId": "tune.api.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "tune.api.fixtures"
+        },
+        "hints": [
+          "best_score_ là điểm CV.",
+          "cv_results_ lưu theo cấu hình.",
+          "Trial suggest tạo giá trị trong miền."
+        ]
+      },
+      {
+        "id": "tune.pitfall",
+        "pillar": "pitfall",
+        "required": true,
+        "prompt": "Tránh báo nhầm CV là điểm cuối",
+        "variantSetId": "tune.pitfall.variants",
+        "validator": {
+          "id": "structured.fields",
+          "version": 1,
+          "fixtureRef": "tune.pitfall.fixtures"
+        },
+        "hints": [
+          "Chỉ dùng CV để chọn.",
+          "Cùng seed/split khi so.",
+          "Test giữ riêng sau khóa."
+        ]
+      },
+      {
+        "id": "tune.fit",
+        "pillar": "practice",
+        "required": true,
+        "prompt": "Tune RandomForest trong pipeline trên CV",
+        "variantSetId": "tune.fit.variants",
+        "validator": {
+          "id": "runtime.code",
+          "version": 1,
+          "fixtureRef": "tune.fit.fixtures"
+        },
+        "hints": [
+          "Đánh giá baseline trước.",
+          "Grid chỉ fit train qua CV.",
+          "Trả ba kết quả theo rubric."
+        ]
+      }
+    ],
+    "coverage": [
+      {
+        "section": "objective",
+        "itemIndex": 0,
+        "competencyId": "tune.fit",
+        "challengeIds": [
+          "tune.fit",
+          "tune.pitfall"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 0,
+        "competencyId": "tune.space",
+        "challengeIds": [
+          "tune.space"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 1,
+        "competencyId": "tune.space",
+        "challengeIds": [
+          "tune.space"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 2,
+        "competencyId": "tune.api",
+        "challengeIds": [
+          "tune.api",
+          "tune.space"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 3,
+        "competencyId": "tune.fit",
+        "challengeIds": [
+          "tune.fit"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 4,
+        "competencyId": "tune.fit",
+        "challengeIds": [
+          "tune.fit"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 5,
+        "competencyId": "tune.space",
+        "challengeIds": [
+          "tune.space"
+        ]
+      },
+      {
+        "section": "coreConcepts",
+        "itemIndex": 6,
+        "competencyId": "tune.space",
+        "challengeIds": [
+          "tune.space",
+          "tune.fit"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 0,
+        "competencyId": "tune.api",
+        "challengeIds": [
+          "tune.api",
+          "tune.fit"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 1,
+        "competencyId": "tune.api",
+        "challengeIds": [
+          "tune.api"
+        ]
+      },
+      {
+        "section": "commandsAndTools",
+        "itemIndex": 2,
+        "competencyId": "tune.api",
+        "challengeIds": [
+          "tune.api"
+        ]
+      },
+      {
+        "section": "minimumPractices",
+        "itemIndex": 0,
+        "competencyId": "tune.fit",
+        "challengeIds": [
+          "tune.fit"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 0,
+        "competencyId": "tune.pitfall",
+        "challengeIds": [
+          "tune.pitfall"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 1,
+        "competencyId": "tune.pitfall",
+        "challengeIds": [
+          "tune.pitfall",
+          "tune.fit"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 2,
+        "competencyId": "tune.pitfall",
+        "challengeIds": [
+          "tune.pitfall"
+        ]
+      },
+      {
+        "section": "commonPitfalls",
+        "itemIndex": 3,
+        "competencyId": "tune.pitfall",
+        "challengeIds": [
+          "tune.pitfall"
+        ]
+      },
+      {
+        "section": "doneCriteria",
+        "itemIndex": 0,
+        "competencyId": "tune.fit",
+        "challengeIds": [
+          "tune.fit",
+          "tune.pitfall"
+        ]
+      }
+    ],
+    "passPolicy": {
+      "requiredPillars": [
+        "essence",
+        "tooling",
+        "pitfall",
+        "practice"
+      ]
+    }
+  },
+  "labs": [
+    {
+      "kind": "code",
+      "id": "tune.demo",
+      "title": "So RandomForest baseline và tuned model trên held",
+      "description": "data.json gồm train/held, mỗi dòng [ba feature, nhãn]. Pipeline bước model là RandomForestClassifier(n_estimators=12, max_depth=2, random_state=7). GridSearchCV model__max_depth [2,4,6], StratifiedKFold(3, shuffle=True, random_state=7), average_precision. Giới hạn search trên train. result gồm depth, ap_base, ap_tuned đo trên held và làm tròn AP 4 chữ số.",
+      "language": "python",
+      "packages": "sklearn",
+      "starter": "import json\nfrom sklearn.ensemble import RandomForestClassifier\nfrom sklearn.metrics import average_precision_score\nfrom sklearn.model_selection import GridSearchCV, StratifiedKFold\nfrom sklearn.pipeline import Pipeline\ndata = json.load(open(\"data.json\", encoding=\"utf8\"))\nx, y = [r[:3] for r in data[\"train\"]], [r[3] for r in data[\"train\"]]\nheld, target = [r[:3] for r in data[\"held\"]], [r[3] for r in data[\"held\"]]\nbase = Pipeline([(\"model\", RandomForestClassifier(n_estimators=12, max_depth=2, random_state=7))])\nbase.fit(x, y)\nsearch = GridSearchCV(base, {\"model__max_depth\": [2, 4, 6]},\n                      cv=StratifiedKFold(n_splits=3, shuffle=True, random_state=7),\n                      scoring=\"average_precision\")\nsearch.fit(x, y)\nresult = {\"depth\": search.best_params_[\"model__max_depth\"],\n          \"ap_base\": round(float(average_precision_score(target, base.predict_proba(held)[:,1])), 4),\n          \"ap_tuned\": round(float(average_precision_score(target, search.predict_proba(held)[:,1])), 4)}\n",
+      "fixtures": [
+        {
+          "id": "case.0",
+          "files": [
+            {
+              "name": "data.json",
+              "text": "{\"train\":[[4,4,4,0],[17,11,7,1],[7,1,2,0],[20,8,5,1],[10,15,0,1],[0,5,3,0],[13,12,6,1],[3,2,1,0],[16,9,4,1],[6,16,7,1],[19,6,2,1],[9,13,5,1],[22,3,0,1],[12,10,3,1],[2,0,6,0],[15,7,1,1],[5,14,4,1],[18,4,7,0],[8,11,2,1],[21,1,5,0],[11,8,0,1],[1,15,3,1],[14,5,6,0],[4,12,1,1],[17,2,4,0],[7,9,7,0],[20,16,2,1],[10,6,5,0],[0,13,0,1],[13,3,3,0]],\"held\":[[3,10,6,0],[16,0,1,0],[6,7,4,0],[19,14,7,1],[9,4,2,0],[22,11,5,1],[12,1,0,0],[2,8,3,0],[15,15,6,1],[5,5,1,0],[18,12,4,1],[8,2,7,0]]}"
+            }
+          ],
+          "tables": []
+        },
+        {
+          "id": "case.1",
+          "files": [
+            {
+              "name": "data.json",
+              "text": "{\"train\":[[5,5,5,0],[18,12,0,1],[8,2,3,0],[21,9,6,1],[11,16,1,1],[1,6,4,0],[14,13,7,1],[4,3,2,0],[17,10,5,1],[7,0,0,0],[20,7,3,1],[10,14,6,1],[0,4,1,0],[13,11,4,1],[3,1,7,0],[16,8,2,1],[6,15,5,1],[19,5,0,1],[9,12,3,1],[22,2,6,0],[12,9,1,1],[2,16,4,1],[15,6,7,0],[5,13,2,1],[18,3,5,0],[8,10,0,1],[21,0,3,0],[11,7,6,0],[1,14,1,1],[14,4,4,0]],\"held\":[[4,11,7,0],[17,1,2,0],[7,8,5,0],[20,15,0,1],[10,5,3,0],[0,12,6,0],[13,2,1,0],[3,9,4,0],[16,16,7,1],[6,6,2,0],[19,13,5,1],[9,3,0,0]]}"
+            }
+          ],
+          "tables": []
+        }
+      ],
+      "contract": {
+        "output": "result",
+        "functions": [],
+        "vectorized": false
+      }
+    }
+  ],
+  "guide": {
+    "intro": "Đo baseline trước, giới hạn số lần thử và giữ held cho phép so cuối. Chạy search nội bộ trên dữ liệu train.",
+    "next": "Chạy bản baseline và search, rồi đọc cách chọn trước khi xem held.",
+    "methods": [
+      {
+        "label": "Parameter và hyperparameter",
+        "description": "Parameter được học khi fit. Hyperparameter đặt cấu hình trước, ví dụ độ sâu tối đa."
+      },
+      {
+        "label": "Chọn search space",
+        "description": "Grid phù hợp vài chiều nhỏ. Random hiệu quả hơn khi có nhiều chiều. Bayesian dùng kết quả trial cũ để đề xuất trial tiếp."
+      },
+      {
+        "label": "Giữ đánh giá cuối",
+        "description": "CV dùng trong search. Early stopping theo validation. Sau lựa chọn khóa cấu hình và báo trên held."
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "tune.source1",
+      "publisher": "scikit-learn",
+      "title": "Scikit-learn user guide",
+      "url": "https://scikit-learn.org/stable/user_guide.html",
+      "purpose": "Đối chiếu ngữ nghĩa estimator, split, pipeline và phép đo.",
+      "versionScope": "Tài liệu tham chiếu",
+      "retrievedOn": "2026-11-26",
+      "topicIds": [
+        22
+      ],
+      "licenseStatus": "reference_link_only_no_copied_assets",
+      "attribution": "scikit-learn",
+      "notes": "Đọc sâu tùy chọn."
+    },
+    {
+      "id": "tune.source2",
+      "publisher": "Optuna",
+      "title": "Optuna documentation",
+      "url": "https://optuna.readthedocs.io/en/stable/",
+      "purpose": "Study, trial và không gian hyperparameter.",
+      "versionScope": "Tài liệu tham chiếu",
+      "retrievedOn": "2026-11-26",
+      "topicIds": [
+        22
+      ],
+      "licenseStatus": "reference_link_only_no_copied_assets",
+      "attribution": "Optuna",
+      "notes": "Đọc sâu tùy chọn."
+    }
+  ],
+  "variantSets": [
+    {
+      "id": "tune.space.variants",
+      "fixtureRef": "tune.space.fixtures",
+      "variants": [
+        {
+          "id": "tune.space.a",
+          "context": "Grid có 3 độ sâu và 2 số cây.",
+          "solution": "Nhân số giá trị theo các chiều để biết ngân sách. Fit vẫn nằm trong train; cần đo baseline trước.",
+          "fields": [
+            {
+              "kind": "number",
+              "id": "count",
+              "label": "Số cấu hình grid",
+              "expected": 6,
+              "tolerance": 0,
+              "feedback": "Nhân số lựa chọn, chưa nhân số fold."
+            },
+            {
+              "kind": "choice",
+              "id": "depth",
+              "label": "max_depth thuộc loại gì?",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Hyperparameter"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Parameter được fit như hệ số"
+                }
+              ],
+              "feedback": "max_depth chọn trước khi model fit."
+            },
+            {
+              "kind": "choice",
+              "id": "control",
+              "label": "Early stopping cho boosting",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Theo holdout báo cáo cuối"
+                },
+                {
+                  "id": "correct",
+                  "label": "Theo điểm validation trong phạm vi train thiết kế"
+                }
+              ],
+              "feedback": "Dừng là lựa chọn model, test phải giữ độc lập."
+            }
+          ]
+        },
+        {
+          "id": "tune.space.b",
+          "context": "Grid có 4 độ sâu và 2 số cây.",
+          "solution": "Nhân số giá trị theo các chiều để biết ngân sách. Fit vẫn nằm trong train; cần đo baseline trước.",
+          "fields": [
+            {
+              "kind": "number",
+              "id": "count",
+              "label": "Số cấu hình grid",
+              "expected": 8,
+              "tolerance": 0,
+              "feedback": "Nhân số lựa chọn, chưa nhân số fold."
+            },
+            {
+              "kind": "choice",
+              "id": "depth",
+              "label": "max_depth thuộc loại gì?",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Parameter được fit như hệ số"
+                },
+                {
+                  "id": "correct",
+                  "label": "Hyperparameter"
+                }
+              ],
+              "feedback": "max_depth chọn trước khi model fit."
+            },
+            {
+              "kind": "choice",
+              "id": "control",
+              "label": "Early stopping cho boosting",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Theo điểm validation trong phạm vi train thiết kế"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Theo holdout báo cáo cuối"
+                }
+              ],
+              "feedback": "Dừng là lựa chọn model, test phải giữ độc lập."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tune.api.variants",
+      "fixtureRef": "tune.api.fixtures",
+      "variants": [
+        {
+          "id": "tune.api.a",
+          "context": "Bạn chỉ có 12 lần thử.",
+          "solution": "RandomizedSearchCV giới hạn n_iter. cv_results_ cho kết quả per-fold/cấu hình. Optuna dùng study.optimize và trial.suggest.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "rand",
+              "label": "Giới hạn số mẫu cấu hình",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "RandomizedSearchCV(n_iter=...)"
+                },
+                {
+                  "id": "wrong",
+                  "label": "GridSearchCV cho mọi tổ hợp bất kể budget"
+                }
+              ],
+              "feedback": "Random giữ ngân sách trial."
+            },
+            {
+              "kind": "choice",
+              "id": "history",
+              "label": "Điểm theo từng cấu hình",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "best_params_"
+                },
+                {
+                  "id": "correct",
+                  "label": "cv_results_"
+                }
+              ],
+              "feedback": "best_params_ chỉ giữ lựa chọn tốt nhất."
+            },
+            {
+              "kind": "choice",
+              "id": "optuna",
+              "label": "Đề xuất chiều liên tục trong Optuna",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "trial.suggest_float(...)"
+                },
+                {
+                  "id": "wrong",
+                  "label": "study.best_estimator_ theo sklearn"
+                }
+              ],
+              "feedback": "Trial đề xuất giá trị trong miền cần thử."
+            }
+          ]
+        },
+        {
+          "id": "tune.api.b",
+          "context": "Bạn cần so độ ổn định từng cấu hình.",
+          "solution": "RandomizedSearchCV giới hạn n_iter. cv_results_ cho kết quả per-fold/cấu hình. Optuna dùng study.optimize và trial.suggest.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "rand",
+              "label": "Giới hạn số mẫu cấu hình",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "GridSearchCV cho mọi tổ hợp bất kể budget"
+                },
+                {
+                  "id": "correct",
+                  "label": "RandomizedSearchCV(n_iter=...)"
+                }
+              ],
+              "feedback": "Random giữ ngân sách trial."
+            },
+            {
+              "kind": "choice",
+              "id": "history",
+              "label": "Điểm theo từng cấu hình",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "cv_results_"
+                },
+                {
+                  "id": "wrong",
+                  "label": "best_params_"
+                }
+              ],
+              "feedback": "best_params_ chỉ giữ lựa chọn tốt nhất."
+            },
+            {
+              "kind": "choice",
+              "id": "optuna",
+              "label": "Đề xuất chiều liên tục trong Optuna",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "study.best_estimator_ theo sklearn"
+                },
+                {
+                  "id": "correct",
+                  "label": "trial.suggest_float(...)"
+                }
+              ],
+              "feedback": "Trial đề xuất giá trị trong miền cần thử."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tune.pitfall.variants",
+      "fixtureRef": "tune.pitfall.fixtures",
+      "variants": [
+        {
+          "id": "tune.pitfall.a",
+          "context": "Nhóm thử thêm độ sâu khi test thấp.",
+          "solution": "Kiểm search space có lý do. Dùng seed/split cố định. Báo score từ giữ riêng sau chọn.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "hold",
+              "label": "Điểm CV cao nhất",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Dùng để chọn rồi đánh giá trên held giữ nguyên"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Báo chính điểm CV đó như kết quả cuối"
+                }
+              ],
+              "feedback": "Chọn theo CV có thể thiên lệch lạc quan."
+            },
+            {
+              "kind": "choice",
+              "id": "seed",
+              "label": "So baseline và tuned",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Đổi seed đến khi kết quả ưng ý"
+                },
+                {
+                  "id": "correct",
+                  "label": "Cùng split và seed có ghi lại"
+                }
+              ],
+              "feedback": "Điều kiện khác làm mất khả năng so sánh."
+            },
+            {
+              "kind": "choice",
+              "id": "search",
+              "label": "Miền độ sâu quá rộng",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Thu hẹp theo độ phức tạp, dữ liệu và ngân sách"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Mở rộng vô hạn không ghi lý do"
+                }
+              ],
+              "feedback": "Budget cần phù hợp dữ liệu."
+            }
+          ]
+        },
+        {
+          "id": "tune.pitfall.b",
+          "context": "Nhóm báo điểm CV cao nhất như production.",
+          "solution": "Kiểm search space có lý do. Dùng seed/split cố định. Báo score từ giữ riêng sau chọn.",
+          "fields": [
+            {
+              "kind": "choice",
+              "id": "hold",
+              "label": "Điểm CV cao nhất",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Báo chính điểm CV đó như kết quả cuối"
+                },
+                {
+                  "id": "correct",
+                  "label": "Dùng để chọn rồi đánh giá trên held giữ nguyên"
+                }
+              ],
+              "feedback": "Chọn theo CV có thể thiên lệch lạc quan."
+            },
+            {
+              "kind": "choice",
+              "id": "seed",
+              "label": "So baseline và tuned",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "correct",
+                  "label": "Cùng split và seed có ghi lại"
+                },
+                {
+                  "id": "wrong",
+                  "label": "Đổi seed đến khi kết quả ưng ý"
+                }
+              ],
+              "feedback": "Điều kiện khác làm mất khả năng so sánh."
+            },
+            {
+              "kind": "choice",
+              "id": "search",
+              "label": "Miền độ sâu quá rộng",
+              "expected": "correct",
+              "options": [
+                {
+                  "id": "wrong",
+                  "label": "Mở rộng vô hạn không ghi lý do"
+                },
+                {
+                  "id": "correct",
+                  "label": "Thu hẹp theo độ phức tạp, dữ liệu và ngân sách"
+                }
+              ],
+              "feedback": "Budget cần phù hợp dữ liệu."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tune.fit.variants",
+      "fixtureRef": "tune.fit.fixtures",
+      "variants": [
+        {
+          "id": "tune.fit.a",
+          "context": "Đối chiếu baseline và tuned trên dữ liệu mới.",
+          "solution": "Báo best depth và hai điểm AP trên held, kể cả khi tuned không tốt hơn.",
+          "fields": [],
+          "exercise": {
+            "kind": "code",
+            "lab": {
+              "kind": "code",
+              "id": "tune.fit.0",
+              "title": "So RandomForest baseline và tuned model trên held",
+              "description": "data.json gồm train/held, mỗi dòng [ba feature, nhãn]. Pipeline bước model là RandomForestClassifier(n_estimators=12, max_depth=2, random_state=7). GridSearchCV model__max_depth [2,4,6], StratifiedKFold(3, shuffle=True, random_state=7), average_precision. Giới hạn search trên train. result gồm depth, ap_base, ap_tuned đo trên held và làm tròn AP 4 chữ số.",
+              "language": "python",
+              "packages": "sklearn",
+              "starter": "import json\nfrom sklearn.model_selection import GridSearchCV\n",
+              "fixtures": [
+                {
+                  "id": "case.0",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"train\":[[0,0,0,0],[13,7,3,0],[3,14,6,0],[16,4,1,0],[6,11,4,0],[19,1,7,0],[9,8,2,0],[22,15,5,1],[12,5,0,0],[2,12,3,0],[15,2,6,0],[5,9,1,0],[18,16,4,1],[8,6,7,0],[21,13,2,1],[11,3,5,0],[1,10,0,0],[14,0,3,0],[4,7,6,0],[17,14,1,1],[7,4,4,0],[20,11,7,1],[10,1,2,0],[0,8,5,0],[13,15,0,1],[3,5,3,0],[16,12,6,1],[6,2,1,0],[19,9,4,1],[9,16,7,1]],\"held\":[[22,6,2,1],[12,13,5,1],[2,3,0,0],[15,10,3,1],[5,0,6,0],[18,7,1,1],[8,14,4,1],[21,4,7,0],[11,11,2,1],[1,1,5,0],[14,8,0,1],[4,15,3,1]]}"
+                    }
+                  ],
+                  "tables": []
+                },
+                {
+                  "id": "case.1",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"train\":[[1,1,1,0],[14,8,4,1],[4,15,7,1],[17,5,2,0],[7,12,5,1],[20,2,0,0],[10,9,3,0],[0,16,6,1],[13,6,1,0],[3,13,4,0],[16,3,7,0],[6,10,2,0],[19,0,5,0],[9,7,0,0],[22,14,3,1],[12,4,6,0],[2,11,1,0],[15,1,4,0],[5,8,7,0],[18,15,2,1],[8,5,5,0],[21,12,0,1],[11,2,3,0],[1,9,6,0],[14,16,1,1],[4,6,4,0],[17,13,7,1],[7,3,2,0],[20,10,5,1],[10,0,0,0]],\"held\":[[0,7,3,0],[13,14,6,1],[3,4,1,0],[16,11,4,1],[6,1,7,0],[19,8,2,1],[9,15,5,1],[22,5,0,1],[12,12,3,1],[2,2,6,0],[15,9,1,1],[5,16,4,1]]}"
+                    }
+                  ],
+                  "tables": []
+                }
+              ],
+              "contract": {
+                "output": "result",
+                "functions": [],
+                "vectorized": false
+              }
+            },
+            "expected": [
+              {
+                "depth": 4,
+                "ap_base": 0.9318,
+                "ap_tuned": 0.8979
+              },
+              {
+                "depth": 2,
+                "ap_base": 0.9294,
+                "ap_tuned": 0.9294
+              }
+            ],
+            "solution": "import json\nfrom sklearn.ensemble import RandomForestClassifier\nfrom sklearn.metrics import average_precision_score\nfrom sklearn.model_selection import GridSearchCV, StratifiedKFold\nfrom sklearn.pipeline import Pipeline\ndata = json.load(open(\"data.json\", encoding=\"utf8\"))\nx, y = [r[:3] for r in data[\"train\"]], [r[3] for r in data[\"train\"]]\nheld, target = [r[:3] for r in data[\"held\"]], [r[3] for r in data[\"held\"]]\nbase = Pipeline([(\"model\", RandomForestClassifier(n_estimators=12, max_depth=2, random_state=7))])\nbase.fit(x, y)\nsearch = GridSearchCV(base, {\"model__max_depth\": [2, 4, 6]},\n                      cv=StratifiedKFold(n_splits=3, shuffle=True, random_state=7),\n                      scoring=\"average_precision\")\nsearch.fit(x, y)\nresult = {\"depth\": search.best_params_[\"model__max_depth\"],\n          \"ap_base\": round(float(average_precision_score(target, base.predict_proba(held)[:,1])), 4),\n          \"ap_tuned\": round(float(average_precision_score(target, search.predict_proba(held)[:,1])), 4)}\n",
+            "tolerance": 0.00011,
+            "feedback": "Đối chiếu đầu ra trên các bộ dữ liệu. Kiểm tên biến hoặc tệp, đơn vị và trường hợp biên."
+          }
+        },
+        {
+          "id": "tune.fit.b",
+          "context": "Đối chiếu baseline và tuned trên dữ liệu mới.",
+          "solution": "Báo best depth và hai điểm AP trên held, kể cả khi tuned không tốt hơn.",
+          "fields": [],
+          "exercise": {
+            "kind": "code",
+            "lab": {
+              "kind": "code",
+              "id": "tune.fit.1",
+              "title": "So RandomForest baseline và tuned model trên held",
+              "description": "data.json gồm train/held, mỗi dòng [ba feature, nhãn]. Pipeline bước model là RandomForestClassifier(n_estimators=12, max_depth=2, random_state=7). GridSearchCV model__max_depth [2,4,6], StratifiedKFold(3, shuffle=True, random_state=7), average_precision. Giới hạn search trên train. result gồm depth, ap_base, ap_tuned đo trên held và làm tròn AP 4 chữ số.",
+              "language": "python",
+              "packages": "sklearn",
+              "starter": "import json\nfrom sklearn.model_selection import GridSearchCV\n",
+              "fixtures": [
+                {
+                  "id": "case.0",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"train\":[[2,2,2,0],[15,9,5,1],[5,16,0,1],[18,6,3,1],[8,13,6,1],[21,3,1,1],[11,10,4,1],[1,0,7,0],[14,7,2,1],[4,14,5,1],[17,4,0,0],[7,11,3,1],[20,1,6,0],[10,8,1,0],[0,15,4,1],[13,5,7,0],[3,12,2,0],[16,2,5,0],[6,9,0,0],[19,16,3,1],[9,6,6,0],[22,13,1,1],[12,3,4,0],[2,10,7,0],[15,0,2,0],[5,7,5,0],[18,14,0,1],[8,4,3,0],[21,11,6,1],[11,1,1,0]],\"held\":[[1,8,4,0],[14,15,7,1],[4,5,2,0],[17,12,5,1],[7,2,0,0],[20,9,3,1],[10,16,6,1],[0,6,1,0],[13,13,4,1],[3,3,7,0],[16,10,2,1],[6,0,5,0]]}"
+                    }
+                  ],
+                  "tables": []
+                },
+                {
+                  "id": "case.1",
+                  "files": [
+                    {
+                      "name": "data.json",
+                      "text": "{\"train\":[[3,3,3,0],[16,10,6,1],[6,0,1,0],[19,7,4,1],[9,14,7,1],[22,4,2,1],[12,11,5,1],[2,1,0,0],[15,8,3,1],[5,15,6,1],[18,5,1,1],[8,12,4,1],[21,2,7,0],[11,9,2,1],[1,16,5,1],[14,6,0,1],[4,13,3,1],[17,3,6,0],[7,10,1,1],[20,0,4,0],[10,7,7,0],[0,14,2,1],[13,4,5,0],[3,11,0,0],[16,1,3,0],[6,8,6,0],[19,15,1,1],[9,5,4,0],[22,12,7,1],[12,2,2,0]],\"held\":[[2,9,5,0],[15,16,0,1],[5,6,3,0],[18,13,6,1],[8,3,1,0],[21,10,4,1],[11,0,7,0],[1,7,2,0],[14,14,5,1],[4,4,0,0],[17,11,3,1],[7,1,6,0]]}"
+                    }
+                  ],
+                  "tables": []
+                }
+              ],
+              "contract": {
+                "output": "result",
+                "functions": [],
+                "vectorized": false
+              }
+            },
+            "expected": [
+              {
+                "depth": 2,
+                "ap_base": 1,
+                "ap_tuned": 1
+              },
+              {
+                "depth": 2,
+                "ap_base": 1,
+                "ap_tuned": 1
+              }
+            ],
+            "solution": "import json\nfrom sklearn.ensemble import RandomForestClassifier\nfrom sklearn.metrics import average_precision_score\nfrom sklearn.model_selection import GridSearchCV, StratifiedKFold\nfrom sklearn.pipeline import Pipeline\ndata = json.load(open(\"data.json\", encoding=\"utf8\"))\nx, y = [r[:3] for r in data[\"train\"]], [r[3] for r in data[\"train\"]]\nheld, target = [r[:3] for r in data[\"held\"]], [r[3] for r in data[\"held\"]]\nbase = Pipeline([(\"model\", RandomForestClassifier(n_estimators=12, max_depth=2, random_state=7))])\nbase.fit(x, y)\nsearch = GridSearchCV(base, {\"model__max_depth\": [2, 4, 6]},\n                      cv=StratifiedKFold(n_splits=3, shuffle=True, random_state=7),\n                      scoring=\"average_precision\")\nsearch.fit(x, y)\nresult = {\"depth\": search.best_params_[\"model__max_depth\"],\n          \"ap_base\": round(float(average_precision_score(target, base.predict_proba(held)[:,1])), 4),\n          \"ap_tuned\": round(float(average_precision_score(target, search.predict_proba(held)[:,1])), 4)}\n",
+            "tolerance": 0.00011,
+            "feedback": "Đối chiếu đầu ra trên các bộ dữ liệu. Kiểm tên biến hoặc tệp, đơn vị và trường hợp biên."
+          }
+        }
+      ]
+    }
+  ],
+  "integrity": {
+    "sha256": "4e517eabac928777f37492398cd943b9725e583f75f684cc8fb7289d715e4116",
+    "sizeBytes": 16168
+  }
+}
